@@ -553,8 +553,7 @@ button.pev{width:100%;text-align:left;border-top:0;border-right:0;border-bottom:
 .side .jjacct .who b{font-size:15px!important;font-weight:400!important;color:#e8edf4!important}
 .side .brand{padding-top:26px!important}.side .brand .sidecol-btn{top:8px;right:8px;opacity:.7}
 /* narrower menu */
-.app{grid-template-columns:236px 70px 1fr}
-.app.norail{grid-template-columns:236px 1fr}
+@media (min-width:901px){.app{grid-template-columns:236px 70px 1fr}.app.norail{grid-template-columns:236px 1fr}}
 .side .nv{padding:12px 14px;font-size:16px;gap:14px}
 .side .nvkids{margin-left:24px}
 .side .nvkid{padding:8px 12px;font-size:15px}
@@ -567,3 +566,22 @@ button.pev{width:100%;text-align:left;border-top:0;border-right:0;border-bottom:
 .fllist{margin-top:18px}
 @media (max-width:1100px){.flgrid{grid-template-columns:1fr}}
 .side .brand{padding:30px 34px 4px!important}.side .brand .sidecol-btn{top:6px;right:6px}
+/* phones: keep every page inside the screen */
+.pgrid>*,.pmain,.pside,.dgrid2>*,.dcol>*{min-width:0}
+@media (max-width:900px){
+  .jpage,.dash2{max-width:100%;overflow-x:hidden}
+  .ptask{flex-wrap:wrap}
+  .ptt{flex:1 1 calc(100% - 40px)}
+  .ptask .ptype{margin-left:33px}
+  .ptask .pmins{min-width:0;text-align:left}
+  .pstepw{flex-wrap:wrap;gap:4px 10px}
+  .pdhead{flex-wrap:wrap}
+  .pnav{gap:6px}
+  .ptitle{width:100%;margin:4px 0 0}
+  .topbar h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .topbar{gap:10px}
+  .qbhead,.qbcta{flex-wrap:wrap}
+  .qbtabs{flex-wrap:nowrap}
+  table.rec{display:block;overflow-x:auto}
+  .nbmain{padding:18px!important}.nbtitle{font-size:24px}
+}

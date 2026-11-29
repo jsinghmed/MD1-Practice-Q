@@ -89,20 +89,36 @@
   const isRest = d => { const r = P().rest; const w = parse(d).getDay(); return (r === "sat" && w === 6) || (r === "sun" && w === 0); };
 
   // Link a class to its lecture on the site, by subject and the words they share.
-  const STOP = new Set("introduction part with from into their that this these those review session overview system systems structure and".split(" "));
+  const STOP = new Set("introduction part with from into their that this these those review session overview system systems structure and the of in sgd lab dissection dr sampath pradeep maria shetty metabolism regulation development formation clinical correlate correlates cardiac pressure volume blood disorders continued".split(" "));
   const words = s => String(s).toLowerCase().replace(/[^a-z0-9 ]+/g, " ").split(/\s+/).filter(w => w.length > 3 && !STOP.has(w)).map(w => w.replace(/(ies|es|s)$/, ""));
   const matchCache = {};
+  // Hand-checked links for classes the word match gets wrong ("" = no lecture on the site for it).
+  const LINK_FIX = {
+    "P1|the Cardiac Cycle: Pressure and Volume Changes":"Lecture 4 · The Cardiac Cycle", "P1|the Cardiac Cycle: Pressure and Volume Loop":"Lecture 5 · Cardiac Output & Pressure-Volume Loops",
+    "P1|the Cardiac Output":"Lecture 5 · Cardiac Output & Pressure-Volume Loops", "P1|Conductive System & Autonomic Nervous System Control of the Heart Dr. Sampath":"Lecture 3 · Effects of Cardiac Nerves",
+    "P1|Cardiac Cycle Dr. Sampath":"Lecture 4 · The Cardiac Cycle", "B1|Ecosanoids Metabolism":"Lecture 5 · Eicosanoid Metabolism",
+    "A1|Dissection Lab: SGD. Thoracic Wall":"Lecture 1 · Introduction to Thorax & Intercostal Spaces", "A1|Respiratory System- clinical Correlates":"", "H1|Lab: Respiratory Histology":"", "P1|Long Term Blood Pressure Regulation":"Lecture 8 · Regulation of Blood Pressure", "P1|Short Term Blood Pressure Regulation":"Lecture 8 · Regulation of Blood Pressure",
+    "MG|Transcription and Structure of a Gene":"", "A1|CVS Clinical Correlates":"Lecture 6 · CVS Clinicals & Chest Radiology",
+    "P1|Electrocardiogram Introduction and Lead Placement":"Lecture 9 · ECG Essentials Part 1", "P1|Electrocardiogram: Waves, Intervals and Segments":"Lecture 9 · ECG Essentials Part 1",
+    "P1|Electrocardiogram: Clinical Application":"Lecture 10 · ECG Part 2: Blocks & Arrhythmias", "P1|Interpreting Pressure-volume Loops in Clinical States":"Lecture 5 · Cardiac Output & Pressure-Volume Loops",
+    "P1|Venous Return":"Lecture 7 · Cardiac & Vascular Function Curves", "B1|Hemoglobinopathies":"Lecture 8 · Hemoglobin & Myoglobin",
+    "H1|RBC & WBC":"Lecture 4 · Histology of Blood", "PBMR1|Developing a Research Topic and Hypothesis":"Lecture 4 · Research Question & Hypothesis", "PBMR1|Study Plan and Project Management":""
+  };
   function lectureFor(e){
     const ck = e.d + e.t + e.x; if (ck in matchCache) return matchCache[ck];
     const s = subjOf(e); let out = null;
     const secs = A.sections().filter(x => s.course ? x.course === s.course : (x.course === e.m && s.sec && s.sec.test(x.name)));
     if (secs.length) {
-      const sec = secs[0], ew = new Set(words(e.x));
-      let best = null, bs = 0;
-      A.chapters().filter(c => c.pfx === sec.prefix && /:x:Lecture \d/.test(c.key) && !c.sub && !/·.*·/.test(c.key.split(":x:")[1] || "")).forEach(c => {
-        const sc = words(c.name.replace(/^Lecture \d+ · /, "")).filter(w => ew.has(w)).length;
-        if (sc > bs) { bs = sc; best = c; }
-      });
+      const sec = secs[0], lecs = A.chapters().filter(c => c.pfx === sec.prefix && /:x:Lecture \d/.test(c.key) && !c.sub && !/·.*·/.test(c.key.split(":x:")[1] || ""));
+      const fix = LINK_FIX[e.c + "|" + e.x];
+      let best = null;
+      if (fix !== undefined) best = fix ? lecs.find(c => c.name === fix) || null : null;
+      else {
+        const ew = new Set(words(e.x)); let bs = 0;
+        lecs.forEach(c => { const cw = words(c.name.replace(/^Lecture \d+ · /, "")), sc = cw.filter(w => ew.has(w)).length;
+          // a single shared word only counts when it's most of what the class is about
+          if ((sc >= 2 || (sc === 1 && ew.size <= 2)) && sc > bs) { bs = sc; best = c; } });
+      }
       out = best ? {key:best.key, name:best.name, sec:sec.name} : {key:sec.prefix + ":all", name:sec.all || sec.name, sec:sec.name, whole:true};
     }
     return (matchCache[ck] = out);
@@ -138,7 +154,7 @@
       if (p.lec) lecs.forEach(e => {
         const L = lectureFor(e), sgd = !!e.sgd;
         T.push({id:d + "|L|" + e.t + "|" + e.c, type:"lec", title:label(e), sub:t12(e.t) + (L && !L.whole ? " · " + L.name : ""),
-          mins:sgd ? 30 : 75, act:L ? {chap:L.key} : null, ref:L,
+          mins:sgd ? 30 : 75, act:L ? (L.whole ? {chap:L.key, label:"All " + subjOf(e).n + " Qs"} : {chap:L.key}) : null, ref:L,
           steps:[["Go through the slides and make your own cards from memory", sgd ? 15 : 40], ["Easy and Hard questions on this lecture", sgd ? 10 : 20, L && !L.whole ? L.key : null], ["Turn misses into new cards", sgd ? 5 : 15]]});
       });
       const prev = dayEv(addD(d, -1)).filter(e => studied(e) && !e.sgd && ["phys","bio","anat","emb","his","cb","gen"].includes(subjOf(e).k));
@@ -217,10 +233,12 @@
       </div>
       <div class="chgo"><button class="pbtn pri big" data-jpstart ${pick ? "" : "disabled"}>Get Started</button><div><button class="lnk" data-jpptab="method">How does the JJ Method work?</button></div></div></div></div>`);
   }
-  let ptab = "plan";
+  let ptab = "plan", lastView = "";
+  J.left = () => { lastView = ""; };
   const ptabs = () => `<div class="ptabs"><button class="${ptab === "plan" ? "on" : ""}" data-jpptab="plan">${ic("cal", 16)}My Plan</button><button class="${ptab === "method" ? "on" : ""}" data-jpptab="method">${ic("star", 16)}The JJ Method</button></div>`;
   J.page = function(tab){
-    if (tab) ptab = tab;
+    if (tab) ptab = tab; else if (A.view !== lastView) ptab = "plan";
+    lastView = "planner";
     const p = P(); cur = cur || today();
     if (ptab === "method") { A.showPage(`<div class="page jpage jp-plan">${ptabs()}${methodHTML()}</div>`); return; }
     if (!p.type) { chooser(); return; }
@@ -277,14 +295,14 @@
       <div class="card pcard"><h3>Make it yours</h3>
         <div class="pset"><div>Plan type<small>${p.type === "flex" ? "Max Flex: your own blocks only" : "JJ Method: built from the class schedule"}</small></div><button class="pbtn" data-jpchange>Change</button></div>
         <div class="pset"><div>Study hours per day<small>Days over this are flagged</small></div><div class="pstep2"><button class="ibtn" data-jphours="-1">−</button><b>${p.hours}</b><button class="ibtn" data-jphours="1">+</button></div></div>
-        <div class="pset"><div>Review spacing<small>Days after a lecture it comes back</small></div>${seg("iv", [["1,3,7,14", "1·3·7·14"], ["1,3,7", "1·3·7"], ["2,7,21", "2·7·21"], ["", "Off"]])}</div>
+        ${p.type === "flex" ? "" : `<div class="pset"><div>Review spacing<small>Days after a lecture it comes back</small></div>${seg("iv", [["1,3,7,14", "1·3·7·14"], ["1,3,7", "1·3·7"], ["2,7,21", "2·7·21"], ["", "Off"]])}</div>`}
         ${p.type === "flex" ? "" : `<div class="pset"><div>Lecture work<small>Slides, your own cards, Easy + Hard questions</small></div><button class="tog ${p.lec ? "on" : ""}" data-jptog="lec" aria-pressed="${p.lec}"></button></div>
         <div class="pset"><div>USMLE-style questions<small>The day after each lecture</small></div><button class="tog ${p.usmle ? "on" : ""}" data-jptog="usmle" aria-pressed="${p.usmle}"></button></div>`}
-        <div class="pset"><div>Daily Anki block</div><button class="tog ${p.anki ? "on" : ""}" data-jptog="anki" aria-pressed="${p.anki}"></button></div>
+        ${p.type === "flex" ? "" : `<div class="pset"><div>Daily Anki block</div><button class="tog ${p.anki ? "on" : ""}" data-jptog="anki" aria-pressed="${p.anki}"></button></div>
         <div class="pset"><div>Skim slides the night before<small>Adds a pre-read for the next day's lectures</small></div><button class="tog ${p.pre ? "on" : ""}" data-jptog="pre" aria-pressed="${p.pre}"></button></div>
         <div class="pset"><div>Exam ramp-up<small>Days of prep before a module exam or NBME</small></div>${seg("ramp", [[7, "7d"], [10, "10d"], [14, "14d"]])}</div>
         <div class="pset"><div>Rest day<small>Only Anki and your own blocks</small></div>${seg("rest", [["none", "None"], ["sat", "Sat"], ["sun", "Sun"]])}</div>
-        <div class="pset col"><div>Subjects in your plan</div><div class="psubj">${SUBJ_PICK.map(([k, n]) => `<button class="pchip ${p.subj[k] ? "on" : ""}" data-jpsubj="${k}">${n}</button>`).join("")}</div></div>
+        `}<div class="pset col"><div>Subjects in your plan</div><div class="psubj">${SUBJ_PICK.map(([k, n]) => `<button class="pchip ${p.subj[k] ? "on" : ""}" data-jpsubj="${k}">${n}</button>`).join("")}</div></div>
         <button class="lnk" data-jpreset>Reset to the JJ Method defaults</button></div>`;
   }
 

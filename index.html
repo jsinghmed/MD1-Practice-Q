@@ -1246,7 +1246,7 @@ button.dst:hover{background:var(--hover)}
 .updB{animation:updIn .35s ease both;max-width:calc(100vw - 32px)}@keyframes updIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @media (max-width:600px){.updB{right:16px;bottom:16px}}
 </style>
-<link rel="stylesheet" href="pages.css?v=3">
+<link rel="stylesheet" href="pages.css?v=4">
 </head>
 <body>
 <div class="c100v" id="c100v" hidden role="dialog" aria-label="100 D&amp;GA Conceptions">
@@ -1338,7 +1338,7 @@ button.dst:hover{background:var(--hover)}
 <script src="followups/manifest.js?v=12"></script>
 <script src="followups.js?v=1"></script>
 <script src="schedule/md1-fall-2026.js?v=1"></script>
-<script src="pages.js?v=1"></script>
+<script src="pages.js?v=2"></script>
 <script>
 (function(){
 // =====================================================================
@@ -4752,6 +4752,7 @@ function renderAll(){
 const VIEW_TITLES = {home:"Dashboard", qbank:"QBank", assess:"Assessments", tests:"Previous Tests", perf:"Performance", qsearch:"Search", notebook:"My Notebook", planner:"Study Planner", toolshub:"Study Tools", jjm:"JJ Method", news:"What's New", settings:"Settings", help:"Help",
   builder:"Create Test", notes:"Question Notes", anki:"Flashcards", guides:"NBME Dashboard", guide:"NBME Study Guide", search:"Search", report:"Score Report", osce:"OSCE Room", viva:"Anatomy Lab", thorax:"Thorax Study Guide"};
 function renderTopbar(){
+  if (view!=="planner" && window.JJP && JJP.left) JJP.left();
   const tb = $("topbar"); if (!tb) return;
   const show = view!=="quiz" && view!=="bj";
   tb.hidden = !show; if (!show) return;
