@@ -1,6 +1,22 @@
 {
- "v": "2026-11-29a",
+ "v": "2026-11-29b",
  "notes": [
+  {
+   "v": "2026-11-29b",
+   "date": "Nov 29, 2026",
+   "groups": [
+    {
+     "h": "Site",
+     "items": [
+      {
+       "tag": "fix",
+       "title": "Logo back in the menu",
+       "text": "The JJ QBank logo is back at the top of the menu, with your name under it."
+      }
+     ]
+    }
+   ]
+  },
   {
    "v": "2026-11-29a",
    "date": "Nov 29, 2026",

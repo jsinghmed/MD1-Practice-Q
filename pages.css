@@ -545,3 +545,10 @@ button.pev{width:100%;text-align:left;border-top:0;border-right:0;border-bottom:
 .apsel{background:var(--soft);border:1px solid var(--line);border-radius:99px;padding:4px 10px;color:var(--text);font:inherit;font-size:13.5px}
 .acctpop .apout{color:var(--text)}
 :root:not([data-theme="light"]){color-scheme:dark}
+/* logo back on top of the menu, name under it */
+.side .brand{display:flex!important;justify-content:center;align-items:center;padding:20px 16px 4px!important;background:var(--sb2)!important;position:relative}
+.side .brand .jjlogo{justify-content:center}
+.side .brand .sidecol-btn{position:absolute;right:10px;top:12px}
+.side .jjacct{padding:6px 16px 18px!important}
+.side .jjacct .who b{font-size:15px!important;font-weight:400!important;color:#e8edf4!important}
+.side .brand{padding-top:26px!important}.side .brand .sidecol-btn{top:8px;right:8px;opacity:.7}
