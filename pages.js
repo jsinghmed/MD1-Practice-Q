@@ -73,11 +73,13 @@
   };
   const SUBJ_PICK = [["phys","Physiology"],["bio","Biochemistry"],["anat","Anatomy"],["emb","Embryology"],["his","Histology"],["cb","Cell Biology"],["gen","Genetics"],["eth","Ethics"],["pbmr","PBMR"],["icm","ICM"],["tbl","TBL"]];
   const subjOf = e => SUBJ[e.c] || {n:e.c || "Class", k:"oth"};
+  const SC = {phys:"#3b82f6", bio:"#8b5cf6", anat:"#ef4444", emb:"#f59e0b", his:"#ec4899", cb:"#22c55e", gen:"#14b8a6", eth:"#64748b", pbmr:"#0ea5e9", icm:"#84cc16", tbl:"#a855f7", oth:"#64748b"};
+  const SUBJ_N = Object.fromEntries(SUBJ_PICK);
   const label = e => { const s = subjOf(e); return (e.c && s.k !== "oth" ? s.n + ": " : "") + e.x + (e.sgd ? " (SGD)" : ""); };
 
   // ---------- planner state ----------
   const DEF = {type:"", cls:false, lec:true, usmle:true, hours:4, iv:[1,3,7,14], anki:true, pre:false, ramp:10, rest:"none", v:"week",
-    subj:{phys:1,bio:1,anat:1,emb:1,his:1,cb:1,gen:1,eth:1,pbmr:1,icm:0,tbl:0}, done:{}, blocks:[]};
+    subj:{phys:1,bio:1,anat:1,emb:1,his:1,cb:1,gen:1,eth:1,pbmr:1,icm:0,tbl:0}, done:{}, blocks:[], weak:[], hist:[], vd:{}, ord:{}, akf:[]};
   function P(){
     const S = A.S; S.plan ??= {};
     for (const k in DEF) if (S.plan[k] === undefined) S.plan[k] = JSON.parse(JSON.stringify(DEF[k]));
@@ -153,7 +155,7 @@
     if (!rest && !flex) {
       if (p.lec) lecs.forEach(e => {
         const L = lectureFor(e), sgd = !!e.sgd;
-        T.push({id:d + "|L|" + e.t + "|" + e.c, type:"lec", title:label(e), sub:t12(e.t) + (L && !L.whole ? " · " + L.name : ""),
+        T.push({id:d + "|L|" + e.t + "|" + e.c, type:"lec", k:subjOf(e).k, title:label(e), sub:t12(e.t) + (L && !L.whole ? " · " + L.name : ""),
           mins:sgd ? 30 : 75, act:L ? (L.whole ? {chap:L.key, label:"All " + subjOf(e).n + " Qs"} : {chap:L.key}) : null, ref:L,
           steps:[["Go through the slides and make your own cards from memory", sgd ? 15 : 40], ["Easy and Hard questions on this lecture", sgd ? 10 : 20, L && !L.whole ? L.key : null], ["Turn misses into new cards", sgd ? 5 : 15]]});
       });
@@ -187,7 +189,8 @@
     });
     // your own blocks
     p.blocks.forEach(b => { if (b.d === d || (b.rep && b.d <= d && parse(b.d).getDay() === parse(d).getDay()))
-      T.push({id:"B|" + b.id + "|" + d, type:"me", title:b.x, sub:b.t ? t12(b.t) : (b.rep ? "Every " + DOW[parse(b.d).getDay()] : "Your block"), mins:b.m || 0, mine:b.id}); });
+      T.push({id:"B|" + b.id + "|" + d, type:"me", k:b.c || "", title:b.x, sub:[b.c && SUBJ_N[b.c], b.t ? t12(b.t) : (b.rep ? "Every " + DOW[parse(b.d).getDay()] : "Your block"), b.n ? b.n + " Anki card" + (b.n == 1 ? "" : "s") : ""].filter(Boolean).join(" · "),
+        mins:b.m || 0, mine:b.id, col:b.col || (b.c ? SC[b.c] : ""), url:b.u || "", rep:!!b.rep, vid:b.vid || ""}); });
     return (taskCache[ck] = T);
   }
   const isDone = t => t.steps ? t.steps.every((_, i) => P().done[t.id + ":" + i]) : !!P().done[t.id];
@@ -203,11 +206,13 @@
     let steps = "";
     if (t.steps && opts.steps !== false) steps = `<div class="psteps">` + t.steps.map((s, i) => { const on = !!P().done[t.id + ":" + i];
       return `<div class="pstepw"><button class="pstep ${on ? "on" : ""}" data-jpstep="${esc(t.id)}" data-i="${i}"><span class="pchk sm">${on ? ic("check", 11) : ""}</span>${esc(s[0])}</button><span class="plinks">${s[2] ? linkBtns(s[2], {q:true}) : ""}</span></div>`; }).join("") + `</div>`;
-    return `<div class="ptask ${done ? "done" : ""} ${t.type}">
+    const own = t.mine && !opts.noDel, drag = opts.drag ? ` draggable="true" data-jxdrag="${esc(t.id)}"` : "";
+    const sel = opts.sel && t.mine && !t.rep ? `<button class="jxsel ${selIds.has(t.mine) ? "on" : ""}" data-jxsel="${esc(t.mine)}" aria-label="Select">${selIds.has(t.mine) ? ic("check", 11) : ""}</button>` : "";
+    return `<div class="ptask ${done ? "done" : ""} ${t.type} ${t.col ? "hasc" : ""}"${t.col ? ` style="--tc:${esc(t.col)}"` : ""}${drag}>${sel}
       <button class="pchk" data-jpdone="${esc(t.id)}" aria-label="${done ? "Mark not done" : "Mark done"}">${done ? ic("check", 13) : ""}</button>
       <div class="ptt"><b>${esc(t.title)}</b><small>${esc(t.sub || "")}${t.steps && opts.steps === false ? ` · ${stepsDone(t)}/${t.steps.length} steps` : ""}</small>${steps}</div>
       <span class="ptype ${ty[1]}">${ty[0]}</span>${t.mins ? `<span class="pmins">${mins(t.mins)}</span>` : `<span class="pmins"></span>`}
-      ${opts.noAct ? "" : act}${t.type === "lec" && t.act && t.act.chap && opts.steps !== false ? `<span class="plinks">${linkBtns(t.act.chap, {q:false})}</span>` : ""}${t.mine && !opts.noDel ? `<button class="pdel" data-jpdel="${esc(t.mine)}" title="Delete this block">${ic("trash", 15)}</button>` : ""}</div>`;
+      ${opts.noAct ? "" : act}${t.type === "lec" && t.act && t.act.chap && opts.steps !== false ? `<span class="plinks">${linkBtns(t.act.chap, {q:false})}</span>` : ""}${t.url && /^https?:\/\//i.test(t.url) ? `<a class="lnk sm" href="${esc(t.url)}" target="_blank" rel="noopener">Link</a>` : ""}${own ? `<button class="pdel" data-jxedit="${esc(t.mine)}" title="Edit">${ic("pen", 15)}</button><button class="pdel" data-jxdup="${esc(t.mine)}" title="Duplicate">${ic("layers", 15)}</button><button class="pdel" data-jpdel="${esc(t.mine)}" title="Delete this block">${ic("trash", 15)}</button>` : ""}</div>`;
   }
   const evBlock = (e, lt) => e.k === "exam" ? `<div class="pev exam"><b>${esc(e.x)}</b><small>${t12(e.t)}</small></div>`
     : e.k === "review" ? `<div class="pev rv"><b>${esc(e.x)}</b></div>` : e.k === "remedial" ? ""
@@ -235,12 +240,16 @@
   }
   let ptab = "plan", lastView = "";
   J.left = () => { lastView = ""; };
-  const ptabs = () => `<div class="ptabs"><button class="${ptab === "plan" ? "on" : ""}" data-jpptab="plan">${ic("cal", 16)}My Plan</button><button class="${ptab === "method" ? "on" : ""}" data-jpptab="method">${ic("star", 16)}The JJ Method</button></div>`;
+  const PTABS = [["plan","cal","My Plan"],["videos","screen","Videos"],["weak","spark","Weak Points"],["hist","clock","History"],["method","star","The JJ Method"]];
+  const ptabs = () => `<div class="ptabs">${PTABS.map(([k, i, l]) => `<button class="${ptab === k ? "on" : ""}" data-jpptab="${k}">${ic(i, 16)}${l}</button>`).join("")}</div>`;
   J.page = function(tab){
     if (tab) ptab = tab; else if (A.view !== lastView) ptab = "plan";
     lastView = "planner";
     const p = P(); cur = cur || today();
     if (ptab === "method") { A.showPage(`<div class="page jpage jp-plan">${ptabs()}${methodHTML()}</div>`); return; }
+    if (ptab === "videos") { A.showPage(`<div class="page jpage jp-plan">${ptabs()}${videosHTML()}</div>`); return; }
+    if (ptab === "weak") { A.showPage(`<div class="page jpage jp-plan">${ptabs()}${weakHTML()}</div>`); const wi = $("jxWeakX"); if (wi) wi.onkeydown = e => { if (e.key === "Enter") document.querySelector("[data-jxweakadd]").click(); }; return; }
+    if (ptab === "hist") { A.showPage(`<div class="page jpage jp-plan">${ptabs()}${histHTML()}</div>`); const hi = $("jxHistQ"); if (hi) hi.oninput = () => { histQ = hi.value; const pos = hi.selectionStart; J.page(); const h2 = $("jxHistQ"); h2.focus(); h2.setSelectionRange(pos, pos); }; return; }
     if (!p.type) { chooser(); return; }
     const v = p.v || "week", end = schedEnd();
     let body = "";
@@ -262,7 +271,7 @@
       const day = addD(m, i), L = load(day), over = L.m > P().hours * 60 + 60;
       return `<div class="pday ${day === td ? "today" : ""} ${isRest(day) ? "rest" : ""}"><button class="pdh" data-jpday="${day}"><span>${DOW[parse(day).getDay()]}</span><b>${parse(day).getDate()}</b></button>
         <div class="pevs">${dayEv(day).filter(e => P().cls || e.k === "exam").map(e => { const lt = L.T.find(t => t.type === "lec" && t.id === day + "|L|" + e.t + "|" + e.c); return evBlock(e, lt); }).join("")}</div>
-        <div class="pwt">${L.T.filter(t => t.type !== "lec" || !P().cls).map(t => `<button class="pwtask ${t.type} ${isDone(t) ? "done" : ""}" data-jpday="${day}" title="${esc(t.title + (t.sub ? " · " + t.sub : ""))}">${esc(t.type === "rev" ? "Review " + (t.steps.length) + " · " + t.title.split(" · ").pop() : t.type === "anki" ? "Anki" : t.type === "usmle" ? "USMLE Qs" : t.type === "lec" ? t.title + " · " + stepsDone(t) + "/" + t.steps.length : t.title.replace(/^Prep: /, "Prep · "))}</button>`).join("")}</div>
+        <div class="pwt">${L.T.filter(t => t.type !== "lec" || !P().cls).map(t => `<button class="pwtask ${t.type} ${isDone(t) ? "done" : ""} ${t.col ? "hasc" : ""}"${t.col ? ` style="--tc:${esc(t.col)}"` : ""} data-jpday="${day}" title="${esc(t.title + (t.sub ? " · " + t.sub : ""))}">${esc(t.type === "rev" ? "Review " + (t.steps.length) + " · " + t.title.split(" · ").pop() : t.type === "anki" ? "Anki" : t.type === "usmle" ? "USMLE Qs" : t.type === "lec" ? t.title + " · " + stepsDone(t) + "/" + t.steps.length : t.title.replace(/^Prep: /, "Prep · "))}</button>`).join("")}</div>
         <div class="pdf ${over ? "over" : ""}">${L.T.length ? `${L.dn}/${L.T.length} done · ${mins(L.m)}` : (isRest(day) ? "Rest day" : "")}</div>
         <button class="padd" data-jpadd="${day}">${ic("plus", 13)} Add</button></div>`;
     }).join("") + `</div><div class="plegend"><span><i class="t-lec"></i>Lecture work</span><span><i class="t-rev"></i>Spaced review</span><span><i class="t-anki"></i>Anki</span><span><i class="t-usmle"></i>USMLE Qs</span><span><i class="t-ramp"></i>Exam prep</span><span><i class="t-me"></i>Your blocks</span></div>`;
@@ -271,9 +280,10 @@
     const L = load(d), ev = dayEv(d).filter(e => P().cls || e.k === "exam"), goal = P().hours * 60;
     return `<div class="card pcard"><div class="pdhead"><div><h3>${nice(d)}${d === today() ? ` <span class="ptag">Today</span>` : ""}</h3>
         <small>${L.T.length ? `${L.dn} of ${L.T.length} done · ${mins(L.m)} planned` : "Nothing planned"}${L.m > goal + 60 ? ` · <em class="warn">over your ${P().hours} h goal</em>` : ""}</small></div>
-        <button class="pbtn" data-jpadd="${d}">${ic("plus", 14)} Add a block</button></div>
+        <div class="pdbtns">${L.T.some(t => t.mine && !t.rep) ? `<button class="pbtn ${selMode ? "on" : ""}" data-jxselmode>${selMode ? "Done selecting" : "Select"}</button>` : ""}<button class="pbtn" data-jpadd="${d}">${ic("plus", 14)} Add a block</button></div></div>
+      ${selMode ? `<div class="jxbar"><b>${selIds.size} selected</b><span>Move to</span><input type="date" id="jxMoveD" value="${addD(d, 1)}"><button class="pbtn pri" data-jxmove ${selIds.size ? "" : "disabled"}>Move</button><button class="pbtn" data-jxdupsel ${selIds.size ? "" : "disabled"}>Duplicate</button></div>` : ""}
       ${ev.length ? `<div class="pclasses"><div class="plbl">${P().cls ? "Classes" : "Exams"}</div>${ev.map(evBlock).join("")}</div>` : ""}
-      <div class="plbl">Your plan</div>${L.T.length ? L.T.map(t => taskRow(t)).join("") : `<div class="pempty">No tasks today.</div>`}</div>`;
+      <div class="plbl">Your plan<span class="jxhint">Drag to reorder</span></div><div class="jxlist" data-jxday="${d}">${L.T.length ? ordered(d, L.T).map(t => taskRow(t, {drag:true, sel:selMode})).join("") : `<div class="pempty">No tasks today.</div>`}</div></div>`;
   }
   function monthView(d){
     const first = parse(d); first.setDate(1); const start = monday(iso(first)), mo = first.getMonth(), td = today();
@@ -306,25 +316,211 @@
         <button class="lnk" data-jpreset>Reset to the JJ Method defaults</button></div>`;
   }
 
-  // ---------- add-a-block dialog ----------
-  function addDialog(d){
-    const w = document.createElement("div"); w.className = "pmodal"; w.innerHTML = `<div class="pmbox" role="dialog" aria-modal="true" aria-label="Add a block">
-      <h3>Add a block</h3><p class="sub">Your own study time, a group session, the gym, anything you want on the plan.</p>
-      <label>What<input id="jpbX" maxlength="80" placeholder="e.g. Group study, Sketchy, Gym"></label>
-      <div class="prow2"><label>Date<input id="jpbD" type="date" value="${d}"></label><label>Time (optional)<input id="jpbT" type="time"></label><label>Minutes<input id="jpbM" type="number" min="0" step="5" value="60"></label></div>
-      <label class="pchkl"><input type="checkbox" id="jpbR"> Repeat every week</label>
-      <div class="pmfoot"><button class="pbtn" data-jpcancel>Cancel</button><button class="pbtn pri" data-jpsave>Add to plan</button></div></div>`;
+  // ---------- add / edit a block ----------
+  // A block: {id, d, x, t, m, rep, c (subject), n (Anki cards), u (link), col, rem (minutes before, -1 none), vid (video id)}
+  const COLS = ["", "#3b82f6", "#14b8a6", "#22c55e", "#f59e0b", "#ef4444", "#ec4899", "#8b5cf6", "#64748b"];
+  function blockDialog(pre){
+    const ed = pre.id ? P().blocks.find(b => b.id === pre.id) : null, b = Object.assign({d:today(), x:"", t:"", m:60, rep:0, c:"", n:"", u:"", col:"", rem:-1}, ed || pre);
+    let col = b.col || "";
+    const w = document.createElement("div"); w.className = "pmodal"; w.innerHTML = `<div class="pmbox jxbox" role="dialog" aria-modal="true" aria-label="${ed ? "Edit block" : "Add a block"}">
+      <h3>${ed ? "Edit block" : "Add a block"}</h3><p class="sub">Your own study time, a video, a group session, the gym, anything you want on the plan.</p>
+      <label>What<input id="jpbX" maxlength="120" placeholder="e.g. Group study, Bootcamp video, Gym" value="${esc(b.x)}"></label>
+      <div class="prow2"><label>Class<select id="jpbC"><option value="">None</option>${SUBJ_PICK.map(([k, n]) => `<option value="${k}" ${b.c === k ? "selected" : ""}>${n}</option>`).join("")}</select></label>
+        <label>Anki cards<input id="jpbN" type="number" min="0" step="1" placeholder="Optional" value="${esc(b.n || "")}"></label></div>
+      <div class="prow2"><label>Date<input id="jpbD" type="date" value="${esc(b.d)}"></label><label>Time<input id="jpbT" type="time" value="${esc(b.t)}"></label><label>Minutes<input id="jpbM" type="number" min="0" step="5" value="${esc(b.m)}"></label></div>
+      <label>Link<input id="jpbU" type="url" maxlength="400" placeholder="Optional, e.g. a video or doc" value="${esc(b.u || "")}"></label>
+      <div class="prow2"><label>Reminder<select id="jpbR2">${[[-1,"None"],[0,"At the start time"],[5,"5 min before"],[15,"15 min before"],[30,"30 min before"],[60,"1 hour before"]].map(([v, l]) => `<option value="${v}" ${+b.rem === v ? "selected" : ""}>${l}</option>`).join("")}</select></label>
+        <label>Color<div class="jxcols">${COLS.map(c => `<button type="button" class="jxcol ${c === col ? "on" : ""}" data-col="${c}" style="${c ? "--tc:" + c : ""}" title="${c ? "Color" : "Class color"}">${c ? "" : "Auto"}</button>`).join("")}</div></label></div>
+      <label class="pchkl"><input type="checkbox" id="jpbR" ${b.rep ? "checked" : ""}> Repeat every week</label>
+      <div class="pmfoot"><button class="pbtn" data-jpcancel>Cancel</button><button class="pbtn pri" data-jpsave>${ed ? "Save" : "Add to plan"}</button></div></div>`;
     document.body.appendChild(w); setTimeout(() => $("jpbX").focus(), 30);
     w.addEventListener("click", ev => {
+      const cb = ev.target.closest(".jxcol"); if (cb) { col = cb.dataset.col; w.querySelectorAll(".jxcol").forEach(x => x.classList.toggle("on", x === cb)); return; }
       if (ev.target === w || ev.target.closest("[data-jpcancel]")) { w.remove(); return; }
       if (ev.target.closest("[data-jpsave]")) {
         const x = $("jpbX").value.trim(), dd = $("jpbD").value; if (!x || !dd) { $("jpbX").focus(); return; }
-        P().blocks.push({id:Date.now().toString(36), d:dd, x, t:$("jpbT").value || "", m:Math.max(0, parseInt($("jpbM").value) || 0), rep:$("jpbR").checked ? 1 : 0});
-        flush(); w.remove(); A.toast("Added to your plan");
+        const u = $("jpbU").value.trim(), rem = +$("jpbR2").value, t = $("jpbT").value || "";
+        const nb = {id:ed ? ed.id : Date.now().toString(36), d:dd, x, t, m:Math.max(0, parseInt($("jpbM").value) || 0), rep:$("jpbR").checked ? 1 : 0,
+          c:$("jpbC").value, n:Math.max(0, parseInt($("jpbN").value) || 0) || "", u:/^https?:\/\//i.test(u) ? u : (u ? "https://" + u : ""), col, rem:t ? rem : -1, vid:b.vid || ""};
+        if (ed) Object.assign(ed, nb); else P().blocks.push(nb);
+        if (nb.rem >= 0 && window.Notification && Notification.permission === "default") { try { Notification.requestPermission(); } catch(e) {} }
+        flush(); w.remove(); A.toast(ed ? "Block saved" : (nb.vid ? "Video added to your plan" : "Added to your plan"));
       }
     });
     w.addEventListener("keydown", ev => { if (ev.key === "Escape") w.remove(); if (ev.key === "Enter" && ev.target.tagName === "INPUT") w.querySelector("[data-jpsave]").click(); });
   }
+  const copyBlock = (b, d) => Object.assign({}, b, {id:Date.now().toString(36) + Math.random().toString(36).slice(2, 5), d:d || b.d});
+
+  // ---------- drag to reorder, select and move (day view) ----------
+  let selMode = false; const selIds = new Set();
+  function ordered(d, T){ const o = P().ord[d]; if (!o || !o.length) return T; const ix = t => { const i = o.indexOf(t.id); return i < 0 ? 1e3 + T.indexOf(t) : i; }; return T.slice().sort((a, b) => ix(a) - ix(b)); }
+  let dragId = null;
+  document.addEventListener("dragstart", e => { const r = e.target.closest && e.target.closest("[data-jxdrag]"); if (!r) return; dragId = r.dataset.jxdrag; r.classList.add("jxdragging"); try { e.dataTransfer.setData("text/plain", dragId); e.dataTransfer.effectAllowed = "move"; } catch(x) {} });
+  document.addEventListener("dragend", e => { document.querySelectorAll(".jxdragging,.jxover").forEach(x => x.classList.remove("jxdragging", "jxover")); dragId = null; });
+  document.addEventListener("dragover", e => { if (!dragId) return; const r = e.target.closest("[data-jxdrag]"); if (!r || !r.closest(".jxlist")) return; e.preventDefault(); document.querySelectorAll(".jxover").forEach(x => x !== r && x.classList.remove("jxover")); r.classList.add("jxover"); });
+  document.addEventListener("drop", e => {
+    if (!dragId) return; const r = e.target.closest("[data-jxdrag]"), list = e.target.closest(".jxlist"); if (!r || !list) return; e.preventDefault();
+    const d = list.dataset.jxday, ids = [...list.querySelectorAll("[data-jxdrag]")].map(x => x.dataset.jxdrag), from = ids.indexOf(dragId), to = ids.indexOf(r.dataset.jxdrag);
+    if (from < 0 || to < 0 || from === to) return; ids.splice(to, 0, ids.splice(from, 1)[0]); P().ord[d] = ids; dragId = null; A.save(); J.page();
+  });
+
+  // ---------- history ----------
+  // S.plan.hist = [{id, x, ty, k (subject), d (task day), at (ms)}], newest last
+  function logHist(task, on, id){
+    const p = P(); p.hist = (p.hist || []).filter(h => h.id !== id);
+    if (on) { p.hist.push({id, x:task.title, ty:task.type, k:task.k || "", d:id.startsWith("B|") ? id.split("|")[2] : id.split("|")[0], at:Date.now()}); if (p.hist.length > 3000) p.hist = p.hist.slice(-3000); }
+  }
+  let histQ = "";
+  const HTY = Object.assign({weak:["Weak point","t-weak"], vid:["Video","t-vid"]}, null);
+  function histHTML(){
+    const p = P(), q = histQ.toLowerCase(), H = (p.hist || []).filter(h => !q || h.x.toLowerCase().includes(q)).slice().reverse();
+    const byDay = {}; H.forEach(h => { const k = iso(new Date(h.at)); (byDay[k] ??= []).push(h); });
+    const ty = h => (TY[h.ty] || HTY[h.ty] || ["Done", "t-pre"]);
+    return `<div class="phead"><div><h2>History</h2><p class="sub">Everything you've checked off, newest first.</p></div>
+        <div class="pnav"><label class="jtsearch">${ic("search", 15)}<input id="jxHistQ" type="search" placeholder="Search history" value="${esc(histQ)}"></label>${(p.hist || []).length ? `<button class="pbtn" data-jxclearhist>Clear history</button>` : ""}</div></div>
+      ${H.length ? Object.keys(byDay).map(k => `<div class="card pcard jxhday"><h3>${nice(k)}${k === today() ? ` <span class="ptag">Today</span>` : ""}<small>${byDay[k].length} done</small></h3>${byDay[k].map(h => `<div class="jxhrow"${h.k && SC[h.k] ? ` style="--tc:${SC[h.k]}"` : ""}>${ic("check", 14)}<b>${esc(h.x)}</b><span class="ptype ${ty(h)[1]}">${ty(h)[0]}</span><small>${new Date(h.at).toLocaleTimeString([], {hour:"numeric", minute:"2-digit"})}${h.d && h.d !== k ? " · planned for " + nice(h.d) : ""}</small></div>`).join("")}</div>`).join("")
+        : `<div class="card pcard pempty big">${q ? "Nothing matches." : "Nothing checked off yet. Tasks, videos and weak points you finish show up here."}</div>`}`;
+  }
+
+  // ---------- weak points ----------
+  // S.plan.weak = [{id, k (subject), x, at}]
+  let weakK = "";
+  function weakHTML(){
+    const p = P(), W = p.weak || [], g = {};
+    W.forEach(w => (g[w.k] ??= []).push(w));
+    const keys = Object.keys(g).sort((a, b) => g[b].length - g[a].length || (SUBJ_N[a] || a).localeCompare(SUBJ_N[b] || b));
+    return `<div class="phead"><div><h2>Weak Points</h2><p class="sub">Topics you keep missing, by class. Tap Got it once a topic sticks.</p></div></div>
+      <div class="card pcard jxwadd"><select id="jxWeakK">${SUBJ_PICK.map(([k, n]) => `<option value="${k}" ${weakK === k ? "selected" : ""}>${n}</option>`).join("")}</select>
+        <input id="jxWeakX" maxlength="160" placeholder="e.g. Reading pressure-volume loops in aortic stenosis"><button class="pbtn pri" data-jxweakadd>${ic("plus", 14)} Add</button></div>
+      ${keys.length ? `<div class="jxwgrid">${keys.map(k => `<div class="card pcard jxwcls" style="--tc:${SC[k] || SC.oth}"><h3><i></i>${esc(SUBJ_N[k] || k)}<span>${g[k].length} topic${g[k].length > 1 ? "s" : ""}</span></h3>
+        ${g[k].map(w => `<div class="jxwrow"><span>${esc(w.x)}</span><button class="pbtn sm" data-jxgotit="${esc(w.id)}">${ic("check", 13)} Got it</button></div>`).join("")}</div>`).join("")}</div>`
+        : `<div class="card pcard pempty big">No weak points yet. Add a topic when a question or lecture trips you up.</div>`}`;
+  }
+
+  // ---------- videos per lecture ----------
+  const VSRC = {B:"Bootcamp", P:"Pixorize", G:"Guide", D:"Quiz"};
+  const VD = () => (window.JJ_VIDS || {}).MD1 || {V:{}, S:[]};
+  function vid(k){ const r = VD().V[k]; if (!r) return null; const a = r.split("|"); const v = {k, src:a[0], name:a[1]};
+    if (a[0] === "G") v.url = a[2]; else if (a[0] === "D") v.pages = +a[2]; else { v.len = a[2] || ""; v.tags = a.slice(3).filter(Boolean).map(t => "#AK_Step1_v12::#" + t); } return v; }
+  const lenMin = l => { if (!l) return 15; const [m, s] = l.split(":").map(Number); return Math.max(5, Math.ceil((m + (s || 0) / 60) / 5) * 5); };
+  const vPlans = k => P().blocks.filter(b => b.vid === k);
+  const vDone = k => !!P().vd[k] || vPlans(k).some(b => P().done["B|" + b.id + "|" + b.d]);
+  let vSub = "";
+  function vRow(k, note){
+    const v = vid(k); if (!v) return "";
+    const done = vDone(k), pl = vPlans(k), up = pl.filter(b => !P().done["B|" + b.id + "|" + b.d]).map(b => b.d).sort()[0];
+    const meta = v.src === "D" ? v.pages + " pages · from your class folder" : v.src === "G" ? "Google Doc" : (v.len || "");
+    const ak = v.tags && v.tags.length ? `<button class="lnk sm" data-jxak="un" data-k="${k}" title="Unsuspend this video's AnKing cards">Unsuspend</button><button class="lnk sm" data-jxak="open" data-k="${k}" title="Show the cards in Anki's browser">Browse</button><button class="lnk sm jxreset" data-jxak="reset" data-k="${k}" title="Reset the cards to new">Reset</button>` : "";
+    return `<div class="jvrow ${done ? "done" : ""}"><button class="pchk" data-jxvd="${k}" aria-label="${done ? "Mark not done" : "Mark done"}">${done ? ic("check", 13) : ""}</button>
+      <div class="jvtt"><b><span class="jvsrc s${v.src}">${VSRC[v.src]}</span>${esc(v.name)}</b>${note ? `<small class="jvnote">${esc(note)}</small>` : ""}<small>${esc(meta)}${up ? ` · <em>Planned for ${nice(up)}</em>` : ""}</small></div>
+      <div class="jvbtns">${v.url ? `<a class="lnk sm" href="${esc(v.url)}" target="_blank" rel="noopener">Open guide</a>` : ""}${ak}<button class="pbtn sm" data-jxplan="${k}">${ic("cal", 13)} Plan</button></div></div>`;
+  }
+  function itemHTML(it){
+    if (Array.isArray(it)) return `<div class="jvsame"><div class="jvsl">Same content, watch one</div>${it.slice(1).map(k => vRow(k)).join("")}</div>`;
+    const [k, note] = it.split("|"); return vRow(k, note);
+  }
+  const itemKeys = it => Array.isArray(it) ? [it.slice(1)] : [[it.split("|")[0]]];
+  function videosHTML(){
+    const D = VD(), subs = D.S; if (!subs.length) return `<div class="card pcard pempty big">No video plan for this module yet.</div>`;
+    const s = subs.find(x => x.k === vSub) || subs[0]; vSub = s.k;
+    const p = P(), F = p.akf || [];
+    let h = `<div class="phead"><div><h2>Videos</h2><p class="sub">The Bootcamp and Pixorize videos for each lecture, and what they don't cover. Plan one to put it on your calendar; it's crossed off when you check it off.</p></div></div>
+      <div class="jtchips jvsubs">${subs.map(x => `<button class="pchip ${x.k === s.k ? "on" : ""}" data-jxsub="${x.k}">${esc(x.n)}<small>${esc(x.m)}</small></button>`).join("")}</div>
+      <div class="card pcard jvanki"><div class="jvah"><div><b>AnKing cards</b><small>Unsuspend, browse or reset each video's cards in Anki on this computer</small></div><button class="pbtn sm" data-jxaktest>Test connection</button><span class="jvast" id="jxAkSt"></span></div>
+        <div class="jvflags"><span>Cards with flag</span><button class="pchip ${F.length ? "" : "on"}" data-jxflag="all">All cards</button><button class="pchip ${F.includes(0) ? "on" : ""}" data-jxflag="0">No flag</button>${AK_FLAGS.map(([n, nm, c]) => `<button class="pchip jvfl ${F.includes(n) ? "on" : ""}" data-jxflag="${n}" style="--fc:${c}"><i></i>${nm}</button>`).join("")}</div>
+        <details class="jvhelp"><summary>How to connect Anki</summary><ol><li>In Anki, open Tools, then Add-ons, then Get Add-ons, and paste the code <b>2055492159</b> (AnkiConnect). Restart Anki.</li><li>Keep Anki open while you use these buttons.</li><li>The first time, Anki asks whether to let jjqbank.com connect. Click Yes.</li><li>If it still can't connect, open Tools, Add-ons, AnkiConnect, Config, add <b>"https://jjqbank.com"</b> to webCorsOriginList, and restart Anki.</li></ol><p>Works on a computer with Anki desktop. Reset sets the cards back to new, so it asks you to tap twice.</p></details></div>`;
+    if (s.un) h += `<details class="card pcard jvun" open><summary><b>What the videos don't cover</b><small>${s.un.length} lectures to learn from the slides</small>${ic("chev", 16, "hchev")}</summary>
+      ${s.guide ? `<a class="pbtn sm" href="${esc(s.guide[1])}" target="_blank" rel="noopener">${ic("book", 14)} ${esc(s.guide[0])}</a>` : ""}
+      ${s.un.map(([l, x]) => `<div class="jvunr"><b>${esc(l)}</b><span>${esc(x)}</span></div>`).join("")}${s.unNote ? `<p class="jvsmall">${esc(s.unNote)}</p>` : ""}</details>`;
+    h += s.L.map(L => {
+      const groups = L.i.flatMap(itemKeys), dn = groups.filter(g => g.some(vDone)).length;
+      return `<div class="card pcard jvlec" style="--tc:${SC[s.k] || SC.oth}"><div class="jvlh"><h3>${esc(L.t)}</h3>${groups.length ? `<span class="jvprog ${dn === groups.length ? "all" : ""}">${dn}/${groups.length} done</span>` : ""}</div>
+        ${L.also ? `<div class="jvalso">Also: ${L.also.map(esc).join(" · ")}</div>` : ""}${L.note ? `<div class="jvinfo">${esc(L.note)}</div>` : ""}
+        ${L.i.length ? L.i.map(itemHTML).join("") : `<div class="pempty">No video covers this lecture. Learn it from the slides.</div>`}
+        ${L.sl ? `<div class="jvslides"><b>Only on the slides:</b> ${esc(L.sl)}</div>` : ""}</div>`;
+    }).join("");
+    return h;
+  }
+
+  // ---------- AnkiConnect (Anki desktop on this computer) ----------
+  const AK_URL = "http://127.0.0.1:8765";
+  const AK_FLAGS = [[1, "Red", "#e5534b"], [2, "Orange", "#f0883e"], [3, "Green", "#3fb950"], [4, "Blue", "#4c8dff"], [5, "Pink", "#f778ba"], [6, "Turquoise", "#2dd4bf"], [7, "Purple", "#a371f7"]];
+  async function akCall(action, params){
+    const r = await fetch(AK_URL, {method:"POST", body:JSON.stringify({action, version:6, params:params || {}})});
+    const j = await r.json(); if (j.error) throw new Error(j.error); return j.result;
+  }
+  let akOK = false;
+  async function akReady(){ if (akOK) return; const r = await akCall("requestPermission"); if (r && r.permission === "granted") { akOK = true; return; } throw new Error("denied"); }
+  const akFlagQ = () => { const f = P().akf || []; return f.length ? "(" + f.map(n => "flag:" + n).join(" OR ") + ") " : ""; };
+  const akFlagWord = () => { const f = P().akf || []; return f.length ? f.map(n => n === 0 ? "unflagged" : AK_FLAGS.find(x => x[0] === n)[1].toLowerCase()).join(" + ") + " " : ""; };
+  const akQuery = v => akFlagQ() + "(" + v.tags.map(t => '"tag:' + t + '"').join(" OR ") + ")";
+  const akCards = n => n + " " + akFlagWord() + "card" + (n === 1 ? "" : "s");
+  function akFail(e){
+    const m = String(e && e.message || e);
+    A.toast(m === "denied" ? "Anki didn't allow jjqbank.com. Click Yes when Anki asks, or add it in AnkiConnect's config." : /fetch|network|load/i.test(m) ? "Can't reach Anki. Open Anki desktop with AnkiConnect installed (see How to connect Anki)." : "Anki: " + m);
+  }
+  async function akDo(kind, k, btn){
+    const v = vid(k); if (!v || !v.tags || !v.tags.length) return;
+    try {
+      await akReady(); const ids = await akCall("findCards", {query:akQuery(v)});
+      if (kind === "open") { await akCall("guiBrowse", {query:akQuery(v)}); A.toast("Opened " + akCards(ids.length) + " in Anki's browser"); return; }
+      if (!ids.length) { A.toast("No " + akFlagWord() + "cards for " + v.name); return; }
+      if (kind === "un") { const sus = await akCall("areSuspended", {cards:ids}); const n = sus.filter(Boolean).length; if (n) await akCall("unsuspend", {cards:ids});
+        A.toast(n ? "Unsuspended " + akCards(n) + " · " + v.name : "All " + akCards(ids.length) + " for " + v.name + " are already unsuspended"); return; }
+      if (kind === "reset") { await akCall("forgetCards", {cards:ids}); A.toast("Reset " + akCards(ids.length) + " to new · " + v.name); }
+    } catch(e) { akFail(e); }
+  }
+  async function akTest(){
+    const st = $("jxAkSt"); if (st) { st.textContent = "Checking…"; st.className = "jvast"; }
+    try { const ver = await akCall("version"); await akReady(); if (st) { st.textContent = "Connected to Anki (AnkiConnect " + ver + ")"; st.className = "jvast ok"; } }
+    catch(e) { if (st) { st.textContent = "Not connected"; st.className = "jvast bad"; } akFail(e); }
+  }
+
+  // ---------- reminders (while the site is open) ----------
+  const remFired = (() => { try { return JSON.parse(localStorage.getItem("jj-rem") || "{}"); } catch(e) { return {}; } })();
+  function remTick(){
+    if (!A || !A.S || !A.S.plan) return;
+    const d = today(), now = new Date(), nowM = now.getHours() * 60 + now.getMinutes();
+    tasksFor(d).forEach(t => { if (!t.mine) return; const b = P().blocks.find(x => x.id === t.mine); if (!b || !b.t || !(b.rem >= 0) || isDone(t)) return;
+      const [hh, mm] = b.t.split(":").map(Number), at = hh * 60 + mm - b.rem, key = t.id;
+      if (remFired[key] || nowM < at || nowM > at + 30) return; remFired[key] = 1; try { localStorage.setItem("jj-rem", JSON.stringify(remFired)); } catch(e) {}
+      const msg = b.x + (b.rem ? " starts in " + mins(b.rem) : " starts now") + " (" + t12(b.t) + ")";
+      A.toast(msg); if (window.Notification && Notification.permission === "granted") { try { new Notification("JJ QBank Study Planner", {body:msg}); } catch(e) {} } });
+  }
+  setInterval(remTick, 30000); setTimeout(remTick, 4000);
+
+  // ---------- clicks for the new planner tools ----------
+  document.addEventListener("click", ev => {
+    if (!A) return;
+    const t = ev.target.closest("[data-jxedit],[data-jxdup],[data-jxselmode],[data-jxsel],[data-jxmove],[data-jxdupsel],[data-jxclearhist],[data-jxweakadd],[data-jxgotit],[data-jxsub],[data-jxvd],[data-jxplan],[data-jxak],[data-jxaktest],[data-jxflag]");
+    if (!t) return;
+    const p = P(), ds = t.dataset;
+    if (ds.jxedit) { blockDialog({id:ds.jxedit}); return; }
+    if (ds.jxdup) { const b = p.blocks.find(x => x.id === ds.jxdup); if (b) { p.blocks.push(copyBlock(b)); flush(); A.toast("Block duplicated"); } return; }
+    if (ds.jxselmode !== undefined) { selMode = !selMode; selIds.clear(); J.page(); return; }
+    if (ds.jxsel) { if (selIds.has(ds.jxsel)) selIds.delete(ds.jxsel); else selIds.add(ds.jxsel); J.page(); return; }
+    if (ds.jxmove !== undefined || ds.jxdupsel !== undefined) { const to = ($("jxMoveD") || {}).value; if (!to || !selIds.size) return; const n = selIds.size;
+      if (ds.jxmove !== undefined) p.blocks.forEach(b => { if (selIds.has(b.id)) b.d = to; }); else p.blocks.filter(b => selIds.has(b.id)).forEach(b => p.blocks.push(copyBlock(b, to)));
+      selIds.clear(); selMode = false; flush(); A.toast((ds.jxmove !== undefined ? "Moved " : "Copied ") + n + " block" + (n > 1 ? "s" : "") + " to " + nice(to)); return; }
+    if (ds.jxclearhist !== undefined) { if (t.dataset.armed !== "1") { t.dataset.armed = "1"; t.textContent = "Tap again to clear"; t.classList.add("armed"); setTimeout(() => { if (t.isConnected) { t.dataset.armed = ""; t.textContent = "Clear history"; t.classList.remove("armed"); } }, 4000); return; }
+      p.hist = []; A.save(); J.page(); A.toast("History cleared"); return; }
+    if (ds.jxweakadd !== undefined) { const x = $("jxWeakX").value.trim(), k = $("jxWeakK").value; weakK = k; if (!x) { $("jxWeakX").focus(); return; }
+      p.weak.push({id:Date.now().toString(36), k, x, at:Date.now()}); A.save(); J.page(); setTimeout(() => $("jxWeakX") && $("jxWeakX").focus(), 20); return; }
+    if (ds.jxgotit) { const w = p.weak.find(x => x.id === ds.jxgotit); if (!w) return; p.weak = p.weak.filter(x => x !== w);
+      p.hist.push({id:"W|" + w.id, x:"Weak point: " + w.x, ty:"weak", k:w.k, d:today(), at:Date.now()}); A.save(); J.page(); A.toast("Nice. Moved to History."); return; }
+    if (ds.jxsub) { vSub = ds.jxsub; J.page(); return; }
+    if (ds.jxvd) { const k = ds.jxvd, v = vid(k), on = !vDone(k);
+      if (on) { p.vd[k] = 1; p.hist.push({id:"V|" + k, x:"Watched: " + (v ? v.name : k), ty:"vid", k:vSub, d:today(), at:Date.now()}); }
+      else { delete p.vd[k]; vPlans(k).forEach(b => { delete p.done["B|" + b.id + "|" + b.d]; }); p.hist = p.hist.filter(h => h.id !== "V|" + k); }
+      flush(); return; }
+    if (ds.jxplan) { const v = vid(ds.jxplan); if (!v) return;
+      blockDialog({d:today(), x:(VSRC[v.src] === "Guide" || VSRC[v.src] === "Quiz" ? "" : VSRC[v.src] + ": ") + v.name, m:v.src === "D" ? Math.max(20, Math.round(v.pages * 1.5)) : v.src === "G" ? 45 : lenMin(v.len), c:vSub, vid:v.k, u:v.url || ""}); return; }
+    if (ds.jxaktest !== undefined) { akTest(); return; }
+    if (ds.jxflag) { const f = ds.jxflag; if (f === "all") p.akf = []; else { const n = +f; p.akf = p.akf.includes(n) ? p.akf.filter(x => x !== n) : p.akf.concat(n).sort(); } A.save(); J.page(); return; }
+    if (ds.jxak) { if (ds.jxak === "reset" && t.dataset.armed !== "1") { t.dataset.armed = "1"; t.textContent = "Tap to confirm"; t.classList.add("armed"); setTimeout(() => { if (t.isConnected) { t.dataset.armed = ""; t.textContent = "Reset"; t.classList.remove("armed"); } }, 4000); return; }
+      if (ds.jxak === "reset") { t.dataset.armed = ""; t.textContent = "Reset"; t.classList.remove("armed"); }
+      akDo(ds.jxak, ds.k, t); return; }
+  });
   function flush(){ for (const k in taskCache) delete taskCache[k]; A.save(); A.rerender(); }
 
   // ---------- clicks ----------
@@ -341,8 +537,8 @@
     if (ds.jpdone !== undefined) { const id = ds.jpdone, task = findTask(id);
       if (task && task.steps) { const all = isDone(task); task.steps.forEach((_, i) => { if (all) delete p.done[id + ":" + i]; else p.done[id + ":" + i] = 1; }); }
       else if (p.done[id]) delete p.done[id]; else p.done[id] = 1;
-      A.save(); A.rerender(); return; }
-    if (ds.jpstep !== undefined) { const k = ds.jpstep + ":" + ds.i; if (p.done[k]) delete p.done[k]; else p.done[k] = 1; A.save(); A.rerender(); return; }
+      if (task) logHist(task, isDone(task), id); A.save(); A.rerender(); return; }
+    if (ds.jpstep !== undefined) { const k = ds.jpstep + ":" + ds.i; if (p.done[k]) delete p.done[k]; else p.done[k] = 1; const task = findTask(ds.jpstep); if (task) logHist(task, isDone(task), ds.jpstep); A.save(); A.rerender(); return; }
     if (ds.jpact !== undefined) { let a = null; try { a = JSON.parse(ds.jpact); } catch(e) {} if (!a) return;
       if (a.chap) A.openChapter(a.chap, 0); else if (a.course) A.setCourse(a.course); else if (a.view) A.setView(a.view); return; }
     if (ds.jpview !== undefined) { A.setView(ds.jpview); return; }
@@ -353,7 +549,7 @@
       else { const d = parse(cur); d.setDate(1); d.setMonth(d.getMonth() + n); cur = iso(d); }
       J.page(); return; }
     if (ds.jpday) { if (A.view !== "planner") { cur = ds.jpday; p.v = "day"; A.setView("planner"); return; } cur = ds.jpday; p.v = "day"; A.save(); J.page(); return; }
-    if (ds.jpadd) { addDialog(ds.jpadd); return; }
+    if (ds.jpadd) { blockDialog({d:ds.jpadd}); return; }
     if (ds.jpset) { let v = ds.val; if (ds.jpset === "iv") v = v ? v.split(",").map(Number) : []; else if (ds.jpset === "ramp") v = +v; p[ds.jpset] = v; flush(); return; }
     if (ds.jptog) { p[ds.jptog] = !p[ds.jptog]; flush(); return; }
     if (ds.jphours) { p.hours = Math.max(1, Math.min(14, p.hours + +ds.jphours)); flush(); return; }
