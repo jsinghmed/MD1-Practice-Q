@@ -2428,6 +2428,27 @@ function ethLockPage(){
       await firebase.firestore().collection("ethics").doc("qs").set({s:txt, n:D.qs.length, at:firebase.firestore.FieldValue.serverTimestamp()});
       ethErr = ""; await ethLoad(thxUser()); } catch(e) { ethErr = "Upload failed: " + (e.message||e); ethLockPage(); } };
 }
+// ---- Admins only: question sets kept out of the public code (e.g. the CRS Respiratory Review). Stored in one admin's
+// private Firestore folder (users/{uid}/private/adminQs), which the rules let only that admin and the other admins read. ----
+const ADMQ_OWNER = "0kOaBNsAcbVR4l4pm1957RiE1k02";
+let admLoaded = false, admBusy = false;
+async function admLoad(u){
+  if (admLoaded || admBusy || !isAdminUser(u)) return;
+  admBusy = true;
+  try {
+    const d = await firebase.firestore().collection("users").doc(ADMQ_OWNER).collection("private").doc("adminQs").get();
+    if (!d.exists) return;
+    const D = JSON.parse(d.data().s);
+    (D.sections||[]).forEach(s=>{ if (!SEC_BY_PFX[s.prefix] && COURSE_BY_ID[s.course]) addSection({course:s.course, name:s.name, all:s.all, prefix:s.prefix, topics:s.topics||[], qs:s.qs, adminOnly:true}); });
+    admLoaded = true; if (window.JJ_RESTAT) JJ_RESTAT();
+    if (String(S.cur||"").startsWith("rrv:")) renderAll(); else try { renderChaps(); } catch(e) {}
+  } catch(e) { console.warn("admin questions:", e && e.message || e); }
+  finally { admBusy = false; }
+}
+(function admWatch(){
+  if (!(window.firebase && firebase.apps && firebase.apps.length && firebase.auth)) { setTimeout(admWatch, 500); return; }
+  firebase.auth().onAuthStateChanged(u=>{ if (u) admLoad(u); });
+})();
 // ---- Restricted: Thorax anatomy study guide (CRS). Content lives in Firestore, readable only by the emails in the rules. ----
 const THX_USERS = ["jasjot.sayal@student.windsor.edu", "daniel.mandalaoui@student.windsor.edu"];
 const THX_TITLES = ["The Thorax: Thoracic Cage, Apertures, Sternum, Ribs and Vertebrae", "Intercostal Spaces", "Mediastinum", "The Heart and Coronary Circulation", "Pericardium", "Lungs and Pleura", "Trachea, Bronchi and Bronchioles", "Diaphragm", "Esophagus and Thoracic Duct", "Radiology of the Thorax", "Clinicals of the Thorax (Integrated Review)"];
