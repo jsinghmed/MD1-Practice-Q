@@ -552,3 +552,18 @@ button.pev{width:100%;text-align:left;border-top:0;border-right:0;border-bottom:
 .side .jjacct{padding:6px 16px 18px!important}
 .side .jjacct .who b{font-size:15px!important;font-weight:400!important;color:#e8edf4!important}
 .side .brand{padding-top:26px!important}.side .brand .sidecol-btn{top:8px;right:8px;opacity:.7}
+/* narrower menu */
+.app{grid-template-columns:236px 70px 1fr}
+.app.norail{grid-template-columns:236px 1fr}
+.side .nv{padding:12px 14px;font-size:16px;gap:14px}
+.side .nvkids{margin-left:24px}
+.side .nvkid{padding:8px 12px;font-size:15px}
+/* Flashcards page */
+.flgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px;align-items:start}
+.flmake .fcp{border:0;padding:0;margin:0;background:none}
+.flbig{display:flex;align-items:baseline;gap:8px;margin:10px 0 0}.flbig b{font-size:34px}.flbig span{color:var(--muted)}
+.fltips{display:flex;flex-direction:column;gap:5px;margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.fltips b{color:var(--text);font-size:13.5px}
+.fllist{margin-top:18px}
+@media (max-width:1100px){.flgrid{grid-template-columns:1fr}}
+.side .brand{padding:30px 34px 4px!important}.side .brand .sidecol-btn{top:6px;right:6px}

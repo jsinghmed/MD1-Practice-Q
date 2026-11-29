@@ -1246,7 +1246,7 @@ button.dst:hover{background:var(--hover)}
 .updB{animation:updIn .35s ease both;max-width:calc(100vw - 32px)}@keyframes updIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @media (max-width:600px){.updB{right:16px;bottom:16px}}
 </style>
-<link rel="stylesheet" href="pages.css?v=2">
+<link rel="stylesheet" href="pages.css?v=3">
 </head>
 <body>
 <div class="c100v" id="c100v" hidden role="dialog" aria-label="100 D&amp;GA Conceptions">
@@ -2978,6 +2978,20 @@ document.addEventListener("keydown", e=>{
   if (!(e.target.closest && e.target.closest(".fced"))) return;
   if ((e.metaKey || e.ctrlKey) && e.shiftKey && (e.code==="KeyC")) { e.preventDefault(); e.stopPropagation(); fcCloze(e.altKey); }
 }, true);
+// ---------- Flashcards page: write cards straight from here, then download them all for Anki ----------
+function renderFlash(){
+  if (!FCD || (!FCD.page && !(FCD.edit >= 0))) FCD = null;
+  if (!FCD) FCD = {qid:"", page:true, open:true, type:"cloze", text:"", extra:"", tags:(course().name+"::").replace(/[^A-Za-z0-9:]+/g,"_") + "My_Cards", deck:(S.fcPref && S.fcPref.deck) || "JJ QBank", edit:-1};
+  const n = S.anki.length + S.fc.length;
+  let h = `<div class="page dash2 flp"><div class="flgrid"><div class="card dcard flmake"><div class="dch"><h3>${FCD.edit>=0 ? "Edit flashcard" : "Make a flashcard"}</h3><span class="dmeta">Cloze or Basic, saved to your account</span></div>`
+    + (FCD.open ? fcPanel({id:"__page"}) : `<button class="pbtn pri" id="flNew">${NVI.plus} Write a new card</button>`) + `</div>
+    <div class="card dcard flexp"><h3>Download for Anki</h3><div class="flbig"><b>${n}</b><span>card${n===1?"":"s"} ready</span></div>
+      <p class="sub" style="margin:4px 0 14px;font-size:13.5px">In Anki: File, then Import, then choose the downloaded file. Cards you write here and from questions download together.</p>
+      <button class="pbtn pri" data-ankidl="1"${n?"":" disabled"}>Download for Anki</button>${n ? `<button class="pbtn" id="ankiClear" style="margin-left:8px">Reset</button>` : ""}
+      <div class="fltips"><b>Tips</b><span>Select words and click Cloze, or press Cmd/Ctrl + Shift + C.</span><span>Use the same number (c1) for blanks you want on one card.</span><span>Use :: in the deck name for a subdeck, like My Decks::CRS.</span></div></div></div>
+    ${fcAllList() ? `<div class="card dcard fllist">${fcAllList()}</div>` : ""}</div>`;
+  showPage(h);
+}
 // ---------- Anki export ----------
 function ankiHomeBox(){
   const n = S.anki.length + S.fc.length; if (!n) return "";
@@ -4728,7 +4742,7 @@ function renderAll(){
   else if (view==="help") JJP.helpPage();
   else if (view==="guides") renderGuides();
   else if (view==="guide") renderGuideView();
-  else if (view==="anki") showPage(`<div class="page dash"><div class="dtop"><div><h2>Anki export</h2><p class="sub">Flashcards you wrote, ready to download for Anki</p></div></div>${ankiHomeBox().replace('<div class="h3">Anki export</div>','') || `<div class="emptybox"><h3>No Anki cards yet</h3><p>Use “Write Anki flashcard” after answering a question, and your cards will collect here for download.</p></div>`}${FCD && FCD.open && FCD.edit>=0 && byId[FCD.qid] ? `<div class="ankirow" style="border:0;padding:0">${fcPanel(byId[FCD.qid])}</div>` : ""}${fcAllList()}</div>`);
+  else if (view==="anki") renderFlash();
   else if (view==="search") renderSearch();
   else if (view==="bj") renderBJ();
   else if (view==="report") { const t = S.tests.find(x=>x.id===reportTest); if (t) renderReport(t); else { view="quiz"; renderAll(); } }
@@ -5144,6 +5158,15 @@ document.addEventListener("click", e=>{
   }
 
   // quiz
+  if (view==="anki") {   // the Flashcards page uses the same card writer
+    if (t.closest("[data-fct]")) { fcSync(); FCD.type = t.closest("[data-fct]").dataset.fct; fcRender(); return; }
+    if (t.closest("[data-fcx]")) { fcCmd(t.closest("[data-fcx]").dataset.fcx); return; }
+    if (t.closest("#fcSave")) { fcSave(); return; }
+    if (t.closest("#flNew")) { FCD = null; renderFlash(); setTimeout(()=>{ const x = $("fcText"); x && x.focus(); }, 30); return; }
+    if (t.closest("#fcCancel")) { if (FCD.edit >= 0) FCD = Object.assign(FCD, {text:"", extra:"", edit:-1}); else FCD.open = false; fcRender(); return; }
+    if (t.closest("[data-fce]")) { fcEdit(+t.closest("[data-fce]").dataset.fce); return; }
+    if (t.closest("[data-fcd]")) { const i = +t.closest("[data-fcd]").dataset.fcd; if (!confirm("Delete this flashcard?")) return; S.fc.splice(i,1); if (FCD && FCD.edit===i) FCD.edit = -1; else if (FCD && FCD.edit > i) FCD.edit--; save(); renderAll(); toast("Flashcard deleted"); return; }
+  }
   if (view !== "quiz") return;
   if (t.closest("#uHome") || t.closest("#uHome2")) { const cc = getChap(S.cur); view = cc && (cc.nbme || (cc.test && cc.test.nbme)) ? "guides" : "home"; openMenu = null; renderAll(); $("main").scrollTo({top:0}); return; }
   if (t.closest("#uPrev")) return go(pos()-1);
@@ -5178,6 +5201,7 @@ document.addEventListener("click", e=>{
   if (t.closest("[data-fct]")) { fcSync(); FCD.type = t.closest("[data-fct]").dataset.fct; fcRender(); return; }
   if (t.closest("[data-fcx]")) { fcCmd(t.closest("[data-fcx]").dataset.fcx); return; }
   if (t.closest("#fcSave")) { fcSave(); return; }
+  if (t.closest("#flNew")) { FCD = null; renderFlash(); setTimeout(()=>{ const x = $("fcText"); x && x.focus(); }, 30); return; }
   if (t.closest("#fcCancel")) { if (FCD.edit >= 0) { FCD = Object.assign(FCD, {text:"", extra:"", edit:-1}); } else FCD.open = false; fcRender(); return; }
   if (t.closest("[data-fce]")) { fcEdit(+t.closest("[data-fce]").dataset.fce); return; }
   if (t.closest("[data-fcd]")) { const i = +t.closest("[data-fcd]").dataset.fcd; if (!confirm("Delete this flashcard?")) return; S.fc.splice(i,1); if (FCD && FCD.edit===i) FCD.edit = -1; else if (FCD && FCD.edit > i) FCD.edit--; save(); renderAll(); toast("Flashcard deleted"); return; }
