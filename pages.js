@@ -600,6 +600,8 @@
     lipo:["Exogenous and endogenous lipoprotein pathways", "cube"], hb3d:["T and R states and the O2 curve", "cube"], heartemb:["Heart tube, arches and fetal circulation", "heart"],
     thorax:["Thorax study guide", "book"], osce:["Practice OSCE stations with a talking patient and a checklist", "lab"]
   };
+  // Screenshots of each tool (img/tools/<view>-light.jpg and -dark.jpg) shown on its card
+  const SHOTS = new Set("limb3d leg3d plexus limbmov heart3d heartinj ribcage viva cap pvl fcurve starling lipo hb3d heartemb osce".split(" "));
   const KINDS = [["", "All"], ["3D", "3D models"], ["Sim", "Simulators"], ["Map", "Maps"], ["Ref", "References"], ["Lab", "Lab"]];
   let toolKind = "", toolQ = "";
   J.toolsPage = function(){
@@ -616,7 +618,7 @@
     groups.forEach(([g, cls, rows]) => {
       const ts = rows.map(r => ({g, cls, v:r[0], label:r[2], kind:r[3], full:r[4]})).filter(show); if (!ts.length) return; any = true;
       h += `<div class="jtsec"><i class="jtdot ${cls}"></i>${esc(g)}<span>${ts.length}</span></div><div class="jtgrid">` + ts.map(t => { const inf = TOOL_INFO[t.v] || ["", "cube"];
-        return `<button class="jtcard" data-jptool="${t.v}"><div class="jtthumb ${cls}">${ic(inf[1], 30)}<span class="jtkind">${esc(t.kind === "Sim" ? "Simulator" : t.kind)}</span></div>
+        return `<button class="jtcard" data-jptool="${t.v}"><div class="jtthumb ${cls} ${SHOTS.has(t.v) ? "img" : ""}">${SHOTS.has(t.v) ? `<img class="jtl" src="img/tools/${t.v}-light.jpg?v=1" alt="" loading="lazy"><img class="jtd" src="img/tools/${t.v}-dark.jpg?v=1" alt="" loading="lazy">` : ic(inf[1], 30)}<span class="jtkind">${esc(t.kind === "Sim" ? "Simulator" : t.kind)}</span></div>
           <div class="jtbody"><b>${esc(t.full || t.label)}</b><small>${esc(inf[0])}</small></div></button>`; }).join("") + `</div>`;
     });
     if (!any) h += `<div class="pempty big">No tools match.</div>`;
