@@ -101,16 +101,16 @@ async function startLocal(){
     busy=false;paintMic(true);};
   mr.start();listening=true;paintMic();}
 function stopMic(){if(rec&&!useLocal)try{rec.stop();}catch(e){}if(mr&&mr.state==="recording")try{mr.stop();}catch(e){}listening=false;paintMic(true);}
-function paintMic(keep){const b=$("mbtn");if(!b)return;b.classList.toggle("rec",listening);b.disabled=busy;b.textContent=busy?"…":listening?"■":"🎤";
+function paintMic(keep){const b=$("mbtn");if(!b)return;b.classList.toggle("rec",listening);b.disabled=busy;b.innerHTML=busy?"…":listening?"■":"<svg width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><rect x='9' y='3' width='6' height='11' rx='3'/><path d='M5 11a7 7 0 0 0 14 0M12 18v3'/></svg>";
   if(keep&&msg)return;$("mlab").textContent=msg||(listening?"Listening… tap ■ when you're done":"Tap and say your answer (or type it below)");}
 function sayQ(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=1;speechSynthesis.speak(u);}catch(e){}}
 function render(){if(mr&&mr.state==="recording"){mr.onstop=null;try{mr.stop();mr.stream.getTracks().forEach(t=>t.stop());}catch(e){}}if(rec)try{rec.abort();}catch(e){}listening=false;msg="";const q=V[S.i],R=S.res[q.n];
   const done=Object.keys(S.res).length,ok=Object.values(S.res).filter(r=>r.v==="ok").length;
   let h=`<div class="crumb">CRS Anatomy · Viva practice</div><h1>Thoracic Wall — Osteology</h1><p class="sub">Questions from your SGD sheet. Answer out loud like in the viva, then check against the model answer.</p>
   <div class="qnav">${V.map((x,j)=>{const r=S.res[x.n];return `<button class="${j===S.i?"cur":""} ${r?r.v:""}" data-j="${j}">${x.n}</button>`;}).join("")}</div>
-  <div class="card"><div class="top"><span class="qn">Question ${q.n}</span><span class="tag">${esc(q.t)}</span><button class="say" id="say">🔊 Read aloud</button></div>
+  <div class="card"><div class="top"><span class="qn">Question ${q.n}</span><span class="tag">${esc(q.t)}</span><button class="say" id="say"> Read aloud</button></div>
   <div class="q">${esc(q.q)}</div>`;
-  if(!R){h+=`<div class="mic"><button class="mbtn" id="mbtn" aria-label="Answer by voice">🎤</button><div class="mlab" id="mlab"></div></div>
+  if(!R){h+=`<div class="mic"><button class="mbtn" id="mbtn" aria-label="Answer by voice"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><div class="mlab" id="mlab"></div></div>
     <textarea class="ans" id="ans" placeholder="Your answer appears here as you speak — you can also type or fix it."></textarea>
     <div class="row"><button class="btn pri" id="sub" disabled>Check my answer</button><button class="btn" id="reveal">Just show the answer</button></div>`;}
   else{const g=R;h+=`<div class="res ${g.v}"><div class="v">${g.v==="ok"?"✓ Correct — all key points covered":g.v==="part"?`◐ Partly correct — ${g.n} of ${g.need} key points`:"✗ Not quite"}</div>

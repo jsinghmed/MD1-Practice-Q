@@ -1,0 +1,555 @@
+// =====================================================================
+// JJ QBank pages: Study Planner, Study Tools, JJ Method, What's New, Settings, Help, and the dashboard widgets.
+// The app runs in its own closure and hands us what we need through JJP.bind() (see index.html).
+// Planner state lives in S.plan and syncs with the rest of the account:
+//   S.plan = {since, hours, iv:[days], anki, pre, ramp, rest:"none"|"sat"|"sun", subj:{code:bool}, done:{taskId:1}, blocks:[{id,d,x,t,rep}], v:"week"|"day"|"month"}
+// Schedules live in schedule/*.js as window.JJ_SCHED[id] = {name, start, end, ev:[{d,t,c,x,sgd,f,k,m}]}.
+// =====================================================================
+(function(){
+  let A = null;
+  const $ = id => document.getElementById(id);
+  const esc = x => A ? A.esc(x) : String(x);
+  const J = window.JJP = { bind(a){ A = a; } };
+
+  // ---------- dates (local time) ----------
+  const pad = n => (n < 10 ? "0" : "") + n;
+  const iso = d => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+  const parse = s => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
+  const addD = (s, n) => { const d = parse(s); d.setDate(d.getDate() + n); return iso(d); };
+  const today = () => iso(new Date());
+  const diff = (a, b) => Math.round((parse(b) - parse(a)) / 864e5);
+  const DOW = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  const MONL = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  const nice = s => { const d = parse(s); return DOW[d.getDay()] + ", " + MON[d.getMonth()] + " " + d.getDate(); };
+  const longDate = s => { const d = parse(s); return MONL[d.getMonth()] + " " + d.getDate() + ", " + d.getFullYear(); };
+  const t12 = t => { if (!t) return ""; let [h, m] = t.split(":").map(Number); const ap = h >= 12 ? "PM" : "AM"; h = h % 12 || 12; return h + ":" + pad(m) + " " + ap; };
+  const monday = s => { const d = parse(s); const k = (d.getDay() + 6) % 7; d.setDate(d.getDate() - k); return iso(d); };
+  const mins = m => m >= 60 ? (Math.floor(m / 60) + " h" + (m % 60 ? " " + (m % 60) + " min" : "")) : m + " min";
+
+  // ---------- icons ----------
+  const IC = {
+    chev:'<path d="M9 6l6 6-6 6"/>', back:'<path d="M15 18l-6-6 6-6"/>', plus:'<path d="M12 5v14M5 12h14"/>', x:'<path d="M18 6L6 18M6 6l12 12"/>',
+    cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>', clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    star:'<path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/>', search:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>',
+    layers:'<path d="M12 2l9 5-9 5-9-5z"/><path d="M3 12l9 5 9-5M3 17l9 5 9-5"/>', spark:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"/>',
+    check:'<path d="M20 6L9 17l-5-5"/>', ext:'<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
+    book:'<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/>', cards:'<rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/>',
+    pen:'<path d="M4 20h4L19 9l-4-4L4 16v4z"/>', q:'<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h5"/>', draw:'<path d="M3 21c3-1 5-3 7-6l7-7a2 2 0 0 0-3-3l-7 7c-3 2-5 4-6 7z"/>',
+    globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>', trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
+    sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+    gamepad:'<rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 11v3M5.5 12.5h3M15.5 12h.01M18 13.5h.01"/>', screen:'<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>',
+    heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>', wave:'<path d="M2 12h4l2-6 4 12 3-9 2 3h5"/>', cube:'<path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 22V12M21 7l-9 5-9-5"/>',
+    map:'<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>', lab:'<path d="M9 3h6M10 3v6L5 19a1 1 0 0 0 1 2h12a1 1 0 0 0 1-2l-5-10V3"/>'
+  };
+  const ic = (k, s, cls) => `<svg ${cls ? `class="${cls}" ` : ""}width="${s || 18}" height="${s || 18}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k] || ""}</svg>`;
+  J.ic = ic;
+
+  // ---------- schedule ----------
+  const SCHEDS = () => window.JJ_SCHED || {};
+  let EV = null, EV_BY_D = null;
+  function events(){
+    if (EV) return EV;
+    EV = []; Object.values(SCHEDS()).forEach(s => (s.ev || []).forEach(e => EV.push(e)));
+    EV.sort((a, b) => (a.d + a.t).localeCompare(b.d + b.t));
+    EV_BY_D = {}; EV.forEach(e => (EV_BY_D[e.d] ??= []).push(e));
+    return EV;
+  }
+  const dayEv = d => (events(), EV_BY_D[d] || []);
+  const schedEnd = () => Object.values(SCHEDS()).map(s => s.end).sort().pop() || "";
+  const schedStart = () => Object.values(SCHEDS()).map(s => s.start).sort()[0] || "";
+  const exams = () => events().filter(e => e.k === "exam");
+  const BIG = /End Module Exam|NBME \d/i;
+  J.nextExams = (n, from) => { from = from || today(); return exams().filter(e => e.d >= from).slice(0, n || 99); };
+  J.nextExam = () => J.nextExams(1)[0] || null;
+  J.daysTo = d => diff(today(), d);
+
+  // Course codes on the schedule -> subject, color and the site section it maps to.
+  const SUBJ = {
+    P1:{n:"Physiology", k:"phys", sec:/physiology/i}, B1:{n:"Biochemistry", k:"bio", sec:/biochem/i}, A1:{n:"Anatomy", k:"anat", sec:/anatomy/i},
+    E1:{n:"Embryology", k:"emb", sec:/embryo/i}, H1:{n:"Histology", k:"his", sec:/histolog/i}, "H1 Lab":{n:"Histology lab", k:"his", sec:/histolog/i},
+    CB:{n:"Cell Biology", k:"cb", sec:/cell/i}, MG:{n:"Genetics", k:"gen", sec:/genetic/i, course:"gen"}, ETHICS:{n:"Ethics", k:"eth", course:"eth"},
+    PBMR1:{n:"PBMR", k:"pbmr", course:"pbmr"}, ICM1:{n:"ICM", k:"icm"}, "ICM1 Lab":{n:"ICM lab", k:"icm"}, TBL:{n:"TBL", k:"tbl"},
+    SDOH:{n:"SDOH", k:"oth"}, "Career Advising":{n:"Career advising", k:"oth"}, "NBME Orientation":{n:"NBME orientation", k:"oth"}
+  };
+  const SUBJ_PICK = [["phys","Physiology"],["bio","Biochemistry"],["anat","Anatomy"],["emb","Embryology"],["his","Histology"],["cb","Cell Biology"],["gen","Genetics"],["eth","Ethics"],["pbmr","PBMR"],["icm","ICM"],["tbl","TBL"]];
+  const subjOf = e => SUBJ[e.c] || {n:e.c || "Class", k:"oth"};
+  const label = e => { const s = subjOf(e); return (e.c && s.k !== "oth" ? s.n + ": " : "") + e.x + (e.sgd ? " (SGD)" : ""); };
+
+  // ---------- planner state ----------
+  const DEF = {type:"", cls:false, lec:true, usmle:true, hours:4, iv:[1,3,7,14], anki:true, pre:false, ramp:10, rest:"none", v:"week",
+    subj:{phys:1,bio:1,anat:1,emb:1,his:1,cb:1,gen:1,eth:1,pbmr:1,icm:0,tbl:0}, done:{}, blocks:[]};
+  function P(){
+    const S = A.S; S.plan ??= {};
+    for (const k in DEF) if (S.plan[k] === undefined) S.plan[k] = JSON.parse(JSON.stringify(DEF[k]));
+    for (const k in DEF.subj) if (S.plan.subj[k] === undefined) S.plan.subj[k] = DEF.subj[k];
+    if (!S.plan.since) S.plan.since = today();
+    return S.plan;
+  }
+  const studied = e => e.k === "class" && P().subj[subjOf(e).k];
+  const isRest = d => { const r = P().rest; const w = parse(d).getDay(); return (r === "sat" && w === 6) || (r === "sun" && w === 0); };
+
+  // Link a class to its lecture on the site, by subject and the words they share.
+  const STOP = new Set("introduction part with from into their that this these those review session overview system systems structure and".split(" "));
+  const words = s => String(s).toLowerCase().replace(/[^a-z0-9 ]+/g, " ").split(/\s+/).filter(w => w.length > 3 && !STOP.has(w)).map(w => w.replace(/(ies|es|s)$/, ""));
+  const matchCache = {};
+  function lectureFor(e){
+    const ck = e.d + e.t + e.x; if (ck in matchCache) return matchCache[ck];
+    const s = subjOf(e); let out = null;
+    const secs = A.sections().filter(x => s.course ? x.course === s.course : (x.course === e.m && s.sec && s.sec.test(x.name)));
+    if (secs.length) {
+      const sec = secs[0], ew = new Set(words(e.x));
+      let best = null, bs = 0;
+      A.chapters().filter(c => c.pfx === sec.prefix && /:x:Lecture \d/.test(c.key) && !c.sub && !/·.*·/.test(c.key.split(":x:")[1] || "")).forEach(c => {
+        const sc = words(c.name.replace(/^Lecture \d+ · /, "")).filter(w => ew.has(w)).length;
+        if (sc > bs) { bs = sc; best = c; }
+      });
+      out = best ? {key:best.key, name:best.name, sec:sec.name} : {key:sec.prefix + ":all", name:sec.all || sec.name, sec:sec.name, whole:true};
+    }
+    return (matchCache[ck] = out);
+  }
+
+  // AnKing / UWorld lists that belong to a lecture chapter key like "cpr:x:Lecture 15 · Blood Groups & Transfusion"
+  function akKey(chap){ const m = String(chap || "").match(/^(\w+):x:(.+)$/); return m ? m[1] + "|" + m[2] : null; }
+  function linkBtns(chap, opts){
+    if (!chap) return "";
+    const k = akKey(chap), L = k && A.links ? A.links(k) : {};
+    return `${opts && opts.q === false ? "" : `<button class="lnk sm" data-jpact='${esc(JSON.stringify({chap}))}'>Questions</button>`}${L.ak ? `<button class="lnk sm" data-anking="${esc(k)}">AnKing</button>` : ""}${L.uw ? `<button class="lnk sm" data-uworld="${esc(k)}">UWorld</button>` : ""}`;
+  }
+  function sectionFor(re, course){ const x = A.sections().find(s => (course ? s.course === course : true) && re.test(s.name)); return x ? x.prefix + ":all" : null; }
+
+  // ---------- tasks for a day ----------
+  // Each task: {id, type, title, sub, mins, act, steps?, ref?}
+  const RAMP_NOTE = e => /NBME/i.test(e.x) ? "NBME bank in timed blocks, then redo incorrect and marked"
+    : BIG.test(e.x) ? "NBME bank timed block, redo incorrect and marked, NBME study guide"
+    : /Lab Exam/i.test(e.x) ? "Spotter and viva questions, 3D atlas" : /OSCE/i.test(e.x) ? "Practice the stations and checklists"
+    : /Quiz/i.test(e.x) ? "Questions from the lectures it covers" : "Go back over the lectures and their questions";
+  const RAMP_ACT = e => BIG.test(e.x) ? {view:"guides", label:"NBME Dashboard"} : /Lab Exam/i.test(e.x) ? {view:"viva", label:"Anatomy Lab"} : /OSCE/i.test(e.x) ? {view:"osce", label:"OSCE Room"}
+    : /Genetic/i.test(e.x) ? (sectionFor(/genetic/i, "gen") ? {chap:sectionFor(/genetic/i, "gen"), label:"Genetics questions"} : null)
+    : /Ethic/i.test(e.x) ? {course:"eth", label:"Ethics questions"} : /PBMR/i.test(e.x) ? (sectionFor(/./, "pbmr") ? {chap:sectionFor(/./, "pbmr"), label:"PBMR questions"} : null)
+    : /Quiz/i.test(e.x) ? {view:"qbank", label:"QBank"} : null;
+  function moduleEnd(m){ const x = exams().find(e => e.m === m && BIG.test(e.x) && /End Module/i.test(e.x)); return x ? x.d : schedEnd(); }
+  const taskCache = {};
+  function tasksFor(d){
+    const p = P(), ck = d + "|" + JSON.stringify([p.iv, p.anki, p.pre, p.ramp, p.rest, p.subj, p.blocks]);
+    if (taskCache[ck]) return taskCache[ck];
+    const T = [], rest = isRest(d), lecs = dayEv(d).filter(studied), flex = p.type === "flex";
+    if (p.anki && !flex) T.push({id:d + "|anki", type:"anki", title:"Anki reviews, spread through the day", sub:"Your own cards and AnKing, in small chunks between classes", mins:45});
+    if (!rest && !flex) {
+      if (p.lec) lecs.forEach(e => {
+        const L = lectureFor(e), sgd = !!e.sgd;
+        T.push({id:d + "|L|" + e.t + "|" + e.c, type:"lec", title:label(e), sub:t12(e.t) + (L && !L.whole ? " · " + L.name : ""),
+          mins:sgd ? 30 : 75, act:L ? {chap:L.key} : null, ref:L,
+          steps:[["Go through the slides and make your own cards from memory", sgd ? 15 : 40], ["Easy and Hard questions on this lecture", sgd ? 10 : 20, L && !L.whole ? L.key : null], ["Turn misses into new cards", sgd ? 5 : 15]]});
+      });
+      const prev = dayEv(addD(d, -1)).filter(e => studied(e) && !e.sgd && ["phys","bio","anat","emb","his","cb","gen"].includes(subjOf(e).k));
+      if (prev.length && p.usmle) { const st = []; prev.forEach(e => { const L = lectureFor(e); const nm = L && !L.whole ? L.name.replace(/^Lecture \d+ · /, "") : e.x; if (!st.some(x => x[0].endsWith(nm))) st.push([subjOf(e).n + ": " + nm, 10, L && !L.whole ? L.key : null, 1]); });
+        T.push({id:d + "|usmle", type:"usmle", title:"USMLE-style questions on yesterday's lectures", sub:"UWorld IDs, AnKing cards and the Mehlman pages on each question", mins:Math.min(60, 15 * st.length), steps:st}); }
+      if (p.pre) { let n = addD(d, 1), k = 0; while (!dayEv(n).length && k++ < 4) n = addD(n, 1);
+        const nx = dayEv(n).filter(e => studied(e) && !e.sgd);
+        if (nx.length) T.push({id:d + "|pre", type:"pre", title:"Skim the slides for " + DOW[parse(n).getDay()] + "'s lectures", sub:nx.map(e => subjOf(e).n).filter((v, i, a) => a.indexOf(v) === i).join(", "), mins:20}); }
+    }
+    // spaced reviews: a lecture comes back after each interval (moved past a rest day)
+    // Spaced reviews, one task per earlier class day and interval, with each lecture as a step.
+    // A review that would land on a rest day moves to the day after.
+    const reviewSrc = [];
+    p.iv.forEach(n => { reviewSrc.push([addD(d, -n), n]); if (isRest(addD(d, -1))) reviewSrc.push([addD(d, -n - 1), n]); });
+    if (!rest && !flex) reviewSrc.forEach(([sd, n]) => {
+      const L = []; dayEv(sd).filter(e => studied(e) && !e.sgd && !["icm","tbl","oth"].includes(subjOf(e).k) && d <= moduleEnd(e.m)).forEach(e => {
+        const l = lectureFor(e), nm = l && !l.whole ? l.name.replace(/^Lecture \d+ · /, "") : e.x, key = l ? l.key : e.x;
+        if (!L.some(x => x.key === key)) L.push({key, nm, chap:l ? l.key : null, subj:subjOf(e).n});
+      });
+      if (!L.length) return;
+      T.push({id:d + "|R|" + sd, type:"rev", title:"Review " + DOW[parse(sd).getDay()] + "'s lectures · Day " + n, sub:L.map(x => x.nm).join(", "), mins:Math.min(60, 12 * L.length),
+        act:L[0].chap ? {chap:L[0].chap} : null, steps:L.map(x => [x.subj + ": " + x.nm + " · redo incorrect, then Hard", 12, x.chap])});
+    });
+    // exam ramp-up
+    if (!flex) exams().forEach(e => {
+      const left = diff(d, e.d); if (left < 1) return;
+      const span = BIG.test(e.x) ? p.ramp : Math.min(3, p.ramp);
+      if (left > span || rest && !BIG.test(e.x)) return;
+      T.push({id:d + "|X|" + e.d + "|" + e.x, type:"ramp", title:"Prep: " + e.x, sub:(left === 1 ? "Tomorrow" : "In " + left + " days") + " · " + RAMP_NOTE(e), mins:BIG.test(e.x) ? 120 : 45, act:RAMP_ACT(e)});
+    });
+    // your own blocks
+    p.blocks.forEach(b => { if (b.d === d || (b.rep && b.d <= d && parse(b.d).getDay() === parse(d).getDay()))
+      T.push({id:"B|" + b.id + "|" + d, type:"me", title:b.x, sub:b.t ? t12(b.t) : (b.rep ? "Every " + DOW[parse(b.d).getDay()] : "Your block"), mins:b.m || 0, mine:b.id}); });
+    return (taskCache[ck] = T);
+  }
+  const isDone = t => t.steps ? t.steps.every((_, i) => P().done[t.id + ":" + i]) : !!P().done[t.id];
+  const stepsDone = t => t.steps ? t.steps.filter((_, i) => P().done[t.id + ":" + i]).length : 0;
+  J.tasksFor = tasksFor;
+
+  // ---------- rendering pieces ----------
+  const TY = {anki:["Anki","t-anki"], lec:["Lecture","t-lec"], usmle:["USMLE Qs","t-usmle"], rev:["Review","t-rev"], ramp:["Exam prep","t-ramp"], pre:["Pre-read","t-pre"], me:["My block","t-me"]};
+  function taskRow(t, opts){
+    opts = opts || {};
+    const done = isDone(t), ty = TY[t.type];
+    const act = t.act ? `<button class="pbtn" data-jpact='${esc(JSON.stringify(t.act))}'>${t.act.label || (t.act.chap ? (t.type === "rev" ? "Start review" : "Questions") : "Open")}</button>` : "";
+    let steps = "";
+    if (t.steps && opts.steps !== false) steps = `<div class="psteps">` + t.steps.map((s, i) => { const on = !!P().done[t.id + ":" + i];
+      return `<div class="pstepw"><button class="pstep ${on ? "on" : ""}" data-jpstep="${esc(t.id)}" data-i="${i}"><span class="pchk sm">${on ? ic("check", 11) : ""}</span>${esc(s[0])}</button><span class="plinks">${s[2] ? linkBtns(s[2], {q:true}) : ""}</span></div>`; }).join("") + `</div>`;
+    return `<div class="ptask ${done ? "done" : ""} ${t.type}">
+      <button class="pchk" data-jpdone="${esc(t.id)}" aria-label="${done ? "Mark not done" : "Mark done"}">${done ? ic("check", 13) : ""}</button>
+      <div class="ptt"><b>${esc(t.title)}</b><small>${esc(t.sub || "")}${t.steps && opts.steps === false ? ` · ${stepsDone(t)}/${t.steps.length} steps` : ""}</small>${steps}</div>
+      <span class="ptype ${ty[1]}">${ty[0]}</span>${t.mins ? `<span class="pmins">${mins(t.mins)}</span>` : `<span class="pmins"></span>`}
+      ${opts.noAct ? "" : act}${t.type === "lec" && t.act && t.act.chap && opts.steps !== false ? `<span class="plinks">${linkBtns(t.act.chap, {q:false})}</span>` : ""}${t.mine && !opts.noDel ? `<button class="pdel" data-jpdel="${esc(t.mine)}" title="Delete this block">${ic("trash", 15)}</button>` : ""}</div>`;
+  }
+  const evBlock = (e, lt) => e.k === "exam" ? `<div class="pev exam"><b>${esc(e.x)}</b><small>${t12(e.t)}</small></div>`
+    : e.k === "review" ? `<div class="pev rv"><b>${esc(e.x)}</b></div>` : e.k === "remedial" ? ""
+    : `<${lt ? `button data-jpday="${e.d}"` : "div"} class="pev ${studied(e) ? "" : "dim"} s-${subjOf(e).k} ${lt && isDone(lt) ? "done" : ""}"><b>${esc(label(e))}</b><small>${t12(e.t)}${lt ? ` · ${stepsDone(lt)}/${lt.steps.length}` : ""}</small></${lt ? "button" : "div"}>`;
+
+  // ---------- planner page ----------
+  let cur = null;   // date the planner is looking at
+  let pick = "";
+  function chooser(){
+    const p = P(), td = today(), end = schedEnd(); let m = 0;
+    const save = p.type; p.type = "jj"; for (const k in taskCache) delete taskCache[k];
+    for (let d = td; d <= end; d = addD(d, 1)) m += tasksFor(d).reduce((a, t) => a + (t.mins || 0), 0);
+    p.type = save; for (const k in taskCache) delete taskCache[k];
+    const inc = [["lec","Lecture work: slides, your own cards, Easy + Hard questions"],["iv","Spaced review of every lecture"],["anki","Daily Anki"],["usmle","USMLE-style questions"],["ramp","Exam ramp-up"]];
+    const on = k => k === "iv" ? p.iv.length > 0 : k === "ramp" ? true : !!p[k];
+    A.showPage(`<div class="page jpage jp-plan">${ptabs()}<div class="jp-choose"><h2 class="chh">Choose Your Plan Type</h2>
+      <div class="chgrid">
+        <button class="card chcard ${pick === "jj" ? "on" : ""}" data-jppick="jj"><div class="chtop"><span class="chrad"></span><h3>JJ Method</h3>${end && end >= td ? `<div class="chhrs"><b>${Math.round(m / 60)} hrs</b><small>Needed to complete</small></div>` : ""}</div>
+          <p>Best for keeping up with class. Your plan is built from the class schedule: every lecture gets its JJ Method steps on the day you have it, comes back for spaced review, and every exam gets a ramp-up. Add your own blocks as needed.</p>
+          <div class="chinc">This plan includes</div>${inc.map(([k, l]) => `<span class="chck ${on(k) ? "on" : ""}" ${k === "ramp" ? "" : `data-jpinc="${k}"`}>${on(k) ? ic("check", 12) : ""}</span><span class="chl">${l}</span>`).map(x => `<div class="chrow">${x}</div>`).join("")}</button>
+        <button class="card chcard ${pick === "flex" ? "on" : ""}" data-jppick="flex"><div class="chtop"><span class="chrad"></span><h3>Max Flex</h3></div>
+          <p>Best for those who want full control. Starts with a blank calendar showing only your exams, and lets you add your own study blocks to build your own plan. Turn on Show classes any time.</p></button>
+      </div>
+      <div class="chgo"><button class="pbtn pri big" data-jpstart ${pick ? "" : "disabled"}>Get Started</button><div><button class="lnk" data-jpptab="method">How does the JJ Method work?</button></div></div></div></div>`);
+  }
+  let ptab = "plan";
+  const ptabs = () => `<div class="ptabs"><button class="${ptab === "plan" ? "on" : ""}" data-jpptab="plan">${ic("cal", 16)}My Plan</button><button class="${ptab === "method" ? "on" : ""}" data-jpptab="method">${ic("star", 16)}The JJ Method</button></div>`;
+  J.page = function(tab){
+    if (tab) ptab = tab;
+    const p = P(); cur = cur || today();
+    if (ptab === "method") { A.showPage(`<div class="page jpage jp-plan">${ptabs()}${methodHTML()}</div>`); return; }
+    if (!p.type) { chooser(); return; }
+    const v = p.v || "week", end = schedEnd();
+    let body = "";
+    if (v === "day") body = dayView(cur); else if (v === "month") body = monthView(cur); else body = weekView(cur);
+    const title = v === "day" ? nice(cur) : v === "month" ? MONL[parse(cur).getMonth()] + " " + parse(cur).getFullYear()
+      : (() => { const m = monday(cur), e = addD(m, 6); return MON[parse(m).getMonth()] + " " + parse(m).getDate() + " – " + MON[parse(e).getMonth()] + " " + parse(e).getDate(); })();
+    const after = cur > end && end ? `<div class="pnote">${ic("cal", 16)}<span>Your class schedule ends on ${nice(end)}. The next semester's schedule will be added here once it's released; until then the planner keeps your own blocks and Anki.</span></div>` : "";
+    A.showPage(`<div class="page jpage jp-plan">${ptabs()}
+      <div class="phead"><div><h2>Study Planner</h2><p class="sub">Built from the class schedule and the JJ Method. Tick things off as you go.</p></div>
+        <div class="pnav"><button class="pbtn ${p.cls ? "on" : ""}" data-jptog="cls" aria-pressed="${!!p.cls}">${ic("cal", 15)}${p.cls ? "Hide classes" : "Show classes"}</button><div class="seg">${["day","week","month"].map(k => `<button class="${v === k ? "on" : ""}" data-jpv="${k}">${k[0].toUpperCase() + k.slice(1)}</button>`).join("")}</div>
+          <button class="ibtn" data-jpgo="-1" title="Previous">${ic("back", 16)}</button><button class="pbtn" data-jpgo="0">Today</button><button class="ibtn" data-jpgo="1" title="Next">${ic("chev", 16)}</button><b class="ptitle">${title}</b></div></div>
+      ${after}
+      <div class="pgrid ${v === "day" ? "" : "wide"}"><div class="pmain">${body}</div><div class="pside">${sidePanel()}</div></div></div>`);
+  };
+  function load(d){ const T = tasksFor(d); return {T, m:T.reduce((a, t) => a + (t.mins || 0), 0), dn:T.filter(isDone).length}; }
+  function weekView(d){
+    const m = monday(d), td = today();
+    return `<div class="pweek">` + [0,1,2,3,4,5,6].map(i => {
+      const day = addD(m, i), L = load(day), over = L.m > P().hours * 60 + 60;
+      return `<div class="pday ${day === td ? "today" : ""} ${isRest(day) ? "rest" : ""}"><button class="pdh" data-jpday="${day}"><span>${DOW[parse(day).getDay()]}</span><b>${parse(day).getDate()}</b></button>
+        <div class="pevs">${dayEv(day).filter(e => P().cls || e.k === "exam").map(e => { const lt = L.T.find(t => t.type === "lec" && t.id === day + "|L|" + e.t + "|" + e.c); return evBlock(e, lt); }).join("")}</div>
+        <div class="pwt">${L.T.filter(t => t.type !== "lec" || !P().cls).map(t => `<button class="pwtask ${t.type} ${isDone(t) ? "done" : ""}" data-jpday="${day}" title="${esc(t.title + (t.sub ? " · " + t.sub : ""))}">${esc(t.type === "rev" ? "Review " + (t.steps.length) + " · " + t.title.split(" · ").pop() : t.type === "anki" ? "Anki" : t.type === "usmle" ? "USMLE Qs" : t.type === "lec" ? t.title + " · " + stepsDone(t) + "/" + t.steps.length : t.title.replace(/^Prep: /, "Prep · "))}</button>`).join("")}</div>
+        <div class="pdf ${over ? "over" : ""}">${L.T.length ? `${L.dn}/${L.T.length} done · ${mins(L.m)}` : (isRest(day) ? "Rest day" : "")}</div>
+        <button class="padd" data-jpadd="${day}">${ic("plus", 13)} Add</button></div>`;
+    }).join("") + `</div><div class="plegend"><span><i class="t-lec"></i>Lecture work</span><span><i class="t-rev"></i>Spaced review</span><span><i class="t-anki"></i>Anki</span><span><i class="t-usmle"></i>USMLE Qs</span><span><i class="t-ramp"></i>Exam prep</span><span><i class="t-me"></i>Your blocks</span></div>`;
+  }
+  function dayView(d){
+    const L = load(d), ev = dayEv(d).filter(e => P().cls || e.k === "exam"), goal = P().hours * 60;
+    return `<div class="card pcard"><div class="pdhead"><div><h3>${nice(d)}${d === today() ? ` <span class="ptag">Today</span>` : ""}</h3>
+        <small>${L.T.length ? `${L.dn} of ${L.T.length} done · ${mins(L.m)} planned` : "Nothing planned"}${L.m > goal + 60 ? ` · <em class="warn">over your ${P().hours} h goal</em>` : ""}</small></div>
+        <button class="pbtn" data-jpadd="${d}">${ic("plus", 14)} Add a block</button></div>
+      ${ev.length ? `<div class="pclasses"><div class="plbl">${P().cls ? "Classes" : "Exams"}</div>${ev.map(evBlock).join("")}</div>` : ""}
+      <div class="plbl">Your plan</div>${L.T.length ? L.T.map(t => taskRow(t)).join("") : `<div class="pempty">No tasks today.</div>`}</div>`;
+  }
+  function monthView(d){
+    const first = parse(d); first.setDate(1); const start = monday(iso(first)), mo = first.getMonth(), td = today();
+    let h = `<div class="pmonth">` + ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map(x => `<div class="pmh">${x}</div>`).join("");
+    for (let i = 0; i < 42; i++) {
+      const day = addD(start, i), dt = parse(day); if (i >= 35 && dt.getMonth() !== mo) break;
+      const ex = dayEv(day).filter(e => e.k === "exam"), L = load(day), lc = dayEv(day).filter(studied).length;
+      h += `<button class="pmd ${dt.getMonth() !== mo ? "out" : ""} ${day === td ? "today" : ""}" data-jpday="${day}"><span class="pmn">${dt.getDate()}</span>
+        ${ex.map(e => `<span class="pmx">${esc(e.x)}</span>`).join("")}${lc && P().cls ? `<span class="pml">${lc} lecture${lc > 1 ? "s" : ""}</span>` : ""}
+        ${L.T.length ? `<span class="pmb"><i style="width:${Math.round(L.dn * 100 / L.T.length)}%"></i></span>` : ""}</button>`;
+    }
+    return h + `</div>`;
+  }
+  function sidePanel(){
+    const p = P(), ex = J.nextExams(5);
+    const seg = (key, opts) => `<div class="seg sm">${opts.map(([v, l]) => `<button class="${String(p[key]) === String(v) ? "on" : ""}" data-jpset="${key}" data-val="${v}">${l}</button>`).join("")}</div>`;
+    return `<div class="card pcard"><h3>Coming up</h3>${ex.length ? ex.map(e => { const n = diff(today(), e.d);
+        return `<div class="pexam ${n <= 4 ? "soon" : ""}"><div class="pexn"><b>${n}</b><small>${n === 1 ? "DAY" : "DAYS"}</small></div><div><b>${esc(e.x)}</b><small>${nice(e.d)} · ${t12(e.t)}</small></div></div>`; }).join("") : `<div class="pempty">No exams left on this schedule.</div>`}</div>
+      <div class="card pcard"><h3>Make it yours</h3>
+        <div class="pset"><div>Plan type<small>${p.type === "flex" ? "Max Flex: your own blocks only" : "JJ Method: built from the class schedule"}</small></div><button class="pbtn" data-jpchange>Change</button></div>
+        <div class="pset"><div>Study hours per day<small>Days over this are flagged</small></div><div class="pstep2"><button class="ibtn" data-jphours="-1">−</button><b>${p.hours}</b><button class="ibtn" data-jphours="1">+</button></div></div>
+        <div class="pset"><div>Review spacing<small>Days after a lecture it comes back</small></div>${seg("iv", [["1,3,7,14", "1·3·7·14"], ["1,3,7", "1·3·7"], ["2,7,21", "2·7·21"], ["", "Off"]])}</div>
+        ${p.type === "flex" ? "" : `<div class="pset"><div>Lecture work<small>Slides, your own cards, Easy + Hard questions</small></div><button class="tog ${p.lec ? "on" : ""}" data-jptog="lec" aria-pressed="${p.lec}"></button></div>
+        <div class="pset"><div>USMLE-style questions<small>The day after each lecture</small></div><button class="tog ${p.usmle ? "on" : ""}" data-jptog="usmle" aria-pressed="${p.usmle}"></button></div>`}
+        <div class="pset"><div>Daily Anki block</div><button class="tog ${p.anki ? "on" : ""}" data-jptog="anki" aria-pressed="${p.anki}"></button></div>
+        <div class="pset"><div>Skim slides the night before<small>Adds a pre-read for the next day's lectures</small></div><button class="tog ${p.pre ? "on" : ""}" data-jptog="pre" aria-pressed="${p.pre}"></button></div>
+        <div class="pset"><div>Exam ramp-up<small>Days of prep before a module exam or NBME</small></div>${seg("ramp", [[7, "7d"], [10, "10d"], [14, "14d"]])}</div>
+        <div class="pset"><div>Rest day<small>Only Anki and your own blocks</small></div>${seg("rest", [["none", "None"], ["sat", "Sat"], ["sun", "Sun"]])}</div>
+        <div class="pset col"><div>Subjects in your plan</div><div class="psubj">${SUBJ_PICK.map(([k, n]) => `<button class="pchip ${p.subj[k] ? "on" : ""}" data-jpsubj="${k}">${n}</button>`).join("")}</div></div>
+        <button class="lnk" data-jpreset>Reset to the JJ Method defaults</button></div>`;
+  }
+
+  // ---------- add-a-block dialog ----------
+  function addDialog(d){
+    const w = document.createElement("div"); w.className = "pmodal"; w.innerHTML = `<div class="pmbox" role="dialog" aria-modal="true" aria-label="Add a block">
+      <h3>Add a block</h3><p class="sub">Your own study time, a group session, the gym, anything you want on the plan.</p>
+      <label>What<input id="jpbX" maxlength="80" placeholder="e.g. Group study, Sketchy, Gym"></label>
+      <div class="prow2"><label>Date<input id="jpbD" type="date" value="${d}"></label><label>Time (optional)<input id="jpbT" type="time"></label><label>Minutes<input id="jpbM" type="number" min="0" step="5" value="60"></label></div>
+      <label class="pchkl"><input type="checkbox" id="jpbR"> Repeat every week</label>
+      <div class="pmfoot"><button class="pbtn" data-jpcancel>Cancel</button><button class="pbtn pri" data-jpsave>Add to plan</button></div></div>`;
+    document.body.appendChild(w); setTimeout(() => $("jpbX").focus(), 30);
+    w.addEventListener("click", ev => {
+      if (ev.target === w || ev.target.closest("[data-jpcancel]")) { w.remove(); return; }
+      if (ev.target.closest("[data-jpsave]")) {
+        const x = $("jpbX").value.trim(), dd = $("jpbD").value; if (!x || !dd) { $("jpbX").focus(); return; }
+        P().blocks.push({id:Date.now().toString(36), d:dd, x, t:$("jpbT").value || "", m:Math.max(0, parseInt($("jpbM").value) || 0), rep:$("jpbR").checked ? 1 : 0});
+        flush(); w.remove(); A.toast("Added to your plan");
+      }
+    });
+    w.addEventListener("keydown", ev => { if (ev.key === "Escape") w.remove(); if (ev.key === "Enter" && ev.target.tagName === "INPUT") w.querySelector("[data-jpsave]").click(); });
+  }
+  function flush(){ for (const k in taskCache) delete taskCache[k]; A.save(); A.rerender(); }
+
+  // ---------- clicks ----------
+  document.addEventListener("click", ev => {
+    if (!A) return;
+    const t = ev.target.closest("[data-jpptab],[data-jppick],[data-jpstart],[data-jpchange],[data-jpinc],[data-jpdone],[data-jpstep],[data-jpact],[data-jpv],[data-jpgo],[data-jpday],[data-jpadd],[data-jpset],[data-jptog],[data-jphours],[data-jpsubj],[data-jpdel],[data-jpreset],[data-jptab],[data-jpview],[data-jptool],[data-jpkind]");
+    if (!t) return;
+    const p = P(), ds = t.dataset;
+    if (ds.jpptab) { ptab = ds.jpptab; if (A.view !== "planner") A.setView("planner"); else J.page(); window.scrollTo(0, 0); return; }
+    if (ds.jpinc) { ev.stopPropagation(); const k = ds.jpinc; if (k === "iv") p.iv = p.iv.length ? [] : [1,3,7,14]; else p[k] = !p[k]; pick = "jj"; for (const x in taskCache) delete taskCache[x]; A.save(); chooser(); return; }
+    if (ds.jppick) { pick = ds.jppick; chooser(); return; }
+    if (ds.jpstart !== undefined) { if (!pick) return; p.type = pick; p.since = today(); flush(); A.toast(pick === "flex" ? "Max Flex plan ready. Add your first block." : "Your JJ Method plan is ready"); return; }
+    if (ds.jpchange !== undefined) { pick = p.type; p.type = ""; A.save(); J.page(); return; }
+    if (ds.jpdone !== undefined) { const id = ds.jpdone, task = findTask(id);
+      if (task && task.steps) { const all = isDone(task); task.steps.forEach((_, i) => { if (all) delete p.done[id + ":" + i]; else p.done[id + ":" + i] = 1; }); }
+      else if (p.done[id]) delete p.done[id]; else p.done[id] = 1;
+      A.save(); A.rerender(); return; }
+    if (ds.jpstep !== undefined) { const k = ds.jpstep + ":" + ds.i; if (p.done[k]) delete p.done[k]; else p.done[k] = 1; A.save(); A.rerender(); return; }
+    if (ds.jpact !== undefined) { let a = null; try { a = JSON.parse(ds.jpact); } catch(e) {} if (!a) return;
+      if (a.chap) A.openChapter(a.chap, 0); else if (a.course) A.setCourse(a.course); else if (a.view) A.setView(a.view); return; }
+    if (ds.jpview !== undefined) { A.setView(ds.jpview); return; }
+    if (ds.jptool !== undefined) { A.setView(ds.jptool); return; }
+    if (ds.jpv) { p.v = ds.jpv; A.save(); J.page(); return; }
+    if (ds.jpgo !== undefined) { const n = +ds.jpgo, v = p.v || "week";
+      if (!n) cur = today(); else if (v === "day") cur = addD(cur, n); else if (v === "week") cur = addD(cur, 7 * n);
+      else { const d = parse(cur); d.setDate(1); d.setMonth(d.getMonth() + n); cur = iso(d); }
+      J.page(); return; }
+    if (ds.jpday) { if (A.view !== "planner") { cur = ds.jpday; p.v = "day"; A.setView("planner"); return; } cur = ds.jpday; p.v = "day"; A.save(); J.page(); return; }
+    if (ds.jpadd) { addDialog(ds.jpadd); return; }
+    if (ds.jpset) { let v = ds.val; if (ds.jpset === "iv") v = v ? v.split(",").map(Number) : []; else if (ds.jpset === "ramp") v = +v; p[ds.jpset] = v; flush(); return; }
+    if (ds.jptog) { p[ds.jptog] = !p[ds.jptog]; flush(); return; }
+    if (ds.jphours) { p.hours = Math.max(1, Math.min(14, p.hours + +ds.jphours)); flush(); return; }
+    if (ds.jpsubj) { p.subj[ds.jpsubj] = p.subj[ds.jpsubj] ? 0 : 1; flush(); return; }
+    if (ds.jpdel) { p.blocks = p.blocks.filter(b => b.id !== ds.jpdel); flush(); return; }
+    if (ds.jpreset !== undefined) { ["hours","iv","anki","pre","ramp","rest","subj"].forEach(k => p[k] = JSON.parse(JSON.stringify(DEF[k]))); flush(); A.toast("Planner reset to the JJ Method defaults"); return; }
+    if (ds.jptab) { dashTab = ds.jptab; A.rerender(); return; }
+    if (ds.jpkind !== undefined) { toolKind = ds.jpkind; J.toolsPage(); return; }
+  });
+  function findTask(id){ const d = id.startsWith("B|") ? id.split("|")[2] : id.split("|")[0]; return tasksFor(d).find(t => t.id === id); }
+
+  // ---------- dashboard widgets ----------
+  let dashTab = "up";
+  function overdue(){
+    const out = [], td = today(), since = P().since;
+    for (let i = 1; i <= 7; i++) { const d = addD(td, -i); if (d < since) break; tasksFor(d).forEach(t => { if (!isDone(t) && t.type !== "anki" && t.type !== "pre") out.push(Object.assign({}, t, {sub:nice(d) + " · " + t.sub})); }); }
+    return out;
+  }
+  J.dashPlanner = function(){
+    if (!P().type) return `<div class="card dcard dplan"><div class="dch"><h3>Study Planner</h3></div><div class="pempty">Set up your plan once and it fills in every day from the class schedule.</div><button class="pbtn pri" data-jpview="planner">Choose your plan</button></div>`;
+    const td = today(), T = tasksFor(td), O = overdue(), list = dashTab === "over" ? O : T;
+    return `<div class="card dcard dplan"><div class="dch"><h3>Study Planner</h3><span class="dmeta">Today, ${longDate(td)} · <button class="lnk" data-jpview="planner">View plan</button></span></div>
+      <div class="dtabs"><button class="${dashTab === "up" ? "on" : ""}" data-jptab="up">Today</button><button class="${dashTab === "over" ? "on" : ""}" data-jptab="over">Overdue${O.length ? `<span class="dcnt">${O.length}</span>` : ""}</button></div>
+      ${list.length ? list.slice(0, 8).map(t => taskRow(t, {steps:false, noDel:true})).join("") + (list.length > 8 ? `<button class="lnk dmore" data-jpview="planner">${list.length - 8} more in the planner</button>` : "")
+        : `<div class="pempty">${dashTab === "over" ? "Nothing overdue. Nice." : "Nothing planned today."}</div>`}</div>`;
+  };
+  J.dashProgress = function(){
+    if (!P().type) return "";
+    const td = today(), p = P(); let n = 0, dn = 0;
+    for (let d = p.since; d <= td; d = addD(d, 1)) { const T = tasksFor(d); n += T.length; dn += T.filter(isDone).length; if (diff(p.since, d) > 400) break; }
+    const pct = n ? Math.round(dn * 100 / n) : 0, C = 2 * Math.PI * 70, ex = J.nextExams(9).find(e => BIG.test(e.x));
+    return `<div class="card dcard"><h3>Plan Progress</h3><div class="dmeta">${dn} of ${n} tasks done since you started${ex ? ` · ${diff(td, ex.d)} days to ${esc(ex.x.replace(/ End Module Exam/, " exam"))}` : ""}</div>
+      <div class="dring"><svg width="168" height="168" viewBox="0 0 168 168"><circle cx="84" cy="84" r="70" fill="none" class="rbg" stroke-width="14"/><circle cx="84" cy="84" r="70" fill="none" class="rfg" stroke-width="14" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C * (1 - pct / 100)).toFixed(1)}" transform="rotate(-90 84 84)"/></svg><div><b>${pct}%</b><small>of planned tasks</small></div></div></div>`;
+  };
+  J.dashExams = function(){
+    const ex = J.nextExams(4);
+    return `<div class="card dcard"><div class="dch"><h3>Upcoming Exams</h3></div>${ex.length ? ex.map(e => { const n = diff(today(), e.d);
+      return `<div class="pexam ${n <= 4 ? "soon" : ""}"><div class="pexn"><b>${n}</b><small>${n === 1 ? "DAY" : "DAYS"}</small></div><div><b>${esc(e.x)}</b><small>${nice(e.d)} · ${t12(e.t)}</small></div></div>`; }).join("")
+      : `<div class="pempty">No exams on the schedule yet.</div>`}</div>`;
+  };
+
+  // ---------- Study Tools page ----------
+  const TOOL_INFO = {
+    limb3d:["Muscles, nerves and vessels of the arm", "arm"], leg3d:["Muscles, nerves and vessels of the leg", "leg"], plexus:["Roots, trunks, divisions, cords and branches", "map"],
+    limbmov:["Every movement with its muscles, nerves and roots", "map"], heart3d:["Chambers, valves, vessels and surface anatomy", "heart"], heartinj:["Stab wounds and the structures they hit", "heart"],
+    ribcage:["Ribs, sternum and thoracic vertebrae", "cube"], viva:["Practice the spotter and the viva", "lab"], cap:["Phases, channels and drugs, animated", "wave"],
+    pvl:["Wiggers diagram and pressure-volume loop, live", "wave"], fcurve:["Cardiac and vascular function curves", "wave"], starling:["Capillary fluid exchange and edema", "wave"],
+    lipo:["Exogenous and endogenous lipoprotein pathways", "cube"], hb3d:["T and R states and the O2 curve", "cube"], heartemb:["Heart tube, arches and fetal circulation", "heart"],
+    thorax:["Thorax study guide", "book"], osce:["Practice OSCE stations with a talking patient and a checklist", "lab"]
+  };
+  const KINDS = [["", "All"], ["3D", "3D models"], ["Sim", "Simulators"], ["Map", "Maps"], ["Ref", "References"], ["Lab", "Lab"]];
+  let toolKind = "", toolQ = "";
+  J.toolsPage = function(){
+    const groups = A.toolGroups(), nm = esc(A.course().name);
+    const all = groups.flatMap(([g, cls, rows]) => rows.map(r => ({g, cls, v:r[0], label:r[2], kind:r[3], full:r[4]})));
+    const kinds = KINDS.filter(([k]) => !k || all.some(t => t.kind === k));
+    const ql = toolQ.toLowerCase();
+    const show = t => (!toolKind || t.kind === toolKind) && (!ql || (t.label + " " + t.full + " " + t.g + " " + ((TOOL_INFO[t.v] || [])[0] || "")).toLowerCase().includes(ql));
+    let h = `<div class="page jpage jp-tools"><div class="phead"><div><h2>Study Tools</h2><p class="sub">Every 3D model, simulator and reference for ${nm}</p></div></div>`;
+    if (!all.length) { A.showPage(h + `<div class="card pcard pempty big">No study tools for ${nm} yet. They're added as the module's lectures come in.</div></div>`); return; }
+    h += `<div class="jttbar"><label class="jtsearch">${ic("search", 16)}<input id="jpToolQ" type="search" placeholder="Search tools" value="${esc(toolQ)}"></label>
+      <div class="jtchips">${kinds.map(([k, l]) => `<button class="pchip ${toolKind === k ? "on" : ""}" data-jpkind="${k}">${l}</button>`).join("")}</div></div>`;
+    let any = false;
+    groups.forEach(([g, cls, rows]) => {
+      const ts = rows.map(r => ({g, cls, v:r[0], label:r[2], kind:r[3], full:r[4]})).filter(show); if (!ts.length) return; any = true;
+      h += `<div class="jtsec"><i class="jtdot ${cls}"></i>${esc(g)}<span>${ts.length}</span></div><div class="jtgrid">` + ts.map(t => { const inf = TOOL_INFO[t.v] || ["", "cube"];
+        return `<button class="jtcard" data-jptool="${t.v}"><div class="jtthumb ${cls}">${ic(inf[1], 30)}<span class="jtkind">${esc(t.kind === "Sim" ? "Simulator" : t.kind)}</span></div>
+          <div class="jtbody"><b>${esc(t.full || t.label)}</b><small>${esc(inf[0])}</small></div></button>`; }).join("") + `</div>`;
+    });
+    if (!any) h += `<div class="pempty big">No tools match.</div>`;
+    A.showPage(h + `</div>`);
+    const inp = $("jpToolQ"); if (inp) { inp.oninput = () => { toolQ = inp.value; const pos = inp.selectionStart; J.toolsPage(); const i2 = $("jpToolQ"); i2.focus(); i2.setSelectionRange(pos, pos); }; }
+  };
+  IC.arm = '<path d="M7 21l2-7 4-3 3-6 2 1-2 7-4 4-1 4"/>'; IC.leg = '<path d="M10 3l1 8-2 6 1 4h4l-1-4 1-6-1-8"/>';
+
+  // ---------- JJ Method page ----------
+  function methodHTML(){
+    const STEPS = [
+      ["Star it in class", "During lecture", ["Take your own notes", "<b>Star</b> anything the professor makes a big deal of, repeats or calls high yield", "Starred points are likely exam material"], "c1"],
+      ["Go through the slides", "Same day, at home", ["Go through the lecture slides start to finish", "Slow down on everything you starred", "This is the full pass, so don't skip anything yet"], "c2"],
+      ["Make your own Anki cards", "While you go through the slides", ["Write each card <b>from memory</b>, without looking at the slides", "If you can't type it out, you don't know it yet", "Stuck or confused? Ask AI to help you word it"], "c3"],
+      ["Test it: Easy and Hard", "After your cards", ["Do the lecture's <b>JJ QBank questions</b>, Easy and Hard", "Read every explanation and slide figure, even when you're right", "Do the <b>related questions</b> on anything you miss"], "c4"],
+      ["Turn misses into cards", "Right after the questions", ["Make a card for every question you got wrong", "Add cards for anything that clicked and will help later", "Use <b>Make a card</b> on the question page"], "c5"],
+      ["Add USMLE-style questions", "Same topic, same week", ["Use the lecture's <b>Mehlman</b> pages and <b>UWorld</b> IDs", "Unsuspend the lecture's <b>AnKing</b> cards", "Board-style questions show how it really gets tested"], "c6"]];
+    return `<div class="jp-method">
+      <div class="mhero"><div><span class="mkick">How JJ studies every lecture</span><h2>The JJ Method</h2><p>Catch what the professor stresses, rebuild the lecture yourself, then test it until it sticks. Every step has a tool on this site, and the Study Planner puts each one on the right day for you.</p>
+        <div class="mcta"><button class="pbtn pri" data-jpptab="plan">Go to my plan</button></div></div>
+        <div class="mloop">${["Star it", "Slides", "Own cards", "Easy + Hard", "Fix misses", "USMLE Qs"].map((s, i) => `<span class="ml c${i + 1}"><i>${i + 1}</i>${s}</span>`).join("")}</div></div>
+      <div class="msteps">${STEPS.map(([t, w, li, c], i) => `<div class="card mstep"><div class="mn ${c}">${i + 1}</div><h3>${t}</h3><div class="mwhen">${ic("clock", 13)}${w}</div><ul>${li.map(x => `<li>${x}</li>`).join("")}</ul></div>`).join("")}</div>
+      <div class="mtips">
+        <div class="card mtip"><div class="mti">${ic("cards", 20)}</div><h3>Anki all day</h3><p>Do your reviews in small chunks through the day, between classes and at lunch, instead of one long session at night.</p></div>
+        <div class="card mtip"><div class="mti">${ic("draw", 20)}</div><h3>Draw it out</h3><p>If something won't make sense, sketch it or open a visual. The 3D models and simulators are built for exactly this.</p><button class="lnk" data-jpview="toolshub">Open Study Tools</button></div>
+        <div class="card mtip"><div class="mti">${ic("cal", 20)}</div><h3>Let the planner run it</h3><p>Every lecture on the class schedule gets these steps on the right day, then comes back for spaced review and a ramp-up before each exam.</p><button class="lnk" data-jpptab="plan">Go to my plan</button></div></div></div>`;
+  }
+  J.methodPage = () => J.page("method");
+
+  // ---------- What's New (tools and features only, newest first; lecture updates never go here) ----------
+  const FEATURES = [
+    {d:"Dec 2026", tag:"NEW", t:"My Notebook", lead:"Build your own high-yield notes.", p:"Make pages and sub-pages, format with headings, lists and tables, tag them and search everything. Paste straight from a question explanation. It all saves to your account.", go:"notebook", btn:"Open My Notebook", shot:"nb"},
+    {d:"Dec 2026", tag:"NEW", t:"Performance and Previous Tests", lead:"See where you stand, subject by subject.", p:"Performance shows your score in each subject, your weakest lectures and how often changing an answer helped. Previous Tests keeps every test you've built with its score.", go:"perf", btn:"See my performance", shot:"perf"},
+    {d:"Dec 2026", tag:"NEW", t:"Personal Study Planner", lead:"Your class schedule, turned into a day-by-day plan.", p:"Every lecture gets its JJ Method steps on the right day, spaced reviews bring it back before you forget it, and each exam gets a ramp-up. Set your study hours, rest day and review spacing, and add your own blocks.", go:"planner", btn:"Open the planner", shot:"plan"},
+    {d:"Dec 2026", tag:"NEW", t:"The JJ Method", lead:"How to study a lecture, step by step.", p:"Star it in class, go through the slides, write your own cards from memory, test with Easy and Hard questions, turn misses into cards, then add USMLE-style questions.", go:"jjm", btn:"Read the method", shot:"method"},
+    {d:"Dec 2026", tag:"IMPROVED", t:"A Cleaner QBank", lead:"Pick a subject, and every lecture is one row.", p:"See your progress, jump into Easy or Hard questions, redo what you got wrong, and open the lecture's AnKing and UWorld lists, all from one page instead of a long menu.", go:"qbank", btn:"Open the QBank", shot:"qbank"},
+    {d:"Dec 2026", tag:"IMPROVED", t:"A New Look and Dashboard", lead:"Everything is one click away in the menu on the left.", p:"The dashboard shows your score, what to study next for your upcoming exam, today's plan and a countdown to every exam.", go:"home", btn:"Go to the dashboard", shot:"dash"},
+    {d:"Dec 2026", tag:"IMPROVED", t:"Study Tools Page", lead:"Every 3D model, simulator and reference for your module on one page.", p:"Search by name and filter by type. Tools stay with the module they belong to.", go:"toolshub", btn:"Browse tools", shot:"tools"},
+    {d:"Nov 2026", tag:"NEW", t:"Related Questions", lead:"Missed a question? Practice the same idea again.", p:"Each lecture question comes with an Easy and a Hard related question, so you can check you really fixed what you missed.", shot:"related"},
+    {d:"Nov 2026", tag:"NEW", t:"Full Screen 3D Models", lead:"Open any 3D diagram full screen.", p:"Play, step and position controls stay on screen while you explore.", shot:"full"},
+    {d:"Nov 2026", tag:"NEW", t:"Bluetooth Remote Controls", lead:"Answer questions with an 8BitDo or any Bluetooth remote.", p:"Pick answers, strike out choices, mark questions and move between them without the keyboard. Set it up in Settings, under your name at the top of the menu.", go:"settings", btn:"Set up a remote", shot:"remote"}
+  ];
+  function shot(k){
+    const bar = t => `<div class="wsbar"><i></i>${t}</div>`;
+    if (k === "plan") return bar("Study Planner") + [["t-lec","Lecture","Physiology: Gas Exchange","1 h 30 min"],["t-anki","Anki","Anki reviews","45 min"],["t-rev","Review","Review: Lung Volumes","20 min"],["t-ramp","Exam prep","Prep: CRS102 End Module Exam","2 h"]].map(r => `<div class="wsrow"><span class="ptype ${r[0]}">${r[1]}</span><b>${r[2]}</b><span>${r[3]}</span></div>`).join("");
+    if (k === "method") return bar("JJ Method") + `<div class="wsgrid">${["Star it", "Slides", "Own cards", "Easy + Hard", "Fix misses", "USMLE Qs"].map((s, i) => `<div><span class="mn c${i + 1}">${i + 1}</span>${s}</div>`).join("")}</div>`;
+    if (k === "dash") return bar("Dashboard") + `<div class="wsstats"><div><small>Question Score</small><b>76%</b></div><div><small>QBank Usage</small><b>57%</b></div><div><small>Tests</small><b>4 / 5</b></div></div>` + [["Anatomy",61],["Biochemistry",68],["Physiology",74]].map(([n, v], i) => `<div class="wsrow"><b>${n}</b><span class="wsbarv"><i style="width:${v}%"></i></span><span>${v}%</span><span class="wsrk">${i + 1}</span></div>`).join("");
+    if (k === "tools") return bar("Study Tools") + `<div class="wsgrid">${[["heart","Heart atlas"],["wave","PV loop"],["lab","Spotter & viva"],["cube","Lipoproteins"],["heart","Heart development"],["wave","Starling forces"]].map(([i, n]) => `<div>${ic(i, 22)}${n}</div>`).join("")}</div>`;
+    if (k === "qbank") return bar("QBank · Physiology") + [["Lecture 13 · Heart Sounds & Murmurs","12 / 30"],["Lecture 14 · Hemostasis","30 / 30"],["Lecture 15 · Blood Groups","8 / 21"]].map(r => `<div class="wsrow"><b>${r[0]}</b><span class="ptype t-rev">Easy</span><span class="ptype t-ramp">Hard</span><span>${r[1]}</span></div>`).join("");
+    if (k === "nb") return bar("My Notebook") + `<div class="wsrow"><b>Cardiac cycle</b><span>Physiology</span></div><div class="wsrow"><b>Murmurs cheat sheet</b><span>Physiology</span></div><div class="wsrow"><b>Blood groups</b><span>Hematology</span></div>`;
+    if (k === "perf") return bar("Performance") + [["Physiology",78],["Biochemistry",71],["Anatomy",64]].map(([n, v]) => `<div class="wsrow"><b>${n}</b><span class="wsbarv"><i style="width:${v}%"></i></span><span>${v}%</span></div>`).join("");
+    if (k === "related") return bar("Related questions") + `<div class="wsrow"><span class="ptype t-rev">Easy</span><b>Same concept, one step</b><span>${ic("check", 14)}</span></div><div class="wsrow"><span class="ptype t-ramp">Hard</span><b>Same concept, clinical vignette</b><span></span></div>`;
+    if (k === "full") return bar("Heart development · full screen") + `<div class="wsbig">${ic("heart", 56)}</div>`;
+    if (k === "remote") return bar("Remote controls") + [["Submit, then next","Bottom button"],["Next answer choice","D-pad down"],["Strike out choice","Right button"],["Mark question","Left button"]].map(r => `<div class="wsrow"><b>${r[0]}</b><span class="ptype t-lec">${r[1]}</span></div>`).join("");
+    return bar(k);
+  }
+  J.newsPage = function(){
+    A.showPage(`<div class="page jpage jp-news"><div class="wnhero"><h2>Discover What's New and Improved</h2><p>New tools and features on JJ QBank, newest first. New lecture questions aren't listed here; they show up in the QBank as soon as they're added.</p></div>
+      ${FEATURES.map((f, i) => `<div class="card wnfeat ${i % 2 ? "rev" : ""}"><div class="wntxt"><span class="wntag ${f.tag === "NEW" ? "" : "imp"}">${f.tag}</span><h3>${esc(f.t)}</h3><p><b>${esc(f.lead)}</b> ${esc(f.p)}</p>
+        ${f.go ? `<button class="pbtn pri" data-jpview="${f.go}">${esc(f.btn)}</button>` : ""}<div class="wndate">${f.d}</div></div><div class="wnshot">${shot(f.shot)}</div></div>`).join("")}</div>`);
+  };
+  J.newsCount = () => FEATURES.length;
+  J.newsLatest = () => FEATURES[0].t;
+
+
+  // ---------- My Notebook: your own pages, nested one level, with formatting, tags and search ----------
+  // S.nb = {pages:[{id, t, h (html), p (parent id or ""), tags:[], u (updated ms)}], cur}
+  const NB_TIPS = `<p>Your notebook is a place to build your own high-yield notes and come back to them any time.</p><ul><li><b>Create a page:</b> click Create New Note. Use the button on a page to add a sub-page under it.</li><li><b>Format:</b> headings, bold, lists and tables from the toolbar, or paste straight from a question explanation.</li><li><b>Find it later:</b> add tags at the bottom and search all your pages from the box on the left.</li></ul><p>Everything saves to your account automatically.</p>`;
+  function NB(){ const S = A.S; S.nb ??= {pages:[], cur:""}; if (!S.nb.pages.length) S.nb.pages.push({id:"start", t:"Getting Started", h:NB_TIPS, p:"", tags:[], u:Date.now()}); if (!S.nb.pages.some(x => x.id === S.nb.cur)) S.nb.cur = S.nb.pages[0].id; return S.nb; }
+  const clean = h => String(h).replace(/<(script|style|iframe|object|embed)[\s\S]*?<\/\1>/gi, "").replace(/\son\w+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, "").replace(/javascript:/gi, "");
+  const plain = h => String(h).replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim();
+  let nbQ = "", nbT = null;
+  J.notebookPage = function(){
+    const nb = NB(), pg = nb.pages.find(x => x.id === nb.cur), q = nbQ.toLowerCase();
+    const hit = x => !q || (x.t + " " + plain(x.h) + " " + (x.tags || []).join(" ")).toLowerCase().includes(q);
+    const tops = nb.pages.filter(x => !x.p);
+    const row = (x, kid) => `<div class="nbrow ${x.id === nb.cur ? "on" : ""} ${kid ? "kid" : ""}"><button class="nbt" data-nbopen="${x.id}">${esc(x.t || "Untitled")}</button>${kid ? "" : `<button class="nbadd" data-nbsub="${x.id}" title="Add a sub-page">${ic("plus", 14)}</button>`}</div>`;
+    const tree = tops.map(x => { const kids = nb.pages.filter(k => k.p === x.id); if (!hit(x) && !kids.some(hit)) return ""; return row(x) + kids.filter(hit).map(k => row(k, 1)).join(""); }).join("");
+    const T = (cmd, icon, title, val) => `<button class="nbtb" data-nbcmd="${cmd}"${val ? ` data-val="${val}"` : ""} title="${title}">${icon}</button>`;
+    const svg = d => `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+    A.showPage(`<div class="page jpage jp-nb"><div class="nbwrap">
+      <div class="nbside"><label class="jtsearch nbsearch">${ic("search", 15)}<input id="nbQ" type="search" placeholder="Search notes" value="${esc(nbQ)}"></label>
+        <button class="nbnew" data-nbnew>Create New Note<span>${ic("plus", 20)}</span></button>
+        <div class="nbtree">${tree || `<div class="pempty">No notes match.</div>`}</div></div>
+      <div class="nbmain card">${pg ? `<div class="nbhead"><input id="nbTitle" class="nbtitle" value="${esc(pg.t)}" placeholder="Untitled" maxlength="120"><button class="pdel" data-nbdel title="Delete this page">${ic("trash", 18)}</button></div>
+        <div class="nbbar"><select id="nbFmt" title="Text style"><option value="p">Normal</option><option value="h2">Heading</option><option value="h3">Subheading</option></select>
+          ${T("bold", "<b>B</b>", "Bold")}${T("italic", "<i>I</i>", "Italic")}${T("underline", "<u>U</u>", "Underline")}${T("strikeThrough", "<s>S</s>", "Strikethrough")}
+          ${T("hiliteColor", `<span class="nbhl">A</span>`, "Highlight", "#fff2a8")}${T("removeFormat", svg('<path d="M4 7V4h16v3M9 20h6M12 4v16M4 20L20 4"/>'), "Clear formatting")}
+          <span class="nbsep"></span>${T("insertOrderedList", svg('<path d="M10 6h11M10 12h11M10 18h11M4 6h1v4M4 10h2"/>'), "Numbered list")}${T("insertUnorderedList", svg('<path d="M9 6h12M9 12h12M9 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/>'), "Bulleted list")}
+          ${T("outdent", svg('<path d="M21 6H11M21 12H11M21 18H11M7 9l-3 3 3 3"/>'), "Outdent")}${T("indent", svg('<path d="M21 6H11M21 12H11M21 18H11M3 9l3 3-3 3"/>'), "Indent")}${T("table", svg('<rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 10h18M3 15h18M9 4v16M15 4v16"/>'), "Insert table")}
+          <span class="nbsep"></span>${T("undo", svg('<path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/>'), "Undo")}${T("redo", svg('<path d="M15 14l5-5-5-5"/><path d="M20 9H9a5 5 0 0 0 0 10h3"/>'), "Redo")}
+          ${T("justifyLeft", svg('<path d="M4 6h16M4 10h10M4 14h16M4 18h10"/>'), "Align left")}${T("justifyCenter", svg('<path d="M4 6h16M7 10h10M4 14h16M7 18h10"/>'), "Center")}</div>
+        <div id="nbEd" class="nbed" contenteditable="true" spellcheck="true">${clean(pg.h)}</div>
+        <div class="nbfoot"><span class="nbtags">${ic("pen", 14)}${(pg.tags || []).map((t, i) => `<span class="nbtag">${esc(t)}<button data-nbuntag="${i}" title="Remove tag">${ic("x", 11)}</button></span>`).join("")}<input id="nbTag" placeholder="${(pg.tags || []).length ? "Add tag" : "Click to add tags"}" maxlength="30"></span><span class="nbsaved" id="nbSaved">Saved</span></div>` : ""}</div></div></div>`);
+    const ed = $("nbEd"), ti = $("nbTitle"), qi = $("nbQ");
+    if (qi) qi.oninput = () => { nbQ = qi.value; const pos = qi.selectionStart; J.notebookPage(); const q2 = $("nbQ"); q2.focus(); q2.setSelectionRange(pos, pos); };
+    if (!pg) return;
+    const mark = () => { const s = $("nbSaved"); if (s) s.textContent = "Saving…"; clearTimeout(nbT); nbT = setTimeout(() => { pg.h = clean(ed.innerHTML); pg.t = ti.value.trim() || "Untitled"; pg.u = Date.now(); A.save(); const s2 = $("nbSaved"); if (s2) s2.textContent = "Saved"; const b = document.querySelector(`[data-nbopen="${pg.id}"]`); if (b) b.textContent = pg.t; }, 600); };
+    ed.oninput = mark; ti.oninput = mark;
+    ed.addEventListener("paste", e => { const html = e.clipboardData && e.clipboardData.getData("text/html"); if (html) { e.preventDefault(); document.execCommand("insertHTML", false, clean(html).replace(/<img[^>]*>/gi, "")); } });
+    $("nbFmt").onchange = e => { ed.focus(); document.execCommand("formatBlock", false, e.target.value); mark(); };
+    const tg = $("nbTag"); tg.onkeydown = e => { if (e.key === "Enter" && tg.value.trim()) { (pg.tags ??= []).push(tg.value.trim()); A.save(); J.notebookPage(); setTimeout(() => $("nbTag") && $("nbTag").focus(), 20); } };
+  };
+  document.addEventListener("mousedown", e => { if (e.target.closest && e.target.closest("[data-nbcmd]")) e.preventDefault(); });
+  document.addEventListener("click", ev => {
+    if (!A) return;
+    const t = ev.target.closest("[data-nbcmd],[data-nbopen],[data-nbnew],[data-nbsub],[data-nbdel],[data-nbuntag]"); if (!t) return;
+    const nb = NB(), ds = t.dataset, flushEd = () => { const ed = $("nbEd"), ti = $("nbTitle"), pg = nb.pages.find(x => x.id === nb.cur); if (ed && pg) { clearTimeout(nbT); pg.h = clean(ed.innerHTML); pg.t = (ti && ti.value.trim()) || "Untitled"; } };
+    if (ds.nbcmd) { const ed = $("nbEd"); ed.focus();
+      if (ds.nbcmd === "table") document.execCommand("insertHTML", false, `<table class="nbtbl"><tbody>${"<tr>" + "<td><br></td>".repeat(3) + "</tr>"}${"<tr>" + "<td><br></td>".repeat(3) + "</tr>"}</tbody></table><p><br></p>`);
+      else document.execCommand(ds.nbcmd, false, ds.val || null);
+      ed.dispatchEvent(new Event("input")); return; }
+    if (ds.nbopen) { flushEd(); nb.cur = ds.nbopen; A.save(); J.notebookPage(); return; }
+    if (ds.nbnew !== undefined || ds.nbsub) { flushEd(); const id = Date.now().toString(36); nb.pages.push({id, t:"Untitled", h:"<p><br></p>", p:ds.nbsub || "", tags:[], u:Date.now()}); nb.cur = id; A.save(); J.notebookPage(); setTimeout(() => { const ti = $("nbTitle"); if (ti) { ti.focus(); ti.select(); } }, 30); return; }
+    if (ds.nbdel !== undefined) { const pg = nb.pages.find(x => x.id === nb.cur); if (!pg) return; const kids = nb.pages.filter(x => x.p === pg.id);
+      if (!confirm(`Delete "${pg.t}"${kids.length ? ` and its ${kids.length} sub-page${kids.length > 1 ? "s" : ""}` : ""}? This can't be undone.`)) return;
+      nb.pages = nb.pages.filter(x => x.id !== pg.id && x.p !== pg.id); nb.cur = ""; A.save(); J.notebookPage(); return; }
+    if (ds.nbuntag !== undefined) { const pg = nb.pages.find(x => x.id === nb.cur); flushEd(); pg.tags.splice(+ds.nbuntag, 1); A.save(); J.notebookPage(); return; }
+  });
+
+  // ---------- Settings and Help ----------
+  J.settingsPage = function(){
+    const S = A.S, th = document.documentElement.getAttribute("data-theme")==="light" ? "light" : "dark", ui = S.ui || "usmle";
+    A.showPage(`<div class="page jpage jp-settings"><div class="phead"><div><h2>Settings</h2><p class="sub">Saved to your account</p></div></div>
+      <div class="card pcard sset">
+        <div class="pset"><div>${ic("sun", 18)}<span>Theme<small>Light or dark</small></span></div><div class="seg sm"><button class="${th === "light" ? "on" : ""}" data-jptheme="light">Light</button><button class="${th === "dark" ? "on" : ""}" data-jptheme="dark">Dark</button></div></div>
+        <div class="pset"><div>${ic("screen", 18)}<span>Question screen<small>The exam-style layout or the classic one</small></span></div><div class="seg sm"><button class="${ui === "usmle" ? "on" : ""}" data-jpui="usmle">Exam style</button><button class="${ui === "normal" ? "on" : ""}" data-jpui="normal">Classic</button></div></div>
+        <div class="pset"><div>${ic("gamepad", 18)}<span>Remote or game controller<small>Answer questions with an 8BitDo or any Bluetooth remote</small></span></div><button class="pbtn" data-jprm>Set up</button></div>
+        <div class="pset"><div>${ic("cal", 18)}<span>Study Planner<small>Hours, review spacing, rest day and subjects</small></span></div><button class="pbtn" data-jpview="planner">Open</button></div>
+      </div></div>`);
+  };
+  document.addEventListener("click", ev => {
+    if (!A) return;
+    const t = ev.target.closest("[data-jptheme],[data-jpui],[data-jprm]"); if (!t) return;
+    if (t.dataset.jptheme) { const cur = document.documentElement.getAttribute("data-theme")==="light" ? "light" : "dark"; if (cur !== t.dataset.jptheme) { const b = $("themeBtn"); if (b) b.click(); } setTimeout(() => J.settingsPage(), 30); return; }
+    if (t.dataset.jpui) { A.S.ui = t.dataset.jpui; A.save(); J.settingsPage(); A.toast(t.dataset.jpui === "usmle" ? "Questions open in the exam-style layout" : "Questions open in the classic layout"); return; }
+    if (t.dataset.jprm !== undefined) { const b = $("rmBtn"); if (b) b.click(); }
+  });
+  J.helpPage = function(){
+    const QA = [
+      ["How do I start?", "Pick your module from the button next to the page title, then open QBank to work through lecture questions, or the Study Planner to see what to do today."],
+      ["What is the JJ Method?", "The study routine behind this site: star it in class, go through the slides, make your own cards from memory, do Easy and Hard questions, turn misses into cards, then add USMLE-style questions. The planner schedules it for you."],
+      ["How does the Study Planner work?", "It reads the class schedule. Each lecture gets its JJ Method steps on the day you have it, comes back for spaced review, and every exam gets a ramp-up. Change the hours, spacing, rest day and subjects under Make it yours, and add your own blocks. The JJ Method tab explains each step."],
+      ["Where are the 3D models and simulators?", "Under Study Tools in the menu, grouped by subject for the module you're in. The OSCE Room is there too."],
+      ["How do I get questions into Anki?", "Use Make a card on any question, then download your cards under Flashcards. Each lecture also has AnKing and UWorld chips with the matching cards and question IDs."],
+      ["Is my progress saved?", "Yes. Answers, notes, tests and your planner are saved to your account and sync across your devices."]];
+    A.showPage(`<div class="page jpage jp-help"><div class="phead"><div><h2>Help</h2><p class="sub">Quick answers about JJ QBank</p></div></div>
+      <div class="card pcard">${QA.map(([q, a]) => `<details class="hq"><summary>${esc(q)}${ic("chev", 16, "hchev")}</summary><p>${esc(a)}</p></details>`).join("")}</div></div>`);
+  };
+})();

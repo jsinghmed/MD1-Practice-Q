@@ -241,7 +241,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
       <div><div class="ph" id="cycPh"></div><div class="ds" id="cycDs"></div></div>
       <svg viewBox="0 0 300 56" preserveAspectRatio="none" id="cycEcg"><path id="cycPath" fill="none" stroke="#3fb950" stroke-width="1.8" vector-effect="non-scaling-stroke"/><line id="cycLine" y1="2" y2="54" stroke="var(--accent)" stroke-width="1.5" vector-effect="non-scaling-stroke"/><circle id="cycDot" r="3.5" fill="var(--accent)"/></svg>
       <div class="cC"><div class="vl"><span>AV valves <b id="cycAV"></b></span><span>Semilunar <b id="cycSL"></b></span></div>
-      <div class="row"><span class="snd" id="s1">S1</span><span class="snd" id="s2">S2</span><button id="cycPause" aria-label="Pause">⏸</button><button data-sp="0.15">Slow</button><button data-sp="0.35" aria-pressed="true">½</button><button data-sp="1">Real</button></div></div>
+      <div class="row"><span class="snd" id="s1">S1</span><span class="snd" id="s2">S2</span><button id="cycPause" aria-label="Pause">❚❚</button><button data-sp="0.15">Slow</button><button data-sp="0.35" aria-pressed="true">½</button><button data-sp="1">Real</button></div></div>
       <button class="cmin" id="cycMin" title="Shrink panel" aria-label="Shrink panel">▾</button>
     </div>
     <div class="strip fol" id="fol" hidden>
@@ -758,7 +758,7 @@ function renderFol(){const T=STOPS[FO.i];
   $('#fDot').style.background=T.p||T.lung?(T.lung?'linear-gradient(90deg,#4f7fe0,#e0483a)':'#e0483a'):'#4f7fe0';
   const bar=$('#fBar');if(!bar.children.length)STOPS.forEach((S,j)=>{const x=document.createElement('button');x.title=S.ti;x.setAttribute('aria-label','Step '+(j+1)+': '+S.ti);x.style.background=S.lung?'linear-gradient(90deg,#4f7fe0,#e0483a)':S.p?'#e0483a':'#4f7fe0';x.onclick=()=>{FO.play=false;goStop(j);};bar.appendChild(x);});
   [...bar.children].forEach((x,j)=>{x.className=j===FO.i?'cur':j<FO.i?'done':'';});
-  $('#fPrev').disabled=FO.i===0;$('#fNext').disabled=FO.i===STOPS.length-1;$('#fPlay').textContent=FO.play?'⏸ Pause':(FO.i===STOPS.length-1?'↺ Replay':'▶ Play');}
+  $('#fPrev').disabled=FO.i===0;$('#fNext').disabled=FO.i===STOPS.length-1;$('#fPlay').textContent=FO.play?'❚❚ Pause':(FO.i===STOPS.length-1?'↺ Replay':'▶ Play');}
 function setFollow(on){state.follow=on;if(on){state.flow=false;state.beat=false;state.vis.vessel=true;state.vis.valve=true;state.sel=null;state.terr=null;renderLayers();FO.play=false;FO.f=STOPS[0].f;FO.p=0;FO.s=STOPS[0].s;goStop(0);}
   else{FO.play=false;anim=null;}syncModes();applyLook();}
 document.getElementById('loading').remove();
@@ -940,7 +940,7 @@ function cycleTick(now){
   document.getElementById('s1').classList.toggle('on',f>=0.215&&f<0.26);document.getElementById('s2').classList.toggle('on',f>=0.555&&f<0.6);
 }
 document.getElementById('cyc').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-  if(b.id==='cycPause'){cycPaused=!cycPaused;b.textContent=cycPaused?'▶':'⏸';return;}
+  if(b.id==='cycPause'){cycPaused=!cycPaused;b.textContent=cycPaused?'▶':'❚❚';return;}
   if(b.dataset.sp){cycSpeed=+b.dataset.sp;document.querySelectorAll('#cyc [data-sp]').forEach(x=>x.setAttribute('aria-pressed',x===b));}});
 updateValves(0.72,0,0,0.5);
 

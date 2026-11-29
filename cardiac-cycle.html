@@ -58,9 +58,9 @@ svg text{font-family:Inter,system-ui,sans-serif}
 </style></head><body>
 <div class="wrap" id="app">
   <div class="top"><div><h1>Cardiac cycle & PV loop</h1><div class="sub">Left heart simulator · move a slider or pick a condition and watch every curve respond</div></div>
-    <div class="tb"><button class="btn" id="play">⏸ Pause</button>
+    <div class="tb"><button class="btn" id="play">Pause</button>
       <div class="seg" id="speed"><button data-sp="0.25">¼×</button><button data-sp="0.5" class="on">½×</button><button data-sp="1">1×</button></div>
-      <button class="btn" id="ghostBtn">Compare to normal</button><button class="btn" id="quizBtn">🎯 Quiz me</button></div></div>
+      <button class="btn" id="ghostBtn">Compare to normal</button><button class="btn" id="quizBtn">Quiz me</button></div></div>
   <div class="grid">
     <div class="card"><h3>Wiggers diagram <span style="text-transform:none;letter-spacing:0;font-weight:500" id="hrLbl"></span></h3>
       <svg id="wig" viewBox="0 0 760 520" aria-label="Wiggers diagram"></svg>
@@ -321,7 +321,7 @@ function renderPresets(){
   $("presets").innerHTML = h;
   $("sliders").innerHTML = SL.map(s=>`<div class="sl"><label>${s.n} <span id="v_${s.k}">${s.f(P[s.k])}</span></label><input type="range" min="${s.min}" max="${s.max}" step="${s.st}" value="${P[s.k]}" data-sl="${s.k}"><small>${s.d}</small></div>`).join("");
   const pr = PRESETS.find(p=>p.k===cur);
-  $("info").innerHTML = pr ? `<b class="t">${pr.t}</b><ul>${pr.pts.map(x=>`<li>${x}</li>`).join("")}</ul><div class="pearl">💡 ${pr.pearl}</div>` : `<b class="t">Custom settings</b>Compare against the dashed normal loop (turn on “Compare to normal”).`;
+  $("info").innerHTML = pr ? `<b class="t">${pr.t}</b><ul>${pr.pts.map(x=>`<li>${x}</li>`).join("")}</ul><div class="pearl">${pr.pearl}</div>` : `<b class="t">Custom settings</b>Compare against the dashed normal loop (turn on “Compare to normal”).`;
 }
 function run(){ R = simulate(P); drawWig(); drawPV(); stats(); }
 function setPreset(k){ cur = k; const pr = PRESETS.find(p=>p.k===k); P = Object.assign({}, BASE, pr.p); renderPresets(); run(); }
@@ -329,7 +329,7 @@ document.addEventListener("click", e=>{
   const b = e.target.closest("button"); if (!b) return;
   if (b.dataset.pre) setPreset(b.dataset.pre);
   else if (b.dataset.sp) { speed = +b.dataset.sp; document.querySelectorAll("#speed button").forEach(x=>x.classList.toggle("on", x===b)); }
-  else if (b.id==="play") { playing = !playing; b.textContent = playing ? "⏸ Pause" : "▶ Play"; }
+  else if (b.id==="play") { playing = !playing; b.textContent = playing ? "Pause" : "Play"; }
   else if (b.id==="ghostBtn") { ghost = !ghost; b.classList.toggle("on", ghost); drawWig(); drawPV(); }
   else if (b.id==="quizBtn") { quiz ? endQuiz() : startQuiz(); }
   else if (b.dataset.qa) answer(b);
@@ -342,7 +342,7 @@ document.addEventListener("input", e=>{ const k = e.target.dataset.sl; if (!k) r
 // ---------- quiz ----------
 const QPOOL = ["pre","aft","con","hfr","hfp","as","ar","ms","mr"];
 function startQuiz(){ quiz = {n:0, score:0, order: QPOOL.slice().sort(()=>Math.random()-0.5), ghost:true}; document.body.classList.add("quiz"); $("quizBtn").textContent = "✕ End quiz"; nextQ(); }
-function endQuiz(){ quiz = null; document.body.classList.remove("quiz"); $("quizBtn").textContent = "🎯 Quiz me"; setPreset("normal"); }
+function endQuiz(){ quiz = null; document.body.classList.remove("quiz"); $("quizBtn").textContent = "Quiz me"; setPreset("normal"); }
 function nextQ(){
   if (quiz.n >= quiz.order.length) { $("quiz").innerHTML = `<h3>Quiz complete</h3><p style="font-size:16px">You got <b>${quiz.score} / ${quiz.order.length}</b>.</p><button class="btn" id="quizBtn2" onclick="startQuiz()">Try again</button> <button class="btn" onclick="endQuiz()">Back to the simulator</button>`; return; }
   const k = quiz.order[quiz.n], pr = PRESETS.find(p=>p.k===k);

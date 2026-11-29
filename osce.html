@@ -76,7 +76,7 @@ table.rub td.pts{width:58px;text-align:center;font-weight:700}
 </head>
 <body>
 <header id="hdr">
-  <h1>🩺 OSCE Room · CRS</h1>
+  <h1>OSCE Room · CRS</h1>
   <span class="sp"></span>
   <span id="timer" class="hide">15:00</span>
 </header>
@@ -342,7 +342,7 @@ function door(c){
       <div class="tip" style="margin-top:6px;line-height:1.7">${MNEMO.map(([g,items])=>`<b>${g}</b>: ${items.map(([L,l])=>`${L} = ${l}`).join(", ")}`).join("<br>")}</div></details>
     <p class="muted" style="margin-top:14px">You have ${c.minutes} minutes once you enter. Press the mic and talk as you would in the real station: greet, take the history, ask permission, then say each part of the exam out loud (for example “I'm going to percuss the left 3rd to 6th intercostal spaces”). The findings appear as you go.</p>
     <button class="btn sec" id="back">← All stations</button></div>
-    <div class="doorpic"><div class="plate">Exam Room 3</div><div style="font-size:60px">🚪</div>
+    <div class="doorpic"><div class="plate">Exam Room 3</div><div style="font-size:60px;line-height:1"><svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17M3 21h18M15 12h.01"/></svg></div>
       <button class="btn sec" id="knock">✊ Knock</button><button class="btn" id="enter">Enter the room</button></div></div>`;
   $("#back").onclick=dash;
   $("#knock").onclick=()=>{S.knocked=true;$("#knock").textContent="✓ Knocked";$("#knock").disabled=true;knockSound();setTimeout(()=>say("Come in."),500)};
@@ -356,7 +356,7 @@ function room(){
     <div class="panel">
       <div class="phase" id="phase"></div>
       <div class="card"><div class="mic">
-        <button class="btn" id="micBtn" title="Talk">🎙</button>
+        <button class="btn" id="micBtn" title="Talk"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
         <div style="flex:1"><div id="micState" class="muted">Press the mic and start talking.</div><div id="interim"></div></div>
       </div>${engineControl()}
       <div class="typer" style="margin-top:10px"><input id="txt" placeholder="…or type what you'd say and press Enter"><button class="btn sec" id="send">Send</button></div></div>
@@ -443,7 +443,7 @@ function startBuiltin(){
   rec.onresult=e=>{gotAny=true;let interim="";for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];if(r.isFinal){const t=r[0].transcript.trim();if(t&&!speaking)heard(t)}else interim+=r[0].transcript}const el=$("#interim");if(el)el.textContent=interim;};
   rec.onend=()=>{ if(recOn&&!speaking&&rec) setTimeout(()=>{try{rec&&rec.start()}catch(e){}},150); };
   rec.onerror=e=>{
-    if(e.error==="not-allowed"&&!gotAny){ recOn=false; micUI(); sys("Microphone blocked. Click the 🔒 or 🎤 icon in the address bar, allow the microphone, then press the mic again."); return; }
+    if(e.error==="not-allowed"&&!gotAny){ recOn=false; micUI(); sys("Microphone blocked. Click the lock or microphone icon in the address bar, allow the microphone, then press the mic again."); return; }
     if(["network","service-not-allowed","audio-capture","language-not-supported","not-allowed"].includes(e.error)) fallbackToAI(e.error);
   };
   try{rec.start()}catch(e){ fallbackToAI("could not start"); }
@@ -489,7 +489,7 @@ async function startAI(){
     loadASR().then(()=>micUI()).catch(err=>{ sys("Couldn't load the speech model ("+(err.message||err)+"). Check your internet connection, or type instead."); micStop(); });
   }catch(err){
     recOn=false; micUI();
-    sys(err&&err.name==="NotAllowedError" ? "Microphone blocked. Click the 🔒 or 🎤 icon in the address bar, allow the microphone, then press the mic again." : "Couldn't open the microphone ("+(err.message||err)+").");
+    sys(err&&err.name==="NotAllowedError" ? "Microphone blocked. Click the lock or microphone icon in the address bar, allow the microphone, then press the mic again." : "Couldn't open the microphone ("+(err.message||err)+").");
   }
 }
 function stopAI(){ if(!A) return; try{A.proc.disconnect();A.src.disconnect();A.stream.getTracks().forEach(t=>t.stop());A.ctx.close();}catch(e){} A=null; }
@@ -582,7 +582,7 @@ const esc=s=>s.replace(/[&<>]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[m]));
 /* --- timer --- */
 function startTimer(min){ const el=$("#timer"); el.classList.remove("hide","low"); clearInterval(tick); const end=Date.now()+min*60000;
   tick=setInterval(()=>{const s=Math.max(0,Math.round((end-Date.now())/1000)); el.textContent=`${String(Math.floor(s/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`;
-    el.classList.toggle("low",s<=120); if(s===0){clearInterval(tick); S.overtime=true; if(S.phase==="history"){sys("⏰ Time is up."); assess();}}},500); }
+    el.classList.toggle("low",s<=120); if(s===0){clearInterval(tick); S.overtime=true; if(S.phase==="history"){sys("Time is up."); assess();}}},500); }
 function stopAll(){ clearInterval(tick); recOn=false; try{rec&&rec.stop()}catch(e){} stopAI(); if("speechSynthesis" in window) speechSynthesis.cancel(); }
 
 /* --- assessment --- */
@@ -591,7 +591,7 @@ function assess(){
   if(!S.prof.thanks && S.log.slice(-3).some(([w,t])=>w==="You"&&/thank/i.test(t))) S.prof.thanks=1;
   app.innerHTML=`<div class="card"><h2>Your assessment</h2>
     <p class="muted">You've left the room. Tell the examiner your most likely diagnosis, why, and what you'd do next. Use the mic or type.</p>
-    <div class="mic"><button class="btn" id="micBtn">🎙</button><div style="flex:1"><div id="micState" class="muted">Press the mic and talk.</div><div id="interim"></div></div></div>
+    <div class="mic"><button class="btn" id="micBtn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><div style="flex:1"><div id="micState" class="muted">Press the mic and talk.</div><div id="interim"></div></div></div>
     <textarea id="dxText" rows="5" style="width:100%;margin-top:10px;padding:10px;border:1px solid var(--line);border-radius:8px;font:inherit" placeholder="e.g. “Most likely stable angina because…”"></textarea>
     <div style="display:flex;justify-content:flex-end;margin-top:10px"><button class="btn" id="grade">Submit and see my grade</button></div></div>`;
   $("#micBtn").onclick=toggleMic;

@@ -57,7 +57,7 @@ table.cmp th{color:var(--muted);font-weight:600;font-size:12px}
 <div class="wrap" id="app">
   <div class="top"><div><h1>Cardiac action potentials</h1><div class="sub">Tap a phase to see what's happening · toggle drugs and conditions to see how the curve changes</div></div>
     <div class="tb"><div class="tabs" id="tabs"><button data-cell="v" class="on">Ventricular myocyte</button><button data-cell="sa">SA node</button><button data-cell="cmp">Compare</button></div>
-      <button class="btn" id="play">⏸ Pause</button><button class="btn" id="quizBtn">🎯 Quiz me</button></div></div>
+      <button class="btn" id="play">Pause</button><button class="btn" id="quizBtn">Quiz me</button></div></div>
   <div class="grid">
     <div class="card"><h3 id="gTitle">Action potential</h3><svg id="ap" viewBox="0 0 780 560" aria-label="Action potential graph"></svg><div class="hint" id="gHint"></div></div>
     <div class="side">
@@ -291,7 +291,7 @@ const QS = [
  {q:"Which ECG feature corresponds to phase 3 of the ventricular action potential?", o:["P wave","QRS complex","ST segment","T wave"], a:3, e:"Phase 0 = QRS, phase 2 = ST segment, phase 3 = T wave.", c:"v", s:3}
 ];
 function startQuiz(){ quiz = {i:0, score:0, order: QS.map((_,i)=>i).sort(()=>Math.random()-0.5)}; document.body.classList.add("quiz"); $("quizBtn").textContent = "✕ End quiz"; showQ(); }
-function endQuiz(){ quiz = null; document.body.classList.remove("quiz"); $("quizBtn").textContent = "🎯 Quiz me"; ON.v = {}; ON.sa = {}; sel = null; draw(); }
+function endQuiz(){ quiz = null; document.body.classList.remove("quiz"); $("quizBtn").textContent = "Quiz me"; ON.v = {}; ON.sa = {}; sel = null; draw(); }
 function showQ(){
   if (quiz.i >= quiz.order.length) { $("quiz").innerHTML = `<h3>Quiz complete</h3><p style="font-size:16px">You got <b>${quiz.score} / ${quiz.order.length}</b>.</p><button class="btn" onclick="startQuiz()">Try again</button> <button class="btn" onclick="endQuiz()">Back to the explorer</button>`; return; }
   const q = QS[quiz.order[quiz.i]]; quiz.done = false;
@@ -315,7 +315,7 @@ document.addEventListener("click", e=>{
   const b = t.closest && t.closest("button"); if (!b) return;
   if (b.dataset.cell) { if (quiz) return; cell = b.dataset.cell; sel = null; ph0(); setTabs(); draw(); }
   else if (b.dataset.mod) { ON[cell][b.dataset.mod] = !ON[cell][b.dataset.mod]; draw(); }
-  else if (b.id==="play") { playing = !playing; b.textContent = playing ? "⏸ Pause" : "▶ Play"; }
+  else if (b.id==="play") { playing = !playing; b.textContent = playing ? "Pause" : "Play"; }
   else if (b.id==="quizBtn") { quiz ? endQuiz() : startQuiz(); }
   else if (b.dataset.qa!==undefined) answerQ(b);
   else if (b.id==="qnext") { quiz.i++; showQ(); }

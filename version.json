@@ -1,6 +1,52 @@
 {
- "v": "2026-11-27a",
+ "v": "2026-11-29a",
  "notes": [
+  {
+   "v": "2026-11-29a",
+   "date": "Nov 29, 2026",
+   "groups": [
+    {
+     "h": "A new look",
+     "items": [
+      {
+       "tag": "imp",
+       "title": "Cleaner menu and dashboard",
+       "text": "Everything is in one short menu on the left. Switch modules from the button next to the page title, and find Settings, font size, theme and Log Out under your picture at the top right."
+      },
+      {
+       "tag": "imp",
+       "title": "Reorganized QBank",
+       "text": "Pick a subject and every lecture is one row with its progress, Easy and Hard questions, incorrect questions, AnKing and UWorld. Previous Tests, Performance, Search and Notes are under QBank too."
+      },
+      {
+       "tag": "new",
+       "title": "What's New page",
+       "text": "New tools and features now have their own page. Open it from What's New at the top of any page."
+      }
+     ]
+    },
+    {
+     "h": "New features",
+     "items": [
+      {
+       "tag": "new",
+       "title": "Study Planner and the JJ Method",
+       "text": "Turn the class schedule into a day-by-day plan with spaced reviews and exam ramp-ups, with links straight to each lecture's questions. The JJ Method tab explains each step."
+      },
+      {
+       "tag": "new",
+       "title": "My Notebook",
+       "text": "Write your own notes with pages, headings, lists, tables and tags, and search them any time."
+      },
+      {
+       "tag": "new",
+       "title": "Assessments",
+       "text": "Each mock exam has its own page with your past attempts. Time accommodations can be set from your account menu."
+      }
+     ]
+    }
+   ]
+  },
   {
    "v": "2026-11-27a",
    "date": "Nov 27, 2026",
