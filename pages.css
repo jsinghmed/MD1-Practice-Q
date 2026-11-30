@@ -1,7 +1,7 @@
 /* =====================================================================
    JJ QBank layout refresh: slate menu, top bar, dashboard, planner, tools, JJ Method, What's New, settings, help.
    ===================================================================== */
-:root{--sb:#2f3c4e;--sb2:#273343;--sbt:#c3cdda;--sbh:rgba(255,255,255,.07);--sbon:rgba(255,255,255,.12);--accb:#3b82f6;--accbg:#e8f0fe;--soft:#f6f8fb}
+:root{--sb:#32404f;--sb2:#2c3845;--sbt:#c3cdda;--sbh:rgba(255,255,255,.07);--sbon:rgba(255,255,255,.12);--accb:#3b82f6;--accbg:#e8f0fe;--soft:#f6f8fb}
 :root:not([data-theme="light"]){--sb:#121821;--sb2:#0d1218;--sbt:#a6b1bf;--accb:#58a6ff;--accbg:#16263d;--soft:#141a22}
 :root[data-theme="light"]{--bg:#f2f4f7}
 
@@ -665,3 +665,47 @@ button.pev{width:100%;text-align:left;border-top:0;border-right:0;border-bottom:
 .pwchk:hover{opacity:1;transform:scale(1.12)}.pwchk.on{background:#2ea043;border-color:#2ea043;color:#fff;opacity:1}
 .pwtask.done{text-decoration:none}.pwtask.done>span{text-decoration:line-through}
 .pev.hasw{position:relative;padding-left:28px;cursor:pointer}.pev.hasw>.pwchk{position:absolute;left:8px;top:9px}
+/* week view task popup */
+.jxpop{max-width:560px;width:calc(100% - 32px);padding:16px 18px}
+.jxphead{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.jxpday{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.jxpbody .ptask{border:0;padding-left:0;box-shadow:none;background:none}
+.jxpbody .ptask.hasc{border-left:3px solid var(--tc);padding-left:10px}
+/* block dialog: length, pages, links, notes */
+.jxbox{max-width:560px;width:calc(100% - 32px)}
+.jxf{display:block;margin-top:14px;font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.jxf i{font-style:normal;font-weight:500;letter-spacing:0;text-transform:none;opacity:.8}.jxf i::before{content:"· "}
+.jxf input,.jxf select,.jxf textarea{display:block;width:100%;box-sizing:border-box;margin-top:6px;background:var(--bg);border:1px solid var(--line2);border-radius:9px;padding:9px 11px;color:var(--text);font:inherit;font-size:14px;letter-spacing:0;text-transform:none;font-weight:400}
+.jxf textarea{resize:vertical;min-height:70px}
+.jxhelp{display:block;margin-top:5px;font-size:12px;font-weight:400;letter-spacing:0;text-transform:none;color:var(--dim)}
+.jxunits{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}.jxunits.one{grid-template-columns:1fr}
+.jxunits label{position:relative;display:block}.jxunits input{margin-top:0;padding-right:58px}
+.jxunits span{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:13px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--muted);pointer-events:none}
+.jxchips{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}.jxchips .pchip{text-transform:none;letter-spacing:0}
+.jxlrow{display:flex;gap:8px;margin-top:8px}.jxlrow input{margin-top:0;flex:1}.jxlrow .pbtn{white-space:nowrap;text-transform:none;letter-spacing:0}
+.jxlk{display:flex;align-items:center;gap:9px;margin-top:6px;padding:7px 10px;border:1px solid var(--line);border-radius:9px;text-transform:none;letter-spacing:0;color:var(--text)}
+.jxlk span{flex:1;min-width:0}.jxlk b{display:block;font-size:13.5px}.jxlk small{display:block;font-size:11.5px;font-weight:400;color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.jxcol{width:30px;height:30px;display:grid;place-items:center}
+.jxrep{align-self:end;margin-bottom:10px}
+.jxfoot{display:flex;gap:8px;align-items:center;margin-top:18px}.jxsp{flex:1}
+.jxdel{color:#d93025}
+.jxnote{margin:5px 0 0;font-size:13px;color:var(--text);opacity:.85;white-space:pre-wrap}
+.jxlinks{display:flex;gap:10px;flex-wrap:wrap;margin-top:5px}.jxlinks a{display:inline-flex;align-items:center;gap:4px;text-decoration:none}
+/* week view: time and length on each task */
+.pwtask{align-items:flex-start;white-space:normal}.pwtask>span{white-space:normal;display:block;overflow-wrap:anywhere}
+.pwtask .pwchk{margin-top:1px}
+.pwm{display:flex;align-items:center;gap:3px;font-size:10.5px;font-weight:600;opacity:.75;margin-top:1px;white-space:nowrap}
+.pwm em{font-style:normal;margin-right:4px}
+/* side panel: match the earlier JJ QBank look (Open Sans, lighter text, smaller thin icons) */
+.side .jjacct .who b,.side .nv{font-family:"Open Sans",Inter,system-ui,sans-serif}
+.side .jjacct .who b{font-size:15.5px!important;font-weight:400!important;color:#f1f4f8!important;letter-spacing:.01em}
+.side .pnav{padding:0 6px;gap:0;display:block}
+.side .nv{padding:13px 16px;margin:0;font-size:16.5px;font-weight:400;gap:9px;letter-spacing:0;color:#c3ccd8;line-height:1.5}
+.side .nv .ni{width:19px;height:19px;color:#c3ccd8}
+.side .nv .ni svg{width:18px;height:18px;stroke-width:1.5}
+.side .nv.on,.side .nv.on .ni{color:#fff;font-weight:400}
+.side .nv:hover,.side .nv:hover .ni{color:#fff}
+.side .nvgrp .qbchev{width:16px;height:16px;opacity:.9;stroke-width:1.8}
+.side .nvkids{margin-left:22px}
+.side .nvkid{padding:9px 14px;font-size:15px;gap:10px}
+.side .nvkid .ni svg{width:16px;height:16px}

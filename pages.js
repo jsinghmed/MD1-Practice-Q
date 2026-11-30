@@ -34,7 +34,7 @@
     layers:'<path d="M12 2l9 5-9 5-9-5z"/><path d="M3 12l9 5 9-5M3 17l9 5 9-5"/>', spark:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"/>',
     check:'<path d="M20 6L9 17l-5-5"/>', ext:'<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
     book:'<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/>', cards:'<rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/>',
-    pen:'<path d="M4 20h4L19 9l-4-4L4 16v4z"/>', q:'<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h5"/>', draw:'<path d="M3 21c3-1 5-3 7-6l7-7a2 2 0 0 0-3-3l-7 7c-3 2-5 4-6 7z"/>',
+    pen:'<path d="M4 20h4L19 9l-4-4L4 16v4z"/>', link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>', q:'<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h5"/>', draw:'<path d="M3 21c3-1 5-3 7-6l7-7a2 2 0 0 0-3-3l-7 7c-3 2-5 4-6 7z"/>',
     globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>', trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
     sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
     gamepad:'<rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 11v3M5.5 12.5h3M15.5 12h.01M18 13.5h.01"/>', screen:'<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>',
@@ -75,6 +75,9 @@
   const subjOf = e => SUBJ[e.c] || {n:e.c || "Class", k:"oth"};
   const SC = {phys:"#3b82f6", bio:"#8b5cf6", anat:"#ef4444", emb:"#f59e0b", his:"#ec4899", cb:"#22c55e", gen:"#14b8a6", eth:"#64748b", pbmr:"#0ea5e9", icm:"#84cc16", tbl:"#a855f7", oth:"#64748b"};
   const SUBJ_N = Object.fromEntries(SUBJ_PICK);
+  // a block's links: [{u, n}] (older blocks kept one link in b.u)
+  const blinks = b => (b.links && b.links.length ? b.links : (b.u ? [{u:b.u, n:""}] : [])).filter(l => /^https?:\/\//i.test(l.u));
+  const lname = l => l.n || l.u.replace(/^https?:\/\/(www\.)?/i, "").split("/")[0];
   const label = e => { const s = subjOf(e); return (e.c && s.k !== "oth" ? s.n + ": " : "") + e.x + (e.sgd ? " (SGD)" : ""); };
 
   // ---------- planner state ----------
@@ -189,8 +192,8 @@
     });
     // your own blocks
     p.blocks.forEach(b => { if (b.d === d || (b.rep && b.d <= d && parse(b.d).getDay() === parse(d).getDay()))
-      T.push({id:"B|" + b.id + "|" + d, type:"me", k:b.c || "", title:b.x, sub:[b.c && SUBJ_N[b.c], b.t ? t12(b.t) : (b.rep ? "Every " + DOW[parse(b.d).getDay()] : "Your block"), b.n ? b.n + " Anki card" + (b.n == 1 ? "" : "s") : ""].filter(Boolean).join(" · "),
-        mins:b.m || 0, mine:b.id, col:b.col || (b.c ? SC[b.c] : ""), url:b.u || "", rep:!!b.rep, vid:b.vid || ""}); });
+      T.push({id:"B|" + b.id + "|" + d, type:"me", k:b.c || "", title:b.x, sub:[b.c && SUBJ_N[b.c], b.t ? t12(b.t) : (b.rep ? "Every " + DOW[parse(b.d).getDay()] : "All day"), b.pg ? b.pg + " page" + (b.pg == 1 ? "" : "s") : "", b.n ? b.n + " Anki card" + (b.n == 1 ? "" : "s") : ""].filter(Boolean).join(" · "),
+        mins:b.m || 0, mine:b.id, col:b.col || (b.c ? SC[b.c] : ""), links:blinks(b), note:b.note || "", pg:b.pg || 0, tm:b.t || "", rep:!!b.rep, vid:b.vid || ""}); });
     return (taskCache[ck] = T);
   }
   const isDone = t => t.steps ? t.steps.every((_, i) => P().done[t.id + ":" + i]) : !!P().done[t.id];
@@ -210,13 +213,13 @@
     const sel = opts.sel && t.mine && !t.rep ? `<button class="jxsel ${selIds.has(t.mine) ? "on" : ""}" data-jxsel="${esc(t.mine)}" aria-label="Select">${selIds.has(t.mine) ? ic("check", 11) : ""}</button>` : "";
     return `<div class="ptask ${done ? "done" : ""} ${t.type} ${t.col ? "hasc" : ""}"${t.col ? ` style="--tc:${esc(t.col)}"` : ""}${drag}>${sel}
       <button class="pchk" data-jpdone="${esc(t.id)}" aria-label="${done ? "Mark not done" : "Mark done"}">${done ? ic("check", 13) : ""}</button>
-      <div class="ptt"><b>${esc(t.title)}</b><small>${esc(t.sub || "")}${t.steps && opts.steps === false ? ` · ${stepsDone(t)}/${t.steps.length} steps` : ""}</small>${steps}</div>
+      <div class="ptt"><b>${esc(t.title)}</b><small>${esc(t.sub || "")}${t.steps && opts.steps === false ? ` · ${stepsDone(t)}/${t.steps.length} steps` : ""}</small>${t.note ? `<p class="jxnote">${esc(t.note)}</p>` : ""}${t.links && t.links.length ? `<span class="jxlinks">${t.links.map(l => `<a class="lnk sm" href="${esc(l.u)}" target="_blank" rel="noopener">${ic("link", 12)}${esc(lname(l))}</a>`).join("")}</span>` : ""}${steps}</div>
       <span class="ptype ${ty[1]}">${ty[0]}</span>${t.mins ? `<span class="pmins">${mins(t.mins)}</span>` : `<span class="pmins"></span>`}
-      ${opts.noAct ? "" : act}${t.type === "lec" && t.act && t.act.chap && opts.steps !== false ? `<span class="plinks">${linkBtns(t.act.chap, {q:false})}</span>` : ""}${t.url && /^https?:\/\//i.test(t.url) ? `<a class="lnk sm" href="${esc(t.url)}" target="_blank" rel="noopener">Link</a>` : ""}${own ? `<button class="pdel" data-jxedit="${esc(t.mine)}" title="Edit">${ic("pen", 15)}</button><button class="pdel" data-jxdup="${esc(t.mine)}" title="Duplicate">${ic("layers", 15)}</button><button class="pdel" data-jpdel="${esc(t.mine)}" title="Delete this block">${ic("trash", 15)}</button>` : ""}</div>`;
+      ${opts.noAct ? "" : act}${t.type === "lec" && t.act && t.act.chap && opts.steps !== false ? `<span class="plinks">${linkBtns(t.act.chap, {q:false})}</span>` : ""}${own ? `<button class="pdel" data-jxedit="${esc(t.mine)}" title="Edit">${ic("pen", 15)}</button><button class="pdel" data-jxdup="${esc(t.mine)}" title="Duplicate">${ic("layers", 15)}</button><button class="pdel" data-jpdel="${esc(t.mine)}" title="Delete this block">${ic("trash", 15)}</button>` : ""}</div>`;
   }
   const evBlock = (e, lt) => e.k === "exam" ? `<div class="pev exam"><b>${esc(e.x)}</b><small>${t12(e.t)}</small></div>`
     : e.k === "review" ? `<div class="pev rv"><b>${esc(e.x)}</b></div>` : e.k === "remedial" ? ""
-    : `<div ${lt ? `role="button" tabindex="0" data-jpday="${e.d}"` : ""} class="pev ${studied(e) ? "" : "dim"} s-${subjOf(e).k} ${lt && isDone(lt) ? "done" : ""} ${lt ? "hasw" : ""}">${lt ? wchk(lt) : ""}<b>${esc(label(e))}</b><small>${t12(e.t)}${lt ? ` · ${stepsDone(lt)}/${lt.steps.length}` : ""}</small></div>`;
+    : `<div ${lt ? `role="button" tabindex="0" data-jxpop="${esc(lt.id)}"` : ""} class="pev ${studied(e) ? "" : "dim"} s-${subjOf(e).k} ${lt && isDone(lt) ? "done" : ""} ${lt ? "hasw" : ""}">${lt ? wchk(lt) : ""}<b>${esc(label(e))}</b><small>${t12(e.t)}${lt ? ` · ${stepsDone(lt)}/${lt.steps.length}` : ""}</small></div>`;
 
   // ---------- planner page ----------
   let cur = null;   // date the planner is looking at
@@ -271,7 +274,7 @@
       const day = addD(m, i), L = load(day), over = L.m > P().hours * 60 + 60;
       return `<div class="pday ${day === td ? "today" : ""} ${isRest(day) ? "rest" : ""}"><button class="pdh" data-jpday="${day}"><span>${DOW[parse(day).getDay()]}</span><b>${parse(day).getDate()}</b></button>
         <div class="pevs">${dayEv(day).filter(e => P().cls || e.k === "exam").map(e => { const lt = L.T.find(t => t.type === "lec" && t.id === day + "|L|" + e.t + "|" + e.c); return evBlock(e, lt); }).join("")}</div>
-        <div class="pwt">${L.T.filter(t => t.type !== "lec" || !P().cls).map(t => `<div role="button" tabindex="0" class="pwtask ${t.type} ${isDone(t) ? "done" : ""} ${t.col ? "hasc" : ""}"${t.col ? ` style="--tc:${esc(t.col)}"` : ""} data-jpday="${day}" title="${esc(t.title + (t.sub ? " · " + t.sub : ""))}">${wchk(t)}<span>${esc(t.type === "rev" ? "Review " + (t.steps.length) + " · " + t.title.split(" · ").pop() : t.type === "anki" ? "Anki" : t.type === "usmle" ? "USMLE Qs" : t.type === "lec" ? t.title + " · " + stepsDone(t) + "/" + t.steps.length : t.title.replace(/^Prep: /, "Prep · "))}</span></div>`).join("")}</div>
+        <div class="pwt">${L.T.filter(t => t.type !== "lec" || !P().cls).map(t => `<div role="button" tabindex="0" class="pwtask ${t.type} ${isDone(t) ? "done" : ""} ${t.col ? "hasc" : ""}"${t.col ? ` style="--tc:${esc(t.col)}"` : ""} data-jxpop="${esc(t.id)}" title="${esc(t.title + (t.sub ? " · " + t.sub : ""))}">${wchk(t)}<span>${esc(t.type === "rev" ? "Review " + (t.steps.length) + " · " + t.title.split(" · ").pop() : t.type === "anki" ? "Anki" : t.type === "usmle" ? "USMLE Qs" : t.type === "lec" ? t.title + " · " + stepsDone(t) + "/" + t.steps.length : t.title.replace(/^Prep: /, "Prep · "))}${t.tm || t.mins ? `<small class="pwm">${t.tm ? `<em>${t12(t.tm)}</em>` : ""}${t.mins ? ic("clock", 10) + mins(t.mins).replace(" min", "m").replace(" h", "h") : ""}</small>` : ""}</span></div>`).join("")}</div>
         <div class="pdf ${over ? "over" : ""}">${L.T.length ? `${L.dn}/${L.T.length} done · ${mins(L.m)}` : (isRest(day) ? "Rest day" : "")}</div>
         <button class="padd" data-jpadd="${day}">${ic("plus", 13)} Add</button></div>`;
     }).join("") + `</div><div class="plegend"><span><i class="t-lec"></i>Lecture work</span><span><i class="t-rev"></i>Spaced review</span><span><i class="t-anki"></i>Anki</span><span><i class="t-usmle"></i>USMLE Qs</span><span><i class="t-ramp"></i>Exam prep</span><span><i class="t-me"></i>Your blocks</span></div>`;
@@ -318,41 +321,80 @@
 
   // tick-off circle for the week view
   const wchk = t => `<button class="pwchk ${isDone(t) ? "on" : ""}" data-jpdone="${esc(t.id)}" aria-label="${isDone(t) ? "Mark not done" : "Mark done"}" title="${isDone(t) ? "Mark not done" : "Mark done"}">${isDone(t) ? ic("check", 9) : ""}</button>`;
-  document.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches('div[role="button"][data-jpday]')) { e.preventDefault(); e.target.click(); } });
+  document.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches('div[role="button"][data-jxpop]')) { e.preventDefault(); e.target.click(); } });
+  // ---------- week view: open a task in a popup instead of jumping to the day ----------
+  let popId = null;
+  function refreshPop(){
+    const w = $("jxPop"); if (!w) return; const t = findTask(popId);
+    if (!t) { w.remove(); popId = null; return; }
+    const d = t.id.startsWith("B|") ? t.id.split("|")[2] : t.id.split("|")[0];
+    w.querySelector(".jxpbody").innerHTML = taskRow(t);
+    w.querySelector(".jxpday").textContent = nice(d);
+  }
+  function openPop(id){
+    popId = id; const old = $("jxPop"); if (old) old.remove();
+    const w = document.createElement("div"); w.className = "pmodal"; w.id = "jxPop";
+    w.innerHTML = `<div class="pmbox jxpop" role="dialog" aria-modal="true" aria-label="Task"><div class="jxphead"><span class="jxpday"></span><button class="pdel" data-jxpclose aria-label="Close">${ic("x", 16)}</button></div><div class="jxpbody"></div></div>`;
+    document.body.appendChild(w); refreshPop();
+    w.addEventListener("click", ev => { if (ev.target === w || ev.target.closest("[data-jxpclose]")) { w.remove(); popId = null; return; }
+      if (ev.target.closest("[data-jpday],[data-jpact],a,[data-lk],[data-ak],[data-uw]")) { w.remove(); popId = null; return; }
+      setTimeout(refreshPop, 0); });
+  }
+  document.addEventListener("keydown", ev => { const w = $("jxPop"); if (ev.key === "Escape" && w && !document.querySelector(".jxbox")) { w.remove(); popId = null; } });
+  document.addEventListener("click", ev => { const t = ev.target.closest("[data-jxpop]"); if (!t || ev.target.closest(".pwchk")) return; openPop(t.dataset.jxpop); });
+
   // ---------- add / edit a block ----------
   // A block: {id, d, x, t, m, rep, c (subject), n (Anki cards), u (link), col, rem (minutes before, -1 none), vid (video id)}
   const COLS = ["", "#3b82f6", "#14b8a6", "#22c55e", "#f59e0b", "#ef4444", "#ec4899", "#8b5cf6", "#64748b"];
   function blockDialog(pre){
-    const ed = pre.id ? P().blocks.find(b => b.id === pre.id) : null, b = Object.assign({d:today(), x:"", t:"", m:60, rep:0, c:"", n:"", u:"", col:"", rem:-1}, ed || pre);
-    let col = b.col || "";
+    const ed = pre.id ? P().blocks.find(b => b.id === pre.id) : null, b = Object.assign({d:today(), x:"", t:"", m:0, rep:0, c:"", n:"", pg:"", note:"", col:"", rem:-1}, ed || pre);
+    let col = b.col || "", links = (ed ? blinks(ed) : (pre.u ? [{u:pre.u, n:""}] : [])).map(l => Object.assign({}, l));
+    const hm = +b.m || 0, CHIPS = [[15, "15m"], [30, "30m"], [45, "45m"], [60, "1h"], [90, "1h 30m"]];
     const w = document.createElement("div"); w.className = "pmodal"; w.innerHTML = `<div class="pmbox jxbox" role="dialog" aria-modal="true" aria-label="${ed ? "Edit block" : "Add a block"}">
-      <h3>${ed ? "Edit block" : "Add a block"}</h3><p class="sub">Your own study time, a video, a group session, the gym, anything you want on the plan.</p>
-      <label>What<input id="jpbX" maxlength="120" placeholder="e.g. Group study, Bootcamp video, Gym" value="${esc(b.x)}"></label>
-      <div class="prow2"><label>Class<select id="jpbC"><option value="">None</option>${SUBJ_PICK.map(([k, n]) => `<option value="${k}" ${b.c === k ? "selected" : ""}>${n}</option>`).join("")}</select></label>
-        <label>Anki cards<input id="jpbN" type="number" min="0" step="1" placeholder="Optional" value="${esc(b.n || "")}"></label></div>
-      <div class="prow2"><label>Date<input id="jpbD" type="date" value="${esc(b.d)}"></label><label>Time<input id="jpbT" type="time" value="${esc(b.t)}"></label><label>Minutes<input id="jpbM" type="number" min="0" step="5" value="${esc(b.m)}"></label></div>
-      <label>Link<input id="jpbU" type="url" maxlength="400" placeholder="Optional, e.g. a video or doc" value="${esc(b.u || "")}"></label>
-      <div class="prow2"><label>Reminder<select id="jpbR2">${[[-1,"None"],[0,"At the start time"],[5,"5 min before"],[15,"15 min before"],[30,"30 min before"],[60,"1 hour before"]].map(([v, l]) => `<option value="${v}" ${+b.rem === v ? "selected" : ""}>${l}</option>`).join("")}</select></label>
-        <label>Color<div class="jxcols">${COLS.map(c => `<button type="button" class="jxcol ${c === col ? "on" : ""}" data-col="${c}" style="${c ? "--tc:" + c : ""}" title="${c ? "Color" : "Class color"}">${c ? "" : "Auto"}</button>`).join("")}</div></label></div>
-      <label class="pchkl"><input type="checkbox" id="jpbR" ${b.rep ? "checked" : ""}> Repeat every week</label>
-      <div class="pmfoot"><button class="pbtn" data-jpcancel>Cancel</button><button class="pbtn pri" data-jpsave>${ed ? "Save" : "Add to plan"}</button></div></div>`;
+      <h3>${ed ? "Edit block" : "Add a block"}</h3>
+      <label class="jxf">What<input id="jpbX" maxlength="120" placeholder="e.g. JJ QBank Embryo, Go over notes, Gym" value="${esc(b.x)}"></label>
+      <div class="prow2"><label class="jxf">Date<input id="jpbD" type="date" value="${esc(b.d)}"></label><label class="jxf">Class <i>optional</i><select id="jpbC"><option value="">None</option>${SUBJ_PICK.map(([k, n]) => `<option value="${k}" ${b.c === k ? "selected" : ""}>${n}</option>`).join("")}</select></label></div>
+      <label class="jxf">Time <i>optional</i><input id="jpbT" type="time" value="${esc(b.t)}"><span class="jxhelp">Leave blank for an all-day item.</span></label>
+      <div class="jxf">Length <i>optional</i><div class="jxunits"><label><input id="jpbH" type="number" min="0" step="1" value="${Math.floor(hm / 60)}"><span>hr</span></label><label><input id="jpbMi" type="number" min="0" step="5" value="${hm % 60}"><span>min</span></label></div>
+        <div class="jxchips">${CHIPS.map(([v, l]) => `<button type="button" class="pchip" data-len="${v}">${l}</button>`).join("")}</div></div>
+      <div class="jxf">Pages <i>optional</i><div class="jxunits one"><label><input id="jpbP" type="number" min="0" step="1" value="${esc(b.pg || 0)}"><span>pages</span></label></div>
+        <div class="jxchips">${[10, 20, 30, 50].map(v => `<button type="button" class="pchip" data-pg="${v}">${v} pages</button>`).join("")}</div></div>
+      <div class="jxf">Anki cards <i>optional</i><div class="jxunits one"><label><input id="jpbN" type="number" min="0" step="1" value="${esc(b.n || 0)}"><span>cards</span></label></div><span class="jxhelp">How many AnKing cards go with this.</span></div>
+      <div class="jxf">Links <i>optional</i><div id="jxLinks"></div><input id="jpbU" type="url" maxlength="400" placeholder="Paste a link, e.g. https://…">
+        <div class="jxlrow"><input id="jpbUn" maxlength="60" placeholder="Name it (optional), e.g. Lecture slides"><button type="button" class="pbtn" data-addlink>Add link</button></div></div>
+      <label class="jxf">Notes <i>optional</i><textarea id="jpbNote" rows="3" maxlength="1000" placeholder="What needs to be done, or where to find it (e.g. slides 12 to 30 in the Week 6 folder)">${esc(b.note || "")}</textarea></label>
+      <div class="jxf">Color <i>optional</i><div class="jxcols">${COLS.map(c => `<button type="button" class="jxcol ${c === col ? "on" : ""}" data-col="${c}" style="${c ? "--tc:" + c : ""}" title="${c ? "Color" : "No color (uses the class color)"}">${c ? "" : ic("x", 11)}</button>`).join("")}</div></div>
+      <div class="prow2"><label class="jxf">Reminder<select id="jpbR2">${[[-1,"None"],[0,"At the start time"],[5,"5 min before"],[15,"15 min before"],[30,"30 min before"],[60,"1 hour before"]].map(([v, l]) => `<option value="${v}" ${+b.rem === v ? "selected" : ""}>${l}</option>`).join("")}</select></label>
+        <label class="pchkl jxrep"><input type="checkbox" id="jpbR" ${b.rep ? "checked" : ""}> Repeat every week</label></div>
+      <div class="pmfoot jxfoot">${ed ? `<button class="pbtn jxdel" data-bdel>Delete</button><button class="pbtn" data-bdup>Duplicate</button>` : ""}<span class="jxsp"></span><button class="pbtn" data-jpcancel>Cancel</button><button class="pbtn pri" data-jpsave>${ed ? "Save" : "Add to plan"}</button></div></div>`;
     document.body.appendChild(w); setTimeout(() => $("jpbX").focus(), 30);
+    const drawLinks = () => { $("jxLinks").innerHTML = links.map((l, i) => `<div class="jxlk">${ic("link", 13)}<span><b>${esc(lname(l))}</b><small>${esc(l.u)}</small></span><button type="button" class="pdel" data-rmlink="${i}" aria-label="Remove link">${ic("x", 14)}</button></div>`).join(""); };
+    drawLinks();
+    const addLink = () => { let u = $("jpbU").value.trim(); if (!u) return false; if (!/^https?:\/\//i.test(u)) u = "https://" + u; links.push({u, n:$("jpbUn").value.trim()}); $("jpbU").value = ""; $("jpbUn").value = ""; drawLinks(); return true; };
+    const read = () => { addLink(); const x = $("jpbX").value.trim(), dd = $("jpbD").value; if (!x || !dd) { $("jpbX").focus(); return null; }
+      const t = $("jpbT").value || "", rem = +$("jpbR2").value;
+      return {d:dd, x, t, m:Math.max(0, (parseInt($("jpbH").value) || 0) * 60 + (parseInt($("jpbMi").value) || 0)), rep:$("jpbR").checked ? 1 : 0, c:$("jpbC").value,
+        n:Math.max(0, parseInt($("jpbN").value) || 0) || "", pg:Math.max(0, parseInt($("jpbP").value) || 0) || "", links, u:"", note:$("jpbNote").value.trim(), col, rem:t ? rem : -1, vid:b.vid || ""}; };
     w.addEventListener("click", ev => {
-      const cb = ev.target.closest(".jxcol"); if (cb) { col = cb.dataset.col; w.querySelectorAll(".jxcol").forEach(x => x.classList.toggle("on", x === cb)); return; }
-      if (ev.target === w || ev.target.closest("[data-jpcancel]")) { w.remove(); return; }
-      if (ev.target.closest("[data-jpsave]")) {
-        const x = $("jpbX").value.trim(), dd = $("jpbD").value; if (!x || !dd) { $("jpbX").focus(); return; }
-        const u = $("jpbU").value.trim(), rem = +$("jpbR2").value, t = $("jpbT").value || "";
-        const nb = {id:ed ? ed.id : Date.now().toString(36), d:dd, x, t, m:Math.max(0, parseInt($("jpbM").value) || 0), rep:$("jpbR").checked ? 1 : 0,
-          c:$("jpbC").value, n:Math.max(0, parseInt($("jpbN").value) || 0) || "", u:/^https?:\/\//i.test(u) ? u : (u ? "https://" + u : ""), col, rem:t ? rem : -1, vid:b.vid || ""};
-        if (ed) Object.assign(ed, nb); else P().blocks.push(nb);
+      const T = ev.target;
+      const cb = T.closest(".jxcol"); if (cb) { col = cb.dataset.col; w.querySelectorAll(".jxcol").forEach(x => x.classList.toggle("on", x === cb)); return; }
+      const ln = T.closest("[data-len]"); if (ln) { const v = +ln.dataset.len; $("jpbH").value = Math.floor(v / 60); $("jpbMi").value = v % 60; return; }
+      const pg = T.closest("[data-pg]"); if (pg) { $("jpbP").value = pg.dataset.pg; return; }
+      if (T.closest("[data-addlink]")) { if (!addLink()) $("jpbU").focus(); return; }
+      const rm = T.closest("[data-rmlink]"); if (rm) { links.splice(+rm.dataset.rmlink, 1); drawLinks(); return; }
+      if (T === w || T.closest("[data-jpcancel]")) { w.remove(); return; }
+      if (T.closest("[data-bdel]")) { const bt = T.closest("[data-bdel]"); if (bt.dataset.armed !== "1") { bt.dataset.armed = "1"; bt.textContent = "Tap to confirm"; bt.classList.add("armed"); return; }
+        P().blocks = P().blocks.filter(x => x.id !== ed.id); flush(); w.remove(); A.toast("Block deleted"); return; }
+      if (T.closest("[data-bdup]")) { const nb = read(); if (!nb) return; Object.assign(ed, nb); P().blocks.push(copyBlock(ed)); flush(); w.remove(); A.toast("Block duplicated"); return; }
+      if (T.closest("[data-jpsave]")) { const nb = read(); if (!nb) return;
+        if (ed) Object.assign(ed, nb); else P().blocks.push(Object.assign({id:Date.now().toString(36)}, nb));
         if (nb.rem >= 0 && window.Notification && Notification.permission === "default") { try { Notification.requestPermission(); } catch(e) {} }
-        flush(); w.remove(); A.toast(ed ? "Block saved" : (nb.vid ? "Video added to your plan" : "Added to your plan"));
-      }
+        flush(); w.remove(); A.toast(ed ? "Block saved" : (nb.vid ? "Video added to your plan" : "Added to your plan")); }
     });
-    w.addEventListener("keydown", ev => { if (ev.key === "Escape") w.remove(); if (ev.key === "Enter" && ev.target.tagName === "INPUT") w.querySelector("[data-jpsave]").click(); });
+    w.addEventListener("keydown", ev => { if (ev.key === "Escape") w.remove();
+      if (ev.key === "Enter" && ev.target.tagName === "INPUT") { ev.preventDefault(); if (ev.target.id === "jpbU" || ev.target.id === "jpbUn") addLink(); else w.querySelector("[data-jpsave]").click(); } });
   }
-  const copyBlock = (b, d) => Object.assign({}, b, {id:Date.now().toString(36) + Math.random().toString(36).slice(2, 5), d:d || b.d});
+  const copyBlock = (b, d) => Object.assign({}, b, {links:(b.links || []).map(l => Object.assign({}, l)), id:Date.now().toString(36) + Math.random().toString(36).slice(2, 5), d:d || b.d});
 
   // ---------- drag to reorder, select and move (day view) ----------
   let selMode = false; const selIds = new Set();
@@ -524,7 +566,7 @@
       if (ds.jxak === "reset") { t.dataset.armed = ""; t.textContent = "Reset"; t.classList.remove("armed"); }
       akDo(ds.jxak, ds.k, t); return; }
   });
-  function flush(){ for (const k in taskCache) delete taskCache[k]; A.save(); A.rerender(); }
+  function flush(){ setTimeout(refreshPop, 0); for (const k in taskCache) delete taskCache[k]; A.save(); A.rerender(); }
 
   // ---------- clicks ----------
   document.addEventListener("click", ev => {

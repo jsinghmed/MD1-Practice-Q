@@ -26,7 +26,7 @@
 <meta name="twitter:image" content="https://jjqbank.com/og-image.png">
 <script>try{var th=localStorage.getItem("msk-theme")||"light";document.documentElement.setAttribute("data-theme",th);}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#0d1117; --panel:#161b22; --card:#11161d; --choice:#1a2029; --choice-h:#202733; --hover:#1c222b;
@@ -1246,7 +1246,7 @@ button.dst:hover{background:var(--hover)}
 .updB{animation:updIn .35s ease both;max-width:calc(100vw - 32px)}@keyframes updIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @media (max-width:600px){.updB{right:16px;bottom:16px}}
 </style>
-<link rel="stylesheet" href="pages.css?v=7">
+<link rel="stylesheet" href="pages.css?v=10">
 </head>
 <body>
 <div class="c100v" id="c100v" hidden role="dialog" aria-label="100 D&amp;GA Conceptions">
@@ -1339,7 +1339,7 @@ button.dst:hover{background:var(--hover)}
 <script src="followups.js?v=1"></script>
 <script src="schedule/md1-fall-2026.js?v=1"></script>
 <script src="schedule/md1-videos.js?v=1"></script>
-<script src="pages.js?v=5"></script>
+<script src="pages.js?v=7"></script>
 <script>
 (function(){
 // =====================================================================
@@ -2364,9 +2364,9 @@ document.addEventListener("change", e=>{
   else if (id==="nbMScr") { NB.m.scr = e.target.checked; }
 });
 document.addEventListener("keydown", e=>{ if (e.key==="Escape" && nbModal && view==="guides") { nbModal = null; nbRerender(); } });
-const NVS = p => `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const NVS = p => `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
 const NVI = {
-  plan: NVS('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M7 14h2M11 14h2M15 14h2M7 17.5h2M11 17.5h2"/>'),
+  plan: NVS('<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M4 15.5h16M9.3 10v11M14.7 10v11"/>'),
   qbank: NVS('<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h5"/>'),
   tools: NVS('<path d="M12 2l9 5-9 5-9-5z"/><path d="M3 12l9 5 9-5M3 17l9 5 9-5"/>'),
   method: NVS('<path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/>'),
@@ -2376,9 +2376,10 @@ const NVI = {
   gear: NVS('<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>'),
   help: NVS('<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.7M12 17h.01"/>'),
   osce: NVS('<path d="M5 3v6a4 4 0 0 0 8 0V3"/><path d="M9 13v2a5 5 0 0 0 10 0v-2"/><circle cx="19" cy="11" r="2"/>'),
-  home: NVS('<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>'),
+  home: NVS('<path d="M3 10.5L12 3l9 7.5"/><path d="M5 9v11a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9"/>'),
   plus: NVS('<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 8v8M8 12h8"/>'),
   notes: NVS('<path d="M4 20h4L19 9l-4-4L4 16v4z"/>'),
+  book: NVS('<path d="M6 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M8 3v18M11 8h5M11 12h5"/>'),
   inc: NVS('<circle cx="12" cy="12" r="9"/><path d="M15 9l-6 6M9 9l6 6"/>'),
   flag: NVS('<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>'),
   un: NVS('<circle cx="12" cy="12" r="9"/>'),
@@ -2560,7 +2561,7 @@ function renderChaps(){
         + (ETH || course().noNbme ? "" : kid('data-act="guides"', "NBME Dashboard", vw==="guides"||vw==="guide", "", "nbme"))
 ))
     + navRow('data-act="anki"', NVI.cards, "Flashcards", (S.anki.length + S.fc.length)||"", vw==="anki")
-    + navRow('data-act="notebook"'+hid, NVI.notes, "My Notebook", "", vw==="notebook")
+    + navRow('data-act="notebook"'+hid, NVI.book, "My Notebook", "", vw==="notebook")
     + `</div>`;
   const navRest = ``;
   if (thxAllowed && S.course==="crs") { const tO = NO.thx!==undefined ? NO.thx : vw==="thorax"; h += `<div class="nvg pnav">` + grp("thx", NVI.guide, "Thorax Study Guide", vw==="thorax", tO, thxSide().replace(/^<div class="chap-h">[\s\S]*?<\/div>/, "")) + `</div>`; }
