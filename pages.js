@@ -283,7 +283,7 @@
       const day = addD(m, i), L = load(day), over = L.m > P().hours * 60 + 60;
       return `<div class="pday ${day === td ? "today" : ""} ${isRest(day) ? "rest" : ""}" data-wday="${day}"><button class="pdh" data-jpday="${day}"><span>${DOW[parse(day).getDay()]}</span><b>${parse(day).getDate()}</b></button>
         <div class="pevs">${dayEv(day).filter(e => P().cls || e.k === "exam").map(e => { const lt = L.T.find(t => t.type === "lec" && t.id === day + "|L|" + e.t + "|" + e.c); return evBlock(e, lt); }).join("")}</div>
-        <div class="pwt">${L.T.filter(t => t.type !== "lec" || !P().cls || t.moved).map(t => `<div role="button" tabindex="0"${t.mine && t.rep ? "" : ` draggable="true" data-jxwd="${esc(t.mine ? "B|" + t.mine : t.id)}"`} class="pwtask ${t.type} ${isDone(t) ? "done" : ""} ${t.col ? "hasc" : ""}"${t.col ? ` style="--tc:${esc(t.col)}"` : ""} data-jxpop="${esc(t.id)}" title="${esc(t.title + (t.sub ? " · " + t.sub : ""))}">${wchk(t)}<span>${t.qs ? `<button class="pwplay" data-jxqs="${esc(t.mine)}|${t.day}" title="Go to these questions" aria-label="Go to these questions">${ic("play", 9)}</button>` : ""}${esc(t.type === "rev" ? "Review " + (t.steps.length) + " · " + t.title.split(" · ").pop() : t.type === "anki" ? "Anki" : t.type === "usmle" ? "USMLE Qs" : t.type === "lec" ? t.title + " · " + stepsDone(t) + "/" + t.steps.length : t.title.replace(/^Prep: /, "Prep · "))}${t.tm || t.mins ? `<small class="pwm">${t.tm ? `<em>${t12(t.tm)}</em>` : ""}${t.mins ? ic("clock", 10) + mins(t.mins).replace(" min", "m").replace(" h", "h") : ""}</small>` : ""}</span></div>`).join("")}</div>
+        <div class="pwt">${doneLast(ordered(day, L.T.filter(t => t.type !== "lec" || !P().cls || t.moved))).map(t => `<div role="button" tabindex="0"${t.mine && t.rep ? "" : ` draggable="true" data-jxwd="${esc(t.mine ? "B|" + t.mine : t.id)}"`} class="pwtask ${t.type} ${isDone(t) ? "done" : ""} ${t.col ? "hasc" : ""}"${t.col ? ` style="--tc:${esc(t.col)}"` : ""} data-jxpop="${esc(t.id)}" title="${esc(t.title + (t.sub ? " · " + t.sub : ""))}">${wchk(t)}<span>${t.qs ? `<button class="pwplay" data-jxqs="${esc(t.mine)}|${t.day}" title="Go to these questions" aria-label="Go to these questions">${ic("play", 9)}</button>` : ""}${esc(t.type === "rev" ? "Review " + (t.steps.length) + " · " + t.title.split(" · ").pop() : t.type === "anki" ? "Anki" : t.type === "usmle" ? "USMLE Qs" : t.type === "lec" ? t.title + " · " + stepsDone(t) + "/" + t.steps.length : t.title.replace(/^Prep: /, "Prep · "))}${t.tm || t.mins ? `<small class="pwm">${t.tm ? `<em>${t12(t.tm)}</em>` : ""}${t.mins ? ic("clock", 10) + mins(t.mins).replace(" min", "m").replace(" h", "h") : ""}</small>` : ""}</span></div>`).join("")}</div>
         <div class="pdf ${over ? "over" : ""}">${L.T.length ? `${L.dn}/${L.T.length} done · ${mins(L.m)}` : (isRest(day) ? "Rest day" : "")}</div>
         <button class="padd" data-jpadd="${day}">${ic("plus", 13)} Add</button></div>`;
     }).join("") + `</div><div class="plegend"><span><i class="t-lec"></i>Lecture work</span><span><i class="t-rev"></i>Spaced review</span><span><i class="t-anki"></i>Anki</span><span><i class="t-usmle"></i>USMLE Qs</span><span><i class="t-ramp"></i>Exam prep</span><span><i class="t-me"></i>Your blocks</span><em class="jxdraghint">Drag a task to move it to another day</em></div>`;
@@ -295,7 +295,7 @@
         <div class="pdbtns">${L.T.some(t => t.mine && !t.rep) ? `<button class="pbtn ${selMode ? "on" : ""}" data-jxselmode>${selMode ? "Done selecting" : "Select"}</button>` : ""}<button class="pbtn" data-jpadd="${d}">${ic("plus", 14)} Add a block</button></div></div>
       ${selMode ? `<div class="jxbar"><b>${selIds.size} selected</b><span>Move to</span><input type="date" id="jxMoveD" value="${addD(d, 1)}"><button class="pbtn pri" data-jxmove ${selIds.size ? "" : "disabled"}>Move</button><button class="pbtn" data-jxdupsel ${selIds.size ? "" : "disabled"}>Duplicate</button></div>` : ""}
       ${ev.length ? `<div class="pclasses"><div class="plbl">${P().cls ? "Classes" : "Exams"}</div>${ev.map(e => evBlock(e)).join("")}</div>` : ""}
-      <div class="plbl">Your plan<span class="jxhint">Drag to reorder</span></div><div class="jxlist" data-jxday="${d}">${L.T.length ? ordered(d, L.T).map(t => taskRow(t, {drag:true, sel:selMode})).join("") : `<div class="pempty">No tasks today.</div>`}</div></div>`;
+      <div class="plbl">Your plan<span class="jxhint">Drag to reorder</span></div><div class="jxlist" data-jxday="${d}">${L.T.length ? doneLast(ordered(d, L.T)).map(t => taskRow(t, {drag:true, sel:selMode})).join("") : `<div class="pempty">No tasks today.</div>`}</div></div>`;
   }
   function monthView(d){
     const first = parse(d); first.setDate(1); const start = monday(iso(first)), mo = first.getMonth(), td = today();
@@ -500,6 +500,7 @@
 
   // ---------- drag to reorder, select and move (day view) ----------
   let selMode = false; const selIds = new Set();
+  const doneLast = T => T.filter(t => !isDone(t)).concat(T.filter(isDone));   // checked-off tasks sink to the bottom
   function ordered(d, T){ const o = P().ord[d]; if (!o || !o.length) return T; const ix = t => { const i = o.indexOf(t.id); return i < 0 ? 1e3 + T.indexOf(t) : i; }; return T.slice().sort((a, b) => ix(a) - ix(b)); }
   let dragId = null;
   document.addEventListener("dragstart", e => { const r = e.target.closest && e.target.closest("[data-jxdrag]"); if (!r) return; dragId = r.dataset.jxdrag; r.classList.add("jxdragging"); try { e.dataTransfer.setData("text/plain", dragId); e.dataTransfer.effectAllowed = "move"; } catch(x) {} });
@@ -734,7 +735,7 @@
     const td = today(), T = tasksFor(td), O = overdue(), list = dashTab === "over" ? O : T;
     return `<div class="card dcard dplan"><div class="dch"><h3>Study Planner</h3><span class="dmeta">Today, ${longDate(td)} · <button class="lnk" data-jpview="planner">View plan</button></span></div>
       <div class="dtabs"><button class="${dashTab === "up" ? "on" : ""}" data-jptab="up">Today</button><button class="${dashTab === "over" ? "on" : ""}" data-jptab="over">Overdue${O.length ? `<span class="dcnt">${O.length}</span>` : ""}</button></div>
-      ${list.length ? list.slice(0, 8).map(t => taskRow(t, {steps:false, noDel:true})).join("") + (list.length > 8 ? `<button class="lnk dmore" data-jpview="planner">${list.length - 8} more in the planner</button>` : "")
+      ${list.length ? doneLast(list).slice(0, 8).map(t => taskRow(t, {steps:false, noDel:true})).join("") + (list.length > 8 ? `<button class="lnk dmore" data-jpview="planner">${list.length - 8} more in the planner</button>` : "")
         : `<div class="pempty">${dashTab === "over" ? "Nothing overdue. Nice." : "Nothing planned today."}</div>`}</div>`;
   };
   J.dashProgress = function(){
