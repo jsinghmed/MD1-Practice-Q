@@ -73,8 +73,10 @@
   };
   const SUBJ_PICK = [["phys","Physiology"],["bio","Biochemistry"],["anat","Anatomy"],["emb","Embryology"],["his","Histology"],["cb","Cell Biology"],["gen","Genetics"],["eth","Ethics"],["pbmr","PBMR"],["icm","ICM"],["tbl","TBL"]];
   const subjOf = e => SUBJ[e.c] || {n:e.c || "Class", k:"oth"};
-  const SC = {phys:"#3b82f6", bio:"#8b5cf6", anat:"#ef4444", emb:"#f59e0b", his:"#ec4899", cb:"#22c55e", gen:"#14b8a6", eth:"#64748b", pbmr:"#0ea5e9", icm:"#84cc16", tbl:"#a855f7", oth:"#64748b"};
+  const SC = {phys:"#3b82f6", bio:"#8b5cf6", anat:"#ef4444", emb:"#f59e0b", his:"#ec4899", cb:"#22c55e", gen:"#14b8a6", eth:"#64748b", pbmr:"#0ea5e9", icm:"#84cc16", tbl:"#78716c", oth:"#64748b"};
   const SUBJ_N = Object.fromEntries(SUBJ_PICK);
+  // which color is which class: any block (questions, videos, your own study time) with a class gets that class's color
+  const subjLegend = () => `<div class="jxsleg"><b>Class colors</b>${SUBJ_PICK.map(([k, n]) => `<span><i style="background:${SC[k]}"></i>${n}</span>`).join("")}<small>Pick a class when you add a block and it takes that color. Blocks without a class stay yellow.</small></div>`;
   // a block's links: [{u, n}] (older blocks kept one link in b.u)
   const blinks = b => (b.links && b.links.length ? b.links : (b.u ? [{u:b.u, n:""}] : [])).filter(l => /^https?:\/\//i.test(l.u));
   const lname = l => l.n || l.u.replace(/^https?:\/\/(www\.)?/i, "").split("/")[0];
@@ -265,7 +267,7 @@
         <div class="pnav"><button class="pbtn ${p.cls ? "on" : ""}" data-jptog="cls" aria-pressed="${!!p.cls}">${ic("cal", 15)}${p.cls ? "Hide classes" : "Show classes"}</button><div class="seg">${["day","week","month"].map(k => `<button class="${v === k ? "on" : ""}" data-jpv="${k}">${k[0].toUpperCase() + k.slice(1)}</button>`).join("")}</div>
           <button class="ibtn" data-jpgo="-1" title="Previous">${ic("back", 16)}</button><button class="pbtn" data-jpgo="0">Today</button><button class="ibtn" data-jpgo="1" title="Next">${ic("chev", 16)}</button><b class="ptitle">${title}</b></div></div>
       ${after}
-      <div class="pgrid ${v === "day" ? "" : "wide"}"><div class="pmain">${body}</div><div class="pside">${sidePanel()}</div></div></div>`);
+      <div class="pgrid ${v === "day" ? "" : "wide"}"><div class="pmain">${body}${subjLegend()}</div><div class="pside">${sidePanel()}</div></div></div>`);
   };
   function load(d){ const T = tasksFor(d); return {T, m:T.reduce((a, t) => a + (t.mins || 0), 0), dn:T.filter(isDone).length}; }
   function weekView(d){
@@ -423,7 +425,7 @@
     const w = document.createElement("div"); w.className = "pmodal"; w.innerHTML = `<div class="pmbox jxbox" role="dialog" aria-modal="true" aria-label="${ed ? "Edit block" : "Add a block"}">
       <h3>${ed ? "Edit block" : "Add a block"}</h3>
       <label class="jxf">What<input id="jpbX" maxlength="120" placeholder="e.g. JJ QBank Embryo, Go over notes, Gym" value="${esc(b.x)}"></label>
-      <div class="prow2"><label class="jxf">Date<input id="jpbD" type="date" value="${esc(b.d)}"></label><label class="jxf">Class <i>optional</i><select id="jpbC"><option value="">None</option>${SUBJ_PICK.map(([k, n]) => `<option value="${k}" ${b.c === k ? "selected" : ""}>${n}</option>`).join("")}</select></label></div>
+      <div class="prow2"><label class="jxf">Date<input id="jpbD" type="date" value="${esc(b.d)}"></label><label class="jxf">Class <i>optional</i><span class="jxcdot" id="jxCdot"></span><select id="jpbC"><option value="">None</option>${SUBJ_PICK.map(([k, n]) => `<option value="${k}" ${b.c === k ? "selected" : ""}>${n}</option>`).join("")}</select></label></div>
       <div class="jxf">Questions <i>optional</i><div class="jxqpick"><label>Subject<select id="jpbQs"><option value="">None</option>${qsSubjects(b.qs && chapOf(b.qs.k) && chapOf(b.qs.k).pfx)}</select></label><label id="jxQlL">Lecture or topic<select id="jpbQk"></select></label></div>
         <div class="jxqsrow" id="jxQsRow"><div class="jxunits"><label><input id="jpbQa" type="number" min="1" step="1" value="${b.qs ? b.qs.a : 1}"><span>from Q</span></label><label><input id="jpbQb" type="number" min="1" step="1" value="${b.qs ? b.qs.b : ""}"><span>to Q</span></label></div>
           <div class="jxchips">${[10, 20, 30, 40].map(v => `<button type="button" class="pchip" data-qn="${v}">First ${v}</button>`).join("")}<button type="button" class="pchip" data-qn="all">All</button></div>
@@ -454,7 +456,9 @@
     fillLec(b.qs && b.qs.k);
     $("jpbQs").onchange = () => { fillLec(""); $("jpbQa").value = 1; $("jpbQb").value = ""; qsSync(true);
       const h = A.chapters().find(c => c.pfx === $("jpbQs").value && c.head), k = h ? secSubj(h.sec) : ""; if (k && (!$("jpbC").value || $("jpbC").dataset.auto === "1")) { $("jpbC").value = k; $("jpbC").dataset.auto = "1"; } };
-    $("jpbC").addEventListener("change", () => { $("jpbC").dataset.auto = ""; });
+    $("jpbC").addEventListener("change", () => { $("jpbC").dataset.auto = ""; cdot(); });
+    const cdot = () => { const k = $("jpbC").value, d = $("jxCdot"); d.style.background = k ? SC[k] : "transparent"; d.title = k ? "This class's color on your plan" : ""; d.style.display = k ? "" : "none"; };
+    cdot(); $("jpbQs").addEventListener("change", cdot);
     $("jpbQk").onchange = () => { $("jpbQa").value = 1; $("jpbQb").value = ""; qsSync(true); }; $("jpbQa").onchange = $("jpbQb").onchange = () => qsSync(true);
     $("jpbX").oninput = () => { $("jpbX").dataset.auto = ""; };
     qsSync(false);
