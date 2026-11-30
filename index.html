@@ -1564,17 +1564,21 @@ if (window.JJFU) JJFU.bind({ get S(){ return S; }, get view(){ return view; }, s
   navRow:(...a)=>navRow(...a), secLabel:(q,c)=>secLabel(q,c) });
 
 if (window.JJP) JJP.bind({ get S(){ return S; }, get view(){ return view; }, esc:x=>esc(x), save:()=>save(), toast:m=>toast(m), showPage:h=>showPage(h),
-  openChapter:(k,i)=>{ if (!STATIC_BY_KEY[k] && !String(k).includes(":rv:")) { toast("Those questions aren't on the site yet"); return; } goKey(k); },
+  openChapter:(k,i)=>{ if (!STATIC_BY_KEY[k] && !String(k).includes(":rv:")) { toast("Those questions aren't on the site yet"); return; }
+    const L = STATIC_BY_KEY[k] || getChap(k), co = L && chapCourse(L);   // a lecture in another module (Genetics, Ethics…): switch to it first
+    if (co && COURSE_BY_ID[co] && co !== S.course) { if (view !== "quiz") quizCourse = S.course; S.curBy[S.course] = S.cur; S.course = co; }
+    goKey(k); },
   setView:v=>{ view = v; $("side").classList.remove("open"); renderAll(); $("main").scrollTo({top:0}); window.scrollTo({top:0}); }, rerender:()=>renderAll(),
   sections:()=>SECTIONS.map(x=>({prefix:x.prefix, name:x.name, all:x.all, course:x.course})), chapters:()=>STATIC, course:()=>course(), toolGroups:()=>TOOL_GROUPS[S.course]||[], links:k=>({ak:!!ANKING[k], uw:!!UWORLD[k]}), setCourse:id=>{ switchCourse(id); },
   openRange:(k,a,b)=>{ const L = STATIC_BY_KEY[k]; if (!L) { toast("Those questions aren't on the site anymore"); return false; }
-    if (L.course && L.course !== S.course) { S.curBy[S.course] = S.cur; S.course = L.course; }
+    if (L.course && L.course !== S.course) { if (view !== "quiz") quizCourse = S.course; S.curBy[S.course] = S.cur; S.course = L.course; }
     openChapter("rng|"+k+"|"+a+"|"+b); return true; },
   rangeIds:(k,a,b)=>{ const L = STATIC_BY_KEY[k]; return L ? L.ids.slice(Math.max(0,a-1), b).filter(id=>byId[id]) : []; },
   answered:id=>!!byId[id] && answered(byId[id], S),
   startTest:(ids,o)=>startTest(ids.filter(id=>byId[id]),o), openTest:id=>{ const t = S.tests.find(x=>x.id===id); if (!t) return false; if (t.finished) { view = "report"; reportTest = t.id; renderAll(); } else openChapter("test:"+t.id); return true; } });
 let view = "home";          // home | quiz | builder | notes | search | report
 let quizFrom = null;        // the page you were on before opening questions, so Exit takes you back there
+let quizCourse = null;      // the module you were in, when opening questions switched to another module
 let reportTest = null;
 let mode = null;            // highlight tool: "hl" | null
 let qtHidden = false; try { qtHidden = localStorage.getItem("msk-qtimer") === "hide"; } catch(e) {}
@@ -1751,7 +1755,8 @@ function leaveSearch(){
 }
 function openChapter(key, at){
   if (key !== "search") searchRet = null;
-  if (view !== "quiz") quizFrom = {view, y:(($("main")||{}).scrollTop||0) || window.scrollY || 0};
+  if (view !== "quiz") quizFrom = {view, y:(($("main")||{}).scrollTop||0) || window.scrollY || 0, course:quizCourse || S.course};
+  quizCourse = null;
   S.cur = key; S.curBy[S.course] = key; if (at !== undefined) S.pos[key] = at;
   if (secOf(key)) S.openSec = secOf(key);
   view = "quiz"; paused = false; save();
@@ -5191,7 +5196,8 @@ document.addEventListener("click", e=>{
   if (t.closest("#uHome2")) {   // Exit: back to the page you came from (QBank subject, planner, previous tests...), not the dashboard
     const cc = getChap(S.cur), f = quizFrom; openMenu = null; let y = 0;
     if (cc && (cc.nbme || (cc.test && cc.test.nbme))) view = "guides";
-    else if (f && f.view && !["quiz","report","search"].includes(f.view)) { view = f.view; y = f.y || 0; }
+    else if (f && f.view && !["quiz","report","search"].includes(f.view)) { view = f.view; y = f.y || 0;
+      if (f.course && f.course !== S.course && COURSE_BY_ID[f.course]) { S.curBy[S.course] = S.cur; S.course = f.course; S.cur = S.curBy[f.course] || S.cur; } }
     else if (cc && cc.test) view = "tests";
     else { const pf = cc && (cc.pfx || secOf(cc.rng || S.cur)); if (pf && SEC_BY_PFX[pf]) { S.qbSec = pf; view = "qbank"; } else view = "home"; }
     save(); renderAll(); $("main").scrollTo({top:y}); window.scrollTo({top:y}); return; }
@@ -5621,7 +5627,7 @@ function hlmDraw(){
   const r = hlmRange(...S0[hlm.i]); if (!r) { box.innerHTML = ""; return; }
   box.innerHTML = [...r.getClientRects()].filter(x=>x.width > 1).map(x=>`<i style="left:${x.left-3}px;top:${x.top-2}px;width:${x.width+6}px;height:${x.height+4}px"></i>`).join("");
 }
-function hlmOn(){ const q = curQ(); if (!q || !$("stem")) return; hlm = {on:true, i:0, q:q.id}; hlmDraw(); hlmShow(); }
+function hlmOn(){ const q = curQ(); if (!q || !$("stem")) { toast("Open a question to use highlight mode"); return; } hlm = {on:true, i:0, q:q.id}; hlmDraw(); hlmShow(); }
 function hlmOff(){ hlm.on = false; hlmDraw(); }
 function hlmShow(){ const S0 = hlmSents(), r = S0[hlm.i] && hlmRange(...S0[hlm.i]); if (!r) return; const x = r.getBoundingClientRect();
   if (x.top < 70 || x.bottom > window.innerHeight - 120) { const el = r.startContainer.parentElement; el && el.scrollIntoView({block:"center", behavior:"smooth"}); setTimeout(hlmDraw, 350); } }
