@@ -5548,9 +5548,10 @@ function rmDo(act){                                                // returns tr
   if (view!=="quiz" || !chap() || (timedActive() && paused)) return false;
   if (act==="hl") { if (hlm.on) hlmOff(); else hlmOn(); return true; }
   if (hlm.on) {                                                       // highlight mode: the D-pad moves by sentence, A highlights
-    if (act==="up" || act==="down") { hlmMove(act==="down" ? 1 : -1); return true; }
+    if (act==="next" || act==="prev") { hlmMove(act==="next" ? 1 : -1); return true; }      // D-pad right/left: one word
+    if (act==="up" || act==="down") { hlmJump(act==="down" ? 1 : -1); return true; }       // D-pad down/up: next/previous sentence
     if (act==="go") { hlmToggle(); return true; }
-    if (act==="next" || act==="prev") hlmOff(); else return true;
+    return true;
   }
   const n = chap().ids.length;
   if (act==="prev") { if (pos() <= 0) return false; go(pos()-1); return true; }
@@ -5608,6 +5609,15 @@ function hlmSents(){                                                  // sentenc
   if (T.slice(s).trim()) out.push([s, T.length]);
   return out.map(([a, b])=>{ while (a < b && /\s/.test(T[a])) a++; while (b > a && /\s/.test(T[b-1])) b--; return [a, b]; }).filter(([a, b])=>b > a);
 }
+function hlmWords(){                                                  // word ranges [start, end] (trailing punctuation left out)
+  const el = $("stem"); if (!el) return [];
+  const T = hlmText(el), out = [], re = /\S+/g; let m;
+  while ((m = re.exec(T))) { let a = m.index, b = a + m[0].length;
+    while (b > a + 1 && /[.,;:!?)\]”"'’]/.test(T[b-1])) b--; while (a < b - 1 && /[(\[“"'‘]/.test(T[a])) a++; out.push([a, b]); }
+  return out;
+}
+function hlmMarkedAt(off){ const el = $("stem"), tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let pos = 0;
+  for (let n = tw.nextNode(); n; n = tw.nextNode()) { if (off < pos + n.data.length) return !!(n.parentElement && n.parentElement.closest("mark")); pos += n.data.length; } return false; }
 function hlmText(el){ let T = ""; const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); for (let n = tw.nextNode(); n; n = tw.nextNode()) T += n.data; return T; }
 function hlmRange(a, b){
   const el = $("stem"), tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), r = document.createRange(); let pos = 0, sn = null;
@@ -5621,21 +5631,38 @@ function hlmDraw(){
   let box = $("hlmBox"); if (!hlm.on) { if (box) box.remove(); const h = $("hlmHint"); if (h) h.remove(); return; }
   const q = curQ(); if (view!=="quiz" || !q || q.id !== hlm.q || !$("stem")) { hlmOff(); return; }
   if (!box) { box = document.createElement("div"); box.id = "hlmBox"; document.body.appendChild(box); }
-  if (!$("hlmHint")) { const h = document.createElement("div"); h.id = "hlmHint"; h.innerHTML = `<b>Highlight mode</b><span>▲ ▼ move</span><span>A highlight</span><span>Top done</span><span>Hold Top: clear</span>`; document.body.appendChild(h); }
-  const S0 = hlmSents(); if (!S0.length) { box.innerHTML = ""; return; }
+  if (!$("hlmHint")) { const h = document.createElement("div"); h.id = "hlmHint"; h.innerHTML = `<b>Highlight mode</b><span>◀ ▶ word</span><span>▲ ▼ sentence</span><span>A highlight</span><span>Top done</span><span>Hold Top: clear</span>`; document.body.appendChild(h); }
+  const S0 = hlmWords(); if (!S0.length) { box.innerHTML = ""; return; }
   hlm.i = Math.max(0, Math.min(hlm.i, S0.length - 1));
   const r = hlmRange(...S0[hlm.i]); if (!r) { box.innerHTML = ""; return; }
   box.innerHTML = [...r.getClientRects()].filter(x=>x.width > 1).map(x=>`<i style="left:${x.left-3}px;top:${x.top-2}px;width:${x.width+6}px;height:${x.height+4}px"></i>`).join("");
 }
 function hlmOn(){ const q = curQ(); if (!q || !$("stem")) { toast("Open a question to use highlight mode"); return; } hlm = {on:true, i:0, q:q.id}; hlmDraw(); hlmShow(); }
 function hlmOff(){ hlm.on = false; hlmDraw(); }
-function hlmShow(){ const S0 = hlmSents(), r = S0[hlm.i] && hlmRange(...S0[hlm.i]); if (!r) return; const x = r.getBoundingClientRect();
+function hlmShow(){ const S0 = hlmWords(), r = S0[hlm.i] && hlmRange(...S0[hlm.i]); if (!r) return; const x = r.getBoundingClientRect();
   if (x.top < 70 || x.bottom > window.innerHeight - 120) { const el = r.startContainer.parentElement; el && el.scrollIntoView({block:"center", behavior:"smooth"}); setTimeout(hlmDraw, 350); } }
-function hlmMove(d){ const n = hlmSents().length; if (!n) return; hlm.i = Math.max(0, Math.min(n - 1, hlm.i + d)); hlmDraw(); hlmShow(); }
+function hlmMove(d){ const n = hlmWords().length; if (!n) return; hlm.i = Math.max(0, Math.min(n - 1, hlm.i + d)); hlmDraw(); hlmShow(); }
+function hlmJump(d){                                                  // to the first word of the next / previous sentence
+  const W = hlmWords(), Sn = hlmSents(); if (!W.length || !Sn.length) return;
+  const cur = W[hlm.i][0], first = si => W.findIndex(w=>w[0] >= Sn[si][0]);
+  let si = Sn.findIndex(([a, b])=>cur >= a && cur < b); if (si < 0) si = 0;
+  let t = d > 0 ? Math.min(Sn.length - 1, si + 1) : (first(si) !== hlm.i ? si : Math.max(0, si - 1));
+  const wi = first(t); if (wi >= 0) hlm.i = wi; hlmDraw(); hlmShow();
+}
+
 function hlmToggle(){
-  const S0 = hlmSents(), r = S0[hlm.i] && hlmRange(...S0[hlm.i]); if (!r) return;
+  const W = hlmWords(), w = W[hlm.i]; if (!w) return; let [a, b] = w;
+  if (!hlmMarkedAt(a)) {                                              // join a neighbouring highlighted word so a phrase reads as one highlight
+    if (hlm.i > 0 && hlmMarkedAt(W[hlm.i-1][1] - 1)) a = W[hlm.i-1][1];
+    if (hlm.i < W.length - 1 && hlmMarkedAt(W[hlm.i+1][0])) b = W[hlm.i+1][0];
+  }
+  const r = hlmRange(a, b); if (!r) return;
   const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
-  if (highlightSelection()) { renderCard(); setTimeout(hlmDraw, 0); }
+  if (highlightSelection()) {
+    const el = $("stem"); let ch = false;                             // drop highlight left on just a space after un-highlighting a word
+    el.querySelectorAll("mark").forEach(m=>{ if (!m.textContent.trim()) { m.replaceWith(...m.childNodes); ch = true; } });
+    if (ch) { el.normalize(); saveStem(); }
+    renderCard(); setTimeout(hlmDraw, 0); }
 }
 function hlmClear(){ const q = curQ(); if (view!=="quiz" || !q) return; if (S.hl[q.id]) { delete S.hl[q.id]; save(); renderCard(); toast("Highlights cleared on this question"); } setTimeout(hlmDraw, 0); }
 window.addEventListener("scroll", ()=>{ if (hlm.on) hlmDraw(); }, true);
