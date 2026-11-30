@@ -193,7 +193,7 @@
     // your own blocks
     p.blocks.forEach(b => { if (b.d === d || (b.rep && b.d <= d && parse(b.d).getDay() === parse(d).getDay()))
       T.push({id:"B|" + b.id + "|" + d, type:"me", k:b.c || "", title:b.x, sub:[b.c && SUBJ_N[b.c], b.t ? t12(b.t) : (b.rep ? "Every " + DOW[parse(b.d).getDay()] : "All day"), b.pg ? b.pg + " page" + (b.pg == 1 ? "" : "s") : "", b.n ? b.n + " Anki card" + (b.n == 1 ? "" : "s") : ""].filter(Boolean).join(" · "),
-        mins:b.m || 0, mine:b.id, col:b.col || (b.c ? SC[b.c] : ""), links:blinks(b), note:b.note || "", qs:b.qs || null, day:d, pg:b.pg || 0, tm:b.t || "", rep:!!b.rep, vid:b.vid || ""}); });
+        mins:b.m || 0, mine:b.id, col:b.col || ((b.c || qsSubj(b.qs)) ? SC[b.c || qsSubj(b.qs)] : ""), links:blinks(b), note:b.note || "", qs:b.qs || null, day:d, pg:b.pg || 0, tm:b.t || "", rep:!!b.rep, vid:b.vid || ""}); });
     return (taskCache[ck] = T);
   }
   const isDone = t => t.steps ? t.steps.every((_, i) => P().done[t.id + ":" + i]) : !!P().done[t.id];
@@ -324,6 +324,10 @@
   document.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches('div[role="button"][data-jxpop]')) { e.preventDefault(); e.target.click(); } });
   // ---------- question sets on a block: {k: chapter key, a, b (1-based, inclusive), mode, tids:{day: test id}, auto:{day:1}} ----------
   const chapOf = k => k ? A.chapters().find(c => c.key === k) : null;
+  // planner class for a question subject, so each subject gets its own color
+  const SEC_SUBJ = [[/physiolog/i, "phys"], [/biochem/i, "bio"], [/anatom/i, "anat"], [/embryo/i, "emb"], [/histolog/i, "his"], [/genetic/i, "gen"], [/cell bio/i, "cb"], [/pbmr/i, "pbmr"], [/ethic/i, "eth"]];
+  const secSubj = sec => { const m = SEC_SUBJ.find(([r]) => r.test(sec || "")); return m ? m[1] : ""; };
+  const qsSubj = q => { const c = q && chapOf(q.k); return c ? secSubj(c.sec) : ""; };
   const qsName = (ch, a, z) => (ch.head ? ch.sec : ch.name) + (a === 1 && z === ch.ids.length ? " · all " + z + " Qs" : " · Q" + a + "–" + z);
   const qsLabel = c => { const cur = A.S.course; return new RegExp("^" + c.course + "\\b", "i").test(c.sec) || c.course === cur ? c.sec : c.course.toUpperCase() + " · " + c.sec; };
   function qsSubjects(sel){
@@ -354,27 +358,35 @@
   }
   const testOf = id => id ? (A.S.tests || []).find(t => t.id === id) : null;
   const testDone = t => t && (t.finished || t.ids.every(id => t.ans[id] !== undefined));
+  // tutor mode opens the questions themselves (numbered from the first one, with your saved answers and the usual reset);
+  // timed mode builds a timed test block
+  const rangeDone = q => { const ids = A.rangeIds(q.k, q.a, q.b); return {n:ids.length, d:ids.filter(A.answered).length}; };
   function qsBtn(t){
-    const tt = testOf((t.qs.tids || {})[t.day]), n = t.qs.b - t.qs.a + 1;
-    const lab = !tt ? (t.qs.mode === "timed" ? "Start timed block" : "Start questions") : testDone(tt) ? "Review" : "Continue " + Object.keys(tt.ans).filter(id => tt.ids.includes(id)).length + "/" + tt.ids.length;
+    let lab;
+    const tt = testOf((t.qs.tids || {})[t.day]);
+    if (tt) lab = testDone(tt) ? "Review" : "Continue " + Object.keys(tt.ans).filter(id => tt.ids.includes(id)).length + "/" + tt.ids.length;
+    else if (t.qs.mode === "timed") lab = "Start timed block";
+    else { const r = rangeDone(t.qs); lab = !r.d ? "Start questions" : r.d >= r.n ? "Review" : "Continue " + r.d + "/" + r.n; }
     return `<button class="pbtn pri sm jxqbtn" data-jxqs="${esc(t.mine)}|${t.day}">${ic("play", 13)} ${lab}</button>`;
   }
   function launchQs(bid, d){
     const b = P().blocks.find(x => x.id === bid); if (!b || !b.qs) return;
-    const ch = chapOf(b.qs.k); b.qs.tids ??= {}; b.qs.auto ??= {};
+    const ch = chapOf(b.qs.k); b.qs.tids ??= {}; b.qs.auto ??= {}; b.qs.open ??= {};
     if (A.openTest(b.qs.tids[d])) return;
     if (!ch) { A.toast("Those questions aren't on the site anymore"); return; }
+    if (b.qs.mode !== "timed") { b.qs.open[d] = 1; A.save(); A.openRange(b.qs.k, b.qs.a, b.qs.b); return; }
     const ids = ch.ids.slice(b.qs.a - 1, b.qs.b); if (!ids.length) { A.toast("No questions in that range"); return; }
     const before = (A.S.tests || []).length ? A.S.tests[A.S.tests.length - 1].id : 0;
-    A.startTest(ids, {mode:b.qs.mode === "timed" ? "timed" : "tutor", per:90, scr:false, name:"Planner · " + b.x});
+    A.startTest(ids, {mode:"timed", per:90, scr:false, name:"Planner · " + b.x});
     const nt = A.S.tests[A.S.tests.length - 1]; if (nt && nt.id !== before) { b.qs.tids[d] = nt.id; A.save(); }
   }
   // check a block off once its questions are all answered (or the timed block is ended)
   function qsTick(){
     if (!A || !A.S || !A.S.plan) return; const p = P(); let ch = false;
-    (p.blocks || []).forEach(b => { if (!b.qs || !b.qs.tids) return; b.qs.auto ??= {};
-      Object.entries(b.qs.tids).forEach(([d, tid]) => { if (b.qs.auto[d]) return; const t = testOf(tid); if (!testDone(t)) return;
-        b.qs.auto[d] = 1; const id = "B|" + b.id + "|" + d; if (!p.done[id]) { p.done[id] = 1; logHist(findTask(id) || {title:b.x, type:"me", k:b.c}, true, id); A.toast("Checked off your plan: " + b.x); } ch = true; }); });
+    const tick = (b, d) => { b.qs.auto[d] = 1; const id = "B|" + b.id + "|" + d; if (!p.done[id]) { p.done[id] = 1; logHist(findTask(id) || {title:b.x, type:"me", k:b.c}, true, id); A.toast("Checked off your plan: " + b.x); } ch = true; };
+    (p.blocks || []).forEach(b => { if (!b.qs) return; b.qs.auto ??= {};
+      Object.entries(b.qs.tids || {}).forEach(([d, tid]) => { if (!b.qs.auto[d] && testDone(testOf(tid))) tick(b, d); });
+      Object.keys(b.qs.open || {}).forEach(d => { if (b.qs.auto[d] || (b.qs.tids || {})[d]) return; const r = rangeDone(b.qs); if (r.n && r.d >= r.n) tick(b, d); }); });
     if (ch) { A.save(); if (A.view === "planner" || A.view === "home") A.rerender(); else refreshPop(); }
   }
   setInterval(qsTick, 2000);
@@ -440,7 +452,9 @@
       const xi = $("jpbX"); if (autoName && (!xi.value.trim() || xi.dataset.auto === "1")) { xi.value = qsName(ch, a, z); xi.dataset.auto = "1"; } };
     const fillLec = sel => { const s = $("jpbQs").value; $("jpbQk").innerHTML = s ? qsLectures(s, sel) : ""; $("jxQlL").style.display = s ? "" : "none"; };
     fillLec(b.qs && b.qs.k);
-    $("jpbQs").onchange = () => { fillLec(""); $("jpbQa").value = 1; $("jpbQb").value = ""; qsSync(true); };
+    $("jpbQs").onchange = () => { fillLec(""); $("jpbQa").value = 1; $("jpbQb").value = ""; qsSync(true);
+      const h = A.chapters().find(c => c.pfx === $("jpbQs").value && c.head), k = h ? secSubj(h.sec) : ""; if (k && (!$("jpbC").value || $("jpbC").dataset.auto === "1")) { $("jpbC").value = k; $("jpbC").dataset.auto = "1"; } };
+    $("jpbC").addEventListener("change", () => { $("jpbC").dataset.auto = ""; });
     $("jpbQk").onchange = () => { $("jpbQa").value = 1; $("jpbQb").value = ""; qsSync(true); }; $("jpbQa").onchange = $("jpbQb").onchange = () => qsSync(true);
     $("jpbX").oninput = () => { $("jpbX").dataset.auto = ""; };
     qsSync(false);

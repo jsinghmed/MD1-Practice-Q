@@ -720,3 +720,7 @@ button.pev{width:100%;text-align:left;border-top:0;border-right:0;border-bottom:
 .jxunits input::-webkit-outer-spin-button,.jxunits input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}.jxunits input{-moz-appearance:textfield}
 .jxqpick{display:grid;grid-template-columns:1fr 1.4fr;gap:10px}.jxqpick label{display:block;font-size:11px;color:var(--dim);margin-top:6px}
 @media (max-width:600px){.jxqpick{grid-template-columns:1fr}}
+/* your blocks take their subject's color */
+.pwtask.me.hasc{background:color-mix(in srgb,var(--tc) 16%,var(--card));color:color-mix(in srgb,var(--tc) 72%,#111)}
+:root:not([data-theme="light"]) .pwtask.me.hasc{background:color-mix(in srgb,var(--tc) 22%,var(--card));color:color-mix(in srgb,var(--tc) 65%,#fff)}
+.ptask.me.hasc{background:color-mix(in srgb,var(--tc) 7%,transparent);border-radius:10px}

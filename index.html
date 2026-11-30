@@ -1246,7 +1246,7 @@ button.dst:hover{background:var(--hover)}
 .updB{animation:updIn .35s ease both;max-width:calc(100vw - 32px)}@keyframes updIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @media (max-width:600px){.updB{right:16px;bottom:16px}}
 </style>
-<link rel="stylesheet" href="pages.css?v=12">
+<link rel="stylesheet" href="pages.css?v=13">
 </head>
 <body>
 <div class="c100v" id="c100v" hidden role="dialog" aria-label="100 D&amp;GA Conceptions">
@@ -1339,7 +1339,7 @@ button.dst:hover{background:var(--hover)}
 <script src="followups.js?v=1"></script>
 <script src="schedule/md1-fall-2026.js?v=1"></script>
 <script src="schedule/md1-videos.js?v=1"></script>
-<script src="pages.js?v=9"></script>
+<script src="pages.js?v=10"></script>
 <script>
 (function(){
 // =====================================================================
@@ -1564,6 +1564,11 @@ if (window.JJP) JJP.bind({ get S(){ return S; }, get view(){ return view; }, esc
   openChapter:(k,i)=>{ if (!STATIC_BY_KEY[k] && !String(k).includes(":rv:")) { toast("Those questions aren't on the site yet"); return; } goKey(k); },
   setView:v=>{ view = v; $("side").classList.remove("open"); renderAll(); $("main").scrollTo({top:0}); window.scrollTo({top:0}); }, rerender:()=>renderAll(),
   sections:()=>SECTIONS.map(x=>({prefix:x.prefix, name:x.name, all:x.all, course:x.course})), chapters:()=>STATIC, course:()=>course(), toolGroups:()=>TOOL_GROUPS[S.course]||[], links:k=>({ak:!!ANKING[k], uw:!!UWORLD[k]}), setCourse:id=>{ switchCourse(id); },
+  openRange:(k,a,b)=>{ const L = STATIC_BY_KEY[k]; if (!L) { toast("Those questions aren't on the site anymore"); return false; }
+    if (L.course && L.course !== S.course) { S.curBy[S.course] = S.cur; S.course = L.course; }
+    openChapter("rng|"+k+"|"+a+"|"+b); return true; },
+  rangeIds:(k,a,b)=>{ const L = STATIC_BY_KEY[k]; return L ? L.ids.slice(Math.max(0,a-1), b).filter(id=>byId[id]) : []; },
+  answered:id=>!!byId[id] && answered(byId[id], S),
   startTest:(ids,o)=>startTest(ids.filter(id=>byId[id]),o), openTest:id=>{ const t = S.tests.find(x=>x.id===id); if (!t) return false; if (t.finished) { view = "report"; reportTest = t.id; renderAll(); } else openChapter("test:"+t.id); return true; } });
 let view = "home";          // home | quiz | builder | notes | search | report
 let reportTest = null;
@@ -1664,6 +1669,11 @@ function getChap0(key){
     const L = STATIC_BY_KEY[key.slice(4)];
     const ids = (S.snap[key] || L.ids.filter(id=>byId[id] && status(byId[id],S)==="bad")).filter(id=>byId[id]);
     return {key, kind:"review", name:"Incorrect only", sec:L.sec, course:L.course, title:L.name+" · Incorrect only", ids};
+  }
+  if (key.startsWith("rng|")) {   // a planned range of a chapter: "rng|<chapter key>|<from>|<to>", numbered from <from>
+    const [, k, a, b] = key.split("|"), L = STATIC_BY_KEY[k];
+    if (L) { const A = Math.max(1, +a || 1), B = Math.max(A, Math.min(L.ids.length, +b || L.ids.length));
+      return Object.assign({}, L, {key, head:false, ids:L.ids.slice(A-1, B), off:A-1, name:(L.head ? L.sec : L.name)+" · Q"+A+"–"+B, rng:k}); }
   }
   if (key==="search") {
     const ids = (S.snap.search||[]).filter(id=>byId[id]);
@@ -2664,7 +2674,7 @@ function renderUBar(){
   const light = document.documentElement.getAttribute("data-theme")==="light";
   let h = `<div class="ul">
       <button class="ubtn" id="uHome" title="Back to the home screen" aria-label="Home">${uico("home")}<span class="lb">Home</span></button>
-      <div class="uitem"><b>Item ${p+1} of ${n}</b><small>Question Id: ${esc(q.id)}</small></div>
+      <div class="uitem"><b>Item ${(c.off||0)+p+1} of ${(c.off||0)+n}</b><small>Question Id: ${esc(q.id)}</small></div>
       <button class="umark ${f?"on":""}" id="flagBtn" aria-pressed="${f}" title="Mark this question to come back to it"><span class="ubox">${f?"✓":""}</span>Mark</button>
     </div>
     <div class="uc">
@@ -2715,7 +2725,7 @@ function renderRail(){
     const q = byId[id];
     const cls = timed ? (s.sel[id]!==undefined ? "pick" : "") : (status(q,s)||"");
     const fx = window.JJFU && JJFU.fixed(id);
-    return `<button class="tile ${cls} ${i===p?"cur":""} ${S.flag[id]?"flag":""} ${fx?"fufix":""}" data-i="${i}" title="Question ${i+1}${fx?" · concept fixed":""}">${i+1}</button>`;
+    return `<button class="tile ${cls} ${i===p?"cur":""} ${S.flag[id]?"flag":""} ${fx?"fufix":""}" data-i="${i}" title="Question ${i+1+(c.off||0)}${fx?" · concept fixed":""}">${i+1+(c.off||0)}</button>`;
   }).join("");
   const cur = $("rail").querySelector(".cur");
   if (cur) cur.scrollIntoView({block:"nearest", inline:"nearest"});
@@ -2798,7 +2808,7 @@ function renderCard(){
   const mockT = !!(c.test && c.test.mock), sb = mockT ? "" : srcBadge(q);
   const fub = window.JJFU && !mockT ? JJFU.badge(q.id) : "";
   let h = U ? (sb||fub ? `<div class="umeta">${sb}${fub}</div>` : "") : `<div class="qhead">
-      <div class="qmeta">Question <b>${p+1}</b> of ${n}${mockT ? "" : ` &nbsp;·&nbsp; ${esc(secLabel(q, chap()))} &nbsp;·&nbsp; ${esc(q.t)}`}${sb}${fub}</div>
+      <div class="qmeta">Question <b>${(chap().off||0)+p+1}</b> of ${(chap().off||0)+n}${mockT ? "" : ` &nbsp;·&nbsp; ${esc(secLabel(q, chap()))} &nbsp;·&nbsp; ${esc(q.t)}`}${sb}${fub}</div>
       <div class="qtools">
         <span class="menu hlmenu" id="hlMenu"><span class="split"><button class="btn ${mode==="hl"?"on":""}" id="hlBtn" title="Select text to highlight it. Highlight an already-highlighted part to erase it. Click a highlight to remove it."><span class="sw hl-${hlColor}"></span>Highlight</button><button class="btn caret ${mode==="hl"?"on":""}" id="hlCaret" title="Highlighter color" aria-label="Choose highlighter color">▾</button></span>
           <div class="pop hlpop"><div class="mi-h">HIGHLIGHTER COLOR</div>${HL_COLORS.map(c=>`<button class="mi" data-hlc="${c.k}"><span class="sw hl-${c.k}"></span>${c.name}<span class="ck" style="margin-left:auto">${hlColor===c.k?"✓":""}</span></button>`).join("")}
