@@ -709,3 +709,14 @@ button.pev{width:100%;text-align:left;border-top:0;border-right:0;border-bottom:
 .side .nvkids{margin-left:22px}
 .side .nvkid{padding:9px 14px;font-size:15px;gap:10px}
 .side .nvkid .ni svg{width:16px;height:16px}
+/* planner question sets */
+.jxqsrow{margin-top:8px}
+.jxqmode{display:flex;align-items:center;gap:16px;margin-top:10px;text-transform:none;letter-spacing:0;font-size:13.5px;font-weight:500;color:var(--text)}
+.jxqmode label{display:flex;align-items:center;gap:6px;cursor:pointer}.jxqmode input{width:auto;margin:0}.jxqmode .jxhelp{margin:0 0 0 auto}
+.jxf select optgroup{font-weight:700}
+.jxqbtn{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.pwplay{display:inline-grid;place-items:center;width:15px;height:15px;border-radius:4px;border:0;background:var(--accb);color:#fff;padding:0;margin-right:4px;vertical-align:-2px;cursor:pointer}
+.pwplay svg{fill:#fff;stroke:none}.jxqbtn svg{fill:currentColor;stroke:none}
+.jxunits input::-webkit-outer-spin-button,.jxunits input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}.jxunits input{-moz-appearance:textfield}
+.jxqpick{display:grid;grid-template-columns:1fr 1.4fr;gap:10px}.jxqpick label{display:block;font-size:11px;color:var(--dim);margin-top:6px}
+@media (max-width:600px){.jxqpick{grid-template-columns:1fr}}

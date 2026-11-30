@@ -1,6 +1,6 @@
-// CRS Histology — questions written from the four CRS histology lectures (smooth & cardiac muscle, arteries, capillaries & veins, blood)
-window.CRS_HIS_TOPICS = ["Smooth Muscle: Structure & Types", "Smooth Muscle: Ultrastructure & Contraction", "Cardiac Muscle: Structure & Intercalated Discs", "Cardiac Muscle: Specialized Cells & Injury", "Comparing the Three Muscle Types", "Arterial Wall Layers", "Elastic Arteries, Muscular Arteries & Arterioles", "Arteriosclerosis & Hypertensive Change", "Atherosclerotic Plaque", "Capillary Types", "BBB, Glomerulus & Liver Sinusoids", "Venules & Veins", "Clinical: Edema, Proteinuria, Varicose Veins & DVT", "Blood Composition & Normal Values", "Erythrocytes & Reticulocytes", "Granulocytes", "Agranulocytes & Platelets", "CBC Terms & Left vs Right Shift", "Anemias & RBC Shapes"];
-window.CRS_HIS_LECTURES = [["Lecture 1 · Smooth & Cardiac Muscle", ["Smooth Muscle: Structure & Types", "Smooth Muscle: Ultrastructure & Contraction", "Cardiac Muscle: Structure & Intercalated Discs", "Cardiac Muscle: Specialized Cells & Injury", "Comparing the Three Muscle Types"]], ["Lecture 2 · Structure of Arteries", ["Arterial Wall Layers", "Elastic Arteries, Muscular Arteries & Arterioles", "Arteriosclerosis & Hypertensive Change", "Atherosclerotic Plaque"]], ["Lecture 3 · Capillaries & Veins", ["Capillary Types", "BBB, Glomerulus & Liver Sinusoids", "Venules & Veins", "Clinical: Edema, Proteinuria, Varicose Veins & DVT"]], ["Lecture 4 · Histology of Blood", ["Blood Composition & Normal Values", "Erythrocytes & Reticulocytes", "Granulocytes", "Agranulocytes & Platelets", "CBC Terms & Left vs Right Shift", "Anemias & RBC Shapes"]]];
+// CRS Histology — questions written from the CRS histology lectures (smooth & cardiac muscle, arteries, capillaries & veins, blood, granulopoiesis & megakaryocytopoiesis)
+window.CRS_HIS_TOPICS = ["Smooth Muscle: Structure & Types", "Smooth Muscle: Ultrastructure & Contraction", "Cardiac Muscle: Structure & Intercalated Discs", "Cardiac Muscle: Specialized Cells & Injury", "Comparing the Three Muscle Types", "Arterial Wall Layers", "Elastic Arteries, Muscular Arteries & Arterioles", "Arteriosclerosis & Hypertensive Change", "Atherosclerotic Plaque", "Capillary Types", "BBB, Glomerulus & Liver Sinusoids", "Venules & Veins", "Clinical: Edema, Proteinuria, Varicose Veins & DVT", "Blood Composition & Normal Values", "Erythrocytes & Reticulocytes", "Granulocytes", "Agranulocytes & Platelets", "CBC Terms & Left vs Right Shift", "Anemias & RBC Shapes", "Granulopoiesis: Stages & Maturation", "Granules, Kinetics & Growth Factors", "The Neutrophil Series in Disease", "Megakaryocytes & Platelet Formation", "Platelets & Thrombocytopenia"];
+window.CRS_HIS_LECTURES = [["Lecture 1 · Smooth & Cardiac Muscle", ["Smooth Muscle: Structure & Types", "Smooth Muscle: Ultrastructure & Contraction", "Cardiac Muscle: Structure & Intercalated Discs", "Cardiac Muscle: Specialized Cells & Injury", "Comparing the Three Muscle Types"]], ["Lecture 2 · Structure of Arteries", ["Arterial Wall Layers", "Elastic Arteries, Muscular Arteries & Arterioles", "Arteriosclerosis & Hypertensive Change", "Atherosclerotic Plaque"]], ["Lecture 3 · Capillaries & Veins", ["Capillary Types", "BBB, Glomerulus & Liver Sinusoids", "Venules & Veins", "Clinical: Edema, Proteinuria, Varicose Veins & DVT"]], ["Lecture 4 · Histology of Blood", ["Blood Composition & Normal Values", "Erythrocytes & Reticulocytes", "Granulocytes", "Agranulocytes & Platelets", "CBC Terms & Left vs Right Shift", "Anemias & RBC Shapes"]], ["Lecture 5 · Granulopoiesis & Megakaryocytopoiesis", ["Granulopoiesis: Stages & Maturation", "Granules, Kinetics & Growth Factors", "The Neutrophil Series in Disease", "Megakaryocytes & Platelet Formation", "Platelets & Thrombocytopenia"]]];
 window.CRS_HIS_QUESTIONS = [
 {
 "t": "Smooth Muscle: Structure & Types",
@@ -1759,5 +1759,555 @@ window.CRS_HIS_QUESTIONS = [
 "B12 deficiency."
 ],
 "slideq": 1
+},
+{
+"t": "Granulopoiesis: Stages & Maturation",
+"lv": "Easy",
+"s": "This bone marrow aspirate cell is large, with a round euchromatic nucleus that shows several nucleoli. The thin rim of cytoplasm is basophilic and contains no granules at all. Which cell of the granulocyte series is this?",
+"c": [
+"Myeloblast",
+"Promyelocyte",
+"Myelocyte",
+"Metamyelocyte",
+"Band cell"
+],
+"a": 0,
+"e": "Read the three features the lecture tells you to watch: the nucleus, the cytoplasm and the granules. Here the nucleus is round and euchromatic with 3 to 5 visible nucleoli, which means the cell is transcriptionally very active and has not started to condense its chromatin. The cytoplasm is basophilic because it is packed with free ribosomes. Most important, there are no granules at all.\n\nThe myeloblast is the first cell of the granulocyte series that you can recognize by morphology, and it is defined by having no granules. Granules are only made from the next stage on: azurophilic (primary) granules appear in the promyelocyte, and specific (secondary) granules appear in the myelocyte. So a large blast with nucleoli and a granule-free basophilic cytoplasm can only be a myeloblast.\n\nWhy the other choices are wrong:\n• Promyelocyte: The promyelocyte also has nucleoli and basophilic cytoplasm, but it is the stage that makes azurophilic granules, so its cytoplasm is filled with purple primary granules and has a prominent Golgi.\n• Myelocyte: The myelocyte has lost its nucleoli, its nucleus is round to flattened and eccentric, and it is the first stage with specific granules, so its cytoplasm is granular rather than clear.\n• Metamyelocyte: The metamyelocyte has a condensed, kidney-shaped (indented) nucleus with no nucleoli and many specific granules, which is the opposite of this open, granule-free cell.\n• Band cell: A band cell has a dense horseshoe or C-shaped nucleus and pale cytoplasm full of specific granules, which is a late, postmitotic picture.\n\nTakeaway: No granules + round euchromatic nucleus with nucleoli + basophilic cytoplasm = myeloblast, the first recognizable cell of granulopoiesis.",
+"w": [
+"",
+"The promyelocyte also has nucleoli and basophilic cytoplasm, but it is the stage that makes azurophilic granules, so its cytoplasm is filled with purple primary granules and has a prominent Golgi.",
+"The myelocyte has lost its nucleoli, its nucleus is round to flattened and eccentric, and it is the first stage with specific granules, so its cytoplasm is granular rather than clear.",
+"The metamyelocyte has a condensed, kidney-shaped (indented) nucleus with no nucleoli and many specific granules, which is the opposite of this open, granule-free cell.",
+"A band cell has a dense horseshoe or C-shaped nucleus and pale cytoplasm full of specific granules, which is a late, postmitotic picture."
+],
+"src": "lec",
+"img": "chs-myeloblast.jpg",
+"viz": false,
+"fig": [
+"figs/crs/chs5-stages",
+"figs/crs/chs5-changes"
+]
+},
+{
+"t": "Granulopoiesis: Stages & Maturation",
+"lv": "Easy",
+"s": "This marrow cell has a kidney-shaped, indented nucleus with condensed chromatin and no nucleoli. Its cytoplasm is full of small specific granules. Which statement about this stage is correct?",
+"c": [
+"It is the first stage with any granules",
+"It still divides to expand the pool",
+"It can no longer divide and only matures",
+"It is the largest cell of the series",
+"It has a segmented nucleus of 3 to 5 lobes"
+],
+"a": 2,
+"e": "First name the cell. A kidney-shaped, indented nucleus with condensed chromatin, no nucleoli, and a cytoplasm full of specific granules is the metamyelocyte. The indentation is the first step of the nucleus folding toward the band and then the segmented shape.\n\nThe lecture splits granulopoiesis into two halves. The myeloblast, promyelocyte and myelocyte are mitotic, so they divide and expand the number of cells. From the metamyelocyte onward the cells are postmitotic: they cannot divide and only mature, by condensing and segmenting the nucleus and filling with specific granules. The myelocyte is the last stage that can divide, so the metamyelocyte is the first stage that only matures.\n\nWhy the other choices are wrong:\n• It is the first stage with any granules: Granules first appear well before this stage. Azurophilic granules are made at the promyelocyte stage and specific granules at the myelocyte stage.\n• It still divides to expand the pool: Only the myeloblast, promyelocyte and myelocyte divide. Picking this confuses the metamyelocyte with the myelocyte, which is the last cell that can still divide.\n• It is the largest cell of the series: The promyelocyte is the largest cell of the granulocyte series. Cell size falls after the promyelocyte, so the metamyelocyte is smaller.\n• It has a segmented nucleus of 3 to 5 lobes: A segmented nucleus with 3 to 5 lobes belongs to the mature neutrophil. The metamyelocyte has only an indented, kidney-shaped nucleus.\n\nTakeaway: Metamyelocyte = kidney-shaped nucleus and the first postmitotic stage; the myelocyte is the last cell that can divide.",
+"w": [
+"Granules first appear well before this stage. Azurophilic granules are made at the promyelocyte stage and specific granules at the myelocyte stage.",
+"Only the myeloblast, promyelocyte and myelocyte divide. Picking this confuses the metamyelocyte with the myelocyte, which is the last cell that can still divide.",
+"",
+"The promyelocyte is the largest cell of the granulocyte series. Cell size falls after the promyelocyte, so the metamyelocyte is smaller.",
+"A segmented nucleus with 3 to 5 lobes belongs to the mature neutrophil. The metamyelocyte has only an indented, kidney-shaped nucleus."
+],
+"src": "lec",
+"img": "chs-metamyelocyte.jpg",
+"viz": false,
+"fig": [
+"figs/crs/chs5-stages",
+"figs/crs/chs5-mature"
+]
+},
+{
+"t": "Granulopoiesis: Stages & Maturation",
+"lv": "Easy",
+"s": "Which cell of the granulocyte series is the last one capable of mitosis?",
+"c": [
+"Myeloblast",
+"Promyelocyte",
+"Metamyelocyte",
+"Band cell",
+"Myelocyte"
+],
+"a": 4,
+"e": "Granulopoiesis has six recognizable stages: myeloblast, promyelocyte, myelocyte, metamyelocyte, band and segmented cell. The first three are mitotic and the last three are postmitotic.\n\nThe myelocyte is the turning point. It is the stage where specific (secondary) granules first appear, which is why the neutrophil, eosinophil and basophil lines first become distinguishable here, and it is also the last stage that can divide. Once a cell becomes a metamyelocyte its nucleus starts to indent and condense, and from then on it only matures. This is why the marrow storage pool of mature cells depends on how many myelocytes divided earlier.\n\nWhy the other choices are wrong:\n• Myeloblast: The myeloblast divides, but it is the first dividing stage, not the last. Cells keep dividing through the promyelocyte and myelocyte stages after it.\n• Promyelocyte: The promyelocyte divides too, but the myelocyte that follows it is still mitotic, so the promyelocyte is not the last.\n• Metamyelocyte: The metamyelocyte is the first postmitotic stage. Choosing it means mixing up the last stage that divides with the first stage that cannot.\n• Band cell: The band cell is a late, postmitotic stage with a horseshoe nucleus that only matures into a segmented cell.\n\nTakeaway: Myeloblast, promyelocyte and myelocyte divide; the myelocyte is the last mitotic stage, and from the metamyelocyte on, cells only mature.",
+"w": [
+"The myeloblast divides, but it is the first dividing stage, not the last. Cells keep dividing through the promyelocyte and myelocyte stages after it.",
+"The promyelocyte divides too, but the myelocyte that follows it is still mitotic, so the promyelocyte is not the last.",
+"The metamyelocyte is the first postmitotic stage. Choosing it means mixing up the last stage that divides with the first stage that cannot.",
+"The band cell is a late, postmitotic stage with a horseshoe nucleus that only matures into a segmented cell.",
+""
+],
+"src": "lec",
+"fig": [
+"figs/crs/chs5-stages"
+]
+},
+{
+"t": "Granulopoiesis: Stages & Maturation",
+"lv": "Easy",
+"s": "As a granulocyte matures from myeloblast to mature neutrophil, its cytoplasm changes from deeply basophilic to pale. What explains this change?",
+"c": [
+"Loss of azurophilic granules",
+"Loss of free ribosomes",
+"Gain of hemoglobin",
+"Gain of glycogen",
+"Loss of the Golgi complex"
+],
+"a": 1,
+"e": "Cytoplasmic basophilia means the cytoplasm takes up the basic (blue) dye, and in blood-forming cells that blue staining comes from RNA, mainly free ribosomes. The early cells, the myeloblast and promyelocyte, are busy making proteins, including the enzymes packaged into granules, so they are packed with ribosomes and stain deep blue.\n\nAs the cell matures it stops dividing and slows its protein synthesis, so ribosomes are lost and the basophilia fades. The lecture lists this as one of the three things that change: the nucleus condenses and lobes, the cytoplasmic basophilia fades as ribosomes are lost, and specific granules come to dominate. That is why the mature neutrophil has pale, pinkish cytoplasm.\n\nWhy the other choices are wrong:\n• Loss of azurophilic granules: Azurophilic granules are not lost. They are diluted as specific granules are added, so a mature neutrophil still has about 1 in 3 azurophilic granules, and granules do not explain blue staining.\n• Gain of hemoglobin: Hemoglobin is the reason red cell precursors turn pink as they mature. Granulocytes do not make hemoglobin.\n• Gain of glycogen: Glycogen does build up in mature neutrophils, but it stains with PAS, not as cytoplasmic basophilia, and it does not explain the loss of blue color.\n• Loss of the Golgi complex: The Golgi complex is prominent in the promyelocyte and shrinks later, but the Golgi does not stain blue. The blue color comes from ribosomal RNA.\n\nTakeaway: Cytoplasmic basophilia = ribosomes; it fades as granulocytes mature and lose ribosomes.",
+"w": [
+"Azurophilic granules are not lost. They are diluted as specific granules are added, so a mature neutrophil still has about 1 in 3 azurophilic granules, and granules do not explain blue staining.",
+"",
+"Hemoglobin is the reason red cell precursors turn pink as they mature. Granulocytes do not make hemoglobin.",
+"Glycogen does build up in mature neutrophils, but it stains with PAS, not as cytoplasmic basophilia, and it does not explain the loss of blue color.",
+"The Golgi complex is prominent in the promyelocyte and shrinks later, but the Golgi does not stain blue. The blue color comes from ribosomal RNA."
+],
+"src": "lec",
+"fig": [
+"figs/crs/chs5-changes"
+]
+},
+{
+"t": "Granules, Kinetics & Growth Factors",
+"lv": "Easy",
+"s": "A granule in a mature neutrophil contains lactoferrin, lysozyme, collagenase and alkaline phosphatase. Its type and the stage where it is first made are which of the following?",
+"c": [
+"Azurophilic granule first made in the promyelocyte",
+"Specific granule first made in the myelocyte",
+"Azurophilic granule first made in the myeloblast",
+"Specific granule first made in the metamyelocyte",
+"Tertiary granule first made in the band cell"
+],
+"a": 1,
+"e": "Neutrophils have two main granule types, and the lecture's table separates them by contents and by when they are first made. Azurophilic (primary) granules are lysosomes. They contain myeloperoxidase, acid hydrolases, defensins and elastase, and they are made only at the promyelocyte stage.\n\nSpecific (secondary) granules are lineage-specific secretory granules. In neutrophils they contain lactoferrin, lysozyme, collagenase and alkaline phosphatase, the exact list in the stem. They are first made in the myelocyte, which is why the neutrophil, eosinophil and basophil lines first become distinguishable at that stage. In the mature neutrophil the specific granules outnumber the azurophilic ones about 2 to 1.\n\nWhy the other choices are wrong:\n• Azurophilic granule first made in the promyelocyte: Azurophilic granules are made in the promyelocyte, but they hold myeloperoxidase and acid hydrolases, not lactoferrin and alkaline phosphatase.\n• Azurophilic granule first made in the myeloblast: The myeloblast has no granules at all, so no granule type is first made there.\n• Specific granule first made in the metamyelocyte: The contents are right for a specific granule, but specific granules first appear one stage earlier, in the myelocyte. The metamyelocyte cannot divide and only fills with more of them.\n• Tertiary granule first made in the band cell: The lecture describes two granule types, azurophilic and specific. The lactoferrin and alkaline phosphatase granule is the specific granule, made from the myelocyte.\n\nTakeaway: Azurophilic = lysosomes with MPO, made in the promyelocyte; specific = lactoferrin, lysozyme, collagenase and alkaline phosphatase, made from the myelocyte.",
+"w": [
+"Azurophilic granules are made in the promyelocyte, but they hold myeloperoxidase and acid hydrolases, not lactoferrin and alkaline phosphatase.",
+"",
+"The myeloblast has no granules at all, so no granule type is first made there.",
+"The contents are right for a specific granule, but specific granules first appear one stage earlier, in the myelocyte. The metamyelocyte cannot divide and only fills with more of them.",
+"The lecture describes two granule types, azurophilic and specific. The lactoferrin and alkaline phosphatase granule is the specific granule, made from the myelocyte."
+],
+"src": "lec",
+"fig": [
+"figs/crs/chs5-granules"
+]
+},
+{
+"t": "Granules, Kinetics & Growth Factors",
+"lv": "Easy",
+"s": "A 24-year-old man who recently drank untreated stream water has a high count of granulocytes with a bilobed nucleus and large bright pink-red granules. Which cytokine mainly drives production of these cells?",
+"c": [
+"G-CSF",
+"GM-CSF",
+"Thrombopoietin",
+"Interleukin-5",
+"Erythropoietin"
+],
+"a": 3,
+"e": "First identify the cell. A granulocyte with a bilobed nucleus and large, bright pink-red (eosinophilic) specific granules is the eosinophil. Its granules have a crystalline core of major basic protein, which is toxic to helminths.\n\nThe lecture lists the growth factors that control granulocyte output: G-CSF drives neutrophils, GM-CSF drives granulocytes and monocytes, IL-3 supports all myeloid lines, and IL-5 drives eosinophil production. Eosinophilia points to parasitic (helminth) infection or to allergy and asthma, and drinking untreated water fits a helminth infection. So the cytokine that is raising his eosinophil count is IL-5, made mostly by Th2 cells.\n\nWhy the other choices are wrong:\n• G-CSF: G-CSF is the main signal for neutrophil production and release. A neutrophil has 3 to 5 lobes and small, pale salmon-pink granules, not large red ones.\n• GM-CSF: GM-CSF supports granulocytes and monocytes in general, but it is not the eosinophil-specific factor the lecture names.\n• Thrombopoietin: Thrombopoietin from the liver drives megakaryocytes and platelets, not granulocytes.\n• Erythropoietin: Erythropoietin from the kidney drives red cell production and does not raise granulocyte counts.\n\nTakeaway: Bilobed nucleus + large red granules = eosinophil; IL-5 drives eosinophil production, and eosinophilia means helminths or allergy.",
+"w": [
+"G-CSF is the main signal for neutrophil production and release. A neutrophil has 3 to 5 lobes and small, pale salmon-pink granules, not large red ones.",
+"GM-CSF supports granulocytes and monocytes in general, but it is not the eosinophil-specific factor the lecture names.",
+"Thrombopoietin from the liver drives megakaryocytes and platelets, not granulocytes.",
+"",
+"Erythropoietin from the kidney drives red cell production and does not raise granulocyte counts."
+],
+"src": "lec",
+"fig": [
+"figs/crs/chs5-mature",
+"figs/crs/chs5-csf"
+]
+},
+{
+"t": "Granules, Kinetics & Growth Factors",
+"lv": "Hard",
+"s": "A 45-year-old woman is started on high-dose prednisone for an asthma flare. Two days later her leukocyte count is 16,000/µL with mostly mature segmented neutrophils. Band forms are not increased, she has no fever, and her chest x-ray is clear. Which mechanism best explains her neutrophil count?",
+"c": [
+"The marrow storage pool is emptied into the blood",
+"G-CSF drives new myeloblasts to divide faster",
+"Marginated neutrophils move into the circulating pool",
+"Neutrophil precursors are blocked at the promyelocyte stage",
+"Neutrophils stay longer in connective tissue"
+],
+"a": 2,
+"e": "Work through the stem in three steps. First, she has neutrophilia: 16,000/µL made of mature segmented cells. Second, there is no left shift (bands are not increased) and no sign of infection, so this is not the marrow responding to a bacterial infection. Third, the trigger is a glucocorticoid, given two days earlier.\n\nThe lecture describes four neutrophil pools: forming and storage pools in the marrow, and circulating and marginating pools in the blood. In the blood, roughly half of the neutrophils are not circulating; they roll along the walls of small vessels (the marginating pool) and are not counted in a blood sample. Glucocorticoids, epinephrine and exercise loosen these cells from the vessel wall (by reducing adhesion molecules), so they shift into the circulating pool. The count rises quickly but the cells are mature, so there is neutrophilia without a left shift. That is exactly her picture.\n\nWhy the other choices are wrong:\n• The marrow storage pool is emptied into the blood: Emptying the marrow storage pool is how bacterial infection raises the count, and it releases younger cells, so the blood shows bands (a left shift). Her bands are not increased.\n• G-CSF drives new myeloblasts to divide faster: Faster division under G-CSF takes days and also pushes out immature cells. It does not explain a rise within two days made only of mature neutrophils.\n• Neutrophil precursors are blocked at the promyelocyte stage: A block at the promyelocyte stage is acute promyelocytic leukemia. It would cause too few mature neutrophils in the blood, not more.\n• Neutrophils stay longer in connective tissue: Neutrophils survive 1 to 4 days in connective tissue, but tissue survival does not raise the blood count. The count measures only the circulating pool.\n\nTakeaway: Glucocorticoids, epinephrine and exercise cause neutrophilia without a left shift by demargination; bacterial infection empties the marrow storage pool and gives bands.",
+"w": [
+"Emptying the marrow storage pool is how bacterial infection raises the count, and it releases younger cells, so the blood shows bands (a left shift). Her bands are not increased.",
+"Faster division under G-CSF takes days and also pushes out immature cells. It does not explain a rise within two days made only of mature neutrophils.",
+"",
+"A block at the promyelocyte stage is acute promyelocytic leukemia. It would cause too few mature neutrophils in the blood, not more.",
+"Neutrophils survive 1 to 4 days in connective tissue, but tissue survival does not raise the blood count. The count measures only the circulating pool."
+],
+"src": "lec",
+"fig": [
+"figs/crs/chs5-kinetics"
+]
+},
+{
+"t": "Granules, Kinetics & Growth Factors",
+"lv": "Easy",
+"s": "A patient with neutropenia after chemotherapy is given sargramostim. Sargramostim is a recombinant form of which factor, and which cells does it stimulate?",
+"c": [
+"G-CSF, mainly neutrophils",
+"Thrombopoietin, mainly megakaryocytes",
+"IL-5, mainly eosinophils",
+"GM-CSF, granulocytes and monocytes",
+"Erythropoietin, mainly red cells"
+],
+"a": 3,
+"e": "The lecture's drug link pairs each recombinant drug with the factor it copies. Filgrastim is recombinant G-CSF, and sargramostim is recombinant GM-CSF. Both are used to treat neutropenia after chemotherapy and to mobilize stem cells for a marrow transplant.\n\nThe difference is in their targets. G-CSF, from macrophages, endothelium and fibroblasts, acts mainly on the neutrophil line and on neutrophil release. GM-CSF, from T cells, endothelium and fibroblasts, acts more broadly on granulocytes and monocytes. So sargramostim raises both granulocytes and monocytes.\n\nWhy the other choices are wrong:\n• G-CSF, mainly neutrophils: G-CSF acting mainly on neutrophils is filgrastim, not sargramostim. The two names are the classic mix-up.\n• Thrombopoietin, mainly megakaryocytes: Thrombopoietin analogs are romiplostim and eltrombopag, which raise platelets, not neutrophils.\n• IL-5, mainly eosinophils: IL-5 drives eosinophils. There is no recombinant IL-5 used to treat neutropenia.\n• Erythropoietin, mainly red cells: Recombinant erythropoietin raises red cells in anemia from kidney disease or chemotherapy. It does not treat neutropenia.\n\nTakeaway: Filgrastim = G-CSF (neutrophils); sargramostim = GM-CSF (granulocytes and monocytes); both treat neutropenia after chemotherapy.",
+"w": [
+"G-CSF acting mainly on neutrophils is filgrastim, not sargramostim. The two names are the classic mix-up.",
+"Thrombopoietin analogs are romiplostim and eltrombopag, which raise platelets, not neutrophils.",
+"IL-5 drives eosinophils. There is no recombinant IL-5 used to treat neutropenia.",
+"",
+"Recombinant erythropoietin raises red cells in anemia from kidney disease or chemotherapy. It does not treat neutropenia."
+],
+"src": "lec",
+"fig": [
+"figs/crs/chs5-csf"
+]
+},
+{
+"t": "The Neutrophil Series in Disease",
+"lv": "Hard",
+"s": "A 55-year-old man has fatigue, early satiety and a palpable spleen. His leukocyte count is 120,000/µL, and the smear shows every stage of the neutrophil series from myeloblasts to segmented cells, with many myelocytes and an increased basophil count. Leukocyte alkaline phosphatase score is low. Which finding is most likely?",
+"c": [
+"Antibodies against platelet GPIIb/IIIa",
+"A BCR-ABL fusion tyrosine kinase",
+"Hypersegmented neutrophils from B12 deficiency",
+"A leukemoid reaction to severe infection",
+"A retinoic acid receptor fusion"
+],
+"a": 1,
+"e": "Decide what the very high count is. A count above 100,000/µL can be a leukemoid reaction or chronic myeloid leukemia, and the lecture gives two clues to tell them apart. First, CML shows all maturation stages in the blood together with basophilia, while a leukemoid reaction is mostly mature cells and bands without basophilia. Second, the leukocyte alkaline phosphatase (LAP) score is low in CML and high in a leukemoid reaction, because LAP lives in the specific granules of normal, mature, activated neutrophils.\n\nThis man has every stage from blast to segmented cell, many myelocytes, increased basophils, a low LAP score and a big spleen, so this is chronic myeloid leukemia. CML is defined by the t(9;22) translocation, the Philadelphia chromosome, which makes the BCR-ABL fusion tyrosine kinase that drives myeloid proliferation.\n\nWhy the other choices are wrong:\n• Antibodies against platelet GPIIb/IIIa: Antibodies against GPIIb/IIIa cause immune thrombocytopenia. That lowers the platelet count and does not produce a huge white count with all neutrophil stages.\n• Hypersegmented neutrophils from B12 deficiency: Hypersegmented neutrophils (6 or more lobes) are a right shift from B12 or folate deficiency. That causes a normal or low count, not 120,000/µL with immature cells.\n• A leukemoid reaction to severe infection: A leukemoid reaction also gives a very high count, but its LAP score is high and it lacks basophilia. His low LAP and basophilia point away from it.\n• A retinoic acid receptor fusion: A retinoic acid receptor fusion is the t(15;17) of acute promyelocytic leukemia, an acute leukemia with arrest at the promyelocyte and Auer rods, not a picture of all maturation stages.\n\nTakeaway: Very high WBC with all maturation stages, basophilia and a low LAP = CML with t(9;22) BCR-ABL; a leukemoid reaction has a high LAP.",
+"w": [
+"Antibodies against GPIIb/IIIa cause immune thrombocytopenia. That lowers the platelet count and does not produce a huge white count with all neutrophil stages.",
+"",
+"Hypersegmented neutrophils (6 or more lobes) are a right shift from B12 or folate deficiency. That causes a normal or low count, not 120,000/µL with immature cells.",
+"A leukemoid reaction also gives a very high count, but its LAP score is high and it lacks basophilia. His low LAP and basophilia point away from it.",
+"A retinoic acid receptor fusion is the t(15;17) of acute promyelocytic leukemia, an acute leukemia with arrest at the promyelocyte and Auer rods, not a picture of all maturation stages."
+],
+"src": "lec",
+"fig": [
+"figs/crs/chs5-shifts"
+]
+},
+{
+"t": "The Neutrophil Series in Disease",
+"lv": "Easy",
+"s": "A 70-year-old vegan woman has fatigue and numb feet. Her peripheral smear shows many neutrophils with 6 or more nuclear lobes. What is this finding called, and what does it point to?",
+"c": [
+"Left shift from bacterial infection",
+"Leukemoid reaction from severe infection",
+"Maturation arrest from acute leukemia",
+"Neutrophilia from demargination",
+"Right shift from vitamin B12 deficiency"
+],
+"a": 4,
+"e": "The lecture defines two ways to read the neutrophil series on a smear. A left shift means more young forms, bands and metamyelocytes, in the blood, and it points to acute bacterial infection or inflammation. A right shift means hypersegmented neutrophils with 6 or more lobes, and it points to vitamin B12 or folate deficiency.\n\nIn B12 or folate deficiency, DNA synthesis is impaired, so the nucleus of each precursor matures more slowly than the cytoplasm and the dividing cells end up with too many nuclear lobes. A vegan diet is a classic cause of low B12, and her numb feet fit the nerve damage that B12 (but not folate) deficiency causes. So this smear shows a right shift from vitamin B12 deficiency.\n\nWhy the other choices are wrong:\n• Left shift from bacterial infection: A left shift is the opposite: more bands and metamyelocytes, from bacterial infection. Hypersegmentation is extra lobes, not young cells.\n• Leukemoid reaction from severe infection: A leukemoid reaction is a very high white count with a high LAP score from severe infection. It is not defined by hypersegmentation.\n• Maturation arrest from acute leukemia: Maturation arrest in acute leukemia piles up blasts. It does not produce neutrophils with extra lobes.\n• Neutrophilia from demargination: Demargination raises the number of mature neutrophils without changing their nuclei, so it does not cause 6-lobed cells.\n\nTakeaway: 6 or more lobes = right shift = B12 or folate deficiency; more bands = left shift = bacterial infection.",
+"w": [
+"A left shift is the opposite: more bands and metamyelocytes, from bacterial infection. Hypersegmentation is extra lobes, not young cells.",
+"A leukemoid reaction is a very high white count with a high LAP score from severe infection. It is not defined by hypersegmentation.",
+"Maturation arrest in acute leukemia piles up blasts. It does not produce neutrophils with extra lobes.",
+"Demargination raises the number of mature neutrophils without changing their nuclei, so it does not cause 6-lobed cells.",
+""
+],
+"src": "lec",
+"fig": [
+"figs/crs/chs5-shifts"
+]
+},
+{
+"t": "The Neutrophil Series in Disease",
+"lv": "Hard",
+"s": "A 32-year-old woman has gum bleeding, bruises and oozing from her IV sites. Her fibrinogen is low and D-dimer high. Her marrow is packed with large cells full of azurophilic granules, many containing bundles of Auer rods, and cytogenetics shows t(15;17). Which treatment works by letting these arrested cells mature?",
+"c": [
+"Filgrastim, a recombinant G-CSF",
+"Romiplostim, a TPO agonist",
+"All-trans retinoic acid",
+"High-dose vitamin B12",
+"Imatinib, a BCR-ABL blocker"
+],
+"a": 2,
+"e": "Put the stem together in three steps. The bleeding with low fibrinogen and high D-dimer is disseminated intravascular coagulation (DIC). The marrow cells full of azurophilic granules with many Auer rods are promyelocytes, since azurophilic granules are made at the promyelocyte stage and Auer rods are fused azurophilic granules. And t(15;17) confirms acute promyelocytic leukemia (APL).\n\nThe lecture describes APL as maturation arrest at the promyelocyte. The t(15;17) disrupts the retinoic acid receptor, so the cells cannot move on to the myelocyte stage. Their granules release procoagulant material, which is why APL carries a high risk of DIC. All-trans retinoic acid (ATRA) binds the altered receptor and lets the arrested promyelocytes mature into neutrophils, which also calms the DIC.\n\nWhy the other choices are wrong:\n• Filgrastim, a recombinant G-CSF: Filgrastim, recombinant G-CSF, pushes normal neutrophil production after chemotherapy. It does not release a maturation block caused by t(15;17).\n• Romiplostim, a TPO agonist: Romiplostim is a thrombopoietin receptor agonist that raises platelets in chronic ITP. It does not act on the leukemic promyelocytes.\n• High-dose vitamin B12: Vitamin B12 corrects a right shift and megaloblastic change. This is a leukemia with a defined translocation, not a vitamin deficiency.\n• Imatinib, a BCR-ABL blocker: Imatinib blocks the BCR-ABL kinase of chronic myeloid leukemia, t(9;22). It is the right drug for the wrong translocation.\n\nTakeaway: APL = arrest at the promyelocyte, t(15;17), many Auer rods and DIC; all-trans retinoic acid lets the cells mature.",
+"w": [
+"Filgrastim, recombinant G-CSF, pushes normal neutrophil production after chemotherapy. It does not release a maturation block caused by t(15;17).",
+"Romiplostim is a thrombopoietin receptor agonist that raises platelets in chronic ITP. It does not act on the leukemic promyelocytes.",
+"",
+"Vitamin B12 corrects a right shift and megaloblastic change. This is a leukemia with a defined translocation, not a vitamin deficiency.",
+"Imatinib blocks the BCR-ABL kinase of chronic myeloid leukemia, t(9;22). It is the right drug for the wrong translocation."
+],
+"src": "lec",
+"fig": [
+"figs/crs/chs5-aml",
+"figs/crs/chs5-granules"
+]
+},
+{
+"t": "The Neutrophil Series in Disease",
+"lv": "Easy",
+"s": "Two bone marrow aspirates are compared. Marrow A shows every stage from blast to segmented cell, few blasts and many bands and segmented cells. Marrow B is crowded with blasts, while later stages are few or absent. Which statement about marrow B is correct?",
+"c": [
+"It shows normal maturation with a storage pool",
+"It shows a left shift from infection",
+"It shows a right shift from B12 deficiency",
+"It shows a maturation block, as in AML",
+"It shows increased megakaryocytes from ITP"
+],
+"a": 3,
+"e": "The lecture's final comparison is normal marrow versus a maturation block. A normal marrow has all stages present, from blast to mature cell, with few blasts and many bands and segmented cells, and megakaryocytes are easy to find. That is marrow A.\n\nIn a maturation block, early forms such as blasts or promyelocytes pile up because they cannot go on to the next stage, and the later stages are few or absent. That is marrow B, and acute myeloid leukemia is the example (20% or more myeloblasts in the marrow). Because no mature cells are made, none are released, so the blood count falls: neutropenia with infections and, if megakaryocytes are crowded out too, thrombocytopenia with bleeding.\n\nWhy the other choices are wrong:\n• It shows normal maturation with a storage pool: Normal maturation with a storage pool describes marrow A, with every stage present and many bands and segmented cells.\n• It shows a left shift from infection: A left shift is a blood finding, more bands and metamyelocytes released from a normal marrow in infection. It is not a marrow crowded with blasts.\n• It shows a right shift from B12 deficiency: A right shift is hypersegmented neutrophils in the blood from B12 or folate deficiency. It does not pile up blasts in the marrow.\n• It shows increased megakaryocytes from ITP: ITP raises marrow megakaryocytes as the marrow tries to replace destroyed platelets. It does not crowd the marrow with granulocyte blasts.\n\nTakeaway: Early forms pile up and later stages are absent = maturation block (AML); no mature cells are released, so blood counts fall.",
+"w": [
+"Normal maturation with a storage pool describes marrow A, with every stage present and many bands and segmented cells.",
+"A left shift is a blood finding, more bands and metamyelocytes released from a normal marrow in infection. It is not a marrow crowded with blasts.",
+"A right shift is hypersegmented neutrophils in the blood from B12 or folate deficiency. It does not pile up blasts in the marrow.",
+"",
+"ITP raises marrow megakaryocytes as the marrow tries to replace destroyed platelets. It does not crowd the marrow with granulocyte blasts."
+],
+"src": "lec",
+"fig": [
+"figs/crs/chs5-block",
+"figs/crs/chs5-aml"
+]
+},
+{
+"t": "Megakaryocytes & Platelet Formation",
+"lv": "Easy",
+"s": "This bone marrow section shows a giant cell, far larger than its neighbors, beside a sinusoid. It has a single, irregular multilobed nucleus and abundant granular cytoplasm. What is this cell?",
+"c": [
+"Osteoclast",
+"Megakaryoblast",
+"Plasma cell",
+"Promyelocyte",
+"Megakaryocyte"
+],
+"a": 4,
+"e": "The lecture gives a three-point checklist for spotting this cell: it is by far the largest cell in the field, it has a single multilobed nucleus, and it has abundant granular cytoplasm. It sits beside a marrow sinusoid because it sends proplatelets into the sinusoid to shed platelets. That is the mature megakaryocyte, the largest cell in the bone marrow at 35 to 150 µm.\n\nIts nucleus is one polyploid nucleus (up to 64N) formed by endomitosis: the DNA replicates again and again without nuclear or cell division, so the nucleus enlarges and lobulates instead of the cell splitting. The granular cytoplasm is full of the alpha and dense granules that will end up in platelets.\n\nWhy the other choices are wrong:\n• Osteoclast: An osteoclast is also a giant cell, but it has many separate nuclei and lies on a bone surface. The lecture's warning is not to confuse the two.\n• Megakaryoblast: A megakaryoblast is the precursor. It is smaller (25 to 50 µm) with a large ovoid or kidney-shaped nucleus, nucleoli and intensely basophilic cytoplasm, not abundant granular cytoplasm.\n• Plasma cell: A plasma cell is small, with an eccentric clock-face nucleus and a pale Golgi zone. It is nowhere near the size of this cell.\n• Promyelocyte: A promyelocyte is the largest cell of the granulocyte series, but it is far smaller than a megakaryocyte and has a round nucleus with nucleoli, not a multilobed one.\n\nTakeaway: Largest marrow cell with one multilobed polyploid nucleus beside a sinusoid = megakaryocyte; an osteoclast has many separate nuclei on bone.",
+"w": [
+"An osteoclast is also a giant cell, but it has many separate nuclei and lies on a bone surface. The lecture's warning is not to confuse the two.",
+"A megakaryoblast is the precursor. It is smaller (25 to 50 µm) with a large ovoid or kidney-shaped nucleus, nucleoli and intensely basophilic cytoplasm, not abundant granular cytoplasm.",
+"A plasma cell is small, with an eccentric clock-face nucleus and a pale Golgi zone. It is nowhere near the size of this cell.",
+"A promyelocyte is the largest cell of the granulocyte series, but it is far smaller than a megakaryocyte and has a round nucleus with nucleoli, not a multilobed one.",
+""
+],
+"src": "lec",
+"img": "chs-megakaryocyte.jpg",
+"viz": false,
+"fig": [
+"figs/crs/chs5-megakaryocyte"
+]
+},
+{
+"t": "Megakaryocytes & Platelet Formation",
+"lv": "Easy",
+"s": "In a megakaryocyte, the plasma membrane folds deep into the cytoplasm to form an extensive system of demarcation membranes. What is their main role?",
+"c": [
+"They separate the lobes of the polyploid nucleus",
+"They store fibrinogen and von Willebrand factor",
+"They are the membrane reservoir for proplatelets",
+"They anchor the cell to the bone surface",
+"They take up thrombopoietin from the blood"
+],
+"a": 2,
+"e": "Platelets are fragments of megakaryocyte cytoplasm, and each one needs its own plasma membrane. The lecture explains where that membrane comes from: demarcation membranes are invaginations of the megakaryocyte plasma membrane that form a large internal reservoir of membrane.\n\nWhen the megakaryocyte is ready, it pushes long cytoplasmic extensions called proplatelets between the endothelial cells of the marrow sinusoid. The demarcation membrane system unfolds to cover these extensions, and the tips fragment into platelets in the bloodstream. One megakaryocyte yields a few thousand platelets this way.\n\nWhy the other choices are wrong:\n• They separate the lobes of the polyploid nucleus: The lobes of the nucleus come from endomitosis, repeated DNA replication without division. The demarcation membranes are in the cytoplasm and have nothing to do with the nucleus.\n• They store fibrinogen and von Willebrand factor: Fibrinogen and von Willebrand factor are stored in alpha granules, not in the demarcation membranes.\n• They anchor the cell to the bone surface: Megakaryocytes sit beside sinusoids, not on bone. Lying on a bone surface is the feature of an osteoclast.\n• They take up thrombopoietin from the blood: Thrombopoietin acts through its receptor on the megakaryocyte line. It is cleared mainly by binding to circulating platelets, not by the demarcation membranes.\n\nTakeaway: Demarcation membranes are the megakaryocyte's membrane reservoir; they cover the proplatelets that shed platelets into the sinusoid.",
+"w": [
+"The lobes of the nucleus come from endomitosis, repeated DNA replication without division. The demarcation membranes are in the cytoplasm and have nothing to do with the nucleus.",
+"Fibrinogen and von Willebrand factor are stored in alpha granules, not in the demarcation membranes.",
+"",
+"Megakaryocytes sit beside sinusoids, not on bone. Lying on a bone surface is the feature of an osteoclast.",
+"Thrombopoietin acts through its receptor on the megakaryocyte line. It is cleared mainly by binding to circulating platelets, not by the demarcation membranes."
+],
+"src": "lec",
+"fig": [
+"figs/crs/chs5-proplatelets"
+]
+},
+{
+"t": "Platelets & Thrombocytopenia",
+"lv": "Easy",
+"s": "A 58-year-old man with alcoholic cirrhosis has a platelet count of 70,000/µL. Apart from pooling in his enlarged spleen, which change most directly lowers his platelet production?",
+"c": [
+"Less thrombopoietin made by the liver",
+"Antibodies against platelet GPIIb/IIIa",
+"Failure of endomitosis from B12 deficiency",
+"Excess interleukin-5 from the liver",
+"Marrow replacement by myeloblasts"
+],
+"a": 0,
+"e": "The lecture's feedback loop sets the platelet count. The liver makes thrombopoietin (TPO) at a fairly steady rate. TPO binds its receptor on the megakaryocyte line and drives more megakaryocytes and more platelets. Platelets themselves bind and clear TPO, so when the count is high, less free TPO is left and production falls, and when the count is low, more TPO is free and production rises.\n\nIn chronic liver disease the damaged liver makes less TPO, so the marrow gets a weaker signal to make megakaryocytes and platelets. The lecture lists this as a cause of thrombocytopenia in liver disease, along with splenic pooling, since the spleen normally holds about one third of the platelets and an enlarged spleen holds more.\n\nWhy the other choices are wrong:\n• Antibodies against platelet GPIIb/IIIa: GPIIb/IIIa antibodies cause immune thrombocytopenia, which destroys platelets rather than lowering production, and nothing in the stem suggests an autoimmune process.\n• Failure of endomitosis from B12 deficiency: B12 deficiency causes megaloblastic changes and hypersegmented neutrophils. The lecture links cirrhosis to platelets through TPO, not B12.\n• Excess interleukin-5 from the liver: IL-5 drives eosinophils and is made mainly by Th2 cells. It is not made by the liver and does not control platelets.\n• Marrow replacement by myeloblasts: Marrow replacement by blasts is acute leukemia. It would lower all counts and show blasts, not fit a cirrhosis picture.\n\nTakeaway: The liver makes thrombopoietin; cirrhosis lowers TPO and platelet production, and splenic pooling adds to the thrombocytopenia.",
+"w": [
+"",
+"GPIIb/IIIa antibodies cause immune thrombocytopenia, which destroys platelets rather than lowering production, and nothing in the stem suggests an autoimmune process.",
+"B12 deficiency causes megaloblastic changes and hypersegmented neutrophils. The lecture links cirrhosis to platelets through TPO, not B12.",
+"IL-5 drives eosinophils and is made mainly by Th2 cells. It is not made by the liver and does not control platelets.",
+"Marrow replacement by blasts is acute leukemia. It would lower all counts and show blasts, not fit a cirrhosis picture."
+],
+"src": "lec",
+"fig": [
+"figs/crs/chs5-tpo",
+"figs/crs/chs5-platelet"
+]
+},
+{
+"t": "Platelets & Thrombocytopenia",
+"lv": "Easy",
+"s": "Which platelet granule stores ADP, ATP, calcium and serotonin?",
+"c": [
+"Alpha granule",
+"Azurophilic granule",
+"Specific granule",
+"Dense or delta granule",
+"Hyalomere microtubule bundle"
+],
+"a": 3,
+"e": "The lecture's platelet table names the parts of the platelet and what each contains. The hyalomere is the pale periphery, with a marginal bundle of microtubules, actin and myosin and the open canalicular system. The central granules come in two kinds.\n\nAlpha granules contain fibrinogen, von Willebrand factor, platelet-derived growth factor and platelet factor 4. Dense (delta) granules contain ADP, ATP, calcium and serotonin, the small molecules released when a platelet is activated: ADP recruits more platelets and calcium is needed for coagulation. So the granule in the stem is the dense granule.\n\nWhy the other choices are wrong:\n• Alpha granule: Alpha granules hold the large proteins: fibrinogen, von Willebrand factor, PDGF and platelet factor 4, not ADP and calcium.\n• Azurophilic granule: Azurophilic granules belong to granulocytes. They are lysosomes with myeloperoxidase made in the promyelocyte, not platelet granules.\n• Specific granule: Specific granules also belong to granulocytes, holding lactoferrin and alkaline phosphatase in neutrophils.\n• Hyalomere microtubule bundle: The marginal microtubule bundle in the hyalomere keeps the platelet's disc shape. It is a cytoskeleton structure, not a storage granule.\n\nTakeaway: Platelet dense (delta) granules = ADP, ATP, calcium, serotonin; alpha granules = fibrinogen, vWF, PDGF, PF4.",
+"w": [
+"Alpha granules hold the large proteins: fibrinogen, von Willebrand factor, PDGF and platelet factor 4, not ADP and calcium.",
+"Azurophilic granules belong to granulocytes. They are lysosomes with myeloperoxidase made in the promyelocyte, not platelet granules.",
+"Specific granules also belong to granulocytes, holding lactoferrin and alkaline phosphatase in neutrophils.",
+"",
+"The marginal microtubule bundle in the hyalomere keeps the platelet's disc shape. It is a cytoskeleton structure, not a storage granule."
+],
+"src": "lec",
+"fig": [
+"figs/crs/chs5-platelet"
+]
+},
+{
+"t": "Granulopoiesis: Stages & Maturation",
+"lv": "Hard",
+"s": "A 34-year-old woman has fever and productive cough. Leukocyte count is 18,000/µL with 15% band forms. The band cells derive directly from which cell?",
+"c": [
+"Myeloblast",
+"Promyelocyte",
+"Myelocyte",
+"Metamyelocyte",
+"Monoblast"
+],
+"a": 3,
+"e": "Metamyelocyte. Left shift in acute bacterial infection; bands come from metamyelocytes.",
+"w": [
+"The myeloblast is the first recognizable cell, three stages before the band.",
+"The promyelocyte makes azurophilic granules and is two stages before the metamyelocyte.",
+"The myelocyte is the last dividing stage; it becomes the metamyelocyte, not the band directly.",
+"",
+"The monoblast belongs to the monocyte line, not the granulocyte series."
+],
+"slideq": 1,
+"ns": true
+},
+{
+"t": "Granulopoiesis: Stages & Maturation",
+"lv": "Easy",
+"s": "A marrow smear shows a large cell with a round nucleus, visible nucleoli, basophilic cytoplasm and many azurophilic granules but no specific granules. Which cell is it?",
+"c": [
+"Myeloblast",
+"Promyelocyte",
+"Myelocyte",
+"Metamyelocyte",
+"Band cell"
+],
+"a": 1,
+"e": "Promyelocyte. Azurophilic granules are made only at this stage; specific granules first appear in the myelocyte.",
+"w": [
+"The myeloblast has no granules at all.",
+"",
+"The myelocyte is the first stage with specific granules.",
+"The metamyelocyte has a kidney-shaped nucleus and many specific granules.",
+"The band cell has a horseshoe nucleus and specific granules."
+],
+"slideq": 1,
+"ns": true
+},
+{
+"t": "Granules, Kinetics & Growth Factors",
+"lv": "Easy",
+"s": "A 58-year-old man receiving chemotherapy has a neutrophil count of 300/µL. Which recombinant agent would most directly raise it?",
+"c": [
+"Erythropoietin",
+"Filgrastim",
+"Romiplostim",
+"Interleukin-5",
+"Thrombopoietin"
+],
+"a": 1,
+"e": "Filgrastim, recombinant G-CSF.",
+"w": [
+"Erythropoietin raises red cells, not neutrophils.",
+"",
+"Romiplostim is a TPO-receptor agonist that raises platelets.",
+"IL-5 drives eosinophils.",
+"Thrombopoietin drives megakaryocytes and platelets."
+],
+"slideq": 1,
+"ns": true
+},
+{
+"t": "Megakaryocytes & Platelet Formation",
+"lv": "Easy",
+"s": "A marrow biopsy shows a giant cell with one large multilobed nucleus beside a sinusoid. Which process produced this nucleus?",
+"c": [
+"Fusion of monocytes",
+"Meiosis",
+"Endomitosis",
+"Apoptosis",
+"Nuclear extrusion"
+],
+"a": 2,
+"e": "Endomitosis: DNA replication without cell division gives the polyploid megakaryocyte nucleus. Fusion of monocyte-line cells gives osteoclasts.",
+"w": [
+"Monocyte fusion makes multinucleated osteoclasts, not one polyploid nucleus.",
+"Meiosis happens only in germ cells.",
+"",
+"Apoptosis is programmed cell death.",
+"Nuclear extrusion is how erythroblasts lose their nucleus."
+],
+"slideq": 1,
+"ns": true
+},
+{
+"t": "Platelets & Thrombocytopenia",
+"lv": "Easy",
+"s": "Which organ is the main source of the hormone that stimulates platelet production?",
+"c": [
+"Spleen",
+"Bone marrow",
+"Kidney",
+"Liver",
+"Thymus"
+],
+"a": 3,
+"e": "Liver. Thrombopoietin is made mainly by hepatocytes.",
+"w": [
+"The spleen stores about one third of platelets but does not make thrombopoietin.",
+"The marrow makes platelets but responds to thrombopoietin rather than making it.",
+"The kidney makes erythropoietin.",
+"",
+"The thymus is where T cells mature."
+],
+"slideq": 1,
+"ns": true
+},
+{
+"t": "Platelets & Thrombocytopenia",
+"lv": "Hard",
+"s": "A 7-year-old has petechiae one week after a viral illness. Platelet count is 20,000/µL; marrow shows increased megakaryocytes. What is the mechanism?",
+"c": [
+"Failure of endomitosis",
+"Antibody-mediated platelet destruction",
+"Thrombopoietin deficiency",
+"Marrow replacement by blasts",
+"Vitamin B12 deficiency"
+],
+"a": 1,
+"e": "Immune thrombocytopenia: antibodies against GPIIb/IIIa with splenic removal; megakaryocytes increase in response.",
+"w": [
+"Failed endomitosis would lower megakaryocyte output, not increase megakaryocytes.",
+"",
+"Low thrombopoietin would mean fewer megakaryocytes, not more.",
+"Blasts replacing the marrow would crowd out megakaryocytes.",
+"B12 deficiency causes megaloblastic change and hypersegmented neutrophils."
+],
+"slideq": 1,
+"ns": true
 }
 ];

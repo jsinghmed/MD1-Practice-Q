@@ -1,6 +1,42 @@
 {
- "v": "2026-11-29b",
+ "v": "2026-11-30a",
  "notes": [
+  {
+   "v": "2026-11-30a",
+   "date": "Nov 30, 2026",
+   "groups": [
+    {
+     "h": "Questions",
+     "items": [
+      {
+       "tag": "new",
+       "title": "CRS Histology · Lecture 5 · Granulopoiesis & Megakaryocytopoiesis",
+       "text": "New slide questions added."
+      }
+     ]
+    },
+    {
+     "h": "Study Planner",
+     "items": [
+      {
+       "tag": "new",
+       "title": "Questions on your plan",
+       "text": "Add a block, pick a subject and a lecture or topic, and choose how many questions, like the first 30. Tap it on your plan to go straight to those questions. It checks itself off when you finish."
+      },
+      {
+       "tag": "new",
+       "title": "Videos, Weak Points and History",
+       "text": "See the Bootcamp and Pixorize videos for each lecture, what they don't cover, and unsuspend their AnKing cards in Anki. Keep a list of weak points by class, and see everything you've checked off."
+      },
+      {
+       "tag": "imp",
+       "title": "Better blocks and week view",
+       "text": "Blocks now have length, pages, Anki cards, links, notes, colors and reminders. Edit and tick things off right in the week view, and see each block's time."
+      }
+     ]
+    }
+   ]
+  },
   {
    "v": "2026-11-29b",
    "date": "Nov 29, 2026",

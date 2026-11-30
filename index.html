@@ -1246,7 +1246,7 @@ button.dst:hover{background:var(--hover)}
 .updB{animation:updIn .35s ease both;max-width:calc(100vw - 32px)}@keyframes updIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @media (max-width:600px){.updB{right:16px;bottom:16px}}
 </style>
-<link rel="stylesheet" href="pages.css?v=10">
+<link rel="stylesheet" href="pages.css?v=12">
 </head>
 <body>
 <div class="c100v" id="c100v" hidden role="dialog" aria-label="100 D&amp;GA Conceptions">
@@ -1325,7 +1325,7 @@ button.dst:hover{background:var(--hover)}
 <script src="c100.js?v=34"></script>
 <script src="fbs-anki.js?v=34"></script>
 <script src="crs-embryology.js?v=35"></script>
-<script src="crs-histology.js?v=1"></script>
+<script src="crs-histology.js?v=2"></script>
 <script src="crs-genetics.js?v=1"></script>
 <script src="pbmr.js?v=1"></script>
 <script src="mocks.js?v=3"></script>
@@ -1339,7 +1339,7 @@ button.dst:hover{background:var(--hover)}
 <script src="followups.js?v=1"></script>
 <script src="schedule/md1-fall-2026.js?v=1"></script>
 <script src="schedule/md1-videos.js?v=1"></script>
-<script src="pages.js?v=7"></script>
+<script src="pages.js?v=9"></script>
 <script>
 (function(){
 // =====================================================================
@@ -1563,7 +1563,8 @@ if (window.JJFU) JJFU.bind({ get S(){ return S; }, get view(){ return view; }, s
 if (window.JJP) JJP.bind({ get S(){ return S; }, get view(){ return view; }, esc:x=>esc(x), save:()=>save(), toast:m=>toast(m), showPage:h=>showPage(h),
   openChapter:(k,i)=>{ if (!STATIC_BY_KEY[k] && !String(k).includes(":rv:")) { toast("Those questions aren't on the site yet"); return; } goKey(k); },
   setView:v=>{ view = v; $("side").classList.remove("open"); renderAll(); $("main").scrollTo({top:0}); window.scrollTo({top:0}); }, rerender:()=>renderAll(),
-  sections:()=>SECTIONS.map(x=>({prefix:x.prefix, name:x.name, all:x.all, course:x.course})), chapters:()=>STATIC, course:()=>course(), toolGroups:()=>TOOL_GROUPS[S.course]||[], links:k=>({ak:!!ANKING[k], uw:!!UWORLD[k]}), setCourse:id=>{ switchCourse(id); } });
+  sections:()=>SECTIONS.map(x=>({prefix:x.prefix, name:x.name, all:x.all, course:x.course})), chapters:()=>STATIC, course:()=>course(), toolGroups:()=>TOOL_GROUPS[S.course]||[], links:k=>({ak:!!ANKING[k], uw:!!UWORLD[k]}), setCourse:id=>{ switchCourse(id); },
+  startTest:(ids,o)=>startTest(ids.filter(id=>byId[id]),o), openTest:id=>{ const t = S.tests.find(x=>x.id===id); if (!t) return false; if (t.finished) { view = "report"; reportTest = t.id; renderAll(); } else openChapter("test:"+t.id); return true; } });
 let view = "home";          // home | quiz | builder | notes | search | report
 let reportTest = null;
 let mode = null;            // highlight tool: "hl" | null
@@ -2181,7 +2182,7 @@ const GUIDES = {
         ["msk-biochem","MSK Biochemistry","Glycolysis, glycogen & storage diseases, GAGs, collagen & elastin",4],
         ["msk-anatomy","MSK Anatomy","Upper & lower limb: plexus, nerve injuries, compartments, joints, vessels",6],
         ["msk-embryology","MSK Embryology","Bone formation, growth plate, vertebrae, skull & sutures, limbs, skin",3]],
-  crs: [["crs-biochem","CRS Biochemistry NBME guide","High-yield, commonly tested NBME content · Lecture 1–10 · grows with each lecture",0],["crs-physiology","CRS Physiology NBME guide","High-yield, commonly tested NBME content · Lecture 1–15 · grows with each lecture",0],["crs-histology","CRS Histology NBME guide","Every slide from Lectures 1–4: smooth & cardiac muscle, arteries, capillaries & veins, blood",0],["crs-anatomy","CRS Anatomy NBME guide","Thorax, Lectures 1–11: chest wall, mediastinum, heart, pericardium, lungs, airways, diaphragm, esophagus, radiology, clinicals",0]]
+  crs: [["crs-biochem","CRS Biochemistry NBME guide","High-yield, commonly tested NBME content · Lecture 1–10 · grows with each lecture",0],["crs-physiology","CRS Physiology NBME guide","High-yield, commonly tested NBME content · Lecture 1–15 · grows with each lecture",0],["crs-histology","CRS Histology NBME guide","Every slide from Lectures 1–5: smooth & cardiac muscle, arteries, capillaries & veins, blood, granulopoiesis & megakaryocytopoiesis",0],["crs-anatomy","CRS Anatomy NBME guide","Thorax, Lectures 1–11: chest wall, mediastinum, heart, pericardium, lungs, airways, diaphragm, esophagus, radiology, clinicals",0]]
 };
 function guideCards(list){
   return `<div class="gdgrid">` + list.map(([f,nm,desc,pg])=>`<div class="gdcard"><div class="gdi">${NVI.guide}</div><div class="gdt"><b>${esc(nm)}</b><small>${esc(desc)}</small><span class="gdm">${pg?"PDF":"Read on site or download as PDF · updated each lecture"}</span></div>
@@ -2196,7 +2197,7 @@ function renderGuideView(){
     <div class="gvhead"><h2>${esc(nm)}</h2><p class="sub">${esc(desc)}</p><div class="gvleg"><span><span class="hy">Red</span> = extra high yield (classic NBME)</span><span>Black/white = core content</span><span class="mn">Italic = mnemonic</span><span class="ghlnote">Select any text to highlight it</span></div></div>`;
   if (!window.GUIDE_HTML) {
     showPage(`<div class="page gview">${top}<div class="emptybox"><p>Loading study guide…</p></div></div>`);
-    if (!guideLoading) { guideLoading = true; const sc = document.createElement("script"); sc.src = "guides.js?v=23";
+    if (!guideLoading) { guideLoading = true; const sc = document.createElement("script"); sc.src = "guides.js?v=24";
       sc.onload = ()=>{ guideLoading = false; if (view==="guide") renderGuideView(); };
       sc.onerror = ()=>{ guideLoading = false; toast("Couldn't load the study guide — check your connection"); };
       document.head.appendChild(sc); }
@@ -2218,7 +2219,7 @@ async function guidePdf(f, btn, withHl){
   const nm = info.g[1].replace(/ NBME guide$/,""), desc = info.g[2], old = btn.innerHTML;
   btn.dataset.busy = "1"; btn.innerHTML = "Preparing PDF…";
   try {
-    if (!window.GUIDE_HTML) await gpdfScript("guides.js?v=23");
+    if (!window.GUIDE_HTML) await gpdfScript("guides.js?v=24");
     for (const s of GPDF_LIBS) await gpdfScript(s);
     const yr = new Date().getFullYear(), RED = "#c00000", NAVY = "#0b2447";
     let ghtml = window.GUIDE_HTML[f] || "";
@@ -3312,7 +3313,7 @@ function splitShow(src){
   if (k==="u") { const [url, t] = v.split("|"); frame(url, t||"Study tool"); return; }
   if (k==="g") {
     if (!window.GUIDE_HTML) { b.innerHTML = `<div class="spempty">Loading study guide…</div>`;
-      const sc = document.createElement("script"); sc.src = "guides.js?v=23"; sc.onload = ()=>{ if (splitSrc==="g:"+v) splitShow(splitSrc); }; document.head.appendChild(sc); return; }
+      const sc = document.createElement("script"); sc.src = "guides.js?v=24"; sc.onload = ()=>{ if (splitSrc==="g:"+v) splitShow(splitSrc); }; document.head.appendChild(sc); return; }
     b.innerHTML = `<article class="gvbody" data-gk="${esc(v)}">${window.GUIDE_HTML[v] || "<p>Study guide not found.</p>"}</article>`; fixImgs && fixImgs(b); ghlApply(b.querySelector(".gvbody")); b.scrollTop = 0; }
 }
 document.addEventListener("click", e=>{ const b = e.target.closest && e.target.closest("[data-split]"); if (!b) return; e.preventDefault(); $("side").classList.remove("open"); splitToggle(); });
@@ -4829,7 +4830,7 @@ function submit(){
 // FBS and CRS images live in their own files and only download the first time one of their figures is shown.
 // MSK images (images.js, ~13 MB) also load only when one of them is first shown, so the site opens fast.
 const MSK_IMG_KEYS = new Set(["a001.jpg","a002.jpg","a003.jpg","a004.jpg","a005.jpg","a006.jpg","a007.jpg","a008.jpg","a009.jpg","a010.jpg","a011.jpg","a012.jpg","a013.jpg","a014.jpg","a015.jpg","a016.jpg","a017.jpg","a018.jpg","a019.jpg","a020.jpg","a021.jpg","a022.jpg","a023.jpg","a024.jpg","a025.jpg","a026.jpg","a027.jpg","a028.jpg","a029.jpg","emb-cartilage.jpg","emb-endochondral.jpg","emb-fontanelles.jpg","emb-limb-buds.jpg","emb-long-bone.jpg","emb-mandible-sphenoid.jpg","emb-myotome.jpg","emb-vertebra.jpg","h01-sarcomere-labels.jpg","h02-junction-table.jpg","h03-cell-junctions.jpg","h04-osteocytes.jpg","h05-collagen-scar.jpg","h05-collagen-table.jpg","hr-basal-lamina.jpg","hr-bone-cells.jpg","hr-cardiac-labeled.jpg","hr-cardiac-marked.jpg","hr-cartilage-growth.jpg","hr-cartilage-types.jpg","hr-connexon.jpg","hr-eds-joint.jpg","hr-eds-skin.jpg","hr-em-abcdef.jpg","hr-epidermal-cells.jpg","hr-epidermis.jpg","hr-gap-junction.jpg","hr-growth-plate.jpg","hr-hemidesmosome.jpg","hr-junction-diagram.jpg","hr-junction-em.jpg","hr-junction-summary.jpg","hr-laminin.jpg","hr-long-bone.jpg","hr-melanoma.jpg","hr-muscle-types.jpg","hr-oi.jpg","hr-ossification.jpg","hr-osteoblast-arrows.jpg","hr-pemphigoid.jpg","hr-skeletal-em-labeled.jpg","hr-skeletal-em.jpg","hr-skin-12345.jpg","hr-smooth.jpg","hr-thick-skin-cgsb.jpg","hr-zones-abcd.jpg","p002.jpg","p009.jpg","p010.jpg","p014.jpg","p015.jpg","p024.jpg","p028.jpg","p029.jpg","p030.jpg","p037.jpg","p041.jpg","p045.jpg","p052.jpg","p056.jpg","p060.jpg","p061.jpg","p062.jpg","p074.jpg","p081.jpg","p088.jpg","p089.jpg","p096.jpg","p097.jpg","p104.jpg","p111.jpg","p112.jpg","p119.jpg","p120.jpg","p127.jpg","p132.jpg","p133.jpg","p140.jpg","p145.jpg","p149.jpg","p154.jpg","p155.jpg","p160.jpg","p165.jpg","p166.jpg","p167.jpg","p168.jpg","p169.jpg","p170.jpg","q01-sarcomere.jpg","q06-melanoma.jpg","q22-slide.jpg","q23-slide.jpg","q26-slide.jpg","q29-microvillus.jpg","q30-slide.jpg","q32-slide.jpg","q35-slide.jpg","q44-thin-filament-a.png","q44-thin-filament-b.png"]);
-const LAZY_IMGS = [{re:{test:k=>MSK_IMG_KEYS.has(k)}, file:"images.js"}, {re:/^fp-/, file:"images-fbs.js"}, {re:/^ce-/, file:"images-crs.js"}, {re:/^chs-/, file:"images-crs-histo.js"}, {re:/^cb-/, file:"images-fbs-cb.js"}, {re:/^bc-/, file:"images-fbs-bc.js"}, {re:/^fe-/, file:"images-fbs-emb.js"}];
+const LAZY_IMGS = [{re:{test:k=>MSK_IMG_KEYS.has(k)}, file:"images.js"}, {re:/^fp-/, file:"images-fbs.js"}, {re:/^ce-/, file:"images-crs.js"}, {re:/^chs-/, file:"images-crs-histo.js?v=2"}, {re:/^cb-/, file:"images-fbs-cb.js"}, {re:/^bc-/, file:"images-fbs-bc.js"}, {re:/^fe-/, file:"images-fbs-emb.js"}];
 const lazyState = {}; // file -> 1 loading, 2 done
 function loadLazyImgs(file){
   if (lazyState[file]) return; lazyState[file] = 1;
@@ -5645,7 +5646,7 @@ window.JJ_STATS = function(st){
 // Welcome screen: shown every time the page loads.
 // ---- Updates: version.json says which version is live. When it's newer than this page, a card offers a refresh
 // (skips the logo intro). After a refresh to a new version, "What's new" lists every change since the last one seen.
-const JJ_VERSION = "2026-11-29b";
+const JJ_VERSION = "2026-11-30a";
 const UPD_ICON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>';
 let updLater = "";
 async function updFetch(){ const r = await fetch("version.json?t=" + Date.now(), {cache:"no-store"}); if (!r.ok) throw new Error(r.status); return r.json(); }
