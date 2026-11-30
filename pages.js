@@ -372,8 +372,8 @@
   const rangeDone = q => { const ids = A.rangeIds(q.k, q.a, q.b); return {n:ids.length, d:ids.filter(A.answered).length}; };
   function qsBtn(t){
     let lab;
-    const tt = testOf((t.qs.tids || {})[t.day]);
-    if (tt) lab = testDone(tt) ? "Review" : "Continue " + Object.keys(tt.ans).filter(id => tt.ids.includes(id)).length + "/" + tt.ids.length;
+    const tt = testOf((t.qs.tids || {})[t.day]), tTimed = tt && tt.mode === "timed";
+    if (tTimed) lab = testDone(tt) ? "Review" : "Continue " + Object.keys(tt.ans).filter(id => tt.ids.includes(id)).length + "/" + tt.ids.length;
     else if (t.qs.mode === "timed") lab = "Start timed block";
     else { const r = rangeDone(t.qs); lab = !r.d ? "Start questions" : r.d >= r.n ? "Review" : "Continue " + r.d + "/" + r.n; }
     return `<button class="pbtn pri sm jxqbtn" data-jxqs="${esc(t.mine)}|${t.day}">${ic("play", 13)} ${lab}</button>`;
@@ -381,6 +381,8 @@
   function launchQs(bid, d){
     const b = P().blocks.find(x => x.id === bid); if (!b || !b.qs) return;
     const ch = chapOf(b.qs.k); b.qs.tids ??= {}; b.qs.auto ??= {}; b.qs.open ??= {};
+    // blocks made before tutor mode opened the questions directly had a tutor test; open the questions instead, so all your progress shows
+    const old = testOf(b.qs.tids[d]); if (old && old.mode !== "timed") delete b.qs.tids[d];
     if (A.openTest(b.qs.tids[d])) return;
     if (!ch) { A.toast("Those questions aren't on the site anymore"); return; }
     if (b.qs.mode !== "timed") { b.qs.open[d] = 1; A.save(); A.openRange(b.qs.k, b.qs.a, b.qs.b); return; }
@@ -394,8 +396,8 @@
     if (!A || !A.S || !A.S.plan) return; const p = P(); let ch = false;
     const tick = (b, d) => { b.qs.auto[d] = 1; const id = "B|" + b.id + "|" + d; if (!p.done[id]) { p.done[id] = 1; logHist(findTask(id) || {title:b.x, type:"me", k:b.c}, true, id); A.toast("Checked off your plan: " + b.x); } ch = true; };
     (p.blocks || []).forEach(b => { if (!b.qs) return; b.qs.auto ??= {};
-      Object.entries(b.qs.tids || {}).forEach(([d, tid]) => { if (!b.qs.auto[d] && testDone(testOf(tid))) tick(b, d); });
-      Object.keys(b.qs.open || {}).forEach(d => { if (b.qs.auto[d] || (b.qs.tids || {})[d]) return; const r = rangeDone(b.qs); if (r.n && r.d >= r.n) tick(b, d); }); });
+      Object.entries(b.qs.tids || {}).forEach(([d, tid]) => { const t = testOf(tid); if (t && t.mode !== "timed") { b.qs.open ??= {}; b.qs.open[d] = 1; return; } if (!b.qs.auto[d] && testDone(t)) tick(b, d); });
+      Object.keys(b.qs.open || {}).forEach(d => { const t0 = testOf((b.qs.tids || {})[d]); if (b.qs.auto[d] || (t0 && t0.mode === "timed")) return; const r = rangeDone(b.qs); if (r.n && r.d >= r.n) tick(b, d); }); });
     if (ch) { A.save(); if (A.view === "planner" || A.view === "home") A.rerender(); else refreshPop(); }
   }
   setInterval(qsTick, 2000);
