@@ -729,3 +729,7 @@ button.pev{width:100%;text-align:left;border-top:0;border-right:0;border-bottom:
 .jxsleg b{color:var(--text);font-size:12.5px;margin-right:2px}.jxsleg span{display:flex;align-items:center;gap:6px}.jxsleg i{width:11px;height:11px;border-radius:3px}
 .jxsleg small{flex-basis:100%;font-size:12px;color:var(--dim)}
 .jxcdot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-left:8px;vertical-align:-1px}
+/* week view: drag a task to another day */
+.pwtask[draggable="true"]{cursor:grab}.pwtask.jxdragging{opacity:.45}
+.pday.jxdrop{outline:2px dashed var(--accb);outline-offset:-2px;background:color-mix(in srgb,var(--accb) 6%,var(--card))}
+.jxdraghint{margin-left:auto;font-style:normal;color:var(--dim)}

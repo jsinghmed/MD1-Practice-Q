@@ -152,7 +152,14 @@
     : /Quiz/i.test(e.x) ? {view:"qbank", label:"QBank"} : null;
   function moduleEnd(m){ const x = exams().find(e => e.m === m && BIG.test(e.x) && /End Module/i.test(e.x)); return x ? x.d : schedEnd(); }
   const taskCache = {};
+  // tasks for a day, after any you dragged to another day (S.plan.mv = {task id: new day})
   function tasksFor(d){
+    const mv = P().mv || {}, out = baseTasks(d).filter(t => !mv[t.id] || mv[t.id] === d);
+    for (const id in mv) { if (mv[id] !== d) continue; const from = id.split("|")[0]; if (from === d) continue;
+      const t = baseTasks(from).find(x => x.id === id); if (t) out.push(Object.assign({}, t, {moved:from, sub:(t.sub ? t.sub + " · " : "") + "moved from " + nice(from)})); }
+    return out;
+  }
+  function baseTasks(d){
     const p = P(), ck = d + "|" + JSON.stringify([p.iv, p.anki, p.pre, p.ramp, p.rest, p.subj, p.blocks]);
     if (taskCache[ck]) return taskCache[ck];
     const T = [], rest = isRest(d), lecs = dayEv(d).filter(studied), flex = p.type === "flex";
@@ -274,12 +281,12 @@
     const m = monday(d), td = today();
     return `<div class="pweek">` + [0,1,2,3,4,5,6].map(i => {
       const day = addD(m, i), L = load(day), over = L.m > P().hours * 60 + 60;
-      return `<div class="pday ${day === td ? "today" : ""} ${isRest(day) ? "rest" : ""}"><button class="pdh" data-jpday="${day}"><span>${DOW[parse(day).getDay()]}</span><b>${parse(day).getDate()}</b></button>
+      return `<div class="pday ${day === td ? "today" : ""} ${isRest(day) ? "rest" : ""}" data-wday="${day}"><button class="pdh" data-jpday="${day}"><span>${DOW[parse(day).getDay()]}</span><b>${parse(day).getDate()}</b></button>
         <div class="pevs">${dayEv(day).filter(e => P().cls || e.k === "exam").map(e => { const lt = L.T.find(t => t.type === "lec" && t.id === day + "|L|" + e.t + "|" + e.c); return evBlock(e, lt); }).join("")}</div>
-        <div class="pwt">${L.T.filter(t => t.type !== "lec" || !P().cls).map(t => `<div role="button" tabindex="0" class="pwtask ${t.type} ${isDone(t) ? "done" : ""} ${t.col ? "hasc" : ""}"${t.col ? ` style="--tc:${esc(t.col)}"` : ""} data-jxpop="${esc(t.id)}" title="${esc(t.title + (t.sub ? " · " + t.sub : ""))}">${wchk(t)}<span>${t.qs ? `<button class="pwplay" data-jxqs="${esc(t.mine)}|${t.day}" title="Go to these questions" aria-label="Go to these questions">${ic("play", 9)}</button>` : ""}${esc(t.type === "rev" ? "Review " + (t.steps.length) + " · " + t.title.split(" · ").pop() : t.type === "anki" ? "Anki" : t.type === "usmle" ? "USMLE Qs" : t.type === "lec" ? t.title + " · " + stepsDone(t) + "/" + t.steps.length : t.title.replace(/^Prep: /, "Prep · "))}${t.tm || t.mins ? `<small class="pwm">${t.tm ? `<em>${t12(t.tm)}</em>` : ""}${t.mins ? ic("clock", 10) + mins(t.mins).replace(" min", "m").replace(" h", "h") : ""}</small>` : ""}</span></div>`).join("")}</div>
+        <div class="pwt">${L.T.filter(t => t.type !== "lec" || !P().cls || t.moved).map(t => `<div role="button" tabindex="0"${t.mine && t.rep ? "" : ` draggable="true" data-jxwd="${esc(t.mine ? "B|" + t.mine : t.id)}"`} class="pwtask ${t.type} ${isDone(t) ? "done" : ""} ${t.col ? "hasc" : ""}"${t.col ? ` style="--tc:${esc(t.col)}"` : ""} data-jxpop="${esc(t.id)}" title="${esc(t.title + (t.sub ? " · " + t.sub : ""))}">${wchk(t)}<span>${t.qs ? `<button class="pwplay" data-jxqs="${esc(t.mine)}|${t.day}" title="Go to these questions" aria-label="Go to these questions">${ic("play", 9)}</button>` : ""}${esc(t.type === "rev" ? "Review " + (t.steps.length) + " · " + t.title.split(" · ").pop() : t.type === "anki" ? "Anki" : t.type === "usmle" ? "USMLE Qs" : t.type === "lec" ? t.title + " · " + stepsDone(t) + "/" + t.steps.length : t.title.replace(/^Prep: /, "Prep · "))}${t.tm || t.mins ? `<small class="pwm">${t.tm ? `<em>${t12(t.tm)}</em>` : ""}${t.mins ? ic("clock", 10) + mins(t.mins).replace(" min", "m").replace(" h", "h") : ""}</small>` : ""}</span></div>`).join("")}</div>
         <div class="pdf ${over ? "over" : ""}">${L.T.length ? `${L.dn}/${L.T.length} done · ${mins(L.m)}` : (isRest(day) ? "Rest day" : "")}</div>
         <button class="padd" data-jpadd="${day}">${ic("plus", 13)} Add</button></div>`;
-    }).join("") + `</div><div class="plegend"><span><i class="t-lec"></i>Lecture work</span><span><i class="t-rev"></i>Spaced review</span><span><i class="t-anki"></i>Anki</span><span><i class="t-usmle"></i>USMLE Qs</span><span><i class="t-ramp"></i>Exam prep</span><span><i class="t-me"></i>Your blocks</span></div>`;
+    }).join("") + `</div><div class="plegend"><span><i class="t-lec"></i>Lecture work</span><span><i class="t-rev"></i>Spaced review</span><span><i class="t-anki"></i>Anki</span><span><i class="t-usmle"></i>USMLE Qs</span><span><i class="t-ramp"></i>Exam prep</span><span><i class="t-me"></i>Your blocks</span><em class="jxdraghint">Drag a task to move it to another day</em></div>`;
   }
   function dayView(d){
     const L = load(d), ev = dayEv(d).filter(e => P().cls || e.k === "exam"), goal = P().hours * 60;
@@ -504,6 +511,19 @@
     if (from < 0 || to < 0 || from === to) return; ids.splice(to, 0, ids.splice(from, 1)[0]); P().ord[d] = ids; dragId = null; A.save(); J.page();
   });
 
+  // ---------- week view: drag a task to another day ----------
+  let wdrag = null;
+  document.addEventListener("dragstart", e => { const r = e.target.closest && e.target.closest("[data-jxwd]"); if (!r) return; wdrag = r.dataset.jxwd; r.classList.add("jxdragging"); try { e.dataTransfer.setData("text/plain", wdrag); e.dataTransfer.effectAllowed = "move"; } catch(x) {} });
+  document.addEventListener("dragend", () => { wdrag = null; document.querySelectorAll(".pday.jxdrop").forEach(x => x.classList.remove("jxdrop")); });
+  document.addEventListener("dragover", e => { if (!wdrag) return; const day = e.target.closest && e.target.closest("[data-wday]"); document.querySelectorAll(".pday.jxdrop").forEach(x => x !== day && x.classList.remove("jxdrop")); if (!day) return; e.preventDefault(); day.classList.add("jxdrop"); });
+  document.addEventListener("drop", e => {
+    if (!wdrag) return; const day = e.target.closest && e.target.closest("[data-wday]"); if (!day) return; e.preventDefault();
+    const to = day.dataset.wday, p = P(), w = wdrag; wdrag = null;
+    if (w.startsWith("B|")) { const b = p.blocks.find(x => x.id === w.slice(2)); if (!b || b.rep || b.d === to) return; const was = p.done["B|" + b.id + "|" + b.d]; delete p.done["B|" + b.id + "|" + b.d]; b.d = to; if (was) p.done["B|" + b.id + "|" + to] = 1; }
+    else { p.mv ??= {}; const from = w.split("|")[0]; if ((p.mv[w] || from) === to) return; if (to === from) delete p.mv[w]; else p.mv[w] = to; }
+    flush(); A.toast("Moved to " + nice(to));
+  });
+
   // ---------- history ----------
   // S.plan.hist = [{id, x, ty, k (subject), d (task day), at (ms)}], newest last
   function logHist(task, on, id){
@@ -699,7 +719,8 @@
     if (ds.jptab) { dashTab = ds.jptab; A.rerender(); return; }
     if (ds.jpkind !== undefined) { toolKind = ds.jpkind; J.toolsPage(); return; }
   });
-  function findTask(id){ const d = id.startsWith("B|") ? id.split("|")[2] : id.split("|")[0]; return tasksFor(d).find(t => t.id === id); }
+  function findTask(id){ if (id.startsWith("B|")) return tasksFor(id.split("|")[2]).find(t => t.id === id);
+    const mv = (P().mv || {})[id]; return tasksFor(mv || id.split("|")[0]).find(t => t.id === id) || baseTasks(id.split("|")[0]).find(t => t.id === id); }
 
   // ---------- dashboard widgets ----------
   let dashTab = "up";

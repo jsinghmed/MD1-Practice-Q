@@ -1245,8 +1245,11 @@ button.dst:hover{background:var(--hover)}
 .wn .foot{display:flex;justify-content:flex-end;padding:14px 24px 20px}
 .updB{animation:updIn .35s ease both;max-width:calc(100vw - 32px)}@keyframes updIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @media (max-width:600px){.updB{right:16px;bottom:16px}}
+#hlmBox{position:fixed;inset:0;pointer-events:none;z-index:60}#hlmBox i{position:fixed;border:2px dashed #2563eb;border-radius:5px;background:rgba(37,99,235,.06)}
+#hlmHint{position:fixed;left:50%;bottom:72px;transform:translateX(-50%);z-index:61;display:flex;gap:14px;align-items:center;background:#1e3a5f;color:#fff;border-radius:99px;padding:8px 18px;font-size:13px;box-shadow:0 6px 20px rgba(0,0,0,.25);white-space:nowrap}
+#hlmHint span{opacity:.85}
 </style>
-<link rel="stylesheet" href="pages.css?v=14">
+<link rel="stylesheet" href="pages.css?v=15">
 </head>
 <body>
 <div class="c100v" id="c100v" hidden role="dialog" aria-label="100 D&amp;GA Conceptions">
@@ -1339,7 +1342,7 @@ button.dst:hover{background:var(--hover)}
 <script src="followups.js?v=1"></script>
 <script src="schedule/md1-fall-2026.js?v=1"></script>
 <script src="schedule/md1-videos.js?v=1"></script>
-<script src="pages.js?v=11"></script>
+<script src="pages.js?v=12"></script>
 <script>
 (function(){
 // =====================================================================
@@ -5525,16 +5528,24 @@ themeLabel();
 
 // ---- Remote / game controller support (8BitDo and other Bluetooth remotes) ----
 // Works with remotes in controller mode (browser Gamepad API) and in keyboard mode (key presses). Bindings are per person (S.remote).
-const RM_ACTS = [["go","Submit answer, then next question"],["down","Next answer choice"],["up","Previous answer choice"],["next","Next question"],["prev","Previous question"],["mark","Mark question"],["strike","Strike out the highlighted choice"],["sdown","Scroll down"],["sup","Scroll up"]];
-const RM_DEF = {go:["pad:0"], down:["pad:13"], up:["pad:12"], next:["pad:15","pad:5"], prev:["pad:14","pad:4"], mark:["pad:2"], strike:["pad:1"], sdown:["pad:7"], sup:["pad:6"]};
+const RM_ACTS = [["go","Submit answer, then next question"],["down","Next answer choice"],["up","Previous answer choice"],["next","Next question"],["prev","Previous question"],["mark","Mark question"],["strike","Strike out the highlighted choice"],["sdown","Scroll down"],["sup","Scroll up"],["hl","Highlight mode: move by sentence, A to highlight (hold to clear)"]];
+const RM_DEF = {go:["pad:0"], down:["pad:13"], up:["pad:12"], next:["pad:15","pad:5"], prev:["pad:14","pad:4"], mark:["pad:2"], strike:["pad:1"], sdown:["pad:7"], sup:["pad:6"], hl:["pad:3"]};
 const RM_PADN = {0:"Bottom button (A/B)",1:"Right button",2:"Left button",3:"Top button",4:"L",5:"R",6:"L2 / ZL",7:"R2 / ZR",8:"Select / −",9:"Start / +",12:"D-pad up",13:"D-pad down",14:"D-pad left",15:"D-pad right",16:"Home"};
 let rmCap = null, rmPads = "", rmPrev = {};
-function rmMap(){ return S.remote || RM_DEF; }
+function rmMap(){   // people who set up their remote before highlight mode existed get the Top button for it, if it's free
+  const m = S.remote; if (!m) return RM_DEF; if (m.hl) return m;
+  return Object.values(m).some(v=>(v||[]).includes("pad:3")) ? m : Object.assign({hl:["pad:3"]}, m); }
 function rmName(b){ const [t,a,v] = b.split(":"); if (t==="pad") return RM_PADN[a] || ("Button " + a);
   if (t==="key") return "Key " + a.replace(/^Key|^Digit/,""); if (t==="ax") return "Stick/D-pad " + a + " " + v; return b; }
 function rmDo(act){                                                // returns true if the action did something
   if (act==="sdown" || act==="sup") { const d = act==="sdown" ? 320 : -320; const m = $("main"); if (m) m.scrollBy({top:d, behavior:"smooth"}); window.scrollBy({top:d, behavior:"smooth"}); return true; }
   if (view!=="quiz" || !chap() || (timedActive() && paused)) return false;
+  if (act==="hl") { if (hlm.on) hlmOff(); else hlmOn(); return true; }
+  if (hlm.on) {                                                       // highlight mode: the D-pad moves by sentence, A highlights
+    if (act==="up" || act==="down") { hlmMove(act==="down" ? 1 : -1); return true; }
+    if (act==="go") { hlmToggle(); return true; }
+    if (act==="next" || act==="prev") hlmOff(); else return true;
+  }
   const n = chap().ids.length;
   if (act==="prev") { if (pos() <= 0) return false; go(pos()-1); return true; }
   if (act==="next") { if (pos() >= n-1) return false; go(pos()+1); return true; }
@@ -5572,17 +5583,66 @@ function rmInput(b){
   // one button can do several things: try them in list order and stop at the first that applies
   // (e.g. Submit + Next question on one button: submits when a choice is picked, otherwise goes to the next question)
   const m = rmMap(), acts = RM_ACTS.map(a=>a[0]).filter(k=>(m[k]||[]).includes(b)); if (!acts.length) return false;
+  if (acts.includes("hl") && view==="quiz") {                       // tap = highlight mode on/off, hold = clear this question's highlights
+    if (hlHold) return true;
+    hlHold = {b, fired:false, t:setTimeout(()=>{ if (hlHold) { hlHold.fired = true; hlmClear(); } }, 600)}; return true;
+  }
   for (const a of acts) if (rmDo(a)) break;
   return true;
 }
+function rmRelease(b){ if (!hlHold || hlHold.b !== b) return; clearTimeout(hlHold.t); const f = hlHold.fired; hlHold = null; if (!f) rmDo("hl"); }
+document.addEventListener("keyup", e=>{ if (hlHold) rmRelease("key:" + e.code); }, true);
+
+// ---------- Remote highlight mode: an outline walks the stem one sentence at a time ----------
+let hlm = {on:false, i:0, q:null}, hlHold = null;
+function hlmSents(){                                                  // sentence ranges [start, end] in the stem's text
+  const el = $("stem"); if (!el) return [];
+  const T = hlmText(el), out = [], re = /[.!?]["'’”)\]]*\s+(?=[A-Z0-9(“"'])/g; let s = 0, m;
+  while ((m = re.exec(T))) { const e = m.index + m[0].trimEnd().length; if (T.slice(s, e).trim()) out.push([s, e]); s = m.index + m[0].length; }
+  if (T.slice(s).trim()) out.push([s, T.length]);
+  return out.map(([a, b])=>{ while (a < b && /\s/.test(T[a])) a++; while (b > a && /\s/.test(T[b-1])) b--; return [a, b]; }).filter(([a, b])=>b > a);
+}
+function hlmText(el){ let T = ""; const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); for (let n = tw.nextNode(); n; n = tw.nextNode()) T += n.data; return T; }
+function hlmRange(a, b){
+  const el = $("stem"), tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), r = document.createRange(); let pos = 0, sn = null;
+  for (let n = tw.nextNode(); n; n = tw.nextNode()) { const L = n.data.length;
+    if (!sn && a <= pos + L) { r.setStart(n, a - pos); sn = n; }
+    if (sn && b <= pos + L) { r.setEnd(n, b - pos); return r; }
+    pos += L; }
+  return null;
+}
+function hlmDraw(){
+  let box = $("hlmBox"); if (!hlm.on) { if (box) box.remove(); const h = $("hlmHint"); if (h) h.remove(); return; }
+  const q = curQ(); if (view!=="quiz" || !q || q.id !== hlm.q || !$("stem")) { hlmOff(); return; }
+  if (!box) { box = document.createElement("div"); box.id = "hlmBox"; document.body.appendChild(box); }
+  if (!$("hlmHint")) { const h = document.createElement("div"); h.id = "hlmHint"; h.innerHTML = `<b>Highlight mode</b><span>▲ ▼ move</span><span>A highlight</span><span>Top done</span><span>Hold Top: clear</span>`; document.body.appendChild(h); }
+  const S0 = hlmSents(); if (!S0.length) { box.innerHTML = ""; return; }
+  hlm.i = Math.max(0, Math.min(hlm.i, S0.length - 1));
+  const r = hlmRange(...S0[hlm.i]); if (!r) { box.innerHTML = ""; return; }
+  box.innerHTML = [...r.getClientRects()].filter(x=>x.width > 1).map(x=>`<i style="left:${x.left-3}px;top:${x.top-2}px;width:${x.width+6}px;height:${x.height+4}px"></i>`).join("");
+}
+function hlmOn(){ const q = curQ(); if (!q || !$("stem")) return; hlm = {on:true, i:0, q:q.id}; hlmDraw(); hlmShow(); }
+function hlmOff(){ hlm.on = false; hlmDraw(); }
+function hlmShow(){ const S0 = hlmSents(), r = S0[hlm.i] && hlmRange(...S0[hlm.i]); if (!r) return; const x = r.getBoundingClientRect();
+  if (x.top < 70 || x.bottom > window.innerHeight - 120) { const el = r.startContainer.parentElement; el && el.scrollIntoView({block:"center", behavior:"smooth"}); setTimeout(hlmDraw, 350); } }
+function hlmMove(d){ const n = hlmSents().length; if (!n) return; hlm.i = Math.max(0, Math.min(n - 1, hlm.i + d)); hlmDraw(); hlmShow(); }
+function hlmToggle(){
+  const S0 = hlmSents(), r = S0[hlm.i] && hlmRange(...S0[hlm.i]); if (!r) return;
+  const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+  if (highlightSelection()) { renderCard(); setTimeout(hlmDraw, 0); }
+}
+function hlmClear(){ const q = curQ(); if (view!=="quiz" || !q) return; if (S.hl[q.id]) { delete S.hl[q.id]; save(); renderCard(); toast("Highlights cleared on this question"); } setTimeout(hlmDraw, 0); }
+window.addEventListener("scroll", ()=>{ if (hlm.on) hlmDraw(); }, true);
+window.addEventListener("resize", ()=>{ if (hlm.on) hlmDraw(); });
+setInterval(()=>{ if (hlm.on) hlmDraw(); }, 400);                    // follows re-renders and question changes
 function rmLoop(){
   const pads = navigator.getGamepads ? [...navigator.getGamepads()].filter(Boolean) : [];
   pads.forEach(gp=>{
-    gp.buttons.forEach((bt,i)=>{ const k = gp.index+":b"+i, on = bt.pressed || bt.value > .5; if (on && !rmPrev[k]) rmInput("pad:"+i); rmPrev[k] = on; });
+    gp.buttons.forEach((bt,i)=>{ const k = gp.index+":b"+i, on = bt.pressed || bt.value > .5; if (on && !rmPrev[k]) rmInput("pad:"+i); if (!on && rmPrev[k]) rmRelease("pad:"+i); rmPrev[k] = on; });
     gp.axes.forEach((v,i)=>{ const k = gp.index+":a"+i; let st = "";
       if (i < 4) st = v > .6 ? "+" : v < -.6 ? "-" : "";            // sticks: direction
       else if (Math.abs(v) <= 1.05) st = (Math.round(v*10)/10).toFixed(1);   // hat-style D-pads report one value per direction
-      if (st && st!==rmPrev[k]) rmInput("ax:"+i+":"+st); rmPrev[k] = st; });
+      if (st && st!==rmPrev[k]) rmInput("ax:"+i+":"+st); if (rmPrev[k] && st!==rmPrev[k]) rmRelease("ax:"+i+":"+rmPrev[k]); rmPrev[k] = st; });
   });
   const ids = pads.map(p=>p.id).join(", "); if (ids!==rmPads) { rmPads = ids; rmRender(); }
   if (pads.length) requestAnimationFrame(rmLoop); else rmPrev = {};
