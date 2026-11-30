@@ -216,7 +216,7 @@
   }
   const evBlock = (e, lt) => e.k === "exam" ? `<div class="pev exam"><b>${esc(e.x)}</b><small>${t12(e.t)}</small></div>`
     : e.k === "review" ? `<div class="pev rv"><b>${esc(e.x)}</b></div>` : e.k === "remedial" ? ""
-    : `<${lt ? `button data-jpday="${e.d}"` : "div"} class="pev ${studied(e) ? "" : "dim"} s-${subjOf(e).k} ${lt && isDone(lt) ? "done" : ""}"><b>${esc(label(e))}</b><small>${t12(e.t)}${lt ? ` · ${stepsDone(lt)}/${lt.steps.length}` : ""}</small></${lt ? "button" : "div"}>`;
+    : `<div ${lt ? `role="button" tabindex="0" data-jpday="${e.d}"` : ""} class="pev ${studied(e) ? "" : "dim"} s-${subjOf(e).k} ${lt && isDone(lt) ? "done" : ""} ${lt ? "hasw" : ""}">${lt ? wchk(lt) : ""}<b>${esc(label(e))}</b><small>${t12(e.t)}${lt ? ` · ${stepsDone(lt)}/${lt.steps.length}` : ""}</small></div>`;
 
   // ---------- planner page ----------
   let cur = null;   // date the planner is looking at
@@ -271,7 +271,7 @@
       const day = addD(m, i), L = load(day), over = L.m > P().hours * 60 + 60;
       return `<div class="pday ${day === td ? "today" : ""} ${isRest(day) ? "rest" : ""}"><button class="pdh" data-jpday="${day}"><span>${DOW[parse(day).getDay()]}</span><b>${parse(day).getDate()}</b></button>
         <div class="pevs">${dayEv(day).filter(e => P().cls || e.k === "exam").map(e => { const lt = L.T.find(t => t.type === "lec" && t.id === day + "|L|" + e.t + "|" + e.c); return evBlock(e, lt); }).join("")}</div>
-        <div class="pwt">${L.T.filter(t => t.type !== "lec" || !P().cls).map(t => `<button class="pwtask ${t.type} ${isDone(t) ? "done" : ""} ${t.col ? "hasc" : ""}"${t.col ? ` style="--tc:${esc(t.col)}"` : ""} data-jpday="${day}" title="${esc(t.title + (t.sub ? " · " + t.sub : ""))}">${esc(t.type === "rev" ? "Review " + (t.steps.length) + " · " + t.title.split(" · ").pop() : t.type === "anki" ? "Anki" : t.type === "usmle" ? "USMLE Qs" : t.type === "lec" ? t.title + " · " + stepsDone(t) + "/" + t.steps.length : t.title.replace(/^Prep: /, "Prep · "))}</button>`).join("")}</div>
+        <div class="pwt">${L.T.filter(t => t.type !== "lec" || !P().cls).map(t => `<div role="button" tabindex="0" class="pwtask ${t.type} ${isDone(t) ? "done" : ""} ${t.col ? "hasc" : ""}"${t.col ? ` style="--tc:${esc(t.col)}"` : ""} data-jpday="${day}" title="${esc(t.title + (t.sub ? " · " + t.sub : ""))}">${wchk(t)}<span>${esc(t.type === "rev" ? "Review " + (t.steps.length) + " · " + t.title.split(" · ").pop() : t.type === "anki" ? "Anki" : t.type === "usmle" ? "USMLE Qs" : t.type === "lec" ? t.title + " · " + stepsDone(t) + "/" + t.steps.length : t.title.replace(/^Prep: /, "Prep · "))}</span></div>`).join("")}</div>
         <div class="pdf ${over ? "over" : ""}">${L.T.length ? `${L.dn}/${L.T.length} done · ${mins(L.m)}` : (isRest(day) ? "Rest day" : "")}</div>
         <button class="padd" data-jpadd="${day}">${ic("plus", 13)} Add</button></div>`;
     }).join("") + `</div><div class="plegend"><span><i class="t-lec"></i>Lecture work</span><span><i class="t-rev"></i>Spaced review</span><span><i class="t-anki"></i>Anki</span><span><i class="t-usmle"></i>USMLE Qs</span><span><i class="t-ramp"></i>Exam prep</span><span><i class="t-me"></i>Your blocks</span></div>`;
@@ -282,7 +282,7 @@
         <small>${L.T.length ? `${L.dn} of ${L.T.length} done · ${mins(L.m)} planned` : "Nothing planned"}${L.m > goal + 60 ? ` · <em class="warn">over your ${P().hours} h goal</em>` : ""}</small></div>
         <div class="pdbtns">${L.T.some(t => t.mine && !t.rep) ? `<button class="pbtn ${selMode ? "on" : ""}" data-jxselmode>${selMode ? "Done selecting" : "Select"}</button>` : ""}<button class="pbtn" data-jpadd="${d}">${ic("plus", 14)} Add a block</button></div></div>
       ${selMode ? `<div class="jxbar"><b>${selIds.size} selected</b><span>Move to</span><input type="date" id="jxMoveD" value="${addD(d, 1)}"><button class="pbtn pri" data-jxmove ${selIds.size ? "" : "disabled"}>Move</button><button class="pbtn" data-jxdupsel ${selIds.size ? "" : "disabled"}>Duplicate</button></div>` : ""}
-      ${ev.length ? `<div class="pclasses"><div class="plbl">${P().cls ? "Classes" : "Exams"}</div>${ev.map(evBlock).join("")}</div>` : ""}
+      ${ev.length ? `<div class="pclasses"><div class="plbl">${P().cls ? "Classes" : "Exams"}</div>${ev.map(e => evBlock(e)).join("")}</div>` : ""}
       <div class="plbl">Your plan<span class="jxhint">Drag to reorder</span></div><div class="jxlist" data-jxday="${d}">${L.T.length ? ordered(d, L.T).map(t => taskRow(t, {drag:true, sel:selMode})).join("") : `<div class="pempty">No tasks today.</div>`}</div></div>`;
   }
   function monthView(d){
@@ -316,6 +316,9 @@
         <button class="lnk" data-jpreset>Reset to the JJ Method defaults</button></div>`;
   }
 
+  // tick-off circle for the week view
+  const wchk = t => `<button class="pwchk ${isDone(t) ? "on" : ""}" data-jpdone="${esc(t.id)}" aria-label="${isDone(t) ? "Mark not done" : "Mark done"}" title="${isDone(t) ? "Mark not done" : "Mark done"}">${isDone(t) ? ic("check", 9) : ""}</button>`;
+  document.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches('div[role="button"][data-jpday]')) { e.preventDefault(); e.target.click(); } });
   // ---------- add / edit a block ----------
   // A block: {id, d, x, t, m, rep, c (subject), n (Anki cards), u (link), col, rem (minutes before, -1 none), vid (video id)}
   const COLS = ["", "#3b82f6", "#14b8a6", "#22c55e", "#f59e0b", "#ef4444", "#ec4899", "#8b5cf6", "#64748b"];

@@ -658,3 +658,10 @@ button.pev{width:100%;text-align:left;border-top:0;border-right:0;border-bottom:
 .jtthumb .jtd{display:none}
 :root:not([data-theme="light"]) .jtthumb .jtl{display:none}:root:not([data-theme="light"]) .jtthumb .jtd{display:block}
 .jtthumb.img .jtkind{z-index:1;box-shadow:0 1px 4px rgba(0,0,0,.15)}
+/* week view: tick tasks off in place */
+.pwtask{display:flex;align-items:center;gap:6px;cursor:pointer}.pwtask>span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.pwtask.lec>span{white-space:normal}
+.pwchk{flex:none;width:15px;height:15px;border-radius:50%;border:1.5px solid currentColor;background:none;padding:0;display:grid;place-items:center;color:inherit;opacity:.75;cursor:pointer}
+.pwchk:hover{opacity:1;transform:scale(1.12)}.pwchk.on{background:#2ea043;border-color:#2ea043;color:#fff;opacity:1}
+.pwtask.done{text-decoration:none}.pwtask.done>span{text-decoration:line-through}
+.pev.hasw{position:relative;padding-left:28px;cursor:pointer}.pev.hasw>.pwchk{position:absolute;left:8px;top:9px}
