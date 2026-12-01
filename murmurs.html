@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Heart Sounds & Murmurs</title>
+<script>function jjTheme(){try{var th=localStorage.getItem("msk-theme");document.documentElement.setAttribute("data-theme",th==="dark"?"dark":"light");}catch(e){}}jjTheme();window.addEventListener("storage",function(e){if(e.key==="msk-theme"){jjTheme();if(window.mmDraw)window.mmDraw();}});window.addEventListener("message",function(e){if(e.data==="jj-theme"){jjTheme();if(window.mmDraw)window.mmDraw();}});</script>
+<style>
+:root{--bg:#0d1117;--panel:#161b22;--card:#1c2129;--line:#2a313c;--line2:#353d4a;--text:#e6edf3;--muted:#8b949e;--acc:#4fb8b0;--accbg:rgba(79,184,176,.14);--warn:#f85149;--ok:#3fb950;--hy:#ff7b72;--mur:#ff8a3d;--snd:#e6edf3;--ecg:#3fb950;--skin:#3a2f2a;--skin2:#4a3d36;--bone:#8a8f99;--grid:rgba(255,255,255,.06)}
+:root[data-theme="light"]{--bg:#f6f8fa;--panel:#fff;--card:#f6f8fa;--line:#d0d7de;--line2:#c3cad2;--text:#1f2328;--muted:#59636e;--acc:#1a8c84;--accbg:rgba(26,140,132,.1);--warn:#cf222e;--ok:#1a7f37;--hy:#cf222e;--mur:#e0661f;--snd:#1f2328;--ecg:#1a7f37;--skin:#f2d9c7;--skin2:#e8c6ae;--bone:#b9a99a;--grid:rgba(0,0,0,.06)}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{padding:14px 16px 24px;max-width:1500px;margin:0 auto}
+.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.top h1{font-size:18px;margin:0}.top .sub{color:var(--muted);font-size:13px}
+.btn{background:var(--card);border:1px solid var(--line2);border-radius:9px;padding:7px 12px;font-weight:600;font-size:13px}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.on{background:var(--accbg);border-color:var(--acc)}
+.seg{display:inline-flex;background:var(--card);border:1px solid var(--line2);border-radius:9px;padding:2px;flex-wrap:wrap}
+.seg button{background:none;border:none;border-radius:7px;padding:6px 11px;font-size:12.5px;font-weight:600;color:var(--muted)}
+.seg button.on{background:var(--accbg);color:var(--text);box-shadow:inset 0 0 0 1px var(--acc)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-width:0}
+.card h3{margin:0 0 8px;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.cases{display:flex;flex-wrap:wrap;gap:6px}
+.cases .grp{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);align-self:center;margin:0 4px 0 10px}
+.cases .grp:first-child{margin-left:0}
+.cases .x{font-size:10px;color:var(--muted);font-weight:700;margin-left:4px}
+.grid{display:grid;grid-template-columns:minmax(300px,.8fr) minmax(0,1.4fr);gap:14px;margin-top:14px;align-items:start}
+@media (max-width:1000px){.grid{grid-template-columns:minmax(0,1fr)}}
+#chest{width:100%;height:auto;display:block;touch-action:manipulation}
+#chest .pt{cursor:pointer}
+#chest .pt circle.r{transition:r .2s}
+#chest text{font-size:11px;font-weight:700;fill:var(--text);pointer-events:none}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.lab{font-size:11.5px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+#phono{width:100%;height:auto;display:block;background:var(--card);border-radius:10px}
+.play{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.play .big{font-size:15px;padding:9px 18px}
+.sl{display:flex;gap:8px;align-items:center;font-size:12.5px}
+input[type=range]{accent-color:var(--acc);width:120px}
+.note{font-size:12px;color:var(--muted)}
+.info h2{font-size:17px;margin:2px 0 6px}
+.facts{display:grid;grid-template-columns:120px 1fr;gap:4px 10px;font-size:13px;margin:6px 0 8px}
+.facts b{color:var(--muted);font-weight:700}
+.hy{color:var(--hy);font-weight:600}
+.box{border:1.5px solid var(--acc);background:var(--accbg);border-radius:10px;padding:8px 12px;margin:8px 0;font-size:13px}
+.mnem{font-style:italic}
+.tag{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.04em;padding:1px 7px;border-radius:99px;background:var(--accbg);color:var(--acc);margin-left:6px;vertical-align:2px}
+.tag.x{background:rgba(127,127,127,.15);color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{padding:5px 7px;border-bottom:1px solid var(--line);text-align:center}
+th:first-child,td:first-child{text-align:left}
+th{font-size:11px;color:var(--muted);text-transform:uppercase}
+td.u{color:var(--warn);font-weight:800}td.d{color:#3b82f6;font-weight:800}
+tr.on td{background:var(--accbg)}
+.qopts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.qopts button{text-align:left;background:var(--card);border:1px solid var(--line2);border-radius:9px;padding:9px 11px;font-weight:600}
+.qopts button.ok{border-color:var(--ok);background:rgba(63,185,80,.15)}
+.qopts button.bad{border-color:var(--warn);background:rgba(248,81,73,.12)}
+.hidden{display:none!important}
+.score{font-weight:700;color:var(--muted);font-size:13px}
+.vig{font-size:14px;line-height:1.5;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+</style></head><body>
+<div class="wrap">
+  <div class="top"><div><h1>Heart Sounds &amp; Murmurs</h1><div class="sub">Put the stethoscope on the chest, press play, and see each sound on the phonocardiogram. Headphones help.</div></div>
+    <div class="seg" id="mode"><button data-m="explore" class="on">Explore</button><button data-m="quiz">Name that murmur</button></div></div>
+
+  <div class="card" id="caseCard"><div class="cases" id="cases"></div></div>
+
+  <div class="grid">
+    <div class="card">
+      <h3>Where you listen</h3>
+      <svg id="chest" viewBox="0 0 360 420"></svg>
+      <div class="ctl"><span class="lab">Chest piece</span><div class="seg" id="piece"><button data-p="dia" class="on">Diaphragm</button><button data-p="bell">Bell</button></div></div>
+      <div class="note" style="margin-top:6px">Diaphragm: high-pitched sounds (S1, S2, AR, MR). Bell, pressed lightly: low-pitched sounds (S3, S4, the rumble of mitral stenosis).</div>
+    </div>
+    <div class="card">
+      <h3>Phonocardiogram</h3>
+      <canvas id="phono" width="1200" height="430"></canvas>
+      <div class="play">
+        <button class="btn pri big" id="playBtn">Play</button>
+        <div class="seg" id="breath"><button data-b="hold" class="on">Hold breath</button><button data-b="in">Inspiration</button><button data-b="out">Expiration</button><button data-b="auto">Breathe</button></div>
+        <label class="sl">Heart rate <input type="range" id="hr" min="50" max="100" value="64"><b id="hrV">64</b></label>
+        <label class="sl">Volume <input type="range" id="vol" min="0" max="100" value="75"></label>
+      </div>
+      <div class="ctl"><span class="lab">Maneuver</span><div class="seg" id="man"></div></div>
+      <div class="info" id="info" style="margin-top:12px"></div>
+      <div id="quizBox" class="hidden"></div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:14px" id="manCard"><h3>Maneuvers at a glance</h3><table id="manTbl"></table>
+    <div class="note" style="margin-top:6px">↑ louder, ↓ softer. Preload up: squat, leg raise. Preload down: Valsalva, standing. Afterload up: handgrip. Afterload down: amyl nitrite. HCM and MVP move opposite to almost everything else.</div></div>
+</div>
+
+<script>
+// ---------- auscultation sites (SVG coordinates) ----------
+const SITES = {
+  aortic:{x:150, y:146, n:"Aortic", d:"Right 2nd intercostal space, right sternal border"},
+  pulm:{x:210, y:146, n:"Pulmonic", d:"Left 2nd intercostal space, left sternal border"},
+  erb:{x:210, y:184, n:"Erb's point", d:"Left 3rd intercostal space, left sternal border"},
+  tric:{x:200, y:236, n:"Tricuspid", d:"Left lower sternal border, 4th–5th intercostal space"},
+  mitral:{x:252, y:256, n:"Mitral (apex)", d:"Left 5th intercostal space, midclavicular line"},
+  carotid:{x:158, y:52, n:"Right carotid", d:"Neck, where aortic stenosis radiates"},
+  axilla:{x:318, y:232, n:"Left axilla", d:"Where mitral regurgitation radiates"}
+};
+// ---------- the cases ----------
+// sys/dia: murmur shapes. g: loudness at each site. lec: taught in Lecture 13.
+const CASES = [
+ {id:"normal", grp:"Heart sounds", n:"Normal S1 S2", lec:true, best:"mitral", split:"normal", g:{},
+  timing:"S1 starts systole, S2 starts diastole", shape:"No murmur", site:"S1 loudest at the apex; S2 loudest at the base", rad:"None",
+  why:"S1 (lub) is the mitral and tricuspid valves closing at the start of isovolumetric contraction. S2 (dub) is the aortic and pulmonic valves closing at the start of isovolumetric relaxation; A2 comes before P2.",
+  mn:"The timing is key.", assoc:"Healthy heart"},
+ {id:"split", grp:"Heart sounds", n:"Physiologic splitting of S2", lec:true, best:"pulm", split:"normal", g:{}, breathe:true,
+  timing:"S2 splits into A2 then P2 on inspiration", shape:"No murmur", site:"Pulmonic area", rad:"None",
+  why:"Inspiration lowers intrathoracic pressure, so venous return and RV filling rise. The RV ejects longer and the pulmonary circulation holds more blood (lower impedance), so P2 closes later. On expiration A2 and P2 come back together. Press Breathe and watch P2 move.",
+  mn:"I-R: Inspiration increases Right-sided sounds and the A2–P2 separation.", assoc:"Normal, best heard in young people"},
+ {id:"wide", grp:"Heart sounds", n:"Wide fixed splitting", lec:false, best:"pulm", split:"fixed", g:{pulm:.45, erb:.3}, sys:{type:"ejection", f:320, a:.35},
+  timing:"S2 split on both inspiration and expiration", shape:"Soft systolic flow murmur", site:"Pulmonic area", rad:"None",
+  why:"In an atrial septal defect, blood shunts left to right all the time, so the RV is always overfilled and P2 is always late. Breathing barely changes the split.",
+  mn:"Fixed split = ASD.", assoc:"Atrial septal defect"},
+ {id:"para", grp:"Heart sounds", n:"Paradoxical splitting", lec:false, best:"pulm", split:"para", g:{},
+  timing:"P2 before A2; split on expiration, closes on inspiration", shape:"No murmur", site:"Pulmonic area", rad:"None",
+  why:"Anything that delays aortic closure (left bundle branch block, severe aortic stenosis) pushes A2 after P2. Inspiration delays P2 toward A2, so the split narrows on inspiration: the reverse of normal.",
+  mn:"Paradoxical = LBBB or severe AS.", assoc:"Left bundle branch block, severe aortic stenosis"},
+ {id:"s3", grp:"Heart sounds", n:"S3 gallop", lec:true, best:"mitral", split:"normal", s3:true, g:{},
+  timing:"Early diastole, just after S2 (rapid filling)", shape:"Low-pitched thud", site:"Apex, with the bell, patient on the left side", rad:"None",
+  why:"Blood rushing into the ventricle during rapid filling decelerates suddenly against a stiff or overdistended ventricle, and the wall vibrates.",
+  mn:"S3 sounds like Ken-tuc-ky.", assoc:"Normal in children, young adults and pregnancy. Pathologic in adults: heart failure (volume overload), dilated cardiomyopathy, mitral regurgitation, high-output states (thyrotoxicosis)."},
+ {id:"s4", grp:"Heart sounds", n:"S4 gallop", lec:true, best:"mitral", split:"normal", s4:true, g:{},
+  timing:"Late diastole, just before S1 (atrial kick)", shape:"Low-pitched thud", site:"Apex, with the bell", rad:"None",
+  why:"The atrium contracts against a stiff, non-compliant ventricle. Never normal.",
+  mn:"S4 sounds like Ten-nes-see.", assoc:"LV hypertrophy, diastolic dysfunction (HFpEF), aortic stenosis, HCM, acute MI. Absent in atrial fibrillation (no atrial kick)."},
+ {id:"as", grp:"Systolic murmurs", n:"Aortic stenosis", lec:true, best:"aortic", split:"normal", softS2:true, s4:true, g:{aortic:1, carotid:.85, erb:.6, pulm:.55, tric:.35, mitral:.4, axilla:.1}, sys:{type:"diamond", f:260, a:1, harsh:true},
+  timing:"Systolic, after S1, ends before S2", shape:"Crescendo-decrescendo (diamond)", site:"Right upper sternal border (aortic area)", rad:"To the carotids",
+  why:"A narrowed, calcified aortic valve obstructs ejection. Flow and turbulence build to a peak in mid-systole, then fall: a diamond. S2 is soft because the stiff valve barely moves. The LV hypertrophies (S4); later it fails.",
+  mn:"AS Diamond Radiating Car(otid). Symptoms SAD: Syncope, Angina, Dyspnea on exertion.", assoc:"Age-related calcification, bicuspid aortic valve. Pulsus parvus et tardus."},
+ {id:"mr", grp:"Systolic murmurs", n:"Mitral regurgitation", lec:true, best:"mitral", split:"normal", s3:true, g:{mitral:1, axilla:.85, tric:.45, erb:.4, aortic:.15, pulm:.2, carotid:.05}, sys:{type:"holo", f:520, a:.9},
+  timing:"Holosystolic (pansystolic), S1 to S2", shape:"Flat plateau, high-pitched, blowing", site:"Apex", rad:"To the left axilla",
+  why:"An incompetent mitral valve lets blood leak back into the left atrium the whole time the LV pressure is above LA pressure: all of systole, at the same loudness.",
+  mn:"MR FLAP: Flat, Loud, Apex, radiates to the axilla (P).", assoc:"Ischemic heart disease (papillary muscle rupture after MI), mitral valve prolapse, rheumatic heart disease, LV dilation"},
+ {id:"vsd", grp:"Systolic murmurs", n:"Ventricular septal defect", lec:false, best:"tric", split:"normal", g:{tric:1, erb:.75, mitral:.45, pulm:.4, aortic:.2, axilla:.1}, sys:{type:"holo", f:330, a:.95, harsh:true},
+  timing:"Holosystolic", shape:"Harsh plateau", site:"Left lower sternal border", rad:"Across the precordium",
+  why:"Blood shunts from the high-pressure LV to the RV through the septum for all of systole. Small defects are the loudest.",
+  mn:"Smaller hole, louder murmur.", assoc:"Most common congenital heart defect; post-MI septal rupture"},
+ {id:"mvp", grp:"Systolic murmurs", n:"Mitral valve prolapse", lec:false, best:"mitral", split:"normal", click:true, g:{mitral:1, axilla:.5, tric:.35, erb:.3, aortic:.1, pulm:.15}, sys:{type:"late", f:500, a:.75},
+  timing:"Mid-systolic click, then late systolic murmur", shape:"Click + crescendo to S2", site:"Apex", rad:"Axilla",
+  why:"A floppy (myxomatous) leaflet snaps back into the atrium mid-systole (the click) and then leaks. Anything that makes the LV smaller (Valsalva, standing) brings the click earlier.",
+  mn:"Click comes earlier when the ventricle is smaller.", assoc:"Myxomatous degeneration, Marfan and Ehlers-Danlos syndromes"},
+ {id:"hcm", grp:"Systolic murmurs", n:"Hypertrophic cardiomyopathy", lec:false, best:"erb", split:"normal", s4:true, g:{erb:1, tric:.9, mitral:.55, aortic:.4, pulm:.4, carotid:.1, axilla:.2}, sys:{type:"diamond", f:300, a:.85, harsh:true},
+  timing:"Systolic ejection", shape:"Crescendo-decrescendo", site:"Left sternal border (Erb's point to LLSB)", rad:"Not to the carotids",
+  why:"The thick septum and the mitral leaflet sucked toward it (systolic anterior motion) block the LV outflow tract. A smaller LV makes the block worse, so Valsalva and standing make it louder.",
+  mn:"HCM moves opposite to AS with Valsalva.", assoc:"Sudden death in young athletes; autosomal dominant sarcomere mutations"},
+ {id:"ar", grp:"Diastolic murmurs", n:"Aortic regurgitation", lec:true, best:"erb", split:"normal", g:{erb:1, aortic:.65, tric:.55, pulm:.45, mitral:.35, carotid:.1, axilla:.1}, dia:{type:"decres", f:560, a:.8},
+  timing:"Early diastolic, right after S2", shape:"Decrescendo, high-pitched, blowing", site:"Left sternal border (Erb's point), patient leaning forward", rad:"Down the left sternal border",
+  why:"An incompetent aortic valve leaks blood back into the LV as soon as the valve closes, when the pressure gap is biggest; the leak fades as the pressures equalize. Large stroke volume plus runoff gives a wide pulse pressure.",
+  mn:"AR DANCE: Aortic Regurgitation, Diastolic murmur, Austin Flint murmur, Nailbed pulsation (Quincke), Corrigan's collapsing pulse, Exaggerated pulse pressure.", assoc:"Aortic root dilation, bicuspid valve, endocarditis, Marfan syndrome"},
+ {id:"ms", grp:"Diastolic murmurs", n:"Mitral stenosis", lec:true, best:"mitral", split:"normal", loudS1:true, os:true, g:{mitral:1, tric:.3, erb:.25, axilla:.25, aortic:.05, pulm:.15}, dia:{type:"rumble", f:85, a:1, low:true},
+  timing:"Mid-diastolic, after an opening snap", shape:"Low-pitched rumble that gets louder just before S1", site:"Apex, with the bell", rad:"None",
+  why:"A narrowed mitral valve keeps LA pressure far above LV pressure in diastole. The stiff leaflets snap open (opening snap), blood rumbles through, and atrial contraction pushes extra blood at the end (presystolic accentuation). S1 is loud.",
+  mn:"MS OS MID: Mitral Stenosis, Opening Snap, Mid-diastolic, Intensifies before S1, Diastolic rumble.", assoc:"Rheumatic fever (late and highly specific). LA enlargement, atrial fibrillation, pulmonary congestion."},
+ {id:"pda", grp:"Continuous", n:"Patent ductus arteriosus", lec:false, best:"pulm", split:"normal", g:{pulm:1, aortic:.5, erb:.6, tric:.3, mitral:.25, carotid:.15}, sys:{type:"machine", f:300, a:.9}, dia:{type:"machine", f:300, a:.9},
+  timing:"Continuous, through S2", shape:"Machinery, loudest at S2", site:"Left infraclavicular / pulmonic area", rad:"None",
+  why:"Aortic pressure is above pulmonary pressure in both systole and diastole, so blood flows through the open ductus the whole cycle.",
+  mn:"Machine-like murmur: close it with indomethacin, keep it open with prostaglandin E1.", assoc:"Prematurity, congenital rubella"}
+];
+const MAN = [["none","None"],["insp","Inspiration"],["valsalva","Valsalva / standing"],["squat","Squat / leg raise"],["grip","Handgrip"],["amyl","Amyl nitrite"]];
+// effect on loudness: 1 = louder, -1 = softer, 0 = no change
+const EFF = {
+  as:{insp:-.3, valsalva:-1, squat:1, grip:-1, amyl:1}, mr:{insp:-.3, valsalva:-1, squat:1, grip:1, amyl:-1}, vsd:{insp:-.3, valsalva:-1, squat:1, grip:1, amyl:-1},
+  mvp:{insp:0, valsalva:1, squat:-1, grip:-.5, amyl:1}, hcm:{insp:0, valsalva:1, squat:-1, grip:-1, amyl:1}, ar:{insp:-.3, valsalva:-1, squat:1, grip:1, amyl:-1},
+  ms:{insp:-.3, valsalva:-1, squat:1, grip:1, amyl:1}, pda:{insp:0, valsalva:-1, squat:1, grip:1, amyl:-1}, wide:{insp:.5, valsalva:-.5, squat:.5, grip:0, amyl:0}};
+const $ = id=>document.getElementById(id);
+const S = {c:CASES[0], site:"mitral", piece:"dia", breath:"hold", hr:64, vol:.75, man:"none", playing:false, mode:"explore"};
+
+// ---------- sound synthesis ----------
+const SR = 22050;
+let AC = null, src = null, gainN = null, buf = null, t0 = 0, EV = [], LEN = 0, BEATS = 2;
+function biquad(x, type, f, Q){ const w = 2*Math.PI*f/SR, c = Math.cos(w), s = Math.sin(w), al = s/(2*Q); let b0,b1,b2,a0,a1,a2;
+  if (type==="lp") { b0 = (1-c)/2; b1 = 1-c; b2 = (1-c)/2; } else if (type==="hp") { b0 = (1+c)/2; b1 = -(1+c); b2 = (1+c)/2; } else { b0 = al; b1 = 0; b2 = -al; }
+  a0 = 1+al; a1 = -2*c; a2 = 1-al; const y = new Float32Array(x.length); let x1=0,x2=0,y1=0,y2=0;
+  for (let i=0;i<x.length;i++){ const v = (b0*x[i] + b1*x1 + b2*x2 - a1*y1 - a2*y2)/a0; x2=x1; x1=x[i]; y2=y1; y1=v; y[i]=v; } return y; }
+function noise(n){ const a = new Float32Array(n); for (let i=0;i<n;i++) a[i] = Math.random()*2-1; return a; }
+function thud(out, t, f, amp, dur){ const i0 = Math.floor(t*SR), n = Math.floor(dur*SR);
+  for (let i=0;i<n && i0+i<out.length;i++){ const tt = i/SR, env = (1 - Math.exp(-tt/.004))*Math.exp(-tt/(dur/3.2));
+    out[i0+i] += amp*env*(Math.sin(2*Math.PI*f*tt) + .55*Math.sin(2*Math.PI*f*1.9*tt + 1) + .25*(Math.random()*2-1)); } }
+function click(out, t, amp){ const i0 = Math.floor(t*SR); for (let i=0;i<Math.floor(.018*SR) && i0+i<out.length;i++){ const tt = i/SR; out[i0+i] += amp*Math.exp(-tt/.004)*(Math.sin(2*Math.PI*900*tt) + .6*(Math.random()*2-1)); } }
+const effOf = c=>{ const e = (EFF[c.id]||{})[S.man]; return e===undefined ? 0 : e; };
+function build(){
+  const c = S.c, beat = 60/S.hr, sysL = .33*Math.sqrt(beat), breathing = S.breath==="auto";
+  BEATS = breathing ? 8 : 2; LEN = beat*BEATS; const n = Math.ceil(LEN*SR);
+  const snd = new Float32Array(n), murH = new Float32Array(n), murL = new Float32Array(n), lowS = new Float32Array(n);
+  const site = S.site, g = c.g[site] !== undefined ? c.g[site] : (c.sys||c.dia ? .2 : 1);
+  const base = /aortic|pulm|erb|carotid/.test(site), apex = /mitral|tric|axilla/.test(site);
+  const s1g = (apex ? 1 : .65)*(c.loudS1 ? 1.5 : 1)*(site==="carotid" ? .25 : site==="axilla" ? .45 : 1);
+  const s2g = (base ? 1 : .6)*(c.softS2 ? .35 : 1)*(site==="carotid" ? .3 : site==="axilla" ? .4 : 1);
+  const p2g = site==="pulm" || site==="erb" ? 1 : site==="aortic" ? .45 : .25;
+  let me = 1 + .55*effOf(c); if (S.man==="insp" && c.id!=="wide") me = 1 - .12; if (c.id==="wide" && S.man==="insp") me = 1.3;
+  const isRight = /^(wide)$/.test(c.id);
+  EV = []; const env = new Float32Array(n);
+  for (let b=0;b<BEATS;b++){
+    const T = b*beat, insp = breathing ? b < BEATS/2 : (S.breath==="in" || S.man==="insp");
+    // S2 splitting
+    let sp = c.split==="fixed" ? .065 : c.split==="para" ? (insp ? .008 : .055) : (insp ? .055 : .012);
+    const tS1 = T + .04, tA2 = T + .04 + sysL + (c.split==="para" ? sp : 0), tP2 = c.split==="para" ? tA2 - sp : tA2 + sp;
+    thud(snd, tS1, 62, .9*s1g, .09); EV.push([tS1, "S1"]);
+    thud(snd, tA2, 88, .75*s2g, .065); thud(snd, tP2, 82, .5*s2g*p2g, .055);
+    EV.push([Math.min(tA2,tP2), sp > .03 && site!=="carotid" ? (c.split==="para" ? "P2" : "A2") : "S2"]); if (sp > .03) EV.push([Math.max(tA2,tP2), c.split==="para" ? "A2" : "P2"]);
+    const tS2 = Math.min(tA2, tP2), dEnd = T + beat + .04;
+    if (c.s3) { thud(lowS, tS2 + .15, 38, .85*(apex?1:.35), .09); EV.push([tS2 + .15, "S3"]); }
+    if (c.s4) { thud(lowS, dEnd - .09, 36, .8*(apex?1:.35), .08); EV.push([dEnd - .09, "S4"]); }
+    if (c.os) { click(snd, tS2 + .085, .55*(apex?1:.4)); EV.push([tS2 + .085, "OS"]); }
+    let clickT = tS1 + sysL*(S.man==="valsalva" ? .3 : S.man==="squat" ? .7 : .5);
+    if (c.click) { click(snd, clickT, .6*g); EV.push([clickT, "C"]); }
+    // murmur envelopes
+    const add = (a, b2, fn)=>{ const i0 = Math.max(0, Math.floor(a*SR)), i1 = Math.min(n, Math.floor(b2*SR)); for (let i=i0;i<i1;i++) env[i] = Math.max(env[i], fn((i/SR - a)/(b2 - a))); };
+    const s = c.sys, d = c.dia;
+    if (s) { const a0 = tS1 + .05, a1 = tS2 - .02;
+      if (s.type==="diamond") add(a0, a1, u=>Math.pow(Math.sin(Math.PI*Math.pow(u, c.id==="as" ? 1.15 : 1)), 1.4));
+      if (s.type==="holo") add(tS1 + .015, tS2 + .005, u=>.85 + .15*Math.sin(u*Math.PI));
+      if (s.type==="ejection") add(a0, a1, u=>Math.sin(Math.PI*u)*.7);
+      if (s.type==="late") add(clickT + .01, tS2, u=>.5 + .5*u);
+      if (s.type==="machine") add(tS1 + .03, tS2, u=>.3 + .7*u); }
+    if (d) { if (d.type==="decres") add(tS2 + .005, tS2 + (dEnd - tS2)*.62, u=>Math.pow(1-u, 1.3));
+      if (d.type==="rumble") { add(tS2 + .12, tS2 + .12 + (dEnd - tS2 - .12)*.55, u=>Math.pow(1-u, .8)*.75 + .05); add(dEnd - .16, dEnd - .005, u=>Math.pow(u, 1.5)); }
+      if (d.type==="machine") add(tS2, tS2 + (dEnd - tS2)*.8, u=>1 - .75*u); }
+  }
+  const M0 = c.sys || c.dia;
+  if (M0) { const low = c.dia && c.dia.low, tgt = low ? murL : murH, amp = M0.a*g*me, f = M0.f, nz = noise(n);
+    const fl = low ? biquad(biquad(nz, "lp", f, .7), "lp", f*1.3, .7) : biquad(biquad(nz, "bp", f, M0.harsh ? .8 : 1.4), "bp", f*1.1, M0.harsh ? .8 : 1.3);
+    if (M0.type==="machine") for (let i=0;i<n;i++) fl[i] *= .6 + .4*Math.abs(Math.sin(i/SR*2*Math.PI*14));
+    for (let i=0;i<n;i++) if (env[i]) tgt[i] += fl[i]*env[i]*amp*(low ? 2.6 : 3.2); }
+  // chest piece: bell keeps lows, diaphragm keeps highs
+  const bell = S.piece==="bell", out = new Float32Array(n);
+  for (let i=0;i<n;i++) out[i] = snd[i]*(bell ? .75 : 1) + murH[i]*(bell ? .35 : 1) + (murL[i] + lowS[i])*(bell ? 1.25 : .3);
+  let mx = 0; for (let i=0;i<n;i++) mx = Math.max(mx, Math.abs(out[i])); if (mx > .98) for (let i=0;i<n;i++) out[i] *= .98/mx;
+  return out;
+}
+let DATA = null;
+function rebuild(){ DATA = build(); draw(); if (S.playing) startAudio(); }
+function startAudio(){
+  if (!AC) { AC = new (window.AudioContext || window.webkitAudioContext)(); gainN = AC.createGain(); gainN.connect(AC.destination); }
+  if (AC.state==="suspended") AC.resume();
+  try { if (src) src.stop(); } catch(e){}
+  const b = AC.createBuffer(1, DATA.length, SR); b.copyToChannel(DATA, 0);
+  src = AC.createBufferSource(); src.buffer = b; src.loop = true;
+  // a little low-end lift so laptop speakers carry the thuds
+  const lo = AC.createBiquadFilter(); lo.type = "lowshelf"; lo.frequency.value = 120; lo.gain.value = 6;
+  src.connect(lo); lo.connect(gainN); gainN.gain.value = S.vol*1.4; src.start(); t0 = AC.currentTime;
+}
+function stopAudio(){ try { if (src) src.stop(); } catch(e){} src = null; }
+
+// ---------- phonocardiogram ----------
+const cv = $("phono"), cx = cv.getContext("2d");
+const css = v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+function draw(){
+  if (!DATA) return; const W = cv.width, H = cv.height, n = DATA.length, quiz = S.mode==="quiz" && !Q.done;
+  cx.clearRect(0,0,W,H); const ecgY = 70, phY = 255, phH = 140;
+  cx.strokeStyle = css("--grid"); cx.lineWidth = 1;
+  for (let x=0;x<W;x+=40){ cx.beginPath(); cx.moveTo(x,0); cx.lineTo(x,H); cx.stroke(); }
+  // ECG (schematic, lined up with each beat)
+  const beat = 60/S.hr, X = t=>t/LEN*W;
+  cx.strokeStyle = css("--ecg"); cx.lineWidth = 2; cx.beginPath();
+  for (let px=0; px<=W; px++){ const t = px/W*LEN, tb = t % beat; let y = 0;
+    const gau = (m,s,a)=>a*Math.exp(-Math.pow((tb-m)/s,2));
+    y += gau(beat-.13,.025,12) + gau(.005,.008,-8) + gau(.022,.009,48) + gau(.04,.009,-12) + gau(.04+.33*Math.sqrt(beat)-.1,.045,15);
+    if (px===0) cx.moveTo(px, ecgY - y); else cx.lineTo(px, ecgY - y); }
+  cx.stroke(); cx.fillStyle = css("--muted"); cx.font = "600 20px Inter,system-ui,sans-serif"; cx.fillText("ECG", 8, 26);
+  cx.fillText("Sound", 8, phY - phH - 4);
+  // waveform
+  cx.strokeStyle = css("--snd"); cx.lineWidth = 1.2; cx.beginPath();
+  const step = n / W;
+  for (let px=0; px<W; px++){ let mn = 0, mx = 0; const a = Math.floor(px*step), b = Math.floor((px+1)*step); for (let i=a;i<b;i++){ const v = DATA[i]; if (v<mn) mn=v; if (v>mx) mx=v; }
+    cx.moveTo(px+.5, phY - mx*phH); cx.lineTo(px+.5, phY - mn*phH); }
+  cx.stroke();
+  // labels
+  cx.font = "700 21px Inter,system-ui,sans-serif"; cx.textAlign = "center";
+  if (!quiz) for (const [t, l] of EV) { cx.fillStyle = /S3|S4|OS|C/.test(l) ? css("--mur") : css("--text"); cx.fillText(l === "C" ? "click" : l, X(t), H - 18); }
+  if (!quiz) { cx.fillStyle = css("--muted"); cx.font = "600 17px Inter,system-ui,sans-serif";
+    const sysL = .33*Math.sqrt(beat); cx.fillText("systole", X(.04 + sysL/2), phY + phH*.9 + 6 - 30); cx.fillText("diastole", X(.04 + sysL + (beat - sysL)/2), phY + phH*.9 + 6 - 30); }
+  if (S.breath==="auto") { cx.fillStyle = css("--muted"); cx.font = "600 18px Inter,system-ui,sans-serif"; cx.textAlign = "center"; cx.fillText("inspiration", W/4, 110); cx.fillText("expiration", W*3/4, 110);
+    cx.strokeStyle = css("--line2"); cx.beginPath(); cx.moveTo(W/2, 95); cx.lineTo(W/2, H-40); cx.stroke(); }
+  cx.textAlign = "start";
+}
+function loop(){ requestAnimationFrame(loop); if (!S.playing || !AC || !DATA) return; draw();
+  const t = ((AC.currentTime - t0) % LEN + LEN) % LEN, x = t/LEN*cv.width;
+  cx.fillStyle = "rgba(79,184,176,.25)"; cx.fillRect(x-3, 0, 6, cv.height); }
+requestAnimationFrame(loop);
+window.mmDraw = ()=>{ drawChest(); draw(); };
+
+// ---------- chest ----------
+const LBL = {aortic:[-20,4,"end"], pulm:[0,-22,"middle"], erb:[22,4,"start"], tric:[-20,4,"end"], mitral:[0,32,"middle"], carotid:[0,-22,"middle"], axilla:[0,32,"middle"]};
+function drawChest(){
+  const c = S.c, svg = $("chest"), quiz = S.mode==="quiz" && !Q.done;
+  let h = `<path d="M110 20 Q180 6 250 20 L262 70 Q330 82 345 130 L352 410 L8 410 L15 130 Q30 82 98 70 Z" fill="var(--skin)" stroke="var(--line2)"/>`;
+  h += `<path d="M150 70 Q180 64 210 70" fill="none" stroke="var(--bone)" stroke-width="5" stroke-linecap="round"/>`;
+  h += `<path d="M98 92 Q140 100 170 108 M262 92 Q220 100 190 108" fill="none" stroke="var(--bone)" stroke-width="7" stroke-linecap="round" opacity=".8"/>`;
+  h += `<rect x="170" y="104" width="20" height="170" rx="8" fill="var(--bone)" opacity=".8"/>`;
+  for (let i=0;i<6;i++){ const y = 128 + i*30; h += `<path d="M168 ${y} Q120 ${y+8} 40 ${y+28} M192 ${y} Q240 ${y+8} 320 ${y+28}" fill="none" stroke="var(--bone)" stroke-width="5" opacity=".35" stroke-linecap="round"/>`; }
+  h += `<path d="M190 150 Q260 160 268 250 Q240 300 196 290 Q160 262 168 190 Z" fill="#c0392b" opacity=".12"/>`;
+  h += `<line x1="250" y1="110" x2="250" y2="330" stroke="var(--muted)" stroke-dasharray="3 5" opacity=".5"/>`;
+  for (const [k, s] of Object.entries(SITES)) {
+    const on = S.site===k, best = !quiz && c.best===k, gg = !quiz && c.g[k];
+    h += `<g class="pt" data-site="${k}"><circle class="r" cx="${s.x}" cy="${s.y}" r="${on ? 17 : 12}" fill="${on ? "var(--acc)" : "var(--panel)"}" stroke="${best ? "var(--mur)" : "var(--acc)"}" stroke-width="${best ? 4 : 2}" opacity=".95"/>
+      ${gg && !on ? `<circle cx="${s.x}" cy="${s.y}" r="${6 + gg*10}" fill="var(--mur)" opacity="${.15 + gg*.35}"/>` : ""}
+      <text x="${s.x + (LBL[k][0])}" y="${s.y + LBL[k][1]}" text-anchor="${LBL[k][2]}">${s.n}</text></g>`;
+  }
+  svg.innerHTML = h;
+}
+$("chest").addEventListener("click", e=>{ const p = e.target.closest("[data-site]"); if (!p) return; S.site = p.dataset.site; drawChest(); rebuild(); renderInfo(); });
+
+// ---------- UI ----------
+function renderCases(){ let h = "", g = "";
+  CASES.forEach(c=>{ if (c.grp!==g) { g = c.grp; h += `<span class="grp">${g}</span>`; } h += `<button class="btn ${S.c===c ? "on" : ""}" data-c="${c.id}">${c.n}${c.lec ? "" : `<span class="x">beyond lecture</span>`}</button>`; });
+  $("cases").innerHTML = h; }
+$("cases").addEventListener("click", e=>{ const b = e.target.closest("[data-c]"); if (!b) return; pick(CASES.find(c=>c.id===b.dataset.c)); });
+function pick(c, keepSite){ S.c = c; if (!keepSite) S.site = c.best; if (c.breathe || /wide|para/.test(c.id)) setBreath("auto"); else if (S.breath==="auto") setBreath("hold"); if (c.low || c.id==="ms" || c.id==="s3" || c.id==="s4") setPiece("bell"); else if (!keepSite) setPiece("dia");
+  renderCases(); drawChest(); renderInfo(); renderMan(); rebuild(); }
+function setPiece(p){ S.piece = p; document.querySelectorAll("#piece button").forEach(b=>b.classList.toggle("on", b.dataset.p===p)); }
+function setBreath(b){ S.breath = b; document.querySelectorAll("#breath button").forEach(x=>x.classList.toggle("on", x.dataset.b===b)); }
+$("piece").addEventListener("click", e=>{ const b = e.target.closest("[data-p]"); if (!b) return; setPiece(b.dataset.p); rebuild(); });
+$("breath").addEventListener("click", e=>{ const b = e.target.closest("[data-b]"); if (!b) return; setBreath(b.dataset.b); rebuild(); });
+$("hr").addEventListener("input", e=>{ S.hr = +e.target.value; $("hrV").textContent = S.hr; clearTimeout(window._hr); window._hr = setTimeout(rebuild, 120); });
+$("vol").addEventListener("input", e=>{ S.vol = e.target.value/100; if (gainN) gainN.gain.value = S.vol*1.4; });
+$("playBtn").addEventListener("click", ()=>{ S.playing = !S.playing; $("playBtn").textContent = S.playing ? "Pause" : "Play"; if (S.playing) startAudio(); else { stopAudio(); draw(); } });
+$("man").innerHTML = MAN.map(([k,l])=>`<button data-man="${k}" class="${k==="none" ? "on" : ""}">${l}</button>`).join("");
+$("man").addEventListener("click", e=>{ const b = e.target.closest("[data-man]"); if (!b) return; S.man = b.dataset.man; document.querySelectorAll("#man button").forEach(x=>x.classList.toggle("on", x===b)); renderInfo(); renderMan(); rebuild(); });
+function renderInfo(){
+  const c = S.c, el = $("info"); if (S.mode==="quiz") { el.innerHTML = ""; return; }
+  const e = effOf(c), si = SITES[S.site], gg = c.g[S.site];
+  const manTxt = S.man==="none" ? "" : `<div class="box"><b>${MAN.find(m=>m[0]===S.man)[1]}:</b> ${EFF[c.id] ? (e > .2 ? "this murmur gets <b>louder</b>." : e < -.2 ? "this murmur gets <b>softer</b>." : "little change.") : "no murmur to change; listen to the heart sounds."}${c.id==="mvp" && /valsalva|squat/.test(S.man) ? ` The click moves ${S.man==="valsalva" ? "earlier" : "later"}.` : ""}</div>`;
+  el.innerHTML = `<h2>${c.n}${c.lec ? `<span class="tag">Lecture 13</span>` : `<span class="tag x">Beyond the lecture · NBME</span>`}</h2>
+    <div class="facts"><b>Timing</b><span>${c.timing}</span><b>Shape</b><span>${c.shape}</span><b>Best heard</b><span>${c.site}</span><b>Radiates</b><span>${c.rad}</span><b>Seen in</b><span>${c.assoc}</span></div>
+    <p style="margin:6px 0">${c.why}</p>
+    <div class="hy mnem">${c.mn}</div>
+    <p class="note" style="margin-top:8px">Listening at: <b>${si.n}</b> (${si.d})${c.sys||c.dia ? (gg >= .85 ? ", where this murmur is loudest." : gg >= .5 ? ", where it is still clear." : ", where it is faint. Try the spot ringed in orange.") : "."}</p>${manTxt}`;
+}
+function renderMan(){
+  const rows = CASES.filter(c=>EFF[c.id] && c.id!=="wide"), sym = v=>v > .2 ? `<td class="u">↑</td>` : v < -.2 ? `<td class="d">↓</td>` : `<td>–</td>`;
+  $("manTbl").innerHTML = `<tr><th>Murmur</th>${MAN.slice(1).map(m=>`<th${S.man===m[0] ? ' style="color:var(--acc)"' : ""}>${m[1]}</th>`).join("")}</tr>` + rows.map(c=>`<tr class="${S.c===c ? "on" : ""}"><td>${c.n}</td>${MAN.slice(1).map(m=>sym(EFF[c.id][m[0]])).join("")}</tr>`).join("");
+}
+
+// ---------- quiz ----------
+const VIG = {
+  as:"A 74-year-old man has fainted twice while climbing stairs and gets chest pressure on exertion. His carotid upstroke is weak and delayed.",
+  mr:"A 61-year-old woman had an inferior MI 5 days ago and now has sudden shortness of breath. A new murmur is heard.",
+  ar:"A 67-year-old man has a blood pressure of 180/60 mm Hg, bounding pulses and visible pulsation of his nail beds.",
+  ms:"A 38-year-old woman who emigrated from a rural area had rheumatic fever as a child. She now has palpitations and an irregularly irregular pulse.",
+  vsd:"A 2-month-old baby is feeding poorly and sweating with feeds. A loud, harsh murmur is heard.",
+  mvp:"A thin, tall 24-year-old woman has occasional palpitations. The finding changes when she stands up.",
+  hcm:"A 19-year-old basketball player collapsed during practice. His murmur gets louder when he strains.",
+  pda:"A baby born at 29 weeks has bounding pulses and a wide pulse pressure.",
+  s3:"A 70-year-old man with a dilated left ventricle and an ejection fraction of 25% has bibasilar crackles and leg edema.",
+  s4:"A 66-year-old woman with 20 years of poorly controlled hypertension has an echo showing a thick, stiff left ventricle and a normal ejection fraction.",
+  wide:"A 30-year-old woman has a soft systolic murmur at the left upper sternal border; the second heart sound does not change with breathing.",
+  para:"A 72-year-old man's ECG shows a wide QRS with a broad, notched R wave in V6."};
+const Q = {n:0, ok:0, done:false, cur:null};
+function quizNext(){
+  const pool = CASES.filter(c=>VIG[c.id] && (!Q.cur || c.id!==Q.cur.id)); Q.cur = pool[Math.floor(Math.random()*pool.length)]; Q.done = false;
+  Q.opts = CASES.filter(c=>c.id!==Q.cur.id && c.id!=="normal").sort(()=>Math.random()-.5).slice(0,3).concat(Q.cur).sort(()=>Math.random()-.5);
+  S.c = Q.cur; S.site = Q.cur.best; S.man = "none"; document.querySelectorAll("#man button").forEach(x=>x.classList.toggle("on", x.dataset.man==="none"));
+  setPiece(/ms|s3|s4/.test(Q.cur.id) ? "bell" : "dia"); setBreath(/wide|para/.test(Q.cur.id) ? "auto" : "hold");
+  drawChest(); renderQuiz(); rebuild(); if (!S.playing) $("playBtn").click();
+}
+function renderQuiz(){
+  $("quizBox").innerHTML = `<div style="display:flex;justify-content:space-between;margin-top:12px"><b>Listen, then name it</b><span class="score">${Q.ok} / ${Q.n} correct</span></div>
+    <div class="vig" style="margin-top:8px">${VIG[Q.cur.id]} You are listening at the ${SITES[Q.cur.best].n.toLowerCase()} area.</div>
+    <div class="qopts">${Q.opts.map(o=>`<button data-qa="${o.id}" class="${Q.done ? (o.id===Q.cur.id ? "ok" : o.id===Q.pick ? "bad" : "") : ""}"${Q.done?" disabled":""}>${o.n}</button>`).join("")}</div>
+    ${Q.done ? `<div class="box" style="margin-top:10px"><b>${Q.cur.n}.</b> ${Q.cur.timing}; ${Q.cur.shape.toLowerCase()}; best at ${Q.cur.site.toLowerCase()}. <span class="hy">${Q.cur.mn}</span></div><button class="btn pri" id="qNext">Next patient</button>` : `<p class="note">Move the stethoscope and try the maneuvers if you're not sure.</p>`}`;
+}
+$("quizBox").addEventListener("click", e=>{ const a = e.target.closest("[data-qa]");
+  if (a && !Q.done) { Q.pick = a.dataset.qa; Q.done = true; Q.n++; if (Q.pick===Q.cur.id) Q.ok++; renderQuiz(); drawChest(); draw(); return; }
+  if (e.target.closest("#qNext")) quizNext(); });
+function setMode(m){ S.mode = m; document.querySelectorAll("#mode button").forEach(b=>b.classList.toggle("on", b.dataset.m===m));
+  $("caseCard").classList.toggle("hidden", m==="quiz"); $("manCard").classList.toggle("hidden", m==="quiz"); $("quizBox").classList.toggle("hidden", m!=="quiz");
+  if (m==="quiz") { Q.n = 0; Q.ok = 0; renderInfo(); quizNext(); } else { renderCases(); renderInfo(); drawChest(); draw(); } }
+$("mode").addEventListener("click", e=>{ const b = e.target.closest("[data-m]"); if (b) setMode(b.dataset.m); });
+
+// deep link: #c=<case>&m=quiz
+(function(){ const h = new URLSearchParams(location.hash.slice(1)); const c = CASES.find(x=>x.id===h.get("c")) || CASES[0];
+  renderMan(); pick(c); if (h.get("m")==="quiz") setMode("quiz"); })();
+window.addEventListener("hashchange", ()=>{ const c = CASES.find(x=>x.id===new URLSearchParams(location.hash.slice(1)).get("c")); if (c) pick(c); });
+</script>
+</body></html>
