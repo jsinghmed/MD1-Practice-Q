@@ -286,7 +286,7 @@
         <div class="pwt">${doneLast(ordered(day, L.T.filter(t => t.type !== "lec" || !P().cls || t.moved))).map(t => `<div role="button" tabindex="0"${t.mine && t.rep ? "" : ` draggable="true" data-jxwd="${esc(t.mine ? "B|" + t.mine : t.id)}"`} class="pwtask ${t.type} ${isDone(t) ? "done" : ""} ${t.col ? "hasc" : ""}"${t.col ? ` style="--tc:${esc(t.col)}"` : ""} data-jxpop="${esc(t.id)}" title="${esc(t.title + (t.sub ? " · " + t.sub : ""))}">${wchk(t)}<span>${t.qs ? `<button class="pwplay" data-jxqs="${esc(t.mine)}|${t.day}" title="Go to these questions" aria-label="Go to these questions">${ic("play", 9)}</button>` : ""}${esc(t.type === "rev" ? "Review " + (t.steps.length) + " · " + t.title.split(" · ").pop() : t.type === "anki" ? "Anki" : t.type === "usmle" ? "USMLE Qs" : t.type === "lec" ? t.title + " · " + stepsDone(t) + "/" + t.steps.length : t.title.replace(/^Prep: /, "Prep · "))}${t.tm || t.mins ? `<small class="pwm">${t.tm ? `<em>${t12(t.tm)}</em>` : ""}${t.mins ? ic("clock", 10) + mins(t.mins).replace(" min", "m").replace(" h", "h") : ""}</small>` : ""}</span></div>`).join("")}</div>
         <div class="pdf ${over ? "over" : ""}">${L.T.length ? `${L.dn}/${L.T.length} done · ${mins(L.m)}` : (isRest(day) ? "Rest day" : "")}</div>
         <button class="padd" data-jpadd="${day}">${ic("plus", 13)} Add</button></div>`;
-    }).join("") + `</div><div class="plegend"><span><i class="t-lec"></i>Lecture work</span><span><i class="t-rev"></i>Spaced review</span><span><i class="t-anki"></i>Anki</span><span><i class="t-usmle"></i>USMLE Qs</span><span><i class="t-ramp"></i>Exam prep</span><span><i class="t-me"></i>Your blocks</span><em class="jxdraghint">Drag a task to move it to another day</em></div>`;
+    }).join("") + `</div><div class="plegend"><span><i class="t-lec"></i>Lecture work</span><span><i class="t-rev"></i>Spaced review</span><span><i class="t-anki"></i>Anki</span><span><i class="t-usmle"></i>USMLE Qs</span><span><i class="t-ramp"></i>Exam prep</span><span><i class="t-me"></i>Your blocks</span><em class="jxdraghint">Drag a task onto another task to reorder it, or onto another day to move it</em></div>`;
   }
   function dayView(d){
     const L = load(d), ev = dayEv(d).filter(e => P().cls || e.k === "exam"), goal = P().hours * 60;
@@ -507,24 +507,45 @@
   let dragId = null;
   document.addEventListener("dragstart", e => { const r = e.target.closest && e.target.closest("[data-jxdrag]"); if (!r) return; dragId = r.dataset.jxdrag; r.classList.add("jxdragging"); try { e.dataTransfer.setData("text/plain", dragId); e.dataTransfer.effectAllowed = "move"; } catch(x) {} });
   document.addEventListener("dragend", e => { document.querySelectorAll(".jxdragging,.jxover").forEach(x => x.classList.remove("jxdragging", "jxover")); dragId = null; });
-  document.addEventListener("dragover", e => { if (!dragId) return; const r = e.target.closest("[data-jxdrag]"); if (!r || !r.closest(".jxlist")) return; e.preventDefault(); document.querySelectorAll(".jxover").forEach(x => x !== r && x.classList.remove("jxover")); r.classList.add("jxover"); });
+  // where a dragged row lands: above or below the row under the pointer
+  const isAfter = (r, e) => { const b = r.getBoundingClientRect(); return e.clientY > b.top + b.height / 2; };
+  const clearMarks = () => document.querySelectorAll(".jxover,.jxbefore,.jxafter").forEach(x => x.classList.remove("jxover", "jxbefore", "jxafter"));
+  // save a new order for a day: every task id of that day, with tid placed next to target (or at the end)
+  function placeIn(d, idsNow, tid, target, after){
+    const ids = idsNow.filter(x => x !== tid); let i = target ? ids.indexOf(target) : -1;
+    if (i < 0) ids.push(tid); else ids.splice(after ? i + 1 : i, 0, tid);
+    const all = tasksFor(d).map(t => t.id); for (const x of all) if (!ids.includes(x)) ids.push(x);   // keep tasks not on screen (e.g. collapsed) after
+    P().ord[d] = ids;
+  }
+  document.addEventListener("dragover", e => { if (!dragId) return; const list = e.target.closest && e.target.closest(".jxlist"); if (!list) return; e.preventDefault();
+    const r = e.target.closest("[data-jxdrag]"); clearMarks(); if (r && r.dataset.jxdrag !== dragId) r.classList.add(isAfter(r, e) ? "jxafter" : "jxbefore"); });
   document.addEventListener("drop", e => {
-    if (!dragId) return; const r = e.target.closest("[data-jxdrag]"), list = e.target.closest(".jxlist"); if (!r || !list) return; e.preventDefault();
-    const d = list.dataset.jxday, ids = [...list.querySelectorAll("[data-jxdrag]")].map(x => x.dataset.jxdrag), from = ids.indexOf(dragId), to = ids.indexOf(r.dataset.jxdrag);
-    if (from < 0 || to < 0 || from === to) return; ids.splice(to, 0, ids.splice(from, 1)[0]); P().ord[d] = ids; dragId = null; A.save(); J.page();
+    if (!dragId) return; const list = e.target.closest && e.target.closest(".jxlist"); if (!list) return; e.preventDefault();
+    const d = list.dataset.jxday, r = e.target.closest("[data-jxdrag]"), ids = [...list.querySelectorAll("[data-jxdrag]")].map(x => x.dataset.jxdrag);
+    if (r && r.dataset.jxdrag === dragId) { clearMarks(); dragId = null; return; }
+    placeIn(d, ids, dragId, r ? r.dataset.jxdrag : null, r ? isAfter(r, e) : true); dragId = null; clearMarks(); flush();
   });
 
   // ---------- week view: drag a task to another day ----------
-  let wdrag = null;
-  document.addEventListener("dragstart", e => { const r = e.target.closest && e.target.closest("[data-jxwd]"); if (!r) return; wdrag = r.dataset.jxwd; r.classList.add("jxdragging"); try { e.dataTransfer.setData("text/plain", wdrag); e.dataTransfer.effectAllowed = "move"; } catch(x) {} });
-  document.addEventListener("dragend", () => { wdrag = null; document.querySelectorAll(".pday.jxdrop").forEach(x => x.classList.remove("jxdrop")); });
-  document.addEventListener("dragover", e => { if (!wdrag) return; const day = e.target.closest && e.target.closest("[data-wday]"); document.querySelectorAll(".pday.jxdrop").forEach(x => x !== day && x.classList.remove("jxdrop")); if (!day) return; e.preventDefault(); day.classList.add("jxdrop"); });
+  let wdrag = null, wtid = null;
+  document.addEventListener("dragstart", e => { const r = e.target.closest && e.target.closest("[data-jxwd]"); if (!r) return; wdrag = r.dataset.jxwd; wtid = r.dataset.jxpop; r.classList.add("jxdragging"); try { e.dataTransfer.setData("text/plain", wdrag); e.dataTransfer.effectAllowed = "move"; } catch(x) {} });
+  document.addEventListener("dragend", () => { wdrag = null; document.querySelectorAll(".pday.jxdrop").forEach(x => x.classList.remove("jxdrop")); clearMarks(); });
+  document.addEventListener("dragover", e => { if (!wdrag) return; const day = e.target.closest && e.target.closest("[data-wday]"); document.querySelectorAll(".pday.jxdrop").forEach(x => x !== day && x.classList.remove("jxdrop")); if (!day) return; e.preventDefault(); day.classList.add("jxdrop");
+    const r = e.target.closest(".pwtask[data-jxpop]"); clearMarks(); if (r && r.dataset.jxpop !== wtid) r.classList.add(isAfter(r, e) ? "jxafter" : "jxbefore"); });
   document.addEventListener("drop", e => {
     if (!wdrag) return; const day = e.target.closest && e.target.closest("[data-wday]"); if (!day) return; e.preventDefault();
-    const to = day.dataset.wday, p = P(), w = wdrag; wdrag = null;
-    if (w.startsWith("B|")) { const b = p.blocks.find(x => x.id === w.slice(2)); if (!b || b.rep || b.d === to) return; const was = p.done["B|" + b.id + "|" + b.d]; delete p.done["B|" + b.id + "|" + b.d]; b.d = to; if (was) p.done["B|" + b.id + "|" + to] = 1; }
-    else { p.mv ??= {}; const from = w.split("|")[0]; if ((p.mv[w] || from) === to) return; if (to === from) delete p.mv[w]; else p.mv[w] = to; }
-    flush(); A.toast("Moved to " + nice(to));
+    const to = day.dataset.wday, p = P(), w = wdrag, tid0 = wtid; wdrag = null; wtid = null;
+    const r = e.target.closest(".pwtask[data-jxpop]"), target = r && r.dataset.jxpop !== tid0 ? r.dataset.jxpop : null, after = r ? isAfter(r, e) : true;
+    const idsNow = [...day.querySelectorAll(".pwtask[data-jxpop]")].map(x => x.dataset.jxpop);
+    let tid = tid0, moved = false;
+    if (w.startsWith("B|")) { const b = p.blocks.find(x => x.id === w.slice(2));
+      if (b && !b.rep && b.d !== to) { const was = p.done["B|" + b.id + "|" + b.d]; delete p.done["B|" + b.id + "|" + b.d]; b.d = to; if (was) p.done["B|" + b.id + "|" + to] = 1; tid = "B|" + b.id + "|" + to; moved = true; } }
+    else { p.mv ??= {}; const from = w.split("|")[0]; if ((p.mv[w] || from) !== to) { if (to === from) delete p.mv[w]; else p.mv[w] = to; moved = true; } }
+    clearMarks();
+    if (!moved && !target) return;               // dropped back on its own day, not on another task
+    for (const k in taskCache) delete taskCache[k];
+    placeIn(to, idsNow, tid, target, after);
+    flush(); A.toast(moved ? "Moved to " + nice(to) : "Reordered");
   });
 
   // ---------- history ----------
@@ -737,7 +758,7 @@
     const td = today(), T = tasksFor(td), O = overdue(), list = dashTab === "over" ? O : T;
     return `<div class="card dcard dplan"><div class="dch"><h3>Study Planner</h3><span class="dmeta">Today, ${longDate(td)} · <button class="lnk" data-jpview="planner">View plan</button></span></div>
       <div class="dtabs"><button class="${dashTab === "up" ? "on" : ""}" data-jptab="up">Today</button><button class="${dashTab === "over" ? "on" : ""}" data-jptab="over">Overdue${O.length ? `<span class="dcnt">${O.length}</span>` : ""}</button></div>
-      ${list.length ? doneLast(list).slice(0, 8).map(t => taskRow(t, {steps:false, noDel:true})).join("") + (list.length > 8 ? `<button class="lnk dmore" data-jpview="planner">${list.length - 8} more in the planner</button>` : "")
+      ${list.length ? (dashTab === "up" ? `<div class="jxlist" data-jxday="${td}">` : "<div>") + doneLast(dashTab === "up" ? ordered(td, list) : list).slice(0, 8).map(t => taskRow(t, {steps:false, noDel:true, drag:dashTab === "up"})).join("") + "</div>" + (list.length > 8 ? `<button class="lnk dmore" data-jpview="planner">${list.length - 8} more in the planner</button>` : "")
         : `<div class="pempty">${dashTab === "over" ? "Nothing overdue. Nice." : "Nothing planned today."}</div>`}</div>`;
   };
   J.dashProgress = function(){

@@ -748,3 +748,8 @@ button.pev{width:100%;text-align:left;border-top:0;border-right:0;border-bottom:
 .side .nvkids{margin:0 0 6px 0!important;padding:0!important;border-left:0!important}
 .side .nvkid{padding:9px 14px 9px 38px;min-height:40px;font-size:15px}
 .side .nvgrp.open .qbchev{transform:rotate(90deg)}
+
+/* reorder by priority: a line shows where the task will land */
+.ptask.jxbefore,.pwtask.jxbefore{box-shadow:0 -3px 0 var(--accb)}
+.ptask.jxafter,.pwtask.jxafter{box-shadow:0 3px 0 var(--accb)}
+.jxlist .ptask[draggable="true"]{cursor:grab}
