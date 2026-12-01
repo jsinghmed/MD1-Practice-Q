@@ -1257,6 +1257,7 @@ button.dst:hover{background:var(--hover)}
 .fxchip{position:relative;overflow:hidden;display:flex;align-items:center;gap:10px;text-align:left;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text);cursor:pointer;font:inherit}
 .fxchip:hover{border-color:var(--accent,#2563eb)}.fxchip b{flex:1;font-size:13.5px;font-weight:600}.fxchip small{color:var(--muted);font-size:12px;white-space:nowrap}
 .fxchip i{position:absolute;left:0;bottom:0;height:3px;background:#2563eb}.fxchip.done i{background:#2ea043}.fxchip.done b{color:#2ea043}
+#jjCover{position:fixed;inset:0;z-index:100000;background:#f8fafc}:root:not([data-theme="light"]) #jjCover{background:#0f172a}
 #hlmBox{position:fixed;inset:0;pointer-events:none;z-index:60}#hlmBox i{position:fixed;border:2px dashed #2563eb;border-radius:5px;background:rgba(37,99,235,.06)}
 #hlmHint{position:fixed;left:50%;bottom:72px;transform:translateX(-50%);z-index:61;display:flex;gap:14px;align-items:center;background:#1e3a5f;color:#fff;border-radius:99px;padding:8px 18px;font-size:13px;box-shadow:0 6px 20px rgba(0,0,0,.25);white-space:nowrap}
 #hlmHint span{opacity:.85}
@@ -5619,6 +5620,7 @@ function rmDo(act){                                                // returns tr
   return false;
 }
 function rmInput(b){
+  idleAt = Date.now();
   if (rmCap) { const m = Object.assign({}, rmMap()); m[rmCap] = [b]; S.remote = m; save(); rmCap = null; rmRender(); return true; }
   // one button can do several things: try them in list order and stop at the first that applies
   // (e.g. Submit + Next question on one button: submits when a choice is picked, otherwise goes to the next question)
@@ -5792,6 +5794,7 @@ window.JJ_STATS = function(st){
 // ---- Updates: version.json says which version is live. When it's newer than this page, a card offers a refresh
 // (skips the logo intro). After a refresh to a new version, "What's new" lists every change since the last one seen.
 const JJ_VERSION = "2026-11-30a";
+const JJ_BUILD = "20261201065141";      // changes on every push, quiet ones included
 const UPD_ICON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>';
 let updLater = "";
 async function updFetch(){ const r = await fetch("version.json?t=" + Date.now(), {cache:"no-store"}); if (!r.ok) throw new Error(r.status); return r.json(); }
@@ -5838,8 +5841,42 @@ async function updGo(v, card){
   } catch(e) {}
 })();
 setTimeout(updCheck, 20000); setInterval(updCheck, 3*60*1000);
+// ---- Quiet updates: no card, but an open tab that has sat idle for 10 minutes reloads itself onto the new build.
+// Never during a timed block, while a dialog is open, or while you're typing; your progress is saved first.
+var idleAt = Date.now(), quietNew = false;
+["pointerdown","keydown","wheel","touchstart","mousemove"].forEach(ev=>document.addEventListener(ev, ()=>{ idleAt = Date.now(); }, {passive:true, capture:true}));
+async function quietCheck(){
+  if (quietNew) return;
+  try { const r = await fetch(location.pathname + "?b=" + Date.now(), {cache:"no-store"}); if (!r.ok) return;
+    const m = (await r.text()).match(/const JJ_BUILD = "(\d+)"/); if (m && m[1] > JJ_BUILD) quietNew = true; } catch(e) {}
+}
+function quietSafe(){
+  try { if (timedActive()) return false; } catch(e) {}
+  if (document.querySelector(".pmodal,.fxov,.wnBack,.updB,.rm-ov,#hlmBox")) return false;
+  const a = document.activeElement; if (a && (a.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))) return false;
+  return true;
+}
+function quietGo(){ try { save(); sessionStorage.setItem("jj-skip-splash","1"); } catch(e) {} location.replace(location.pathname + "?b=" + Date.now() + location.hash); }
+var hiddenAt = document.hidden ? Date.now() : 0;
+function quietReload(){
+  if (!quietNew || !quietSafe()) return;
+  if (document.hidden ? Date.now() - hiddenAt > 2*60e3 : Date.now() - idleAt > 10*60e3) quietGo();   // a tab in the background reloads quietly; an open one after 10 idle minutes
+}
+// Coming back to a tab you haven't used in a while: cover it with a blank screen, check for a newer build,
+// and reload onto it before showing anything old. If there's nothing new, the cover just lifts.
+document.addEventListener("visibilitychange", async ()=>{
+  if (document.hidden) { hiddenAt = Date.now(); return; }
+  const away = hiddenAt && Date.now() - hiddenAt > 5*60e3; hiddenAt = 0;
+  if (!away || !quietSafe()) return;
+  const cov = document.createElement("div"); cov.id = "jjCover"; document.body.appendChild(cov);
+  if (!quietNew) await Promise.race([quietCheck(), new Promise(r=>setTimeout(r, 2500))]);
+  if (quietNew) { quietGo(); return; }
+  cov.remove();
+});
+setTimeout(quietCheck, 60e3); setInterval(quietCheck, 5*60e3); setInterval(quietReload, 30e3);
+window.__jjq = {check:quietCheck, away:ms=>{ hiddenAt = Date.now() - ms; }, state:()=>({quietNew, hiddenAt})};   // for testing
 document.addEventListener("visibilitychange", ()=>{ if (!document.hidden) updCheck(); });
-try { if (/[?&]v=/.test(location.search)) history.replaceState(null, "", location.pathname + location.hash); } catch(e) {}
+try { if (/[?&][vb]=/.test(location.search)) history.replaceState(null, "", location.pathname + location.hash); } catch(e) {}
 (function whatsNew(){
   let seen = null, returning = false;
   try { seen = localStorage.getItem("jj-seen-version"); returning = JJ_RETURNING; localStorage.setItem("jj-seen-version", JJ_VERSION); } catch(e) { return; }
