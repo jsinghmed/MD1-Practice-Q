@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TCA Cycle · 3D</title>
+<script>function jjTheme(){try{var th=localStorage.getItem("msk-theme");document.documentElement.setAttribute("data-theme",th==="light"?"light":"dark");}catch(e){}}jjTheme();window.addEventListener("storage",function(e){if(e.key==="msk-theme")jjTheme();});window.addEventListener("message",function(e){if(e.data==="jj-theme")jjTheme();});</script>
+<style>
+:root{--bg:#0d1117;--panel:#161b22;--card:#1c2129;--line:#2a313c;--line2:#353d4a;--text:#e6edf3;--muted:#8b949e;--acc:#4fb8b0;--accbg:rgba(79,184,176,.14);--warn:#f85149}
+:root[data-theme="light"]{--bg:#f6f8fa;--panel:#fff;--card:#f6f8fa;--line:#d0d7de;--line2:#c3cad2;--text:#1f2328;--muted:#59636e;--acc:#1a8c84;--accbg:rgba(26,140,132,.1);--warn:#cf222e}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{padding:14px 16px 20px;max-width:1500px;margin:0 auto}
+.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.top h1{font-size:18px;margin:0}.top .sub{color:var(--muted);font-size:13px}
+.btn{background:var(--card);border:1px solid var(--line2);border-radius:9px;padding:7px 12px;font-weight:600;font-size:13px}
+.btn.on{background:var(--accbg);border-color:var(--acc)}
+.seg{display:inline-flex;background:var(--card);border:1px solid var(--line2);border-radius:9px;padding:2px;flex-wrap:wrap}
+.seg button{background:none;border:none;border-radius:7px;padding:5px 11px;font-size:12.5px;font-weight:600;color:var(--muted)}
+.seg button.on{background:var(--accbg);color:var(--text);box-shadow:inset 0 0 0 1px var(--acc)}
+.grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(300px,1fr);gap:14px;align-items:start}
+@media (max-width:980px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-width:0}
+.card h3{margin:0 0 8px;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+#stage{position:relative;height:max(380px,min(calc(100vh - 175px),1100px));border-radius:12px;overflow:hidden;background:radial-gradient(ellipse at 45% 40%,#41758c 0%,#2f5d73 45%,#1f4152 100%)}
+#stage canvas{display:block;width:100%;height:100%;touch-action:none}
+#cap{position:absolute;left:12px;top:10px;font-size:13px;font-weight:700;color:#fff;background:rgba(10,25,35,.55);padding:5px 11px;border-radius:8px;pointer-events:none;z-index:2}
+#rx{position:absolute;right:56px;top:10px;z-index:2;pointer-events:none;text-align:right}
+#rx b{display:inline-block;font-size:clamp(15px,1.7vw,26px);font-weight:800;color:#fff;background:rgba(30,45,80,.82);padding:6px 14px;border-radius:6px}
+#rx small{display:block;margin-top:5px;font-size:13px;font-weight:600;color:#ffe29a}
+#rx:empty{display:none}
+#tally{position:absolute;left:12px;top:46px;z-index:2;pointer-events:none;display:flex;flex-direction:column;gap:4px}
+#tally div{display:flex;gap:8px;align-items:center;background:rgba(10,25,35,.6);color:#fff;font-size:13px;font-weight:700;padding:4px 10px;border-radius:7px;min-width:132px;justify-content:space-between}
+#tally span{color:#ffd84a}
+#sub{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);width:max-content;max-width:min(860px,86%);text-align:center;font-size:16px;line-height:1.4;color:#fff;background:rgba(8,8,8,.78);padding:6px 12px;border-radius:6px;pointer-events:none;z-index:2}
+#sub:empty{display:none}
+#tip{position:absolute;pointer-events:none;background:rgba(0,0,0,.8);color:#fff;font-size:12px;font-weight:600;padding:4px 8px;border-radius:6px;display:none;white-space:nowrap;z-index:4}
+#fsb{position:absolute;right:10px;top:8px;z-index:3;width:34px;height:34px;border-radius:8px;border:none;background:rgba(0,0,0,.45);color:#fff;display:grid;place-items:center;padding:0}
+#fsb:hover{background:rgba(0,0,0,.7)}#fsb svg{width:18px;height:18px}
+.ov{position:absolute;z-index:2;color:#fff;background:rgba(10,20,30,.78);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:10px 14px;font-size:14px;pointer-events:none}
+#yield{right:16px;top:64px;min-width:280px}#yield b{display:block;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:#ffd84a;margin-bottom:6px}
+#yield .r{display:flex;justify-content:space-between;gap:16px;padding:3px 0}#yield .r span:last-child{font-weight:800;color:#ffd84a;white-space:nowrap}#yield .tot{border-top:1px solid rgba(255,255,255,.25);margin-top:4px;padding-top:6px}#yield small{color:#c9d6de}
+#fsbar{display:none;position:absolute;left:0;right:0;bottom:0;z-index:3;flex-direction:column;gap:8px;padding:30px 16px 12px;background:linear-gradient(transparent,rgba(0,0,0,.8));color:#fff}
+#prog{display:flex;gap:3px;height:5px;cursor:pointer}#prog i{flex:1;background:rgba(255,255,255,.28);border-radius:2px;position:relative;overflow:hidden}#prog i b{position:absolute;left:0;top:0;bottom:0;width:0;background:#ff3b3b}
+#prog:hover{height:8px}
+.fr{display:flex;align-items:center;gap:8px}
+#fsbar button{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:8px;padding:6px 12px;font-size:13px;font-weight:600}
+#fsbar button:hover{background:rgba(255,255,255,.26)}#fsbar .t{font-size:14px;margin-left:6px;opacity:.9;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vbtn{display:inline-flex;align-items:center;gap:6px}.vbtn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+body.sfs{overflow:hidden}body.sfs .wrap{padding:0;max-width:none}body.sfs .top,body.sfs .right,body.sfs .ctrl{display:none}
+body.sfs .grid{display:block}body.sfs .grid>.card{padding:0;border:0;border-radius:0;background:#000}
+body.sfs #stage{position:fixed;inset:0;height:100vh;border-radius:0;z-index:50}body.sfs #fsbar{display:flex}
+body.sfs #sub{bottom:98px;font-size:clamp(17px,1.9vw,28px);padding:6px 14px}
+.ctrl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.ctrl .sp{color:var(--muted);font-size:12.5px;margin-left:auto}
+.steps{display:flex;flex-direction:column;gap:6px}
+.step{display:flex;gap:10px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;width:100%}
+.step .n{flex:0 0 22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;background:var(--line);color:var(--muted)}
+.step div>b{display:block;font-size:13px}.step span{font-size:12.5px;color:var(--muted)}
+.step.on{border-color:var(--acc);background:var(--accbg)}.step.on .n{background:var(--acc);color:#fff}.step.on span{color:var(--text)}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{padding:5px 6px;border-bottom:1px solid var(--line);text-align:left}
+th{font-size:11px;color:var(--muted);text-transform:uppercase}
+td.u{color:#3fb950;font-weight:800}td.d{color:var(--warn);font-weight:800}
+tr.on td{background:var(--accbg)}
+.poisons{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.box{border:1.5px solid var(--acc);background:var(--accbg);border-radius:10px;padding:8px 12px;margin:8px 0;font-size:13px}
+.mn{font-size:12.5px;color:var(--muted);margin:10px 0 0}
+.hidden{display:none!important}
+</style></head><body>
+<div class="wrap">
+  <div class="top">
+    <div><h1>TCA (citric acid) cycle</h1><div class="sub">A narrated 3D tour of all eight enzymes in the matrix: carbons in, CO₂ out, NADH, FADH₂ and GTP made. Then regulate or poison it.</div></div>
+    <div class="seg" id="mode"><button data-m="tour" class="on">Step by step</button><button data-m="poison">Regulation &amp; inhibitors</button></div>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <div id="stage"><div id="cap"></div><div id="rx"></div><div id="tally" class="hidden"></div><div id="sub"></div><div id="tip"></div>
+        <div id="yield" class="ov hidden"><b>Energy per turn, this lecture</b>
+          <div class="r"><span>3 NADH × 3 ATP</span><span>9</span></div>
+          <div class="r"><span>1 FADH₂ × 2 ATP</span><span>2</span></div>
+          <div class="r"><span>1 GTP (substrate level)</span><span>1</span></div>
+          <div class="r tot"><span>Per acetyl-CoA</span><span>12 ATP</span></div>
+          <small>Two turns per glucose (2 acetyl-CoA). Newer P:O values give 10 per turn.</small></div>
+        <div id="fsbar"><div id="prog"></div><div class="fr"><button id="fprev">← Back</button><button id="fplay">Pause</button><button id="fnext">Next →</button><button id="fvoice" class="vbtn"></button><span class="t" id="ftitle"></span></div></div>
+        <button id="fsb" title="Full screen" aria-label="Full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path id="fsp" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+      <div class="ctrl">
+        <button class="btn" id="prev">← Back</button>
+        <button class="btn on" id="play">Pause</button>
+        <button class="btn" id="next">Next →</button>
+        <button class="btn" id="restart">Restart</button>
+        <button class="btn vbtn" id="voice"></button>
+        <div class="seg" id="spd"><button data-s="0.6">Slow</button><button data-s="1" class="on">Normal</button><button data-s="1.6">Fast</button></div>
+        <span class="sp" id="pos"></span>
+      </div>
+    </div>
+    <div class="right">
+      <div class="card" id="tourCard"><h3>Steps</h3><div class="steps" id="steps"></div></div>
+      <div class="card hidden" id="poisonCard"><h3>Pick a regulator or inhibitor</h3><div class="poisons" id="poisons"></div><div id="pinfo"></div><table id="ptbl" style="margin-top:8px"></table></div>
+      <div class="card" style="margin-top:14px"><h3>Remember the order</h3>
+        <div style="font-size:13px"><b>C</b>itrate · <b>I</b>socitrate · α-<b>K</b>etoglutarate · <b>S</b>uccinyl-CoA · <b>S</b>uccinate · <b>F</b>umarate · <b>M</b>alate · <b>O</b>xaloacetate</div>
+        <p class="mn">"Citrate Is Krebs' Starting Substrate For Making Oxaloacetate." Carbons: 2 in (acetyl-CoA) + 4 (oxaloacetate) = 6, then 6 → 5 → 4 as two CO₂ leave at isocitrate DH and α-KG DH.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+const $ = id=>document.getElementById(id);
+const st = $("stage"), R = new THREE.WebGLRenderer({antialias:true, alpha:true});
+R.setPixelRatio(Math.min(2, devicePixelRatio||1)); st.insertBefore(R.domElement, st.firstChild);
+const S3 = new THREE.Scene(); S3.fog = new THREE.Fog(0x2c5669, 30, 72);
+const C = new THREE.PerspectiveCamera(38, 1, .1, 300); C.position.set(0, -3, 34);
+const O = new THREE.OrbitControls(C, R.domElement); O.enableDamping = true; O.minDistance = 4; O.maxDistance = 70;
+let userCam = false; O.addEventListener("start", ()=>{ userCam = true; });
+S3.add(new THREE.HemisphereLight(0xe4f0ff, 0x24404e, .8));
+const key = new THREE.DirectionalLight(0xffffff, .95); key.position.set(-8, 12, 18); S3.add(key);
+const fill = new THREE.DirectionalLight(0xbfe3ff, .35); fill.position.set(14, -6, 10); S3.add(fill);
+const back = new THREE.DirectionalLight(0xffffff, .45); back.position.set(0, 4, -18); S3.add(back);
+const PICK = [];
+// ================= noise for the protein surfaces =================
+const PERM = (()=>{ const p = []; for (let i=0;i<256;i++) p[i] = i; let s = 1337; for (let i=255;i>0;i--){ s = (s*16807) % 2147483647; const j = s % (i+1); [p[i], p[j]] = [p[j], p[i]]; } return p.concat(p); })();
+const fade = t=>t*t*t*(t*(t*6-15)+10), lerp = (a,b,t)=>a+(b-a)*t;
+function grad(h,x,y,z){ h &= 15; const u = h<8 ? x : y, v = h<4 ? y : (h===12||h===14 ? x : z); return ((h&1) ? -u : u) + ((h&2) ? -v : v); }
+function noise(x,y,z){ const X = Math.floor(x)&255, Y = Math.floor(y)&255, Z = Math.floor(z)&255; x -= Math.floor(x); y -= Math.floor(y); z -= Math.floor(z);
+  const u = fade(x), v = fade(y), w = fade(z), A = PERM[X]+Y, AA = PERM[A]+Z, AB = PERM[A+1]+Z, B = PERM[X+1]+Y, BA = PERM[B]+Z, BB = PERM[B+1]+Z;
+  return lerp(lerp(lerp(grad(PERM[AA],x,y,z), grad(PERM[BA],x-1,y,z), u), lerp(grad(PERM[AB],x,y-1,z), grad(PERM[BB],x-1,y-1,z), u), v),
+              lerp(lerp(grad(PERM[AA+1],x,y,z-1), grad(PERM[BA+1],x-1,y,z-1), u), lerp(grad(PERM[AB+1],x,y-1,z-1), grad(PERM[BB+1],x-1,y-1,z-1), u), v), w); }
+// lumpy "molecular surface" blob: an ellipsoid pushed in and out by layered noise
+function blobGeo(rx, ry, rz, seed){
+  const ws = Math.round(Math.min(120, 44 + Math.max(rx,ry,rz)*28)), g = new THREE.SphereGeometry(1, ws, Math.round(ws*.72)), p = g.attributes.position, v = new THREE.Vector3(), o = seed*13.37;
+  const amp = .5*Math.min(1, Math.min(rx,ry,rz)/1.1);
+  for (let i=0;i<p.count;i++){ v.fromBufferAttribute(p, i); const x = v.x*rx, y = v.y*ry, z = v.z*rz;
+    const d = .5*noise(x*.85+o, y*.85, z*.85) + .34*noise(x*2.2, y*2.2+o, z*2.2) + .26*Math.abs(noise(x*5+o, y*5, z*5+o)) - .06;
+    p.setXYZ(i, x + v.x*d*amp, y + v.y*d*amp, z + v.z*d*amp); }
+  g.computeVertexNormals(); return g; }
+// standard material plus a soft rim glow (the edge light of molecular renders)
+function rimMat(col, o){ const m = new THREE.MeshStandardMaterial(Object.assign({color:col, roughness:.6, metalness:0}, o||{}));
+  m.userData.rim = {value:new THREE.Color(col).lerp(new THREE.Color(0xffffff), .5)};
+  m.onBeforeCompile = sh=>{ sh.uniforms.rimC = m.userData.rim; sh.fragmentShader = "uniform vec3 rimC;\n" + sh.fragmentShader.replace("#include <emissivemap_fragment>",
+    "#include <emissivemap_fragment>\n float rimF = 1.0 - clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0); totalEmissiveRadiance += rimC * pow(rimF, 2.3) * 0.6;"); };
+  return m; }
+
+// ================= text sprites =================
+function canvasSprite(w, h, draw, sx, sy, depth, big){ const c = document.createElement("canvas"); c.width = w; c.height = h; draw(c.getContext("2d"), w, h);
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c), transparent:true, depthTest:!!depth, depthWrite:false})); s.scale.set(sx, sy, 1); s.renderOrder = depth ? 3 : 20; if (big) BIGL.push([s, sx, sy]); return s; }
+const BIGL = [];
+function bigLabel(txt, col, h){ const f = "800 84px Inter,Arial", m = document.createElement("canvas").getContext("2d"); m.font = f; const W = Math.ceil(m.measureText(txt).width) + 60;
+  return canvasSprite(W, 120, (x,w)=>{ x.font = f; x.textAlign = "center"; x.textBaseline = "middle"; x.lineJoin = "round"; x.lineWidth = 12; x.strokeStyle = "rgba(10,10,20,.85)"; x.strokeText(txt, w/2, 62); x.fillStyle = col; x.fillText(txt, w/2, 62); }, (h||.9)*W/120, h||.9, false, true); }
+function chip(txt, col, h){ const f = "700 56px Inter,Arial", m = document.createElement("canvas").getContext("2d"); m.font = f; const W = Math.ceil(m.measureText(txt).width) + 48;
+  return canvasSprite(W, 84, (x,w)=>{ x.fillStyle = "rgba(8,8,14,.7)"; x.beginPath(); if (x.roundRect) x.roundRect(2, 2, w-4, 80, 30); else x.rect(2, 2, w-4, 80); x.fill(); x.font = f; x.textAlign = "center"; x.textBaseline = "middle"; x.fillStyle = col||"#fff"; x.fillText(txt, w/2, 44); }, (h||.46)*W/84, h||.46); }
+function ballTex(c1, c2, main, sup, tc){ const c = document.createElement("canvas"); c.width = c.height = 128; const x = c.getContext("2d");
+  const g = x.createRadialGradient(46, 40, 4, 64, 64, 60); g.addColorStop(0, "#ffffff"); g.addColorStop(.28, c1); g.addColorStop(1, c2); x.fillStyle = g; x.beginPath(); x.arc(64, 64, 58, 0, 7); x.fill();
+  x.fillStyle = tc; x.textAlign = "center"; x.textBaseline = "middle"; x.font = "700 56px Inter,Arial"; x.fillText(main, 56, 70); x.font = "700 34px Inter,Arial"; x.fillText(sup, 88, 44); return new THREE.CanvasTexture(c); }
+function glowTex(r, g, b){ const c = document.createElement("canvas"); c.width = c.height = 64; const x = c.getContext("2d"), gr = x.createRadialGradient(32,32,0,32,32,32);
+  gr.addColorStop(0, `rgba(${r},${g},${b},1)`); gr.addColorStop(.35, `rgba(${r},${g},${b},.45)`); gr.addColorStop(1, `rgba(${r},${g},${b},0)`); x.fillStyle = gr; x.fillRect(0,0,64,64); return new THREE.CanvasTexture(c); }
+const TEX = {h:ballTex("#ffe53b", "#9a7800", "H", "+", "#5e4800"), e:ballTex("#d7ecff", "#4a73b4", "e", "−", "#1d3766"), glowB:glowTex(140,200,255), glowY:glowTex(255,225,80), glowO:glowTex(255,140,60)};
+
+TEX.glowG = glowTex(120,255,170);
+
+// ================= backdrop: blueprint grid =================
+(function(){ const g = [], g2 = []; for (let x=-60; x<=60; x+=4.2) { g.push(x,-45,-8, x,45,-8); } for (let y=-45; y<=45; y+=4.2) { g.push(-60,y,-8, 60,y,-8); }
+  for (let x=-60+2.1; x<=60; x+=8.4) { g2.push(x,-45,-8.1, x,45,-8.1); }
+  const mk = (a, c, o)=>{ const geo = new THREE.BufferGeometry(); geo.setAttribute("position", new THREE.Float32BufferAttribute(a, 3)); const l = new THREE.LineSegments(geo, new THREE.LineBasicMaterial({color:c, transparent:true, opacity:o})); S3.add(l); };
+  mk(g, 0xd65bd4, .5); mk(g2, 0x1d4c80, .5); })();
+const DUST = (()=>{ const n = 380, g = new THREE.BufferGeometry(), a = new Float32Array(n*3); for (let i=0;i<n;i++){ a[i*3] = (Math.random()-.5)*44; a[i*3+1] = (Math.random()-.5)*32; a[i*3+2] = -6 + Math.random()*10; }
+  g.setAttribute("position", new THREE.BufferAttribute(a, 3)); const p = new THREE.Points(g, new THREE.PointsMaterial({color:0xcfe9ff, size:.08, transparent:true, opacity:.55})); S3.add(p); return p; })();
+
+// ================= the cycle track =================
+const RING = 8.6, ZP = 1.9, D2R = Math.PI/180;
+const V = (x,y,z)=>new THREE.Vector3(x, y, z===undefined ? ZP : z);
+const ang = a=>new THREE.Vector3(Math.cos(a*D2R), Math.sin(a*D2R), 0);
+function arcPts(a0, a1, r, z, n){ const out = []; n = n || 10; for (let i=0;i<=n;i++){ const a = a0 + (a1 - a0)*i/n; out.push(ang(a).multiplyScalar(r).setZ(z)); } return out; }
+{ const curve = new THREE.CatmullRomCurve3(arcPts(0, 360, RING, 0, 72), true); const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 360, .26, 14, true), new THREE.MeshStandardMaterial({color:0xf2a83a, emissive:0xc86a10, emissiveIntensity:.35, roughness:.45}));
+  S3.add(tube);
+  for (let i=0;i<8;i++){ const a = 90 - 45*i - 22.5, p = ang(a).multiplyScalar(RING), cone = new THREE.Mesh(new THREE.ConeGeometry(.42, .9, 18), tube.material); cone.position.copy(p);
+    const t = new THREE.Vector3(Math.sin(a*D2R), -Math.cos(a*D2R), 0); cone.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0), t); S3.add(cone); } }
+
+// ================= enzymes =================
+const RX = [
+ {k:"cs",  n:"Citrate synthase", inM:"oaa", outM:"cit", side:[["acoa",1,-1],["coa",0,1]], chip:"Oxaloacetate + Acetyl-CoA → Citrate", sub:"+ CoA-SH · condensation",
+  blobs:[[-.75,0,0,1.15,1.3,1.1],[.75,.1,0,1.15,1.25,1.1],[0,.9,-.2,.8,.6,.8]]},
+ {k:"aco", n:"Aconitase", inM:"cit", outM:"iso", side:[["tag:via cis-aconitate",2]], chip:"Citrate → Isocitrate", sub:"isomerization · Fe-S cluster",
+  blobs:[[0,0,0,1.55,1.4,1.3],[.95,-.7,.2,.9,.8,.9],[-.8,.8,-.1,.8,.7,.8]]},
+ {k:"idh", n:"Isocitrate dehydrogenase", inM:"iso", outM:"akg", side:[["nad",1,-1],["nadh",0,1],["co2",0,-1]], chip:"Isocitrate → α-Ketoglutarate", sub:"+ NADH + CO₂ · rate-limiting step",
+  blobs:[[-.65,0,0,1,1.2,1],[.65,0,0,1,1.2,1],[0,-.95,0,.8,.6,.8]]},
+ {k:"akg", n:"α-Ketoglutarate dehydrogenase complex", inM:"akg", outM:"scoa", side:[["nad",1,-1],["coa",1,1],["nadh",0,1],["co2",0,-1]], chip:"α-Ketoglutarate → Succinyl-CoA", sub:"+ NADH + CO₂ · B1, B2, B3, B5, lipoic acid",
+  blobs:[[0,0,0,1.35,1.35,1.25],...[0,1,2,3,4,5].map(i=>[Math.cos(i*1.047)*1.55, Math.sin(i*1.047)*1.55, (i%2)*.4-.2, .72,.72,.72])]},
+ {k:"scs", n:"Succinyl-CoA synthetase (succinate thiokinase)", inM:"scoa", outM:"succ", side:[["gdp",1,-1],["gtp",0,1],["coa",0,-1]], chip:"Succinyl-CoA → Succinate", sub:"+ GTP · substrate-level phosphorylation",
+  blobs:[[0,0,0,1.25,1.1,1.1],[.85,.65,0,.8,.8,.8],[-.7,-.6,.1,.75,.7,.75]]},
+ {k:"sdh", n:"Succinate dehydrogenase (Complex II)", inM:"succ", outM:"fum", side:[["tag:FAD → FADH₂",2],["fadh2",0,1]], chip:"Succinate → Fumarate", sub:"+ FADH₂ · also Complex II of the ETC",
+  blobs:[[0,.35,0,1.1,1,1],[0,-.85,0,.9,.8,.9],[.7,.2,.2,.6,.6,.6]]},
+ {k:"fum", n:"Fumarase", inM:"fum", outM:"mal", side:[["h2o",1,-1]], chip:"Fumarate → Malate", sub:"+ H₂O · hydration",
+  blobs:[[-.6,.6,0,.85,.85,.85],[.6,.6,0,.85,.85,.85],[-.6,-.6,0,.85,.85,.85],[.6,-.6,0,.85,.85,.85]]},
+ {k:"mdh", n:"Malate dehydrogenase", inM:"mal", outM:"oaa", side:[["nad",1,-1],["nadh",0,1]], chip:"Malate → Oxaloacetate", sub:"+ NADH · regenerates oxaloacetate",
+  blobs:[[-.6,0,0,1,1.15,1],[.6,0,0,1,1.15,1]]}
+];
+const BLUE = [0xaac6ea, 0xb4c8e8, 0xa6c2e6, 0xb2c4ea, 0xa9c9e4, 0xb0c3e8, 0xa8c6ea, 0xaec4e4];
+const ENZ = [];
+RX.forEach((r, i)=>{ r.a = 90 - 45*i; r.E = ang(r.a).multiplyScalar(RING); r.rad = ang(r.a); r.tan = new THREE.Vector3(Math.sin(r.a*D2R), -Math.cos(r.a*D2R), 0);
+  r.S = r.E.clone().add(new THREE.Vector3(0, 0, 2.05)); r.i = i;
+  const g = new THREE.Group(), mat = rimMat(BLUE[i]); g.position.copy(r.E); g.rotation.z = r.a*D2R;
+  r.blobs.forEach(([x,y,z,rx,ry,rz], j)=>{ const m = new THREE.Mesh(blobGeo(rx, ry, rz, i*9 + j + 3), mat); m.position.set(x, y, z); m.userData.n = r.n; PICK.push(m); g.add(m); });
+  S3.add(g); r.g = g; r.mat = mat;
+  // label with a leader line, outside the ring
+  const lp = r.E.clone().add(r.rad.clone().multiplyScalar(r.k==="akg" ? 5.2 : 4.6)).setZ(1); const short = r.n.replace(" (succinate thiokinase)", "").replace(" (Complex II)", "").replace(" complex", "");
+  const l = bigLabel(short, "#e8eef6", .62); l.position.copy(lp); S3.add(l); r.lbl = l;
+  const ln = new THREE.Line(new THREE.BufferGeometry().setFromPoints([lp.clone().add(r.rad.clone().multiplyScalar(-.55)), r.E.clone().add(r.rad.clone().multiplyScalar(1.8)).setZ(1)]), new THREE.LineBasicMaterial({color:0xe8eef6, transparent:true, opacity:.55}));
+  S3.add(ln); ENZ.push(r); });
+// SDH sits in the inner membrane: a small bilayer patch under it
+{ const r = RX[5], patch = new THREE.Group(), d = new THREE.Object3D(), heads = new THREE.InstancedMesh(new THREE.SphereGeometry(.2, 8, 6), new THREE.MeshStandardMaterial({roughness:.4}), 2*13*7), col = new THREE.Color(); let i = 0;
+  const PAL = [0x3d6fe0, 0xdfe7f2, 0x3cc06e, 0xa143d6];
+  for (let x=-3; x<=3.01; x+=.5) for (let z=-1.5; z<=1.51; z+=.5) for (const y of [-.75, .75]) { d.position.set(x, y, z); d.updateMatrix(); heads.setMatrixAt(i, d.matrix); heads.setColorAt(i, col.setHex(PAL[(i*7)%4])); i++; }
+  const core = new THREE.Mesh(new THREE.BoxGeometry(6.4, 1.3, 3.4), new THREE.MeshStandardMaterial({color:0x2c55d0, transparent:true, opacity:.45})); patch.add(heads, core);
+  patch.position.copy(r.E.clone().add(r.rad.clone().multiplyScalar(2.05))); patch.rotation.z = r.a*D2R + Math.PI/2; patch.position.z = -.2; S3.add(patch);
+  const ml = chip("inner membrane", "#9fbaff", .42); ml.position.copy(patch.position).add(r.tan.clone().multiplyScalar(-3.2)).setZ(1.4); S3.add(ml); }
+// intermediates around the inside of the ring
+const MET = {oaa:["Oxaloacetate","4C"], cit:["Citrate","6C"], iso:["Isocitrate","6C"], akg:["α-Ketoglutarate","5C"], scoa:["Succinyl-CoA","4C"], succ:["Succinate","4C"], fum:["Fumarate","4C"], mal:["Malate","4C"]};
+const METL = []; RX.forEach(r=>{ const a = r.a - 22.5, p = ang(a).multiplyScalar(RING - 2.3).setZ(.6), m = MET[r.outM]; const s = chip(m[0] + " · " + m[1], "#ffe9b8", .44); s.position.copy(p); S3.add(s); METL.push(s); });
+{ const s = chip("Mitochondrial matrix", "#cfe6f2", .5); s.position.set(0, 0, .3); S3.add(s); }
+// ================= small molecules (ball and stick) =================
+const CPK = {C:0x50555e, O:0xe0453a, N:0x4a78f0, H:0xf2f2f2, P:0xf39c35};
+const ASPH = new THREE.SphereGeometry(1, 16, 12), AMAT = {}; for (const k in CPK) AMAT[k] = new THREE.MeshStandardMaterial({color:CPK[k], roughness:.35, metalness:.05});
+const BMAT = new THREE.MeshStandardMaterial({color:0xbfc4cc, roughness:.5}), BGEO = new THREE.CylinderGeometry(.045, .045, 1, 6);
+function ring(cx, cy, n, r, el, out, rot){ const s = out.length; for (let i=0;i<n;i++){ const a = (rot||0) + i/n*Math.PI*2; out.push([(el && el[i])||"C", cx + Math.cos(a)*r, cy + Math.sin(a)*r, 0]); } const b = []; for (let i=0;i<n;i++) b.push([s+i, s+(i+1)%n]); return b; }
+const chain = (atoms, bonds, pts)=>{ const s = atoms.length; pts.forEach(p=>atoms.push(p)); for (let i=0;i<pts.length-1;i++) bonds.push([s+i, s+i+1]); return s; };
+function molecule(spec, label, lc, sc){ const g = new THREE.Group(), atoms = [], bonds = []; spec(atoms, bonds);
+  const inner = new THREE.Group(); inner.scale.setScalar((sc||.32)*1.45); g.add(inner);
+  atoms.forEach(([e,x,y,z])=>{ const m = new THREE.Mesh(ASPH, AMAT[e]); m.position.set(x, y, z); m.scale.setScalar(e==="H" ? .28 : e==="P" ? .5 : .42); inner.add(m); });
+  bonds.forEach(([a,b])=>{ const A = new THREE.Vector3(...atoms[a].slice(1)), B = new THREE.Vector3(...atoms[b].slice(1)), m = new THREE.Mesh(BGEO, BMAT);
+    m.position.copy(A).add(B).multiplyScalar(.5); m.scale.set(1, A.distanceTo(B), 1); m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0), B.clone().sub(A).normalize()); inner.add(m); });
+  if (label) { const s = chip(label, lc, .48); s.position.y = 1.15; g.add(s); } return g; }
+const SPEC = {
+  nadh:(a,b)=>{ b.push(...ring(-2.4,0,6,.9,["N","C","C","C","C","C"],a)); const s = chain(a,b,[["C",-1.2,.6,0],["O",-.4,.2,.3],["P",.3,.6,0],["O",.3,1.5,.2],["P",1.2,.1,0],["O",1.2,-.9,.2],["C",2,.6,0]]); b.push([1, s]);
+    const r = a.length; b.push(...ring(3.1,.3,6,.85,["C","N","C","N","C","C"],a)); b.push([s+6, r]); },
+  succ:(a,b)=>{ chain(a,b,[["O",-1.9,.7,0],["C",-1.3,0,0],["C",-.4,.5,0],["C",.5,0,0],["C",1.4,.5,0],["O",2,1.2,0]]); a.push(["O",-1.6,-.9,0],["O",1.8,-.3,0]); b.push([1,6],[4,7]); },
+  o2:(a,b)=>{ a.push(["O",-.55,0,0],["O",.55,0,0]); b.push([0,1]); },
+  h2o:(a,b)=>{ a.push(["O",0,0,0],["H",-.75,-.55,0],["H",.75,-.55,0]); b.push([0,1],[0,2]); },
+  adp:(a,b)=>{ b.push(...ring(-2.2,0,6,.85,["C","N","C","N","C","C"],a)); const s = chain(a,b,[["C",-.9,.4,0],["O",0,0,0],["P",.9,.4,0],["O",1.4,1.2,0],["P",1.9,-.2,0],["O",2.4,.7,0]]); b.push([0,s]);
+    a.push(["P",3.4,-1,0],["O",3.4,-.1,0],["O",4.2,-1.3,0]); b.push([a.length-3,a.length-2],[a.length-3,a.length-1]); },
+  atp:(a,b)=>{ b.push(...ring(-2.2,0,6,.85,["C","N","C","N","C","C"],a)); const s = chain(a,b,[["C",-.9,.4,0],["O",0,0,0],["P",.9,.4,0],["O",1.4,1.2,0],["P",1.9,-.2,0],["O",2.4,.7,0],["P",3,-.2,0],["O",3.5,.7,0]]); b.push([0,s]); },
+  q:(a,b)=>{ b.push(...ring(0,0,6,.85,null,a,Math.PI/2)); a.push(["O",0,1.7,0],["O",0,-1.7,0]); b.push([0,6],[3,7]); const s = chain(a,b,[["C",1.6,-.5,0],["C",2.4,0,.2],["C",3.2,-.5,0],["C",4,0,-.2],["C",4.8,-.5,0]]); b.push([5, s]); }
+};
+
+
+CPK.S = 0xf5d33b; AMAT.S = new THREE.MeshStandardMaterial({color:0xf5d33b, roughness:.35});
+// TCA intermediates: carbon backbones with carboxylates, so the carbon count is visible
+function acid(nC, opts){ return (a, b)=>{ const s = chain(a, b, Array.from({length:nC}, (_, i)=>["C", (i - (nC-1)/2)*1.05, (i%2)*.62, 0]));
+  const end = (ci, dx)=>{ const c = a[s+ci]; a.push(["O", c[1] + dx*.75, c[2] + .7, 0], ["O", c[1] + dx*.75, c[2] - .65, 0]); b.push([s+ci, a.length-2], [s+ci, a.length-1]); };
+  if (!opts.noEndL) end(0, -1); end(nC-1, 1);
+  (opts.oh||[]).forEach(ci=>{ const c = a[s+ci]; a.push(["O", c[1], c[2] + (ci%2 ? .95 : -.95), .2]); b.push([s+ci, a.length-1]); });
+  (opts.branch||[]).forEach(ci=>{ const c = a[s+ci]; a.push(["C", c[1], c[2] - 1.05, 0]); const k = a.length - 1; b.push([s+ci, k]); a.push(["O", c[1] - .65, c[2] - 1.7, 0], ["O", c[1] + .65, c[2] - 1.7, 0]); b.push([k, a.length-2], [k, a.length-1]); });
+  if (opts.coa) { const c = a[s]; const t = chain(a, b, [["S", c[1] - 1.1, c[2] - .2, 0], ["C", c[1] - 2, c[2] + .3, 0], ["N", c[1] - 2.9, c[2] - .1, 0], ["C", c[1] - 3.8, c[2] + .4, 0], ["P", c[1] - 4.7, c[2], 0], ["O", c[1] - 5.3, c[2] + .7, 0], ["P", c[1] - 5.9, c[2] - .1, 0]]);
+    b.push([s, t]); const rr = a.length; b.push(...ring(c[1] - 7.1, c[2] + .2, 6, .8, ["C","N","C","N","C","C"], a)); b.push([t + 6, rr]); } }; }
+const MSPEC = {
+  oaa:acid(4, {oh:[1]}), cit:acid(5, {oh:[2], branch:[2], noEndL:false}), iso:acid(5, {oh:[3], branch:[2]}), akg:acid(5, {oh:[1]}),
+  scoa:acid(4, {coa:1, noEndL:true}), succ:acid(4, {}), fum:acid(4, {}), mal:acid(4, {oh:[1]}),
+  acoa:acid(2, {coa:1, noEndL:true}), coa:acid(1, {coa:1, noEndL:true})
+};
+MSPEC.co2 = (a, b)=>{ a.push(["O",-1.1,0,0],["C",0,0,0],["O",1.1,0,0]); b.push([0,1],[1,2]); };
+
+// ================= actors =================
+function spriteActor(tex, size, glow){ const g = new THREE.Group(); const s = new THREE.Sprite(new THREE.SpriteMaterial({map:tex, transparent:true, depthTest:false, depthWrite:false})); s.scale.set(size, size, 1); s.renderOrder = 15; g.add(s);
+  if (glow) { const h = new THREE.Sprite(new THREE.SpriteMaterial({map:glow, transparent:true, depthTest:false, depthWrite:false, blending:THREE.AdditiveBlending, opacity:.8})); h.scale.set(size*2.4, size*2.4, 1); h.renderOrder = 14; g.add(h); }
+  g.userData.sp = g.children.slice(); return g; }
+function glowing(m, tex, s){ const h = new THREE.Sprite(new THREE.SpriteMaterial({map:tex, transparent:true, depthWrite:false, blending:THREE.AdditiveBlending, opacity:.75})); h.scale.set(s, s, 1); m.add(h); return m; }
+const MAKE = {
+  nad:()=>molecule(SPEC.nadh, "NAD⁺", "#c8d6e5", .26), nadh:()=>glowing(molecule(SPEC.nadh, "NADH", "#ffe08a", .26), TEX.glowY, 2.6),
+  fadh2:()=>glowing(molecule(SPEC.nadh, "FADH₂", "#b9f6ca", .26), TEX.glowG, 2.6),
+  gdp:()=>molecule(SPEC.adp, "GDP + Pᵢ", "#e6e6e6", .24), gtp:()=>glowing(molecule(SPEC.atp, "GTP", "#ffd166", .24), TEX.glowY, 2.2),
+  co2:()=>molecule(MSPEC.co2, "CO₂", "#d9f1ff", .3), h2o:()=>molecule(SPEC.h2o, "H₂O", "#a0e7ff", .3),
+  acoa:()=>molecule(MSPEC.acoa, "Acetyl-CoA · 2C", "#ffd28a", .24), coa:()=>molecule(MSPEC.coa, "CoA-SH", "#e0e0e0", .22),
+  pyr:()=>molecule(acid(3, {oh:[1]}), "Pyruvate", "#ffd28a", .3),
+  flash:()=>{ const s = spriteActor(TEX.glowY, 2); s.userData.flash = 1; return s; }
+};
+for (const k in MET) MAKE[k] = ()=>molecule(MSPEC[k], MET[k][0] + " · " + MET[k][1], "#ffe9b8", .2);
+const POOL = {};
+function actor(k, i){ const P = POOL[k] || (POOL[k] = []); if (!P[i]) { let a; if (k.startsWith("tag:")) { a = new THREE.Group(); a.add(chip(k.slice(4), "#ffe08a", .5)); } else a = MAKE[k](); a.visible = false; S3.add(a); P[i] = a; } return P[i]; }
+
+// ================= choreography =================
+function T(k, t0, t1, pts, o){ return Object.assign({k, t0, t1, p:pts && pts.map(a=>a.isVector3 ? a : V(...a))}, o||{}); }
+function along(pts, u){ if (pts.length===1) return pts[0].clone(); let L = 0; const seg = []; for (let i=1;i<pts.length;i++){ const d = pts[i].distanceTo(pts[i-1]); seg.push(d); L += d; }
+  let s = u*L; for (let i=0;i<seg.length;i++){ if (s <= seg[i]) return pts[i].clone().lerp(pts[i+1], seg[i] ? s/seg[i] : 0); s -= seg[i]; } return pts[pts.length-1].clone(); }
+const ease = u=>u<.5 ? 2*u*u : 1 - Math.pow(-2*u + 2, 2)/2;
+// one reaction on enzyme i during [t0, t0 + D]
+function rx(i, t0, D){ const r = RX[i], at = u=>t0 + u*D, L = [], ex = {rx:i};
+  L.push(T(r.inM, at(0), at(.36), arcPts(r.a + 22.5, r.a + 7, RING, ZP, 6).concat([r.S]), {nf:1}));
+  L.push(T(r.inM, at(.36), at(.5), [r.S], {fo:1}));
+  L.push(T("flash", at(.44), at(.58), [r.S.clone().setZ(2.6)]));
+  L.push(T(r.outM, at(.5), at(.64), [r.S], {fi:1}));
+  L.push(T(r.outM, at(.64), at(1), [r.S].concat(arcPts(r.a - 7, r.a - 22.5, RING, ZP, 6)), {nf:1}));
+  r.side.forEach(([k, dir, s])=>{
+    if (dir===2) L.push(T(k, at(.36), at(.86), [r.E.clone().add(r.rad.clone().multiplyScalar(2.7)).setZ(2.9)]));
+    else if (dir===1) L.push(T(k, at(.08), at(.44), [r.E.clone().add(r.rad.clone().multiplyScalar(5.6)).add(r.tan.clone().multiplyScalar(s*1.9)).setZ(2.6), r.S.clone().add(r.tan.clone().multiplyScalar(s*.6))]));
+    else L.push(T(k, at(.56), at(.98), [r.S.clone().add(r.tan.clone().multiplyScalar(s*.6)), r.E.clone().add(r.rad.clone().multiplyScalar(k==="fadh2" ? 4.2 : 6)).add(r.tan.clone().multiplyScalar(s*2.1)).setZ(k==="co2" ? 4.6 : 2.8)])); });
+  return L.map(t=>Object.assign(t, ex)); }
+const PROD = {idh:["NADH","CO₂"], akg:["NADH","CO₂"], scs:["GTP"], sdh:["FADH₂"], mdh:["NADH"]};
+const OVD = 3.4, OVP = OVD*8;
+const OVERVIEW = ()=>RX.map((r, i)=>rx(i, i*OVD, OVD)).flat();
+
+// ================= steps =================
+const STEPS = [
+ {t:"The big picture", per:OVP, g:OVERVIEW, cam:[[0,-3.6,29],[0,.2,0]], tally:1,
+  say:"This is the TCA cycle, also called the citric acid or Krebs cycle. It runs in the mitochondrial matrix. Acetyl-CoA, from pyruvate, fatty acids and ketogenic amino acids, brings in two carbons. Eight enzymes pass the carbons around the circle. Each turn releases two CO₂, and saves the energy as three NADH, one FADH₂ and one GTP. Oxaloacetate comes back at the end, ready for the next turn.",
+  x:"Runs in the mitochondrial matrix (red blood cells have no mitochondria, so no TCA). Acetyl-CoA (2C) comes from pyruvate dehydrogenase, β-oxidation and ketogenic amino acids. Per turn: 2 CO₂, 3 NADH, 1 FADH₂, 1 GTP; oxaloacetate is regenerated."},
+ {t:"Citrate synthase", rxi:0,
+  say:"Step one. Citrate synthase joins acetyl-CoA, with two carbons, to oxaloacetate, with four carbons, making citrate, with six. Coenzyme A is released. This is the first committed step, and it is slowed by ATP, NADH, succinyl-CoA and citrate itself.",
+  x:"Acetyl-CoA (2C) + oxaloacetate (4C) → citrate (6C) + CoA-SH. Irreversible condensation. Inhibited by ATP, NADH, succinyl-CoA and citrate."},
+ {t:"Aconitase", rxi:1,
+  say:"Step two. Aconitase rearranges citrate into its isomer, isocitrate, passing through cis-aconitate. It uses an iron sulfur cluster. Fluoroacetate, a rat poison, is turned into fluorocitrate, which blocks aconitase.",
+  x:"Citrate ⇌ isocitrate via cis-aconitate (isomerization; Fe-S enzyme). Fluoroacetate → fluorocitrate inhibits aconitase, so citrate builds up."},
+ {t:"Isocitrate dehydrogenase", rxi:2,
+  say:"Step three is the rate limiting step. Isocitrate dehydrogenase oxidizes isocitrate to alpha ketoglutarate. The first CO₂ leaves, and the first NADH is made. ADP and calcium speed it up. ATP and NADH slow it down.",
+  x:"Isocitrate → α-ketoglutarate (5C) + CO₂ + NADH. Rate-limiting enzyme of the TCA cycle. Activated by ADP and Ca²⁺; inhibited by ATP and NADH."},
+ {t:"α-Ketoglutarate dehydrogenase", rxi:3,
+  say:"Step four. The alpha ketoglutarate dehydrogenase complex works just like pyruvate dehydrogenase. The second CO₂ leaves, a second NADH is made, and coenzyme A is attached, giving succinyl-CoA. It needs the same five cofactors: thiamine, riboflavin, niacin, pantothenate and lipoic acid. Arsenite blocks the lipoic acid.",
+  x:"α-KG → succinyl-CoA (4C) + CO₂ + NADH. Same cofactors as PDH: B1 (TPP), B2 (FAD), B3 (NAD⁺), B5 (CoA), lipoic acid (\"Tender Loving Care For Nancy\"). Inhibited by succinyl-CoA, NADH and ATP; arsenite binds lipoic acid. Succinyl-CoA also feeds heme synthesis."},
+ {t:"Succinyl-CoA synthetase", rxi:4,
+  say:"Step five. Succinyl-CoA synthetase, also called succinate thiokinase, breaks the high energy thioester bond and uses it to make GTP from GDP. This is the only substrate level phosphorylation in the cycle. Succinate is left.",
+  x:"Succinyl-CoA + GDP + Pᵢ → succinate + GTP + CoA-SH. The only substrate-level phosphorylation in the TCA cycle."},
+ {t:"Succinate dehydrogenase", rxi:5,
+  say:"Step six. Succinate dehydrogenase oxidizes succinate to fumarate, and reduces FAD to FADH₂. It is the only TCA enzyme stuck in the inner membrane, because it is also Complex two of the electron transport chain. Malonate competitively blocks it.",
+  x:"Succinate → fumarate, FAD → FADH₂. Embedded in the inner mitochondrial membrane: it is Complex II of the ETC. Malonate is a competitive inhibitor."},
+ {t:"Fumarase", rxi:6,
+  say:"Step seven. Fumarase adds a water molecule across the double bond of fumarate, making malate.",
+  x:"Fumarate + H₂O → malate (hydration)."},
+ {t:"Malate dehydrogenase", rxi:7,
+  say:"Step eight. Malate dehydrogenase oxidizes malate back to oxaloacetate and makes the third NADH. Oxaloacetate is ready to grab another acetyl-CoA, and the circle starts again.",
+  x:"Malate → oxaloacetate + NADH. Regenerates oxaloacetate, which accepts the next acetyl-CoA."},
+ {t:"Energy per turn", per:OVP, g:OVERVIEW, cam:[[0,-4,33],[0,0,0]], tally:1, yield:1,
+  say:"So what does one turn give? Three NADH, at three ATP each, make nine. One FADH₂ makes two. And one GTP counts as one. That is twelve ATP per acetyl-CoA, using this lecture's numbers. One glucose makes two acetyl-CoA, so the cycle turns twice.",
+  x:"Per acetyl-CoA (lecture values 3 ATP/NADH, 2 ATP/FADH₂): 3 NADH = 9, 1 FADH₂ = 2, 1 GTP = 1 → 12 ATP. Two turns per glucose. Newer P:O values (2.5, 1.5) give 10."},
+ {t:"Amphibolic: building blocks in and out", per:OVP, g:()=>OVERVIEW().concat(AMPHI()), cam:[[0,-3,37],[0,0,0]], amphi:1,
+  say:"Finally, the cycle is amphibolic: it breaks things down and also supplies building blocks. Citrate leaves to make fatty acids. Alpha ketoglutarate makes glutamate. Succinyl-CoA makes heme. Oxaloacetate feeds gluconeogenesis. When intermediates are pulled out, pyruvate carboxylase, which needs biotin, refills oxaloacetate. That is anaplerosis.",
+  x:"Citrate → fatty acid and cholesterol synthesis (exported to the cytosol); α-KG → glutamate and other amino acids; succinyl-CoA → heme; oxaloacetate → gluconeogenesis and aspartate. Anaplerosis: pyruvate carboxylase (biotin; activated by acetyl-CoA) refills oxaloacetate."}
+];
+STEPS.forEach(s=>{ if (s.rxi!==undefined) { const r = RX[s.rxi]; s.per = 8; s.g = ()=>rx(s.rxi, 0, 8); s.rx = r; const d = r.rad, E = r.E; s.cam = [[E.x + d.x*2.6, E.y + d.y*2.6 - 1.4, 16.5], [E.x + d.x*.6, E.y + d.y*.6, 1]]; } });
+function AMPHI(){ const out = [], A = [["cit","Fatty acids, cholesterol"],["akg","Glutamate, amino acids"],["scoa","Heme"],["oaa","Glucose, aspartate"]];
+  A.forEach(([m, lab], j)=>{ const r = RX.find(x=>x.outM===m), a = r.a - 22.5, p0 = ang(a).multiplyScalar(RING).setZ(ZP), p1 = ang(a).multiplyScalar(RING + 4.2).setZ(2.6);
+    out.push(T(m, j*6, j*6 + 4, [p0, p1]), T("tag:→ " + lab, j*6 + 1.5, j*6 + 6.5, [p1.clone().add(ang(a).multiplyScalar(1.6)).setZ(3.2)])); });
+  const a = 112.5, q0 = ang(a + 22).multiplyScalar(RING + 5).setZ(2.6), q1 = ang(a).multiplyScalar(RING).setZ(ZP);
+  out.push(T("pyr", 14, 19, [q0, q1]), T("tag:Pyruvate carboxylase (biotin) refills OAA", 13.5, 21, [q0.clone().add(new THREE.Vector3(0, 1.3, .6))]));
+  return out; }
+
+// ================= regulation & inhibitors =================
+const PO = [
+ {id:"atp", n:"High ATP / NADH", eff:"slow", sites:["cs","idh","akg"], tempo:.35, x:"When the cell has plenty of energy, ATP and NADH slow citrate synthase, isocitrate dehydrogenase and alpha ketoglutarate dehydrogenase. The whole cycle slows down.", what:"Slows", pile:"Acetyl-CoA (→ ketone bodies in liver)"},
+ {id:"adp", n:"High ADP / Ca²⁺ (exercise)", eff:"fast", sites:["idh","akg"], tempo:1.9, x:"During exercise, ADP and calcium rise. They activate isocitrate dehydrogenase, the rate limiting step, and calcium also activates alpha ketoglutarate dehydrogenase. The cycle speeds up.", what:"Speeds up", pile:"–"},
+ {id:"sco", n:"Succinyl-CoA (product)", eff:"slow", sites:["akg","cs"], tempo:.5, x:"Succinyl-CoA feeds back to inhibit alpha ketoglutarate dehydrogenase and citrate synthase, so the cycle doesn't overproduce it.", what:"Slows", pile:"α-Ketoglutarate"},
+ {id:"flu", n:"Fluoroacetate", eff:"block", sites:["aco"], block:1, x:"Fluoroacetate, a rat poison, condenses with oxaloacetate to form fluorocitrate, which blocks aconitase. Citrate builds up and the cycle stops.", what:"Blocks aconitase", pile:"Citrate"},
+ {id:"ars", n:"Arsenite", eff:"block", sites:["akg"], block:3, x:"Arsenite binds lipoic acid, so alpha ketoglutarate dehydrogenase, and pyruvate dehydrogenase, stop working. Alpha ketoglutarate builds up. Think garlic breath, vomiting and rice water diarrhea.", what:"Blocks α-KG DH (and PDH)", pile:"α-Ketoglutarate"},
+ {id:"b1", n:"Thiamine (B1) deficiency", eff:"block", sites:["akg"], block:3, x:"Without thiamine pyrophosphate, alpha ketoglutarate dehydrogenase and pyruvate dehydrogenase fail. The brain runs short of ATP: Wernicke encephalopathy in alcoholics. Give thiamine before glucose.", what:"Blocks α-KG DH (and PDH)", pile:"α-Ketoglutarate, pyruvate"},
+ {id:"mal", n:"Malonate", eff:"block", sites:["sdh"], block:5, x:"Malonate looks like succinate and competitively blocks succinate dehydrogenase. Succinate builds up. Adding a lot more succinate can overcome it.", what:"Blocks succinate DH", pile:"Succinate"}
+];
+function poisonTracks(p){ const A = OVERVIEW(); if (!p) return A; if (!p.block) return A;
+  const r = RX[p.block], keep = A.filter(t=>t.rx < p.block);
+  const pile = [0,1,2,3].map(j=>T(r.inM, 0, OVP, null, {fn:(u, lt)=>ang(r.a + 9 + j*3.2).multiplyScalar(RING).setZ(ZP + .4 + Math.sin(lt*2 + j)*.25).add(new THREE.Vector3(0, 0, (j%2)*.6)), nf:1}));
+  return keep.concat(pile); }
+const MARK = []; function markAt(r, txt, col){ const s = MARK.find(m=>!m.visible) || (()=>{ const m = new THREE.Group(); S3.add(m); MARK.push(m); return m; })(); s.clear(); s.add(chip(txt, col, .9)); s.position.copy(r.E).add(new THREE.Vector3(0, 0, 3.4)).add(r.rad.clone().multiplyScalar(-.2)); s.visible = true; }
+const XM = canvasSprite(256, 256, (x)=>{ x.fillStyle = "rgba(220,30,40,.92)"; x.beginPath(); x.arc(128,128,112,0,7); x.fill(); x.strokeStyle = "#fff"; x.lineWidth = 26; x.lineCap = "round"; x.beginPath(); x.moveTo(78,78); x.lineTo(178,178); x.moveTo(178,78); x.lineTo(78,178); x.stroke(); }, 1.3, 1.3);
+XM.visible = false; S3.add(XM);
+
+// ================= state, camera, narration =================
+let mode = "tour", step = 0, poison = null, playing = true, speed = 1, tracks = [], PER = 8, tau = 0, stepClock = 0, focus = -1;
+const CT = {t:1, from:null, to:null}, BASE = {pos:new THREE.Vector3(), tgt:new THREE.Vector3()};
+function camTo(c){ const tg = V(...c[1]), off = V(...c[0]).sub(tg), k = Math.max(1, 1.4/(C.aspect||1)); off.multiplyScalar(k);
+  BASE.pos.copy(tg).add(off); BASE.tgt.copy(tg); CT.from = [C.position.clone(), O.target.clone()]; CT.to = [BASE.pos.clone(), tg.clone()]; CT.t = 0; userCam = false; }
+const sentences = t=>t.match(/[^.!?]+[.!?]+/g) || [t];
+const textDur = t=>Math.max(9, t.length*.066);
+let voiceOn = false; try { voiceOn = localStorage.getItem("jj-tca-voice")==="1"; } catch(e) {}
+const vAud = typeof Audio!=="undefined" ? new Audio() : null; let vOk = false;
+if (vAud) { vAud.preload = "auto"; vAud.onplaying = ()=>{ vOk = true; }; vAud.onerror = ()=>{ vOk = false; }; }
+function vStop(){ if (vAud) { vAud.pause(); vOk = false; } }
+function speak(file){ if (!vAud) return; vStop(); if (!voiceOn || !file) return; vAud.src = `audio/tca/${file}.mp3?v=1`; vAud.playbackRate = Math.max(.8, Math.min(1.3, Math.sqrt(speed))); if (playing) { const p = vAud.play(); if (p && p.catch) p.catch(()=>{}); } }
+function voiceUI(){ const ic = voiceOn ? '<svg viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>' : '<svg viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="m23 9-6 6M17 9l6 6"/></svg>';
+  ["voice","fvoice"].forEach(id=>{ const b = $(id); b.innerHTML = ic + (voiceOn ? "Voice on" : "Voice off"); b.classList.toggle("on", voiceOn); b.title = voiceOn ? "Turn off the narration" : "Narrate each step"; }); }
+function curText(){ return mode==="tour" ? STEPS[step].say : poison ? poison.x : "The cycle is running normally. Pick a regulator or an inhibitor on the right to see what it does."; }
+const curDur = ()=>textDur(curText());
+function setFocus(i){ focus = i; RX.forEach((r, j)=>{ r.mat.emissive.setHex(j===i ? 0x2a4a6a : 0x000000); r.mat.color.setHex(BLUE[j]); }); }
+function setRx(html){ $("rx").innerHTML = html; }
+function go(i){ mode = "tour"; step = (i + STEPS.length) % STEPS.length; const s = STEPS[step];
+  tracks = s.g(); PER = s.per; tau = 0; stepClock = 0; camTo(s.cam); setFocus(s.rxi===undefined ? -1 : s.rxi); METL.forEach(m=>m.visible = s.rxi===undefined);
+  setRx(s.rx ? `<b>${s.rx.chip}</b><small>${s.rx.sub}</small>` : ""); $("tally").classList.toggle("hidden", !s.tally); $("yield").classList.toggle("hidden", !s.yield);
+  XM.visible = false; MARK.forEach(m=>m.visible = false); renderSteps(); prog();
+  $("cap").textContent = (step+1) + ". " + s.t; $("ftitle").textContent = $("cap").textContent; $("pos").textContent = "Step " + (step+1) + " of " + STEPS.length; speak("s-" + (step+1)); }
+function applyPoison(){ const p = poison; tracks = poisonTracks(p); PER = OVP; METL.forEach(m=>m.visible = true); tau = 0; stepClock = 0; setFocus(-1); $("tally").classList.add("hidden"); $("yield").classList.add("hidden");
+  MARK.forEach(m=>m.visible = false); XM.visible = false;
+  if (p) { p.sites.forEach(k=>{ const r = RX.find(x=>x.k===k); if (p.eff==="block") { XM.visible = true; XM.position.copy(r.E).add(new THREE.Vector3(0,0,3.6)); r.mat.color.setHex(0xe07070); } else markAt(r, p.eff==="fast" ? "+" : "−", p.eff==="fast" ? "#7dff9a" : "#ff8f8f"); }); }
+  setRx(p ? `<b>${p.n}</b><small>${p.what}</small>` : "");
+  const r0 = p && p.block ? RX[p.block] : null;
+  camTo(r0 ? [[r0.E.x*1.15, r0.E.y*1.15 - 2, 20], [r0.E.x*.6, r0.E.y*.6, 0]] : [[0,-4,33],[0,0,0]]);
+  renderPoisons(); $("cap").textContent = p ? p.n : "Normal flow"; $("ftitle").textContent = $("cap").textContent; prog(); speak(p ? "p-" + p.id : ""); }
+function renderSteps(){ $("steps").innerHTML = STEPS.map((s,i)=>`<button class="step ${i===step ? "on" : ""}" data-i="${i}"><span class="n">${i+1}</span><div><b>${s.t}</b>${i===step ? `<span>${s.x}</span>` : ""}</div></button>`).join(""); }
+function renderPoisons(){
+  $("poisons").innerHTML = `<button class="btn ${!poison ? "on" : ""}" data-p="">Normal</button>` + PO.map(p=>`<button class="btn ${poison===p ? "on" : ""}" data-p="${p.id}">${p.n}</button>`).join("");
+  $("pinfo").innerHTML = `<div class="box">${poison ? poison.x : "Pick a regulator or inhibitor. Inhibited enzymes get a red minus, activated ones a green plus, and a blocked enzyme gets a red X while its substrate piles up in front of it."}</div>`;
+  $("ptbl").innerHTML = `<tr><th>Agent</th><th>Enzyme</th><th>Effect</th><th>Builds up</th></tr>` + PO.map(p=>`<tr class="${poison===p ? "on" : ""}"><td>${p.n}</td><td>${p.sites.map(k=>({cs:"Citrate synthase",aco:"Aconitase",idh:"Isocitrate DH",akg:"α-KG DH",sdh:"Succinate DH"})[k]).join(", ")}</td><td class="${p.eff==="fast" ? "u" : "d"}">${p.what}</td><td>${p.pile}</td></tr>`).join(""); }
+function setMode(m){ mode = m; document.querySelectorAll("#mode button").forEach(b=>b.classList.toggle("on", b.dataset.m===m));
+  $("tourCard").classList.toggle("hidden", m!=="tour"); $("poisonCard").classList.toggle("hidden", m!=="poison"); $("pos").textContent = "";
+  if (m==="tour") go(step); else applyPoison(); }
+function prog(){ const n = mode==="tour" ? STEPS.length : 1; if ($("prog").children.length!==n) $("prog").innerHTML = "<i><b></b></i>".repeat(n);
+  [...$("prog").children].forEach((el, i)=>el.firstChild.style.width = mode!=="tour" ? "100%" : i < step ? "100%" : i > step ? "0%" : Math.min(100, stepClock*speed/curDur()*100) + "%"); }
+$("prog").addEventListener("click", e=>{ const i = [...$("prog").children].indexOf(e.target.closest("i")); if (i>=0 && mode==="tour") go(i); });
+function setPlay(){ ["play","fplay"].forEach(id=>{ $(id).textContent = playing ? "Pause" : "Play"; }); $("play").classList.toggle("on", playing);
+  if (vAud && voiceOn && vAud.src) { if (playing && !vAud.ended) { const p = vAud.play(); if (p && p.catch) p.catch(()=>{}); } else vAud.pause(); } }
+$("steps").addEventListener("click", e=>{ const b = e.target.closest("[data-i]"); if (b) go(+b.dataset.i); });
+const prevF = ()=>{ if (mode==="tour") go(step-1); }, nextF = ()=>{ if (mode==="tour") go(step+1); };
+$("prev").onclick = $("fprev").onclick = prevF; $("next").onclick = $("fnext").onclick = nextF; $("restart").onclick = ()=>{ step = 0; setMode("tour"); };
+$("play").onclick = $("fplay").onclick = ()=>{ playing = !playing; setPlay(); };
+$("spd").addEventListener("click", e=>{ const b = e.target.closest("[data-s]"); if (!b) return; speed = +b.dataset.s; document.querySelectorAll("#spd button").forEach(x=>x.classList.toggle("on", x===b)); if (vAud) vAud.playbackRate = Math.max(.8, Math.min(1.3, Math.sqrt(speed))); });
+$("voice").onclick = $("fvoice").onclick = ()=>{ voiceOn = !voiceOn; try { localStorage.setItem("jj-tca-voice", voiceOn ? "1" : "0"); } catch(e) {} voiceUI();
+  if (!voiceOn) vStop(); else { stepClock = 0; speak(mode==="tour" ? "s-" + (step+1) : poison ? "p-" + poison.id : ""); } };
+$("poisons").addEventListener("click", e=>{ const b = e.target.closest("[data-p]"); if (!b) return; poison = PO.find(p=>p.id===b.dataset.p) || null; applyPoison(); });
+$("mode").addEventListener("click", e=>{ const b = e.target.closest("[data-m]"); if (b) setMode(b.dataset.m); });
+const FS_IN = "M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5", FS_OUT = "M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5";
+function setSfs(on){ document.body.classList.toggle("sfs", on); $("fsp").setAttribute("d", on ? FS_OUT : FS_IN); $("fsb").title = on ? "Exit full screen" : "Full screen"; setTimeout(resize, 60); }
+function inFs(){ return !!(document.fullscreenElement || document.webkitFullscreenElement); }
+$("fsb").onclick = ()=>{
+  if (document.body.classList.contains("sfs")) { if (inFs()) (document.exitFullscreen || document.webkitExitFullscreen).call(document); else if (window.parent!==window) parent.postMessage("jj-exitfs", "*"); setSfs(false); return; }
+  const el = document.documentElement, rq = el.requestFullscreen || el.webkitRequestFullscreen; setSfs(true);
+  if (rq) { try { const p = rq.call(el); if (p && p.catch) p.catch(()=>{}); } catch(e) {} } };
+["fullscreenchange","webkitfullscreenchange"].forEach(ev=>document.addEventListener(ev, ()=>{ if (!inFs() && !window._jjParentFs) setSfs(false); }));
+window.addEventListener("message", e=>{ if (e.data==="jj-stagefs-on") { window._jjParentFs = true; setSfs(true); } if (e.data==="jj-stagefs-off") { window._jjParentFs = false; setSfs(false); } });
+document.addEventListener("keydown", e=>{ if (e.key==="Escape" && document.body.classList.contains("sfs") && !inFs()) { if (window.parent!==window) parent.postMessage("jj-exitfs", "*"); setSfs(false); }
+  if (e.key==="ArrowRight") nextF(); if (e.key==="ArrowLeft") prevF(); if (e.key===" " && (e.target===document.body || e.target===R.domElement)) { e.preventDefault(); playing = !playing; setPlay(); } });
+window.addEventListener("pagehide", vStop);
+document.addEventListener("visibilitychange", ()=>{ if (document.hidden && vAud && !vAud.paused) { playing = false; setPlay(); } });
+const ray = new THREE.Raycaster(), mv = new THREE.Vector2();
+R.domElement.addEventListener("pointermove", ev=>{ const r = R.domElement.getBoundingClientRect(); mv.x = (ev.clientX - r.left)/r.width*2 - 1; mv.y = -(ev.clientY - r.top)/r.height*2 + 1; ray.setFromCamera(mv, C);
+  const h = ray.intersectObjects(PICK, false)[0], t = $("tip");
+  if (h) { t.style.display = "block"; t.textContent = h.object.userData.n; t.style.left = (ev.clientX - r.left + 12) + "px"; t.style.top = (ev.clientY - r.top + 12) + "px"; } else t.style.display = "none"; });
+R.domElement.addEventListener("pointerleave", ()=>$("tip").style.display = "none");
+function resize(){ const r = st.getBoundingClientRect(); if (!r.width) return; R.setSize(r.width, r.height, false); C.aspect = r.width/r.height; C.updateProjectionMatrix(); }
+new ResizeObserver(resize).observe(st); resize();
+
+// ================= frame loop =================
+const clock = new THREE.Clock(); let TT = 0, lastSub = "", progT = 0, lastTally = "";
+function loop(){ requestAnimationFrame(loop); const raw = Math.min(.05, clock.getDelta()), dt = playing ? raw*speed : 0; TT += dt;
+  const tempo = mode==="poison" && poison && poison.tempo ? poison.tempo : 1; tau += dt*tempo; if (playing) stepClock += raw;
+  const lt = tau % PER, used = {};
+  for (const tr of tracks) { let t = null; for (const c of [lt, lt + PER]) if (c >= tr.t0 && c < tr.t1) { t = c; break; } if (t===null) continue;
+    const u = (t - tr.t0)/(tr.t1 - tr.t0), i = used[tr.k] = (used[tr.k]||0) + 1, a = actor(tr.k, i - 1); a.visible = true;
+    a.position.copy(tr.fn ? tr.fn(u, t) : along(tr.p, ease(u)));
+    const f = tr.nf ? 1 : tr.fi ? Math.min(1, u*6) : tr.fo ? Math.min(1, (1-u)*6) : Math.min(1, u*7, (1-u)*7);
+    if (a.userData.flash) { const k = Math.sin(u*Math.PI); a.scale.setScalar(.3 + k*1.4); a.userData.sp.forEach(s=>s.material.opacity = k); }
+    else { a.scale.setScalar(Math.max(.05, f)); a.rotation.y = Math.sin(TT*.8 + i)*.35; a.rotation.z = Math.sin(TT*.5 + i)*.15; } }
+  for (const k in POOL) POOL[k].forEach((a, i)=>{ if (i >= (used[k]||0)) a.visible = false; });
+  // enzymes breathe; the focused one pulses while it works
+  RX.forEach((r, j)=>{ const w = j===focus ? .035 : .012; r.g.scale.setScalar(1 + Math.sin(TT*2.2 + j)*w); });
+  DUST.position.x = Math.sin(TT*.07)*.6; DUST.position.y = Math.sin(TT*.09)*.4;
+  if (XM.visible) XM.scale.setScalar(1.3 + Math.sin(TT*4)*.1);
+  // running tally for the overview
+  if (!$("tally").classList.contains("hidden")) { const c = {"NADH":0,"FADH₂":0,"GTP":0,"CO₂":0}; RX.forEach((r, i)=>{ if (PROD[r.k] && lt > (i + .56)*OVD) PROD[r.k].forEach(p=>c[p]++); });
+    const h = `<div>NADH <span>${c["NADH"]} / 3</span></div><div>FADH₂ <span>${c["FADH₂"]} / 1</span></div><div>GTP <span>${c["GTP"]} / 1</span></div><div>CO₂ <span>${c["CO₂"]} / 2</span></div>`; if (h!==lastTally) { $("tally").innerHTML = h; lastTally = h; } }
+  const wp = new THREE.Vector3(); for (const [s, sx, sy] of BIGL) { s.getWorldPosition(wp); const f = Math.max(.45, Math.min(1, wp.distanceTo(C.position)/30)); s.scale.set(sx*f, sy*f, 1); }
+  if (CT.t < 1) { CT.t = Math.min(1, CT.t + raw/1.6); const e = ease(CT.t); C.position.lerpVectors(CT.from[0], CT.to[0], e); O.target.lerpVectors(CT.from[1], CT.to[1], e); }
+  else if (!userCam) { const off = BASE.pos.clone().sub(BASE.tgt), a = Math.sin(stepClock*.18)*.07, d = 1 - .05*Math.min(1, stepClock/14);
+    off.applyAxisAngle(new THREE.Vector3(0,1,0), a).multiplyScalar(d); C.position.copy(BASE.tgt).add(off); O.target.copy(BASE.tgt); }
+  const txt = curText(), ss = sentences(txt), dur = curDur();
+  const frac = voiceOn && vOk && vAud.duration ? vAud.currentTime/vAud.duration : stepClock*speed/dur;
+  let acc = 0, si = ss.length - 1; for (let i=0;i<ss.length;i++){ acc += ss[i].length; if (acc/txt.length >= frac) { si = i; break; } }
+  const sub = ss[si].trim(); if (sub!==lastSub) { $("sub").textContent = sub; lastSub = sub; }
+  if (mode==="tour" && playing) { const done = voiceOn && vOk ? (vAud.ended && stepClock > 6) : stepClock*speed > Math.max(dur + 1.5, STEPS[step].per===OVP && step===0 ? OVP : 0); if (done) go(step + 1); }
+  if ((progT += raw) > .25) { progT = 0; prog(); }
+  O.update(); R.render(S3, C); }
+renderPoisons(); voiceUI();
+function fromHash(){ const h = new URLSearchParams(location.hash.slice(1)), p = PO.find(x=>x.id===h.get("p"));
+  if (p) { poison = p; setMode("poison"); } else { step = Math.max(0, Math.min(STEPS.length-1, (+h.get("s")||1) - 1)); setMode("tour"); } }
+fromHash(); window.addEventListener("hashchange", fromHash);
+loop();
+</script>
+</body></html>

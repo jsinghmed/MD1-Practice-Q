@@ -2468,6 +2468,7 @@ const NVI = {
   split: NVS('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/>'),
   drop: NVS('<path d="M12 3s-6 6.8-6 11a6 6 0 0 0 12 0c0-4.2-6-11-6-11z"/>'),
   hb: NVS('<circle cx="8" cy="8" r="3.6"/><circle cx="16" cy="8" r="3.6"/><circle cx="8" cy="16" r="3.6"/><circle cx="16" cy="16" r="3.6"/>'),
+  tca: NVS('<circle cx="12" cy="12" r="7"/><path d="M12 5l2-2M12 5l2 2M19 12l2-2M5 12l-2 2"/><circle cx="12" cy="5" r="1.4"/><circle cx="19" cy="12" r="1.4"/><circle cx="12" cy="19" r="1.4"/><circle cx="5" cy="12" r="1.4"/>'),
   etc: NVS('<path d="M3 12h18M3 9h18"/><path d="M6 9V5M10 9V6M15 9V5M19 9V6M8 12v6M13 12v5M18 12v6"/>'),
   lipo: NVS('<circle cx="8" cy="9" r="4.5"/><circle cx="16.5" cy="15.5" r="3"/><circle cx="17" cy="6" r="1.6"/><path d="M11.5 12.5l2.6 1.4"/>')
 };
@@ -2599,7 +2600,7 @@ const TOOL_GROUPS = {
   crs: [["Anatomy", "anat", [["heart3d", "heart", "Heart atlas", "3D", "3D heart atlas"], ["heartinj", "injury", "Heart injuries", "3D", "3D heart injuries"], ["ribcage", "ribs", "Thoracic cage", "3D", "3D thoracic cage"], ["viva", "lab", "Spotter & viva", "Lab", "Anatomy Lab: spotter & viva"]]],
         ["Physiology", "phys", [["cap", "ap", "Action potentials", "Sim", "Cardiac action potentials"], ["pvl", "pv", "Wiggers & PV loop", "Sim", "Cardiac cycle & PV loop"], ["fcurve", "fc", "Function curves", "Sim", "Cardiac & vascular function curves"], ["starling", "drop", "Starling forces", "3D", "3D Starling forces"], ["spiro", "spiro", "Spirometry", "Sim", "Spirometry & flow-volume loops"], ["murmur", "murmur", "Heart sounds & murmurs", "Sim", "Heart sounds & murmurs"]]],
         ["Histology", "histo", [["micro", "micro", "Virtual microscope", "3D", "3D virtual microscope"]]],
-        ["Biochemistry", "bio", [["lipo", "lipo", "Lipoproteins", "3D", "3D lipoprotein pathways"], ["hb3d", "hb", "Hemoglobin", "3D", "3D hemoglobin: T and R states"], ["etc", "etc", "Electron transport chain", "3D", "3D electron transport chain"]]],
+        ["Biochemistry", "bio", [["lipo", "lipo", "Lipoproteins", "3D", "3D lipoprotein pathways"], ["hb3d", "hb", "Hemoglobin", "3D", "3D hemoglobin: T and R states"], ["etc", "etc", "Electron transport chain", "3D", "3D electron transport chain"], ["tca", "tca", "TCA cycle", "3D", "3D TCA (citric acid) cycle"]]],
         ["Embryology", "emb", [["heartemb", "embryo", "Heart development", "3D", "3D heart development model"]]],
         ["Clinical skills", "oth", [["osce", "osce", "OSCE Room", "Lab", "OSCE Room"]]]],
   rns: [["Renal physiology", "phys", [["nephron", "nephron", "Nephron transport map", "Map", "Nephron transport map"], ["gfr", "gfr", "GFR & filtration", "Sim", "GFR & glomerular filtration"]]]]
@@ -3269,7 +3270,7 @@ document.addEventListener("click", e=>{ const b = e.target.closest && e.target.c
 // A question can carry q.viz = {tool, hash, label, why}; otherwise these keyword rules pick one.
 const VZI = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 22V12M21 7l-9 5-9-5"/></svg>';
 const VIZ_TOOLS = {nephron:{page:"nephron.html", name:"nephron transport map", icon:VZI}, gfr:{page:"gfr.html", name:"GFR simulator", icon:VZI}, murmur:{page:"murmurs.html", name:"heart sounds & murmurs", icon:VZI}, micro:{page:"microscope-3d.html", name:"virtual microscope", icon:VZI}, spiro:{page:"spirometry.html", name:"spirometry tool", icon:VZI}, heart3d:{page:"heart-3d.html", name:"3D heart", icon:VZI}, heartemb:{page:"heart-embryo-3d.html", name:"3D heart development model", icon:VZI}, cap:{page:"cardiac-ap.html", name:"cardiac action potentials", icon:VZI},
-  pvl:{page:"cardiac-cycle.html", name:"cardiac cycle & PV loop", icon:VZI}, fcurve:{page:"function-curves.html", name:"function curves tool", icon:VZI}, hb3d:{page:"hemoglobin-3d.html", name:"3D hemoglobin: T and R states", icon:VZI}, lipo:{page:"lipoproteins-3d.html", name:"3D lipoprotein pathways", icon:VZI}, etc:{page:"etc-3d.html", name:"3D electron transport chain", icon:VZI}, starling:{page:"starling.html", name:"3D Starling forces", icon:VZI}, limb3d:{page:"upper-limb-3d.html", name:"3D upper limb", icon:VZI},
+  pvl:{page:"cardiac-cycle.html", name:"cardiac cycle & PV loop", icon:VZI}, fcurve:{page:"function-curves.html", name:"function curves tool", icon:VZI}, hb3d:{page:"hemoglobin-3d.html", name:"3D hemoglobin: T and R states", icon:VZI}, lipo:{page:"lipoproteins-3d.html", name:"3D lipoprotein pathways", icon:VZI}, etc:{page:"etc-3d.html", name:"3D electron transport chain", icon:VZI}, tca:{page:"tca-3d.html", name:"3D TCA cycle", icon:VZI}, starling:{page:"starling.html", name:"3D Starling forces", icon:VZI}, limb3d:{page:"upper-limb-3d.html", name:"3D upper limb", icon:VZI},
   leg3d:{page:"lower-limb-3d.html", name:"3D lower limb", icon:VZI}, plexus:{page:"brachial-plexus.html", name:"brachial plexus", icon:VZI}, ribcage:{page:"rib-cage-3d.html", name:"3D thoracic cage", icon:VZI}};
 // CRS Embryology heart questions open the heart-development model at the matching stage (checked before VIZ_RULES)
 const EMB_RULES = [
@@ -3313,6 +3314,23 @@ const FC_RULES = [
   [/infarct|\bMI\b|negative inotrop|narcotic|reduced ejection|HFrEF/i, "neg", "Negative inotropy"],
   [/venoconstrict|constricts the veins|venous tone/i, "symp", "Venous tone and MSFP"],
   [/transfus|saline|units of blood|blood volume|whole blood/i, "trans", "More blood volume"]
+];
+const TCA_RULES = [
+  [/fluoro(acetate|citrate)|aconitase/i, "p=flu", "Fluoroacetate blocks aconitase"],
+  [/arseni/i, "p=ars", "Arsenite blocks α-KG dehydrogenase"],
+  [/malonate/i, "p=mal", "Malonate blocks succinate dehydrogenase"],
+  [/thiamine|Wernicke|\bB1\b/i, "p=b1", "Thiamine deficiency stalls α-KG dehydrogenase"],
+  [/amphibolic|anapler|pyruvate carboxylase|heme|porphyri|gluconeogen/i, "s=11", "Building blocks in and out of the cycle"],
+  [/\b1[02] ATP|energy yield|stoichiometr|balanced equation|how many (ATP|NADH|CO)/i, "s=10", "Energy per turn"],
+  [/\bADP\b|Ca²⁺|calcium|exercise/i, "p=adp", "ADP and Ca²⁺ speed up the cycle"],
+  [/isocitrate dehydrogenase|rate.limiting/i, "s=4", "Isocitrate dehydrogenase, step by step"],
+  [/(α|alpha)-?(KG|ketoglutarate) dehydrogenase|succinyl.?CoA and NADH/i, "s=5", "α-KG dehydrogenase, step by step"],
+  [/thiokinase|succinyl.?CoA synthetase|substrate.level|GTP/i, "s=6", "Succinyl-CoA synthetase makes GTP"],
+  [/succinate dehydrogenase|FADH/i, "s=7", "Succinate dehydrogenase makes FADH₂"],
+  [/fumarase/i, "s=8", "Fumarase adds water"],
+  [/malate dehydrogenase/i, "s=9", "Malate dehydrogenase regenerates oxaloacetate"],
+  [/citrate synthase/i, "s=2", "Citrate synthase, step by step"],
+  [/./, "s=1", "The TCA cycle, step by step"]
 ];
 const ETC_RULES = [
   [/uncoupl|dinitrophenol|\bDNP\b|thermogenin|UCP-?1|brown (fat|adipose)|salicylate|aspirin/i, "p=dnp", "Uncouplers: O₂ use up, ATP down"],
@@ -3431,6 +3449,10 @@ function vizFor(q){
         [/dissociation curve|P50|sigmoid|saturat/i, 8, "Read the O₂ dissociation curve"], [/T state|R state|tense|relaxed|cooperativ|conformation|quaternary|rotat/i, 6, "Watch the T to R switch"], [/heme|iron|Fe2\+|ferrous|histidine/i, 2, "Heme and iron close-up"]];
       const hit = H.find(r=>r[0].test(qt));
       return {tool:"hb3d", hash:hit?"s="+hit[1]:"", label:hit?hit[2]:"Hemoglobin: O₂ binding, T and R states", icon:t.icon, name:t.name, page:t.page}; } }
+  if (/^(cbr|ncb)/.test(q.pfx||q.id||"")) {   // TCA questions open the 3D TCA cycle at the matching enzyme or inhibitor
+    const qt = [q.s, q.c && q.c[q.a]].filter(Boolean).join(" "), t = VIZ_TOOLS.tca;
+    if (/^TCA/.test(q.t||"") || /citric acid cycle|Krebs|TCA cycle|citrate synthase|aconitase|isocitrate|ketoglutarate|thiokinase|fumarase|malate dehydrogenase|fluoroacetate|anapler|amphibolic/i.test(qt)) {
+      const hit = TCA_RULES.find(r=>r[0].test(qt)); return {tool:"tca", hash:hit[1], label:hit[2], icon:t.icon, name:t.name, page:t.page}; } }
   if (/^(cbr|ncb)/.test(q.pfx||q.id||"")) {   // ETC questions open the 3D electron transport chain at the matching step or poison
     const qt = [q.s, q.c && q.c[q.a]].filter(Boolean).join(" "), t = VIZ_TOOLS.etc;
     if (/electron transport|oxidative phosph|uncoupl|ATP synthase|complex (I|II|III|IV)\b|cytochrome|rotenone|antimycin|cyanide|oligomycin|atractyloside|dinitrophenol|thermogenin|coenzyme Q|ubiquinone|P:O|chemiosmo|proton gradient|malonate/i.test(qt)) {
@@ -3521,7 +3543,7 @@ function showPage(html){
 // ---------- Split view: study guide / 3D model / Mehlman PDF beside whatever is on the left ----------
 const SPLIT_TOOLS = {
   crs: [["heart3d","3D heart atlas","heart-3d.html?v=7"],["heartinj","3D heart injuries","heart-3d.html?v=7#injuries"],["ribcage","3D thoracic cage","rib-cage-3d.html"],
-        ["lipo","3D lipoprotein pathways","lipoproteins-3d.html?v=5"],["hb3d","3D hemoglobin: T and R states","hemoglobin-3d.html?v=2"],["etc","3D electron transport chain","etc-3d.html?v=1"],["starling","3D Starling forces","starling.html?v=2"],["heartemb","3D heart development","heart-embryo-3d.html?v=4"],
+        ["lipo","3D lipoprotein pathways","lipoproteins-3d.html?v=5"],["hb3d","3D hemoglobin: T and R states","hemoglobin-3d.html?v=2"],["etc","3D electron transport chain","etc-3d.html?v=2"],["tca","3D TCA (citric acid) cycle","tca-3d.html?v=1"],["starling","3D Starling forces","starling.html?v=2"],["heartemb","3D heart development","heart-embryo-3d.html?v=4"],
         ["cap","Cardiac action potentials","cardiac-ap.html"],["pvl","Cardiac cycle & PV loop","cardiac-cycle.html"],["fcurve","Cardiac & vascular function curves","function-curves.html?v=1"],["spiro","Spirometry & flow-volume loops","spirometry.html?v=1"],["murmur","Heart sounds & murmurs","murmurs.html?v=2"],["micro","3D virtual microscope","microscope-3d.html?v=2"]],
   rns: [["nephron","Nephron transport map","nephron.html?v=1"],["gfr","GFR & glomerular filtration","gfr.html?v=1"]],
   msk: [["limb3d","3D upper limb","upper-limb-3d.html"],["leg3d","3D lower limb","lower-limb-3d.html"],["plexus","Brachial plexus","brachial-plexus.html"]]};
@@ -4997,7 +5019,8 @@ function renderAll(){
   else if (view==="fcurve") showPage(`<div class="page plexpage"><div class="plextop"><button class="btn" data-plexback>← Study Tools</button><h2>Cardiac &amp; vascular function curves</h2><a class="btn" href="function-curves.html" target="_blank" rel="noopener">Open in a new tab ↗</a></div><iframe class="plexframe" src="function-curves.html?v=1" title="Interactive cardiac and vascular function curves"></iframe></div>`);
   else if (view==="starling") showPage(`<div class="page plexpage"><div class="plextop"><button class="btn" data-plexback>← Study Tools</button><h2>Starling forces</h2><a class="btn" href="starling.html" target="_blank" rel="noopener">Open in a new tab ↗</a></div><iframe class="plexframe" src="starling.html?v=2" title="3D Starling forces in a capillary"></iframe></div>`);
   else if (view==="hb3d") showPage(`<div class="page plexpage"><div class="plextop"><button class="btn" data-plexback>← Study Tools</button><h2>Hemoglobin: T and R states</h2><a class="btn" href="hemoglobin-3d.html" target="_blank" rel="noopener">Open in a new tab ↗</a></div><iframe class="plexframe" src="hemoglobin-3d.html?v=2" title="3D hemoglobin oxygen binding"></iframe></div>`);
-  else if (view==="etc") showPage(`<div class="page plexpage"><div class="plextop"><button class="btn" data-plexback>← Study Tools</button><h2>Electron transport chain</h2><a class="btn" href="etc-3d.html" target="_blank" rel="noopener">Open in a new tab ↗</a></div><iframe class="plexframe" src="etc-3d.html?v=1" title="3D electron transport chain"></iframe></div>`);
+  else if (view==="tca") showPage(`<div class="page plexpage"><div class="plextop"><button class="btn" data-plexback>← Study Tools</button><h2>TCA (citric acid) cycle</h2><a class="btn" href="tca-3d.html" target="_blank" rel="noopener">Open in a new tab ↗</a></div><iframe class="plexframe" src="tca-3d.html?v=1" title="3D TCA cycle"></iframe></div>`);
+  else if (view==="etc") showPage(`<div class="page plexpage"><div class="plextop"><button class="btn" data-plexback>← Study Tools</button><h2>Electron transport chain</h2><a class="btn" href="etc-3d.html" target="_blank" rel="noopener">Open in a new tab ↗</a></div><iframe class="plexframe" src="etc-3d.html?v=2" title="3D electron transport chain"></iframe></div>`);
   else if (view==="lipo") showPage(`<div class="page plexpage"><div class="plextop"><button class="btn" data-plexback>← Study Tools</button><h2>Lipoprotein pathways</h2><a class="btn" href="lipoproteins-3d.html" target="_blank" rel="noopener">Open in a new tab ↗</a></div><iframe class="plexframe" src="lipoproteins-3d.html?v=5" title="3D lipoprotein pathways"></iframe></div>`);
   else if (view==="pvl") showPage(`<div class="page plexpage"><div class="plextop"><button class="btn" data-plexback>← Study Tools</button><h2>Cardiac cycle & PV loop</h2><a class="btn" href="cardiac-cycle.html" target="_blank" rel="noopener">Open in a new tab ↗</a></div><iframe class="plexframe" src="cardiac-cycle.html?v=4" title="Interactive cardiac cycle and pressure-volume loop simulator"></iframe></div>`);
   else if (view==="limb3d") showPage(`<div class="page plexpage"><div class="plextop"><button class="btn" data-plexback>← Study Tools</button><h2>3D upper limb atlas</h2><a class="btn" href="upper-limb-3d.html" target="_blank" rel="noopener">Open in a new tab ↗</a></div><iframe class="plexframe" src="upper-limb-3d.html?v=2" title="Interactive 3D upper limb atlas"></iframe></div>`);
@@ -5358,7 +5381,7 @@ document.addEventListener("click", e=>{
   if (t.closest("[data-g3d]")) { const b = t.closest("[data-g3d]"), op = b.getAttribute("aria-expanded")!=="true"; try { localStorage.setItem("jj-3d-open", op?"1":"0"); } catch(e) {} b.setAttribute("aria-expanded", op); b.classList.toggle("on", !op && !!(b.nextElementSibling && b.nextElementSibling.querySelector(".on"))); if (b.nextElementSibling) b.nextElementSibling.hidden = !op; return; }
   if (t.closest("[data-toolstoggle]")) { const b = t.closest("[data-toolstoggle]"), op = b.getAttribute("aria-expanded")!=="true"; try { localStorage.setItem("jj-tools-open", op?"1":"0"); } catch(e) {} renderAll(); return; }
   const act = t.closest("[data-act]");
-  if (act) { view = ({build:"builder", plexus:"plexus", limbmov:"limbmov", limb3d:"limb3d", leg3d:"leg3d", cap:"cap", pvl:"pvl", fcurve:"fcurve", lipo:"lipo", etc:"etc", hb3d:"hb3d", starling:"starling", micro:"micro", spiro:"spiro", murmur:"murmur", nephron:"nephron", gfr:"gfr", heart3d:"heart3d", heartemb:"heartemb", heartinj:"heartinj", ribcage:"ribcage", viva:"viva", ethics:"ethics", guides:"guides", anki:"anki", notes:"notes", qbank:"qbank", assess:"assess", tests:"tests", perf:"perf", qsearch:"qsearch", notebook:"notebook", planner:"planner", toolshub:"toolshub", jjm:"jjm", news:"news", settings:"settings", help:"help", home:"home"})[act.dataset.act] || "notes"; $("side").classList.remove("open"); renderAll(); $("main").scrollTo({top:0}); return; }
+  if (act) { view = ({build:"builder", plexus:"plexus", limbmov:"limbmov", limb3d:"limb3d", leg3d:"leg3d", cap:"cap", pvl:"pvl", fcurve:"fcurve", lipo:"lipo", etc:"etc", tca:"tca", hb3d:"hb3d", starling:"starling", micro:"micro", spiro:"spiro", murmur:"murmur", nephron:"nephron", gfr:"gfr", heart3d:"heart3d", heartemb:"heartemb", heartinj:"heartinj", ribcage:"ribcage", viva:"viva", ethics:"ethics", guides:"guides", anki:"anki", notes:"notes", qbank:"qbank", assess:"assess", tests:"tests", perf:"perf", qsearch:"qsearch", notebook:"notebook", planner:"planner", toolshub:"toolshub", jjm:"jjm", news:"news", settings:"settings", help:"help", home:"home"})[act.dataset.act] || "notes"; $("side").classList.remove("open"); renderAll(); $("main").scrollTo({top:0}); return; }
   if (t.closest("[data-plexback]")) { view = TOOL_GROUPS[S.course] ? "toolshub" : "home"; renderAll(); $("main").scrollTo({top:0}); return; }
   // sidebar
   const rv = t.closest("[data-rv]");
@@ -6024,7 +6047,7 @@ window.JJ_STATS = function(st){
 // ---- Updates: version.json says which version is live. When it's newer than this page, a card offers a refresh
 // (skips the logo intro). After a refresh to a new version, "What's new" lists every change since the last one seen.
 const JJ_VERSION = "2026-11-30a";
-const JJ_BUILD = "20261201192230";      // changes on every push, quiet ones included
+const JJ_BUILD = "20261201200452";      // changes on every push, quiet ones included
 const UPD_ICON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>';
 let updLater = "";
 async function updFetch(){ const r = await fetch("version.json?t=" + Date.now(), {cache:"no-store"}); if (!r.ok) throw new Error(r.status); return r.json(); }

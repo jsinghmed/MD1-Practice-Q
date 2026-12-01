@@ -782,12 +782,13 @@
     limbmov:["Every movement with its muscles, nerves and roots", "map"], heart3d:["Chambers, valves, vessels and surface anatomy", "heart"], heartinj:["Stab wounds and the structures they hit", "heart"],
     ribcage:["Ribs, sternum and thoracic vertebrae", "cube"], viva:["Practice the spotter and the viva", "lab"], cap:["Phases, channels and drugs, animated", "wave"],
     pvl:["Wiggers diagram and pressure-volume loop, live", "wave"], fcurve:["Cardiac and vascular function curves", "wave"], starling:["Capillary fluid exchange and edema", "wave"],
+    tca:["All eight enzymes, carbons, NADH and FADH₂, regulation and poisons", "cube"],
     etc:["Complexes I to IV, ATP synthase, inhibitors and uncouplers", "cube"],
     lipo:["Exogenous and endogenous lipoprotein pathways", "cube"], hb3d:["T and R states and the O2 curve", "cube"], heartemb:["Heart tube, arches and fetal circulation", "heart"], micro:["Load the CRS slides, focus, and spot the tissue and stain", "micro"], spiro:["Spirograms, flow-volume loops and lung volumes", "spiro"], murmur:["Listen at each valve area, with maneuvers", "osce"], nephron:["Every segment's transporters, diuretics and channelopathies", "map"], gfr:["Afferent and efferent arterioles, Starling forces, GFR, RPF and FF", "wave"],
     thorax:["Thorax study guide", "book"], osce:["Practice OSCE stations with a talking patient and a checklist", "lab"]
   };
   // Screenshots of each tool (img/tools/<view>-light.jpg and -dark.jpg) shown on its card
-  const SHOTS = new Set("limb3d leg3d plexus limbmov heart3d heartinj ribcage viva cap pvl fcurve starling lipo etc hb3d heartemb osce micro spiro murmur nephron gfr".split(" "));
+  const SHOTS = new Set("limb3d leg3d plexus limbmov heart3d heartinj ribcage viva cap pvl fcurve starling lipo etc tca hb3d heartemb osce micro spiro murmur nephron gfr".split(" "));
   const KINDS = [["", "All"], ["3D", "3D models"], ["Sim", "Simulators"], ["Map", "Maps"], ["Ref", "References"], ["Lab", "Lab"]];
   let toolKind = "", toolQ = "";
   J.toolsPage = function(){
