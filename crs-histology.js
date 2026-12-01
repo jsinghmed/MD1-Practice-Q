@@ -1,6 +1,6 @@
-// CRS Histology — questions written from the CRS histology lectures (smooth & cardiac muscle, arteries, capillaries & veins, blood, granulopoiesis & megakaryocytopoiesis)
-window.CRS_HIS_TOPICS = ["Smooth Muscle: Structure & Types", "Smooth Muscle: Ultrastructure & Contraction", "Cardiac Muscle: Structure & Intercalated Discs", "Cardiac Muscle: Specialized Cells & Injury", "Comparing the Three Muscle Types", "Arterial Wall Layers", "Elastic Arteries, Muscular Arteries & Arterioles", "Arteriosclerosis & Hypertensive Change", "Atherosclerotic Plaque", "Capillary Types", "BBB, Glomerulus & Liver Sinusoids", "Venules & Veins", "Clinical: Edema, Proteinuria, Varicose Veins & DVT", "Blood Composition & Normal Values", "Erythrocytes & Reticulocytes", "Granulocytes", "Agranulocytes & Platelets", "CBC Terms & Left vs Right Shift", "Anemias & RBC Shapes", "Granulopoiesis: Stages & Maturation", "Granules, Kinetics & Growth Factors", "The Neutrophil Series in Disease", "Megakaryocytes & Platelet Formation", "Platelets & Thrombocytopenia"];
-window.CRS_HIS_LECTURES = [["Lecture 1 · Smooth & Cardiac Muscle", ["Smooth Muscle: Structure & Types", "Smooth Muscle: Ultrastructure & Contraction", "Cardiac Muscle: Structure & Intercalated Discs", "Cardiac Muscle: Specialized Cells & Injury", "Comparing the Three Muscle Types"]], ["Lecture 2 · Structure of Arteries", ["Arterial Wall Layers", "Elastic Arteries, Muscular Arteries & Arterioles", "Arteriosclerosis & Hypertensive Change", "Atherosclerotic Plaque"]], ["Lecture 3 · Capillaries & Veins", ["Capillary Types", "BBB, Glomerulus & Liver Sinusoids", "Venules & Veins", "Clinical: Edema, Proteinuria, Varicose Veins & DVT"]], ["Lecture 4 · Histology of Blood", ["Blood Composition & Normal Values", "Erythrocytes & Reticulocytes", "Granulocytes", "Agranulocytes & Platelets", "CBC Terms & Left vs Right Shift", "Anemias & RBC Shapes"]], ["Lecture 5 · Granulopoiesis & Megakaryocytopoiesis", ["Granulopoiesis: Stages & Maturation", "Granules, Kinetics & Growth Factors", "The Neutrophil Series in Disease", "Megakaryocytes & Platelet Formation", "Platelets & Thrombocytopenia"]]];
+// CRS Histology — questions written from the CRS histology lectures (smooth & cardiac muscle, arteries, capillaries & veins, blood, granulopoiesis & megakaryocytopoiesis, alveoli & pneumocytes)
+window.CRS_HIS_TOPICS = ["Smooth Muscle: Structure & Types", "Smooth Muscle: Ultrastructure & Contraction", "Cardiac Muscle: Structure & Intercalated Discs", "Cardiac Muscle: Specialized Cells & Injury", "Comparing the Three Muscle Types", "Arterial Wall Layers", "Elastic Arteries, Muscular Arteries & Arterioles", "Arteriosclerosis & Hypertensive Change", "Atherosclerotic Plaque", "Capillary Types", "BBB, Glomerulus & Liver Sinusoids", "Venules & Veins", "Clinical: Edema, Proteinuria, Varicose Veins & DVT", "Blood Composition & Normal Values", "Erythrocytes & Reticulocytes", "Granulocytes", "Agranulocytes & Platelets", "CBC Terms & Left vs Right Shift", "Anemias & RBC Shapes", "Granulopoiesis: Stages & Maturation", "Granules, Kinetics & Growth Factors", "The Neutrophil Series in Disease", "Megakaryocytes & Platelet Formation", "Platelets & Thrombocytopenia", "Respiratory Portion & Interalveolar Septum", "Pneumocytes & Alveolar Macrophages", "Surfactant & the Blood-Air Barrier", "Alveolar Pathologies"];
+window.CRS_HIS_LECTURES = [["Lecture 1 · Smooth & Cardiac Muscle", ["Smooth Muscle: Structure & Types", "Smooth Muscle: Ultrastructure & Contraction", "Cardiac Muscle: Structure & Intercalated Discs", "Cardiac Muscle: Specialized Cells & Injury", "Comparing the Three Muscle Types"]], ["Lecture 2 · Structure of Arteries", ["Arterial Wall Layers", "Elastic Arteries, Muscular Arteries & Arterioles", "Arteriosclerosis & Hypertensive Change", "Atherosclerotic Plaque"]], ["Lecture 3 · Capillaries & Veins", ["Capillary Types", "BBB, Glomerulus & Liver Sinusoids", "Venules & Veins", "Clinical: Edema, Proteinuria, Varicose Veins & DVT"]], ["Lecture 4 · Histology of Blood", ["Blood Composition & Normal Values", "Erythrocytes & Reticulocytes", "Granulocytes", "Agranulocytes & Platelets", "CBC Terms & Left vs Right Shift", "Anemias & RBC Shapes"]], ["Lecture 5 · Granulopoiesis & Megakaryocytopoiesis", ["Granulopoiesis: Stages & Maturation", "Granules, Kinetics & Growth Factors", "The Neutrophil Series in Disease", "Megakaryocytes & Platelet Formation", "Platelets & Thrombocytopenia"]], ["Lecture 8 · Alveoli, Pneumocytes & Pathologies", ["Respiratory Portion & Interalveolar Septum", "Pneumocytes & Alveolar Macrophages", "Surfactant & the Blood-Air Barrier", "Alveolar Pathologies"]]];
 window.CRS_HIS_QUESTIONS = [
 {
 "t": "Smooth Muscle: Structure & Types",
@@ -2309,5 +2309,406 @@ window.CRS_HIS_QUESTIONS = [
 ],
 "slideq": 1,
 "ns": true
+},
+{
+ "t": "Respiratory Portion & Interalveolar Septum",
+ "lv": "Easy",
+ "s": "A lung section shows a passage whose wall is made almost entirely of the openings of alveoli. Small knobs of smooth muscle sit at the rims between the openings, and the passage leads into a cluster of alveoli that share one common space. What is the passage?",
+ "c": [
+  "Terminal bronchiole",
+  "Respiratory bronchiole",
+  "Alveolar duct",
+  "Alveolar sac",
+  "Segmental bronchus"
+ ],
+ "a": 2,
+ "e": "The two clues are a wall that is nothing but alveolar openings, and knobs of smooth muscle at the rims of those openings. That is the alveolar duct. The lecture traces the respiratory portion in order: respiratory bronchiole, then alveolar duct, then alveolar sac, then the alveolus itself. In the alveolar duct the alveoli are packed so tightly that there is no continuous wall left, only the thin rims between neighbouring openings. Those rims still carry small bundles of smooth muscle, seen as knobs in section. The duct then opens into the alveolar sac, a cluster of alveoli that share one central space, which is what the passage leads into here. Both the duct and the alveoli are lined by squamous alveolar (type I) cells.\n\nWhy the other choices are wrong:\n• Terminal bronchiole: A terminal bronchiole has a complete wall of cuboidal epithelium and smooth muscle with no alveoli opening from it; it is the last purely conducting airway.\n• Respiratory bronchiole: A respiratory bronchiole still has a real wall of cuboidal epithelium, interrupted only here and there by alveoli. Its wall is not made entirely of alveolar openings.\n• Alveolar sac: The alveolar sac is the cluster of alveoli that shares one space. It is where this passage leads, not the passage itself, and it has no smooth muscle knobs.\n• Segmental bronchus: A segmental bronchus has cartilage plates, glands and respiratory epithelium. No alveoli open from a bronchus.\n\nTakeaway: A wall made only of alveolar openings with smooth muscle knobs at the rims is the alveolar duct; it opens into alveolar sacs.",
+ "w": [
+  "A terminal bronchiole has a complete wall of cuboidal epithelium and smooth muscle with no alveoli opening from it; it is the last purely conducting airway.",
+  "A respiratory bronchiole still has a real wall of cuboidal epithelium, interrupted only here and there by alveoli. Its wall is not made entirely of alveolar openings.",
+  "",
+  "The alveolar sac is the cluster of alveoli that shares one space. It is where this passage leads, not the passage itself, and it has no smooth muscle knobs.",
+  "A segmental bronchus has cartilage plates, glands and respiratory epithelium. No alveoli open from a bronchus."
+ ],
+ "src": "lec",
+ "fig": [
+  "figs/crs/chs8-ductsac",
+  "figs/crs/chs8-unit"
+ ]
+},
+{
+ "t": "Respiratory Portion & Interalveolar Septum",
+ "lv": "Easy",
+ "s": "Moving down the airway toward the lung periphery, a student looks for the first place where gas exchange can happen. In which part of the airway do alveoli first appear in the wall?",
+ "c": [
+  "Terminal bronchiole",
+  "Respiratory bronchiole",
+  "Alveolar duct wall",
+  "Intrapulmonary bronchus",
+  "Alveolar sac lining"
+ ],
+ "a": 1,
+ "e": "The lecture's NBME high-yield point is that alveoli first appear in the wall of the respiratory bronchiole. The terminal bronchiole is the last airway of the conducting portion: it moves air but cannot exchange gas. The very next generation, the respiratory bronchiole, has a cuboidal wall interrupted by scattered alveoli, so it is the first place where gas exchange is possible and the start of the respiratory portion. After it come the alveolar ducts, the alveolar sacs and the alveoli, where most gas exchange takes place.\n\nWhy the other choices are wrong:\n• Terminal bronchiole: The terminal bronchiole is the last conducting airway. Its wall has no alveoli, so no gas exchange happens there.\n• Alveolar duct wall: Alveolar ducts are lined almost entirely by alveoli, but they come after the respiratory bronchiole, so alveoli have already appeared before this point.\n• Intrapulmonary bronchus: Intrapulmonary bronchi have cartilage plates and glands and are far upstream in the conducting portion with no alveoli.\n• Alveolar sac lining: Alveolar sacs are made of alveoli, but they are at the very end of the tree, well past where alveoli first appear.\n\nTakeaway: Alveoli first appear in the respiratory bronchiole, which marks the start of the respiratory portion.",
+ "w": [
+  "The terminal bronchiole is the last conducting airway. Its wall has no alveoli, so no gas exchange happens there.",
+  "",
+  "Alveolar ducts are lined almost entirely by alveoli, but they come after the respiratory bronchiole, so alveoli have already appeared before this point.",
+  "Intrapulmonary bronchi have cartilage plates and glands and are far upstream in the conducting portion with no alveoli.",
+  "Alveolar sacs are made of alveoli, but they are at the very end of the tree, well past where alveoli first appear."
+ ],
+ "src": "lec",
+ "fig": [
+  "figs/crs/chs8-unit"
+ ]
+},
+{
+ "t": "Respiratory Portion & Interalveolar Septum",
+ "lv": "Easy",
+ "s": "A patient has a lobar pneumonia that spread from alveolus to alveolus within the same lobe without travelling up and down the airways. Which structure in the interalveolar septum allowed this spread?",
+ "c": [
+  "Alveolar pores of Kohn",
+  "Fenestrations in septal capillaries",
+  "Gaps between type II pneumocytes",
+  "Openings of alveolar ducts",
+  "Lymphatic capillaries in the septum"
+ ],
+ "a": 0,
+ "e": "The interalveolar septum, the thin wall between two neighbouring alveoli, contains continuous capillaries, elastic fibers for recoil, reticular fibers for support and small holes called alveolar pores (of Kohn). These pores connect adjacent alveoli directly. The lecture gives their two consequences: they allow collateral air flow, so a region beyond a blocked bronchiole can still be ventilated, and they also let infection spread. Fluid, neutrophils and bacteria in one alveolus can pass straight into the next, which is how a pneumonia spreads through a lobe.\n\nWhy the other choices are wrong:\n• Fenestrations in septal capillaries: Septal capillaries are continuous, not fenestrated, and capillaries connect blood to blood, not one air space to another.\n• Gaps between type II pneumocytes: Type II pneumocytes are joined to type I cells by tight junctions; there are no gaps between them that connect two alveoli.\n• Openings of alveolar ducts: Alveolar duct openings connect alveoli to the duct, so material would travel through the airway, which the stem rules out.\n• Lymphatic capillaries in the septum: Lymphatics drain the interstitium toward the hilum; they do not connect the air spaces of neighbouring alveoli.\n\nTakeaway: Pores of Kohn link neighbouring alveoli: they allow collateral ventilation and the spread of pneumonia.",
+ "w": [
+  "",
+  "Septal capillaries are continuous, not fenestrated, and capillaries connect blood to blood, not one air space to another.",
+  "Type II pneumocytes are joined to type I cells by tight junctions; there are no gaps between them that connect two alveoli.",
+  "Alveolar duct openings connect alveoli to the duct, so material would travel through the airway, which the stem rules out.",
+  "Lymphatics drain the interstitium toward the hilum; they do not connect the air spaces of neighbouring alveoli."
+ ],
+ "src": "lec",
+ "fig": [
+  "figs/crs/chs8-septum"
+ ]
+},
+{
+ "t": "Respiratory Portion & Interalveolar Septum",
+ "lv": "Easy",
+ "s": "An electron micrograph of the interalveolar septum shows capillaries whose endothelial cells form an unbroken lining with no pores and a complete basal lamina. Which type of capillary is this?",
+ "c": [
+  "Fenestrated with diaphragms",
+  "Continuous",
+  "Sinusoidal",
+  "Fenestrated without diaphragms",
+  "Lymphatic"
+ ],
+ "a": 1,
+ "e": "The lecture stresses that alveolar capillary endothelium is continuous, not fenestrated. Continuous capillaries have endothelial cells joined edge to edge with no pores, sitting on a complete basal lamina. That fits the lung: the blood-air barrier must be thin enough for oxygen and carbon dioxide to diffuse, but it must not leak plasma into the air spaces. Gases cross by diffusion through the cells; water and protein are held back. When fluid does leak, as in left heart failure, the result is pulmonary edema. This links back to the capillary types from Lecture 3: continuous in muscle, lung and brain; fenestrated in kidney, gut and glands; sinusoidal in liver, spleen and marrow.\n\nWhy the other choices are wrong:\n• Fenestrated with diaphragms: Fenestrated capillaries with diaphragms are found in the gut and endocrine glands, where fluid and small molecules must move quickly; the alveolar wall must not leak.\n• Sinusoidal: Sinusoids have wide gaps and a broken basal lamina (liver, spleen, marrow). The lung would flood with plasma if its capillaries were like this.\n• Fenestrated without diaphragms: Fenestrated capillaries without diaphragms are the glomerular type, built for filtration, which the alveolus must avoid.\n• Lymphatic: Lymphatic capillaries are blind-ended drainage vessels in the interstitium, not the blood capillaries that exchange gas.\n\nTakeaway: Alveolar capillaries are continuous: thin enough for gas diffusion but tight enough to keep plasma out of the air spaces.",
+ "w": [
+  "Fenestrated capillaries with diaphragms are found in the gut and endocrine glands, where fluid and small molecules must move quickly; the alveolar wall must not leak.",
+  "",
+  "Sinusoids have wide gaps and a broken basal lamina (liver, spleen, marrow). The lung would flood with plasma if its capillaries were like this.",
+  "Fenestrated capillaries without diaphragms are the glomerular type, built for filtration, which the alveolus must avoid.",
+  "Lymphatic capillaries are blind-ended drainage vessels in the interstitium, not the blood capillaries that exchange gas."
+ ],
+ "src": "lec",
+ "fig": [
+  "figs/crs/chs8-cells",
+  "figs/crs/chs8-septalcells"
+ ]
+},
+{
+ "t": "Pneumocytes & Alveolar Macrophages",
+ "lv": "Easy",
+ "s": "A pathologist describes the alveolar lining cells that cover about 95% of the alveolar surface. They are extremely thin squamous cells joined by tight junctions, and they cannot divide. Which cell is this?",
+ "c": [
+  "Type II pneumocyte",
+  "Alveolar macrophage",
+  "Club cell",
+  "Type I pneumocyte",
+  "Capillary endothelial cell"
+ ],
+ "a": 3,
+ "e": "Every feature in the stem matches the type I pneumocyte. Type I cells are very thin squamous cells that cover about 95% of the alveolar surface, even though there are fewer of them than type II cells. Their thinness keeps the diffusion distance short, so their job is gas exchange. They are joined by tight junctions that stop fluid leaking into the air space. They cannot divide, so when they are damaged they are replaced by type II pneumocytes, which act as the stem cells of the alveolus.\n\nWhy the other choices are wrong:\n• Type II pneumocyte: Type II pneumocytes are cuboidal, cover only about 5% of the surface, make surfactant and can divide, which is the opposite of the description.\n• Alveolar macrophage: Alveolar macrophages are wandering phagocytes from blood monocytes; they do not form the epithelial lining.\n• Club cell: Club cells line the bronchioles, not the alveoli, and are cuboidal secretory cells.\n• Capillary endothelial cell: Capillary endothelial cells line the blood side of the barrier, not the alveolar surface.\n\nTakeaway: Type I pneumocyte: thin squamous cell, about 95% of the surface, tight junctions, gas exchange, cannot divide.",
+ "w": [
+  "Type II pneumocytes are cuboidal, cover only about 5% of the surface, make surfactant and can divide, which is the opposite of the description.",
+  "Alveolar macrophages are wandering phagocytes from blood monocytes; they do not form the epithelial lining.",
+  "Club cells line the bronchioles, not the alveoli, and are cuboidal secretory cells.",
+  "",
+  "Capillary endothelial cells line the blood side of the barrier, not the alveolar surface."
+ ],
+ "src": "lec",
+ "fig": [
+  "figs/crs/chs8-type1",
+  "figs/crs/chs8-compare"
+ ]
+},
+{
+ "t": "Pneumocytes & Alveolar Macrophages",
+ "lv": "Easy",
+ "s": "An electron micrograph shows a cuboidal cell bulging into an alveolus at a septal corner. Its apical surface has short microvilli and its cytoplasm is filled with lamellar bodies. What is the main product stored in those lamellar bodies?",
+ "c": [
+  "Mucin glycoprotein",
+  "Neutrophil elastase",
+  "Basement membrane collagen",
+  "Antibacterial lysozyme",
+  "Surfactant phospholipid"
+ ],
+ "a": 4,
+ "e": "A cuboidal cell at a septal corner with microvilli and lamellar bodies is a type II pneumocyte; the lecture calls lamellar bodies on electron microscopy the identifying feature. Lamellar bodies are stacked membrane-bound packets of surfactant. The cell releases them by exocytosis, and the surfactant spreads as a thin film over the alveolar fluid lining. Surfactant is mostly phospholipid, chiefly dipalmitoyl phosphatidylcholine, together with surfactant proteins A to D. It lowers surface tension so alveoli do not collapse at the end of expiration.\n\nWhy the other choices are wrong:\n• Mucin glycoprotein: Mucin is made by goblet cells and submucosal glands in the conducting airways; the alveoli have no mucus-secreting cells.\n• Neutrophil elastase: Elastase comes from neutrophils and macrophages, and in excess it destroys the septa in emphysema; pneumocytes do not store it.\n• Basement membrane collagen: Basement membrane (type IV) collagen is laid down at the base of cells, not stored in lamellar bodies.\n• Antibacterial lysozyme: Lysozyme is an antibacterial enzyme in airway secretions and neutrophil granules, not the content of lamellar bodies.\n\nTakeaway: Lamellar bodies mean type II pneumocyte, and they store surfactant phospholipid.",
+ "w": [
+  "Mucin is made by goblet cells and submucosal glands in the conducting airways; the alveoli have no mucus-secreting cells.",
+  "Elastase comes from neutrophils and macrophages, and in excess it destroys the septa in emphysema; pneumocytes do not store it.",
+  "Basement membrane (type IV) collagen is laid down at the base of cells, not stored in lamellar bodies.",
+  "Lysozyme is an antibacterial enzyme in airway secretions and neutrophil granules, not the content of lamellar bodies.",
+  ""
+ ],
+ "src": "lec",
+ "fig": [
+  "figs/crs/chs8-type2",
+  "figs/crs/chs8-compare"
+ ]
+},
+{
+ "t": "Surfactant & the Blood-Air Barrier",
+ "lv": "Hard",
+ "s": "A 64-year-old man has had worsening breathlessness for two years. His oxygen saturation is normal at rest but falls sharply when he walks, and his diffusing capacity for carbon monoxide is low. Fine crackles are heard at both lung bases. A lung biopsy shows collagen laid down in the alveolar septa between the alveolar epithelium and the capillaries. Why is his oxygen transfer impaired?",
+ "c": [
+  "Type II cells stop releasing surfactant",
+  "Septal capillaries become fenestrated",
+  "Elastic recoil is lost and air is trapped",
+  "The diffusion barrier becomes thicker",
+  "Macrophages fill the alveolar spaces"
+ ],
+ "a": 3,
+ "e": "Work through the stem in three steps. First, the picture is pulmonary fibrosis: slowly worsening breathlessness, fine basal crackles, and a biopsy showing collagen thickening the alveolar septa. Second, the low diffusing capacity tells you the problem is getting gas across the alveolar wall, and oxygen dropping only on exertion fits a diffusion problem: at rest blood spends enough time in the capillary to load oxygen, but on exercise it moves through faster and there is no longer time to equilibrate. Third, connect this to the structure of the blood-air barrier.\n\nThe lecture describes the barrier as three layers: the surfactant film and type I pneumocyte, the fused basal laminae, and the capillary endothelium. It is only about 0.2 to 0.6 µm thick, which is why oxygen and carbon dioxide can cross by simple diffusion. Diffusion falls as the distance increases (Fick's law). The lecture's high-yield point is that anything that thickens the barrier, such as edema fluid or fibrosis, impairs oxygen diffusion. Collagen deposited between the epithelium and the capillary widens the barrier, so less oxygen crosses per unit time.\n\nThe same fibrosis also makes the lung stiff, which is why these patients have a restrictive pattern.\n\nWhy the other choices are wrong:\n• Type II cells stop releasing surfactant: Loss of surfactant causes alveolar collapse, as in neonatal respiratory distress syndrome. It would not explain collagen in the septa or a gradual diffusion problem in a 64-year-old.\n• Septal capillaries become fenestrated: Septal capillaries stay continuous in fibrosis. Fenestration would make them leak, causing edema, and is not what the biopsy shows.\n• Elastic recoil is lost and air is trapped: Loss of elastic recoil with air trapping is emphysema, where septa are destroyed rather than thickened, and the lung becomes over-compliant rather than stiff.\n• Macrophages fill the alveolar spaces: Alveolar spaces filled with cells and fluid is pneumonia. Here the collagen is in the septal walls and the air spaces are open.\n\nTakeaway: Fibrosis or edema thickens the blood-air barrier and slows diffusion: low DLCO and oxygen that falls on exertion.",
+ "w": [
+  "Loss of surfactant causes alveolar collapse, as in neonatal respiratory distress syndrome. It would not explain collagen in the septa or a gradual diffusion problem in a 64-year-old.",
+  "Septal capillaries stay continuous in fibrosis. Fenestration would make them leak, causing edema, and is not what the biopsy shows.",
+  "Loss of elastic recoil with air trapping is emphysema, where septa are destroyed rather than thickened, and the lung becomes over-compliant rather than stiff.",
+  "",
+  "Alveolar spaces filled with cells and fluid is pneumonia. Here the collagen is in the septal walls and the air spaces are open."
+ ],
+ "src": "lec",
+ "fig": [
+  "figs/crs/chs8-barrier",
+  "figs/crs/chs8-patterns"
+ ]
+},
+{
+ "t": "Surfactant & the Blood-Air Barrier",
+ "lv": "Easy",
+ "s": "Surfactant lowers surface tension in the alveoli so they stay open at the end of expiration. Which molecule makes up most of surfactant and is mainly responsible for this effect?",
+ "c": [
+  "Dipalmitoyl lecithin",
+  "Sphingomyelin",
+  "Surfactant protein B",
+  "Cholesterol esters",
+  "Hyaluronic acid"
+ ],
+ "a": 0,
+ "e": "The lecture lists surfactant as mostly phospholipid, chiefly dipalmitoyl phosphatidylcholine, also called dipalmitoyl lecithin, plus surfactant proteins A to D. Type II pneumocytes release it from lamellar bodies, and it spreads as a film over the thin fluid layer lining the alveolus. The phospholipid molecules line up at the air-fluid surface and break up the pull between water molecules, so surface tension falls. Without it, small alveoli would collapse at the end of expiration (by Laplace's law, a smaller radius needs more pressure to stay open). Lecithin is also what the amniotic fluid test measures: a lecithin to sphingomyelin ratio above 2 means the fetal lungs are mature.\n\nWhy the other choices are wrong:\n• Sphingomyelin: Sphingomyelin is the comparison lipid in the amniotic L/S ratio; it stays roughly constant and is not the main surface-active part of surfactant.\n• Surfactant protein B: Surfactant protein B helps spread the film, but it is a minor part by weight; the lipid does most of the work of lowering surface tension.\n• Cholesterol esters: Cholesterol is present only in small amounts and does not make up most of surfactant.\n• Hyaluronic acid: Hyaluronic acid is a ground-substance glycosaminoglycan in connective tissue, not part of surfactant.\n\nTakeaway: Surfactant is mostly dipalmitoyl phosphatidylcholine (lecithin); L/S ratio above 2 means mature fetal lungs.",
+ "w": [
+  "",
+  "Sphingomyelin is the comparison lipid in the amniotic L/S ratio; it stays roughly constant and is not the main surface-active part of surfactant.",
+  "Surfactant protein B helps spread the film, but it is a minor part by weight; the lipid does most of the work of lowering surface tension.",
+  "Cholesterol is present only in small amounts and does not make up most of surfactant.",
+  "Hyaluronic acid is a ground-substance glycosaminoglycan in connective tissue, not part of surfactant."
+ ],
+ "src": "lec",
+ "fig": [
+  "figs/crs/chs8-surfactant"
+ ]
+},
+{
+ "t": "Alveolar Pathologies",
+ "lv": "Hard",
+ "s": "A boy is born at 30 weeks to a mother with poorly controlled diabetes. Minutes after birth he has grunting, nasal flaring and rib retractions, and his chest x-ray shows a fine ground-glass pattern. He dies despite support, and his lungs show collapsed alveoli lined by pink hyaline membranes. Which step before delivery would most likely have lowered his risk?",
+ "c": [
+  "Oxygen for the newborn at birth",
+  "Planned cesarean delivery",
+  "Glucocorticoids to the mother",
+  "Insulin given to the newborn",
+  "Antibiotics during labor"
+ ],
+ "a": 2,
+ "e": "First, recognise the disease. A premature baby with breathing difficulty right after birth, a ground-glass x-ray, collapsed alveoli and pink hyaline membranes is neonatal respiratory distress syndrome. Second, the cause: immature type II pneumocytes make too little surfactant. Surfactant production starts late in fetal life and is not adequate until about 35 weeks, so at 30 weeks there is too little; without it surface tension collapses the alveoli. Third, the extra risk factor: the lecture lists maternal diabetes and cesarean delivery alongside prematurity. In maternal diabetes, fetal hyperinsulinemia slows the maturation of type II cells.\n\nThe lecture's drug link answers the question: glucocorticoids given to the mother before delivery speed up surfactant production by the fetal type II pneumocytes. That is the standard prevention when early delivery is expected. After birth, treatment is surfactant given into the airway.\n\nWhy the other choices are wrong:\n• Oxygen for the newborn at birth: Supplemental oxygen treats low oxygen after birth but does nothing to make the lungs produce surfactant, so it does not prevent the disease.\n• Planned cesarean delivery: Cesarean delivery is itself a risk factor in the lecture, because the baby misses the stress hormones of labor that help the lungs mature.\n• Insulin given to the newborn: The newborn already has high insulin from the mother's high glucose; that excess insulin is what slows surfactant production, so more insulin would not help.\n• Antibiotics during labor: Antibiotics in labor prevent group B streptococcal infection; they do not affect surfactant production or type II cell maturity.\n\nTakeaway: Neonatal RDS is a surfactant deficiency; prevent with maternal glucocorticoids, treat with airway surfactant.",
+ "w": [
+  "Supplemental oxygen treats low oxygen after birth but does nothing to make the lungs produce surfactant, so it does not prevent the disease.",
+  "Cesarean delivery is itself a risk factor in the lecture, because the baby misses the stress hormones of labor that help the lungs mature.",
+  "",
+  "The newborn already has high insulin from the mother's high glucose; that excess insulin is what slows surfactant production, so more insulin would not help.",
+  "Antibiotics in labor prevent group B streptococcal infection; they do not affect surfactant production or type II cell maturity."
+ ],
+ "src": "lec",
+ "fig": [
+  "figs/crs/chs8-rds",
+  "figs/crs/chs8-surfactant"
+ ]
+},
+{
+ "t": "Pneumocytes & Alveolar Macrophages",
+ "lv": "Easy",
+ "s": "Sputum from a long-term smoker contains large cells packed with black carbon particles. These cells live in the alveoli and engulf inhaled dust. From which cell do they arise?",
+ "c": [
+  "Type II pneumocytes",
+  "Blood monocytes",
+  "Fibroblasts",
+  "Neutrophils",
+  "Mast cells"
+ ],
+ "a": 1,
+ "e": "These are alveolar macrophages, also called dust cells. The lecture lists their features: they come from blood monocytes, they engulf dust, carbon and microbes in the air spaces and septa, and they leave the lung either by moving onto the mucociliary escalator, which is why they appear in sputum, or through the lymphatics. In smokers and city dwellers they fill with carbon (anthracotic pigment). Alveolar macrophages belong to the mononuclear phagocyte system, the same family as Kupffer cells and osteoclasts.\n\nWhy the other choices are wrong:\n• Type II pneumocytes: Type II pneumocytes are epithelial cells that make surfactant and replace type I cells; they do not become phagocytes.\n• Fibroblasts: Fibroblasts make collagen in the interstitium. They are not phagocytes and are not found in sputum.\n• Neutrophils: Neutrophils are short-lived phagocytes in acute inflammation. Long-lived dust-laden cells are macrophages, not neutrophils.\n• Mast cells: Mast cells release histamine in allergy and are not the cells that collect inhaled particles.\n\nTakeaway: Alveolar macrophages (dust cells) come from blood monocytes and clear particles via the mucociliary escalator or lymph.",
+ "w": [
+  "Type II pneumocytes are epithelial cells that make surfactant and replace type I cells; they do not become phagocytes.",
+  "",
+  "Fibroblasts make collagen in the interstitium. They are not phagocytes and are not found in sputum.",
+  "Neutrophils are short-lived phagocytes in acute inflammation. Long-lived dust-laden cells are macrophages, not neutrophils.",
+  "Mast cells release histamine in allergy and are not the cells that collect inhaled particles."
+ ],
+ "src": "lec",
+ "fig": [
+  "figs/crs/chs8-septalcells",
+  "figs/crs/chs8-cells"
+ ]
+},
+{
+ "t": "Alveolar Pathologies",
+ "lv": "Hard",
+ "s": "A 59-year-old man with a 45 pack-year smoking history has progressive breathlessness, a barrel-shaped chest and a CT scan showing enlarged air spaces mainly in the upper lobes. Lung histology shows broken alveolar septa with large merged air spaces around the respiratory bronchioles. Which process best explains these changes?",
+ "c": [
+  "Collagen deposition stiffens the septa",
+  "Hyaline membranes block the alveolar ducts",
+  "Type II cells overproduce surfactant",
+  "Elastase digests septal elastic fibers",
+  "Mucus plugs trap air in the alveoli"
+ ],
+ "a": 3,
+ "e": "Step one: a heavy smoker with breathlessness, a barrel chest and enlarged air spaces has emphysema. Step two: upper-lobe disease centred on the respiratory bronchioles is the centriacinar pattern, the form caused by smoking (panacinar, lower-lobe emphysema is the pattern of alpha-1 antitrypsin deficiency). Step three, the mechanism: the lecture describes emphysema as a protease and antiprotease imbalance. Smoke recruits neutrophils and macrophages, which release elastase, and it also inactivates alpha-1 antitrypsin, the main antiprotease. Elastase then digests the elastic fibers of the interalveolar septa. The septa break down and neighbouring alveoli merge into large air spaces, so there is less surface for gas exchange. Losing elastic fibers also removes the recoil that holds small airways open, so they collapse on expiration and trap air, which gives the barrel chest.\n\nWhy the other choices are wrong:\n• Collagen deposition stiffens the septa: Collagen stiffening the septa is pulmonary fibrosis, which makes the lungs small and stiff rather than enlarged.\n• Hyaline membranes block the alveolar ducts: Hyaline membranes are seen in neonatal respiratory distress syndrome and adult ARDS, not in chronic smokers with enlarged air spaces.\n• Type II cells overproduce surfactant: Extra surfactant would not destroy septa; surfactant problems cause collapse, not enlarged air spaces.\n• Mucus plugs trap air in the alveoli: Mucus plugs are a feature of chronic bronchitis and asthma in the conducting airways; they do not break down alveolar walls.\n\nTakeaway: Emphysema: elastase destroys septal elastic fibers. Smoking gives centriacinar upper-lobe disease; alpha-1 antitrypsin deficiency gives panacinar lower-lobe disease.",
+ "w": [
+  "Collagen stiffening the septa is pulmonary fibrosis, which makes the lungs small and stiff rather than enlarged.",
+  "Hyaline membranes are seen in neonatal respiratory distress syndrome and adult ARDS, not in chronic smokers with enlarged air spaces.",
+  "Extra surfactant would not destroy septa; surfactant problems cause collapse, not enlarged air spaces.",
+  "",
+  "Mucus plugs are a feature of chronic bronchitis and asthma in the conducting airways; they do not break down alveolar walls."
+ ],
+ "src": "lec",
+ "fig": [
+  "figs/crs/chs8-emphysema",
+  "figs/crs/chs8-patterns"
+ ]
+},
+{
+ "t": "Surfactant & the Blood-Air Barrier",
+ "lv": "Easy",
+ "s": "At its thinnest point, the blood-air barrier is only about 0.2 µm across. Moving from the alveolar air to the blood, the oxygen passes through the type I pneumocyte and then through which layer before reaching the capillary endothelial cell?",
+ "c": [
+  "A type II pneumocyte",
+  "An interstitial fibroblast",
+  "A layer of smooth muscle",
+  "An internal elastic lamina",
+  "Fused basal laminae"
+ ],
+ "a": 4,
+ "e": "The lecture lists three layers in the blood-air barrier: the surfactant film and type I pneumocyte, the fused basal laminae, and the capillary endothelium. At the thinnest part of the septum the basal lamina of the type I cell and the basal lamina of the endothelial cell merge into one shared layer, with no connective tissue in between. That keeps the barrier at only about 0.2 to 0.6 µm, so oxygen and carbon dioxide can cross quickly by diffusion. On the opposite, thicker side of the capillary there is interstitium with fibers and cells, which is where edema fluid collects first.\n\nWhy the other choices are wrong:\n• A type II pneumocyte: Type II pneumocytes sit at septal corners and make surfactant; they are not part of the thin exchange barrier.\n• An interstitial fibroblast: Fibroblasts are found in the thicker part of the septum, not in the thinnest part of the barrier, where there is no interstitium.\n• A layer of smooth muscle: There is no smooth muscle layer in the blood-air barrier; that would make it far too thick for diffusion.\n• An internal elastic lamina: An internal elastic lamina belongs to arteries, not to capillaries or the alveolar wall.\n\nTakeaway: Blood-air barrier: surfactant and type I cell, fused basal laminae, capillary endothelium; about 0.2 to 0.6 µm.",
+ "w": [
+  "Type II pneumocytes sit at septal corners and make surfactant; they are not part of the thin exchange barrier.",
+  "Fibroblasts are found in the thicker part of the septum, not in the thinnest part of the barrier, where there is no interstitium.",
+  "There is no smooth muscle layer in the blood-air barrier; that would make it far too thick for diffusion.",
+  "An internal elastic lamina belongs to arteries, not to capillaries or the alveolar wall.",
+  ""
+ ],
+ "src": "lec",
+ "fig": [
+  "figs/crs/chs8-barrier",
+  "figs/crs/chs8-type2"
+ ]
+},
+{
+ "t": "Surfactant & the Blood-Air Barrier",
+ "lv": "Easy",
+ "s": "A newborn delivered at 29 weeks has rapid, labored breathing. The cell responsible for the deficient substance has which feature?",
+ "c": [
+  "Cilia",
+  "Lamellar bodies",
+  "Hemosiderin granules",
+  "Mucin granules",
+  "Tight junctions only"
+ ],
+ "a": 1,
+ "e": "Type II pneumocytes store surfactant in lamellar bodies.",
+ "w": [
+  "Cilia are on the airway epithelium, not on type II pneumocytes.",
+  "",
+  "Hemosiderin granules mark heart failure cells (macrophages).",
+  "Mucin granules are in goblet cells of the conducting airways.",
+  "Tight junctions alone describe the type I pneumocyte, which does not make surfactant."
+ ],
+ "slideq": 1,
+ "ns": true
+},
+{
+ "t": "Pneumocytes & Alveolar Macrophages",
+ "lv": "Easy",
+ "s": "After alveolar injury, which cell divides to restore the alveolar lining?",
+ "c": [
+  "Type I pneumocyte",
+  "Type II pneumocyte",
+  "Alveolar macrophage",
+  "Endothelial cell",
+  "Club cell"
+ ],
+ "a": 1,
+ "e": "Type II pneumocytes are the stem cells of the alveolus.",
+ "w": [
+  "Type I pneumocytes cannot divide.",
+  "",
+  "Macrophages clear debris but do not form the epithelium.",
+  "Endothelial cells line the capillary, not the alveolus.",
+  "Club cells repair the bronchiolar lining, not the alveolus."
+ ],
+ "slideq": 1,
+ "ns": true
+},
+{
+ "t": "Alveolar Pathologies",
+ "lv": "Easy",
+ "s": "A 68-year-old man with left heart failure coughs up sputum containing macrophages with golden-brown granules. What do the granules contain?",
+ "c": [
+  "Carbon",
+  "Surfactant",
+  "Hemosiderin",
+  "Mucin",
+  "Melanin"
+ ],
+ "a": 2,
+ "e": "Hemosiderin from phagocytosed red cells: heart failure cells.",
+ "w": [
+  "Carbon gives black, not golden-brown, granules (smokers).",
+  "Surfactant is made by type II pneumocytes, not stored as pigment in macrophages.",
+  "",
+  "Mucin is a goblet cell product.",
+  "Melanin is a skin and eye pigment, not seen in lung macrophages."
+ ],
+ "slideq": 1,
+ "ns": true
+},
+{
+ "t": "Alveolar Pathologies",
+ "lv": "Easy",
+ "s": "A 40-year-old non-smoker has emphysema of the lower lobes and liver disease. Which fiber is being destroyed in the alveolar septa?",
+ "c": [
+  "Collagen type I",
+  "Reticular fibers",
+  "Elastic fibers",
+  "Keratin",
+  "Microtubules"
+ ],
+ "a": 2,
+ "e": "Alpha-1 antitrypsin deficiency: unopposed elastase destroys elastic fibers.",
+ "w": [
+  "Collagen is laid down in fibrosis, not destroyed in emphysema.",
+  "Reticular fibers support the septa but are not the target of elastase.",
+  "",
+  "Keratin is an epithelial intermediate filament, not a septal fiber.",
+  "Microtubules are part of the cytoskeleton, not an extracellular fiber."
+ ],
+ "slideq": 1,
+ "ns": true
 }
 ];

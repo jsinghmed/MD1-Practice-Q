@@ -84,7 +84,7 @@ input[type=range]{accent-color:var(--acc);width:130px}
 kbd{border:1px solid var(--line2);border-bottom-width:2px;border-radius:4px;padding:0 4px;font-size:11px}
 </style></head><body>
 <div class="wrap">
-  <div class="top"><div><h1>Virtual Microscope</h1><div class="sub">Every CRS histology slide from Lectures 1 to 5. Load a slide, pick an objective, focus, and look.</div></div>
+  <div class="top"><div><h1>Virtual Microscope</h1><div class="sub">Every CRS histology slide from Lectures 1 to 5 and 8. Load a slide, pick an objective, focus, and look.</div></div>
     <div class="seg" id="mode"><button data-m="explore" class="on">Explore</button><button data-m="quiz">Spotter quiz</button><button data-m="stains">Stain guide</button></div></div>
 
   <div class="grid" id="main">
@@ -234,6 +234,16 @@ const SLIDES = [
  {id:"megakaryocyte", g:"Marrow", lec:"L5", t:"Megakaryocyte", sub:"Wright-Giemsa marrow", stain:"rom", lab:false,
   look:["By far the <b>largest cell</b> in the field","<b>One</b> huge multilobed nucleus","Abundant granular cytoplasm, next to a marrow sinusoid"],
   hy:"Endomitosis makes one polyploid lobed nucleus. An osteoclast is also giant but has many separate nuclei."}
+
+ ,{id:"alv-ductsac", g:"Lung", lec:"L8", t:"Alveolar duct and alveolar sacs", sub:"H&amp;E, low power", stain:"he", lab:true,
+  look:["Lacy, honeycomb lung parenchyma","Alveolar duct: a passage whose wall is only alveolar openings","Alveolar sac: a cluster of alveoli opening into one shared space"],
+  hy:"Alveoli first appear in the respiratory bronchiole; the alveolar duct has smooth muscle knobs at the rims of its openings."},
+ {id:"alv-septum", g:"Lung", lec:"L8", t:"Interalveolar septum", sub:"H&amp;E, high power", stain:"he", lab:true,
+  look:["A alveolus, C capillary with red cells inside the septum","I: flat type I pneumocyte nuclei; II: rounder type II cells at the corners","M: alveolar macrophages"],
+  hy:"Septal capillaries are continuous, not fenestrated; pores of Kohn connect neighbouring alveoli."},
+ {id:"alv-type1", g:"Lung", lec:"L8", t:"Type I pneumocytes and septal capillaries", sub:"H&amp;E, high power", stain:"he", lab:true,
+  look:["Thin, flattened type I nucleus lining the air space (A)","Erythrocytes packed in the septal capillaries","Very little tissue between air and blood"],
+  hy:"Type I cells cover about 95% of the surface, are joined by tight junctions and cannot divide."}
 ];
 const STAINS = {
  he:{n:"H&E", c:"#c2457a", what:"Hematoxylin (basic) stains acidic DNA and RNA blue-purple; eosin (acidic) stains basic proteins pink.",
@@ -247,7 +257,7 @@ const STAINS = {
  nmb:{n:"New methylene blue", c:"#3a78b5", what:"A supravital stain used on living cells: it precipitates the leftover ribosomal RNA in reticulocytes as a blue network.",
      sw:[["#2a5d9c","Reticulum (RNA) in reticulocytes"],["#e9e1c4","Mature red cells (pale)"]]}
 };
-const GROUPS = ["Muscle","Vessels","Blood","Marrow"];
+const GROUPS = ["Muscle","Vessels","Blood","Marrow","Lung"];
 const OBJ = {4:{z:1, k:.10, col:0xe5484d}, 10:{z:2.2, k:.17, col:0xf5c518}, 40:{z:4.4, k:.3, col:0x3b82f6}, 100:{z:7.5, k:.45, col:0xeeeeee}};
 
 // ---------- state ----------
