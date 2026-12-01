@@ -2583,7 +2583,7 @@ function renderChaps(){
   const vw = view;
   const NO = S.navOpen || {};
   const inQB = ["qbank","quiz","report","search","builder","tests","perf","qsearch","notes"].includes(vw), inAS = ["assess","guides","guide"].includes(vw);
-  const qbO = NO.qb!==undefined ? NO.qb : inQB, asO = NO.as!==undefined ? NO.as : inAS;
+  const qbO = inQB, asO = inAS;   // a group is open only while you are on one of its pages
   const grp = (k, ic, label, on, open, kids) => `<div class="nvwrap${open?" open":""}"><button class="nv nvgrp ${on?"on":""} ${open?"open":""}" data-navgrp="${k}" aria-expanded="${open}"${hid}><span class="ni">${ic}</span><span class="nl">${label}</span><svg class="qbchev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button>`
     + (open ? `<div class="nvkids">${kids}</div>` : "") + `</div>`;
   const KI = {"q": "<path d=\"M6 3h9l4 4v14H6z\"/><path d=\"M15 3v4h4M9 12h7M9 16h5\"/>", "create": "<path d=\"M4 20h4L19 9l-4-4L4 16v4z\"/><path d=\"M13 7l4 4\"/>", "prev": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M7 9h10M7 13h10M7 17h6\"/>", "perf": "<path d=\"M4 4v16h16\"/><path d=\"M8 16v-5M12 16V7M16 16v-4\"/>", "search": "<circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"M21 21l-4.3-4.3\"/>", "notes": "<rect x=\"4\" y=\"4\" width=\"13\" height=\"16\" rx=\"2\"/><path d=\"M8 9h6M8 13h6M17 8h3v12H8\"/>", "form": "<path d=\"M10 6h11M10 12h11M10 18h11\"/><path d=\"M4 5h2v3M4 8h3M4 11.5c0-1 2.5-1 2.5 0S4 14 4 14h3M4 17h2.5l-1 1.5c1 0 1 2-1 2\"/>", "nbme": "<path d=\"M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z\"/><path d=\"M5 17a3 3 0 0 1 3-3h11\"/>", "osce": "<path d=\"M5 3v6a4 4 0 0 0 8 0V3\"/><path d=\"M9 13v2a5 5 0 0 0 10 0v-2\"/><circle cx=\"19\" cy=\"11\" r=\"2\"/>"};
@@ -2605,7 +2605,7 @@ function renderChaps(){
     + navRow('data-act="notebook"'+hid, NVI.book, "My Notebook", "", vw==="notebook")
     + `</div>`;
   const navRest = ``;
-  if (thxAllowed && S.course==="crs") { const tO = NO.thx!==undefined ? NO.thx : vw==="thorax"; h += `<div class="nvg pnav">` + grp("thx", NVI.guide, "Thorax Study Guide", vw==="thorax", tO, thxSide().replace(/^<div class="chap-h">[\s\S]*?<\/div>/, "")) + `</div>`; }
+  if (thxAllowed && S.course==="crs") { const tO = vw==="thorax"; h += `<div class="nvg pnav">` + grp("thx", NVI.guide, "Thorax Study Guide", vw==="thorax", tO, thxSide().replace(/^<div class="chap-h">[\s\S]*?<\/div>/, "")) + `</div>`; }
   h += navRest;
   $("chaps").innerHTML = h;
   finishSide();
@@ -5150,9 +5150,9 @@ document.addEventListener("click", e=>{
   const chapB = t.closest(".chap[data-key],.lchip[data-key]");
   if (chapB) { if (chapB.classList.contains("lec-n")) { LEC_OPEN[chapB.dataset.key] = true; try { localStorage.setItem("jj-lec-open", JSON.stringify(LEC_OPEN)); } catch(e) {} } goKey(chapB.dataset.key); return; }
   { const mv = t.closest("[data-mockv]"); if (mv) { S.mockV = mv.dataset.mockv; view = "assess"; $("side").classList.remove("open"); renderAll(); $("main").scrollTo({top:0}); return; } }
-  { const ng = t.closest("[data-navgrp]"); if (ng) { S.navOpen = S.navOpen || {}; const k = ng.dataset.navgrp; const op = ng.getAttribute("aria-expanded")!=="true"; S.navOpen[k] = op; save();
+  { const ng = t.closest("[data-navgrp]"); if (ng) { S.navOpen = S.navOpen || {}; const k = ng.dataset.navgrp; const op = true; delete S.navOpen[k]; save();
       const fm = (window.JJ_MOCKS||[]).find(m=>m.course===S.course); if (k==="as" && fm) S.mockV = fm.id;
-      const home = {qb:"qbank", as:fm ? "assess" : "guides"}[k];
+      const home = {qb:"qbank", as:fm ? "assess" : "guides", thx:"thorax"}[k];
       if (op && home && view!==home) { view = home; $("side").classList.remove("open"); renderAll(); $("main").scrollTo({top:0}); } else renderChaps(); return; } }
   { const qs = t.closest("[data-qbsec]"); if (qs) { S.qbSec = qs.dataset.qbsec; S.openSec = qs.dataset.qbsec; save(); if (view!=="qbank") { view = "qbank"; renderAll(); $("main").scrollTo({top:0}); } else renderQBank(); return; } }
   { const qt = t.closest("[data-qbt]"); if (qt) { QB_OPEN[qt.dataset.qbt] = !QB_OPEN[qt.dataset.qbt]; renderQBank(); return; } }
@@ -5795,7 +5795,7 @@ window.JJ_STATS = function(st){
 // ---- Updates: version.json says which version is live. When it's newer than this page, a card offers a refresh
 // (skips the logo intro). After a refresh to a new version, "What's new" lists every change since the last one seen.
 const JJ_VERSION = "2026-11-30a";
-const JJ_BUILD = "20261201070731";      // changes on every push, quiet ones included
+const JJ_BUILD = "20261201071413";      // changes on every push, quiet ones included
 const UPD_ICON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>';
 let updLater = "";
 async function updFetch(){ const r = await fetch("version.json?t=" + Date.now(), {cache:"no-store"}); if (!r.ok) throw new Error(r.status); return r.json(); }
