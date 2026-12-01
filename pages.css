@@ -733,3 +733,18 @@ button.pev{width:100%;text-align:left;border-top:0;border-right:0;border-bottom:
 .pwtask[draggable="true"]{cursor:grab}.pwtask.jxdragging{opacity:.45}
 .pday.jxdrop{outline:2px dashed var(--accb);outline-offset:-2px;background:color-mix(in srgb,var(--accb) 6%,var(--card))}
 .jxdraghint{margin-left:auto;font-style:normal;color:var(--dim)}
+
+/* menu v5: full-width rows, hover box, open group gets a blue bar and a darker block, no sideways scrolling */
+.side .chaps{overflow-x:hidden;overflow-y:auto}
+.side .pnav{padding:0!important}
+.side .nvwrap{display:flex;flex-direction:column;border-left:5px solid transparent}
+.side .nvwrap.open{border-left-color:#3d8bfd;background:#2a3542}
+.side .nvwrap .nv{border-left:0}
+.side .nvwrap > .nvgrp{padding-left:13px}
+.side .nv{padding:12px 16px 12px 18px;min-height:46px}
+.side .nv:hover,.side .nv.nvkid:hover{background:#26303c!important;color:#fff}
+.side .nvwrap.open .nv:hover{background:#222b36!important}
+.side .nv .nl{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;line-height:1.25}
+.side .nvkids{margin:0 0 6px 0!important;padding:0!important;border-left:0!important}
+.side .nvkid{padding:9px 14px 9px 38px;min-height:40px;font-size:15px}
+.side .nvgrp.open .qbchev{transform:rotate(90deg)}
