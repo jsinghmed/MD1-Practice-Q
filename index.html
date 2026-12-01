@@ -302,6 +302,7 @@ i.d.M{background:#9c36b5}
 #splitDiv:hover::after,#splitDiv.drag::after{background:var(--teal,#4fb8b0)}
 .app.split ~ #splitPane{display:flex}.app.split ~ #splitDiv{display:block}
 .app.split .main{margin-right:var(--sw,44vw)}
+@media (min-width:901px){ body.jjsplit .ubar,body.jjsplit .ufoot{right:var(--sw,44vw)} body.jjsplit .ubtn{min-width:38px;padding:0 6px} body.jjsplit .ubtn span.lb{display:none} body.jjsplit .ubar .menu>.btn::after{content:none} body.jjsplit .ufoot{font-size:12.5px;gap:6px} }
 .sph{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line);background:var(--panel)}
 .sph select{flex:1;min-width:0;background:var(--card);color:var(--text);border:1px solid var(--line2);border-radius:8px;padding:7px 9px;font:inherit;font-size:13.5px}
 .sph .btn{padding:6px 10px}
@@ -316,6 +317,18 @@ i.d.M{background:#9c36b5}
 .fcsplit .fcp{margin:0 0 12px}
 .fcsfoot{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 14px}.fcsfoot button:disabled,[data-aksend]:disabled{opacity:.5;cursor:default}
 .fcin-anki{color:var(--green,#2b8a3e);font-weight:600}
+.fccombo{display:inline-flex;align-items:stretch;flex:1;min-width:0}.fccombo .fcin{flex:1;min-width:0;border-top-right-radius:0;border-bottom-right-radius:0}
+.fcdd{border:1px solid var(--line2);border-left:0;background:var(--card);color:var(--text);border-radius:0 8px 8px 0;padding:0 10px;font-size:13px;cursor:pointer}
+.fctagb{margin-left:8px;border:1px solid var(--line2);background:var(--card);color:var(--acc,#4fb8b0);border-radius:99px;padding:1px 9px;font-size:11.5px;font-weight:700;text-transform:none;letter-spacing:0;cursor:pointer}
+.fcp{position:relative}
+.fcpopw{position:absolute;left:12px;right:12px;top:52px;z-index:20;background:var(--panel);border:1px solid var(--line2);border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.3);padding:10px;max-height:420px;display:flex;flex-direction:column}
+.fcpopw[hidden]{display:none}
+.fcph{display:flex;align-items:center;gap:8px;margin-bottom:6px}.fcph span{color:var(--muted);font-size:12px;margin-left:auto}.fcph button{background:none;border:0;color:var(--muted);cursor:pointer;font-size:14px}
+.fcpq{width:100%;margin-bottom:6px}
+.fcpl{overflow:auto;min-height:0;flex:1;display:flex;flex-direction:column}
+.fcpi{text-align:left;background:none;border:0;border-radius:7px;padding:6px 10px;color:var(--text);font:inherit;font-size:13.5px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fcpi:hover{background:var(--card)}.fcpi.on{background:var(--accbg,rgba(79,184,176,.14));font-weight:700}
+.fcpe{color:var(--muted);font-size:12.5px;padding:6px 10px}
 #spBody.drag iframe{pointer-events:none}
 #lyBtn{position:fixed;right:16px;bottom:16px;z-index:45;width:36px;height:36px;border-radius:10px;background:var(--panel);border:1px solid var(--line2);color:var(--muted,var(--text));display:grid;place-items:center;cursor:pointer;opacity:.8;box-shadow:0 4px 14px rgba(0,0,0,.25)}
 body.lylock #lyBtn{display:none}
@@ -2977,13 +2990,15 @@ function fcPanel(q){
   const d = FCD, cz = d.type==="cloze", mine = S.fc.map((c,i)=>[c,i]).filter(([c])=>c.qid===q.id);
   return `<div class="fcp" id="fcp">
     <div class="fcrow"><span class="fcseg"><button data-fct="cloze" class="${cz?"on":""}">Cloze</button><button data-fct="basic" class="${cz?"":"on"}">Basic</button></span>
-      <label class="fclbl">Deck <input id="fcDeck" class="fcin" value="${esc(d.deck)}" spellcheck="false" placeholder="Deck name, e.g. AnKing Step Deck or My Decks::CRS" title="Any deck name. Use :: for a subdeck, e.g. My Decks::CRS. Anki creates the deck if it doesn't exist."></label></div>
+      <label class="fclbl">Deck <span class="fccombo"><input id="fcDeck" class="fcin" value="${esc(d.deck)}" spellcheck="false" placeholder="Deck name, e.g. AnKing Step Deck or My Decks::CRS" title="Any deck name. Use :: for a subdeck, e.g. My Decks::CRS. Anki creates the deck if it doesn't exist."><button type="button" class="fcdd" data-fcpop="deck" title="${AKC.decks.length ? "Pick from all " + AKC.decks.length + " of your Anki decks" : "Connect Anki to pick from your decks"}">▾</button></span></label></div>
+    ${AKC.models && AKC.models.length ? `<div class="fcrow"><label class="fclbl" style="flex:1">Note type <select id="fcModel" class="fcin"><option value="">${cz ? "Cloze (default)" : "Basic (default)"}</option>${AKC.models.map(m=>`<option value="${esc(m.name)}"${d.model===m.name?" selected":""}>${esc(m.name)}${m.cloze ? " · cloze" : ""}</option>`).join("")}</select></label></div>` : ""}
     <div class="fcl">${cz ? "Text" : "Front"}</div>
     <div class="fctb"><button data-fcx="bold" title="Bold (Cmd/Ctrl+B)"><b>B</b></button><button data-fcx="italic" title="Italic (Cmd/Ctrl+I)"><i>I</i></button><button data-fcx="underline" title="Underline (Cmd/Ctrl+U)"><u>U</u></button><button data-fcx="red" class="fcred" title="Red text">A</button><button data-fcx="clear" title="Remove formatting">T&#x338;</button>${cz ? `<button data-fcx="cz" class="fcz" title="Hide the selected words as a new cloze (Cmd/Ctrl+Shift+C)">[&hellip;] Cloze</button><button data-fcx="czs" title="Hide the selected words in the same card as the last cloze (Cmd/Ctrl+Shift+Option+C)">[&hellip;] Same card</button>` : ""}</div>
     <div class="fced" id="fcText" contenteditable="true">${fcClean(d.text)}</div>
     <div class="fcl">${cz ? "Back Extra" : "Back"}</div>
     <div class="fced fced2" id="fcExtra" contenteditable="true">${fcClean(d.extra)}</div>
-    <div class="fcl">Tags</div><input id="fcTags" class="fcin" value="${esc(d.tags)}" spellcheck="false" placeholder="Separate tags with spaces, e.g. CRS::Biochemistry Eicosanoids" title="Type any tags, separated by spaces. Use :: for nested tags.">
+    <div class="fcl">Tags${AKC.tags && AKC.tags.length ? ` <button type="button" class="fctagb" data-fcpop="tags">Browse all ${AKC.tags.length} Anki tags</button>` : ""}</div><input id="fcTags" class="fcin" value="${esc(d.tags)}" spellcheck="false" placeholder="Separate tags with spaces, e.g. CRS::Biochemistry Eicosanoids" title="Type any tags, separated by spaces. Use :: for nested tags.">
+    <div class="fcpopw" id="fcPop" hidden></div>
     <div class="fcprev" id="fcPrev">${fcPrevHTML()}</div>
     <div class="fcrow fcact"><span class="muted" style="font-size:12.5px">${S.fc.length ? S.fc.length + " flashcard" + (S.fc.length===1?"":"s") + " written · " : ""}${AKC.on ? "Goes straight into your Anki" : "Downloaded with your other Anki cards"}</span><button class="btn" id="fcCancel">${d.edit>=0 ? "Cancel edit" : "Close"}</button><button class="btn primary" id="fcSave">${d.edit>=0 ? "Save changes" : "Add card"}</button></div>
     ${mine.length ? `<div class="fcl">Your flashcards from this question</div>` + mine.map(([c,i])=>`<div class="fcc">${fcShow(c.text)}${c.extra ? `<div class="fccm" style="color:var(--text);opacity:.8">${fcClean(c.extra)}</div>` : ""}<div class="fccm">${c.type==="cloze" ? "Cloze" : "Basic"} · ${esc(c.deck)}${c.tags ? " · " + esc(c.tags) : ""} · <a data-fce="${i}">edit</a> · <a data-fcd="${i}">delete</a></div></div>`).join("") : ""}
@@ -2996,7 +3011,7 @@ function fcAllList(){
 }
 function fcSync(){
   if (!FCD) return; const tx = $("fcText"), ex = $("fcExtra"), tg = $("fcTags"), dk = $("fcDeck");
-  if (tx) FCD.text = tx.innerHTML; if (ex) FCD.extra = ex.innerHTML; if (tg) FCD.tags = tg.value; if (dk) FCD.deck = dk.value;
+  if (tx) FCD.text = tx.innerHTML; if (ex) FCD.extra = ex.innerHTML; if (tg) FCD.tags = tg.value; if (dk) FCD.deck = dk.value; const md = $("fcModel"); if (md) FCD.model = md.value;
   const p = $("fcPrev"); if (p) p.innerHTML = fcPrevHTML();
 }
 function fcCmd(c){
@@ -3020,7 +3035,7 @@ function fcSave(){
   fcSync(); const d = FCD, text = fcClean(d.text).trim(), extra = fcClean(d.extra).trim();
   if (!fcPlain(text)) { toast("Write the " + (d.type==="cloze" ? "Text" : "Front") + " first"); return; }
   if (d.type==="cloze" && !/\{\{c\d+::/.test(text)) { toast("Add a cloze: select the words to hide and click […] Cloze"); return; }
-  const card = {qid:d.qid, type:d.type, text, extra, tags:d.tags.trim().replace(/\s+/g," "), deck:(d.deck.trim() || "JJ QBank").replace(/\t/g," "), at:Date.now()};
+  const card = {qid:d.qid, type:d.type, text, extra, tags:d.tags.trim().replace(/\s+/g," "), deck:(d.deck.trim() || "JJ QBank").replace(/\t/g," "), model:d.model||"", at:Date.now()};
   const editing = d.edit >= 0;
   if (editing && S.fc[d.edit].nid) { card.nid = S.fc[d.edit].nid; card.sent = S.fc[d.edit].sent; }
   if (editing) S.fc[d.edit] = card; else S.fc.push(card);
@@ -3118,7 +3133,40 @@ function downloadAnki(){
 
 // ---------- Send cards straight into Anki (AnkiConnect), into the deck each card names ----------
 AKC.decks = [];
-async function akDecks(){ try { AKC.decks = (await akc("deckNames")).filter(d=>d!=="Default" || true).sort((a,b)=>a.localeCompare(b)); } catch(e){} return AKC.decks; }
+async function akDecks(){
+  try { AKC.decks = (await akc("deckNames")).sort((a,b)=>a.localeCompare(b)); } catch(e){}
+  try { AKC.tags = (await akc("getTags")).sort((a,b)=>a.localeCompare(b)); } catch(e){}
+  try { const names = await akc("modelNames"); let info = []; try { info = await akc("findModelsByName", { modelNames: names }); } catch(e){}
+    AKC.models = names.map(n=>{ const m = info.find(x=>x && x.name===n); return {name:n, cloze: m ? m.type===1 : /cloze|anking/i.test(n)}; }).sort((a,b)=>a.name.localeCompare(b.name)); } catch(e){}
+  return AKC.decks; }
+AKC.tags = []; AKC.models = [];
+// pop-up lists for the deck box and the tag box
+function fcPopShow(kind, q){
+  const p = $("fcPop"); if (!p) return; const all = kind==="deck" ? AKC.decks : AKC.tags;
+  if (!all.length) { p.hidden = false; p.innerHTML = `<div class="fcpe">Connect Anki to see your ${kind==="deck" ? "decks" : "tags"}.</div>`; return; }
+  const ql = (q||"").toLowerCase(), list = all.filter(x=>!ql || x.toLowerCase().includes(ql));
+  const cur = kind==="tags" ? (($("fcTags")||{}).value||"").split(/\s+/) : [(($("fcDeck")||{}).value||"")];
+  p.dataset.kind = kind; p.hidden = false;
+  p.innerHTML = `<div class="fcph"><b>${kind==="deck" ? "Your Anki decks" : "Your Anki tags"}</b><span>${list.length} of ${all.length}</span><button type="button" data-fcpopx>✕</button></div>
+    <input class="fcin fcpq" data-fcpq placeholder="Search ${kind==="deck" ? "decks" : "tags"}" value="${esc(q||"")}">
+    <div class="fcpl">${list.slice(0,400).map(x=>{ const depth = (x.match(/::/g)||[]).length, leaf = x.split("::").pop();
+      return `<button type="button" class="fcpi ${cur.includes(x) ? "on" : ""}" data-fcpick="${esc(x)}" title="${esc(x)}" style="padding-left:${10 + (ql ? 0 : depth*14)}px">${ql ? esc(x) : esc(leaf)}${cur.includes(x) ? " ✓" : ""}</button>`; }).join("")}${list.length > 400 ? `<div class="fcpe">Showing 400. Type to narrow down.</div>` : ""}</div>`;
+  const qi = p.querySelector("[data-fcpq]"); if (qi && q!==undefined) { qi.focus(); qi.setSelectionRange(qi.value.length, qi.value.length); }
+}
+document.addEventListener("click", e=>{
+  const t = e.target; if (!t.closest) return;
+  const op = t.closest("[data-fcpop]"); if (op) { e.preventDefault(); e.stopPropagation(); const p = $("fcPop");
+    if (p && !p.hidden && p.dataset.kind===op.dataset.fcpop) { p.hidden = true; return; }
+    const go = ()=>fcPopShow(op.dataset.fcpop); if (AKC.on && !AKC.decks.length) akDecks().then(go); else go(); return; }
+  const pk = t.closest("[data-fcpick]"); if (pk) { e.preventDefault(); e.stopPropagation(); const v = pk.dataset.fcpick, p = $("fcPop");
+    if (p.dataset.kind==="deck") { const d = $("fcDeck"); d.value = v; p.hidden = true; }
+    else { const tg = $("fcTags"), have = tg.value.split(/\s+/).filter(Boolean); const i = have.indexOf(v); if (i>=0) have.splice(i,1); else have.push(v); tg.value = have.join(" "); fcPopShow("tags", (p.querySelector("[data-fcpq]")||{}).value||""); }
+    fcSync(); return; }
+  if (t.closest("[data-fcpopx]")) { e.preventDefault(); e.stopPropagation(); $("fcPop").hidden = true; return; }
+  const p = $("fcPop"); if (p && !p.hidden && !t.closest("#fcPop")) p.hidden = true;
+}, true);
+document.addEventListener("input", e=>{ if (e.target.matches && e.target.matches("[data-fcpq]")) fcPopShow($("fcPop").dataset.kind, e.target.value); });
+document.addEventListener("change", e=>{ if (e.target.id==="fcModel" && FCD) { FCD.model = e.target.value; const m = AKC.models.find(x=>x.name===FCD.model); if (m) { const want = m.cloze ? "cloze" : "basic"; if (FCD.type!==want) { fcSync(); FCD.type = want; fcRender(); } } } });
 // Anki can't show data: images, so store them as media files and point the card at the file name.
 async function akMedia(html){
   const m = [...String(html||"").matchAll(/src="data:image\/(png|jpe?g|gif|webp);base64,([^"]+)"/g)]; let out = String(html||"");
@@ -3135,8 +3183,9 @@ async function akModel(cloze){
       for (const n of names) { try { const fl = await akc("modelFieldNames", { modelName:n }); if (f.every(x=>fl.includes(x)) && (k!=="cloze" || /cloze/i.test(n))) { akModels[k] = [n, f]; break; } } catch(e){} } } }
   const m = akModels[cloze ? "cloze" : "basic"]; if (!m) throw new Error(`Anki has no ${cloze ? "Cloze" : "Basic"} note type`); return m;
 }
-async function akPut(deck, cloze, f1, f2, tags, nid){
-  const [model, fl] = await akModel(cloze), fields = { [fl[0]]: await akMedia(f1), [fl[1]]: await akMedia(f2) };
+async function akPut(deck, cloze, f1, f2, tags, nid, want){
+  let mf = null; if (want) { try { const fl0 = await akc("modelFieldNames", { modelName: want }); if (fl0.length >= 2) mf = [want, fl0]; } catch(e){} }
+  const [model, fl] = mf || await akModel(cloze), fields = { [fl[0]]: await akMedia(f1), [fl[1]]: await akMedia(f2) };
   const tg = String(tags||"").split(/\s+/).filter(Boolean).concat("JJ_QBank");
   if (nid) { try { await akc("updateNoteFields", { note: { id: nid, fields } });
       const cards = await akc("findCards", { query: "nid:" + nid }); if (cards.length) { await akc("createDeck", { deck }); await akc("changeDeck", { cards, deck }); }
@@ -3146,7 +3195,7 @@ async function akPut(deck, cloze, f1, f2, tags, nid){
   catch(e){ if (/duplicate/i.test(e.message||"")) { const q = `"deck:${deck.replace(/"/g,'')}" tag:JJ_QBank`; const ns = await akc("findNotes", { query: q });
       if (ns.length) { const inf = await akc("notesInfo", { notes: ns }); const hit = inf.find(n=>n.fields[fl[0]] && n.fields[fl[0]].value===fields[fl[0]]); if (hit) return hit.noteId; } return -1; } throw e; }
 }
-async function fcSendOne(c){ const nid = await akPut(c.deck, c.type==="cloze", c.text, c.extra, c.tags, c.nid > 0 ? c.nid : 0); c.nid = nid; c.sent = Date.now(); return nid; }
+async function fcSendOne(c){ const nid = await akPut(c.deck, c.type==="cloze", c.text, c.extra, c.tags, c.nid > 0 ? c.nid : 0, c.model||""); c.nid = nid; c.sent = Date.now(); return nid; }
 // Everything waiting: written flashcards not in Anki yet (or edited since), plus whole-question cards.
 function akPending(){ S.ankiSent ??= {}; return { fc: S.fc.filter(c=>!c.nid || (c.at||0) > (c.sent||0)), q: S.anki.filter(id=>byId[id] && !S.ankiSent[id]) }; }
 async function akSendAll(btn){
@@ -3181,10 +3230,10 @@ function fcSplitRender(){
   b.innerHTML = `<div class="fcsplit"><div class="fcsh"><h3>${FCD.edit>=0 ? "Edit flashcard" : "Flashcard maker"}</h3>${st}</div>
     <div class="fcsq">${q ? `From: <b>${esc(COURSE_BY_ID[q.course].name)} · ${esc(q.t)}</b>` : "Blank card"}
       ${cq && cq.id!==FCD.qid ? `<button class="btn" data-fcuse>Use this question</button>` : ""}${FCD.qid ? `<button class="btn" data-fcblank>Blank card</button>` : ""}</div>
-    ${fcPanel(q || {id:"__split"})}${dl}
+    ${fcPanel(q || {id:"__split"})}
     <div class="fcsfoot">${akSendBtn("btn primary")}<button class="btn" data-ankidl="1"${S.anki.length + S.fc.length ? "" : " disabled"}>Download file</button></div>
     ${fcAllList()}</div>`;
-  const dk = $("fcDeck"); if (dk) dk.setAttribute("list", "fcDeckList");
+
   const sv = $("fcSave"); if (sv && AKC.on && FCD.edit<0) sv.textContent = "Add to Anki"; else if (sv && AKC.on) sv.textContent = "Save to Anki";
 }
 function fcSplitOpen(q){
@@ -3198,7 +3247,7 @@ function fcSplitOpen(q){
 function fcSplitClick(e){
   const t = e.target, hit = s=>t.closest(s); if (!hit("#spBody .fcsplit")) return;
   const stop = ()=>{ e.stopPropagation(); e.preventDefault(); };
-  if (hit("[data-fct]")) { stop(); fcSync(); FCD.type = hit("[data-fct]").dataset.fct; fcSplitRender(); return; }
+  if (hit("[data-fct]")) { stop(); fcSync(); FCD.type = hit("[data-fct]").dataset.fct; FCD.model = ""; fcSplitRender(); return; }
   if (hit("[data-fcx]")) { stop(); fcCmd(hit("[data-fcx]").dataset.fcx); return; }
   if (hit("#fcSave")) { stop(); fcSave(); return; }
   if (hit("#fcCancel")) { stop(); if (FCD.edit >= 0) FCD = Object.assign(FCD, {text:"", extra:"", edit:-1}); else fcSplitNew(); fcSplitRender(); return; }
@@ -3490,7 +3539,7 @@ function splitToggle(on){
 }
 // Split view is off during a timed block (comes back when the block ends).
 function splitLocked(){ return view==="quiz" && timedActive(); }
-function splitLockSync(){ const lk = splitLocked(); $("app").classList.toggle("split", splitOn && !lk); document.body.classList.toggle("lylock", lk); if (lk && $("lyPop")) lyHide(true); }
+function splitLockSync(){ const lk = splitLocked(); $("app").classList.toggle("split", splitOn && !lk); document.body.classList.toggle("jjsplit", splitOn && !lk); document.body.classList.toggle("lylock", lk); if (lk && $("lyPop")) lyHide(true); }
 function splitShow(src){
   splitSrc = src || ""; try { localStorage.setItem("jj-split", splitSrc); } catch(e){}
   const b = $("spBody"); b.dataset.src = splitSrc; $("spSel").innerHTML = splitOptions();
@@ -5948,7 +5997,7 @@ window.JJ_STATS = function(st){
 // ---- Updates: version.json says which version is live. When it's newer than this page, a card offers a refresh
 // (skips the logo intro). After a refresh to a new version, "What's new" lists every change since the last one seen.
 const JJ_VERSION = "2026-11-30a";
-const JJ_BUILD = "20261201081000";      // changes on every push, quiet ones included
+const JJ_BUILD = "20261201082329";      // changes on every push, quiet ones included
 const UPD_ICON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>';
 let updLater = "";
 async function updFetch(){ const r = await fetch("version.json?t=" + Date.now(), {cache:"no-store"}); if (!r.ok) throw new Error(r.status); return r.json(); }
