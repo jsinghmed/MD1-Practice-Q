@@ -1376,7 +1376,7 @@ button.dst:hover{background:var(--hover)}
 <script src="followups.js?v=1"></script>
 <script src="schedule/md1-fall-2026.js?v=1"></script>
 <script src="schedule/md1-videos.js?v=1"></script>
-<script src="pages.js?v=16"></script>
+<script src="pages.js?v=17"></script>
 <script>
 (function(){
 // =====================================================================
@@ -2436,6 +2436,8 @@ const NVI = {
   list: NVS('<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/>'),
   gear: NVS('<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>'),
   help: NVS('<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.7M12 17h.01"/>'),
+  nephron: NVS('<path d="M6 4a3 3 0 1 0 0 6c3 0 3 3 0 4s-1 6 4 6 4-6 4-12 2-4 4-4v16"/>'),
+  gfr: NVS('<circle cx="12" cy="11" r="6"/><path d="M2 8l5 2M2 14l5-2M18 13l4 6"/>'),
   murmur: NVS('<path d="M5 3v6a4 4 0 0 0 8 0V3"/><path d="M9 13v2a5 5 0 0 0 10 0v-2"/><circle cx="19" cy="11" r="2"/>'),
   micro: NVS('<path d="M7 21h10M9 17h7a3 3 0 0 0 0-6"/><path d="M10 3l4 2-3 7-4-2z"/><path d="M8 13l-1 4"/>'),
   spiro: NVS('<path d="M3 20h18M3 20V4"/><path d="M4 18c2-12 4-12 5-8s3 6 11 7"/>'),
@@ -2598,7 +2600,8 @@ const TOOL_GROUPS = {
         ["Histology", "histo", [["micro", "micro", "Virtual microscope", "3D", "3D virtual microscope"]]],
         ["Biochemistry", "bio", [["lipo", "lipo", "Lipoproteins", "3D", "3D lipoprotein pathways"], ["hb3d", "hb", "Hemoglobin", "3D", "3D hemoglobin: T and R states"]]],
         ["Embryology", "emb", [["heartemb", "embryo", "Heart development", "3D", "3D heart development model"]]],
-        ["Clinical skills", "oth", [["osce", "osce", "OSCE Room", "Lab", "OSCE Room"]]]]
+        ["Clinical skills", "oth", [["osce", "osce", "OSCE Room", "Lab", "OSCE Room"]]]],
+  rns: [["Renal physiology", "phys", [["nephron", "nephron", "Nephron transport map", "Map", "Nephron transport map"], ["gfr", "gfr", "GFR & filtration", "Sim", "GFR & glomerular filtration"]]]]
 };
 const TOOL_VIEWS = new Set(Object.values(TOOL_GROUPS).flatMap(gs=>gs.flatMap(g=>g[2].map(r=>r[0]))));
 function renderChaps(){
@@ -3264,7 +3267,7 @@ document.addEventListener("click", e=>{ const b = e.target.closest && e.target.c
 // ---- "See it in 3D": link a question to the interactive tool that shows it ----
 // A question can carry q.viz = {tool, hash, label, why}; otherwise these keyword rules pick one.
 const VZI = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 22V12M21 7l-9 5-9-5"/></svg>';
-const VIZ_TOOLS = {murmur:{page:"murmurs.html", name:"heart sounds & murmurs", icon:VZI}, micro:{page:"microscope-3d.html", name:"virtual microscope", icon:VZI}, spiro:{page:"spirometry.html", name:"spirometry tool", icon:VZI}, heart3d:{page:"heart-3d.html", name:"3D heart", icon:VZI}, heartemb:{page:"heart-embryo-3d.html", name:"3D heart development model", icon:VZI}, cap:{page:"cardiac-ap.html", name:"cardiac action potentials", icon:VZI},
+const VIZ_TOOLS = {nephron:{page:"nephron.html", name:"nephron transport map", icon:VZI}, gfr:{page:"gfr.html", name:"GFR simulator", icon:VZI}, murmur:{page:"murmurs.html", name:"heart sounds & murmurs", icon:VZI}, micro:{page:"microscope-3d.html", name:"virtual microscope", icon:VZI}, spiro:{page:"spirometry.html", name:"spirometry tool", icon:VZI}, heart3d:{page:"heart-3d.html", name:"3D heart", icon:VZI}, heartemb:{page:"heart-embryo-3d.html", name:"3D heart development model", icon:VZI}, cap:{page:"cardiac-ap.html", name:"cardiac action potentials", icon:VZI},
   pvl:{page:"cardiac-cycle.html", name:"cardiac cycle & PV loop", icon:VZI}, fcurve:{page:"function-curves.html", name:"function curves tool", icon:VZI}, hb3d:{page:"hemoglobin-3d.html", name:"3D hemoglobin: T and R states", icon:VZI}, lipo:{page:"lipoproteins-3d.html", name:"3D lipoprotein pathways", icon:VZI}, starling:{page:"starling.html", name:"3D Starling forces", icon:VZI}, limb3d:{page:"upper-limb-3d.html", name:"3D upper limb", icon:VZI},
   leg3d:{page:"lower-limb-3d.html", name:"3D lower limb", icon:VZI}, plexus:{page:"brachial-plexus.html", name:"brachial plexus", icon:VZI}, ribcage:{page:"rib-cage-3d.html", name:"3D thoracic cage", icon:VZI}};
 // CRS Embryology heart questions open the heart-development model at the matching stage (checked before VIZ_RULES)
@@ -3500,6 +3503,7 @@ const SPLIT_TOOLS = {
   crs: [["heart3d","3D heart atlas","heart-3d.html?v=7"],["heartinj","3D heart injuries","heart-3d.html?v=7#injuries"],["ribcage","3D thoracic cage","rib-cage-3d.html"],
         ["lipo","3D lipoprotein pathways","lipoproteins-3d.html?v=5"],["hb3d","3D hemoglobin: T and R states","hemoglobin-3d.html?v=2"],["starling","3D Starling forces","starling.html?v=2"],["heartemb","3D heart development","heart-embryo-3d.html?v=4"],
         ["cap","Cardiac action potentials","cardiac-ap.html"],["pvl","Cardiac cycle & PV loop","cardiac-cycle.html"],["fcurve","Cardiac & vascular function curves","function-curves.html?v=1"],["spiro","Spirometry & flow-volume loops","spirometry.html?v=1"],["murmur","Heart sounds & murmurs","murmurs.html?v=2"],["micro","3D virtual microscope","microscope-3d.html?v=1"]],
+  rns: [["nephron","Nephron transport map","nephron.html?v=1"],["gfr","GFR & glomerular filtration","gfr.html?v=1"]],
   msk: [["limb3d","3D upper limb","upper-limb-3d.html"],["leg3d","3D lower limb","lower-limb-3d.html"],["plexus","Brachial plexus","brachial-plexus.html"]]};
 const SPLIT_PDFS = ["HY Cardio","HY Biochem","HY Pulmonary","HY Arrows"];
 let splitOn = false, splitSrc = "";
@@ -4963,6 +4967,8 @@ function renderAll(){
   else if (view==="heart3d") showPage(`<div class="page plexpage"><div class="plextop"><button class="btn" data-plexback>← Study Tools</button><h2>3D heart atlas</h2><a class="btn" href="heart-3d.html" target="_blank" rel="noopener">Open in a new tab ↗</a></div><iframe class="plexframe" src="heart-3d.html?v=7" title="Interactive 3D heart atlas"></iframe></div>`);
   else if (view==="ribcage") showPage(`<div class="page plexpage"><div class="plextop"><button class="btn" data-plexback>← Study Tools</button><h2>3D thoracic cage</h2><a class="btn" href="rib-cage-3d.html" target="_blank" rel="noopener">Open in a new tab ↗</a></div><iframe class="plexframe" src="rib-cage-3d.html?v=3" title="Interactive 3D thoracic cage"></iframe></div>`);
   else if (view==="micro") showPage(`<div class="page plexpage"><div class="plextop"><button class="btn" data-plexback>← Study Tools</button><h2>Virtual microscope</h2><a class="btn" href="microscope-3d.html" target="_blank" rel="noopener">Open in a new tab ↗</a></div><iframe class="plexframe" src="microscope-3d.html?v=1" title="3D virtual microscope with the CRS histology slides"></iframe></div>`);
+  else if (view==="nephron") showPage(`<div class="page plexpage"><div class="plextop"><button class="btn" data-plexback>← Study Tools</button><h2>Nephron transport map</h2><a class="btn" href="nephron.html" target="_blank" rel="noopener">Open in a new tab ↗</a></div><iframe class="plexframe" src="nephron.html?v=1" title="Nephron transport map"></iframe></div>`);
+  else if (view==="gfr") showPage(`<div class="page plexpage"><div class="plextop"><button class="btn" data-plexback>← Study Tools</button><h2>GFR &amp; glomerular filtration</h2><a class="btn" href="gfr.html" target="_blank" rel="noopener">Open in a new tab ↗</a></div><iframe class="plexframe" src="gfr.html?v=1" title="GFR and glomerular filtration simulator"></iframe></div>`);
   else if (view==="murmur") showPage(`<div class="page plexpage"><div class="plextop"><button class="btn" data-plexback>← Study Tools</button><h2>Heart sounds &amp; murmurs</h2><a class="btn" href="murmurs.html" target="_blank" rel="noopener">Open in a new tab ↗</a></div><iframe class="plexframe" src="murmurs.html?v=2" title="Heart sounds and murmurs with sound" allow="autoplay"></iframe></div>`);
   else if (view==="spiro") showPage(`<div class="page plexpage"><div class="plextop"><button class="btn" data-plexback>← Study Tools</button><h2>Spirometry &amp; flow-volume loops</h2><a class="btn" href="spirometry.html" target="_blank" rel="noopener">Open in a new tab ↗</a></div><iframe class="plexframe" src="spirometry.html?v=1" title="Spirometry and flow-volume loop simulator"></iframe></div>`);
   else if (view==="heartemb") showPage(`<div class="page plexpage"><div class="plextop"><button class="btn" data-plexback>← Study Tools</button><h2>Heart development (embryo)</h2><a class="btn" href="heart-embryo-3d.html" target="_blank" rel="noopener">Open in a new tab ↗</a></div><iframe class="plexframe" src="heart-embryo-3d.html?v=4" title="Interactive 3D model of heart development"></iframe></div>`);
@@ -5331,7 +5337,7 @@ document.addEventListener("click", e=>{
   if (t.closest("[data-g3d]")) { const b = t.closest("[data-g3d]"), op = b.getAttribute("aria-expanded")!=="true"; try { localStorage.setItem("jj-3d-open", op?"1":"0"); } catch(e) {} b.setAttribute("aria-expanded", op); b.classList.toggle("on", !op && !!(b.nextElementSibling && b.nextElementSibling.querySelector(".on"))); if (b.nextElementSibling) b.nextElementSibling.hidden = !op; return; }
   if (t.closest("[data-toolstoggle]")) { const b = t.closest("[data-toolstoggle]"), op = b.getAttribute("aria-expanded")!=="true"; try { localStorage.setItem("jj-tools-open", op?"1":"0"); } catch(e) {} renderAll(); return; }
   const act = t.closest("[data-act]");
-  if (act) { view = ({build:"builder", plexus:"plexus", limbmov:"limbmov", limb3d:"limb3d", leg3d:"leg3d", cap:"cap", pvl:"pvl", fcurve:"fcurve", lipo:"lipo", hb3d:"hb3d", starling:"starling", micro:"micro", spiro:"spiro", murmur:"murmur", heart3d:"heart3d", heartemb:"heartemb", heartinj:"heartinj", ribcage:"ribcage", viva:"viva", ethics:"ethics", guides:"guides", anki:"anki", notes:"notes", qbank:"qbank", assess:"assess", tests:"tests", perf:"perf", qsearch:"qsearch", notebook:"notebook", planner:"planner", toolshub:"toolshub", jjm:"jjm", news:"news", settings:"settings", help:"help", home:"home"})[act.dataset.act] || "notes"; $("side").classList.remove("open"); renderAll(); $("main").scrollTo({top:0}); return; }
+  if (act) { view = ({build:"builder", plexus:"plexus", limbmov:"limbmov", limb3d:"limb3d", leg3d:"leg3d", cap:"cap", pvl:"pvl", fcurve:"fcurve", lipo:"lipo", hb3d:"hb3d", starling:"starling", micro:"micro", spiro:"spiro", murmur:"murmur", nephron:"nephron", gfr:"gfr", heart3d:"heart3d", heartemb:"heartemb", heartinj:"heartinj", ribcage:"ribcage", viva:"viva", ethics:"ethics", guides:"guides", anki:"anki", notes:"notes", qbank:"qbank", assess:"assess", tests:"tests", perf:"perf", qsearch:"qsearch", notebook:"notebook", planner:"planner", toolshub:"toolshub", jjm:"jjm", news:"news", settings:"settings", help:"help", home:"home"})[act.dataset.act] || "notes"; $("side").classList.remove("open"); renderAll(); $("main").scrollTo({top:0}); return; }
   if (t.closest("[data-plexback]")) { view = TOOL_GROUPS[S.course] ? "toolshub" : "home"; renderAll(); $("main").scrollTo({top:0}); return; }
   // sidebar
   const rv = t.closest("[data-rv]");
@@ -5997,7 +6003,7 @@ window.JJ_STATS = function(st){
 // ---- Updates: version.json says which version is live. When it's newer than this page, a card offers a refresh
 // (skips the logo intro). After a refresh to a new version, "What's new" lists every change since the last one seen.
 const JJ_VERSION = "2026-11-30a";
-const JJ_BUILD = "20261201082329";      // changes on every push, quiet ones included
+const JJ_BUILD = "20261201082803";      // changes on every push, quiet ones included
 const UPD_ICON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>';
 let updLater = "";
 async function updFetch(){ const r = await fetch("version.json?t=" + Date.now(), {cache:"no-store"}); if (!r.ok) throw new Error(r.status); return r.json(); }

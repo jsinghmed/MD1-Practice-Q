@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GFR & Glomerular Filtration</title>
+<script>function jjTheme(){try{var th=localStorage.getItem("msk-theme");document.documentElement.setAttribute("data-theme",th==="dark"?"dark":"light");}catch(e){}}jjTheme();window.addEventListener("storage",function(e){if(e.key==="msk-theme"){jjTheme();if(window.gfDraw)window.gfDraw();}});window.addEventListener("message",function(e){if(e.data==="jj-theme"){jjTheme();if(window.gfDraw)window.gfDraw();}});</script>
+<style>
+:root{--bg:#0d1117;--panel:#161b22;--card:#1c2129;--line:#2a313c;--line2:#353d4a;--text:#e6edf3;--muted:#8b949e;--acc:#4fb8b0;--accbg:rgba(79,184,176,.14);--warn:#f85149;--ok:#3fb950;--hy:#ff7b72;--art:#e5534b;--art2:#b33a34;--caps:#f2a49b;--bow:#e8b04a;--onc:#4aa8ff;--hyd:#ff8a3d;--grid:rgba(255,255,255,.06)}
+:root[data-theme="light"]{--bg:#f6f8fa;--panel:#fff;--card:#f6f8fa;--line:#d0d7de;--line2:#c3cad2;--text:#1f2328;--muted:#59636e;--acc:#1a8c84;--accbg:rgba(26,140,132,.1);--warn:#cf222e;--ok:#1a7f37;--hy:#cf222e;--art:#d1453b;--art2:#9e2a22;--caps:#f0a097;--bow:#d9982a;--onc:#1f6feb;--hyd:#e0661f;--grid:rgba(0,0,0,.06)}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{padding:14px 16px 24px;max-width:1500px;margin:0 auto}
+.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.top h1{font-size:18px;margin:0}.top .sub{color:var(--muted);font-size:13px}
+.btn{background:var(--card);border:1px solid var(--line2);border-radius:9px;padding:7px 12px;font-weight:600;font-size:13px}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.on{background:var(--accbg);border-color:var(--acc)}
+.seg{display:inline-flex;background:var(--card);border:1px solid var(--line2);border-radius:9px;padding:2px;flex-wrap:wrap}
+.seg button{background:none;border:none;border-radius:7px;padding:6px 12px;font-size:12.5px;font-weight:600;color:var(--muted)}
+.seg button.on{background:var(--accbg);color:var(--text);box-shadow:inset 0 0 0 1px var(--acc)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-width:0}
+.card h3{margin:0 0 8px;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.pres{display:flex;flex-wrap:wrap;gap:6px}
+.grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;margin-top:14px;align-items:start}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:14px;align-items:start}
+@media (max-width:1000px){.grid,.grid2{grid-template-columns:minmax(0,1fr)}}
+svg{display:block;width:100%;height:auto;font-family:inherit}
+svg text{font-size:12px;fill:var(--muted)}
+.sl{display:grid;grid-template-columns:170px 1fr 70px;gap:10px;align-items:center;font-size:13px;margin:7px 0}
+.sl label{font-weight:700}.sl label span{display:block;font-weight:400;font-size:11.5px;color:var(--muted)}
+.sl output{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--acc)}
+.tog{display:inline-flex;gap:6px;align-items:center;font-size:13px;font-weight:600;margin-top:4px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.kpi small{display:block;color:var(--muted);font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.kpi b{font-size:20px;font-variant-numeric:tabular-nums}.kpi .ar{font-size:13px;font-weight:800;margin-left:6px}
+.up{color:var(--warn)}.dn{color:#3b82f6}.eq{color:var(--muted)}
+.eqn{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:8px 0;line-height:1.7}
+.hy{color:var(--hy);font-weight:600}
+.box{border:1.5px solid var(--acc);background:var(--accbg);border-radius:10px;padding:8px 12px;margin:8px 0;font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:center}
+th:first-child,td:first-child{text-align:left}
+th{font-size:11px;color:var(--muted);text-transform:uppercase}
+tr.on td{background:var(--accbg)}
+.calc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.calc label{font-size:12px;font-weight:700;color:var(--muted)}
+.calc input,.calc select{width:100%;background:var(--card);border:1px solid var(--line2);border-radius:8px;padding:7px 9px;color:var(--text);font:inherit}
+.qrow{display:grid;grid-template-columns:120px repeat(3,1fr);gap:6px;align-items:center;margin:6px 0}
+.qrow b{font-size:13px}
+.qrow button{background:var(--card);border:1px solid var(--line2);border-radius:8px;padding:7px;font-weight:700}
+.qrow button.sel{border-color:var(--acc);background:var(--accbg)}
+.qrow button.ok{border-color:var(--ok);background:rgba(63,185,80,.18)}
+.qrow button.bad{border-color:var(--warn);background:rgba(248,81,73,.14)}
+.vig{font-size:14px;line-height:1.5;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.score{font-weight:700;color:var(--muted);font-size:13px}
+.hidden{display:none!important}
+</style></head><body>
+<div class="wrap">
+  <div class="top"><div><h1>GFR &amp; Glomerular Filtration</h1><div class="sub">Squeeze or open the afferent and efferent arterioles, change the Starling forces, and watch GFR, renal plasma flow and filtration fraction move.</div></div>
+    <div class="seg" id="mode"><button data-m="explore" class="on">Explore</button><button data-m="quiz">Predict the change</button></div></div>
+
+  <div class="card" id="presetCard"><h3>Scenarios</h3><div class="pres" id="pres"></div></div>
+
+  <div class="grid">
+    <div class="card"><h3>The glomerulus</h3><svg id="glom" viewBox="0 0 640 380"></svg>
+      <div class="kpis" id="kpis" style="margin-top:10px"></div></div>
+    <div class="card" id="ctlCard"><h3>Controls</h3>
+      <div class="sl"><label>Afferent arteriole<span>left: dilated · right: constricted</span></label><input type="range" id="ra" min="40" max="300" value="100"><output id="raV"></output></div>
+      <div class="sl"><label>Efferent arteriole<span>left: dilated · right: constricted</span></label><input type="range" id="re" min="40" max="300" value="100"><output id="reV"></output></div>
+      <div class="sl"><label>Mean arterial pressure<span>mm Hg</span></label><input type="range" id="map" min="40" max="200" value="100"><output id="mapV"></output></div>
+      <div class="sl"><label>Plasma oncotic pressure<span>π in afferent blood (protein)</span></label><input type="range" id="pi" min="12" max="40" value="25"><output id="piV"></output></div>
+      <div class="sl"><label>Bowman's space pressure<span>P<sub>BS</sub>: rises with obstruction</span></label><input type="range" id="pbs" min="5" max="45" value="15"><output id="pbsV"></output></div>
+      <div class="sl"><label>Filtration coefficient<span>K<sub>f</sub>: surface area × permeability</span></label><input type="range" id="kf" min="20" max="160" value="100"><output id="kfV"></output></div>
+      <label class="tog"><input type="checkbox" id="auto"> Autoregulation on (myogenic + tubuloglomerular feedback)</label>
+      <div id="why"></div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card"><h3>Starling forces across the glomerular capillary</h3><svg id="star" viewBox="0 0 520 300"></svg>
+      <div class="eqn" id="eqn"></div></div>
+    <div class="card"><h3>Autoregulation: GFR and renal blood flow vs blood pressure</h3><svg id="autoreg" viewBox="0 0 520 300"></svg>
+      <p class="score" style="margin:6px 0 0">Between about 80 and 180 mm Hg the kidney keeps GFR and RBF almost flat by adjusting the afferent arteriole. Turn autoregulation on and move the blood pressure.</p></div>
+  </div>
+
+  <div class="grid2">
+    <div class="card"><h3>Clearance calculator</h3>
+      <div class="calc"><div><label>Urine conc. U (mg/mL)</label><input id="cu" type="number" value="125" step="any"></div><div><label>Urine flow V (mL/min)</label><input id="cv" type="number" value="1" step="any"></div><div><label>Plasma conc. P (mg/mL)</label><input id="cp" type="number" value="1" step="any"></div></div>
+      <div class="eqn" id="clOut"></div>
+      <table style="margin-top:6px"><tr><th>Substance</th><th>Clearance means</th></tr>
+        <tr><td>Inulin</td><td>= GFR (filtered only, not reabsorbed or secreted)</td></tr>
+        <tr><td>Creatinine</td><td>≈ GFR (slight overestimate: a little is secreted)</td></tr>
+        <tr><td>PAH</td><td>≈ effective renal plasma flow (filtered + secreted, almost all removed)</td></tr>
+        <tr><td>Glucose</td><td>0 normally (all reabsorbed until the transport maximum)</td></tr></table></div>
+    <div class="card"><h3>The classic table</h3><table id="tbl"></table>
+      <p class="score" style="margin:8px 0 0">Filtration fraction = GFR ÷ RPF (normal about 20%). Efferent changes move GFR and RPF in opposite directions, so FF changes a lot.</p></div>
+  </div>
+  <div class="card hidden" id="quizCard" style="margin-top:14px"></div>
+</div>
+
+<script>
+const $ = id=>document.getElementById(id);
+const css = v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+// Teaching model, tuned so every lever moves the way the physiology tables say.
+// Renal plasma flow follows pressure ÷ total arteriolar resistance (afferent ~47%, efferent ~53%).
+// Filtration fraction rises with efferent tone and falls with plasma protein, Bowman's pressure and low Kf.
+// GFR = RPF × FF. The Starling numbers shown are then worked back from GFR, so the equation always balances.
+const BASE = {ra:100, re:100, map:100, pi:25, pbs:15, kf:100};
+const HCT = .45, RPF0 = 660, FF0 = .19, NFP0 = 12;
+function flowFactor(map, auto){ if (!auto) return Math.max(0, (map - 4)/96); if (map < 80) return Math.max(0, (map - 35)/45); if (map > 180) return 1 + (map - 180)/120; return 1; }
+function solve(s){
+  const raM = s.ra/100, reM = s.re/100;
+  const rpf = RPF0*flowFactor(s.map, s.auto)/(.47*raM + .53*reM);
+  let ff = FF0*Math.pow(reM, .7)*Math.pow(25/s.pi, .8)*Math.pow(Math.max(0, 60 - s.pbs)/45, 1.5)*Math.pow(s.kf/100, .6);
+  if (s.map < 70) ff *= Math.max(0, (s.map - 40)/30);   // very low pressure: filtration stops
+  ff = Math.min(.45, ff);
+  const gfr = rpf*ff, rbf = rpf/(1 - HCT);
+  const piE = s.pi/(1 - ff), piM = (s.pi + piE)/2, kf = (RPF0*FF0/NFP0)*s.kf/100, nfp = gfr/kf, pgc = nfp + s.pbs + piM;
+  return {ra:raM, re:reM, rbf, rpf, pgc, gfr, ff, piE, piM, nfp, map:s.map, pbs:s.pbs, pi:s.pi, kf};
+}
+const KF0 = RPF0*FF0/NFP0;
+const S = Object.assign({auto:false, mode:"explore", sc:"normal"}, BASE);
+const SC = [
+ {id:"normal", n:"Normal kidney", v:{}, why:"GFR about 125 mL/min, RPF about 660 mL/min, filtration fraction about 20%."},
+ {id:"affc", n:"Afferent constriction (NSAIDs, sympathetic)", v:{ra:220}, why:"Less blood gets in and less pressure reaches the glomerulus: GFR ↓ and RPF ↓ together, so FF stays about the same. NSAIDs do this by removing the prostaglandins that keep the afferent open."},
+ {id:"affd", n:"Afferent dilation (prostaglandins, high-protein meal)", v:{ra:60}, why:"More flow and more pressure in the glomerulus: GFR ↑ and RPF ↑, FF about the same. Hyperfiltration in early diabetes looks like this."},
+ {id:"effc", n:"Efferent constriction (angiotensin II)", v:{re:180}, why:"Blood backs up in the glomerulus: P_GC ↑ so GFR ↑, but total resistance rises so RPF ↓. GFR ÷ RPF climbs: FF ↑. This is how angiotensin II protects GFR when volume is low. Very strong constriction eventually lowers GFR because π_GC rises too much."},
+ {id:"effd", n:"Efferent dilation (ACE inhibitor / ARB)", v:{re:55}, why:"Pressure drains out of the glomerulus: GFR ↓ while RPF ↑, so FF ↓. That's why creatinine rises a little after starting an ACE inhibitor, and why it's dangerous with bilateral renal artery stenosis."},
+ {id:"ras", n:"Renal artery stenosis + ACE inhibitor", v:{map:62, re:55}, why:"Low pressure reaches the kidney, and the kidney was relying on angiotensin II squeezing the efferent to keep GFR up. Block that and GFR collapses: acute kidney injury."},
+ {id:"stone", n:"Ureteral obstruction (stone)", v:{pbs:32}, why:"Urine can't drain, so pressure in Bowman's space rises and opposes filtration: GFR ↓. RPF doesn't change, so FF ↓."},
+ {id:"hypo", n:"Low plasma protein (nephrotic, liver failure)", v:{pi:16}, why:"Less oncotic pressure holding fluid in the capillary: GFR ↑, RPF unchanged, FF ↑."},
+ {id:"hyper", n:"High plasma protein (multiple myeloma, dehydration)", v:{pi:34}, why:"More oncotic pressure pulls fluid back into the capillary: GFR ↓, FF ↓."},
+ {id:"kf", n:"Glomerular damage (low Kf)", v:{kf:45}, why:"Scarred or thickened membrane, fewer working glomeruli: GFR ↓ with normal pressures."},
+ {id:"shock", n:"Hemorrhage / low blood pressure", v:{map:60, auto:true}, why:"Below about 80 mm Hg autoregulation can't keep up: GFR and RBF fall. Sympathetic tone and angiotensin II then constrict both arterioles."},
+ {id:"triple", n:"NSAID + ACE inhibitor + diuretic", v:{ra:190, re:55, map:85}, why:"The triple whammy: the afferent can't open (NSAID), the efferent can't squeeze (ACE inhibitor), and volume is low (diuretic). GFR falls sharply: acute kidney injury."}
+];
+// ---------- drawing ----------
+function el(t, a, par){ const e = document.createElementNS("http://www.w3.org/2000/svg", t); for (const k in a) e.setAttribute(k, a[k]); if (par) par.appendChild(e); return e; }
+function drawGlom(r){
+  const svg = $("glom"); svg.innerHTML = "";
+  const wA = Math.max(6, 26/Math.sqrt(r.ra)), wE = Math.max(6, 22/Math.sqrt(r.re));
+  el("rect", {x:0, y:0, width:640, height:380, fill:"none"}, svg);
+  // Bowman's capsule
+  el("ellipse", {cx:330, cy:190, rx:150, ry:135, fill:css("--card"), stroke:css("--bow"), "stroke-width":6}, svg);
+  el("path", {d:"M455 250 C520 280 560 300 620 300", stroke:css("--bow"), "stroke-width":26, fill:"none", "stroke-linecap":"round"}, svg);
+  el("text", {x:520, y:338, "font-weight":700}, svg).textContent = "Filtrate → tubule";
+  // afferent and efferent arterioles
+  el("path", {d:"M10 120 L210 175", stroke:css("--art"), "stroke-width":wA, "stroke-linecap":"round"}, svg);
+  el("path", {d:"M210 205 L10 270", stroke:css("--art2"), "stroke-width":wE, "stroke-linecap":"round"}, svg);
+  el("text", {x:14, y:100, "font-weight":700, fill:css("--text")}, svg).textContent = "Afferent" + (S.ra > 130 ? " (constricted)" : S.ra < 80 ? " (dilated)" : "");
+  el("text", {x:14, y:305, "font-weight":700, fill:css("--text")}, svg).textContent = "Efferent" + (S.re > 130 ? " (constricted)" : S.re < 80 ? " (dilated)" : "");
+  // capillary tuft: thicker loops = higher pressure
+  const pw = 5 + (r.pgc - 30)/8;
+  for (let i=0;i<5;i++){ const a = -0.9 + i*0.45, x = 330 + Math.cos(a)*70, y = 190 + Math.sin(a)*70;
+    el("path", {d:`M215 180 Q${x} ${y-40} ${x+20} ${y} Q${x} ${y+40} 215 200`, stroke:css("--caps"), "stroke-width":Math.max(3, pw), fill:"none", opacity:.9}, svg); }
+  // filtration arrows: number of drops scales with GFR
+  const n = Math.round(Math.min(14, r.gfr/12));
+  for (let i=0;i<n;i++){ const a = -1 + i*(2/Math.max(1,n-1)), x = 330 + Math.cos(a)*95, y = 190 + Math.sin(a)*95;
+    el("circle", {cx:x, cy:y, r:4, fill:css("--onc"), opacity:.8}, svg); }
+  el("text", {x:330, y:40, "text-anchor":"middle", "font-weight":800, fill:css("--text"), "font-size":13}, svg).textContent = `P_GC ${r.pgc.toFixed(0)} mm Hg`;
+}
+function arrowOf(v, b, tol){ const d = (v - b)/b; return Math.abs(d) < (tol||.04) ? `<span class="ar eq">–</span>` : d > 0 ? `<span class="ar up">↑</span>` : `<span class="ar dn">↓</span>`; }
+const BR = ()=>solve(Object.assign({}, BASE, {auto:false}));
+function drawKPI(r){ const b = BR();
+  $("kpis").innerHTML = [["GFR", r.gfr.toFixed(0)+" mL/min", r.gfr, b.gfr], ["Renal plasma flow", r.rpf.toFixed(0)+" mL/min", r.rpf, b.rpf], ["Filtration fraction", (r.ff*100).toFixed(0)+"%", r.ff, b.ff],
+    ["Renal blood flow", r.rbf.toFixed(0)+" mL/min", r.rbf, b.rbf], ["P_GC", r.pgc.toFixed(0)+" mm Hg", r.pgc, b.pgc], ["Net filtration pressure", r.nfp.toFixed(1)+" mm Hg", r.nfp, b.nfp]]
+    .map(k=>`<div class="kpi"><small>${k[0]}</small><b>${k[1]}</b>${arrowOf(k[2], k[3])}</div>`).join(""); }
+function drawStar(r){
+  const svg = $("star"); svg.innerHTML = ""; const X = v=>60 + v/70*440;
+  const rows = [["P_GC (pushes out)", r.pgc, css("--hyd"), 1], ["P_BS (pushes back)", r.pbs, css("--bow"), -1], ["π_GC mean (pulls back)", r.piM, css("--onc"), -1], ["Net filtration", r.nfp, css("--ok"), 1]];
+  rows.forEach((x,i)=>{ const y = 30 + i*62; el("text", {x:60, y:y-6, "font-weight":700, fill:css("--text")}, svg).textContent = x[0] + ": " + x[1].toFixed(1) + " mm Hg";
+    el("rect", {x:60, y, width:Math.max(2, X(x[1]) - 60), height:22, rx:5, fill:x[2], opacity:.85}, svg); });
+  [0,10,20,30,40,50,60,70].forEach(v=>{ el("text", {x:X(v), y:290, "text-anchor":"middle"}, svg).textContent = v; });
+  $("eqn").innerHTML = `NFP = (P<sub>GC</sub> − P<sub>BS</sub>) − (π<sub>GC</sub> − π<sub>BS</sub>) = (${r.pgc.toFixed(0)} − ${r.pbs.toFixed(0)}) − (${r.piM.toFixed(1)} − 0) = <b>${r.nfp.toFixed(1)} mm Hg</b><br>GFR = K<sub>f</sub> × NFP = ${(KF0*S.kf/100).toFixed(1)} × ${r.nfp.toFixed(1)} = <b>${r.gfr.toFixed(0)} mL/min</b><br>π rises along the capillary from ${r.pi.toFixed(0)} to ${r.piE.toFixed(0)} mm Hg as protein-free fluid leaves.`;
+}
+function drawAuto(){
+  const svg = $("autoreg"); svg.innerHTML = ""; const X = m=>50 + (m-40)/180*450, Y = v=>260 - v/1.7*220;
+  for (const v of [0,.5,1,1.5]) { el("line", {x1:50, x2:500, y1:Y(v), y2:Y(v), stroke:css("--grid")}, svg); el("text", {x:44, y:Y(v)+4, "text-anchor":"end"}, svg).textContent = Math.round(v*100) + "%"; }
+  for (const m of [40,80,120,160,200]) el("text", {x:X(m), y:280, "text-anchor":"middle"}, svg).textContent = m;
+  el("rect", {x:X(80), y:20, width:X(180)-X(80), height:240, fill:css("--accbg")}, svg);
+  el("text", {x:(X(80)+X(180))/2, y:36, "text-anchor":"middle", "font-weight":700}, svg).textContent = "autoregulatory range";
+  const b = BR(), line = (auto, key, col, dash)=>{ const pts = []; for (let m=40;m<=220;m+=4){ const r = solve(Object.assign({}, S, {map:m, auto})); pts.push([X(m), Y(r[key]/b[key])]); }
+    el("path", {d:"M"+pts.map(p=>p.join(",")).join("L"), fill:"none", stroke:col, "stroke-width":2.5, "stroke-dasharray":dash||""}, svg); };
+  line(false, "gfr", css("--muted"), "5 4"); line(true, "gfr", css("--acc")); line(true, "rbf", css("--art"));
+  const r = solve(S); el("circle", {cx:X(S.map), cy:Y(r.gfr/b.gfr), r:6, fill:css("--acc")}, svg);
+  el("text", {x:60, y:Y(1.55), fill:css("--acc"), "font-weight":700}, svg).textContent = "GFR (autoregulated)";
+  el("text", {x:60, y:Y(1.42), fill:css("--art"), "font-weight":700}, svg).textContent = "RBF (autoregulated)";
+  el("text", {x:60, y:Y(1.29), fill:css("--muted"), "font-weight":700}, svg).textContent = "GFR without autoregulation";
+}
+function drawTbl(){
+  const T = [["Afferent constriction","↓","↓","–","affc"],["Afferent dilation","↑","↑","–","affd"],["Efferent constriction","↑","↓","↑","effc"],["Efferent dilation","↓","↑","↓","effd"],
+    ["↑ Plasma protein","↓","–","↓","hyper"],["↓ Plasma protein","↑","–","↑","hypo"],["Ureter obstruction","↓","–","↓","stone"]];
+  $("tbl").innerHTML = `<tr><th>Change</th><th>GFR</th><th>RPF</th><th>FF</th></tr>` + T.map(t=>`<tr class="${S.sc===t[4] ? "on" : ""}"><td>${t[0]}</td>${t.slice(1,4).map(v=>`<td class="${v==="↑" ? "up" : v==="↓" ? "dn" : "eq"}"><b>${v}</b></td>`).join("")}</tr>`).join("");
+}
+function drawCalc(){
+  const u = +$("cu").value, v = +$("cv").value, p = +$("cp").value, c = p ? u*v/p : 0, g = solve(S).gfr;
+  const ratio = c/g, kind = !p ? "" : ratio > 1.1 ? "more than GFR: the substance is filtered and also <b>secreted</b>" : ratio < .9 ? "less than GFR: the substance is <b>reabsorbed</b>" : "about equal to GFR: filtered only, like inulin";
+  $("clOut").innerHTML = `C = (U × V) ÷ P = (${u} × ${v}) ÷ ${p} = <b>${c.toFixed(1)} mL/min</b><br>Compared with the GFR in the model (${g.toFixed(0)} mL/min): ${kind}.`;
+}
+function drawAll(){ const r = solve(S); drawGlom(r); drawKPI(r); drawStar(r); drawAuto(); drawTbl(); drawCalc();
+  const sc = SC.find(x=>x.id===S.sc); $("why").innerHTML = sc ? `<div class="box"><b>${sc.n}.</b> ${sc.why}</div>` : "";
+  for (const k of ["ra","re"]) $(k+"V").textContent = S[k] < 85 ? "dilated" : S[k] > 120 ? "×" + (S[k]/100).toFixed(1) : "normal";
+  $("mapV").textContent = S.map; $("piV").textContent = S.pi; $("pbsV").textContent = S.pbs; $("kfV").textContent = S.kf + "%"; }
+window.gfDraw = drawAll;
+function setSliders(){ for (const k of ["ra","re","map","pi","pbs","kf"]) $(k).value = S[k]; $("auto").checked = S.auto; }
+function renderPres(){ $("pres").innerHTML = SC.map(s=>`<button class="btn ${S.sc===s.id ? "on" : ""}" data-sc="${s.id}">${s.n}</button>`).join(""); }
+$("pres").addEventListener("click", e=>{ const b = e.target.closest("[data-sc]"); if (!b) return; const sc = SC.find(x=>x.id===b.dataset.sc);
+  Object.assign(S, BASE, {auto:false}, sc.v, {sc:sc.id}); setSliders(); renderPres(); drawAll(); });
+for (const k of ["ra","re","map","pi","pbs","kf"]) $(k).addEventListener("input", e=>{ S[k] = +e.target.value; S.sc = ""; renderPres(); drawAll(); });
+$("auto").addEventListener("change", e=>{ S.auto = e.target.checked; drawAll(); });
+for (const k of ["cu","cv","cp"]) $(k).addEventListener("input", drawCalc);
+
+// ---------- quiz: predict GFR, RPF, FF ----------
+const Q = {n:0, ok:0, cur:null, pick:{}, done:false};
+function quizNext(){ const pool = SC.filter(s=>s.id!=="normal" && s.id!=="shock" && (!Q.cur || s.id!==Q.cur.id)); Q.cur = pool[Math.floor(Math.random()*pool.length)]; Q.pick = {}; Q.done = false;
+  Object.assign(S, BASE, {auto:false, sc:""}); setSliders(); drawAll(); renderQuiz(); }
+function truth(){ const b = BR(), r = solve(Object.assign({}, BASE, {auto:false}, Q.cur.v)), f = (v, w)=>{ const d = (v-w)/w; return Math.abs(d) < .04 ? "–" : d > 0 ? "↑" : "↓"; };
+  return {gfr:f(r.gfr, b.gfr), rpf:f(r.rpf, b.rpf), ff:f(r.ff, b.ff)}; }
+function renderQuiz(){ const t = truth();
+  $("quizCard").innerHTML = `<div style="display:flex;justify-content:space-between"><h3 style="margin:0">Predict the change</h3><span class="score">${Q.ok} / ${Q.n} correct</span></div>
+    <div class="vig" style="margin:8px 0">${Q.cur.n}. What happens to GFR, renal plasma flow and filtration fraction?</div>
+    ${[["gfr","GFR"],["rpf","RPF"],["ff","FF"]].map(([k,l])=>`<div class="qrow"><b>${l}</b>${["↑","↓","–"].map(v=>`<button data-qk="${k}" data-qv="${v}" class="${Q.done ? (v===t[k] ? "ok" : Q.pick[k]===v ? "bad" : "") : Q.pick[k]===v ? "sel" : ""}"${Q.done ? " disabled" : ""}>${v}</button>`).join("")}</div>`).join("")}
+    ${Q.done ? `<div class="box">${Q.cur.why}</div><button class="btn pri" id="qNext">Next</button>` : `<button class="btn pri" id="qCheck"${Object.keys(Q.pick).length < 3 ? " disabled" : ""}>Check</button>`}`; }
+$("quizCard").addEventListener("click", e=>{ const b = e.target.closest("[data-qk]");
+  if (b && !Q.done) { Q.pick[b.dataset.qk] = b.dataset.qv; renderQuiz(); return; }
+  if (e.target.closest("#qCheck")) { const t = truth(); Q.done = true; Q.n++; if (["gfr","rpf","ff"].every(k=>Q.pick[k]===t[k])) Q.ok++;
+    Object.assign(S, BASE, {auto:false}, Q.cur.v, {sc:Q.cur.id}); setSliders(); drawAll(); renderQuiz(); return; }
+  if (e.target.closest("#qNext")) quizNext(); });
+function setMode(m){ S.mode = m; document.querySelectorAll("#mode button").forEach(b=>b.classList.toggle("on", b.dataset.m===m));
+  $("quizCard").classList.toggle("hidden", m!=="quiz"); $("presetCard").classList.toggle("hidden", m==="quiz"); $("ctlCard").classList.toggle("hidden", m==="quiz");
+  if (m==="quiz") { Q.n = 0; Q.ok = 0; quizNext(); $("quizCard").scrollIntoView({behavior:"smooth"}); } else { renderPres(); drawAll(); } }
+$("mode").addEventListener("click", e=>{ const b = e.target.closest("[data-m]"); if (b) setMode(b.dataset.m); });
+// deep link: #sc=<scenario>&m=quiz
+(function(){ const h = new URLSearchParams(location.hash.slice(1)), sc = SC.find(x=>x.id===h.get("sc"));
+  if (sc) Object.assign(S, BASE, sc.v, {sc:sc.id}); setSliders(); renderPres(); if (h.get("m")==="quiz") setMode("quiz"); else drawAll(); })();
+</script>
+</body></html>

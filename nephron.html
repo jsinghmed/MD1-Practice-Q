@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nephron Transport Map</title>
+<script>function jjTheme(){try{var th=localStorage.getItem("msk-theme");document.documentElement.setAttribute("data-theme",th==="dark"?"dark":"light");}catch(e){}}jjTheme();window.addEventListener("storage",function(e){if(e.key==="msk-theme"){jjTheme();if(window.npDraw)window.npDraw();}});window.addEventListener("message",function(e){if(e.data==="jj-theme"){jjTheme();if(window.npDraw)window.npDraw();}});</script>
+<style>
+:root{--bg:#0d1117;--panel:#161b22;--card:#1c2129;--line:#2a313c;--line2:#353d4a;--text:#e6edf3;--muted:#8b949e;--acc:#4fb8b0;--accbg:rgba(79,184,176,.14);--warn:#f85149;--ok:#3fb950;--hy:#ff7b72;--tube:#e8b04a;--tube2:#c98d2a;--cortex:#2a2230;--med1:#3a2638;--med2:#552a3c;--cell:#2b3542;--lumen:#1d2a33;--blood:#3a1f24;--na:#f2c94c;--k:#bb86fc;--cl:#56ccf2;--h:#ff7b72;--ca:#e6edf3;--w:#4aa8ff}
+:root[data-theme="light"]{--bg:#f6f8fa;--panel:#fff;--card:#f6f8fa;--line:#d0d7de;--line2:#c3cad2;--text:#1f2328;--muted:#59636e;--acc:#1a8c84;--accbg:rgba(26,140,132,.1);--warn:#cf222e;--ok:#1a7f37;--hy:#cf222e;--tube:#e0a43a;--tube2:#b77c18;--cortex:#fbf3ee;--med1:#f6e2dc;--med2:#efc9c0;--cell:#eef3f8;--lumen:#fff8e6;--blood:#fde8e8;--na:#c99a06;--k:#7c3aed;--cl:#0e7fb3;--h:#cf222e;--ca:#444;--w:#1f6feb}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{padding:14px 16px 24px;max-width:1500px;margin:0 auto}
+.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.top h1{font-size:18px;margin:0}.top .sub{color:var(--muted);font-size:13px}
+.btn{background:var(--card);border:1px solid var(--line2);border-radius:9px;padding:7px 12px;font-weight:600;font-size:13px}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.on{background:var(--accbg);border-color:var(--acc)}
+.seg{display:inline-flex;background:var(--card);border:1px solid var(--line2);border-radius:9px;padding:2px;flex-wrap:wrap}
+.seg button{background:none;border:none;border-radius:7px;padding:6px 12px;font-size:12.5px;font-weight:600;color:var(--muted)}
+.seg button.on{background:var(--accbg);color:var(--text);box-shadow:inset 0 0 0 1px var(--acc)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-width:0}
+.card h3{margin:0 0 8px;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.grid{display:grid;grid-template-columns:minmax(300px,.85fr) minmax(0,1.3fr);gap:14px;align-items:start}
+@media (max-width:1000px){.grid{grid-template-columns:minmax(0,1fr)}}
+svg{display:block;width:100%;height:auto;font-family:inherit}
+#neph .seg-p{cursor:pointer;transition:stroke-width .15s}
+#neph .seg-p:hover{filter:brightness(1.15)}
+#neph text{font-size:12px;font-weight:700;fill:var(--text);pointer-events:none}
+#neph .sm{font-size:10.5px;font-weight:600;fill:var(--muted)}
+.drugs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.cellsvg text{font-size:11.5px;font-weight:700;fill:var(--text)}
+.cellsvg .lbl{font-size:12px;font-weight:800;fill:var(--muted);letter-spacing:.05em}
+.dot{animation:mv 2.2s linear infinite}
+@keyframes mv{from{offset-distance:0%}to{offset-distance:100%}}
+.blocked{opacity:.35}
+.facts{display:grid;grid-template-columns:130px 1fr;gap:5px 12px;font-size:13px;margin:8px 0}
+.facts b{color:var(--muted)}
+.hy{color:var(--hy);font-weight:600}
+.box{border:1.5px solid var(--acc);background:var(--accbg);border-radius:10px;padding:8px 12px;margin:8px 0;font-size:13px}
+.warnbox{border-color:var(--warn);background:rgba(248,81,73,.08)}
+ul{margin:4px 0 8px;padding-left:18px}li{margin:2px 0}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{padding:6px 7px;border-bottom:1px solid var(--line);text-align:center;vertical-align:top}
+th:first-child,td:first-child{text-align:left}
+th{font-size:11px;color:var(--muted);text-transform:uppercase}
+td.u{color:var(--warn);font-weight:800}td.d{color:#3b82f6;font-weight:800}
+tr.on td{background:var(--accbg)}
+.qopts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.qopts button{text-align:left;background:var(--card);border:1px solid var(--line2);border-radius:9px;padding:9px 11px;font-weight:600}
+.qopts button.ok{border-color:var(--ok);background:rgba(63,185,80,.15)}
+.qopts button.bad{border-color:var(--warn);background:rgba(248,81,73,.12)}
+.vig{font-size:14px;line-height:1.5;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.score{font-weight:700;color:var(--muted);font-size:13px}
+.hidden{display:none!important}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--muted);margin-top:6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+.bar{display:grid;grid-template-columns:110px 1fr 44px;gap:8px;align-items:center;font-size:12.5px;margin:4px 0}
+.bar .tr{height:12px;border-radius:6px;background:rgba(127,127,127,.15);overflow:hidden}.bar .f{height:100%;background:var(--acc);border-radius:6px}
+.bar.on .f{background:var(--tube)}
+</style></head><body>
+<div class="wrap">
+  <div class="top"><div><h1>Nephron Transport Map</h1><div class="sub">Click a segment to open its cell: every channel and transporter, what the hormones do, which diuretic blocks it, and the diseases that copy it.</div></div>
+    <div class="seg" id="mode"><button data-m="seg" class="on">Segments</button><button data-m="diur">Diuretics</button><button data-m="quiz">Quiz</button></div></div>
+
+  <div class="grid">
+    <div class="card">
+      <h3>The nephron</h3>
+      <svg id="neph" viewBox="0 0 420 560"></svg>
+      <div class="legend"><span><i style="background:var(--cortex);border:1px solid var(--line2)"></i>Cortex (300 mOsm)</span><span><i style="background:var(--med2)"></i>Inner medulla (up to 1200 mOsm)</span></div>
+      <h3 style="margin-top:12px">Where the filtered Na⁺ goes back</h3><div id="naBars"></div>
+    </div>
+    <div class="card">
+      <div id="diurPick" class="hidden"><h3>Pick a diuretic</h3><div class="drugs" id="drugs"></div></div>
+      <h3 id="cellTitle">Cell</h3>
+      <svg id="cell" class="cellsvg" viewBox="0 0 660 380"></svg>
+      <div class="legend"><span><i style="background:var(--na)"></i>Na⁺</span><span><i style="background:var(--k)"></i>K⁺</span><span><i style="background:var(--cl)"></i>Cl⁻</span><span><i style="background:var(--h)"></i>H⁺</span><span><i style="background:var(--ca)"></i>Ca²⁺ / Mg²⁺</span><span><i style="background:var(--w)"></i>Water</span><span><i style="background:#9be29b"></i>Glucose / amino acids / HCO₃⁻</span></div>
+      <div id="info"></div>
+      <div id="quizBox" class="hidden"></div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:14px" id="dTblCard"><h3>Diuretics at a glance</h3><table id="dTbl"></table></div>
+</div>
+
+<script>
+const $ = id=>document.getElementById(id);
+// ---------- segments ----------
+// t: transporters. side ap = apical (lumen side), bl = basolateral (blood side), para = between cells.
+// ions: [ion, dir] where dir "in" = lumen→cell (apical) or cell→blood (basolateral); "out" = the reverse.
+const SEG = {
+ glom:{n:"Glomerulus & Bowman's capsule", na:0, water:"Filters about 180 L/day (GFR ~125 mL/min)",
+  t:[], fil:true,
+  does:["Filters plasma through fenestrated endothelium, the glomerular basement membrane and podocyte slits.","Cells and most proteins stay in the blood; the negative charge of the barrier holds back albumin."],
+  horm:["Angiotensin II constricts the efferent arteriole (keeps GFR up).","Prostaglandins dilate the afferent arteriole; NSAIDs remove this."],
+  dis:["Nephrotic syndrome: podocyte damage, proteinuria over 3.5 g/day.","Nephritic syndrome: inflamed glomerulus, hematuria with RBC casts."],
+  hy:"Use the GFR tool for the Starling forces here."},
+ pct:{n:"Proximal convoluted tubule (PCT)", na:67, water:"About 67% of water, follows Na⁺ (isotonic reabsorption)",
+  t:[{s:"ap",y:70,n:"SGLT2",ions:[["Na","in"],["Glu","in"]],drug:"sglt2"},
+     {s:"ap",y:130,n:"Na⁺/amino acid",ions:[["Na","in"],["AA","in"]]},
+     {s:"ap",y:190,n:"NHE3",ions:[["Na","in"],["H","out"]],note:"Angiotensin II stimulates"},
+     {s:"ap",y:250,n:"NaPi",ions:[["Na","in"],["Pi","in"]],note:"PTH inhibits"},
+     {s:"ap",y:310,n:"Aquaporin-1",ions:[["W","in"]]},
+     {s:"bl",y:90,n:"Na⁺/K⁺-ATPase",ions:[["Na","in"],["K","out"]]},
+     {s:"bl",y:170,n:"GLUT2",ions:[["Glu","in"]]},
+     {s:"bl",y:250,n:"NBC1 (Na⁺/HCO₃⁻)",ions:[["Na","in"],["HCO3","in"]]},
+     {s:"cyt",y:190,n:"Carbonic anhydrase",drug:"acet"}],
+  does:["Reabsorbs about 67% of Na⁺ and water, 100% of glucose and amino acids, 80–90% of HCO₃⁻, most phosphate.","H⁺ secreted by NHE3 combines with filtered HCO₃⁻; carbonic anhydrase turns it into CO₂ + H₂O, which enter the cell and rebuild HCO₃⁻ for the blood.","Makes ammonia from glutamine (buffer for acid excretion).","Secretes organic acids and bases (penicillin, uric acid, PAH)."],
+  horm:["Angiotensin II ↑ NHE3 (Na⁺ and HCO₃⁻ reabsorption: contraction alkalosis).","PTH ↓ NaPi, so phosphate is lost in the urine."],
+  dis:["Fanconi syndrome: the whole PCT fails: glucose, amino acids, phosphate, HCO₃⁻ in urine (type 2 RTA).","Type 2 (proximal) RTA: HCO₃⁻ leak, non-anion-gap metabolic acidosis, urine pH can still fall below 5.5.","Glucose spills when plasma glucose exceeds ~200 mg/dL (transport maximum)."],
+  hy:"Glucose threshold ~200 mg/dL; all glucose gone from the tubule above ~375 mg/dL (Tm). SGLT2 inhibitors make the kidney spill glucose on purpose."},
+ dtl:{n:"Thin descending limb", na:0, water:"Water leaves into the hypertonic medulla; NaCl stays",
+  t:[{s:"ap",y:150,n:"Aquaporin-1",ions:[["W","in"]],drug:"mann"},{s:"bl",y:150,n:"Aquaporin-1",ions:[["W","in"]]}],
+  does:["Permeable to water, almost impermeable to NaCl.","Water is pulled out by the hypertonic interstitium, so the fluid becomes more concentrated as it goes down (up to ~1200 mOsm at the hairpin)."],
+  horm:["None directly."], dis:["Osmotic diuretics (mannitol) hold water in the lumen here and in the PCT."],
+  hy:"Concentrating segment: water out, solute stays in."},
+ tal:{n:"Thick ascending limb (TAL)", na:25, water:"Impermeable to water: the diluting segment",
+  t:[{s:"ap",y:90,n:"NKCC2 (Na⁺-K⁺-2Cl⁻)",ions:[["Na","in"],["K","in"],["Cl","in"]],drug:"loop"},
+     {s:"ap",y:180,n:"ROMK",ions:[["K","out"]],note:"K⁺ leaks back: lumen becomes positive"},
+     {s:"bl",y:90,n:"Na⁺/K⁺-ATPase",ions:[["Na","in"],["K","out"]]},
+     {s:"bl",y:180,n:"ClC-Kb",ions:[["Cl","in"]]},
+     {s:"para",y:290,n:"Paracellular Ca²⁺, Mg²⁺",ions:[["Ca","in"],["Mg","in"]],note:"driven by the lumen-positive voltage"}],
+  does:["Reabsorbs about 25% of filtered Na⁺ with K⁺ and 2 Cl⁻, but no water, so the tubular fluid becomes dilute (~100 mOsm).","K⁺ recycles back through ROMK, making the lumen positive; that voltage pushes Ca²⁺ and Mg²⁺ between the cells.","Builds the medullary concentration gradient (countercurrent multiplier).","Macula densa cells at its end sense NaCl and control renin and tubuloglomerular feedback."],
+  horm:["ADH and PTH increase NKCC2 activity a little."],
+  dis:["Bartter syndrome: a mutation in NKCC2, ROMK or ClC-Kb. Looks like a patient on a loop diuretic: hypokalemia, metabolic alkalosis, hypercalciuria, high renin and aldosterone, normal BP."],
+  hy:"Block NKCC2 and you lose Ca²⁺ too: loops lose calcium."},
+ dct:{n:"Distal convoluted tubule (DCT)", na:5, water:"Impermeable to water: keeps diluting",
+  t:[{s:"ap",y:90,n:"NCC (Na⁺-Cl⁻)",ions:[["Na","in"],["Cl","in"]],drug:"thz"},
+     {s:"ap",y:210,n:"TRPV5 Ca²⁺ channel",ions:[["Ca","in"]],note:"PTH ↑"},
+     {s:"bl",y:90,n:"Na⁺/K⁺-ATPase",ions:[["Na","in"],["K","out"]]},
+     {s:"bl",y:210,n:"Na⁺/Ca²⁺ exchanger",ions:[["Ca","in"],["Na","out"]]}],
+  does:["Reabsorbs about 5% of Na⁺ through NCC.","Fine-tunes Ca²⁺ reabsorption under PTH control.","Still impermeable to water, so fluid gets more dilute (early distal tubule is the most dilute)."],
+  horm:["PTH ↑ Ca²⁺ reabsorption (TRPV5).","Aldosterone acts a little here, mostly further down."],
+  dis:["Gitelman syndrome: NCC mutation. Looks like a thiazide: hypokalemia, metabolic alkalosis, hypomagnesemia, LOW urine calcium, normal BP."],
+  hy:"Block NCC and the cell lowers its Na⁺, so the Na⁺/Ca²⁺ exchanger pulls more Ca²⁺ in: thiazides keep calcium (good for calcium stones and osteoporosis)."},
+ cd:{n:"Collecting duct: principal cell", na:3, water:"Variable: 0 to ~20% of water, set by ADH",
+  t:[{s:"ap",y:70,n:"ENaC",ions:[["Na","in"]],drug:"enac",note:"Aldosterone ↑"},
+     {s:"ap",y:150,n:"ROMK",ions:[["K","out"]],note:"K⁺ secretion"},
+     {s:"ap",y:240,n:"Aquaporin-2",ions:[["W","in"]],drug:"vapt",note:"ADH (V2) inserts it"},
+     {s:"bl",y:70,n:"Na⁺/K⁺-ATPase",ions:[["Na","in"],["K","out"]]},
+     {s:"bl",y:240,n:"Aquaporin-3/4",ions:[["W","in"]]},
+     {s:"cyt",y:150,n:"Aldosterone receptor",drug:"spiro"}],
+  does:["ENaC takes Na⁺ in; the lumen becomes negative, which drives K⁺ out through ROMK (K⁺ secretion).","ADH binds V2 receptors, adds aquaporin-2 to the apical membrane, and water follows into the hypertonic medulla to concentrate the urine.","Aldosterone increases ENaC, ROMK and the Na⁺/K⁺ pump: more Na⁺ kept, more K⁺ lost."],
+  horm:["Aldosterone: ↑ Na⁺ reabsorption, ↑ K⁺ and H⁺ secretion.","ADH: ↑ water reabsorption (aquaporin-2), also ↑ urea reabsorption in the inner medulla.","ANP: ↓ Na⁺ reabsorption."],
+  dis:["Liddle syndrome: ENaC stays switched on: hypertension, hypokalemia, metabolic alkalosis, LOW renin and LOW aldosterone. Treat with amiloride.","Primary hyperaldosteronism (Conn): hypertension, hypokalemia, high aldosterone, low renin.","Nephrogenic DI: ADH can't work (V2 or AQP2 defect, lithium): dilute urine that doesn't respond to desmopressin.","SIADH: too much ADH: concentrated urine, hyponatremia. Vaptans block V2.","Type 4 RTA: low aldosterone effect: hyperkalemia with mild acidosis."],
+  hy:"Anything that delivers more Na⁺ to the collecting duct (loops, thiazides) makes it secrete more K⁺: that is why those diuretics cause hypokalemia."},
+ ic:{n:"Collecting duct: α-intercalated cell", na:0, water:"No water role",
+  t:[{s:"ap",y:90,n:"H⁺-ATPase",ions:[["H","out"]],note:"Aldosterone ↑"},
+     {s:"ap",y:190,n:"H⁺/K⁺-ATPase",ions:[["H","out"],["K","in"]]},
+     {s:"bl",y:140,n:"AE1 (Cl⁻/HCO₃⁻)",ions:[["HCO3","in"],["Cl","out"]]},
+     {s:"cyt",y:140,n:"Carbonic anhydrase"}],
+  does:["Secretes H⁺ into the urine and returns new HCO₃⁻ to the blood.","H⁺ is buffered in the urine by phosphate (titratable acid) and ammonia (NH₄⁺).","β-intercalated cells do the reverse (secrete HCO₃⁻ through pendrin) in alkalosis."],
+  horm:["Aldosterone stimulates the H⁺-ATPase."],
+  dis:["Type 1 (distal) RTA: can't secrete H⁺: urine pH stays above 5.5, hypokalemia, calcium phosphate kidney stones. Causes: amphotericin B, Sjögren, lupus."],
+  hy:"Urine pH above 5.5 despite acidosis = distal (type 1) RTA."}
+};
+const ORDER = ["glom","pct","dtl","tal","dct","cd","ic"];
+const ION = {Na:["Na⁺","--na"],K:["K⁺","--k"],Cl:["Cl⁻","--cl"],H:["H⁺","--h"],Ca:["Ca²⁺","--ca"],Mg:["Mg²⁺","--ca"],W:["H₂O","--w"],Glu:["Glucose","#9be29b"],AA:["Amino acids","#9be29b"],Pi:["PO₄³⁻","#9be29b"],HCO3:["HCO₃⁻","#9be29b"]};
+// ---------- diuretics ----------
+// effects on urine and blood: 1 up, -1 down, 0 no change
+const DIU = [
+ {id:"acet", n:"Acetazolamide", cls:"Carbonic anhydrase inhibitor", seg:"pct",
+  u:{Na:1,K:1,Ca:0,HCO3:1}, blood:"Hyperchloremic (non-anion-gap) metabolic acidosis, hypokalemia",
+  uses:"Glaucoma, altitude sickness, idiopathic intracranial hypertension, metabolic alkalosis", se:"Sulfa allergy, calcium phosphate stones, paresthesias",
+  how:"Blocks carbonic anhydrase in the PCT, so filtered HCO₃⁻ can't be reclaimed. It leaves in the urine (alkaline urine) and the blood becomes acidic."},
+ {id:"mann", n:"Mannitol", cls:"Osmotic diuretic", seg:"dtl",
+  u:{Na:1,K:1,Ca:0,HCO3:0}, blood:"Can cause hypernatremia (water loss) or, early, hyponatremia (water pulled out of cells)",
+  uses:"Raised intracranial or intraocular pressure", se:"Pulmonary edema in heart failure, dehydration. Avoid in anuria and heart failure.",
+  how:"Freely filtered, not reabsorbed: it holds water in the PCT and descending limb by osmosis."},
+ {id:"loop", n:"Furosemide (loop)", cls:"Loop diuretic: furosemide, bumetanide, torsemide, ethacrynic acid", seg:"tal",
+  u:{Na:1,K:1,Ca:1,HCO3:0}, blood:"Hypokalemia, metabolic alkalosis, hypocalcemia, hypomagnesemia, hyperuricemia",
+  uses:"Edema (heart failure, cirrhosis, nephrotic syndrome), acute pulmonary edema, hypercalcemia, hyperkalemia", se:"OH DANG: Ototoxicity, Hypokalemia, Dehydration, Allergy (sulfa; not ethacrynic acid), Nephritis (interstitial), Gout",
+  how:"Blocks NKCC2. K⁺ no longer recycles, the lumen-positive voltage collapses, and Ca²⁺ and Mg²⁺ are lost too. More Na⁺ reaches the collecting duct, so more K⁺ and H⁺ are secreted. NSAIDs blunt the effect (loops work partly through prostaglandins)."},
+ {id:"thz", n:"Hydrochlorothiazide (thiazide)", cls:"Thiazide: hydrochlorothiazide, chlorthalidone, metolazone", seg:"dct",
+  u:{Na:1,K:1,Ca:-1,HCO3:0}, blood:"Hypokalemia, metabolic alkalosis, hyponatremia; hyperGLUC: hyperGlycemia, hyperLipidemia, hyperUricemia, hyperCalcemia",
+  uses:"Hypertension, heart failure, calcium kidney stones, osteoporosis, nephrogenic diabetes insipidus", se:"Sulfa allergy, hyponatremia in the elderly, gout",
+  how:"Blocks NCC in the DCT. Calcium is kept (low urine Ca²⁺), which is the opposite of loops."},
+ {id:"spiro", n:"Spironolactone", cls:"Aldosterone receptor antagonist: spironolactone, eplerenone", seg:"cd",
+  u:{Na:1,K:-1,Ca:0,HCO3:0}, blood:"Hyperkalemia, metabolic acidosis",
+  uses:"Primary hyperaldosteronism, heart failure (mortality benefit), cirrhosis with ascites, hirsutism/PCOS", se:"Hyperkalemia; spironolactone: gynecomastia and impotence (antiandrogen). Eplerenone avoids those.",
+  how:"Blocks the aldosterone receptor in principal cells, so fewer ENaC channels and pumps are made: Na⁺ lost, K⁺ and H⁺ kept."},
+ {id:"enac", n:"Amiloride", cls:"ENaC blocker: amiloride, triamterene", seg:"cd",
+  u:{Na:1,K:-1,Ca:0,HCO3:0}, blood:"Hyperkalemia, metabolic acidosis",
+  uses:"With a loop or thiazide to save K⁺; Liddle syndrome; lithium-induced nephrogenic DI", se:"Hyperkalemia",
+  how:"Plugs ENaC directly. No Na⁺ entry means no lumen-negative voltage, so K⁺ secretion stops."},
+ {id:"sglt2", n:"Empagliflozin (SGLT2 inhibitor)", cls:"SGLT2 inhibitor: -gliflozins", seg:"pct",
+  u:{Na:1,K:0,Ca:0,HCO3:0}, blood:"Lower glucose; risk of euglycemic DKA",
+  uses:"Type 2 diabetes, heart failure, chronic kidney disease", se:"Genital fungal infections and UTIs, volume depletion, euglycemic DKA",
+  how:"Blocks SGLT2 in the PCT: glucose and Na⁺ spill into the urine (glycosuria and mild osmotic diuresis)."},
+ {id:"vapt", n:"Tolvaptan (vaptan)", cls:"V2 receptor antagonist: tolvaptan, conivaptan", seg:"cd",
+  u:{Na:0,K:0,Ca:0,HCO3:0}, blood:"Corrects hyponatremia (raises Na⁺)",
+  uses:"SIADH, euvolemic or hypervolemic hyponatremia", se:"Overly fast Na⁺ correction (osmotic demyelination), liver injury",
+  how:"Blocks ADH at V2, so aquaporin-2 isn't inserted: water is lost without salt (aquaresis)."}
+];
+const S = {seg:"pct", drug:null, mode:"seg"};
+const css = v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim() || v;
+
+// ---------- nephron diagram ----------
+const PATHS = {
+ glom:"M70 110 a32 32 0 1 0 0.1 0",
+ pct:"M100 100 C150 60 175 140 140 150 C110 160 120 200 170 190 C215 180 210 225 195 245",
+ dtl:"M195 245 L195 500",
+ tal:"M220 500 L220 260",
+ dct:"M220 260 C230 200 270 210 268 170 C266 130 300 120 320 140",
+ cd:"M320 140 C345 160 345 160 345 200 L345 530",
+ ic:"M357 200 L357 530"
+};
+function drawNeph(){
+  const svg = $("neph"), d = S.mode==="diur" && S.drug ? DIU.find(x=>x.id===S.drug) : null;
+  let h = `<defs><linearGradient id="medg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${css("--med1")}"/><stop offset="1" stop-color="${css("--med2")}"/></linearGradient></defs>
+    <rect x="0" y="0" width="420" height="230" fill="${css("--cortex")}"/><rect x="0" y="230" width="420" height="330" fill="url(#medg)"/>
+    <text x="10" y="20" class="sm">CORTEX · 300 mOsm</text><text x="10" y="250" class="sm">OUTER MEDULLA · 600</text><text x="10" y="545" class="sm">INNER MEDULLA · 1200</text>
+    <path d="M195 500 C195 535 220 535 220 500" fill="none" stroke="${css("--tube")}" stroke-width="10" stroke-linecap="round"/>`;
+  // afferent/efferent & glomerulus
+  h += `<path d="M20 70 L60 100 M60 120 L20 150" stroke="#d1495b" stroke-width="6" fill="none" stroke-linecap="round"/><text x="8" y="62" class="sm">afferent</text><text x="8" y="168" class="sm">efferent</text>`;
+  for (const k of ORDER) {
+    const on = S.mode==="seg" ? S.seg===k : d && d.seg===k, w = k==="dtl" ? 8 : k==="glom" ? 0 : 14;
+    if (k==="glom") { h += `<g class="seg-p" data-seg="glom"><circle cx="70" cy="110" r="34" fill="${css("--lumen")}" stroke="${on ? css("--acc") : css("--tube2")}" stroke-width="${on ? 5 : 3}"/><circle cx="70" cy="110" r="20" fill="#d1495b" opacity=".75"/></g>`; continue; }
+    h += `<path class="seg-p" data-seg="${k}" d="${PATHS[k]}" fill="none" stroke="${on ? css("--acc") : (k==="ic" ? css("--tube2") : css("--tube"))}" stroke-width="${on ? w+5 : w}" stroke-linecap="round" ${k==="ic" ? 'stroke-dasharray="4 5"' : ""}/>`;
+  }
+  h += `<circle cx="226" cy="262" r="7" fill="#ff8a3d"/><text x="232" y="282" class="sm">macula densa</text>`;
+  const L = {glom:[62,58,"Glomerulus"], pct:[150,52,"PCT"], dtl:[150,380,"Thin desc."], tal:[228,380,"TAL"], dct:[275,110,"DCT"]};
+  for (const k in L) h += `<text x="${L[k][0]}" y="${L[k][1]}">${L[k][2]}</text>`;
+  h += `<text transform="translate(331 470) rotate(-90)">Collecting duct: principal</text><text transform="translate(378 470) rotate(-90)">α-intercalated</text>`;
+  if (d) { const p = {pct:[150,150],dtl:[195,350],tal:[220,350],dct:[268,170],cd:[345,250]}[d.seg]; if (p) h += `<g><circle cx="${p[0]}" cy="${p[1]}" r="16" fill="none" stroke="${css("--warn")}" stroke-width="3"/><path d="M${p[0]-9} ${p[1]-9} L${p[0]+9} ${p[1]+9} M${p[0]+9} ${p[1]-9} L${p[0]-9} ${p[1]+9}" stroke="${css("--warn")}" stroke-width="3"/></g>`; }
+  svg.innerHTML = h;
+}
+$("neph").addEventListener("click", e=>{ const p = e.target.closest("[data-seg]"); if (!p) return; if (S.mode!=="seg") setMode("seg"); S.seg = p.dataset.seg; render(); });
+
+// ---------- cell diagram ----------
+function drawCell(){
+  const svg = $("cell"), k = S.mode==="diur" && S.drug ? DIU.find(x=>x.id===S.drug).seg : S.seg, sg = SEG[k], drug = S.mode==="diur" ? S.drug : null;
+  $("cellTitle").textContent = sg.n;
+  let h = `<rect x="0" y="0" width="190" height="380" fill="${css("--lumen")}"/><rect x="470" y="0" width="190" height="380" fill="${css("--blood")}"/>
+    <rect x="190" y="18" width="280" height="300" rx="14" fill="${css("--cell")}" stroke="${css("--line2")}" stroke-width="2"/>
+    <rect x="190" y="328" width="280" height="30" rx="10" fill="${css("--cell")}" stroke="${css("--line2")}" stroke-width="2" opacity=".55"/>
+    <text x="16" y="24" class="lbl">TUBULE LUMEN (URINE)</text><text x="486" y="24" class="lbl">BLOOD (INTERSTITIUM)</text><text x="300" y="44" class="lbl" text-anchor="middle">CELL</text>`;
+  if (sg.fil) { h += `<text x="330" y="170" text-anchor="middle">Filtration barrier: fenestrated endothelium → GBM → podocytes</text><text x="330" y="195" text-anchor="middle" class="lbl">blood → urine (no transporters)</text>`; svg.innerHTML = h; return; }
+  sg.t.forEach((t, i)=>{
+    const blocked = drug && t.drug===drug, x = t.s==="ap" ? 190 : t.s==="bl" ? 470 : 330, y = t.y + 20;
+    if (t.s==="cyt") { h += `<g class="${blocked ? "" : ""}"><rect x="${x-80}" y="${y-14}" width="160" height="28" rx="14" fill="${css("--accbg")}" stroke="${blocked ? css("--warn") : css("--acc")}" stroke-width="2"/><text x="${x}" y="${y+4}" text-anchor="middle">${t.n}</text>${blocked ? xMark(x+86, y) : ""}</g>`; return; }
+    if (t.s==="para") { h += `<text x="330" y="378" text-anchor="middle" class="lbl" style="font-size:10.5px">${t.n}: ${t.note}</text>`;
+      t.ions.forEach((io, j)=>{ const c = ION[io[0]]; const py = 339 + j*16; h += arrow(150, py, 510, py, css(c[1]), blocked, c[0], j*0.4); }); return; }
+    h += `<circle cx="${x}" cy="${y}" r="15" fill="${css("--panel")}" stroke="${blocked ? css("--warn") : css("--acc")}" stroke-width="3"/>`;
+    h += `<text x="${t.s==="ap" ? x+22 : x-22}" y="${y-18}" text-anchor="${t.s==="ap" ? "start" : "end"}">${t.n}</text>`;
+    if (t.note) h += `<text x="${t.s==="ap" ? x+22 : x-22}" y="${y+30}" text-anchor="${t.s==="ap" ? "start" : "end"}" class="lbl" style="font-size:10.5px">${t.note}</text>`;
+    t.ions.forEach((io, j)=>{ const c = ION[io[0]], off = (j - (t.ions.length-1)/2)*10, inward = io[1]==="in";
+      // apical: lumen(left)→cell(right) is "in". basolateral: cell(left)→blood(right) is "in".
+      const x1 = x - 60, x2 = x + 60, yy = y + off;
+      h += inward ? arrow(x1, yy, x2, yy, css(c[1]), blocked, c[0], j*.5) : arrow(x2, yy, x1, yy, css(c[1]), blocked, c[0], j*.5); });
+    if (blocked) h += xMark(x, y);
+  });
+  svg.innerHTML = h;
+}
+function xMark(x, y){ return `<path d="M${x-12} ${y-12} L${x+12} ${y+12} M${x+12} ${y-12} L${x-12} ${y+12}" stroke="${css("--warn")}" stroke-width="4" stroke-linecap="round"/>`; }
+let AID = 0;
+function arrow(x1, y1, x2, y2, col, blocked, lab, delay){
+  const id = "a" + (AID++), dir = x2 > x1 ? 1 : -1;
+  let s = `<path id="${id}" d="M${x1} ${y1} L${x2} ${y2}" stroke="${col}" stroke-width="2" opacity="${blocked ? .25 : .65}" fill="none"/>
+    <path d="M${x2} ${y2} l${-8*dir} -4 l0 8 z" fill="${col}" opacity="${blocked ? .25 : .9}"/>`;
+  if (!blocked) s += `<circle r="4.5" fill="${col}" class="dot" style="offset-path:path('M${x1} ${y1} L${x2} ${y2}');animation-delay:${delay||0}s"/>`;
+  s += `<text x="${x1 + (dir>0 ? -6 : 6)}" y="${y1 + 4}" text-anchor="${dir>0 ? "end" : "start"}" style="font-size:10.5px;font-weight:800;fill:${col}">${lab}</text>`;
+  return s;
+}
+// ---------- info ----------
+function renderInfo(){
+  if (S.mode==="quiz") { $("info").innerHTML = ""; return; }
+  if (S.mode==="diur") { const d = DIU.find(x=>x.id===S.drug); if (!d) { $("info").innerHTML = `<div class="box">Pick a diuretic above to see where it works and what it does.</div>`; return; }
+    const sym = v=>v>0 ? '<b style="color:var(--warn)">↑</b>' : v<0 ? '<b style="color:#3b82f6">↓</b>' : "–";
+    $("info").innerHTML = `<h2 style="font-size:17px;margin:8px 0 4px">${d.n}</h2><div class="facts"><b>Class</b><span>${d.cls}</span><b>Acts on</b><span>${SEG[d.seg].n}</span>
+      <b>Urine</b><span>Na⁺ ${sym(d.u.Na)} · K⁺ ${sym(d.u.K)} · Ca²⁺ ${sym(d.u.Ca)} · HCO₃⁻ ${sym(d.u.HCO3)}</span><b>Blood</b><span>${d.blood}</span><b>Used for</b><span>${d.uses}</span><b>Watch for</b><span>${d.se}</span></div>
+      <div class="box">${d.how}</div>`; return; }
+  const sg = SEG[S.seg];
+  $("info").innerHTML = `<div class="facts"><b>Na⁺ reabsorbed</b><span>${sg.na ? "about " + sg.na + "% of the filtered load" : "–"}</span><b>Water</b><span>${sg.water}</span></div>
+    <b>What it does</b><ul>${sg.does.map(x=>`<li>${x}</li>`).join("")}</ul>
+    <b>Hormones</b><ul>${sg.horm.map(x=>`<li>${x}</li>`).join("")}</ul>
+    <div class="box warnbox"><b>Diseases that copy or break it</b><ul style="margin-bottom:0">${sg.dis.map(x=>`<li>${x}</li>`).join("")}</ul></div>
+    <div class="hy">${sg.hy}</div>`;
+}
+function renderBars(){
+  const rows = [["pct","PCT",67],["tal","Thick ascending",25],["dct","DCT",5],["cd","Collecting duct",3]];
+  $("naBars").innerHTML = rows.map(r=>`<div class="bar ${S.seg===r[0] ? "on" : ""}"><span>${r[1]}</span><span class="tr"><span class="f" style="width:${r[2]/67*100}%"></span></span><b>${r[2]}%</b></div>`).join("");
+}
+function renderDrugs(){ $("drugs").innerHTML = DIU.map(d=>`<button class="btn ${S.drug===d.id ? "on" : ""}" data-d="${d.id}">${d.n}</button>`).join(""); }
+$("drugs").addEventListener("click", e=>{ const b = e.target.closest("[data-d]"); if (!b) return; S.drug = b.dataset.d; render(); });
+function renderTbl(){
+  const sym = v=>v>0 ? `<td class="u">↑</td>` : v<0 ? `<td class="d">↓</td>` : `<td>–</td>`;
+  $("dTbl").innerHTML = `<tr><th>Diuretic</th><th>Site</th><th>Urine Na⁺</th><th>Urine K⁺</th><th>Urine Ca²⁺</th><th>Urine HCO₃⁻</th><th>Blood pH</th><th>Blood K⁺</th></tr>` +
+    DIU.map(d=>{ const ph = d.id==="acet" || d.id==="spiro" || d.id==="enac" ? `<td class="d">acidosis</td>` : d.id==="loop" || d.id==="thz" ? `<td class="u">alkalosis</td>` : `<td>–</td>`;
+      const k = d.u.K > 0 ? `<td class="d">↓</td>` : d.u.K < 0 ? `<td class="u">↑</td>` : `<td>–</td>`;
+      return `<tr class="${S.drug===d.id ? "on" : ""}"><td>${d.n}</td><td>${SEG[d.seg].n.split(" (")[0].replace("Collecting duct: principal cell","Collecting duct")}</td>${sym(d.u.Na)}${sym(d.u.K)}${sym(d.u.Ca)}${sym(d.u.HCO3)}${ph}${k}</tr>`; }).join("");
+}
+function render(){ AID = 0; drawNeph(); drawCell(); renderInfo(); renderBars(); renderDrugs(); renderTbl(); }
+window.npDraw = render;
+
+// ---------- quiz ----------
+const QS = [
+ {q:"A 14-year-old with normal blood pressure has hypokalemia, metabolic alkalosis, high renin and aldosterone, and HIGH urine calcium.", a:"Bartter syndrome (TAL: NKCC2)", o:["Gitelman syndrome (DCT: NCC)","Liddle syndrome (ENaC)","Primary hyperaldosteronism"], seg:"tal", why:"Bartter copies a loop diuretic: the TAL also reabsorbs Ca²⁺, so urine calcium goes up."},
+ {q:"A 25-year-old with normal blood pressure has hypokalemia, metabolic alkalosis, low magnesium and LOW urine calcium.", a:"Gitelman syndrome (DCT: NCC)", o:["Bartter syndrome (TAL: NKCC2)","Liddle syndrome (ENaC)","Type 1 renal tubular acidosis"], seg:"dct", why:"Gitelman copies a thiazide: NCC is broken, so the DCT keeps more calcium."},
+ {q:"A 19-year-old has hypertension, hypokalemia and metabolic alkalosis with LOW renin and LOW aldosterone.", a:"Liddle syndrome (ENaC)", o:["Primary hyperaldosteronism","Bartter syndrome (TAL: NKCC2)","Renal artery stenosis"], seg:"cd", why:"ENaC is stuck on, so Na⁺ is retained without aldosterone; the volume expansion shuts renin and aldosterone down. Amiloride treats it."},
+ {q:"A climber takes a drug to prevent altitude sickness and develops a non-anion-gap metabolic acidosis with alkaline urine. Where does it act?", a:"Proximal tubule: carbonic anhydrase", o:["Thick ascending limb: NKCC2","Distal tubule: NCC","Collecting duct: ENaC"], seg:"pct", why:"Acetazolamide stops HCO₃⁻ reclamation in the PCT."},
+ {q:"A patient with calcium oxalate stones and hypertension is started on a diuretic that lowers urine calcium. Which transporter does it block?", a:"NCC in the distal convoluted tubule", o:["NKCC2 in the thick ascending limb","ENaC in the collecting duct","SGLT2 in the proximal tubule"], seg:"dct", why:"Thiazides block NCC and increase distal Ca²⁺ reabsorption."},
+ {q:"An elderly patient on a diuretic for heart failure develops hearing loss, hypokalemia and hypocalcemia.", a:"Loop diuretic on NKCC2", o:["Thiazide on NCC","Spironolactone","Acetazolamide"], seg:"tal", why:"Loops are ototoxic and lose Ca²⁺ and K⁺."},
+ {q:"A man on lithium for bipolar disorder passes large volumes of dilute urine that don't concentrate after desmopressin.", a:"Nephrogenic DI: ADH can't insert aquaporin-2", o:["Central DI: no ADH made","SIADH","Osmotic diuresis from glucose"], seg:"cd", why:"Lithium blocks V2 signalling in principal cells. Amiloride (which blocks lithium entry through ENaC) or a thiazide helps."},
+ {q:"A patient with Sjögren syndrome has a non-anion-gap acidosis, hypokalemia, calcium phosphate stones and a urine pH of 6.5.", a:"Type 1 (distal) RTA: α-intercalated cell", o:["Type 2 (proximal) RTA","Type 4 RTA","Fanconi syndrome"], seg:"ic", why:"α-intercalated cells can't secrete H⁺, so urine pH stays above 5.5."},
+ {q:"A child with multiple myeloma-like light chain damage has glucosuria with normal blood glucose, aminoaciduria and phosphaturia.", a:"Fanconi syndrome: the proximal tubule", o:["Type 1 distal RTA","Diabetes mellitus","Gitelman syndrome"], seg:"pct", why:"The whole PCT fails, so everything it normally reclaims spills into the urine."},
+ {q:"A patient with heart failure on furosemide is given a second diuretic to prevent hypokalemia, and develops gynecomastia.", a:"Spironolactone", o:["Amiloride","Hydrochlorothiazide","Acetazolamide"], seg:"cd", why:"Spironolactone blocks aldosterone (K⁺-sparing) and androgen receptors."}
+];
+const Q = {n:0, ok:0, i:-1, done:false};
+function quizNext(){ let i; do { i = Math.floor(Math.random()*QS.length); } while (i===Q.i && QS.length > 1); Q.i = i; Q.done = false; const q = QS[i];
+  Q.opts = q.o.concat(q.a).sort(()=>Math.random()-.5); S.seg = "pct"; renderQuiz(); AID = 0; drawNeph(); }
+function renderQuiz(){ const q = QS[Q.i];
+  $("quizBox").innerHTML = `<div style="display:flex;justify-content:space-between;margin-top:10px"><b>What's going on?</b><span class="score">${Q.ok} / ${Q.n} correct</span></div>
+    <div class="vig" style="margin-top:8px">${q.q}</div>
+    <div class="qopts">${Q.opts.map(o=>`<button data-qa="${o.replace(/"/g,"&quot;")}" class="${Q.done ? (o===q.a ? "ok" : o===Q.pick ? "bad" : "") : ""}"${Q.done ? " disabled" : ""}>${o}</button>`).join("")}</div>
+    ${Q.done ? `<div class="box" style="margin-top:10px">${q.why}</div><button class="btn pri" id="qNext">Next</button>` : ""}`; }
+$("quizBox").addEventListener("click", e=>{ const a = e.target.closest("[data-qa]");
+  if (a && !Q.done) { Q.pick = a.dataset.qa; Q.done = true; Q.n++; if (Q.pick===QS[Q.i].a) Q.ok++; S.seg = QS[Q.i].seg; AID = 0; drawNeph(); drawCell(); renderQuiz(); return; }
+  if (e.target.closest("#qNext")) quizNext(); });
+
+function setMode(m){ S.mode = m; document.querySelectorAll("#mode button").forEach(b=>b.classList.toggle("on", b.dataset.m===m));
+  $("diurPick").classList.toggle("hidden", m!=="diur"); $("quizBox").classList.toggle("hidden", m!=="quiz"); $("dTblCard").classList.toggle("hidden", m==="quiz");
+  if (m==="diur" && !S.drug) S.drug = "loop";
+  if (m==="quiz") { Q.n = 0; Q.ok = 0; render(); quizNext(); } else render(); }
+$("mode").addEventListener("click", e=>{ const b = e.target.closest("[data-m]"); if (b) setMode(b.dataset.m); });
+// deep link: #s=<segment> or #d=<diuretic> or #m=quiz
+(function(){ const h = new URLSearchParams(location.hash.slice(1));
+  if (SEG[h.get("s")]) S.seg = h.get("s");
+  if (DIU.find(x=>x.id===h.get("d"))) { S.drug = h.get("d"); setMode("diur"); } else if (h.get("m")==="quiz") setMode("quiz"); else render(); })();
+</script>
+</body></html>
