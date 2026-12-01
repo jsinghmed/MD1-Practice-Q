@@ -113,7 +113,7 @@ const CASES = [
   timing:"S2 splits into A2 then P2 on inspiration", shape:"No murmur", site:"Pulmonic area", rad:"None",
   why:"Inspiration lowers intrathoracic pressure, so venous return and RV filling rise. The RV ejects longer and the pulmonary circulation holds more blood (lower impedance), so P2 closes later. On expiration A2 and P2 come back together. Press Breathe and watch P2 move.",
   mn:"I-R: Inspiration increases Right-sided sounds and the A2–P2 separation.", assoc:"Normal, best heard in young people"},
- {id:"wide", grp:"Heart sounds", n:"Wide fixed splitting", lec:false, best:"pulm", split:"fixed", g:{pulm:.45, erb:.3}, sys:{type:"ejection", f:320, a:.35},
+ {id:"wide", grp:"Heart sounds", n:"Wide fixed splitting", lec:false, best:"pulm", split:"fixed", g:{pulm:.45, erb:.3}, sys:{type:"ejection", f:170, a:.35},
   timing:"S2 split on both inspiration and expiration", shape:"Soft systolic flow murmur", site:"Pulmonic area", rad:"None",
   why:"In an atrial septal defect, blood shunts left to right all the time, so the RV is always overfilled and P2 is always late. Breathing barely changes the split.",
   mn:"Fixed split = ASD.", assoc:"Atrial septal defect"},
@@ -129,35 +129,35 @@ const CASES = [
   timing:"Late diastole, just before S1 (atrial kick)", shape:"Low-pitched thud", site:"Apex, with the bell", rad:"None",
   why:"The atrium contracts against a stiff, non-compliant ventricle. Never normal.",
   mn:"S4 sounds like Ten-nes-see.", assoc:"LV hypertrophy, diastolic dysfunction (HFpEF), aortic stenosis, HCM, acute MI. Absent in atrial fibrillation (no atrial kick)."},
- {id:"as", grp:"Systolic murmurs", n:"Aortic stenosis", lec:true, best:"aortic", split:"normal", softS2:true, s4:true, g:{aortic:1, carotid:.85, erb:.6, pulm:.55, tric:.35, mitral:.4, axilla:.1}, sys:{type:"diamond", f:260, a:1, harsh:true},
+ {id:"as", grp:"Systolic murmurs", n:"Aortic stenosis", lec:true, best:"aortic", split:"normal", softS2:true, s4:true, g:{aortic:1, carotid:.85, erb:.6, pulm:.55, tric:.35, mitral:.4, axilla:.1}, sys:{type:"diamond", f:150, a:1, harsh:true},
   timing:"Systolic, after S1, ends before S2", shape:"Crescendo-decrescendo (diamond)", site:"Right upper sternal border (aortic area)", rad:"To the carotids",
   why:"A narrowed, calcified aortic valve obstructs ejection. Flow and turbulence build to a peak in mid-systole, then fall: a diamond. S2 is soft because the stiff valve barely moves. The LV hypertrophies (S4); later it fails.",
   mn:"AS Diamond Radiating Car(otid). Symptoms SAD: Syncope, Angina, Dyspnea on exertion.", assoc:"Age-related calcification, bicuspid aortic valve. Pulsus parvus et tardus."},
- {id:"mr", grp:"Systolic murmurs", n:"Mitral regurgitation", lec:true, best:"mitral", split:"normal", s3:true, g:{mitral:1, axilla:.85, tric:.45, erb:.4, aortic:.15, pulm:.2, carotid:.05}, sys:{type:"holo", f:520, a:.9},
+ {id:"mr", grp:"Systolic murmurs", n:"Mitral regurgitation", lec:true, best:"mitral", split:"normal", s3:true, g:{mitral:1, axilla:.85, tric:.45, erb:.4, aortic:.15, pulm:.2, carotid:.05}, sys:{type:"holo", f:260, a:.8},
   timing:"Holosystolic (pansystolic), S1 to S2", shape:"Flat plateau, high-pitched, blowing", site:"Apex", rad:"To the left axilla",
   why:"An incompetent mitral valve lets blood leak back into the left atrium the whole time the LV pressure is above LA pressure: all of systole, at the same loudness.",
   mn:"MR FLAP: Flat, Loud, Apex, radiates to the axilla (P).", assoc:"Ischemic heart disease (papillary muscle rupture after MI), mitral valve prolapse, rheumatic heart disease, LV dilation"},
- {id:"vsd", grp:"Systolic murmurs", n:"Ventricular septal defect", lec:false, best:"tric", split:"normal", g:{tric:1, erb:.75, mitral:.45, pulm:.4, aortic:.2, axilla:.1}, sys:{type:"holo", f:330, a:.95, harsh:true},
+ {id:"vsd", grp:"Systolic murmurs", n:"Ventricular septal defect", lec:false, best:"tric", split:"normal", g:{tric:1, erb:.75, mitral:.45, pulm:.4, aortic:.2, axilla:.1}, sys:{type:"holo", f:190, a:.9, harsh:true},
   timing:"Holosystolic", shape:"Harsh plateau", site:"Left lower sternal border", rad:"Across the precordium",
   why:"Blood shunts from the high-pressure LV to the RV through the septum for all of systole. Small defects are the loudest.",
   mn:"Smaller hole, louder murmur.", assoc:"Most common congenital heart defect; post-MI septal rupture"},
- {id:"mvp", grp:"Systolic murmurs", n:"Mitral valve prolapse", lec:false, best:"mitral", split:"normal", click:true, g:{mitral:1, axilla:.5, tric:.35, erb:.3, aortic:.1, pulm:.15}, sys:{type:"late", f:500, a:.75},
+ {id:"mvp", grp:"Systolic murmurs", n:"Mitral valve prolapse", lec:false, best:"mitral", split:"normal", click:true, g:{mitral:1, axilla:.5, tric:.35, erb:.3, aortic:.1, pulm:.15}, sys:{type:"late", f:250, a:.7},
   timing:"Mid-systolic click, then late systolic murmur", shape:"Click + crescendo to S2", site:"Apex", rad:"Axilla",
   why:"A floppy (myxomatous) leaflet snaps back into the atrium mid-systole (the click) and then leaks. Anything that makes the LV smaller (Valsalva, standing) brings the click earlier.",
   mn:"Click comes earlier when the ventricle is smaller.", assoc:"Myxomatous degeneration, Marfan and Ehlers-Danlos syndromes"},
- {id:"hcm", grp:"Systolic murmurs", n:"Hypertrophic cardiomyopathy", lec:false, best:"erb", split:"normal", s4:true, g:{erb:1, tric:.9, mitral:.55, aortic:.4, pulm:.4, carotid:.1, axilla:.2}, sys:{type:"diamond", f:300, a:.85, harsh:true},
+ {id:"hcm", grp:"Systolic murmurs", n:"Hypertrophic cardiomyopathy", lec:false, best:"erb", split:"normal", s4:true, g:{erb:1, tric:.9, mitral:.55, aortic:.4, pulm:.4, carotid:.1, axilla:.2}, sys:{type:"diamond", f:165, a:.85, harsh:true},
   timing:"Systolic ejection", shape:"Crescendo-decrescendo", site:"Left sternal border (Erb's point to LLSB)", rad:"Not to the carotids",
   why:"The thick septum and the mitral leaflet sucked toward it (systolic anterior motion) block the LV outflow tract. A smaller LV makes the block worse, so Valsalva and standing make it louder.",
   mn:"HCM moves opposite to AS with Valsalva.", assoc:"Sudden death in young athletes; autosomal dominant sarcomere mutations"},
- {id:"ar", grp:"Diastolic murmurs", n:"Aortic regurgitation", lec:true, best:"erb", split:"normal", g:{erb:1, aortic:.65, tric:.55, pulm:.45, mitral:.35, carotid:.1, axilla:.1}, dia:{type:"decres", f:560, a:.8},
+ {id:"ar", grp:"Diastolic murmurs", n:"Aortic regurgitation", lec:true, best:"erb", split:"normal", g:{erb:1, aortic:.65, tric:.55, pulm:.45, mitral:.35, carotid:.1, axilla:.1}, dia:{type:"decres", f:290, a:.7},
   timing:"Early diastolic, right after S2", shape:"Decrescendo, high-pitched, blowing", site:"Left sternal border (Erb's point), patient leaning forward", rad:"Down the left sternal border",
   why:"An incompetent aortic valve leaks blood back into the LV as soon as the valve closes, when the pressure gap is biggest; the leak fades as the pressures equalize. Large stroke volume plus runoff gives a wide pulse pressure.",
   mn:"AR DANCE: Aortic Regurgitation, Diastolic murmur, Austin Flint murmur, Nailbed pulsation (Quincke), Corrigan's collapsing pulse, Exaggerated pulse pressure.", assoc:"Aortic root dilation, bicuspid valve, endocarditis, Marfan syndrome"},
- {id:"ms", grp:"Diastolic murmurs", n:"Mitral stenosis", lec:true, best:"mitral", split:"normal", loudS1:true, os:true, g:{mitral:1, tric:.3, erb:.25, axilla:.25, aortic:.05, pulm:.15}, dia:{type:"rumble", f:85, a:1, low:true},
+ {id:"ms", grp:"Diastolic murmurs", n:"Mitral stenosis", lec:true, best:"mitral", split:"normal", loudS1:true, os:true, g:{mitral:1, tric:.3, erb:.25, axilla:.25, aortic:.05, pulm:.15}, dia:{type:"rumble", f:55, a:1.1, low:true},
   timing:"Mid-diastolic, after an opening snap", shape:"Low-pitched rumble that gets louder just before S1", site:"Apex, with the bell", rad:"None",
   why:"A narrowed mitral valve keeps LA pressure far above LV pressure in diastole. The stiff leaflets snap open (opening snap), blood rumbles through, and atrial contraction pushes extra blood at the end (presystolic accentuation). S1 is loud.",
   mn:"MS OS MID: Mitral Stenosis, Opening Snap, Mid-diastolic, Intensifies before S1, Diastolic rumble.", assoc:"Rheumatic fever (late and highly specific). LA enlargement, atrial fibrillation, pulmonary congestion."},
- {id:"pda", grp:"Continuous", n:"Patent ductus arteriosus", lec:false, best:"pulm", split:"normal", g:{pulm:1, aortic:.5, erb:.6, tric:.3, mitral:.25, carotid:.15}, sys:{type:"machine", f:300, a:.9}, dia:{type:"machine", f:300, a:.9},
+ {id:"pda", grp:"Continuous", n:"Patent ductus arteriosus", lec:false, best:"pulm", split:"normal", g:{pulm:1, aortic:.5, erb:.6, tric:.3, mitral:.25, carotid:.15}, sys:{type:"machine", f:170, a:.85, harsh:true}, dia:{type:"machine", f:170, a:.85, harsh:true},
   timing:"Continuous, through S2", shape:"Machinery, loudest at S2", site:"Left infraclavicular / pulmonic area", rad:"None",
   why:"Aortic pressure is above pulmonary pressure in both systole and diastole, so blood flows through the open ductus the whole cycle.",
   mn:"Machine-like murmur: close it with indomethacin, keep it open with prostaglandin E1.", assoc:"Prematurity, congenital rubella"}
@@ -179,14 +179,32 @@ function biquad(x, type, f, Q){ const w = 2*Math.PI*f/SR, c = Math.cos(w), s = M
   a0 = 1+al; a1 = -2*c; a2 = 1-al; const y = new Float32Array(x.length); let x1=0,x2=0,y1=0,y2=0;
   for (let i=0;i<x.length;i++){ const v = (b0*x[i] + b1*x1 + b2*x2 - a1*y1 - a2*y2)/a0; x2=x1; x1=x[i]; y2=y1; y1=v; y[i]=v; } return y; }
 function noise(n){ const a = new Float32Array(n); for (let i=0;i<n;i++) a[i] = Math.random()*2-1; return a; }
-function thud(out, t, f, amp, dur){ const i0 = Math.floor(t*SR), n = Math.floor(dur*SR);
-  for (let i=0;i<n && i0+i<out.length;i++){ const tt = i/SR, env = (1 - Math.exp(-tt/.004))*Math.exp(-tt/(dur/3.2));
-    out[i0+i] += amp*env*(Math.sin(2*Math.PI*f*tt) + .55*Math.sin(2*Math.PI*f*1.9*tt + 1) + .25*(Math.random()*2-1)); } }
-function click(out, t, amp){ const i0 = Math.floor(t*SR); for (let i=0;i<Math.floor(.018*SR) && i0+i<out.length;i++){ const tt = i/SR; out[i0+i] += amp*Math.exp(-tt/.004)*(Math.sin(2*Math.PI*900*tt) + .6*(Math.random()*2-1)); } }
+// A heart sound is not a single pitched hit: it is a short burst of several low-frequency
+// vibrations (valve leaflets, chordae, blood and the ventricular wall) with a smooth, bell-shaped
+// envelope, all softened by the chest wall. Each sound below is built from Gaussian-windowed,
+// slightly falling-pitch components plus a little filtered noise.
+let NZ = null;   // one shared noise source, low-passed, for the texture of each sound
+function nzAt(i){ return NZ[i % NZ.length]; }
+function burst(out, t, comps, amp, tex){
+  for (const [f0, a0, sg, dt, ch] of comps) {
+    const f = f0*(.9 + Math.random()*.2), a = a0*(.8 + Math.random()*.4);
+    const c = t + (dt||0) + (Math.random()-.5)*.003, i0 = Math.max(0, Math.floor((c - 3.2*sg)*SR)), i1 = Math.min(out.length, Math.floor((c + 3.2*sg)*SR)), ph = Math.random()*6.28;
+    for (let i=i0;i<i1;i++){ const tt = i/SR - c, w = Math.exp(-(tt*tt)/(2*sg*sg)), fr = f*(1 - (ch||.12)*(tt/(3.2*sg)));
+      out[i] += amp*a*w*(Math.sin(2*Math.PI*fr*tt + ph) + (tex||.35)*nzAt(i)); } } }
+// S1: mitral (M1) then tricuspid (T1) about 25 ms apart
+const S1C = [[34,.9,.022,0],[48,.8,.018,.006],[66,.55,.014,.012],[92,.3,.010,.008],[30,.65,.020,.034],[44,.55,.016,.040],[62,.3,.012,.046]];
+// S2 components are shorter and a bit higher-pitched than S1
+const S2C = [[46,.9,.016,0],[64,.8,.013,.004],[88,.5,.010,.006],[120,.25,.007,.007],[52,.35,.014,.022]];
+const S3C = [[26,1,.022,0],[36,.6,.018,.005]];
+const S4C = [[24,1,.018,0],[33,.55,.015,.004]];
+const SNAP = [[95,1,.0055,0,.05],[150,.55,.004,.001,.05]];
+function thud(out, t, kind, amp){ burst(out, t, kind, amp, kind===S3C||kind===S4C ? .3 : .6); }
+function click(out, t, amp){ burst(out, t, SNAP, amp, .25); }
 const effOf = c=>{ const e = (EFF[c.id]||{})[S.man]; return e===undefined ? 0 : e; };
 function build(){
   const c = S.c, beat = 60/S.hr, sysL = .33*Math.sqrt(beat), breathing = S.breath==="auto";
   BEATS = breathing ? 8 : 2; LEN = beat*BEATS; const n = Math.ceil(LEN*SR);
+  if (!NZ) NZ = biquad(biquad(noise(SR), "lp", 120, .7), "lp", 120, .7).map(v=>v*6);
   const snd = new Float32Array(n), murH = new Float32Array(n), murL = new Float32Array(n), lowS = new Float32Array(n);
   const site = S.site, g = c.g[site] !== undefined ? c.g[site] : (c.sys||c.dia ? .2 : 1);
   const base = /aortic|pulm|erb|carotid/.test(site), apex = /mitral|tric|axilla/.test(site);
@@ -201,15 +219,15 @@ function build(){
     // S2 splitting
     let sp = c.split==="fixed" ? .065 : c.split==="para" ? (insp ? .008 : .055) : (insp ? .055 : .012);
     const tS1 = T + .04, tA2 = T + .04 + sysL + (c.split==="para" ? sp : 0), tP2 = c.split==="para" ? tA2 - sp : tA2 + sp;
-    thud(snd, tS1, 62, .9*s1g, .09); EV.push([tS1, "S1"]);
-    thud(snd, tA2, 88, .75*s2g, .065); thud(snd, tP2, 82, .5*s2g*p2g, .055);
+    thud(snd, tS1, S1C, .55*s1g); EV.push([tS1, "S1"]);
+    thud(snd, tA2, S2C, .5*s2g); thud(snd, tP2, S2C, .34*s2g*p2g);
     EV.push([Math.min(tA2,tP2), sp > .03 && site!=="carotid" ? (c.split==="para" ? "P2" : "A2") : "S2"]); if (sp > .03) EV.push([Math.max(tA2,tP2), c.split==="para" ? "A2" : "P2"]);
     const tS2 = Math.min(tA2, tP2), dEnd = T + beat + .04;
-    if (c.s3) { thud(lowS, tS2 + .15, 38, .85*(apex?1:.35), .09); EV.push([tS2 + .15, "S3"]); }
-    if (c.s4) { thud(lowS, dEnd - .09, 36, .8*(apex?1:.35), .08); EV.push([dEnd - .09, "S4"]); }
-    if (c.os) { click(snd, tS2 + .085, .55*(apex?1:.4)); EV.push([tS2 + .085, "OS"]); }
+    if (c.s3) { thud(lowS, tS2 + .15, S3C, .5*(apex?1:.35)); EV.push([tS2 + .15, "S3"]); }
+    if (c.s4) { thud(lowS, dEnd - .09, S4C, .45*(apex?1:.35)); EV.push([dEnd - .09, "S4"]); }
+    if (c.os) { click(snd, tS2 + .085, .32*(apex?1:.4)); EV.push([tS2 + .085, "OS"]); }
     let clickT = tS1 + sysL*(S.man==="valsalva" ? .3 : S.man==="squat" ? .7 : .5);
-    if (c.click) { click(snd, clickT, .6*g); EV.push([clickT, "C"]); }
+    if (c.click) { click(snd, clickT, .3*g); EV.push([clickT, "C"]); }
     // murmur envelopes
     const add = (a, b2, fn)=>{ const i0 = Math.max(0, Math.floor(a*SR)), i1 = Math.min(n, Math.floor(b2*SR)); for (let i=i0;i<i1;i++) env[i] = Math.max(env[i], fn((i/SR - a)/(b2 - a))); };
     const s = c.sys, d = c.dia;
@@ -225,12 +243,18 @@ function build(){
   }
   const M0 = c.sys || c.dia;
   if (M0) { const low = c.dia && c.dia.low, tgt = low ? murL : murH, amp = M0.a*g*me, f = M0.f, nz = noise(n);
-    const fl = low ? biquad(biquad(nz, "lp", f, .7), "lp", f*1.3, .7) : biquad(biquad(nz, "bp", f, M0.harsh ? .8 : 1.4), "bp", f*1.1, M0.harsh ? .8 : 1.3);
+    let fl = low ? biquad(biquad(nz, "lp", f, .7), "lp", f, .7) : biquad(biquad(nz, "bp", f, M0.harsh ? .7 : 1.1), "lp", f*1.6, .7);
+    // turbulence is not steady: a slow random flutter makes it sound like blood, not hiss
+    const fl2 = biquad(biquad(noise(n), "lp", M0.harsh ? 35 : 18, .7), "lp", M0.harsh ? 35 : 18, .7); let fm = 0; for (let i=0;i<n;i++) fm = Math.max(fm, Math.abs(fl2[i]));
+    for (let i=0;i<n;i++) fl[i] *= .55 + .45*Math.abs(fl2[i])/fm;
     if (M0.type==="machine") for (let i=0;i<n;i++) fl[i] *= .6 + .4*Math.abs(Math.sin(i/SR*2*Math.PI*14));
-    for (let i=0;i<n;i++) if (env[i]) tgt[i] += fl[i]*env[i]*amp*(low ? 2.6 : 3.2); }
+    for (let i=0;i<n;i++) if (env[i]) tgt[i] += fl[i]*env[i]*amp*(low ? 2.2 : 1.6); }
   // chest piece: bell keeps lows, diaphragm keeps highs
   const bell = S.piece==="bell", out = new Float32Array(n);
-  for (let i=0;i<n;i++) out[i] = snd[i]*(bell ? .75 : 1) + murH[i]*(bell ? .35 : 1) + (murL[i] + lowS[i])*(bell ? 1.25 : .3);
+  for (let i=0;i<n;i++) out[i] = snd[i]*(bell ? .8 : 1) + murH[i]*(bell ? .4 : 1) + (murL[i] + lowS[i])*(bell ? 1.3 : .35);
+  { const bg = biquad(biquad(noise(n), "lp", 140, .7), "lp", 160, .7); for (let i=0;i<n;i++) out[i] += bg[i]*.06; }
+  let o2 = biquad(biquad(out, "lp", bell ? 170 : 320, .6), "lp", bell ? 220 : 420, .6);
+  o2 = biquad(o2, "hp", 18, .7); out.set(o2);
   let mx = 0; for (let i=0;i<n;i++) mx = Math.max(mx, Math.abs(out[i])); if (mx > .98) for (let i=0;i<n;i++) out[i] *= .98/mx;
   return out;
 }
@@ -243,7 +267,7 @@ function startAudio(){
   const b = AC.createBuffer(1, DATA.length, SR); b.copyToChannel(DATA, 0);
   src = AC.createBufferSource(); src.buffer = b; src.loop = true;
   // a little low-end lift so laptop speakers carry the thuds
-  const lo = AC.createBiquadFilter(); lo.type = "lowshelf"; lo.frequency.value = 120; lo.gain.value = 6;
+  const lo = AC.createBiquadFilter(); lo.type = "lowshelf"; lo.frequency.value = 90; lo.gain.value = 3;
   src.connect(lo); lo.connect(gainN); gainN.gain.value = S.vol*1.4; src.start(); t0 = AC.currentTime;
 }
 function stopAudio(){ try { if (src) src.stop(); } catch(e){} src = null; }
