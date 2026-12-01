@@ -225,7 +225,7 @@ table.rec td b{font-weight:600}
 .jtsec{display:flex;align-items:center;gap:9px;margin:22px 0 10px;font-weight:700;font-size:12.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
 .jtsec span{background:var(--soft);border:1px solid var(--line);border-radius:99px;padding:0 7px;font-size:11px;letter-spacing:0}
 .jtsec .jtdot{width:10px;height:10px;border-radius:3px;display:inline-block}
-.jtdot.anat,.jtthumb.anat{--tc:#e5484d}.jtdot.phys,.jtthumb.phys{--tc:#3b82f6}.jtdot.bio,.jtthumb.bio{--tc:#8b5cf6}.jtdot.emb,.jtthumb.emb{--tc:#f59e0b}.jtdot.oth,.jtthumb.oth{--tc:#14b8a6}
+.jtdot.anat,.jtthumb.anat{--tc:#e5484d}.jtdot.phys,.jtthumb.phys{--tc:#3b82f6}.jtdot.bio,.jtthumb.bio{--tc:#8b5cf6}.jtdot.emb,.jtthumb.emb{--tc:#f59e0b}.jtdot.oth,.jtthumb.oth{--tc:#14b8a6}.jtdot.histo,.jtthumb.histo{--tc:#ec4899}
 .jtsec .jtdot{background:var(--tc,#94a3b8)}
 .jtgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
 .jtcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0;overflow:hidden;text-align:left;display:flex;flex-direction:column;transition:transform .12s,border-color .12s,box-shadow .12s;color:var(--text)}

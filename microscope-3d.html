@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Virtual Microscope · CRS Histology</title>
+<script>function jjTheme(){try{var th=localStorage.getItem("msk-theme");document.documentElement.setAttribute("data-theme",th==="dark"?"dark":"light");}catch(e){}}jjTheme();window.addEventListener("storage",function(e){if(e.key==="msk-theme"){jjTheme();if(window.mcTheme)window.mcTheme();}});window.addEventListener("message",function(e){if(e.data==="jj-theme"){jjTheme();if(window.mcTheme)window.mcTheme();}});</script>
+<style>
+:root{--bg:#0d1117;--panel:#161b22;--card:#1c2129;--line:#2a313c;--line2:#353d4a;--text:#e6edf3;--muted:#8b949e;--acc:#4fb8b0;--accbg:rgba(79,184,176,.14);--warn:#f85149;--ok:#3fb950;--hy:#ff7b72}
+:root[data-theme="light"]{--bg:#f6f8fa;--panel:#fff;--card:#f6f8fa;--line:#d0d7de;--line2:#c3cad2;--text:#1f2328;--muted:#59636e;--acc:#1a8c84;--accbg:rgba(26,140,132,.1);--warn:#cf222e;--ok:#1a7f37;--hy:#cf222e}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{padding:14px 16px 24px;max-width:1500px;margin:0 auto}
+.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.top h1{font-size:18px;margin:0}.top .sub{color:var(--muted);font-size:13px}
+.btn{background:var(--card);border:1px solid var(--line2);border-radius:9px;padding:7px 12px;font-weight:600;font-size:13px}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.seg{display:inline-flex;background:var(--card);border:1px solid var(--line2);border-radius:9px;padding:2px;flex-wrap:wrap}
+.seg button{background:none;border:none;border-radius:7px;padding:6px 12px;font-size:12.5px;font-weight:600;color:var(--muted)}
+.seg button.on{background:var(--accbg);color:var(--text);box-shadow:inset 0 0 0 1px var(--acc)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+@media (max-width:980px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-width:0}
+.card h3{margin:0 0 8px;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+#stage{position:relative;height:min(560px,calc(100vh - 210px));min-height:380px;border-radius:12px;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#222a35,#0b0f15)}
+:root[data-theme="light"] #stage{background:radial-gradient(ellipse at 50% 35%,#ffffff,#e4e9ef)}
+#stage canvas{display:block;width:100%;height:100%;touch-action:none}
+#tip{position:absolute;pointer-events:none;background:rgba(0,0,0,.75);color:#fff;font-size:12px;font-weight:600;padding:4px 8px;border-radius:6px;display:none;white-space:nowrap}
+.hint{position:absolute;left:12px;top:10px;font-size:11.5px;color:var(--muted);pointer-events:none}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.ctl .lab{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.obj button{min-width:58px}
+.obj button[data-o="4"].on{box-shadow:inset 0 -3px 0 #e5484d,inset 0 0 0 1px var(--acc)}
+.obj button[data-o="10"].on{box-shadow:inset 0 -3px 0 #f5c518,inset 0 0 0 1px var(--acc)}
+.obj button[data-o="40"].on{box-shadow:inset 0 -3px 0 #3b82f6,inset 0 0 0 1px var(--acc)}
+.obj button[data-o="100"].on{box-shadow:inset 0 -3px 0 #e6e6e6,inset 0 0 0 1px var(--acc)}
+.fx{display:flex;gap:6px;align-items:center}
+.sl{display:flex;gap:8px;align-items:center;font-size:12.5px}
+input[type=range]{accent-color:var(--acc);width:130px}
+/* eyepiece */
+.eyewrap{display:flex;flex-direction:column;align-items:center}
+#eye{position:relative;width:min(100%,520px);aspect-ratio:1;border-radius:50%;overflow:hidden;background:#000;box-shadow:0 0 0 10px #111,0 0 0 12px #333,0 10px 30px rgba(0,0,0,.35);cursor:grab;touch-action:none}
+#eye.drag{cursor:grabbing}
+#eyeC{position:absolute;inset:0;width:100%;height:100%}
+#eye .vig{position:absolute;inset:0;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(0,0,0,0) 62%,rgba(0,0,0,.55) 100%)}
+#eye .ptr{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none;z-index:2}
+#eye .ptr::before{content:"";position:absolute;left:0;top:-1px;width:170px;height:3px;background:#111;transform-origin:0 50%;transform:rotate(-35deg)}
+#eye.noptr .ptr{display:none}
+.eyebar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin-top:16px;font-size:12.5px;color:var(--muted)}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line2);border-radius:99px;padding:3px 10px;font-weight:600;color:var(--text);background:var(--card)}
+.chip i{width:10px;height:10px;border-radius:50%}
+.msg{min-height:20px;margin-top:8px;font-size:12.5px;color:var(--warn);text-align:center;font-weight:600}
+/* info */
+.info h2{font-size:17px;margin:2px 0 4px}
+.info .st{font-size:13px;color:var(--muted);margin-bottom:8px}
+.info ul{margin:4px 0 8px;padding-left:18px}.info li{margin:3px 0}
+.hy{color:var(--hy);font-weight:600}
+.box{border:1.5px solid var(--acc);background:var(--accbg);border-radius:10px;padding:8px 12px;margin:8px 0;font-size:13px}
+/* slide box */
+.tray{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:10px}
+.gslide{position:relative;height:78px;border-radius:5px;border:1px solid rgba(160,180,200,.6);background:linear-gradient(135deg,rgba(220,235,245,.55),rgba(190,210,225,.35));display:flex;align-items:stretch;padding:0;overflow:hidden;text-align:left}
+:root[data-theme="dark"] .gslide{background:linear-gradient(135deg,rgba(120,140,160,.25),rgba(80,100,120,.18));border-color:rgba(140,160,180,.35)}
+.gslide .lb{flex:0 0 46%;background:#fdfdf8;color:#222;font-size:10.5px;line-height:1.25;padding:5px 6px;border-right:1px solid rgba(0,0,0,.12);display:flex;flex-direction:column;justify-content:center}
+.gslide .lb b{font-size:11px;display:block}
+.gslide .lb span{color:#666;font-size:9.5px}
+.gslide .tis{flex:1;display:grid;place-items:center}
+.gslide .tis i{width:34px;height:34px;border-radius:50%;background-size:cover;background-position:center;box-shadow:0 0 0 1px rgba(0,0,0,.15)}
+.gslide.on{outline:2.5px solid var(--acc);outline-offset:1px}
+.gslide.done::after{content:"";position:absolute;right:5px;top:5px;width:8px;height:8px;border-radius:50%;background:var(--ok)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+/* quiz */
+.qopts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.qopts button{text-align:left;background:var(--card);border:1px solid var(--line2);border-radius:9px;padding:9px 11px;font-weight:600}
+.qopts button.ok{border-color:var(--ok);background:rgba(63,185,80,.15)}
+.qopts button.bad{border-color:var(--warn);background:rgba(248,81,73,.12)}
+.score{font-weight:700;color:var(--muted);font-size:13px}
+/* stain guide */
+.sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.sgc{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--card)}
+.sgc h4{margin:0 0 6px;font-size:15px}
+.sw{display:flex;gap:8px;align-items:center;font-size:12.5px;margin:4px 0}.sw i{flex:0 0 16px;height:16px;border-radius:4px;box-shadow:0 0 0 1px rgba(0,0,0,.15)}
+.sgc .ex{margin-top:8px;display:flex;gap:6px;flex-wrap:wrap}
+.sgc .ex button{font-size:12px;padding:4px 9px}
+.hidden{display:none!important}
+kbd{border:1px solid var(--line2);border-bottom-width:2px;border-radius:4px;padding:0 4px;font-size:11px}
+</style></head><body>
+<div class="wrap">
+  <div class="top"><div><h1>Virtual Microscope</h1><div class="sub">Every CRS histology slide from Lectures 1 to 5. Load a slide, pick an objective, focus, and look.</div></div>
+    <div class="seg" id="mode"><button data-m="explore" class="on">Explore</button><button data-m="quiz">Spotter quiz</button><button data-m="stains">Stain guide</button></div></div>
+
+  <div class="grid" id="main">
+    <div class="card">
+      <h3>The microscope</h3>
+      <div id="stage"><div class="hint">Drag to rotate · hover a part to name it · click the objectives or knobs</div><div id="tip"></div></div>
+      <div class="ctl">
+        <span class="lab">Objective</span>
+        <div class="seg obj" id="obj"><button data-o="4" class="on">4×</button><button data-o="10">10×</button><button data-o="40">40×</button><button data-o="100">100× oil</button></div>
+      </div>
+      <div class="ctl">
+        <span class="lab">Focus</span>
+        <div class="fx"><button class="btn" data-f="-10" title="Coarse focus down">Coarse −</button><button class="btn" data-f="10" title="Coarse focus up">Coarse +</button>
+          <button class="btn" data-f="-2" title="Fine focus down (−)">Fine −</button><button class="btn" data-f="2" title="Fine focus up (+)">Fine +</button></div>
+        <label class="sl">Light <input type="range" id="light" min="10" max="100" value="62"></label>
+        <button class="btn" id="oil" title="Put a drop of immersion oil on the slide">Add oil</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Through the eyepiece</h3>
+      <div class="eyewrap">
+        <div id="eye"><canvas id="eyeC"></canvas><div class="vig"></div><div class="ptr"></div></div>
+        <div class="eyebar"><span class="chip" id="magChip">40× total</span><span class="chip" id="stainChip"><i></i>H&amp;E</span>
+          <label class="sl"><input type="checkbox" id="ptrOn" checked> Pointer</label><span>Drag or <kbd>←</kbd><kbd>→</kbd> to move the stage · <kbd>+</kbd><kbd>−</kbd> fine focus</span></div>
+        <div class="msg" id="msg"></div>
+      </div>
+      <div class="info" id="info"></div>
+      <div id="quizBox" class="hidden"></div>
+    </div>
+  </div>
+
+  <div class="card" id="trayCard" style="margin-top:14px">
+    <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><h3 style="margin:0">Slide box</h3><div class="tabs seg" id="tabs"></div></div>
+    <div class="tray" id="tray"></div>
+  </div>
+
+  <div class="card hidden" id="stainCard" style="margin-top:14px"><h3>Stain guide</h3><div class="sg" id="sg"></div></div>
+</div>
+
+<script>
+// ---------- The slides: every light micrograph from the CRS histology lectures ----------
+// lab: true = the picture has the slide's own labels on it (left out of the spotter quiz)
+const SLIDES = [
+ {id:"cardiac", g:"Muscle", lec:"L1", t:"Cardiac muscle", sub:"Longitudinal section", stain:"he", lab:false,
+  look:["Branching fibers that join their neighbours","One or two <b>central</b> oval nuclei per cell","Faint cross-striations; intercalated discs are hard to see on H&amp;E"],
+  hy:"Central nuclei + branching + striations = cardiac. Skeletal muscle has peripheral nuclei; smooth muscle has no striations."},
+ {id:"cardiac-ironh", g:"Muscle", lec:"L1", t:"Cardiac muscle: intercalated discs", sub:"Iron hematoxylin", stain:"ironh", lab:false,
+  look:["Dark, step-like cross lines = <b>intercalated discs</b> (arrowheads)","Cross-striations stand out much more than on H&amp;E"],
+  hy:"Intercalated discs hold fascia adherens and desmosomes (mechanical) and gap junctions (electrical), so the heart contracts as a unit."},
+ {id:"smooth1", g:"Muscle", lec:"L1", t:"Smooth muscle", sub:"Longitudinal section", stain:"he", lab:false,
+  look:["Spindle-shaped cells with tapered ends tucked between neighbours","One <b>central, cigar-shaped</b> nucleus","Pink, uniform cytoplasm with <b>no striations</b>"],
+  hy:"Contracted smooth muscle cells give corkscrew nuclei. Don't confuse with dense regular connective tissue (thin, dark nuclei squeezed between collagen)."},
+ {id:"smooth2", g:"Muscle", lec:"L1", t:"Smooth muscle", sub:"Longitudinal section, densely packed", stain:"he", lab:false,
+  look:["Sheets of staggered spindle cells","Elongated central nuclei all running the same way","No cross-striations"],
+  hy:"Smooth muscle can undergo hypertrophy and hyperplasia; cardiac muscle cannot divide."},
+ {id:"elastic-lam", g:"Vessels", lec:"L2", t:"Elastic artery: elastic lamellae", sub:"Elastic stain", stain:"elastic", lab:false,
+  look:["Dark purple-black <b>wavy, parallel bands</b> filling the media","About 40 lamellae at birth, about 70 in adults","Smooth muscle cells sit between the lamellae"],
+  hy:"Lamellae of elastin in the media = elastic (conducting) artery, like the aorta. They store energy in systole and keep flow going in diastole."},
+ {id:"elastic-wall", g:"Vessels", lec:"L2", t:"Elastic artery wall", sub:"Elastic stain, full thickness", stain:"elastic", lab:true,
+  look:["Thin intima with endothelium","Very thick media packed with dark elastic lamellae","Adventitia with small blood vessels (vasa vasorum)"],
+  hy:"Vasa vasorum feed the outer media of big vessels; the inner wall is fed by diffusion from the lumen."},
+ {id:"elastic-he", g:"Vessels", lec:"L2", t:"Elastic artery (aorta)", sub:"H&amp;E", stain:"he", lab:true,
+  look:["Thick intima with smooth muscle in the subendothelial layer","Media of wavy elastic fibers alternating with smooth muscle","Thin adventitia with vasa vasorum"],
+  hy:"On H&amp;E the elastin looks pale and glassy; an elastic stain turns it black."},
+ {id:"aorta-elastin", g:"Vessels", lec:"L2", t:"Artery: elastin and eosin", sub:"Elastic stain with eosin counterstain", stain:"elastic", lab:true,
+  look:["Black wavy internal elastic lamina under the intima","Fine elastic fibers through the media","External elastic lamina at the edge of the adventitia"],
+  hy:"Orcein, Verhoeff and resorcin-fuchsin all stain elastin dark; the rest of the tissue takes the counterstain."},
+ {id:"muscular-he", g:"Vessels", lec:"L2", t:"Muscular artery", sub:"H&amp;E", stain:"he", lab:true,
+  look:["Thin intima on a prominent wavy <b>internal elastic lamina</b>","Media of up to 40 layers of circular smooth muscle","External elastic lamina in larger muscular arteries"],
+  hy:"Media is the thickest layer in an artery; adventitia is the thickest layer in a vein."},
+ {id:"muscular-he2", g:"Vessels", lec:"L2", t:"Muscular artery, whole lumen", sub:"H&amp;E", stain:"he", lab:true,
+  look:["Round lumen full of red cells","Crisp, wavy internal elastic lamina with endothelial nuclei on it","Thick media of smooth muscle, adventitia outside"],
+  hy:"Spotting tip: a round lumen, thick media and a crisp wavy IEL mean artery."},
+ {id:"artvein", g:"Vessels", lec:"L2", t:"Small artery, vein and capillaries", sub:"H&amp;E, in adipose tissue", stain:"he", lab:true,
+  look:["Artery: round lumen, thick wall","Vein: larger, collapsed lumen, thin wall","Capillaries: one endothelial cell around a red cell"],
+  hy:"Artery and vein usually travel together: compare their walls side by side."},
+ {id:"arteriole", g:"Vessels", lec:"L2", t:"Arteriole", sub:"H&amp;E", stain:"he", lab:false,
+  look:["Less than 0.1 mm across; wall about as thick as the lumen","Only <b>one or two layers</b> of circular smooth muscle","Endothelial nuclei bulging into the lumen"],
+  hy:"Arterioles are the main resistance vessels. Hypertension thickens their wall (hyaline or onion-skin hyperplastic arteriolosclerosis)."},
+ {id:"arteriole-lab", g:"Vessels", lec:"L2", t:"Arteriole, labelled", sub:"H&amp;E", stain:"he", lab:true,
+  look:["Smooth muscle cells (1–2 layers) labelled","Endothelial cells lining the lumen","No external elastic lamina"],
+  hy:"No EEL and a thin or absent IEL separate an arteriole from a small muscular artery."},
+ {id:"large-vein", g:"Vessels", lec:"L3", t:"Large vein (portal vein)", sub:"H&amp;E", stain:"he", lab:true,
+  look:["Thin media with few smooth muscle layers","<b>Adventitia is the thickest layer</b>, with longitudinal smooth muscle bundles","Well-developed intima"],
+  hy:"Longitudinal smooth muscle in a thick adventitia is the giveaway for a large vein."},
+ {id:"rbc", g:"Blood", lec:"L4", t:"Red blood cells with a platelet clump", sub:"Giemsa", stain:"rom", lab:false,
+  look:["Round, anucleate discs about 7.5 µm across, a built-in ruler","Pale centre = <b>central pallor</b>, about 1/3 of the cell","Small purple platelet cluster between them"],
+  hy:"RBCs live about 120 days and have no mitochondria: anaerobic glycolysis only."},
+ {id:"retic", g:"Blood", lec:"L4", t:"Reticulocytes", sub:"New methylene blue (supravital)", stain:"nmb", lab:false,
+  look:["Blue network of leftover <b>ribosomal RNA</b> inside young red cells","Mature red cells stay pale"],
+  hy:"Normal reticulocyte count is about 1%. A high count means the marrow is answering blood loss or hemolysis."},
+ {id:"retic-lab", g:"Blood", lec:"L4", t:"Polychromatophilic reticulocyte", sub:"Wright stain", stain:"rom", lab:true,
+  look:["Slightly larger red cell with a bluish-grey tint (polychromasia)","Labelled Rtc"],
+  hy:"On a Wright stain reticulocytes look bluish-grey; you need a supravital stain to see the RNA network."},
+ {id:"neut", g:"Blood", lec:"L4", t:"Neutrophil", sub:"Wright stain", stain:"rom", lab:false,
+  look:["12–15 µm, about two red cells across","Nucleus with <b>3–5 lobes</b> joined by thin strands","Pale, finely granular cytoplasm"],
+  hy:"Most common white cell (about 60%) and the first responder to bacteria."},
+ {id:"band", g:"Blood", lec:"L4", t:"Band neutrophil", sub:"Wright stain", stain:"rom", lab:false,
+  look:["Curved, <b>horseshoe</b> nucleus with no separate lobes","Neutrophil-type pale granular cytoplasm"],
+  hy:"More than 5% bands = left shift: the marrow is releasing young neutrophils early, as in bacterial infection."},
+ {id:"eos", g:"Blood", lec:"L4", t:"Eosinophil", sub:"Wright stain", stain:"rom", lab:false,
+  look:["<b>Bilobed</b> nucleus (spectacles)","Large, uniform, bright <b>orange-red</b> granules"],
+  hy:"Granules hold major basic protein; eosinophils rise in helminth infections and allergy."},
+ {id:"baso", g:"Blood", lec:"L4", t:"Basophil", sub:"Wright stain", stain:"rom", lab:false,
+  look:["Coarse <b>dark blue-purple</b> granules","Granules hide the bilobed or S-shaped nucleus"],
+  hy:"Rarest white cell (under 1%). Granules carry histamine and heparin."},
+ {id:"lymph", g:"Blood", lec:"L4", t:"Small lymphocyte", sub:"Wright stain", stain:"rom", lab:false,
+  look:["About the size of a red cell (6–8 µm)","Round, dark nucleus filling the cell","Thin rim of sky-blue cytoplasm"],
+  hy:"B and T cells look the same on a smear; you need markers to tell them apart."},
+ {id:"mono", g:"Blood", lec:"L4", t:"Monocyte", sub:"Wright stain", stain:"rom", lab:false,
+  look:["Largest white cell (12–20 µm)","<b>Kidney or horseshoe</b> nucleus with lacy chromatin","Abundant grey-blue, ground-glass cytoplasm"],
+  hy:"Monocytes leave the blood and become tissue macrophages."},
+ {id:"plt", g:"Blood", lec:"L4", t:"Platelets", sub:"Wright stain", stain:"rom", lab:false,
+  look:["Small (2–4 µm) anucleate fragments between red cells","Pale blue rim (hyalomere) with a purple granular centre (granulomere)"],
+  hy:"Platelets live about 10 days; low counts give petechiae and mucosal bleeding."},
+ {id:"ida", g:"Blood", lec:"L4", t:"Iron deficiency anemia", sub:"Wright stain", stain:"rom", lab:false,
+  look:["Small (microcytic) red cells","Wide central pallor, more than 1/3 (hypochromic)","Variation in size and pencil cells"],
+  hy:"Low MCV, low MCH, high RDW, low ferritin."},
+ {id:"megalo", g:"Blood", lec:"L4", t:"Megaloblastic anemia (marrow)", sub:"Wright stain", stain:"rom", lab:false,
+  look:["Large precursors whose nuclei look younger than their cytoplasm","Macro-ovalocytes and hypersegmented neutrophils in the blood"],
+  hy:"B12 or folate deficiency slows DNA synthesis, so the nucleus lags behind the cytoplasm."},
+ {id:"sphero", g:"Blood", lec:"L4", t:"Spherocytes", sub:"Wright stain", stain:"rom", lab:false,
+  look:["Small, round red cells with <b>no central pallor</b> (arrow)"],
+  hy:"Hereditary spherocytosis: ankyrin or spectrin defect, high MCHC, splenomegaly, positive osmotic fragility."},
+ {id:"schisto", g:"Blood", lec:"L4", t:"Schistocytes", sub:"Wright stain", stain:"rom", lab:false,
+  look:["Red cell fragments and <b>helmet cells</b> (arrows)"],
+  hy:"Cells sheared in damaged small vessels or on valves: DIC, TTP/HUS, mechanical valves."},
+ {id:"ellipto", g:"Blood", lec:"L4", t:"Elliptocytes", sub:"Wright stain", stain:"rom", lab:false,
+  look:["Oval or elongated red cells throughout the field"],
+  hy:"Hereditary elliptocytosis."},
+ {id:"acantho", g:"Blood", lec:"L4", t:"Acanthocytes", sub:"Wright stain", stain:"rom", lab:false,
+  look:["Red cells with <b>irregular spikes</b> of different lengths"],
+  hy:"Abetalipoproteinemia and liver disease."},
+ {id:"myeloblast", g:"Marrow", lec:"L5", t:"Myeloblast", sub:"Wright-Giemsa marrow", stain:"rom", lab:false,
+  look:["Large euchromatic nucleus with 3–5 nucleoli","Basophilic cytoplasm","<b>No granules</b>"],
+  hy:"First recognizable cell of the granulocyte series. Piles of blasts with no maturation suggest AML."},
+ {id:"promyelocyte", g:"Marrow", lec:"L5", t:"Promyelocyte", sub:"Wright-Giemsa marrow", stain:"rom", lab:false,
+  look:["Largest cell of the series, nucleoli still visible","<b>Azurophilic (primary) granules</b> appear"],
+  hy:"Azurophilic granules are made only at the promyelocyte stage: lysosomes with myeloperoxidase."},
+ {id:"myelocyte", g:"Marrow", lec:"L5", t:"Myelocyte", sub:"Wright-Giemsa marrow", stain:"rom", lab:false,
+  look:["Round to flattened, eccentric nucleus","<b>Specific (secondary) granules</b> appear"],
+  hy:"Last stage that can divide; neutrophil, eosinophil and basophil lines first become distinguishable here."},
+ {id:"metamyelocyte", g:"Marrow", lec:"L5", t:"Metamyelocyte", sub:"Wright-Giemsa marrow", stain:"rom", lab:false,
+  look:["<b>Kidney-shaped</b> (indented) nucleus","Condensed chromatin, many specific granules"],
+  hy:"From the metamyelocyte onward the cells cannot divide; they only mature."},
+ {id:"megakaryocyte", g:"Marrow", lec:"L5", t:"Megakaryocyte", sub:"Wright-Giemsa marrow", stain:"rom", lab:false,
+  look:["By far the <b>largest cell</b> in the field","<b>One</b> huge multilobed nucleus","Abundant granular cytoplasm, next to a marrow sinusoid"],
+  hy:"Endomitosis makes one polyploid lobed nucleus. An osteoclast is also giant but has many separate nuclei."}
+];
+const STAINS = {
+ he:{n:"H&E", c:"#c2457a", what:"Hematoxylin (basic) stains acidic DNA and RNA blue-purple; eosin (acidic) stains basic proteins pink.",
+     sw:[["#4b3a8f","Nuclei, ribosome-rich cytoplasm"],["#e7a0bd","Cytoplasm, collagen, muscle"],["#f6c9d6","Red cells (bright pink-red)"]]},
+ ironh:{n:"Iron hematoxylin", c:"#8a6a18", what:"A hematoxylin mordanted with iron. Stains nuclei, striations and intercalated discs black on a golden background.",
+     sw:[["#2a2010","Intercalated discs, striations, nuclei"],["#c9a43a","Background cytoplasm"]]},
+ elastic:{n:"Elastic stain", c:"#4a2a6e", what:"Orcein, Verhoeff and resorcin-fuchsin bind elastin and turn it dark purple to black; a counterstain colours the rest.",
+     sw:[["#2b1640","Elastic lamellae and laminae"],["#b07aa8","Smooth muscle and collagen (counterstain)"]]},
+ rom:{n:"Wright / Giemsa", c:"#7b5ea7", what:"Romanowsky stains for smears: methylene blue and azure (basic) colour DNA and RNA blue-purple; eosin (acidic) colours red cells and eosinophil granules orange-pink.",
+     sw:[["#5a3f9a","Nuclei, basophil granules"],["#9fc1e6","Lymphocyte and monocyte cytoplasm"],["#e98a6b","Eosinophil granules"],["#e8b2ae","Red cells"]]},
+ nmb:{n:"New methylene blue", c:"#3a78b5", what:"A supravital stain used on living cells: it precipitates the leftover ribosomal RNA in reticulocytes as a blue network.",
+     sw:[["#2a5d9c","Reticulum (RNA) in reticulocytes"],["#e9e1c4","Mature red cells (pale)"]]}
+};
+const GROUPS = ["Muscle","Vessels","Blood","Marrow"];
+const OBJ = {4:{z:1, k:.10, col:0xe5484d}, 10:{z:2.2, k:.17, col:0xf5c518}, 40:{z:4.4, k:.3, col:0x3b82f6}, 100:{z:7.5, k:.45, col:0xeeeeee}};
+
+// ---------- state ----------
+const M = {slide:null, obj:4, focus:0, light:62, oil:false, px:.5, py:.5, mode:"explore", seen:new Set(), group:"Muscle"};
+try { const s = JSON.parse(localStorage.getItem("jj-micro")||"{}"); (s.seen||[]).forEach(x=>M.seen.add(x)); } catch(e){}
+const $ = id=>document.getElementById(id);
+const IMG = {};
+function img(id){ if (!IMG[id]) { const i = new Image(); i.src = "figs/micro/" + id + ".jpg"; i.onload = ()=>{ drawEye(); if (window.mcSlideTex) mcSlideTex(id, i); }; IMG[id] = i; } return IMG[id]; }
+
+// ---------- eyepiece ----------
+const cv = $("eyeC"), cx = cv.getContext("2d");
+function sizeEye(){ const r = $("eye").getBoundingClientRect(), d = Math.round(r.width * (window.devicePixelRatio||1)); if (cv.width !== d) { cv.width = cv.height = d; } }
+function blurPx(){ if (!M.slide) return 0; let b = Math.abs(M.focus) * OBJ[M.obj].k; if (M.obj===100 && !M.oil) b += 5; return Math.min(14, b); }
+function drawEye(){
+  sizeEye(); const D = cv.width; cx.clearRect(0,0,D,D);
+  const L = M.light/100, bgL = Math.round(40 + 215*Math.min(1, L*1.25));
+  cx.fillStyle = `rgb(${bgL},${bgL},${Math.max(0,bgL-6)})`; cx.fillRect(0,0,D,D);
+  if (M.slide) { const im = img(M.slide.id);
+    if (im.complete && im.naturalWidth) {
+      const fit = Math.max(D/im.naturalWidth, D/im.naturalHeight) * (M.slide.lab ? .92 : 1.02), s = Math.max(fit, Math.min(fit * OBJ[M.obj].z, 2.6 * (window.devicePixelRatio||1)));
+      const w = im.naturalWidth*s, h = im.naturalHeight*s;
+      const maxX = Math.max(0, (w - D)/2), maxY = Math.max(0, (h - D)/2);
+      const ox = (D - w)/2 - (M.px - .5)*2*maxX, oy = (D - h)/2 - (M.py - .5)*2*maxY;
+      cx.drawImage(im, ox, oy, w, h);
+    } }
+  const b = blurPx(), br = .45 + L*0.9, ct = L > .9 ? .85 : 1;
+  cv.style.filter = `blur(${(b * cv.getBoundingClientRect().width / 520).toFixed(2)}px) brightness(${br.toFixed(2)}) contrast(${ct})`;
+  $("magChip").textContent = (M.obj*10) + "× total (" + M.obj + "× objective × 10× eyepiece)";
+  const st = M.slide && STAINS[M.slide.stain];
+  $("stainChip").classList.toggle("hidden", !st || M.mode==="quiz");
+  if (st) { $("stainChip").lastChild.textContent = st.n; $("stainChip").firstChild.style.background = st.c; }
+  let m = "";
+  if (!M.slide) m = "";
+  else if (M.obj===100 && !M.oil) m = "100× needs immersion oil: click Add oil.";
+  else if (b > 6) m = "Out of focus: use the coarse knob at low power, the fine knob at high power.";
+  else if (b > 1.6) m = "Almost there: use fine focus.";
+  else if (M.light < 25) m = "Too dark: turn the light up.";
+  else if (M.light > 92) m = "Washed out: turn the light down a little.";
+  $("msg").textContent = m;
+}
+// drag to move the stage
+(function(){ let d = null; const e = $("eye");
+  e.addEventListener("pointerdown", ev=>{ d = {x:ev.clientX, y:ev.clientY, px:M.px, py:M.py}; e.setPointerCapture(ev.pointerId); e.classList.add("drag"); });
+  e.addEventListener("pointermove", ev=>{ if (!d) return; const r = e.getBoundingClientRect(), z = OBJ[M.obj].z;
+    M.px = Math.min(1, Math.max(0, d.px - (ev.clientX - d.x)/r.width/z*1.6)); M.py = Math.min(1, Math.max(0, d.py - (ev.clientY - d.y)/r.height/z*1.6)); drawEye(); stagePos(); });
+  const up = ()=>{ d = null; e.classList.remove("drag"); }; e.addEventListener("pointerup", up); e.addEventListener("pointercancel", up);
+  e.addEventListener("wheel", ev=>{ ev.preventDefault(); focusBy(ev.deltaY > 0 ? -1 : 1); }, {passive:false});
+})();
+$("ptrOn").addEventListener("change", e=>$("eye").classList.toggle("noptr", !e.target.checked));
+
+// ---------- controls ----------
+function setObj(o){ if (o===M.obj) return; M.obj = o; M.focus += (Math.random()*6 - 3); if (o!==100 && M.oil && o===40) {}
+  document.querySelectorAll("#obj button").forEach(b=>b.classList.toggle("on", +b.dataset.o===o)); if (window.mcTurret) mcTurret(o); drawEye(); }
+function focusBy(v){ const coarse = Math.abs(v) >= 10;
+  if (coarse && M.obj >= 40) { $("msg").textContent = "At 40× and 100× use only the fine knob, or you can crack the slide."; v = v > 0 ? 3 : -3; }
+  M.focus = Math.max(-80, Math.min(80, M.focus + v)); if (window.mcKnob) mcKnob(coarse, v); drawEye(); if (coarse && M.obj >= 40) $("msg").textContent = "At 40× and 100× use only the fine knob, or you can crack the slide."; }
+document.querySelectorAll("#obj button").forEach(b=>b.addEventListener("click", ()=>setObj(+b.dataset.o)));
+document.querySelectorAll("[data-f]").forEach(b=>b.addEventListener("click", ()=>focusBy(+b.dataset.f)));
+$("light").addEventListener("input", e=>{ M.light = +e.target.value; if (window.mcLight) mcLight(M.light); drawEye(); });
+$("oil").addEventListener("click", ()=>{ M.oil = !M.oil; $("oil").textContent = M.oil ? "Clean off oil" : "Add oil"; if (window.mcOil) mcOil(M.oil); drawEye(); });
+document.addEventListener("keydown", e=>{ if (/INPUT|TEXTAREA/.test(e.target.tagName)) return;
+  const st = .06 / OBJ[M.obj].z;
+  if (e.key==="ArrowLeft") M.px = Math.max(0, M.px - st); else if (e.key==="ArrowRight") M.px = Math.min(1, M.px + st);
+  else if (e.key==="ArrowUp") M.py = Math.max(0, M.py - st); else if (e.key==="ArrowDown") M.py = Math.min(1, M.py + st);
+  else if (e.key==="+" || e.key==="=") return focusBy(2); else if (e.key==="-") return focusBy(-2);
+  else if (["1","2","3","4"].includes(e.key)) return setObj([4,10,40,100][+e.key-1]);
+  else return;
+  e.preventDefault(); drawEye(); stagePos(); });
+
+// ---------- slides ----------
+function loadSlide(s, keepObj){
+  M.slide = s; M.px = .5; M.py = .5; M.focus = (Math.random() < .5 ? -1 : 1) * (28 + Math.random()*30);
+  if (!keepObj) setObj(4); img(s.id); M.seen.add(s.id);
+  try { localStorage.setItem("jj-micro", JSON.stringify({seen:[...M.seen]})); } catch(e){}
+  if (window.mcSlide) mcSlide(s); renderInfo(); renderTray(); drawEye();
+}
+function renderInfo(){
+  const s = M.slide, el = $("info");
+  if (M.mode==="quiz") { el.innerHTML = ""; return; }
+  if (!s) { el.innerHTML = `<div class="box">Pick a slide from the slide box below. Start at 4×, focus with the coarse knob, then move up.</div>`; return; }
+  const st = STAINS[s.stain];
+  el.innerHTML = `<h2>${s.t}</h2><div class="st">${s.sub} · Lecture ${s.lec.slice(1)}${s.lab ? " · labels from the lecture slide" : ""}</div>
+    <b>Look for</b><ul>${s.look.map(x=>`<li>${x}</li>`).join("")}</ul>
+    <div class="box"><b>${st.n}:</b> ${st.what}</div>
+    <div class="hy">${s.hy}</div>`;
+}
+function renderTray(){
+  $("tabs").innerHTML = GROUPS.map(g=>`<button data-g="${g}" class="${g===M.group?"on":""}">${g} · ${SLIDES.filter(s=>s.g===g).length}</button>`).join("");
+  $("tray").innerHTML = SLIDES.filter(s=>s.g===M.group).map(s=>`<button class="gslide ${M.slide===s?"on":""} ${M.seen.has(s.id)?"done":""}" data-s="${s.id}" title="${s.t.replace(/"/g,"")}">
+    <span class="lb"><b>${s.t}</b><span>${STAINS[s.stain].n} · ${s.lec}</span></span><span class="tis"><i style="background-image:url(figs/micro/${s.id}.jpg)"></i></span></button>`).join("");
+}
+$("tabs").addEventListener("click", e=>{ const b = e.target.closest("[data-g]"); if (!b) return; M.group = b.dataset.g; renderTray(); });
+$("tray").addEventListener("click", e=>{ const b = e.target.closest("[data-s]"); if (!b) return; if (M.mode==="quiz") setMode("explore"); loadSlide(SLIDES.find(s=>s.id===b.dataset.s)); });
+
+// ---------- spotter quiz ----------
+const Q = {n:0, ok:0, cur:null, done:false};
+function quizNext(){
+  const pool = SLIDES.filter(s=>!s.lab && (!Q.cur || s.id!==Q.cur.id)), s = pool[Math.floor(Math.random()*pool.length)];
+  const same = SLIDES.filter(x=>!x.lab && x.g===s.g && x.t!==s.t), other = SLIDES.filter(x=>!x.lab && x.g!==s.g);
+  const pick = (a,n)=>a.slice().sort(()=>Math.random()-.5).slice(0,n);
+  const names = [...new Set(pick(same,3).concat(pick(other,3)).map(x=>x.t))].filter(t=>t!==s.t).slice(0,3);
+  Q.cur = s; Q.done = false; Q.opts = names.concat(s.t).sort(()=>Math.random()-.5);
+  loadSlide(s); renderQuiz();
+}
+function renderQuiz(){
+  const s = Q.cur; if (!s) return;
+  $("quizBox").innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px"><b>What is on this slide?</b><span class="score">${Q.ok} / ${Q.n} correct</span></div>
+    <div class="qopts">${Q.opts.map(o=>`<button data-qa="${o.replace(/"/g,"&quot;")}" class="${Q.done ? (o===s.t ? "ok" : (o===Q.pick ? "bad" : "")) : ""}"${Q.done?" disabled":""}>${o}</button>`).join("")}</div>
+    ${Q.done ? `<div class="box" style="margin-top:10px"><b>${s.t}</b> · ${STAINS[s.stain].n}<ul>${s.look.map(x=>`<li>${x}</li>`).join("")}</ul><span class="hy">${s.hy}</span></div><button class="btn pri" id="qNext">Next slide</button>` : `<p class="score" style="margin-top:8px">Focus it first, move around at 10× and 40×, then answer.</p>`}`;
+}
+$("quizBox").addEventListener("click", e=>{ const a = e.target.closest("[data-qa]"); if (a && !Q.done) { Q.pick = a.dataset.qa; Q.done = true; Q.n++; if (Q.pick===Q.cur.t) Q.ok++; $("stainChip").classList.remove("hidden"); renderQuiz(); return; }
+  if (e.target.closest("#qNext")) quizNext(); });
+
+// ---------- stain guide ----------
+function renderStains(){
+  $("sg").innerHTML = Object.entries(STAINS).map(([k,st])=>`<div class="sgc"><h4>${st.n}</h4><p style="margin:0 0 6px;font-size:13px">${st.what}</p>
+    ${st.sw.map(([c,t])=>`<div class="sw"><i style="background:${c}"></i>${t}</div>`).join("")}
+    <div class="ex">${SLIDES.filter(s=>s.stain===k).slice(0,4).map(s=>`<button class="btn" data-ex="${s.id}">${s.t}</button>`).join("")}</div></div>`).join("");
+}
+$("sg").addEventListener("click", e=>{ const b = e.target.closest("[data-ex]"); if (!b) return; setMode("explore"); const s = SLIDES.find(x=>x.id===b.dataset.ex); M.group = s.g; loadSlide(s); window.scrollTo({top:0, behavior:"smooth"}); });
+
+function setMode(m){
+  M.mode = m; document.querySelectorAll("#mode button").forEach(b=>b.classList.toggle("on", b.dataset.m===m));
+  $("main").classList.toggle("hidden", m==="stains"); $("trayCard").classList.toggle("hidden", m!=="explore"); $("stainCard").classList.toggle("hidden", m!=="stains");
+  $("quizBox").classList.toggle("hidden", m!=="quiz");
+  if (m==="stains") renderStains();
+  if (m==="quiz") { Q.n = 0; Q.ok = 0; quizNext(); } else renderInfo();
+  drawEye(); if (window.mcResize) setTimeout(mcResize, 30);
+}
+$("mode").addEventListener("click", e=>{ const b = e.target.closest("[data-m]"); if (b) setMode(b.dataset.m); });
+window.addEventListener("resize", ()=>drawEye());
+function stagePos(){ if (window.mcStage) mcStage(M.px, M.py); }
+
+// deep link: #s=<slide id>&o=<objective>
+(function(){ const h = new URLSearchParams(location.hash.slice(1)); const s = SLIDES.find(x=>x.id===h.get("s"));
+  renderTray(); renderInfo();
+  if (s) { M.group = s.g; loadSlide(s); if (h.get("o")) setObj(+h.get("o")); }
+  if (h.get("m")==="quiz") setMode("quiz"); else if (h.get("m")==="stains") setMode("stains");
+  drawEye(); })();
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+// ---------- 3D microscope ----------
+(function(){
+  if (!window.THREE) return;
+  const st = document.getElementById("stage"), tip = document.getElementById("tip");
+  const R = new THREE.WebGLRenderer({antialias:true, alpha:true}); R.setPixelRatio(Math.min(2, devicePixelRatio||1)); st.appendChild(R.domElement);
+  const S = new THREE.Scene(), C = new THREE.PerspectiveCamera(34, 1, .1, 100); C.position.set(6.6, 5.0, 8.4);
+  const O = new THREE.OrbitControls(C, R.domElement); O.target.set(0, 2.9, 0); O.enableDamping = true; O.minDistance = 5; O.maxDistance = 16; O.maxPolarAngle = Math.PI*.52; O.enablePan = false;
+  S.add(new THREE.HemisphereLight(0xffffff, 0x445566, .9)); const dl = new THREE.DirectionalLight(0xffffff, .9); dl.position.set(5, 9, 6); S.add(dl);
+  const dl2 = new THREE.DirectionalLight(0xffffff, .35); dl2.position.set(-6, 4, -4); S.add(dl2);
+  const mat = (c, o)=>new THREE.MeshStandardMaterial(Object.assign({color:c, roughness:.45, metalness:.25}, o||{}));
+  const body = mat(0xf2f2ee), dark = mat(0x2b2f36, {roughness:.6}), chrome = mat(0xc9ced6, {metalness:.85, roughness:.25});
+  const parts = []; const tag = (m, n)=>{ m.userData.n = n; parts.push(m); return m; };
+  const box = (w,h,d,m)=>new THREE.Mesh(new THREE.BoxGeometry(w,h,d), m), cyl = (r1,r2,h,m,s)=>new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,s||40), m);
+  const scope = new THREE.Group(); S.add(scope);
+  // base and arm
+  const base = tag(box(3.2,.35,3.6, body), "Base"); base.position.set(0,.18,0); scope.add(base);
+  const arm = tag(box(.7,3.6,.8, body), "Arm (carry it here)"); arm.position.set(0,2.1,-1.25); scope.add(arm);
+  const armTop = tag(box(.7,.7,1.9, body), "Arm"); armTop.position.set(0,4.05,-.55); scope.add(armTop);
+  // lamp and condenser
+  const lamp = tag(cyl(.42,.42,.12, mat(0xfff6d8, {emissive:0xffe9a8, emissiveIntensity:.6})), "Light source (illuminator)"); lamp.position.set(0,.42,.45); scope.add(lamp);
+  const cond = tag(cyl(.32,.38,.45, dark), "Condenser with iris diaphragm"); cond.position.set(0,1.25,.45); scope.add(cond);
+  const beam = new THREE.Mesh(new THREE.CylinderGeometry(.12,.3,1.1,24,1,true), new THREE.MeshBasicMaterial({color:0xfff1c0, transparent:true, opacity:.25, depthWrite:false})); beam.position.set(0,.95,.45); scope.add(beam);
+  // stage (moves with focus)
+  const stageG = new THREE.Group(); stageG.position.set(0,1.72,.45); scope.add(stageG);
+  const stg = tag(box(2.3,.14,2.1, dark), "Mechanical stage"); stageG.add(stg);
+  const clip = tag(box(.9,.08,.12, chrome), "Stage clip"); clip.position.set(-.55,.11,-.55); stageG.add(clip);
+  const sk1 = tag(cyl(.09,.09,.5, chrome, 20), "Stage control knobs (move the slide)"); sk1.position.set(1.2,-.25,.6); stageG.add(sk1);
+  const sk2 = tag(cyl(.12,.12,.12, chrome, 20), "Stage control knobs (move the slide)"); sk2.position.set(1.2,-.52,.6); stageG.add(sk2);
+  // glass slide with the tissue on it
+  const slideG = new THREE.Group(); slideG.position.set(0,.09,0); stageG.add(slideG);
+  const glass = tag(new THREE.Mesh(new THREE.BoxGeometry(1.9,.03,.6), new THREE.MeshPhysicalMaterial({color:0xdff2ff, transparent:true, opacity:.45, roughness:.05, metalness:0})), "Glass slide"); slideG.add(glass);
+  const label = tag(box(.5,.035,.56, mat(0xfbfbf4, {roughness:.9, metalness:0})), "Slide label"); label.position.set(-.68,.005,0); slideG.add(label);
+  const tisMat = new THREE.MeshBasicMaterial({color:0xffffff, transparent:true, opacity:.95});
+  const tissue = tag(new THREE.Mesh(new THREE.CircleGeometry(.24,40), tisMat), "Tissue section under the cover slip"); tissue.rotation.x = -Math.PI/2; tissue.position.set(0,.02,0); slideG.add(tissue);
+  const oil = new THREE.Mesh(new THREE.SphereGeometry(.12,20,10,0,Math.PI*2,0,Math.PI/2), new THREE.MeshPhysicalMaterial({color:0xfff2a8, transparent:true, opacity:.6, roughness:.05})); oil.scale.y = .35; oil.position.set(0,.03,0); oil.visible = false; slideG.add(oil);
+  slideG.visible = false;
+  // focus knobs
+  const coarse = tag(cyl(.42,.42,.18, dark), "Coarse focus knob"); coarse.rotation.z = Math.PI/2; coarse.position.set(.5,1.85,-1.25); scope.add(coarse);
+  const coarse2 = coarse.clone(); coarse2.userData.n = "Coarse focus knob"; parts.push(coarse2); coarse2.position.x = -.5; scope.add(coarse2);
+  const fine = tag(cyl(.24,.24,.16, chrome), "Fine focus knob"); fine.rotation.z = Math.PI/2; fine.position.set(.67,1.85,-1.25); scope.add(fine);
+  const fine2 = fine.clone(); fine2.userData.n = "Fine focus knob"; parts.push(fine2); fine2.position.x = -.67; scope.add(fine2);
+  [coarse,coarse2,fine,fine2].forEach(k=>{ for (let i=0;i<10;i++){ const r = box(.02,.05,.06, chrome); const a = i/10*Math.PI*2, rad = k===fine||k===fine2 ? .24 : .42; r.position.set(Math.cos(a)*rad, 0, Math.sin(a)*rad); r.rotation.y = -a; k.add(r); } });
+  // head, tube, eyepieces
+  const head = tag(box(1.0,.55,1.1, body), "Head"); head.position.set(0,4.1,.4); scope.add(head);
+  const eyeG = new THREE.Group(); eyeG.position.set(0,4.4,.55); eyeG.rotation.x = .6; scope.add(eyeG);
+  [-.28,.28].forEach(x=>{ const t = tag(cyl(.14,.14,1.0, dark), "Eyepiece (ocular lens, 10×)"); t.position.set(x,.5,0); eyeG.add(t); const r = tag(cyl(.16,.16,.1, chrome), "Eyepiece (ocular lens, 10×)"); r.position.set(x,1.02,0); eyeG.add(r); });
+  // revolving nosepiece with four objectives
+  const noseW = new THREE.Group(); noseW.position.set(-.342,3.62,.45); noseW.rotation.z = .32; scope.add(noseW); const nose = new THREE.Group(); noseW.add(nose);
+  const turret = tag(cyl(.55,.45,.25, chrome), "Revolving nosepiece"); nose.add(turret);
+  const objs = {}; const order = [4,10,40,100];
+  order.forEach((o,i)=>{ const g = new THREE.Group(); const a = i/4*Math.PI*2; g.rotation.y = a; nose.add(g);
+    const lens = new THREE.Group(); lens.position.set(.36,0,0); lens.rotation.z = -.32; g.add(lens);
+    const len = .35 + i*.12;
+    const b1 = tag(cyl(.15,.13,len, chrome), (o===100 ? "100× oil immersion" : o+"×") + " objective lens"); b1.position.y = -.12 - len/2; lens.add(b1);
+    const ring = tag(cyl(.155,.155,.06, mat(OBJ[o].col, {metalness:.2})), (o===100 ? "100× oil immersion" : o+"×") + " objective lens"); ring.position.y = -.2; lens.add(ring);
+    const tipm = cyl(.07,.09,.1, dark); tipm.position.y = -.12 - len - .04; lens.add(tipm);
+    b1.userData.o = ring.userData.o = o; objs[o] = g; });
+  let turTarget = 0;
+  // ground shadow
+  const sh = new THREE.Mesh(new THREE.CircleGeometry(2.6,40), new THREE.MeshBasicMaterial({color:0x000000, transparent:true, opacity:.18})); sh.rotation.x = -Math.PI/2; sh.position.y = .002; S.add(sh);
+
+  // API used by the page
+  const texL = new THREE.TextureLoader(); const tex = {};
+  window.mcSlideTex = (id, im)=>{};
+  window.mcSlide = s=>{ slideG.visible = true; const t = tex[s.id] || (tex[s.id] = texL.load("figs/micro/" + s.id + ".jpg")); tisMat.map = t; tisMat.needsUpdate = true;
+    slideG.position.x = -2.4; slide.anim = 1; };
+  const slide = {anim:0};
+  window.mcTurret = o=>{ const i = order.indexOf(o); turTarget = -(i/4*Math.PI*2); };
+  let knobSpin = {c:0, f:0};
+  window.mcKnob = (c, v)=>{ if (c) knobSpin.c += v*.06; else knobSpin.f += v*.25; };
+  window.mcLight = v=>{ lamp.material.emissiveIntensity = .15 + v/100*1.4; beam.material.opacity = .05 + v/100*.4; };
+  window.mcOil = on=>{ oil.visible = on; };
+  window.mcStage = (px, py)=>{ slideG.userData.tx = (px - .5)*-.4; slideG.userData.tz = (py - .5)*-.3; };
+  window.mcLight(62);
+  window.mcResize = resize;
+  function resize(){ const r = st.getBoundingClientRect(); if (!r.width) return; R.setSize(r.width, r.height, false); C.aspect = r.width / r.height; C.updateProjectionMatrix(); }
+  new ResizeObserver(resize).observe(st); resize();
+
+  // hover names and clicks
+  const ray = new THREE.Raycaster(), mv = new THREE.Vector2(); let down = null;
+  function pick(ev){ const r = R.domElement.getBoundingClientRect(); mv.x = (ev.clientX - r.left)/r.width*2 - 1; mv.y = -(ev.clientY - r.top)/r.height*2 + 1; ray.setFromCamera(mv, C);
+    const h = ray.intersectObjects(parts, false)[0]; return h && h.object; }
+  R.domElement.addEventListener("pointermove", ev=>{ const p = pick(ev), r = st.getBoundingClientRect();
+    if (p) { tip.style.display = "block"; tip.textContent = p.userData.n; tip.style.left = (ev.clientX - r.left + 12) + "px"; tip.style.top = (ev.clientY - r.top + 12) + "px"; R.domElement.style.cursor = (p.userData.o || /focus|Glass|Tissue|Light|Eyepiece/.test(p.userData.n)) ? "pointer" : "grab"; }
+    else { tip.style.display = "none"; R.domElement.style.cursor = "grab"; } });
+  R.domElement.addEventListener("pointerleave", ()=>tip.style.display = "none");
+  R.domElement.addEventListener("pointerdown", ev=>{ down = {x:ev.clientX, y:ev.clientY}; });
+  R.domElement.addEventListener("pointerup", ev=>{ if (!down || Math.hypot(ev.clientX-down.x, ev.clientY-down.y) > 5) return; const p = pick(ev); if (!p) return; const n = p.userData.n;
+    if (p.userData.o) document.querySelector(`#obj [data-o="${p.userData.o}"]`).click();
+    else if (/Coarse/.test(n)) document.querySelector(`[data-f="${ev.shiftKey ? -10 : 10}"]`).click();
+    else if (/Fine/.test(n)) document.querySelector(`[data-f="${ev.shiftKey ? -2 : 2}"]`).click();
+    else if (/Glass|Tissue|label/i.test(n)) document.getElementById("trayCard").scrollIntoView({behavior:"smooth"});
+    else if (/Eyepiece/.test(n)) { const e = document.getElementById("eye"); e.scrollIntoView({behavior:"smooth", block:"center"}); e.animate([{transform:"scale(1)"},{transform:"scale(1.03)"},{transform:"scale(1)"}], {duration:400}); }
+    else if (/Light/.test(n)) { const l = document.getElementById("light"); l.value = Math.min(100, +l.value + 15) > 99 ? 30 : Math.min(100, +l.value + 15); l.dispatchEvent(new Event("input")); } });
+
+  window.mcTheme = ()=>{};
+  const clock = new THREE.Clock();
+  (function loop(){ requestAnimationFrame(loop); const dt = Math.min(.05, clock.getDelta());
+    nose.rotation.y += (turTarget - nose.rotation.y) * Math.min(1, dt*8);
+    if (slide.anim) { slideG.position.x += (0 - slideG.position.x) * Math.min(1, dt*6); if (Math.abs(slideG.position.x) < .002) slide.anim = 0; }
+    else { const tx = slideG.userData.tx || 0, tz = slideG.userData.tz || 0; slideG.position.x += (tx - slideG.position.x)*Math.min(1,dt*8); slideG.position.z += (tz - slideG.position.z)*Math.min(1,dt*8); }
+    const fy = 1.72 + (window.M ? 0 : 0) + (typeof M!=="undefined" ? M.focus*.0025 : 0); stageG.position.y += (fy - stageG.position.y)*Math.min(1, dt*8);
+    if (knobSpin.c) { const d = knobSpin.c*Math.min(1, dt*6); coarse.rotation.x += d; coarse2.rotation.x += d; knobSpin.c -= d; }
+    if (knobSpin.f) { const d = knobSpin.f*Math.min(1, dt*6); fine.rotation.x += d; fine2.rotation.x += d; knobSpin.f -= d; }
+    O.update(); R.render(S, C); })();
+  if (M.slide) window.mcSlide(M.slide);
+  mcTurret(M.obj);
+})();
+</script>
+</body></html>

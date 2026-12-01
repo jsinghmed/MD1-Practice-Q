@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spirometry & Flow-Volume Loops</title>
+<script>function jjTheme(){try{var th=localStorage.getItem("msk-theme");document.documentElement.setAttribute("data-theme",th==="dark"?"dark":"light");}catch(e){}}jjTheme();window.addEventListener("storage",function(e){if(e.key==="msk-theme"){jjTheme();if(window.spDraw)window.spDraw();}});window.addEventListener("message",function(e){if(e.data==="jj-theme"){jjTheme();if(window.spDraw)window.spDraw();}});</script>
+<style>
+:root{--bg:#0d1117;--panel:#161b22;--card:#1c2129;--line:#2a313c;--line2:#353d4a;--text:#e6edf3;--muted:#8b949e;--acc:#4fb8b0;--accbg:rgba(79,184,176,.14);--warn:#f85149;--ok:#3fb950;--hy:#ff7b72;--pt:#ff8a3d;--nm:#8b949e;--ins:#4aa8ff;--grid:rgba(255,255,255,.06)}
+:root[data-theme="light"]{--bg:#f6f8fa;--panel:#fff;--card:#f6f8fa;--line:#d0d7de;--line2:#c3cad2;--text:#1f2328;--muted:#59636e;--acc:#1a8c84;--accbg:rgba(26,140,132,.1);--warn:#cf222e;--ok:#1a7f37;--hy:#cf222e;--pt:#e0661f;--nm:#8c959f;--ins:#1f6feb;--grid:rgba(0,0,0,.06)}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{padding:14px 16px 24px;max-width:1500px;margin:0 auto}
+.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.top h1{font-size:18px;margin:0}.top .sub{color:var(--muted);font-size:13px}
+.btn{background:var(--card);border:1px solid var(--line2);border-radius:9px;padding:7px 12px;font-weight:600;font-size:13px}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.on{background:var(--accbg);border-color:var(--acc)}
+.seg{display:inline-flex;background:var(--card);border:1px solid var(--line2);border-radius:9px;padding:2px;flex-wrap:wrap}
+.seg button{background:none;border:none;border-radius:7px;padding:6px 12px;font-size:12.5px;font-weight:600;color:var(--muted)}
+.seg button.on{background:var(--accbg);color:var(--text);box-shadow:inset 0 0 0 1px var(--acc)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-width:0}
+.card h3{margin:0 0 8px;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.pres{display:flex;flex-wrap:wrap;gap:6px}
+.pres .grp{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);align-self:center;margin:0 4px 0 8px}
+.pres .grp:first-child{margin-left:0}
+.grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px;margin-top:14px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:14px}
+@media (max-width:1000px){.grid,.grid2{grid-template-columns:minmax(0,1fr)}}
+svg{display:block;width:100%;height:auto;font-family:inherit}
+svg text{fill:var(--muted);font-size:11px}
+.leg{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:6px}
+.leg i{display:inline-block;width:18px;height:3px;border-radius:2px;vertical-align:3px;margin-right:5px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}
+th{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+td.v{font-variant-numeric:tabular-nums;font-weight:700}
+.up{color:var(--warn);font-weight:700}.dn{color:var(--ins);font-weight:700}.nl{color:var(--ok);font-weight:700}
+.steps{display:flex;flex-direction:column;gap:6px}
+.step{display:flex;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.step .n{flex:0 0 22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:var(--line);color:var(--muted)}
+.step b{display:block;font-size:13px}.step span{font-size:12.5px;color:var(--muted)}
+.step.on{border-color:var(--acc);background:var(--accbg)}.step.on .n{background:var(--acc);color:#fff}.step.on span{color:var(--text)}
+.dx{font-size:16px;font-weight:800;margin:10px 0 4px}
+.hy{color:var(--hy);font-weight:600}
+.box{border:1.5px solid var(--acc);background:var(--accbg);border-radius:10px;padding:8px 12px;margin:8px 0;font-size:13px}
+.ctl{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:10px}
+.sl{display:grid;grid-template-columns:150px 1fr 40px;gap:8px;align-items:center;font-size:12.5px;min-width:300px;flex:1}
+.sl label{font-weight:600}.sl label span{display:block;font-weight:400;font-size:11px;color:var(--muted)}
+.sl output{text-align:right;font-weight:700}
+input[type=range]{width:100%;accent-color:var(--acc)}
+.tog{display:inline-flex;gap:6px;align-items:center;font-size:13px;font-weight:600}
+.qopts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.qopts button{text-align:left;background:var(--card);border:1px solid var(--line2);border-radius:9px;padding:9px 11px;font-weight:600}
+.qopts button.ok{border-color:var(--ok);background:rgba(63,185,80,.15)}
+.qopts button.bad{border-color:var(--warn);background:rgba(248,81,73,.12)}
+.hidden{display:none!important}
+.score{font-weight:700;color:var(--muted);font-size:13px}
+</style></head><body>
+<div class="wrap">
+  <div class="top"><div><h1>Spirometry &amp; Flow-Volume Loops</h1><div class="sub">Pick a patient, blow, and read the spirogram, the loop and the lung volumes. Obstructive vs restrictive, step by step.</div></div>
+    <div class="seg" id="mode"><button data-m="explore" class="on">Explore</button><button data-m="quiz">Diagnose the loop</button></div></div>
+
+  <div class="card" id="presetCard">
+    <div class="pres" id="pres"></div>
+    <div class="ctl" id="custom">
+      <div class="sl"><label>Airway obstruction<span>bronchospasm, mucus, lost recoil</span></label><input type="range" id="obs" min="0" max="100" value="0"><output id="obsV">0</output></div>
+      <div class="sl"><label>Stiff lungs<span>fibrosis: low compliance</span></label><input type="range" id="stiff" min="0" max="100" value="0"><output id="stiffV">0</output></div>
+      <label class="tog"><input type="checkbox" id="bd"> After bronchodilator</label>
+      <button class="btn pri" id="blow">Blow</button>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card"><h3>Flow-volume loop</h3><svg id="fv" viewBox="0 0 640 420"></svg>
+      <div class="leg"><span><i style="background:var(--pt)"></i>Patient, expiration</span><span><i style="background:var(--ins)"></i>Patient, inspiration</span><span><i style="background:var(--nm);opacity:.7"></i>Normal (dashed)</span><span>Lung volume falls left to right: TLC on the left, RV on the right</span></div></div>
+    <div class="card"><h3>Volume-time spirogram</h3><svg id="vt" viewBox="0 0 520 420"></svg>
+      <div class="leg"><span><i style="background:var(--pt)"></i>Patient</span><span><i style="background:var(--nm);opacity:.7"></i>Normal</span><span>Dotted line = FEV1 at 1 second</span></div></div>
+  </div>
+
+  <div class="grid2">
+    <div class="card"><h3>Lung volumes</h3><svg id="lv" viewBox="0 0 520 330"></svg></div>
+    <div class="card"><h3>Results</h3><table id="tbl"></table></div>
+  </div>
+
+  <div class="grid2">
+    <div class="card" id="interp"><h3>Read it step by step</h3><div class="steps" id="steps"></div><div id="dx"></div></div>
+    <div class="card"><h3>Why it looks like this</h3><div id="why"></div><div id="quizBox" class="hidden"></div></div>
+  </div>
+</div>
+
+<script>
+// Predicted values for a healthy young adult (L, L/s, %)
+const N = {TLC:6.0, RV:1.2, FVC:4.8, FEV1:4.0, PEF:9.0, PIF:7.0, DLCO:100, TV:.5, ERV:1.2};
+// Each patient: values as written in the lecture tables. k = how scooped the expiratory limb is (1 = straight).
+const P = [
+ {id:"normal", FRC:2.4, g:"Normal", n:"Healthy adult", TLC:6.0, RV:1.2, FVC:4.8, FEV1:4.0, PEF:9.0, PIF:7.0, DLCO:100, k:1, bd:0,
+  why:["FEV1/FVC is about 0.8: most of the breath comes out in the first second.","The expiratory limb rises to a sharp peak, then falls in a straight line to RV.","The inspiratory limb is a smooth half-circle under the axis."],
+  hy:"Normal FEV1/FVC is above 0.7 (about 0.8 in a young adult)."},
+ {id:"asthma", FRC:3.5, g:"Obstructive", n:"Asthma (attack)", TLC:6.3, RV:2.2, FVC:4.1, FEV1:2.2, PEF:4.8, PIF:6.5, DLCO:105, k:2.0, bd:.32, rev:true,
+  why:["Bronchospasm, edema and mucus narrow the airways, so air comes out slowly: FEV1 falls much more than FVC.","Air trapping raises RV and FRC.","DLCO is normal or slightly high: the alveoli and capillaries are healthy.","After a bronchodilator FEV1 rises by 12% and 200 mL or more: <b>reversible</b>."],
+  hy:"Obstruction that reverses with a bronchodilator = asthma. Methacholine challenge shows hyperresponsiveness when baseline spirometry is normal."},
+ {id:"emph", FRC:4.9, g:"Obstructive", n:"COPD: emphysema", TLC:7.6, RV:3.6, FVC:4.0, FEV1:1.6, PEF:4.2, PIF:6.2, DLCO:45, k:2.8, bd:.05,
+  why:["Alveolar walls are destroyed, so elastic recoil is lost and airways collapse on expiration.","The expiratory limb is <b>scooped out</b> (concave) and the loop sits further left, at high lung volumes.","TLC, RV and FRC are high (hyperinflation, barrel chest, flat diaphragm).","DLCO is low: less alveolar-capillary surface for gas exchange.","Little change after a bronchodilator."],
+  hy:"Obstruction + high TLC + <b>low DLCO</b> = emphysema. Centriacinar in smokers, panacinar in alpha-1 antitrypsin deficiency."},
+ {id:"bronch", FRC:3.5, g:"Obstructive", n:"COPD: chronic bronchitis", TLC:6.2, RV:2.4, FVC:3.8, FEV1:1.9, PEF:4.6, PIF:6.4, DLCO:92, k:2.3, bd:.06,
+  why:["Mucus hypersecretion and inflamed airways narrow the lumen: FEV1/FVC is low.","TLC is normal or only a little high; RV is up from air trapping.","DLCO is near normal because the alveoli are largely spared."],
+  hy:"Productive cough for 3 months in 2 consecutive years. Reid index above 0.4. Obstruction with a normal DLCO separates it from emphysema."},
+ {id:"ipf", FRC:1.8, g:"Restrictive", n:"Pulmonary fibrosis (IPF)", TLC:3.9, RV:.9, FVC:3.0, FEV1:2.7, PEF:8.0, PIF:6.0, DLCO:42, k:.75,
+  why:["Fibrotic, stiff lungs cannot fill: TLC, FVC and all volumes are low.","Radial traction from the scar tissue holds airways open, so FEV1/FVC is <b>normal or high</b> (0.9 here).","The loop is narrow and tall (a witch's hat), shifted to the right at low volumes.","DLCO is low because the thickened interstitium blocks diffusion."],
+  hy:"Restrictive + <b>low DLCO</b> = interstitial (intrinsic) lung disease: IPF, sarcoidosis, pneumoconioses, drugs (bleomycin, amiodarone, methotrexate)."},
+ {id:"obese", FRC:1.6, g:"Restrictive", n:"Obesity / chest wall", TLC:4.6, RV:1.1, FVC:3.5, FEV1:2.9, PEF:7.8, PIF:6.2, DLCO:102, k:.9,
+  why:["The lungs are normal but the chest wall cannot expand (obesity, kyphoscoliosis, pleural thickening).","TLC and FVC are low; FEV1/FVC is normal.","ERV and FRC drop the most in obesity.","DLCO is normal: the alveoli are healthy."],
+  hy:"Restrictive + <b>normal DLCO</b> = extrinsic: chest wall or obesity."},
+ {id:"nm", FRC:2.3, g:"Restrictive", n:"Neuromuscular weakness", TLC:4.4, RV:1.7, FVC:2.7, FEV1:2.3, PEF:5.0, PIF:3.6, DLCO:98, k:.95,
+  why:["Weak muscles (myasthenia gravis, ALS, Guillain-Barré, diaphragm palsy) can't fully breathe in or out.","TLC and VC are low; RV may be high because the patient can't exhale fully.","Peak flows are low on both limbs, so the loop looks small and rounded.","DLCO is normal."],
+  hy:"Follow FVC (or negative inspiratory force) in Guillain-Barré and myasthenic crisis: falling FVC means intubation."},
+ {id:"fixed", FRC:2.4, g:"Upper airway", n:"Fixed upper airway obstruction", TLC:6.0, RV:1.3, FVC:4.6, FEV1:3.0, PEF:3.4, PIF:3.2, DLCO:100, k:1, cap:"both",
+  why:["A rigid narrowing (tracheal stenosis after intubation, goiter) limits flow the same way in both directions.","<b>Both limbs are flattened</b>: a box-shaped loop.","Volumes and DLCO are normal."],
+  hy:"Flat top and flat bottom = fixed obstruction, e.g. tracheal stenosis after a long intubation."},
+ {id:"extra", FRC:2.4, g:"Upper airway", n:"Variable extrathoracic (vocal cords)", TLC:6.0, RV:1.2, FVC:4.7, FEV1:3.8, PEF:8.6, PIF:2.8, DLCO:100, k:1, cap:"insp",
+  why:["Outside the chest, the airway narrows on <b>inspiration</b>, when pressure inside it falls below atmospheric.","The <b>inspiratory limb is flattened</b>; expiration is normal.","Causes: vocal cord paralysis, laryngomalacia, extrathoracic tumor."],
+  hy:"Extrathoracic = inspiratory limb flat (stridor on inspiration)."},
+ {id:"intra", FRC:2.5, g:"Upper airway", n:"Variable intrathoracic (tracheomalacia)", TLC:6.0, RV:1.3, FVC:4.6, FEV1:3.0, PEF:3.6, PIF:6.8, DLCO:100, k:1, cap:"exp",
+  why:["Inside the chest, the airway is squeezed on <b>expiration</b>, when pleural pressure becomes positive.","The <b>expiratory limb is flattened</b>; inspiration is normal.","Causes: tracheomalacia, intrathoracic tumor."],
+  hy:"Intrathoracic = expiratory limb flat."}
+];
+const $ = id=>document.getElementById(id);
+const S = {p:P[0], obs:0, stiff:0, bd:false, t:1, mode:"explore", custom:false};
+const css = v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+
+// the current patient, after sliders and bronchodilator
+function cur(){
+  let p = Object.assign({}, S.p);
+  if (S.custom) { const o = S.obs/100, r = S.stiff/100;
+    p = {id:"custom", g:"Custom", n:"Your patient", cap:null,
+      TLC: N.TLC*(1 + .22*o - .38*r), RV: N.RV*(1 + 1.6*o - .3*r), PEF: N.PEF*(1 - .55*o - .1*r), PIF: N.PIF*(1 - .15*o - .12*r), DLCO: 100 - 20*o - 55*r, k: 1 + 1.8*o - .25*r};
+    p.FVC = p.TLC - p.RV; const ratio = .82 - .45*o + .1*r*(1-o); p.FEV1 = p.FVC*Math.min(.95, ratio);
+    p.why = ["Move the sliders and watch each number. Obstruction lowers FEV1 more than FVC and traps air (RV up); stiff lungs shrink every volume but keep the ratio normal or high."];
+    p.hy = "Obstructive: FEV1/FVC below 0.7. Restrictive: FEV1/FVC normal or high with a low TLC.";
+    p.bd = o*.25*(1-S.stiff/100); p.rev = o > .2; }
+  if (S.bd && p.bd) { const g = p.bd; p.FEV1 = Math.min(p.FVC*.95, p.FEV1*(1+g)); p.PEF *= (1+g*.9); p.k = Math.max(1, p.k - g*3); p.RV = Math.max(N.RV, p.RV - (p.RV - N.RV)*g*1.5); p.FVC = p.TLC - p.RV; p.FEV1 = Math.min(p.FEV1, p.FVC*.95); }
+  p.FVC = p.FVC || (p.TLC - p.RV);
+  if (S.custom) p.FRC = p.RV + N.ERV*(p.TLC/N.TLC)*(1 - .3*S.stiff/100);
+  else if (S.bd && p.bd) p.FRC = p.FRC - (p.FRC - 2.4)*p.bd*1.2;
+  return p;
+}
+// ---------- curves ----------
+// expiratory flow at fraction u (0 = TLC, 1 = RV) of the FVC
+function expFlow(p, u){
+  const capE = p.cap==="both" || p.cap==="exp", pk = capE ? N.PEF : p.PEF, up = .1;
+  let f = u < up ? pk*Math.sin(u/up*Math.PI/2) : pk*Math.pow(1 - (u-up)/(1-up), p.k);
+  if (capE) f = Math.min(f, p.PEF);
+  return Math.max(0, f);
+}
+function inFlow(p, u){ const capI = p.cap==="both" || p.cap==="insp"; let f = (capI ? N.PIF : p.PIF)*Math.sin(Math.PI*u); if (capI) f = Math.min(f, p.PIF); return f; }
+function curve(p, fn, n){ const a = []; for (let i=0;i<=n;i++) a.push([i/n, fn(p, i/n)]); return a; }
+
+// ---------- drawing ----------
+const NS = "http://www.w3.org/2000/svg";
+function el(t, a, par){ const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (par) par.appendChild(e); return e; }
+function axis(svg, W, H, m, xr, yr, xl, yl, xt, yt, flipX){
+  svg.innerHTML = ""; const g = el("g", {}, svg);
+  const X = v=>m.l + (flipX ? (xr[1]-v) : (v - xr[0]))/(xr[1]-xr[0])*(W - m.l - m.r), Y = v=>H - m.b - (v - yr[0])/(yr[1]-yr[0])*(H - m.t - m.b);
+  for (const v of xt) { el("line", {x1:X(v), x2:X(v), y1:m.t, y2:H-m.b, stroke:css("--grid")}, g); el("text", {x:X(v), y:H-m.b+15, "text-anchor":"middle"}, g).textContent = v; }
+  for (const v of yt) { el("line", {x1:m.l, x2:W-m.r, y1:Y(v), y2:Y(v), stroke:css("--grid")}, g); el("text", {x:m.l-6, y:Y(v)+4, "text-anchor":"end"}, g).textContent = v; }
+  el("line", {x1:m.l, x2:W-m.r, y1:Y(0), y2:Y(0), stroke:css("--line2"), "stroke-width":1.4}, g);
+  el("text", {x:(m.l + W - m.r)/2, y:H-4, "text-anchor":"middle"}, g).textContent = xl;
+  const yt2 = el("text", {x:12, y:(m.t + H - m.b)/2, "text-anchor":"middle", transform:`rotate(-90 12 ${(m.t + H - m.b)/2})`}, g); yt2.textContent = yl;
+  return {X, Y, g};
+}
+const path = pts=>"M" + pts.map(p=>p[0].toFixed(1) + "," + p[1].toFixed(1)).join("L");
+function drawFV(){
+  const p = cur(), svg = $("fv"), W = 640, H = 420, m = {l:48, r:14, t:14, b:38};
+  const A = axis(svg, W, H, m, [0, 8.5], [-9, 11], "Lung volume (L)", "Flow (L/s): out above, in below", [0,1,2,3,4,5,6,7,8], [-8,-4,0,4,8], true);
+  const loop = (q, col, dash, w, frac)=>{
+    const e = curve(q, expFlow, 140).filter(([u])=>u <= frac).map(([u,f])=>[A.X(q.TLC - u*q.FVC), A.Y(f)]);
+    const i = curve(q, inFlow, 100).filter(([u])=>u <= Math.max(0, frac-1)).map(([u,f])=>[A.X(q.RV + u*q.FVC), A.Y(-f)]);
+    if (e.length > 1) el("path", {d:path(e), fill:"none", stroke:col, "stroke-width":w, "stroke-dasharray":dash||"", "stroke-linejoin":"round"}, svg);
+    if (i.length > 1) el("path", {d:path(i), fill:"none", stroke:dash ? col : css("--ins"), "stroke-width":w, "stroke-dasharray":dash||""}, svg);
+    return {e, i};
+  };
+  loop(Object.assign({}, P[0], {FVC:N.FVC}), css("--nm"), "5 4", 1.6, 2);
+  const r = loop(p, css("--pt"), "", 3, S.t*2);
+  // markers
+  const lab = (x, y, t, c, anchor)=>{ el("text", {x, y, fill:c||css("--text"), "font-weight":700, "font-size":12, "text-anchor":anchor||"middle"}, svg).textContent = t; };
+  el("line", {x1:A.X(p.TLC), x2:A.X(p.TLC), y1:A.Y(-.4), y2:A.Y(.4), stroke:css("--text"), "stroke-width":2}, svg); lab(A.X(p.TLC), A.Y(-1.2), "TLC");
+  el("line", {x1:A.X(p.RV), x2:A.X(p.RV), y1:A.Y(-.4), y2:A.Y(.4), stroke:css("--text"), "stroke-width":2}, svg); lab(A.X(p.RV), A.Y(.9), "RV");
+  if (S.t >= .5) { const pk = curve(p, expFlow, 140).reduce((a,b)=>b[1]>a[1]?b:a); lab(A.X(p.TLC - pk[0]*p.FVC) + 8, A.Y(pk[1]) - 8, "PEF " + p.PEF.toFixed(1), css("--pt"), "start"); }
+  const last = r.i.length ? r.i[r.i.length-1] : r.e[r.e.length-1]; if (last && S.t < 1) el("circle", {cx:last[0], cy:last[1], r:6, fill:css("--pt")}, svg);
+}
+function drawVT(){
+  const p = cur(), svg = $("vt"), W = 520, H = 420, m = {l:44, r:14, t:14, b:38};
+  const A = axis(svg, W, H, m, [0, 6], [0, 6], "Time (s)", "Volume exhaled (L)", [0,1,2,3,4,5,6], [0,1,2,3,4,5,6]);
+  const vt = (q, t)=>{ const tau = -1/Math.log(1 - q.FEV1/q.FVC); return q.FVC*(1 - Math.exp(-t/tau)); };
+  const line = (q, col, dash, w, tm)=>{ const pts = []; for (let i=0;i<=120;i++){ const t = i/120*6; if (t > tm) break; pts.push([A.X(t), A.Y(vt(q,t))]); } if (pts.length>1) el("path", {d:path(pts), fill:"none", stroke:col, "stroke-width":w, "stroke-dasharray":dash||""}, svg); return pts; };
+  line(Object.assign({}, P[0]), css("--nm"), "5 4", 1.6, 6);
+  const pts = line(p, css("--pt"), "", 3, S.t*6);
+  el("line", {x1:A.X(1), x2:A.X(1), y1:A.Y(0), y2:A.Y(6), stroke:css("--muted"), "stroke-dasharray":"2 4"}, svg);
+  if (S.t*6 >= 1) { el("circle", {cx:A.X(1), cy:A.Y(p.FEV1), r:5, fill:css("--pt")}, svg); el("text", {x:A.X(1)+8, y:A.Y(p.FEV1)+14, fill:css("--text"), "font-weight":700, "font-size":12}, svg).textContent = "FEV1 " + p.FEV1.toFixed(2) + " L"; }
+  if (S.t >= 1) { el("line", {x1:A.X(4.6), x2:A.X(6), y1:A.Y(p.FVC), y2:A.Y(p.FVC), stroke:css("--pt"), "stroke-dasharray":"4 3"}, svg); el("text", {x:A.X(5.95), y:A.Y(p.FVC)-6, fill:css("--text"), "font-weight":700, "font-size":12, "text-anchor":"end"}, svg).textContent = "FVC " + p.FVC.toFixed(2) + " L"; }
+  if (pts.length && S.t < 1) { const l = pts[pts.length-1]; el("circle", {cx:l[0], cy:l[1], r:6, fill:css("--pt")}, svg); }
+}
+function drawLV(){
+  const p = cur(), svg = $("lv"); svg.innerHTML = ""; const W = 520, H = 330, top = 20, bot = 290, sc = (bot - top)/8.5;
+  const col = {RV:"#8b5cf6", ERV:"#3b82f6", TV:"#14b8a6", IRV:"#f59e0b"};
+  const bar = (q, x, name)=>{ const tv = N.TV, erv = Math.max(.2, q.FRC - q.RV), irv = Math.max(.2, q.TLC - q.FRC - tv);
+    let y = bot; for (const [k,v] of [["RV",q.RV],["ERV",erv],["TV",tv],["IRV",irv]]) { const h = v*sc; el("rect", {x, y:y-h, width:110, height:h, fill:col[k], opacity:.85, rx:3}, svg); if (h > 14) el("text", {x:x+55, y:y-h/2+4, "text-anchor":"middle", fill:"#fff", "font-weight":700}, svg).textContent = k + " " + v.toFixed(1); y -= h; }
+    el("text", {x:x+55, y:bot+18, "text-anchor":"middle", fill:css("--text"), "font-weight":700}, svg).textContent = name;
+    el("text", {x:x+55, y:y-6, "text-anchor":"middle", fill:css("--text"), "font-weight":700}, svg).textContent = "TLC " + q.TLC.toFixed(1);
+    el("line", {x1:x-6, x2:x+116, y1:bot - q.FRC*sc, y2:bot - q.FRC*sc, stroke:css("--text"), "stroke-width":2, "stroke-dasharray":"5 3"}, svg);
+    el("text", {x:x+120, y:bot - q.FRC*sc + 4, fill:css("--text"), "font-size":11}, svg).textContent = "FRC " + q.FRC.toFixed(1); };
+  const n = Object.assign({}, P[0]); n.FRC = N.RV + N.ERV;
+  bar(n, 70, "Normal"); bar(p, 300, p.n.length > 22 ? p.n.slice(0,22) + "…" : p.n);
+  el("text", {x:10, y:14, fill:css("--muted")}, svg).textContent = "Litres · VC = ERV + TV + IRV · FRC = RV + ERV";
+}
+function flag(v, lo, hi){ return v < lo ? `<span class="dn">↓</span>` : v > hi ? `<span class="up">↑</span>` : `<span class="nl">normal</span>`; }
+function drawTable(){
+  const p = cur(), r = p.FEV1/p.FVC, pct = (v,n)=>Math.round(v/n*100);
+  const rows = [["FEV1", p.FEV1.toFixed(2)+" L", pct(p.FEV1,N.FEV1)+"%", flag(pct(p.FEV1,N.FEV1),80,999)],
+    ["FVC", p.FVC.toFixed(2)+" L", pct(p.FVC,N.FVC)+"%", flag(pct(p.FVC,N.FVC),80,999)],
+    ["FEV1/FVC", r.toFixed(2), "", r < .7 ? `<span class="dn">↓ obstructive</span>` : r > .85 ? `<span class="up">↑ or normal</span>` : `<span class="nl">normal</span>`],
+    ["TLC", p.TLC.toFixed(1)+" L", pct(p.TLC,N.TLC)+"%", flag(pct(p.TLC,N.TLC),80,120)],
+    ["RV", p.RV.toFixed(1)+" L", pct(p.RV,N.RV)+"%", flag(pct(p.RV,N.RV),75,130)],
+    ["FRC", p.FRC.toFixed(1)+" L", pct(p.FRC,N.RV+N.ERV)+"%", flag(pct(p.FRC,N.RV+N.ERV),75,125)],
+    ["RV/TLC", (p.RV/p.TLC).toFixed(2), "", flag(p.RV/p.TLC*100, 15, 30)],
+    ["PEF", p.PEF.toFixed(1)+" L/s", pct(p.PEF,N.PEF)+"%", flag(pct(p.PEF,N.PEF),75,999)],
+    ["DLCO", Math.round(p.DLCO)+"%", "", flag(p.DLCO,75,140)]];
+  const quiz = S.mode==="quiz" && !Q.done;
+  $("tbl").innerHTML = `<tr><th>Test</th><th>Value</th><th>% predicted</th><th>Reading</th></tr>` + rows.map(x=>`<tr><td>${x[0]}</td><td class="v">${x[1]}</td><td>${x[2]}</td><td>${quiz ? "" : x[3]}</td></tr>`).join("");
+}
+function interpret(p){
+  const r = p.FEV1/p.FVC, tlc = p.TLC/N.TLC, out = [];
+  if (p.cap) return {path:[0,4], dx: p.cap==="both" ? "Fixed upper airway obstruction" : p.cap==="insp" ? "Variable extrathoracic obstruction" : "Variable intrathoracic obstruction"};
+  if (r < .7) { if (S.bd && p.rev) return {path:[0,1,3], dx:"Obstructive, reversible: asthma"};
+    return {path:[0,1,2], dx: tlc > 1.15 && p.DLCO < 70 ? "Obstructive with hyperinflation and low DLCO: emphysema" : p.DLCO >= 70 && tlc <= 1.15 ? "Obstructive with normal DLCO: chronic bronchitis or asthma (try the bronchodilator)" : "Obstructive"}; }
+  if (tlc < .8) return {path:[0,5,6], dx: p.DLCO < 70 ? "Restrictive with low DLCO: interstitial lung disease" : "Restrictive with normal DLCO: chest wall, obesity or neuromuscular"};
+  return {path:[0,7], dx:"Normal spirometry"};
+}
+function drawSteps(){
+  const p = cur(), it = interpret(p), quiz = S.mode==="quiz" && !Q.done;
+  const ST = [["Look at the loop shape and FEV1/FVC","Below 0.7 = obstructive. Flat limbs = upper airway."],
+    ["Obstructive: is TLC high?","High TLC and RV = air trapping and hyperinflation."],
+    ["Check DLCO","Low = emphysema (alveoli destroyed). Normal = bronchitis or asthma."],
+    ["Give a bronchodilator","FEV1 up by 12% and 200 mL = reversible = asthma."],
+    ["Which limb is flat?","Both = fixed. Inspiratory = extrathoracic. Expiratory = intrathoracic."],
+    ["Ratio normal or high, FVC low: confirm with TLC","TLC below 80% predicted = true restriction."],
+    ["Restrictive: check DLCO","Low = interstitial (intrinsic). Normal = chest wall, obesity, muscles."],
+    ["All normal","Ratio, volumes and DLCO within range."]];
+  $("steps").innerHTML = ST.map((s,i)=>`<div class="step ${!quiz && it.path.includes(i) ? "on" : ""}"><span class="n">${i+1}</span><div><b>${s[0]}</b><span>${s[1]}</span></div></div>`).join("");
+  $("dx").innerHTML = quiz ? "" : `<div class="dx">${it.dx}</div>`;
+  $("why").innerHTML = quiz ? `<p class="score">Read the loop and the table, then pick a diagnosis.</p>` : `<h4 style="margin:0 0 6px">${p.n}</h4><ul style="margin:0;padding-left:18px">${p.why.map(x=>`<li>${x}</li>`).join("")}</ul><div class="box hy" style="color:inherit"><span class="hy">${p.hy}</span></div>`;
+}
+function drawAll(){ drawFV(); drawVT(); drawLV(); drawTable(); drawSteps(); }
+window.spDraw = drawAll;
+
+// ---------- controls ----------
+function renderPresets(){
+  let h = "", g = "";
+  P.forEach(p=>{ if (p.g!==g) { g = p.g; h += `<span class="grp">${g}</span>`; } h += `<button class="btn ${!S.custom && S.p===p ? "on" : ""}" data-p="${p.id}">${p.n}</button>`; });
+  h += `<span class="grp">Build your own</span><button class="btn ${S.custom ? "on" : ""}" data-p="custom">Sliders</button>`;
+  $("pres").innerHTML = h;
+  $("obs").disabled = $("stiff").disabled = !S.custom;
+  $("custom").querySelectorAll(".sl").forEach(x=>x.style.opacity = S.custom ? 1 : .45);
+}
+$("pres").addEventListener("click", e=>{ const b = e.target.closest("[data-p]"); if (!b) return;
+  if (b.dataset.p==="custom") S.custom = true; else { S.custom = false; S.p = P.find(p=>p.id===b.dataset.p); }
+  S.bd = false; $("bd").checked = false; renderPresets(); blow(); });
+["obs","stiff"].forEach(k=>$(k).addEventListener("input", e=>{ S[k] = +e.target.value; $(k+"V").textContent = e.target.value; S.t = 1; drawAll(); }));
+$("bd").addEventListener("change", e=>{ S.bd = e.target.checked; blow(); });
+let anim = 0;
+function blow(){ cancelAnimationFrame(anim); const t0 = performance.now(), dur = 2600;
+  const step = now=>{ S.t = Math.min(1, (now - t0)/dur); drawFV(); drawVT(); if (S.t < 1) anim = requestAnimationFrame(step); else drawAll(); };
+  drawLV(); drawTable(); drawSteps(); anim = requestAnimationFrame(step); }
+$("blow").addEventListener("click", blow);
+
+// ---------- quiz ----------
+const Q = {n:0, ok:0, done:false, cur:null};
+function quizNext(){
+  const pool = P.filter(p=>p.id!=="normal" || Math.random() < .3).filter(p=>!Q.cur || p.id!==Q.cur.id);
+  Q.cur = pool[Math.floor(Math.random()*pool.length)]; Q.done = false; S.custom = false; S.p = Q.cur; S.bd = false; $("bd").checked = false;
+  const opts = P.filter(p=>p.id!==Q.cur.id).sort(()=>Math.random()-.5).slice(0,3).concat(Q.cur).sort(()=>Math.random()-.5);
+  Q.opts = opts; renderQuiz(); blow();
+}
+function renderQuiz(){
+  $("quizBox").innerHTML = `<div style="display:flex;justify-content:space-between;margin-top:10px"><b>Which patient is this?</b><span class="score">${Q.ok} / ${Q.n} correct</span></div>
+    <div class="qopts">${Q.opts.map(o=>`<button data-qa="${o.id}" class="${Q.done ? (o.id===Q.cur.id ? "ok" : o.id===Q.pick ? "bad" : "") : ""}"${Q.done?" disabled":""}>${o.n}</button>`).join("")}</div>
+    ${Q.done ? `<button class="btn pri" id="qNext" style="margin-top:10px">Next patient</button>` : ""}`;
+}
+$("quizBox").addEventListener("click", e=>{ const a = e.target.closest("[data-qa]");
+  if (a && !Q.done) { Q.pick = a.dataset.qa; Q.done = true; Q.n++; if (Q.pick===Q.cur.id) Q.ok++; drawAll(); renderQuiz(); return; }
+  if (e.target.closest("#qNext")) quizNext(); });
+function setMode(m){ S.mode = m; document.querySelectorAll("#mode button").forEach(b=>b.classList.toggle("on", b.dataset.m===m));
+  $("presetCard").classList.toggle("hidden", m==="quiz"); $("quizBox").classList.toggle("hidden", m!=="quiz");
+  if (m==="quiz") { Q.n = 0; Q.ok = 0; quizNext(); } else { renderPresets(); drawAll(); } }
+$("mode").addEventListener("click", e=>{ const b = e.target.closest("[data-m]"); if (b) setMode(b.dataset.m); });
+window.addEventListener("hashchange", ()=>{ const p = P.find(x=>x.id===new URLSearchParams(location.hash.slice(1)).get("p")); if (p) { S.custom = false; S.p = p; renderPresets(); blow(); } });
+// deep link: #p=<patient id>&m=quiz
+(function(){ const h = new URLSearchParams(location.hash.slice(1)); const p = P.find(x=>x.id===h.get("p")); if (p) S.p = p;
+  renderPresets(); if (h.get("m")==="quiz") setMode("quiz"); else blow(); })();
+</script>
+</body></html>
