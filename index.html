@@ -1245,6 +1245,18 @@ button.dst:hover{background:var(--hover)}
 .wn .foot{display:flex;justify-content:flex-end;padding:14px 24px 20px}
 .updB{animation:updIn .35s ease both;max-width:calc(100vw - 32px)}@keyframes updIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @media (max-width:600px){.updB{right:16px;bottom:16px}}
+.fxcard{margin:12px 0}.fxhead{display:flex;gap:14px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}.fxhead h3{margin:0 0 4px}.fxhead p{margin:0;color:var(--muted);font-size:13.5px;max-width:640px}
+.fxbtns{display:flex;gap:8px;flex-wrap:wrap}
+.fxov{position:fixed;inset:0;z-index:300;background:rgba(15,23,42,.5);display:flex;align-items:flex-start;justify-content:center;padding:4vh 16px;overflow:auto}
+.fxsheet{background:var(--card,#fff);color:var(--text);border-radius:14px;max-width:880px;width:100%;padding:20px 24px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.fxsh{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;border-bottom:1px solid var(--line);padding-bottom:10px}.fxsh h3{margin:0}.fxsh p{margin:4px 0 0;color:var(--muted);font-size:13px}
+.fxbody{columns:2 360px;column-gap:28px;font-size:13.5px;line-height:1.45}.fxbody h4{margin:14px 0 4px;font-size:14px;break-after:avoid}.fxbody ul{margin:0;padding-left:18px;break-inside:avoid-column}.fxbody li{margin:3px 0}.fxbody li.hy{color:#c62828}
+:root:not([data-theme="light"]) .fxbody li.hy{color:#ff8a80}
+.fxlbl{font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:16px 0 8px}
+.fxgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.fxchip{position:relative;overflow:hidden;display:flex;align-items:center;gap:10px;text-align:left;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text);cursor:pointer;font:inherit}
+.fxchip:hover{border-color:var(--accent,#2563eb)}.fxchip b{flex:1;font-size:13.5px;font-weight:600}.fxchip small{color:var(--muted);font-size:12px;white-space:nowrap}
+.fxchip i{position:absolute;left:0;bottom:0;height:3px;background:#2563eb}.fxchip.done i{background:#2ea043}.fxchip.done b{color:#2ea043}
 #hlmBox{position:fixed;inset:0;pointer-events:none;z-index:60}#hlmBox i{position:fixed;border:2px dashed #2563eb;border-radius:5px;background:rgba(37,99,235,.06)}
 #hlmHint{position:fixed;left:50%;bottom:72px;transform:translateX(-50%);z-index:61;display:flex;gap:14px;align-items:center;background:#1e3a5f;color:#fff;border-radius:99px;padding:8px 18px;font-size:13px;box-shadow:0 6px 20px rgba(0,0,0,.25);white-space:nowrap}
 #hlmHint span{opacity:.85}
@@ -1332,7 +1344,7 @@ button.dst:hover{background:var(--hover)}
 <script src="crs-genetics.js?v=1"></script>
 <script src="pbmr.js?v=1"></script>
 <script src="mocks.js?v=3"></script>
-<script src="crs-anatomy.js?v=3"></script>
+<script src="crs-anatomy.js?v=4"></script>
 <script src="crs-biochem.js?v=15"></script>
 <script src="crs-physiology.js?v=23"></script>
 <script src="nbme.js?v=26"></script>
@@ -1677,6 +1689,12 @@ function getChap0(key){
     const L = STATIC_BY_KEY[key.slice(4)];
     const ids = (S.snap[key] || L.ids.filter(id=>byId[id] && status(byId[id],S)==="bad")).filter(id=>byId[id]);
     return {key, kind:"review", name:"Incorrect only", sec:L.sec, course:L.course, title:L.name+" · Incorrect only", ids};
+  }
+  if (key.startsWith("fx|")) {    // CRS Anatomy Exam Focus set: "fx|<topic>" or "fx|all"
+    const k = key.slice(3), F = window.CRS_ANAT_FOCUS || [], L = STATIC_BY_KEY["ca:all"];
+    const ids = k === "all" ? [...new Set(F.filter(f=>f.g==="p" || f.k==="hyr").flatMap(f=>f.ids))].sort((a,b)=>+a.slice(2) - +b.slice(2)) : ((F.find(f=>f.k === k) || {}).ids || []);
+    const f = F.find(x=>x.k === k);
+    if (L && ids.length) return Object.assign({}, L, {key, head:false, ids:ids.filter(id=>byId[id]), name:"Exam Focus · " + (k === "all" ? "Review list + high-yield mix" : f.n)});
   }
   if (key.startsWith("rng|")) {   // a planned range of a chapter: "rng|<chapter key>|<from>|<to>", numbered from <from>
     const [, k, a, b] = key.split("|"), L = STATIC_BY_KEY[k];
@@ -3615,6 +3633,14 @@ function renderQBank(){
     <div class="card dcard qbsec">
       <div class="qbsh"><div><h3>${esc(sec.name)}</h3><div class="qbmeta">${qbBar(st)}<span>${st.done} of ${st.n} answered${acc!==null?` · <b>${acc}%</b> correct`:""}</span>${(()=>{ const cs = classSec(sec.prefix); return cs ? `<span class="qbclass">Class average ${Math.round(cs.reduce((x,y)=>x+y,0)/cs.length)}%</span>` : ""; })()}</div></div>
         <div class="qbacts">${REVIEW.map(r=>{ const n = sec.items.filter(r.f).length; return n && r.k!=="un" ? `<button class="pbtn" data-rv="${sec.prefix}:rv:${r.k}">${r.label} ${n}</button>` : ""; }).join("")}<button class="pbtn pri" data-go="${sec.prefix}:all">${st.done?"Continue all "+st.n:"Start all "+st.n}</button></div></div>`;
+  if (sec.prefix==="ca" && window.CRS_ANAT_FOCUS) {        // the professor's review list and the High-Yield Topics document
+    const F = window.CRS_ANAT_FOCUS, chip = f=>{ const ids = f.ids.filter(id=>byId[id]), d = ids.filter(id=>answered(byId[id], S)).length;
+      return `<button class="fxchip ${d && d>=ids.length ? "done" : ""}" data-go="fx|${f.k}"><b>${esc(f.n)}</b><small>${d}/${ids.length}</small><i style="width:${ids.length ? Math.round(d*100/ids.length) : 0}%"></i></button>`; };
+    const all = [...new Set(F.filter(f=>f.g==="p" || f.k==="hyr").flatMap(f=>f.ids))].filter(id=>byId[id]), ad = all.filter(id=>answered(byId[id], S)).length;
+    h += `<div class="card dcard fxcard"><div class="fxhead"><div><h3>Exam Focus</h3><p>What the professor told us to review, and the High-Yield Topics document. Each button opens the questions that cover it.</p></div><div class="fxbtns">${window.CRS_ANAT_CHEAT ? `<button class="pbtn" data-fxcheat>HY cheat sheet</button>` : ""}<button class="pbtn pri" data-go="fx|all">${ad ? "Continue" : "Start"} the review list · ${ad}/${all.length}</button></div></div>
+      <div class="fxlbl">Professor's review list</div><div class="fxgrid">${F.filter(f=>f.g==="p").map(chip).join("")}</div>
+      <div class="fxlbl">High-Yield Topics document</div><div class="fxgrid">${F.filter(f=>f.g==="h").map(chip).join("")}</div></div>`;
+  }
   if (sec.prefix==="ca") h += `<button class="qblab" data-act="viva">${NVI.osce}<span><b>Anatomy Lab</b><small>Spotter and viva practice for the practical</small></span><em>Open</em></button>`;
   const G = qbGroups(sec);
   if (G.head.length) h += `<div class="qbextra">${G.head.map(c=>`<button class="pchip" data-key="${esc(c.key)}">${esc(c.name)} · ${c.ids.length}</button>`).join("")}</div>`;
@@ -5078,6 +5104,13 @@ document.addEventListener("click", e=>{
   if (t.closest("#moreTests")) { showAllTests = !showAllTests; renderChaps(); return; }
   const mk = t.closest("[data-mock]"); if (mk) { const m = (window.JJ_MOCKS||[]).find(x=>x.id===mk.dataset.mock); if (m) startTest(m.ids.filter(id=>byId[id]), {name:m.title, mode:"timed", per:m.per, scr:true, ui:"usmle", mock:m.id}); return; }
   const mr = t.closest("[data-mockrep]"); if (mr) { view = "report"; reportTest = +mr.dataset.mockrep; renderAll(); return; }
+  if (t.closest("[data-fxcheat]")) {        // CRS Anatomy quick high-yield cheat sheet
+    const w = document.createElement("div"); w.className = "fxov";
+    w.innerHTML = `<div class="fxsheet" role="dialog" aria-modal="true" aria-label="Thorax high-yield cheat sheet"><div class="fxsh"><div><h3>Thorax · High-yield cheat sheet</h3><p>From the High-Yield Topics document. Red = most likely to be tested.</p></div><button class="pbtn" data-fxclose>Close</button></div><div class="fxbody">${window.CRS_ANAT_CHEAT}</div></div>`;
+    document.body.appendChild(w);
+    w.addEventListener("click", e=>{ if (e.target === w || e.target.closest("[data-fxclose]")) w.remove(); });
+    document.addEventListener("keydown", function k(e){ if (e.key === "Escape") { w.remove(); document.removeEventListener("keydown", k); } });
+    return; }
   const gk = t.closest("[data-go]"); if (gk) { goKey(gk.dataset.go); return; }
   const nbq = t.closest("[data-nbq]");
   if (nbq) { openNbme(nbq.dataset.nbq); return; }
