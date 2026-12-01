@@ -309,6 +309,13 @@ i.d.M{background:#9c36b5}
 #spBody iframe{display:block;width:100%;height:100%;border:0;background:var(--bg)}
 #spBody .gvbody{padding:18px 22px 60px}
 #spBody .spempty{padding:40px 24px;color:var(--muted);text-align:center}
+#spBody .fcsplit{padding:16px 18px 60px}
+.fcsh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}.fcsh h3{margin:0;font-size:17px}
+.fcsok{font-size:12.5px;font-weight:600;color:var(--green,#2b8a3e)}
+.fcsq{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-bottom:8px}.fcsq .btn{padding:4px 10px;font-size:12.5px}
+.fcsplit .fcp{margin:0 0 12px}
+.fcsfoot{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 14px}.fcsfoot button:disabled,[data-aksend]:disabled{opacity:.5;cursor:default}
+.fcin-anki{color:var(--green,#2b8a3e);font-weight:600}
 #spBody.drag iframe{pointer-events:none}
 #lyBtn{position:fixed;right:16px;bottom:16px;z-index:45;width:36px;height:36px;border-radius:10px;background:var(--panel);border:1px solid var(--line2);color:var(--muted,var(--text));display:grid;place-items:center;cursor:pointer;opacity:.8;box-shadow:0 4px 14px rgba(0,0,0,.25)}
 body.lylock #lyBtn{display:none}
@@ -2900,9 +2907,11 @@ function renderCard(){
   }
   const shownNow = isReveal ? s.ans[q.id] !== undefined : (done && !timed);
   if (!timedActive() && shownNow) {
-    const inA = S.anki.includes(q.id), n2 = S.anki.length + S.fc.length, fcOn = FCD && FCD.open && FCD.qid===q.id;
+    const inA = S.anki.includes(q.id), n2 = S.anki.length + S.fc.length, fcOn = FCD && FCD.open && FCD.qid===q.id && !FCD.split;
     h += `<div class="ankirow">
       <button class="btn ${fcOn?"on":""}" id="fcBtn" title="Write your own Cloze or Basic card for this question">✎ Write Anki flashcard</button>
+      <button class="btn" data-fcsplit title="Write cards in a panel beside the question">Flashcard maker in split screen</button>
+      ${n2 ? akSendBtn() : ""}
       ${n2 ? `<button class="btn" data-ankidl="1" title="Download all your cards as one file Anki can import">Download ${n2} card${n2===1?"":"s"} for Anki</button>` : ""}
       ${n2 ? `<button class="btn danger" id="ankiClear" title="Remove every card from your Anki export list">Reset Anki cards</button>` : ""}
       <button class="btn ghost" id="ankiHelpBtn" title="How to import">?</button>
@@ -2918,6 +2927,7 @@ function renderCard(){
   $("noteBox").classList.toggle("has", hasNote(q.id));
   renderNoteImgs(q.id);
   if (U) renderUBar();
+  if (fcSplitOn()) fcSplitRender();
 }
 
 // ---------- Write-your-own flashcards (Cloze or Basic), exported in the same Anki file ----------
@@ -2934,7 +2944,7 @@ function fcEdit(i){
   FCD = {qid:c.qid, open:true, type:c.type, text:c.text, extra:c.extra, tags:c.tags, deck:c.deck, edit:i};
   fcRender(); setTimeout(()=>{ const p = $("fcText"); p && p.scrollIntoView({block:"center", behavior:"smooth"}); }, 30);
 }
-function fcRender(){ if (view==="quiz") renderCard(); else renderAll(); }
+function fcRender(){ if (FCD && FCD.split && fcSplitOn()) { fcSplitRender(); return; } if (view==="quiz") renderCard(); else renderAll(); }
 // Keep only simple formatting: bold, italic, underline, line breaks, colour, lists.
 function fcClean(html){
   const t = document.createElement("template"); t.innerHTML = String(html||"");
@@ -2971,14 +2981,14 @@ function fcPanel(q){
     <div class="fced fced2" id="fcExtra" contenteditable="true">${fcClean(d.extra)}</div>
     <div class="fcl">Tags</div><input id="fcTags" class="fcin" value="${esc(d.tags)}" spellcheck="false" placeholder="Separate tags with spaces, e.g. CRS::Biochemistry Eicosanoids" title="Type any tags, separated by spaces. Use :: for nested tags.">
     <div class="fcprev" id="fcPrev">${fcPrevHTML()}</div>
-    <div class="fcrow fcact"><span class="muted" style="font-size:12.5px">${S.fc.length ? S.fc.length + " flashcard" + (S.fc.length===1?"":"s") + " written · " : ""}Downloaded with your other Anki cards</span><button class="btn" id="fcCancel">${d.edit>=0 ? "Cancel edit" : "Close"}</button><button class="btn primary" id="fcSave">${d.edit>=0 ? "Save changes" : "Add card"}</button></div>
+    <div class="fcrow fcact"><span class="muted" style="font-size:12.5px">${S.fc.length ? S.fc.length + " flashcard" + (S.fc.length===1?"":"s") + " written · " : ""}${AKC.on ? "Goes straight into your Anki" : "Downloaded with your other Anki cards"}</span><button class="btn" id="fcCancel">${d.edit>=0 ? "Cancel edit" : "Close"}</button><button class="btn primary" id="fcSave">${d.edit>=0 ? "Save changes" : "Add card"}</button></div>
     ${mine.length ? `<div class="fcl">Your flashcards from this question</div>` + mine.map(([c,i])=>`<div class="fcc">${fcShow(c.text)}${c.extra ? `<div class="fccm" style="color:var(--text);opacity:.8">${fcClean(c.extra)}</div>` : ""}<div class="fccm">${c.type==="cloze" ? "Cloze" : "Basic"} · ${esc(c.deck)}${c.tags ? " · " + esc(c.tags) : ""} · <a data-fce="${i}">edit</a> · <a data-fcd="${i}">delete</a></div></div>`).join("") : ""}
   </div>`;
 }
 function fcAllList(){
   if (!S.fc.length) return "";
   return `<div class="h3" style="margin-top:6px">Flashcards you wrote · ${S.fc.length}</div>` + S.fc.map((c,i)=>{ const q = byId[c.qid];
-    return `<div class="fcc">${fcShow(c.text)}${c.extra ? `<div class="fccm" style="color:var(--text);opacity:.8">${fcClean(c.extra)}</div>` : ""}<div class="fccm">${c.type==="cloze" ? "Cloze" : "Basic"} · ${esc(c.deck)}${c.tags ? " · " + esc(c.tags) : ""}${q ? " · " + esc(COURSE_BY_ID[q.course].name + " · " + q.sec) : ""} · <a data-fce="${i}">edit</a> · <a data-fcd="${i}">delete</a></div></div>`; }).join("");
+    return `<div class="fcc">${fcShow(c.text)}${c.extra ? `<div class="fccm" style="color:var(--text);opacity:.8">${fcClean(c.extra)}</div>` : ""}<div class="fccm">${c.nid ? `<span class="fcin-anki">${(c.at||0) > (c.sent||0) ? "Edited, resend" : "In Anki"}</span> · ` : ""}${c.type==="cloze" ? "Cloze" : "Basic"} · ${esc(c.deck)}${c.tags ? " · " + esc(c.tags) : ""}${q ? " · " + esc(COURSE_BY_ID[q.course].name + " · " + q.sec) : ""} · <a data-fce="${i}">edit</a> · <a data-fcd="${i}">delete</a></div></div>`; }).join("");
 }
 function fcSync(){
   if (!FCD) return; const tx = $("fcText"), ex = $("fcExtra"), tg = $("fcTags"), dk = $("fcDeck");
@@ -3008,11 +3018,15 @@ function fcSave(){
   if (d.type==="cloze" && !/\{\{c\d+::/.test(text)) { toast("Add a cloze: select the words to hide and click […] Cloze"); return; }
   const card = {qid:d.qid, type:d.type, text, extra, tags:d.tags.trim().replace(/\s+/g," "), deck:(d.deck.trim() || "JJ QBank").replace(/\t/g," "), at:Date.now()};
   const editing = d.edit >= 0;
+  if (editing && S.fc[d.edit].nid) { card.nid = S.fc[d.edit].nid; card.sent = S.fc[d.edit].sent; }
   if (editing) S.fc[d.edit] = card; else S.fc.push(card);
   S.fcPref = {deck:card.deck}; save();
   FCD = Object.assign(d, {text:"", extra:"", edit:-1});
-  toast(editing ? "Flashcard updated" : "Flashcard added · " + S.fc.length + " written");
-  renderAll();
+  const msg = editing ? "Flashcard updated" : "Flashcard added · " + S.fc.length + " written";
+  if (AKC.on) fcSendOne(card).then(()=>{ save(); toast(msg + " · in Anki deck " + card.deck); fcSplitRender(); try { renderAll(); } catch(e){} },
+    e=>{ toast(msg + " · couldn't reach Anki, it's saved here. " + (/fetch/i.test(e.message||"") ? "Is Anki open?" : "Anki said: " + e.message)); });
+  else toast(msg);
+  renderAll(); fcSplitRender();
 }
 function fcRow(c){ return [c.type==="cloze" ? "Cloze" : "Basic", c.deck, ankiField(c.text), ankiField(c.extra), c.tags].join("\t"); }
 document.addEventListener("input", e=>{ if (e.target.closest && e.target.closest("#fcp")) fcSync(); });
@@ -3024,14 +3038,16 @@ document.addEventListener("keydown", e=>{
 }, true);
 // ---------- Flashcards page: write cards straight from here, then download them all for Anki ----------
 function renderFlash(){
-  if (!FCD || (!FCD.page && !(FCD.edit >= 0))) FCD = null;
-  if (!FCD) FCD = {qid:"", page:true, open:true, type:"cloze", text:"", extra:"", tags:(course().name+"::").replace(/[^A-Za-z0-9:]+/g,"_") + "My_Cards", deck:(S.fcPref && S.fcPref.deck) || "JJ QBank", edit:-1};
+  const inSplit = fcSplitOn();
+  if (!inSplit && (!FCD || FCD.split || (!FCD.page && !(FCD.edit >= 0)))) FCD = null;
+  if (!FCD && !inSplit) FCD = {qid:"", page:true, open:true, type:"cloze", text:"", extra:"", tags:(course().name+"::").replace(/[^A-Za-z0-9:]+/g,"_") + "My_Cards", deck:(S.fcPref && S.fcPref.deck) || "JJ QBank", edit:-1};
   const n = S.anki.length + S.fc.length;
-  let h = `<div class="page dash2 flp"><div class="flgrid"><div class="card dcard flmake"><div class="dch"><h3>${FCD.edit>=0 ? "Edit flashcard" : "Make a flashcard"}</h3><span class="dmeta">Cloze or Basic, saved to your account</span></div>`
-    + (FCD.open ? fcPanel({id:"__page"}) : `<button class="pbtn pri" id="flNew">${NVI.plus} Write a new card</button>`) + `</div>
-    <div class="card dcard flexp"><h3>Download for Anki</h3><div class="flbig"><b>${n}</b><span>card${n===1?"":"s"} ready</span></div>
-      <p class="sub" style="margin:4px 0 14px;font-size:13.5px">In Anki: File, then Import, then choose the downloaded file. Cards you write here and from questions download together.</p>
-      <button class="pbtn pri" data-ankidl="1"${n?"":" disabled"}>Download for Anki</button>${n ? `<button class="pbtn" id="ankiClear" style="margin-left:8px">Reset</button>` : ""}
+  let h = `<div class="page dash2 flp"><div class="flgrid"><div class="card dcard flmake"><div class="dch"><h3>${FCD && FCD.edit>=0 ? "Edit flashcard" : "Make a flashcard"}</h3><span class="dmeta">Cloze or Basic, saved to your account</span></div>`
+    + (inSplit ? `<p class="sub">You're writing cards in the split-screen panel on the right.</p>` : FCD.open ? fcPanel({id:"__page"}) : `<button class="pbtn pri" id="flNew">${NVI.plus} Write a new card</button>`)
+    + (inSplit ? "" : `<button class="pbtn" data-fcsplit style="margin-top:10px">Open the maker in split screen</button>`) + `</div>
+    <div class="card dcard flexp"><h3>Send to Anki</h3><div class="flbig"><b>${n}</b><span>card${n===1?"":"s"} written</span></div>
+      <p class="sub" style="margin:4px 0 14px;font-size:13.5px">${AKC.on ? "Anki is connected. Cards go straight into the deck you typed on each card, then Anki syncs so they reach your phone." : "Connect Anki desktop with the AnkiConnect add-on (code 2055492159) and cards go straight into their decks. Or download the file and use File, then Import."}</p>
+      ${akSendBtn("pbtn pri")}<button class="pbtn" data-ankidl="1"${n?"":" disabled"} style="margin-left:8px">Download file</button>${n ? `<button class="pbtn" id="ankiClear" style="margin-left:8px">Reset</button>` : ""}
       <div class="fltips"><b>Tips</b><span>Select words and click Cloze, or press Cmd/Ctrl + Shift + C.</span><span>Use the same number (c1) for blanks you want on one card.</span><span>Use :: in the deck name for a subdeck, like My Decks::CRS.</span></div></div></div>
     ${fcAllList() ? `<div class="card dcard fllist">${fcAllList()}</div>` : ""}</div>`;
   showPage(h);
@@ -3046,7 +3062,7 @@ function ankiHomeBox(){
 }
 function ankiField(html){ return String(html||"").replace(/\t/g," ").replace(/\r?\n/g,"<br>"); }
 function ankiImg(src){ const k = String(src||"").replace(/^\.\//,""); const u = (window.IMG && IMG[k]) || (String(src).startsWith("data:") ? src : ""); return u ? `<img src="${u}">` : ""; }
-function ankiCard(q){
+function ankiCardParts(q){
   const sec = q.sec, cn = COURSE_BY_ID[q.course].name;
   let stem = (q.html ? q.s : esc(q.s)).replace(/<img[^>]*src="([^"]*)"[^>]*>/g, (m, src)=>ankiImg(src));
   let front = stem + (q.img ? "<br>" + ankiImg(q.img) : "");
@@ -3071,8 +3087,9 @@ function ankiCard(q){
   const deck = ["Summative Q-Bank", cn, sec].map(x=>x.replace(/::/g,":")).join("::");
   const tag = x => String(x).replace(/[^A-Za-z0-9]+/g,"_").replace(/^_|_$/g,"");
   const tags = [tag(cn), tag(cn)+"::"+tag(sec), tag(cn)+"::"+tag(sec)+"::"+tag(q.t), "qbank_"+q.id].join(" ");
-  return ["Basic", deck, ankiField(front), ankiField(back), tags].join("\t");
+  return {deck, front, back, tags};
 }
+function ankiCard(q){ const p = ankiCardParts(q); return ["Basic", p.deck, ankiField(p.front), ankiField(p.back), p.tags].join("\t"); }
 function ensureAnkiImages(cb){
   const need = new Set();
   S.anki.forEach(id=>{ const q = byId[id]; if (!q) return; (q.fig||[]).forEach(f=>{ const L = LAZY_IMGS.find(x=>x.re.test(f)); if (L && !(window.IMG && IMG[f+".jpg"])) need.add(L.file); }); });
@@ -3094,6 +3111,102 @@ function downloadAnki(){
     toast(`Downloaded ${n} card${n===1?"":"s"} — import it in Anki with File → Import`);
   });
 }
+
+// ---------- Send cards straight into Anki (AnkiConnect), into the deck each card names ----------
+AKC.decks = [];
+async function akDecks(){ try { AKC.decks = (await akc("deckNames")).filter(d=>d!=="Default" || true).sort((a,b)=>a.localeCompare(b)); } catch(e){} return AKC.decks; }
+// Anki can't show data: images, so store them as media files and point the card at the file name.
+async function akMedia(html){
+  const m = [...String(html||"").matchAll(/src="data:image\/(png|jpe?g|gif|webp);base64,([^"]+)"/g)]; let out = String(html||"");
+  for (const x of m) { const ext = x[1]==="jpeg" ? "jpg" : x[1], b = x[2], fn = "jjqbank_" + (await fcHash(b)) + "." + ext;
+    try { await akc("storeMediaFile", { filename: fn, data: b }); out = out.split(x[0]).join(`src="${fn}"`); } catch(e){} }
+  return out;
+}
+async function fcHash(s){ try { const d = await crypto.subtle.digest("SHA-1", new TextEncoder().encode(s)); return [...new Uint8Array(d)].slice(0,8).map(b=>b.toString(16).padStart(2,"0")).join(""); } catch(e){ return String(s.length) + "_" + s.slice(-12).replace(/[^A-Za-z0-9]/g,""); } }
+let akModels = null;
+async function akModel(cloze){
+  if (!akModels) { akModels = {}; const names = await akc("modelNames");
+    for (const [k, want, f] of [["cloze","Cloze",["Text","Back Extra"]],["basic","Basic",["Front","Back"]]]) {
+      if (names.includes(want)) { akModels[k] = [want, f]; continue; }
+      for (const n of names) { try { const fl = await akc("modelFieldNames", { modelName:n }); if (f.every(x=>fl.includes(x)) && (k!=="cloze" || /cloze/i.test(n))) { akModels[k] = [n, f]; break; } } catch(e){} } } }
+  const m = akModels[cloze ? "cloze" : "basic"]; if (!m) throw new Error(`Anki has no ${cloze ? "Cloze" : "Basic"} note type`); return m;
+}
+async function akPut(deck, cloze, f1, f2, tags, nid){
+  const [model, fl] = await akModel(cloze), fields = { [fl[0]]: await akMedia(f1), [fl[1]]: await akMedia(f2) };
+  const tg = String(tags||"").split(/\s+/).filter(Boolean).concat("JJ_QBank");
+  if (nid) { try { await akc("updateNoteFields", { note: { id: nid, fields } });
+      const cards = await akc("findCards", { query: "nid:" + nid }); if (cards.length) { await akc("createDeck", { deck }); await akc("changeDeck", { cards, deck }); }
+      return nid; } catch(e){ if (!/not found/i.test(e.message||"")) throw e; } }
+  await akc("createDeck", { deck });
+  try { return await akc("addNote", { note: { deckName: deck, modelName: model, fields, tags: tg, options: { allowDuplicate:false, duplicateScope:"deck" } } }); }
+  catch(e){ if (/duplicate/i.test(e.message||"")) { const q = `"deck:${deck.replace(/"/g,'')}" tag:JJ_QBank`; const ns = await akc("findNotes", { query: q });
+      if (ns.length) { const inf = await akc("notesInfo", { notes: ns }); const hit = inf.find(n=>n.fields[fl[0]] && n.fields[fl[0]].value===fields[fl[0]]); if (hit) return hit.noteId; } return -1; } throw e; }
+}
+async function fcSendOne(c){ const nid = await akPut(c.deck, c.type==="cloze", c.text, c.extra, c.tags, c.nid > 0 ? c.nid : 0); c.nid = nid; c.sent = Date.now(); return nid; }
+// Everything waiting: written flashcards not in Anki yet (or edited since), plus whole-question cards.
+function akPending(){ S.ankiSent ??= {}; return { fc: S.fc.filter(c=>!c.nid || (c.at||0) > (c.sent||0)), q: S.anki.filter(id=>byId[id] && !S.ankiSent[id]) }; }
+async function akSendAll(btn){
+  if (!AKC.on && !(await akcConnect(true))) { fcSplitRender(); return; }
+  const p = akPending(), total = p.fc.length + p.q.length; if (!total) { toast("Everything is already in your Anki"); return; }
+  const old = btn && btn.textContent; let done = 0, fail = "";
+  const tick = ()=>{ if (btn) { btn.disabled = true; btn.textContent = `Sending ${done}/${total}…`; } }; tick();
+  await new Promise(r=>ensureAnkiImages(r));
+  for (const c of p.fc) { try { await fcSendOne(c); done++; tick(); } catch(e){ fail = e.message || "error"; break; } }
+  if (!fail) for (const id of p.q) { try { const x = ankiCardParts(byId[id]); S.ankiSent[id] = await akPut(x.deck, false, x.front, x.back, x.tags, S.ankiSent[id] > 0 ? S.ankiSent[id] : 0); done++; tick(); } catch(e){ fail = e.message || "error"; break; } }
+  save(); if (btn) { btn.disabled = false; btn.textContent = old; }
+  if (fail) toast(`Sent ${done} of ${total}. Anki said: ${/fetch/i.test(fail) ? "can't reach Anki. Is it still open?" : fail}`);
+  else { toast(`${done} card${done===1?"":"s"} added to Anki. Syncing so they reach your phone…`); try { await akc("sync"); } catch(e){} }
+  try { renderAll(); } catch(e){} fcSplitRender();
+}
+function akSendBtn(cls){
+  const p = akPending(), n = p.fc.length + p.q.length;
+  return `<button class="${cls||"btn"}" data-aksend${n?"":" disabled"} title="${AKC.on ? "Add the cards straight into your Anki, each into its own deck" : "Connect Anki desktop (AnkiConnect) and add the cards straight in"}">${n ? `Send ${n} to Anki` : "All in Anki"}</button>`;
+}
+// ---- Flashcard maker in split screen ----
+const fcSplitOn = ()=>splitOn && splitSrc==="f:maker" && !splitLocked();
+function fcSplitNew(q){
+  if (q) { fcOpen(q); FCD.split = true; return; }
+  FCD = {qid:"", page:true, split:true, open:true, type:"cloze", text:"", extra:"", tags:(course().name+"::").replace(/[^A-Za-z0-9:]+/g,"_") + "My_Cards", deck:(S.fcPref && S.fcPref.deck) || "JJ QBank", edit:-1};
+}
+function fcSplitRender(){
+  const b = $("spBody"); if (!b || b.dataset.src!=="f:maker") return;
+  if (!FCD || !FCD.open) fcSplitNew();
+  const q = FCD.qid && byId[FCD.qid], cq = view==="quiz" && curQ();
+  const st = AKC.on ? `<span class="fcsok">Anki connected</span>` : `<button class="btn" data-fcconn>Connect Anki</button>`;
+  const dl = `<datalist id="fcDeckList">${AKC.decks.map(d=>`<option value="${esc(d)}">`).join("")}</datalist>`;
+  b.innerHTML = `<div class="fcsplit"><div class="fcsh"><h3>${FCD.edit>=0 ? "Edit flashcard" : "Flashcard maker"}</h3>${st}</div>
+    <div class="fcsq">${q ? `From: <b>${esc(COURSE_BY_ID[q.course].name)} · ${esc(q.t)}</b>` : "Blank card"}
+      ${cq && cq.id!==FCD.qid ? `<button class="btn" data-fcuse>Use this question</button>` : ""}${FCD.qid ? `<button class="btn" data-fcblank>Blank card</button>` : ""}</div>
+    ${fcPanel(q || {id:"__split"})}${dl}
+    <div class="fcsfoot">${akSendBtn("btn primary")}<button class="btn" data-ankidl="1"${S.anki.length + S.fc.length ? "" : " disabled"}>Download file</button></div>
+    ${fcAllList()}</div>`;
+  const dk = $("fcDeck"); if (dk) dk.setAttribute("list", "fcDeckList");
+  const sv = $("fcSave"); if (sv && AKC.on && FCD.edit<0) sv.textContent = "Add to Anki"; else if (sv && AKC.on) sv.textContent = "Save to Anki";
+}
+function fcSplitOpen(q){
+  fcSplitNew(q); if (!splitOn) splitToggle(true); splitShow("f:maker");
+  if (S.akc && !AKC.on) akcConnect(false).then(ok=>{ if (ok) akDecks().then(fcSplitRender); });
+  else if (AKC.on) akDecks().then(fcSplitRender);
+  try { renderAll(); } catch(e){}
+  setTimeout(()=>{ const x = $("fcText"); x && x.focus(); }, 60);
+}
+// clicks inside the split maker are handled here so the page underneath doesn't also react
+function fcSplitClick(e){
+  const t = e.target, hit = s=>t.closest(s); if (!hit("#spBody .fcsplit")) return;
+  const stop = ()=>{ e.stopPropagation(); e.preventDefault(); };
+  if (hit("[data-fct]")) { stop(); fcSync(); FCD.type = hit("[data-fct]").dataset.fct; fcSplitRender(); return; }
+  if (hit("[data-fcx]")) { stop(); fcCmd(hit("[data-fcx]").dataset.fcx); return; }
+  if (hit("#fcSave")) { stop(); fcSave(); return; }
+  if (hit("#fcCancel")) { stop(); if (FCD.edit >= 0) FCD = Object.assign(FCD, {text:"", extra:"", edit:-1}); else fcSplitNew(); fcSplitRender(); return; }
+  if (hit("[data-fce]")) { stop(); const i = +hit("[data-fce]").dataset.fce, c = S.fc[i]; if (!c) return; FCD = {qid:c.qid, page:!c.qid, split:true, open:true, type:c.type, text:c.text, extra:c.extra, tags:c.tags, deck:c.deck, edit:i}; fcSplitRender(); return; }
+  if (hit("[data-fcd]")) { stop(); const i = +hit("[data-fcd]").dataset.fcd; if (!confirm("Delete this flashcard from the site? (It stays in Anki if you already sent it.)")) return; S.fc.splice(i,1); if (FCD && FCD.edit===i) FCD.edit = -1; else if (FCD && FCD.edit > i) FCD.edit--; save(); fcSplitRender(); try { renderAll(); } catch(e){} return; }
+  if (hit("[data-fcuse]")) { stop(); const q = view==="quiz" && curQ(); if (q) { fcSplitNew(q); fcSplitRender(); } return; }
+  if (hit("[data-fcblank]")) { stop(); fcSplitNew(); fcSplitRender(); return; }
+  if (hit("[data-fcconn]")) { stop(); const bt = hit("[data-fcconn]"); bt.textContent = "Waiting for Anki…"; bt.disabled = true; akcConnect(true).then(ok=>ok ? akDecks() : 0).then(()=>{ fcSplitRender(); try { renderAll(); } catch(e){} }); return; }
+  if (hit("[data-aksend]")) { stop(); akSendAll(hit("[data-aksend]")); return; }
+}
+document.addEventListener("click", e=>{ const b = e.target.closest && e.target.closest("[data-aksend]"); if (!b || b.closest("#spBody")) return; e.preventDefault(); akSendAll(b); });
+document.addEventListener("click", e=>{ const b = e.target.closest && e.target.closest("[data-fcsplit]"); if (!b) return; e.preventDefault(); fcSplitOpen(view==="quiz" ? curQ() : null); });
 
 // ---- "See it in 3D": link a question to the interactive tool that shows it ----
 // A question can carry q.viz = {tool, hash, label, why}; otherwise these keyword rules pick one.
@@ -3316,6 +3429,7 @@ function splitEnsure(){
   const d = document.createElement("div"); d.id = "splitDiv"; d.title = "Drag to resize";
   $("app").after(d); d.after(p);
   try { const w = localStorage.getItem("jj-split-w"); if (w) document.documentElement.style.setProperty("--sw", w); } catch(e){}
+  p.addEventListener("click", fcSplitClick, true);
   $("spSel").addEventListener("change", e=>{ if (e.target.value) jjUse("splitsrc:" + e.target.value.slice(0,1)); splitShow(e.target.value); });
   $("spX").addEventListener("click", ()=>splitToggle(false));
   $("spFs").addEventListener("click", ()=>{ const f = $("spBody").querySelector("iframe"); jjFull(f || $("spBody")); });
@@ -3329,6 +3443,7 @@ function splitOptions(){
   const o = (v,t)=>`<option value="${esc(v)}"${v===splitSrc?" selected":""}>${esc(t)}</option>`;
   let h = `<option value="">Choose what to show…</option>`;
   const gl = (GUIDES[S.course]||[]); if (gl.length) h += `<optgroup label="Study guides">` + gl.map(g=>o("g:"+g[0], g[1].replace(/ NBME guide$/,"")+" study guide")).join("") + `</optgroup>`;
+  h += `<optgroup label="Write">` + o("f:maker", "Flashcard maker (sends to Anki)") + `</optgroup>`;
   const tl = (SPLIT_TOOLS[S.course]||[]); if (tl.length) h += `<optgroup label="3D models & study tools">` + tl.map(t=>o("t:"+t[0], t[1])).join("") + `</optgroup>`;
   h += `<optgroup label="Mehlman PDFs">` + SPLIT_PDFS.map(n=>o("p:"+n, "Mehlman "+n)).join("") + `</optgroup>`;
   if (splitSrc.startsWith("u:")) h += `<optgroup label="From this question">${o(splitSrc, splitSrc.split("|")[1]||"Study tool")}</optgroup>`;
@@ -3349,6 +3464,7 @@ function splitShow(src){
   const frame = (url, t)=>{ b.innerHTML = `<iframe src="${esc(url)}" title="${esc(t)}" allowfullscreen allow="fullscreen"></iframe>`; };
   if (!splitSrc) { b.innerHTML = `<div class="spempty"><p><b>Split view</b></p><p>Pick a study guide, 3D model or Mehlman PDF above. It stays here while you work on the left.</p></div>`; return; }
   const [k, v] = [splitSrc.slice(0,1), splitSrc.slice(2)];
+  if (k==="f") { if (!FCD || !FCD.split) fcSplitNew(view==="quiz" ? curQ() : null); fcSplitRender(); if (S.akc && !AKC.on) akcConnect(false).then(ok=>{ if (ok) akDecks().then(fcSplitRender); }); else if (AKC.on && !AKC.decks.length) akDecks().then(fcSplitRender); return; }
   if (k==="t") { const t = Object.values(SPLIT_TOOLS).flat().find(x=>x[0]===v); if (t) frame(t[2], t[1]); return; }
   if (k==="p") { frame("mehlman/" + encodeURIComponent(v) + ".pdf", "Mehlman " + v); return; }
   if (k==="u") { const [url, t] = v.split("|"); frame(url, t||"Study tool"); return; }
@@ -5265,7 +5381,7 @@ document.addEventListener("click", e=>{
     save(); renderChaps(); renderRail(); renderStats(); renderCard(); return;
   }
   if (t.closest("#qtimerBtn")) { qtHidden = !qtHidden; try { localStorage.setItem("msk-qtimer", qtHidden ? "hide" : "show"); } catch(e) {} renderCard(); return; }
-  if (t.closest("#fcBtn")) { if (FCD && FCD.open && FCD.qid===curQ().id) FCD.open = false; else fcOpen(curQ()); renderCard(); if (FCD.open) setTimeout(()=>{ const p = $("fcp"); p && p.scrollIntoView({block:"nearest", behavior:"smooth"}); }, 30); return; }
+  if (t.closest("#fcBtn")) { if (fcSplitOn()) { fcSplitNew(curQ()); fcSplitRender(); setTimeout(()=>{ const x = $("fcText"); x && x.focus(); }, 30); return; } if (FCD && FCD.split) FCD = null; if (FCD && FCD.open && FCD.qid===curQ().id) FCD.open = false; else fcOpen(curQ()); renderCard(); if (FCD.open) setTimeout(()=>{ const p = $("fcp"); p && p.scrollIntoView({block:"nearest", behavior:"smooth"}); }, 30); return; }
   if (t.closest("[data-fct]")) { fcSync(); FCD.type = t.closest("[data-fct]").dataset.fct; fcRender(); return; }
   if (t.closest("[data-fcx]")) { fcCmd(t.closest("[data-fcx]").dataset.fcx); return; }
   if (t.closest("#fcSave")) { fcSave(); return; }
@@ -5796,7 +5912,7 @@ window.JJ_STATS = function(st){
 // ---- Updates: version.json says which version is live. When it's newer than this page, a card offers a refresh
 // (skips the logo intro). After a refresh to a new version, "What's new" lists every change since the last one seen.
 const JJ_VERSION = "2026-11-30a";
-const JJ_BUILD = "20261201071654";      // changes on every push, quiet ones included
+const JJ_BUILD = "20261201072609";      // changes on every push, quiet ones included
 const UPD_ICON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>';
 let updLater = "";
 async function updFetch(){ const r = await fetch("version.json?t=" + Date.now(), {cache:"no-store"}); if (!r.ok) throw new Error(r.status); return r.json(); }
