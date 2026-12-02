@@ -1405,9 +1405,15 @@ const COURSES = [
   {id:"rns2", name:"RNS II", full:"Respiratory and Nervous System II", year:"MD4"},
   {id:"ghs2", name:"GHS II", full:"GI and Hepatobiliary System II", year:"MD4"},
   {id:"ers2", name:"ERS II", full:"Endocrine and Reproductive System II", year:"MD4"},
-  {id:"rms", name:"RMS", full:"Renal and Musculoskeletal System II", year:"MD4"}
+  {id:"rms", name:"RMS", full:"Renal and Musculoskeletal System II", year:"MD4"},
+  // Admins only: a USMLE-style bank kept apart from the school questions. Its questions load from the private admin
+  // Firestore doc (sections with course:"usmle"), so they are never in the public code.
+  {id:"usmle", name:"USMLE", full:"USMLE Step 1 QBank", year:"USMLE", adminOnly:true}
 ];
 const YEARS = [...new Set(COURSES.map(c=>c.year))];
+// Courses and years this visitor may see: admin-only ones (USMLE) appear only for admins.
+function visCourses(){ let a = false; try { a = isAdminUser(firebase.auth().currentUser); } catch(e) {} return COURSES.filter(c=>!c.adminOnly || a); }
+function visYears(){ return [...new Set(visCourses().map(c=>c.year))]; }
 // Lecture-grouped sidebar entries: each lecture, its topics, then its Easy/Hard (and slide practice Q) chips; course-wide filters at the bottom.
 function lecExtras(lectures, tags){
   tags = tags || [];
@@ -2539,7 +2545,8 @@ async function admLoad(u){
 }
 (function admWatch(){
   if (!(window.firebase && firebase.apps && firebase.apps.length && firebase.auth)) { setTimeout(admWatch, 500); return; }
-  firebase.auth().onAuthStateChanged(u=>{ if (u) admLoad(u); });
+  firebase.auth().onAuthStateChanged(u=>{ if (u) admLoad(u);
+    if (!isAdminUser(u) && course().adminOnly) { S.course = "crs"; try { save(); } catch(e) {} renderAll(); } else { try { finishSide(); } catch(e) {} } });
 })();
 // ---- Restricted: Thorax anatomy study guide (CRS). Content lives in Firestore, readable only by the emails in the rules. ----
 const THX_USERS = ["jasjot.sayal@student.windsor.edu", "daniel.mandalaoui@student.windsor.edu"];
@@ -2645,11 +2652,11 @@ function renderChaps(){
 
 function finishSide(){
   const yr = course().year;
-  $("ytabs").innerHTML = YEARS.map(y=>`<button class="ytab ${y===yr?"on":""}" data-year="${y}">${y}</button>`).join("");
-  const yc = COURSES.filter(c=>c.year===yr), ordered = yc.filter(c=>!c.minor).concat(yc.filter(c=>c.minor));   // FBS, MSK, CRS on top; Ethics, Genetics, PBMR underneath
+  $("ytabs").innerHTML = visYears().map(y=>`<button class="ytab ${y===yr?"on":""}" data-year="${y}">${y}</button>`).join("");
+  const yc = visCourses().filter(c=>c.year===yr), ordered = yc.filter(c=>!c.minor).concat(yc.filter(c=>c.minor));   // FBS, MSK, CRS on top; Ethics, Genetics, PBMR underneath
   $("ctabs").classList.toggle("rows", yc.some(c=>c.minor));
   $("ctabs").innerHTML = ordered.map(c=>`<button class="ctab ${c.id===S.course?"on":""}${yc.some(x=>x.minor) && !c.minor?" main":""}" data-course="${c.id}" title="${esc(c.full)}">${esc(c.name)}<small>${c.count ? c.count+" Qs" : c.items.length ? c.items.length+" Qs" : "empty"}</small></button>`).join("");
-  $("brandTitle").textContent = course().name + " Module";
+  $("brandTitle").textContent = course().adminOnly ? course().full : course().name + " Module";
   $("brandSub").textContent = (course().full !== course().name ? course().full + " · " : "") + (course().count ? course().count + " questions" : course().items.length ? course().items.length + " questions" : "no questions yet");
   document.title = "JJ QBank · " + course().name;
 }
@@ -3805,9 +3812,32 @@ function mockCards(){
     return `<div class="dban mockban"><div><div class="dl">Mock exam${t&&t.finished?" · last score "+testLabel(t):""}</div><div class="dbt">${esc(m.title)} <span>· ${esc(m.sub)}</span></div><div class="mockmeta">${esc(meta)}</div></div><div class="mockbtns">${btns}</div></div>`;
   }).join("");
 }
+// USMLE QBank (admins only): upload a question file into the private admin Firestore doc.
+function usmleCard(){
+  setTimeout(usmleWire, 0);
+  const u = thxUser(), owner = u && u.uid===ADMQ_OWNER, n = course().items.length;
+  return `<div class="card dcard"><div class="dch"><h3>USMLE QBank · admins only</h3><span class="dmeta">${n ? n+" questions loaded" : "No questions yet"}</span></div>
+    <p class="muted" style="margin:6px 0 10px">This bank is separate from the school modules. Only admin accounts can see it, and its questions live in the private admin folder, not in the website's public code.</p>
+    ${owner ? `<label class="pbtn" style="display:inline-block;cursor:pointer">Load a USMLE question file (.json)<input type="file" id="usmleUp" accept=".json,application/json" hidden></label> <span id="usmleMsg" class="muted"></span>`
+      : `<p class="muted">To add or replace questions, sign in with the account that owns the private admin folder.</p>`}</div>`;
+}
+function usmleWire(){
+  const up = $("usmleUp"); if (!up) return;
+  up.onchange = async ()=>{ const f = up.files[0], msg = $("usmleMsg"); if (!f) return;
+    try {
+      const N = JSON.parse(await f.text()), add = (N.sections||[]).filter(s=>s && s.course==="usmle" && s.prefix && Array.isArray(s.qs) && s.qs.length);
+      if (!add.length) throw new Error("no USMLE sections in this file");
+      const ref = firebase.firestore().collection("users").doc(ADMQ_OWNER).collection("private").doc("adminQs"), d = await ref.get();
+      const D = d.exists ? JSON.parse(d.data().s) : {sections:[]};
+      D.sections = (D.sections||[]).filter(s=>!add.some(a=>a.prefix===s.prefix)).concat(add);   // replace same-prefix sets, keep the rest (e.g. Respiratory Review)
+      await ref.set({s:JSON.stringify(D), at:firebase.firestore.FieldValue.serverTimestamp()});
+      if (msg) msg.textContent = "Saved. Reloading…"; setTimeout(()=>location.reload(), 600);
+    } catch(e) { if (msg) msg.textContent = "Upload failed: " + (e.message||e); } };
+}
 function renderHome(){
   const all = courseQ(), done = all.filter(q=>answered(q,S)), ok = done.filter(q=>status(q,S)==="ok").length;
   if (!all.length) {
+    if (course().adminOnly) { showPage(`<div class="page"><div class="hero"><div><h2>${esc(course().full)}</h2><p class="sub">Admins only</p></div></div>${usmleCard()}</div>`); return; }
     showPage(`<div class="page"><div class="hero"><div><h2>${esc(course().name)} Module</h2><p class="sub">${esc(course().full)}</p></div></div>${homeSearchBox()}${homeGoogleBox()}
       <div class="emptybox"><h3>${course().year!=="MD1" ? esc(course().name)+" questions are coming soon" : "No "+esc(course().name)+" questions yet"}</h3>
       <p>${course().year!=="MD1" ? "This "+course().year+" module is set up and ready. Questions, NBME practice and study guides will be added as the module's lectures begin." : "This module is set up and ready."} Once questions are added, its sections, review lists, tests, search and notes will all appear here — kept separate from your other modules.</p></div></div>`);
@@ -3830,6 +3860,7 @@ function renderHome(){
     h += `<div class="dcont"><div><small>Pick up where you left off</small><b>${esc(c.kind==="static" ? (c.head ? c.sec : c.sec+" · "+c.name) : c.title)}</b><span>Question ${p+1} of ${c.ids.length}</span></div><button class="pbtn pri" data-go="${esc(c.key)}">Continue</button></div>`;
   }
   if (S.course==="gen" && window.GEN_BLUEPRINT) h += genBlueprintCard();
+  if (course().adminOnly) h += usmleCard();
   // Study recommendations: weakest, least-done subjects first, weighted by how much of the module they are.
   const secs = courseSecs(), tot = secs.reduce((x,sc)=>x+sc.items.length,0) || 1;
   const rows = secs.map(sec=>{ const st = secStats(sec), a2 = st.done ? Math.round(st.ok*100/st.done) : null, share = sec.items.length/tot;
@@ -4004,7 +4035,7 @@ function renderBuilder(){
   let h = `<div class="page"><h2>Build a test <span class="muted" style="font-weight:600">· ${cs.length ? esc(csNames) : "no module selected"}</span></h2>
     <p class="sub">Pick what to include, how many questions, and the mode. Questions are drawn at random and shuffled. The "Identify the slide" show-answer cards aren't included because they're self-graded.</p>
     <div class="box"><h3>1 · Modules</h3><p class="muted" style="margin:0 0 10px;font-size:13px">Tick more than one to mix them into a single test.</p><div class="bcourses">` +
-    COURSES.map(c=>{ const has = c.items.length, on = has && B.cx[c.id];
+    visCourses().map(c=>{ const has = c.items.length, on = has && B.cx[c.id];
       return `<label class="bcx ${on?"on":""} ${has?"":"off"}"><input type="checkbox" data-bcx="${c.id}" ${on?"checked":""} ${has?"":"disabled"}>
         <span><b>${esc(c.name)}</b> <span class="muted">${esc(c.full)}</span><br><span class="cnt">${has ? c.items.filter(q=>q.type!=="reveal").length+" questions" : "no questions yet"}</span></span></label>`; }).join("") +
     `</div></div>
@@ -4215,7 +4246,7 @@ function searchResultsHTML(){
   if (all) {
     const cnt = id => raw.filter(r=>r.q.course===id).length;
     h += `<div class="sfilt"><button class="chip2 ${searchFilter==="all"?"on":""}" data-sfilt="all">All <b>${raw.length}</b></button>` +
-      COURSES.map(c=>`<button class="chip2 ${searchFilter===c.id?"on":""}" data-sfilt="${c.id}" ${cnt(c.id)?"":"disabled"}>${esc(c.name)} <b>${cnt(c.id)}</b></button>`).join("") + `</div>`;
+      visCourses().map(c=>`<button class="chip2 ${searchFilter===c.id?"on":""}" data-sfilt="${c.id}" ${cnt(c.id)?"":"disabled"}>${esc(c.name)} <b>${cnt(c.id)}</b></button>`).join("") + `</div>`;
   }
   if (res.length) h += `<div class="ptools"><button class="btn primary" data-sopen="0">Study these ${res.length} questions →</button></div>`;
   h += `<div class="sres">` + res.slice(0,300).map((r,i)=>{
@@ -6024,12 +6055,12 @@ function showPicker(yr){
   const qs = c => c.count || c.items.length;
   if (!yr) {
     el.innerHTML = `<div class="cpk"><div class="cpk-h">Welcome to JJ QBank</div><div class="cpk-s">Which year are you in?</div>
-      <div class="cpk-yrs">${YEARS.map(y=>{ const cs = COURSES.filter(c=>c.year===y), n = cs.reduce((a,c)=>a+qs(c),0);
+      <div class="cpk-yrs">${visYears().map(y=>{ const cs = visCourses().filter(c=>c.year===y), n = cs.reduce((a,c)=>a+qs(c),0);
         return `<button class="cpk-yr" data-pyear="${y}"><b>${y}</b><span>${cs.map(c=>esc(c.name)).join(" · ")}</span><small>${n ? n.toLocaleString()+" questions" : "Coming soon"}</small></button>`; }).join("")}</div>
       <div class="cpk-f">You can switch year or module any time from the top of the menu.</div></div>`;
   } else {
     el.innerHTML = `<div class="cpk"><button class="cpk-back" data-pback>← Years</button><div class="cpk-h">${esc(yr)}</div><div class="cpk-s">Which module are you studying?</div>
-      <div class="cpk-mods">${COURSES.filter(c=>c.year===yr).map(c=>{ const n = qs(c);
+      <div class="cpk-mods">${visCourses().filter(c=>c.year===yr).map(c=>{ const n = qs(c);
         return `<button class="cpk-mod${n?"":" empty"}" data-pcourse="${c.id}"><b>${esc(c.name)}</b><span>${esc(c.full)}</span><small>${n ? n.toLocaleString()+" questions" : "No questions yet"}</small></button>`; }).join("")}</div></div>`;
   }
   el.onclick = e => {
@@ -6061,7 +6092,7 @@ window.JJ_STATS = function(st){
 // ---- Updates: version.json says which version is live. When it's newer than this page, a card offers a refresh
 // (skips the logo intro). After a refresh to a new version, "What's new" lists every change since the last one seen.
 const JJ_VERSION = "2026-12-02a";
-const JJ_BUILD = "20261202181132";      // changes on every push, quiet ones included
+const JJ_BUILD = "20261202213414";      // changes on every push, quiet ones included
 const UPD_ICON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>';
 let updLater = "";
 async function updFetch(){ const r = await fetch("version.json?t=" + Date.now(), {cache:"no-store"}); if (!r.ok) throw new Error(r.status); return r.json(); }
