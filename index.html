@@ -1364,7 +1364,7 @@ button.dst:hover{background:var(--hover)}
 <script src="fbs-anki.js?v=34"></script>
 <script src="crs-embryology.js?v=35"></script>
 <script src="crs-histology.js?v=3"></script>
-<script src="crs-genetics.js?v=3"></script>
+<script src="crs-genetics.js?v=4"></script>
 <script src="genetics-blueprint.js?v=1"></script>
 <script src="pbmr.js?v=1"></script>
 <script src="mocks.js?v=4"></script>
@@ -2056,9 +2056,9 @@ async function akcScan(){
 // Our own Anki decks (one per school quiz), keyed like ANKING. [file, card count, tag on every note]
 // With AnkiConnect the site imports the deck straight into Anki; otherwise the file can be downloaded.
 const ANKIDECK = {
-  "cgn|Lecture 1 · Regulation of Gene Expression": ["decks/genetics-quiz-8-regulation-of-gene-expression.apkg", 109, "Quiz8_Regulation_of_Gene_Expression"],
-  "cgn|Lecture 2 · Signal Transduction": ["decks/genetics-quiz-9-signal-transduction.apkg", 88, "Quiz9_Signal_Transduction"],
-  "cgn|Lecture 3 · Gene Mutation & Trinucleotide Repeats": ["decks/genetics-quiz-10-gene-mutation-trinucleotide-repeat.apkg", 107, "Quiz10_Gene_Mutation_Trinucleotide_Repeat"]
+  "cgn|LMS Quiz 8 · Regulation of Gene Expression": ["decks/genetics-quiz-8-regulation-of-gene-expression.apkg", 109, "Quiz8_Regulation_of_Gene_Expression"],
+  "cgn|LMS Quiz 9 · Signal Transduction": ["decks/genetics-quiz-9-signal-transduction.apkg", 88, "Quiz9_Signal_Transduction"],
+  "cgn|LMS Quiz 10 · Gene Mutation & Trinucleotide Repeats": ["decks/genetics-quiz-10-gene-mutation-trinucleotide-repeat.apkg", 107, "Quiz10_Gene_Mutation_Trinucleotide_Repeat"]
 };
 AKC.dk = {};
 async function dkState(k){
@@ -3995,7 +3995,7 @@ function renderPerf(){
   h += `<div class="card dcard drec"><div class="dch"><h3>By subject</h3></div><table class="rec"><thead><tr><th>Subject</th><th>Correct</th><th>Answered</th><th>Incorrect</th><th>Class average</th><th></th></tr></thead><tbody>` + courseSecs().map(sec=>{ const st = secStats(sec), a2 = st.done ? Math.round(st.ok*100/st.done) : null, c = classSec(sec.prefix);
     return `<tr><td><button class="rlink" data-qbsec="${sec.prefix}">${esc(sec.name)}</button></td><td><div class="rbar"><span class="prog"><i style="width:${a2||0}%"></i></span><b>${a2===null?"—":a2+"%"}</b></div></td><td>${st.done} / ${st.n}</td><td>${st.bad}</td><td>${c?Math.round(c.reduce((x,y)=>x+y,0)/c.length)+"%":"—"}</td>
       <td class="ract">${st.bad?`<button class="pbtn" data-rv="${sec.prefix}:rv:inc">Redo ${st.bad}</button>`:""}</td></tr>`; }).join("") + `</tbody></table></div>`;
-  const lecs = STATIC.filter(c=>c.course===S.course && /:x:Lecture \d/.test(c.key) && !c.sub).map(c=>({c, t:idStats(c.ids)})).filter(x=>x.t.done>=3).sort((x,y)=>x.t.ok/x.t.done - y.t.ok/y.t.done).slice(0,12);
+  const lecs = STATIC.filter(c=>c.course===S.course && /:x:(Lecture|LMS Quiz) \d/.test(c.key) && !c.sub).map(c=>({c, t:idStats(c.ids)})).filter(x=>x.t.done>=3).sort((x,y)=>x.t.ok/x.t.done - y.t.ok/y.t.done).slice(0,12);
   h += `<div class="card dcard"><div class="dch"><h3>Weakest lectures</h3><span class="dmeta">Lectures with at least 3 answered</span></div>` + (lecs.length ? `<table class="rec"><tbody>` + lecs.map(x=>{ const a2 = Math.round(x.t.ok*100/x.t.done);
     return `<tr><td><b>${esc(x.c.name)}</b><small>${esc(x.c.sec)}</small></td><td><div class="rbar"><span class="prog"><i style="width:${a2}%"></i></span><b>${a2}%</b></div></td><td>${x.t.done} / ${x.t.n}</td><td class="ract">${x.t.bad?`<button class="pbtn" data-lrv="${esc(x.c.key)}">Redo ${x.t.bad}</button>`:""}<button class="pbtn pri" data-go="${esc(x.c.key)}">Open</button></td></tr>`; }).join("") + `</tbody></table>`
     : `<div class="pempty">Answer a few questions in a lecture and it shows up here.</div>`) + `</div>`;
@@ -6092,7 +6092,7 @@ window.JJ_STATS = function(st){
 // ---- Updates: version.json says which version is live. When it's newer than this page, a card offers a refresh
 // (skips the logo intro). After a refresh to a new version, "What's new" lists every change since the last one seen.
 const JJ_VERSION = "2026-12-02a";
-const JJ_BUILD = "20261202225003";      // changes on every push, quiet ones included
+const JJ_BUILD = "20261202225105";      // changes on every push, quiet ones included
 const UPD_ICON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>';
 let updLater = "";
 async function updFetch(){ const r = await fetch("version.json?t=" + Date.now(), {cache:"no-store"}); if (!r.ok) throw new Error(r.status); return r.json(); }
