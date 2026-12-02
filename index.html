@@ -365,6 +365,7 @@ iframe.jjfs{position:fixed!important;inset:0!important;width:100vw!important;hei
 .exp p.pre{white-space:pre-line}
 .badge.xp{color:var(--red);border-color:var(--red)}
 .badge.shetty{color:var(--teal);border-color:var(--teal)}
+.bpobj summary{cursor:pointer;list-style:none}.bpobj summary::-webkit-details-marker{display:none}.bpobj summary::before{content:"▸";display:inline-block;width:14px;color:var(--muted)}.bpobj[open] summary::before{content:"▾"}.bpobj ul{margin:6px 0 2px 14px;padding-left:14px;font-size:12.5px;color:var(--muted)}.bpobj li{margin:2px 0}
 .badge.sampath{color:#0b7285;border-color:#0b7285}
 .badge.maria{color:#9c36b5;border-color:#9c36b5}
 .badge.usmle{color:#5f3dc4;border-color:#5f3dc4}
@@ -1363,9 +1364,10 @@ button.dst:hover{background:var(--hover)}
 <script src="fbs-anki.js?v=34"></script>
 <script src="crs-embryology.js?v=35"></script>
 <script src="crs-histology.js?v=3"></script>
-<script src="crs-genetics.js?v=1"></script>
+<script src="crs-genetics.js?v=2"></script>
+<script src="genetics-blueprint.js?v=1"></script>
 <script src="pbmr.js?v=1"></script>
-<script src="mocks.js?v=3"></script>
+<script src="mocks.js?v=4"></script>
 <script src="crs-anatomy.js?v=4"></script>
 <script src="crs-biochem.js?v=15"></script>
 <script src="crs-physiology.js?v=23"></script>
@@ -1478,8 +1480,8 @@ const SECTIONS = [
    // Grouped by the four CRS histology lectures, then topic; slide practice questions are copied word for word from each deck
    extra:lecExtras(window.CRS_HIS_LECTURES||[], [["Slide Practice Q's", "Slides", "slideq"]])},
   {course:"gen", name:"Genetics", all:"All Genetics", prefix:"cgn", topics:window.CRS_GEN_TOPICS, hideTopics:true, qs:window.CRS_GEN_QUESTIONS,
-   // The school's practice quizzes (Quiz 8–10), grouped by lecture, then topic
-   extra:lecExtras(window.CRS_GEN_LECTURES||[])},
+   // The school's practice quizzes (Quiz 8–10), grouped by lecture, then topic; plus one list per final exam blueprint topic
+   extra:lecExtras(window.CRS_GEN_LECTURES||[]).concat(window.GEN_BLUEPRINT && window.genBp ? [{main:true, name:"Final Exam Blueprint", f:q=>window.genBp(q)>0}].concat(window.GEN_BLUEPRINT.map(b=>({name:b.k+". "+b.name, key:"Final Exam Blueprint · "+b.k, f:q=>window.genBp(q)===b.k}))) : [])},
   {course:"pbmr", name:"PBMR", all:"All PBMR", prefix:"pbm", topics:window.PBMR_TOPICS, hideTopics:true, qs:window.PBMR_QUESTIONS,
    // Practice questions grouped by lecture (no NBME dashboard for PBMR)
    extra:lecExtras(window.PBMR_LECTURES||[])},
@@ -3827,6 +3829,7 @@ function renderHome(){
     const p = Math.min(S.pos[c.key]||0, c.ids.length-1);
     h += `<div class="dcont"><div><small>Pick up where you left off</small><b>${esc(c.kind==="static" ? (c.head ? c.sec : c.sec+" · "+c.name) : c.title)}</b><span>Question ${p+1} of ${c.ids.length}</span></div><button class="pbtn pri" data-go="${esc(c.key)}">Continue</button></div>`;
   }
+  if (S.course==="gen" && window.GEN_BLUEPRINT) h += genBlueprintCard();
   // Study recommendations: weakest, least-done subjects first, weighted by how much of the module they are.
   const secs = courseSecs(), tot = secs.reduce((x,sc)=>x+sc.items.length,0) || 1;
   const rows = secs.map(sec=>{ const st = secStats(sec), a2 = st.done ? Math.round(st.ok*100/st.done) : null, share = sec.items.length/tot;
@@ -3862,6 +3865,16 @@ function qbGroups(sec){
     else head.push(c);
   });
   return {groups, bottom, head, lecMode};
+}
+// Genetics final exam blueprint: coverage and accuracy for each of the 9 tested topics.
+function genBlueprintCard(){
+  const qs = courseQ().filter(q=>q.pfx==="cgn");
+  const rows = window.GEN_BLUEPRINT.map(b=>{ const ids = qs.filter(q=>window.genBp(q)===b.k).map(q=>q.id), st = idStats(ids), acc = st.done ? Math.round(st.ok*100/st.done) : null;
+    return `<tr><td><details class="bpobj"><summary><b>${b.k}. ${esc(b.name)}</b></summary><ul>${b.objs.map(o=>`<li>${esc(o)}</li>`).join("")}</ul></details></td><td>${st.n}</td><td>${st.done} / ${st.n}</td>
+      <td><div class="rbar"><span class="prog"><i style="width:${acc||0}%"></i></span><b>${acc===null?"—":acc+"%"}</b></div></td>
+      <td class="ract">${st.n?`<button class="pbtn" data-go="${esc("cgn:x:Final Exam Blueprint · "+b.k)}">Practice</button>`:""}</td></tr>`; }).join("");
+  return `<div class="card dcard drec"><div class="dch"><h3>Final exam blueprint</h3><span class="dmeta">60–70 questions on 9 topics · tap a topic to see its objectives</span></div>
+    <table class="rec"><thead><tr><th>Blueprint topic</th><th>Questions</th><th>Answered</th><th>Your accuracy</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 function idStats(ids){ let done = 0, ok = 0, bad = 0; ids.forEach(id=>{ const q = byId[id]; if (!q || !answered(q,S)) return; done++; if (status(q,S)==="ok") ok++; else bad++; }); return {n:ids.length, done, ok, bad}; }
 function qbBar(st){ return `<span class="qbbar"><i class="ok" style="width:${st.n?st.ok*100/st.n:0}%"></i><i class="bad" style="width:${st.n?st.bad*100/st.n:0}%"></i></span>`; }
@@ -4068,7 +4081,8 @@ function renderReport(t){
   const pct = Math.round(ok*100/Math.max(1,qs.length));
   const used = t.mode==="timed" ? (ids.length*t.per - (t.remaining||0)) : null;
   const groups = {};
-  qs.forEach(q=>{ const g = secLabel(q,t)+" · "+q.t; (groups[g] ??= {ok:0,n:0}); groups[g].n++; if (status(q,t)==="ok") groups[g].ok++; });
+  const bpMock = t.mock && window.genBp && ((window.JJ_MOCKS||[]).find(m=>m.id===t.mock)||{}).bp;
+  qs.forEach(q=>{ const b = bpMock && window.genBp(q), g = b ? "Blueprint "+b+" · "+window.GEN_BLUEPRINT[b-1].name : secLabel(q,t)+" · "+q.t; (groups[g] ??= {ok:0,n:0}); groups[g].n++; if (status(q,t)==="ok") groups[g].ok++; });
   const rows = Object.entries(groups).map(([g,v])=>({g, ...v, p: Math.round(v.ok*100/v.n)})).sort((a,b)=>a.p-b.p || b.n-a.n);
   let h = `<div class="page"><h2>${esc(t.name)}</h2>
     <p class="sub">${t.mode==="timed" ? (t.finished ? "Timed block · finished" : "Timed block · in progress") : "Tutor mode"} · created ${new Date(t.created).toLocaleString()}</p>
@@ -6046,8 +6060,8 @@ window.JJ_STATS = function(st){
 // Welcome screen: shown every time the page loads.
 // ---- Updates: version.json says which version is live. When it's newer than this page, a card offers a refresh
 // (skips the logo intro). After a refresh to a new version, "What's new" lists every change since the last one seen.
-const JJ_VERSION = "2026-11-30a";
-const JJ_BUILD = "20261201200452";      // changes on every push, quiet ones included
+const JJ_VERSION = "2026-12-02a";
+const JJ_BUILD = "20261202175952";      // changes on every push, quiet ones included
 const UPD_ICON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>';
 let updLater = "";
 async function updFetch(){ const r = await fetch("version.json?t=" + Date.now(), {cache:"no-store"}); if (!r.ok) throw new Error(r.status); return r.json(); }
