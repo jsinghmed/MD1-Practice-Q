@@ -2409,7 +2409,7 @@ function guideInfo(k){ for (const c in GUIDES) { const g = GUIDES[c].find(x=>x[0
 function renderGuideView(){
   const info = guideInfo(curGuide); if (!info) { view = "guides"; renderGuides(); return; }
   const [f, nm, desc, pg] = info.g;
-  const top = `<div class="gvtop"><button class="btn" data-act="guides">← NBME Dashboard (${esc(COURSE_BY_ID[info.course].name)})</button><button class="btn" data-ghlclear="${f}"${(S.ghl&&S.ghl[f]&&S.ghl[f].length)?"":" hidden"}>Clear highlights</button><button class="btn primary" data-gpdf="${f}" data-ghlpdf="1"${(S.ghl&&S.ghl[f]&&S.ghl[f].length)?"":" hidden"}>PDF with my highlights</button><button class="btn" data-gpdf="${f}">Download PDF</button></div>
+  const top = `<div class="gvtop"><button class="btn" data-act="nbguides">← Study Guides (${esc(COURSE_BY_ID[info.course].name)})</button><button class="btn" data-ghlclear="${f}"${(S.ghl&&S.ghl[f]&&S.ghl[f].length)?"":" hidden"}>Clear highlights</button><button class="btn primary" data-gpdf="${f}" data-ghlpdf="1"${(S.ghl&&S.ghl[f]&&S.ghl[f].length)?"":" hidden"}>PDF with my highlights</button><button class="btn" data-gpdf="${f}">Download PDF</button></div>
     <div class="gvhead"><h2>${esc(nm)}</h2><p class="sub">${esc(desc)}</p><div class="gvleg"><span><span class="hy">Red</span> = extra high yield (classic NBME)</span><span>Black/white = core content</span><span class="mn">Italic = mnemonic</span><span class="ghlnote">Select any text to highlight it</span></div></div>`;
   if (!window.GUIDE_HTML) {
     showPage(`<div class="page gview">${top}<div class="emptybox"><p>Loading study guide…</p></div></div>`);
@@ -2422,7 +2422,7 @@ function renderGuideView(){
   const body = window.GUIDE_HTML[f] || "";
   const toc = [...body.matchAll(/<h2 id="(g\d+)">([\s\S]*?)<\/h2>/g)].map(m=>`<a href="#${m[1]}" data-gjump="${m[1]}">${m[2].replace(/^\d+\.\s*/,"")}</a>`).join("");
   showPage(`<div class="page gview">${top}<nav class="gvtoc" aria-label="Sections">${toc}</nav><article class="gvbody" data-gk="${f}">${body}</article>
-    <div class="gvfoot"><button class="btn" data-act="guides">← NBME Dashboard (${esc(COURSE_BY_ID[info.course].name)})</button><button class="btn primary" data-gpdf="${f}" data-ghlpdf="1"${(S.ghl&&S.ghl[f]&&S.ghl[f].length)?"":" hidden"}>PDF with my highlights</button><button class="btn" data-gpdf="${f}">Download PDF</button></div></div>`);
+    <div class="gvfoot"><button class="btn" data-act="nbguides">← Study Guides (${esc(COURSE_BY_ID[info.course].name)})</button><button class="btn primary" data-gpdf="${f}" data-ghlpdf="1"${(S.ghl&&S.ghl[f]&&S.ghl[f].length)?"":" hidden"}>PDF with my highlights</button><button class="btn" data-gpdf="${f}">Download PDF</button></div></div>`);
   document.querySelectorAll('.gvbody[data-gk]').forEach(ghlApply);
 }
 
@@ -2537,16 +2537,21 @@ function renderGuides(){
   const co = course(), secs = co.nbme||[], guides = GUIDES[co.id]||[];
   const st = secs.map(secStats), tq = st.reduce((n,x)=>n+x.n,0), td = st.reduce((n,x)=>n+x.done,0), tok = st.reduce((n,x)=>n+x.ok,0);
   const tests = nbmeTests().slice().reverse();
-  let h = `<div class="page dash"><div class="dtop"><div><h2>NBME Dashboard (${esc(co.name)})</h2><p class="sub">${esc(co.full)} · NBME-style quizzes and study guides · separate from the content questions</p></div></div>
+  let h = `<div class="page dash"><div class="dtop"><div><h2>NBME Dashboard (${esc(co.name)})</h2><p class="sub">${esc(co.full)} · NBME-style quizzes · separate from the content questions</p></div></div>
     <div class="dstrip"><div class="dst"><b class="${td&&tok*100/td>=70?"g":""}">${td?Math.round(tok*100/td)+"%":"—"}</b><span>Correct</span></div><div class="dst"><b>${td}<small> / ${tq}</small></b><span>Answered</span></div><div class="dst"><b>${secs.length}</b><span>Quizzes</span></div><div class="dst"><b>${tests.length}</b><span>Quizzes taken</span></div><div class="dst"><b>${guides.length}</b><span>Study guides</span></div></div>`;
   if (secs.length) {
     h += nbBuilderHTML();
     h += `<div class="h3">Quizzes by subject</div>` + nbmeCards(secs);
     if (tests.length) h += `<div class="h3" style="margin-top:22px">Your NBME quizzes</div><div class="nbtests">` + tests.slice(0,8).map(t=>`<button class="dtr" data-go="test:${t.id}"><span>${esc(t.name)}</span><em>${t.mode==="timed"&&!t.finished?"in progress":t.finished?testLabel(t):testLabel(t)+" done"}</em></button>`).join("") + `</div>`;
   } else h += `<div class="h3">NBME-style quizzes</div><div class="emptybox"><p>No NBME-style quizzes for ${esc(co.name)} yet.</p></div>`;
-  h += `<div class="h3" style="margin-top:26px">Study guides <span class="muted" style="font-weight:500;font-size:13px">· read here or download the PDF · <span style="color:var(--red);font-weight:600">red = extra high yield</span></span></div>`;
-  h += guides.length ? guideCards(guides) : `<div class="emptybox"><p>No study guides for ${esc(co.name)} yet.</p></div>`;
   showPage(h + `</div>` + nbModalHTML());
+}
+function renderNbGuides(){
+  const co = course(), guides = GUIDES[co.id]||[];
+  let h = `<div class="page dash"><div class="dtop"><div><h2>NBME Study Guides (${esc(co.name)})</h2><p class="sub">${esc(co.full)} · read here or download the PDF</p></div></div>`;
+  h += `<div class="h3">Study guides <span class="muted" style="font-weight:500;font-size:13px">· read here or download the PDF · <span style="color:var(--red);font-weight:600">red = extra high yield</span></span></div>`;
+  h += guides.length ? guideCards(guides) : `<div class="emptybox"><p>No study guides for ${esc(co.name)} yet.</p></div>`;
+  showPage(h + `</div>`);
 }
 function nbRerender(){ const m = $("main"), y = m.scrollTop; renderGuides(); m.scrollTop = y; }
 document.addEventListener("click", e=>{
@@ -2862,6 +2867,8 @@ function renderChaps(){
   const vw = view;
   const NO = S.navOpen || {};
   const inQB = ["qbank","quiz","report","search","builder","tests","perf","qsearch","notes"].includes(vw), inAS = vw==="assess";
+  const inNB = ["guides","nbguides","guide"].includes(vw); if (!inNB) delete NO.nb;
+  const nbO = inNB && NO.nb!==false;
   if (!inQB) delete NO.qb; if (!inAS) delete NO.as; if (vw!=="thorax") delete NO.thx;
   const qbO = inQB && NO.qb!==false, asO = inAS && NO.as!==false;   // a group is open only while you are on one of its pages
   const grp = (k, ic, label, on, open, kids) => `<div class="nvwrap${open?" open":""}"><button class="nv nvgrp ${on?"on":""} ${open?"open":""}" data-navgrp="${k}" aria-expanded="${open}"${hid}><span class="ni">${ic}</span><span class="nl">${label}</span><svg class="qbchev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button>`
@@ -2879,7 +2886,7 @@ function renderChaps(){
         + kid('data-act="tests"', "Previous Tests", vw==="tests"||vw==="report", courseTests().length||"", "prev") + kid('data-act="perf"', "Performance", vw==="perf", "", "perf")
         + kid('data-act="qsearch"', "Search", vw==="qsearch"||vw==="search", "", "search") + kid('id="notesBtn"', "Notes", vw==="notes", notesN||"", "notes")
         + (window.JJFU && allQ.length ? JJFU.side().replace('class="nv ', 'class="nv nvkid ') : ""))
-    + (ETH || course().noNbme ? "" : navRow('data-act="guides"'+hid, NVS(KI.nbme), "NBME Dashboard", "", vw==="guides"||vw==="guide"))
+    + (ETH || course().noNbme ? "" : grp("nb", NVS(KI.nbme), "NBME", inNB, nbO, kid('data-act="guides"', "NBME Dashboard", vw==="guides", "", "nbme") + kid('data-act="nbguides"', "Study Guides", vw==="nbguides"||vw==="guide", (GUIDES[S.course]||[]).length||"", "notes")))
     + navRow('data-act="planner"'+hid, NVI.plan, "Study Planner", "", vw==="planner"||vw==="jjm")
     + (TOOL_GROUPS[S.course] ? navRow('data-act="toolshub"', NVI.tools, "Study Tools", "", vw==="toolshub" || TOOL_VIEWS.has(vw)) : "")
     + (!mocks.length ? "" : grp("as", NVI.list, "Assessments", inAS, asO,
@@ -5488,6 +5495,7 @@ function renderAll(){
   else if (view==="settings") JJP.settingsPage();
   else if (view==="help") JJP.helpPage();
   else if (view==="guides") renderGuides();
+  else if (view==="nbguides") renderNbGuides();
   else if (view==="guide") renderGuideView();
   else if (view==="anki") renderFlash();
   else if (view==="search") renderSearch();
@@ -5497,7 +5505,7 @@ function renderAll(){
 }
 // Top bar over every page: page title, What's New and the next exam. Hidden on the question screen.
 const VIEW_TITLES = {home:"Dashboard", qbank:"QBank", assess:"Assessments", tests:"Previous Tests", perf:"Performance", qsearch:"Search", notebook:"My Notebook", planner:"Study Planner", toolshub:"Study Tools", jjm:"JJ Method", news:"What's New", settings:"Settings", help:"Help",
-  builder:"Create Test", notes:"Question Notes", anki:"Flashcards", guides:"NBME Dashboard", guide:"NBME Study Guide", search:"Search", report:"Score Report", osce:"OSCE Room", viva:"Anatomy Lab", thorax:"Thorax Study Guide"};
+  builder:"Create Test", notes:"Question Notes", anki:"Flashcards", guides:"NBME Dashboard", nbguides:"Study Guides", guide:"NBME Study Guide", search:"Search", report:"Score Report", osce:"OSCE Room", viva:"Anatomy Lab", thorax:"Thorax Study Guide"};
 function renderTopbar(){
   if (view!=="planner" && window.JJP && JJP.left) JJP.left();
   const tb = $("topbar"); if (!tb) return;
@@ -5765,7 +5773,7 @@ function switchCourse(id){
   S.course = id;
   S.cur = S.curBy[id] || (firstChap() ? firstChap().key : null);
   S.openSec = secOf(S.cur) || (courseSecs()[0] ? courseSecs()[0].prefix : null);
-  view = ((view==="guides" || view==="guide") && !COURSE_BY_ID[id].noNbme) ? "guides" : "home"; focusOn = false; paused = false; showAllTests = false; openMenu = null;
+  view = ((view==="guides" || view==="guide" || view==="nbguides") && !COURSE_BY_ID[id].noNbme) ? (view==="guides" ? "guides" : "nbguides") : "home"; focusOn = false; paused = false; showAllTests = false; openMenu = null;
   clearTimeout(searchT); $("searchIn").value = ""; $("searchWrap").classList.remove("has"); searchTerm = ""; searchChips = []; searchRet = null;
   save(); $("side").classList.remove("open"); renderAll(); $("main").scrollTo({top:0});
   toast(COURSE_BY_ID[id].name + (COURSE_BY_ID[id].items.length ? "" : " — no questions yet"));
@@ -5825,7 +5833,7 @@ document.addEventListener("click", e=>{
   if (t.closest("[data-g3d]")) { const b = t.closest("[data-g3d]"), op = b.getAttribute("aria-expanded")!=="true"; try { localStorage.setItem("jj-3d-open", op?"1":"0"); } catch(e) {} b.setAttribute("aria-expanded", op); b.classList.toggle("on", !op && !!(b.nextElementSibling && b.nextElementSibling.querySelector(".on"))); if (b.nextElementSibling) b.nextElementSibling.hidden = !op; return; }
   if (t.closest("[data-toolstoggle]")) { const b = t.closest("[data-toolstoggle]"), op = b.getAttribute("aria-expanded")!=="true"; try { localStorage.setItem("jj-tools-open", op?"1":"0"); } catch(e) {} renderAll(); return; }
   const act = t.closest("[data-act]");
-  if (act) { view = ({build:"builder", plexus:"plexus", limbmov:"limbmov", limb3d:"limb3d", leg3d:"leg3d", cap:"cap", pvl:"pvl", fcurve:"fcurve", lipo:"lipo", etc:"etc", tca:"tca", hb3d:"hb3d", starling:"starling", micro:"micro", spiro:"spiro", murmur:"murmur", nephron:"nephron", gfr:"gfr", heart3d:"heart3d", heartemb:"heartemb", heartinj:"heartinj", ribcage:"ribcage", viva:"viva", ethics:"ethics", guides:"guides", anki:"anki", notes:"notes", qbank:"qbank", assess:"assess", tests:"tests", perf:"perf", qsearch:"qsearch", notebook:"notebook", planner:"planner", toolshub:"toolshub", jjm:"jjm", news:"news", settings:"settings", help:"help", home:"home"})[act.dataset.act] || "notes"; $("side").classList.remove("open"); renderAll(); $("main").scrollTo({top:0}); return; }
+  if (act) { view = ({build:"builder", plexus:"plexus", limbmov:"limbmov", limb3d:"limb3d", leg3d:"leg3d", cap:"cap", pvl:"pvl", fcurve:"fcurve", lipo:"lipo", etc:"etc", tca:"tca", hb3d:"hb3d", starling:"starling", micro:"micro", spiro:"spiro", murmur:"murmur", nephron:"nephron", gfr:"gfr", heart3d:"heart3d", heartemb:"heartemb", heartinj:"heartinj", ribcage:"ribcage", viva:"viva", ethics:"ethics", guides:"guides", nbguides:"nbguides", anki:"anki", notes:"notes", qbank:"qbank", assess:"assess", tests:"tests", perf:"perf", qsearch:"qsearch", notebook:"notebook", planner:"planner", toolshub:"toolshub", jjm:"jjm", news:"news", settings:"settings", help:"help", home:"home"})[act.dataset.act] || "notes"; $("side").classList.remove("open"); renderAll(); $("main").scrollTo({top:0}); return; }
   if (t.closest("[data-plexback]")) { view = TOOL_GROUPS[S.course] ? "toolshub" : "home"; renderAll(); $("main").scrollTo({top:0}); return; }
   // sidebar
   const rv = t.closest("[data-rv]");
@@ -5848,7 +5856,7 @@ document.addEventListener("click", e=>{
   { const mv = t.closest("[data-mockv]"); if (mv) { S.mockV = mv.dataset.mockv; view = "assess"; $("side").classList.remove("open"); renderAll(); $("main").scrollTo({top:0}); return; } }
   { const ng = t.closest("[data-navgrp]"); if (ng) { S.navOpen = S.navOpen || {}; const k = ng.dataset.navgrp; const op = ng.getAttribute("aria-expanded")!=="true"; if (op) delete S.navOpen[k]; else S.navOpen[k] = false; save();
       const fm = (window.JJ_MOCKS||[]).find(m=>m.course===S.course); if (k==="as" && fm) S.mockV = fm.id;
-      const home = {qb:"qbank", as:"assess", thx:"thorax"}[k];
+      const home = {qb:"qbank", as:"assess", thx:"thorax", nb:"guides"}[k];
       if (op && home && view!==home) { view = home; $("side").classList.remove("open"); renderAll(); $("main").scrollTo({top:0}); } else renderChaps(); return; } }
   { const qs = t.closest("[data-qbsec]"); if (qs) { S.qbSec = qs.dataset.qbsec; S.openSec = qs.dataset.qbsec; save(); if (view!=="qbank") { view = "qbank"; renderAll(); $("main").scrollTo({top:0}); } else renderQBank(); return; } }
   { const qt = t.closest("[data-qbt]"); if (qt) { QB_OPEN[qt.dataset.qbt] = !QB_OPEN[qt.dataset.qbt]; renderQBank(); return; } }
@@ -6492,7 +6500,7 @@ window.JJ_STATS = function(st){
 // ---- Updates: version.json says which version is live. When it's newer than this page, a card offers a refresh
 // (skips the logo intro). After a refresh to a new version, "What's new" lists every change since the last one seen.
 const JJ_VERSION = "2026-12-02b";
-const JJ_BUILD = "20261203162630";      // changes on every push, quiet ones included
+const JJ_BUILD = "20261203163003";      // changes on every push, quiet ones included
 const UPD_ICON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>';
 let updLater = "";
 async function updFetch(){ const r = await fetch("version.json?t=" + Date.now(), {cache:"no-store"}); if (!r.ok) throw new Error(r.status); return r.json(); }
