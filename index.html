@@ -963,6 +963,15 @@ html.jjlock .cpick{visibility:hidden}
 .app.usmle .tile.bad::before{content:"✗";color:var(--red)}
 :root:not([data-theme="light"]) .app.usmle .tile.cur{background:#24405f!important}
 .app.usmle .tile.flag::after{content:"";position:static;width:9px;height:9px;border:none;border-radius:0;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M5 3v18' stroke='%23d98a00' stroke-width='3'/><path d='M5 4h13l-3 4.5 3 4.5H5z' fill='%23d98a00'/></svg>") center/contain no-repeat}
+/* Question Status list: striped rows, a dot marks unanswered questions */
+.app.usmle .tile{font-size:17px;justify-content:center}
+.app.usmle .tile.ok::before,.app.usmle .tile.bad::before{content:none}
+.app.usmle .tile.un::before{content:"";position:absolute;left:12px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:currentColor}
+.app.usmle .tile:nth-child(odd){background:rgba(255,255,255,.05)!important}
+:root[data-theme="light"] .app.usmle .tile,:root[data-theme="light"] .app.usmle .tile.ok,:root[data-theme="light"] .app.usmle .tile.bad,:root[data-theme="light"] .app.usmle .tile.pick{background:#fff!important;color:#000!important}
+:root[data-theme="light"] .app.usmle .tile:nth-child(odd){background:#d9d9d9!important}
+:root[data-theme="light"] .app.usmle .tile.cur{background:#1f4e79!important;color:#fff!important;font-weight:400}
+:root[data-theme="light"] .app.usmle .rail::before{font-size:14px;font-weight:800;color:#000}
 @media (max-width:900px){ .app.usmle .rail{flex-direction:row;overflow-x:auto;border-right:none;border-bottom:1px solid #d5dde6} .app.usmle .tile{width:48px;flex:none} :root:not([data-theme="light"]) .app.usmle .rail{border-bottom-color:var(--line)} }
 .app.usmle .side,.app.usmle .mob,.app.usmle #quizView>.top,.app.usmle #stats{display:none!important}
 .app.usmle .main{padding:30px 48px 40px}
@@ -2882,8 +2891,9 @@ function renderRail(){
   $("rail").innerHTML = `<div class="rail-h">QS</div>` + c.ids.map((id,i)=>{
     const q = byId[id];
     const cls = timed ? (s.sel[id]!==undefined ? "pick" : "") : (status(q,s)||"");
+    const un = timed ? s.sel[id]===undefined : !answered(q, s);
     const fx = window.JJFU && JJFU.fixed(id);
-    return `<button class="tile ${cls} ${i===p?"cur":""} ${S.flag[id]?"flag":""} ${fx?"fufix":""}" data-i="${i}" title="Question ${i+1+(c.off||0)}${fx?" · concept fixed":""}">${i+1+(c.off||0)}</button>`;
+    return `<button class="tile ${cls} ${un?"un":""} ${i===p?"cur":""} ${S.flag[id]?"flag":""} ${fx?"fufix":""}" data-i="${i}" title="Question ${i+1+(c.off||0)}${fx?" · concept fixed":""}">${i+1+(c.off||0)}</button>`;
   }).join("");
   const cur = $("rail").querySelector(".cur");
   if (cur) cur.scrollIntoView({block:"nearest", inline:"nearest"});
@@ -6189,7 +6199,7 @@ window.JJ_STATS = function(st){
 // ---- Updates: version.json says which version is live. When it's newer than this page, a card offers a refresh
 // (skips the logo intro). After a refresh to a new version, "What's new" lists every change since the last one seen.
 const JJ_VERSION = "2026-12-02b";
-const JJ_BUILD = "20261203021225";      // changes on every push, quiet ones included
+const JJ_BUILD = "20261203021330";      // changes on every push, quiet ones included
 const UPD_ICON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>';
 let updLater = "";
 async function updFetch(){ const r = await fetch("version.json?t=" + Date.now(), {cache:"no-store"}); if (!r.ok) throw new Error(r.status); return r.json(); }
