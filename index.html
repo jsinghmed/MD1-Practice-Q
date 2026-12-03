@@ -2591,10 +2591,12 @@ async function admLoad(u){
         if (dat.s) { const D = JSON.parse(dat.s);
           (D.sections||[]).forEach(s=>{ if (!SEC_BY_PFX[s.prefix] && COURSE_BY_ID[s.course]) addSection({course:s.course, name:s.name, all:s.all, prefix:s.prefix, topics:s.topics||[], qs:s.qs, adminOnly:true}); }); } }
     } catch(e) { console.warn("admin questions:", e && e.message || e); }
-    let uk = ""; try { uk = localStorage.getItem("jj_ukey"); } catch(e) {}
-    if (uk) { try { await usmleLoadEnc(uk); } catch(e) { console.warn("USMLE bank:", e && e.message || e); } }
+    const uk = await ukGet();
+    if (uk) { usmleBusy = true; try { renderAll(); } catch(e) {}
+      try { await usmleLoadEnc(uk); } catch(e) { usmleErr = (e && e.message) || String(e); console.warn("USMLE bank:", usmleErr); }
+      usmleBusy = false; if (usmleOK) ukSet(uk); }
     admLoaded = true; if (window.JJ_RESTAT) JJ_RESTAT();
-    if (String(S.cur||"").startsWith("rrv:")) renderAll(); else { try { renderChaps(); } catch(e) {} if (usmleOK) { try { renderAll(); } catch(e) {} } }
+    if (String(S.cur||"").startsWith("rrv:")) renderAll(); else { try { renderChaps(); } catch(e) {} try { renderAll(); } catch(e) {} }
   } catch(e) { console.warn("admin load:", e && e.message || e); }
   finally { admBusy = false; }
 }
@@ -2612,7 +2614,15 @@ async function usmleDataKey(personal){
   }
   throw new Error("this key isn't on the list");
 }
-let usmleOK = false;
+let usmleOK = false, usmleBusy = false, usmleErr = "";
+const ukIDB = () => new Promise((res,rej)=>{ try { const r = indexedDB.open("jjqbank-keys",1); r.onupgradeneeded = ()=>r.result.createObjectStore("k"); r.onsuccess = ()=>res(r.result); r.onerror = ()=>rej(r.error); } catch(e) { rej(e); } });
+async function ukGet(){ let v = ""; try { v = localStorage.getItem("jj_ukey") || ""; } catch(e) {}
+  if (!v) { try { const db = await ukIDB(); v = await new Promise(r=>{ const q = db.transaction("k").objectStore("k").get("jj_ukey"); q.onsuccess = ()=>r(q.result||""); q.onerror = ()=>r(""); });
+    if (v) { try { localStorage.setItem("jj_ukey", v); } catch(e) {} } } catch(e) {} }
+  return v; }
+async function ukSet(v){ try { localStorage.setItem("jj_ukey", v); } catch(e) {}
+  try { const db = await ukIDB(); db.transaction("k","readwrite").objectStore("k").put(v,"jj_ukey"); } catch(e) {}
+  try { if (navigator.storage && navigator.storage.persist) await navigator.storage.persist(); } catch(e) {} }
 async function usmleGet(f, key){
   let err;
   for (let i=0; i<4; i++) {
@@ -3931,19 +3941,20 @@ function mockCards(){
 // USMLE QBank (admins only): upload a question file into the private admin Firestore doc.
 function usmleCard(){
   if (usmleOK) return "";   // already unlocked on this device: no key box, no upload box
+  if (usmleBusy) return `<div class="card dcard"><div class="dch"><h3>USMLE QBank</h3><span class="dmeta">Loading…</span></div><p class="muted" style="margin:6px 0 0">Opening your question banks…</p></div>`;
   setTimeout(usmleWire, 0);
   const u = thxUser(), owner = u && u.uid===ADMQ_OWNER, n = course().items.length;
   return `<div class="card dcard"><div class="dch"><h3>USMLE QBank · admins only</h3><span class="dmeta">${n ? n+" questions loaded" : "No questions yet"}</span></div>
     <p class="muted" style="margin:6px 0 10px">This bank is separate from the school modules. Only admin accounts can see it, and its questions live in the private admin folder, not in the website's public code.</p>
     ${owner ? `<label class="pbtn" style="display:inline-block;cursor:pointer">Load a USMLE question file (.json)<input type="file" id="usmleUp" accept=".json,application/json" hidden></label> <span id="usmleMsg" class="muted"></span>`
       : `<p class="muted">To add or replace questions, sign in with the account that owns the private admin folder.</p>`}
-    <div style="margin-top:12px"><div class="muted" style="margin-bottom:6px">Unlock the encrypted USMLE question banks stored with the site (each admin has their own key, saved on this device):</div><input id="usmleKey" type="password" autocomplete="off" placeholder="Paste the unlock key" style="width:300px;max-width:100%;padding:7px 9px"> <button class="pbtn pri" id="usmleKeyBtn">Unlock</button> <span id="usmleKeyMsg" class="muted"></span></div></div>`;
+    <div style="margin-top:12px">${usmleErr ? `<p class="muted" style="margin:0 0 8px;color:#b42318">The key saved on this device didn't open the banks (${esc(usmleErr)}). Paste your key again below.</p>` : ""}<div class="muted" style="margin-bottom:6px">Unlock the encrypted USMLE question banks stored with the site (each admin has their own key, saved on this device):</div><input id="usmleKey" type="password" autocomplete="off" placeholder="Paste the unlock key" style="width:300px;max-width:100%;padding:7px 9px"> <button class="pbtn pri" id="usmleKeyBtn">Unlock</button> <span id="usmleKeyMsg" class="muted"></span></div></div>`;
 }
 function usmleWire(){
   const kb = $("usmleKeyBtn");
   if (kb) kb.onclick = async ()=>{ const v = ($("usmleKey").value||"").trim(), msg = $("usmleKeyMsg"); if (!v) return;
     try { msg.textContent = "Checking…"; await usmleLoadEnc(v);   // proves the key opens the bank before saving it
-      localStorage.setItem("jj_ukey", v);
+      await ukSet(v);
       msg.textContent = "Unlocked on this device. Reloading…"; setTimeout(()=>location.reload(), 600);
     } catch(e) { msg.textContent = "That key didn't work: " + (e.message||e); } };
   const up = $("usmleUp"); if (!up) return;
