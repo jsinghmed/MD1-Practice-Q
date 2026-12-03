@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" font-family="Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 506" font-family="Helvetica, Arial, sans-serif">
 <defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#e8590c"/></marker><marker id="g" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#2e8b57"/></marker></defs>
-<rect width="960" height="480" fill="#ffffff"/>
+<rect width="960" height="506" fill="#ffffff"/>
 <text x="480" y="34" text-anchor="middle" font-size="22" font-weight="700" fill="#1f4e79">Cardiac excitation–contraction coupling</text>
 <text x="480" y="58" text-anchor="middle" font-size="14" fill="#556">A small Ca²⁺ trigger from outside the cell releases the large Ca²⁺ store inside it</text>
 <rect x="30" y="76" width="900" height="74" fill="#eaf3fb"/>
@@ -37,4 +37,5 @@
 <text x="506" y="400" font-size="14" font-weight="700" fill="#1f4e79">Skeletal muscle is different</text>
 <text x="506" y="421" font-size="13" fill="#333">Its DHP receptor pulls RyR1 open mechanically,</text>
 <text x="506" y="441" font-size="13" fill="#333">so it keeps contracting without outside Ca²⁺.</text>
+<line x1="20" y1="484" x2="940" y2="484" stroke="#e4e8ee"/><text x="940" y="499" font-size="11.5" fill="#8a94a3" text-anchor="end">© 2026 JJ QBank · jjqbank.com</text>
 </svg>
