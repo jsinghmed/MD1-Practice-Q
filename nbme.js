@@ -9340,17 +9340,29 @@ window.NBME_QUIZZES = [
 "Vitamin K deficiency"
 ],
 "a": 0,
-"e": "Hemarthrosis in a boy with an affected maternal uncle suggests X-linked recessive hemophilia. A prolonged aPTT with normal PT and bleeding time localizes the defect to an intrinsic factor, and factor VIII deficiency (hemophilia A) accounts for about 85% of cases.\n\nTakeaway: hemarthrosis with an isolated long aPTT is hemophilia A until proven otherwise.",
+"e": "Start with the bleeding pattern. Bleeding into a joint (hemarthrosis) after minor trauma, recurring since early childhood, is deep-tissue bleeding, the signature of a clotting-factor problem rather than a platelet problem. Platelet problems cause surface bleeding: petechiae, nosebleeds, gum bleeding.\n\nNext, the family history. An affected maternal uncle in a boy means the mother is a carrier of an X-linked recessive trait. The two X-linked bleeding disorders are hemophilia A (factor VIII) and hemophilia B (factor IX).\n\nThe labs confirm it. The aPTT measures the intrinsic and common pathways, so a prolonged aPTT with a normal PT puts the defect in the intrinsic arm: factors XII, XI, IX or VIII. A normal platelet count and bleeding time show the platelet plug forms normally. Of the X-linked options, factor VIII deficiency is about five times more common than factor IX deficiency, so hemophilia A is the most likely answer.\n\nTakeaway: Hemarthrosis + X-linked pattern + isolated long aPTT = hemophilia A (factor VIII).",
 "w": [
 "",
-"Factor VII is extrinsic, so the prothrombin time would be prolonged.",
-"Von Willebrand disease prolongs the bleeding time, which is normal here.",
-"Immune destruction lowers the platelet count and causes mucosal bleeding.",
-"Vitamin K deficiency prolongs the prothrombin time as well as the aPTT."
+"Factor VII deficiency prolongs the PT, not the aPTT, because factor VII is in the extrinsic pathway.",
+"von Willebrand disease is autosomal and prolongs the bleeding time, causing mucosal rather than joint bleeding.",
+"Immune platelet destruction lowers the platelet count and prolongs the bleeding time, both of which are normal here.",
+"Vitamin K deficiency prolongs the PT as well as the aPTT and is not X-linked."
 ],
 "fig": [
+"figs/lib/bleeding-labs.svg",
 "figs/crs/hm-disorders"
+],
+"xp": {
+"ask": "The stem describes a boy with joint bleeding after minor falls, an affected maternal uncle, and an isolated prolonged aPTT, and asks for the cause. It is testing how bleeding pattern, inheritance and lab tests together locate a clotting defect.",
+"core": "Bleeding problems come in two flavors. If platelets are the problem, you get bleeding from skin and mucous membranes: tiny red spots, nosebleeds, bleeding gums. If clotting factors are the problem, you get bleeding deep inside: into joints and muscles. This boy's swollen, painful knee points to a clotting factor.\n\nHis uncle on his mother's side had the same thing. That pattern, passed through carrier mothers to sons, is X-linked. The X-linked bleeding disorders are hemophilia A (factor VIII) and B (factor IX).\n\nThe aPTT checks the intrinsic pathway, where factors VIII and IX sit; the PT checks the extrinsic pathway. Only his aPTT is long, so the problem is intrinsic. Factor VIII deficiency is far more common, so hemophilia A fits best.",
+"pick": [
+"",
+"Factor VII is tempting because it is another single-factor deficiency. But factor VII belongs to the extrinsic pathway, so it would prolong the PT, which is normal here.",
+"von Willebrand disease is tempting because it can prolong the aPTT too. But it is autosomal, causes mucosal bleeding, and prolongs the bleeding time, which is normal here.",
+"Immune platelet destruction is tempting for a child who bleeds. But it lowers the platelet count and causes petechiae, and his platelets are normal.",
+"Vitamin K deficiency is tempting as a cause of factor deficiency. But it affects factors II, VII, IX and X together, so the PT would be long too, and it is not inherited."
 ]
+}
 },
 {
 "id": "ncp1111",
@@ -9364,17 +9376,29 @@ window.NBME_QUIZZES = [
 "It directly inhibits factor Xa after oral dosing"
 ],
 "a": 1,
-"e": "Heparin binds antithrombin III and increases its inactivation of thrombin and factor Xa 100 to 1,000 fold, with immediate onset. It is given parenterally, monitored with the aPTT and reversed with protamine sulfate.\n\nTakeaway: heparin acts through antithrombin III, works at once, and is followed with the aPTT.",
+"e": "Three clues identify the drug: it is given intravenously, it works within minutes, and its dose is adjusted using the aPTT. That is unfractionated heparin.\n\nHeparin is not an anticoagulant on its own. It works by binding antithrombin III, a natural inhibitor that circulates in plasma. Binding changes antithrombin's shape and speeds up its inactivation of thrombin (IIa) and factor Xa by 1,000-fold or more. Because antithrombin is already present in the blood, the effect begins as soon as heparin arrives. Thrombin and Xa sit in the common pathway and the intrinsic pathway feeds into them, so the aPTT is used to monitor the dose. Its effect is reversed with protamine sulfate.\n\nWarfarin is the contrast: an oral drug that blocks vitamin K epoxide reductase, so it only lowers new factor synthesis and takes days to work, and it is monitored with the PT/INR.\n\nTakeaway: Heparin activates antithrombin III; it works immediately, is monitored by the aPTT and reversed with protamine.",
 "w": [
-"That is warfarin, which is monitored by the INR and takes one to three days.",
+"Blocking vitamin K epoxide reductase is warfarin's action, which is oral, slow and monitored by the PT.",
 "",
-"That is aspirin, an antiplatelet drug that is not monitored with the aPTT.",
-"That is t-PA, a thrombolytic given to dissolve an existing clot.",
-"Direct oral factor Xa inhibitors need no routine monitoring and are not intravenous."
+"Irreversible COX inhibition is aspirin, an antiplatelet drug that prolongs the bleeding time, not the aPTT.",
+"Converting plasminogen to plasmin is how thrombolytics such as alteplase dissolve clots.",
+"Direct oral Xa inhibitors are given by mouth and are not titrated by the aPTT."
 ],
 "fig": [
+"figs/lib/coag-cascade.svg",
 "figs/crs/hm-labs-drugs"
+],
+"xp": {
+"ask": "The stem describes an IV anticoagulant that acts within minutes and is adjusted using the aPTT, and asks how it works. It is testing recognition of heparin and its mechanism.",
+"core": "Your blood carries its own brake on clotting, a protein called antithrombin III. On its own it works slowly.\n\nHeparin attaches to antithrombin and makes it work about a thousand times faster. Antithrombin then shuts down thrombin and factor Xa, the two most important enzymes near the end of the clotting cascade.\n\nBecause the brake protein is already in the blood, heparin works as soon as it is infused. Doctors follow its effect with the aPTT and can reverse it quickly with protamine. Warfarin works differently: it stops the liver from making new clotting factors, so it takes days.",
+"pick": [
+"Vitamin K blockade is tempting because it is the other classic anticoagulant. But warfarin is oral, takes days to work, and is followed with the PT, not the aPTT.",
+"",
+"Aspirin is tempting because it also prevents clots. But it works on platelets, does not affect the aPTT, and is used to prevent arterial clots rather than treat a pulmonary embolism by IV infusion.",
+"Plasmin activation is tempting because the patient has a clot to dissolve. That is what thrombolytics do; heparin prevents new clotting rather than dissolving existing clot.",
+"Factor Xa inhibition is tempting because heparin does reduce Xa activity. But this choice describes oral direct inhibitors, and heparin acts through antithrombin, not directly."
 ]
+}
 },
 {
 "id": "ncp1112",
@@ -9388,18 +9412,30 @@ window.NBME_QUIZZES = [
 "Defective platelet adhesion to collagen"
 ],
 "a": 2,
-"e": "Sepsis triggers diffuse microvascular clotting that consumes factors, fibrinogen and platelets, prolonging both the PT and aPTT and lowering fibrinogen. Plasmin digestion of those cross-linked clots raises the D-dimer.\n\nTakeaway: DIC shows long PT and aPTT, low platelets, low fibrinogen and a high D-dimer.",
+"e": "Oozing from IV sites and gums in a septic patient means he is bleeding from many places at once. The labs explain why.\n\nSepsis releases tissue factor from damaged endothelium and monocytes, switching on the clotting cascade throughout the body. Tiny clots form in small vessels everywhere. Each of those clots uses up clotting factors, fibrinogen and platelets faster than the liver and marrow can replace them. That is disseminated intravascular coagulation (DIC): clotting and bleeding at the same time.\n\nThe lab pattern follows. With factors used up in both pathways, the PT and aPTT are prolonged. Platelets fall (48,000/µL) because they are trapped in microclots. Fibrinogen falls because it is converted into fibrin. And because the body's plasmin system keeps breaking down those cross-linked fibrin clots, the D-dimer, a fragment only produced from cross-linked fibrin, is markedly raised.\n\nTakeaway: DIC = long PT and aPTT, low platelets, low fibrinogen, high D-dimer, from consumption of clotting factors.",
 "w": [
-"Factor VIII deficiency prolongs only the aPTT and does not lower fibrinogen.",
-"Vitamin K deficiency leaves fibrinogen normal and does not raise the D-dimer.",
+"Isolated factor VIII deficiency prolongs only the aPTT and does not lower platelets or fibrinogen.",
+"Impaired γ-carboxylation (vitamin K deficiency) prolongs the PT and aPTT but leaves platelets, fibrinogen and D-dimer normal.",
 "",
-"Immune thrombocytopenia leaves the PT and aPTT normal.",
-"An adhesion defect prolongs the bleeding time but not the PT."
+"Antibody-mediated platelet destruction lowers platelets but leaves the PT, aPTT and fibrinogen normal.",
+"Defective platelet adhesion (von Willebrand disease) does not lower platelets or fibrinogen or raise D-dimer."
 ],
 "fig": [
+"figs/lib/bleeding-labs.svg",
 "figs/crs/hm-disorders",
 "figs/crs/hm-labs-drugs"
+],
+"xp": {
+"ask": "The stem describes a septic patient bleeding from many sites, with every clotting test abnormal and a very high D-dimer, and asks which process explains it. It is testing recognition of disseminated intravascular coagulation.",
+"core": "In severe infection, the body switches on clotting in small vessels everywhere at once. Thousands of tiny clots form.\n\nMaking all those clots uses up the ingredients: clotting factors, fibrinogen and platelets. Once they run low, the patient can no longer form clots where they are needed, so he oozes from needle sites and gums. That is why it is called a consumption problem.\n\nEach lab fits. Both clotting times are long because factors from both pathways are used up. Platelets and fibrinogen are low because they went into the clots. And the body keeps breaking those clots down, releasing D-dimer, which rises sharply.",
+"pick": [
+"Factor VIII deficiency is tempting because the aPTT is prolonged. But it would not affect the PT, platelets or fibrinogen, and nothing explains a high D-dimer.",
+"Vitamin K deficiency is tempting because both clotting times are long. But it lowers only the factors the liver makes, leaving platelets, fibrinogen and D-dimer normal.",
+"",
+"Antibody destruction of platelets is tempting because the platelet count is low. But that would leave the clotting times and fibrinogen normal.",
+"A platelet adhesion defect is tempting for mucosal bleeding like gum oozing. But it does not lower the platelet count, use up fibrinogen or raise the D-dimer."
 ]
+}
 },
 {
 "id": "ncp1113",
@@ -9413,17 +9449,29 @@ window.NBME_QUIZZES = [
 "Factor XIII deficiency"
 ],
 "a": 3,
-"e": "Mucosal bleeding with a prolonged bleeding time points to defective platelet adhesion, and father-to-daughter transmission fits autosomal dominant inheritance. Von Willebrand factor is needed for GpIb adhesion and also stabilizes factor VIII, so the aPTT is prolonged as well.\n\nTakeaway: vWD prolongs both bleeding time and aPTT because vWF carries factor VIII.",
+"e": "Nosebleeds, bleeding gums and heavy periods are mucocutaneous bleeding, which points to a problem with the platelet plug. Her father has the same problem, so the trait passes from father to daughter: autosomal, most often dominant.\n\nThe labs narrow it to von Willebrand factor. A normal platelet count with a prolonged bleeding time means platelets are present but are not forming a plug properly. von Willebrand factor is the bridge that lets platelets stick to exposed collagen: it binds collagen on one end and platelet GpIb on the other. Without enough of it, adhesion fails.\n\nvWF has a second job: it carries factor VIII in plasma and protects it from breakdown. When vWF is low, factor VIII is cleared faster and its level falls, so the aPTT can be prolonged too. The PT stays normal because the extrinsic pathway does not use factor VIII.\n\nTakeaway: von Willebrand disease prolongs the bleeding time and often the aPTT, because vWF both anchors platelets and carries factor VIII.",
 "w": [
-"Hemophilia A is X-linked, causes deep bleeding and leaves the bleeding time normal.",
-"Immune thrombocytopenia lowers the platelet count, which is normal here.",
-"Vitamin K deficiency prolongs the prothrombin time, which is normal here.",
+"Hemophilia A is X-linked, causes joint bleeding and has a normal bleeding time.",
+"ITP lowers the platelet count, which is normal here.",
+"Vitamin K deficiency prolongs the PT, which is normal here, and is not inherited.",
 "",
-"Factor XIII deficiency leaves the aPTT and bleeding time normal."
+"Factor XIII deficiency leaves all screening tests normal, including the bleeding time and aPTT."
 ],
 "fig": [
+"figs/lib/bleeding-labs.svg",
 "figs/crs/hm-disorders"
+],
+"xp": {
+"ask": "The stem describes mucosal bleeding in a woman whose father has the same problem, with a normal platelet count, a long bleeding time and a long aPTT. It asks for the diagnosis, testing how von Willebrand factor links platelets and the clotting cascade.",
+"core": "Bleeding from the nose, gums and uterus is surface bleeding, which usually means platelets are not plugging small vessel injuries well. She has a normal number of platelets, so the problem is how they stick.\n\nPlatelets need a bridge to stick to a damaged vessel wall: von Willebrand factor. It holds onto collagen in the wall with one end and onto platelets with the other. Without enough of it, the plug forms slowly and the bleeding time is long.\n\nvon Willebrand factor also carries factor VIII around the blood and protects it. When vWF is low, factor VIII falls too, which is why the aPTT can be prolonged. Her father having it fits, because the gene is not on the X chromosome.",
+"pick": [
+"Hemophilia A is tempting because the aPTT is long. But it is X-linked, so it would not pass from father to daughter as a disease, and it causes joint bleeding with a normal bleeding time.",
+"ITP is tempting for mucosal bleeding in a young woman. But ITP means a low platelet count, and hers is normal.",
+"Vitamin K deficiency is tempting because it causes bleeding with abnormal clotting tests. But it prolongs the PT, which is normal here, and it does not run in families.",
+"",
+"Factor XIII deficiency is tempting as a rare inherited bleeding disorder. But it leaves every screening test normal, and here two are abnormal."
 ]
+}
 },
 {
 "id": "ncp1114",
@@ -9437,17 +9485,29 @@ window.NBME_QUIZZES = [
 "Tissue factor binds VII and activates X"
 ],
 "a": 4,
-"e": "Tissue factor binds circulating factor VII with calcium to form the TF-VIIa complex, which cleaves factor X directly. Factor Xa joins Va, platelet phospholipid and calcium to form prothrombinase, so the extrinsic pathway can clot blood in as little as 15 seconds.\n\nTakeaway: tissue factor plus factor VII activates factor X: 3 + 7 = 10.",
+"e": "Thromboplastin is tissue factor: the membrane protein released from damaged tissue that starts the extrinsic pathway. Packing a wound with it floods the blood with tissue factor.\n\nTissue factor binds circulating factor VII in the presence of calcium, forming the TF–VIIa complex. That complex cleaves factor X to Xa directly, skipping the intrinsic steps (XII, XI, IX, VIII). Factor Xa then joins factor Va, platelet phospholipid and calcium to form prothrombinase, which converts prothrombin to thrombin, and thrombin converts fibrinogen to fibrin.\n\nBecause it has so few steps, the extrinsic pathway is fast: a clot can form in about 15 seconds, compared with minutes for the intrinsic pathway. The same reaction is what the PT test measures: adding tissue factor and calcium to plasma and timing the clot.\n\nTakeaway: Tissue factor + factor VII activates factor X directly; the extrinsic pathway clots in seconds.",
 "w": [
-"That is the intrinsic contact cascade, which takes one to six minutes.",
-"Cross-linking stabilizes a clot that has already formed.",
-"Plasmin dissolves clots rather than forming them.",
-"That system slows clotting rather than accelerating it.",
+"Collagen activating XII, XI and IX is the intrinsic pathway, which takes minutes, not seconds.",
+"Thrombin activating XIII is the last stabilizing step, not the trigger for rapid clotting.",
+"Plasmin digesting fibrin is fibrinolysis, which dissolves clots rather than forming them.",
+"Protein C and S degrade Va and VIIIa, slowing clotting rather than speeding it.",
 ""
 ],
 "fig": [
+"figs/lib/coag-cascade.svg",
 "figs/crs/hm-extrinsic"
+],
+"xp": {
+"ask": "The stem describes a wound packed with a thromboplastin-rich preparation that clots in about 15 seconds, and asks which sequence explains the speed. It is testing the extrinsic pathway.",
+"core": "There are two ways into the clotting cascade. The intrinsic route starts when blood touches collagen and passes through several factors in turn, which takes minutes. The extrinsic route is a shortcut.\n\nDamaged tissue releases tissue factor, also called thromboplastin. Tissue factor grabs factor VII from the blood, and together they switch on factor X directly. Factor X then helps turn prothrombin into thrombin, and thrombin turns fibrinogen into fibrin.\n\nWith so few steps, the extrinsic route can make a clot in about 15 seconds. A handy memory trick: tissue factor is factor III, and 3 plus 7 equals 10.",
+"pick": [
+"The intrinsic sequence is tempting because it is the other main way to start clotting. But it involves more steps and takes minutes, and the trigger here is tissue factor, not collagen.",
+"Factor XIII activation is tempting because it is part of making a firm clot. But it is the final step, stabilizing fibrin, not what starts clotting quickly.",
+"Plasmin is tempting as another enzyme acting on fibrin. But it breaks clots down rather than building them.",
+"Protein C and S are tempting because they act on factors in the cascade. But they shut clotting down; they would slow, not speed, clot formation.",
+""
 ]
+}
 },
 {
 "id": "ncp1115",
@@ -9461,17 +9521,29 @@ window.NBME_QUIZZES = [
 "Von Willebrand factor and factor VIII"
 ],
 "a": 0,
-"e": "Newborns have low vitamin K stores, and without a vitamin K injection the liver cannot gamma-carboxylate factors II, VII, IX and X or protein C. Losing factors in both the extrinsic and common pathways prolongs the PT and aPTT while platelets and fibrinogen stay normal.\n\nTakeaway: vitamin K dependent factors are II, VII, IX, X and protein C.",
+"e": "Bleeding from the umbilical stump and bruising in a 10-day-old born at home without birth injections is vitamin K deficiency bleeding of the newborn. Babies are born with low vitamin K: little crosses the placenta, breast milk contains little, and the gut has not yet been colonized by the bacteria that make it. That is why hospitals give an intramuscular vitamin K injection at birth.\n\nThe liver needs vitamin K to γ-carboxylate glutamate residues on factors II, VII, IX and X, and proteins C and S. Carboxylation lets these factors bind calcium and anchor to platelet phospholipid membranes. Without it, they are made but cannot work.\n\nThe labs follow. Factor VII is in the extrinsic pathway, so the PT is prolonged; factor IX is in the intrinsic pathway and factors II and X in the common pathway, so the aPTT is prolonged as well. Platelets and fibrinogen are not vitamin K dependent, so they stay normal.\n\nTakeaway: Missing the vitamin K shot leaves factors II, VII, IX and X (and proteins C and S) non-functional, prolonging both the PT and aPTT.",
 "w": [
 "",
-"Factors V and VIII are cofactors that do not depend on vitamin K.",
-"The contact factors are not vitamin K dependent and would spare the PT.",
-"Fibrinogen is normal here and factor XIII deficiency spares both clotting times.",
-"That combination prolongs the bleeding time and spares the prothrombin time."
+"Factors V and VIII are not vitamin K dependent; their lack would point to liver failure or a combined inherited defect.",
+"Factors XI and XII would prolong only the aPTT and are not vitamin K dependent.",
+"Fibrinogen is normal here, and factor XIII deficiency does not prolong the PT or aPTT.",
+"vWF and factor VIII deficiency is von Willebrand disease, which does not prolong the PT."
 ],
 "fig": [
+"figs/lib/coag-cascade.svg",
 "figs/crs/hm-labs-drugs"
+],
+"xp": {
+"ask": "The stem describes bleeding in a home-born newborn who did not receive birth injections, with both the PT and aPTT prolonged, and asks which factors are deficient. It is testing the vitamin K dependent factors.",
+"core": "Newborns start life with very little vitamin K. Not much crosses the placenta, breast milk has little, and the gut bacteria that make it have not moved in yet. That is why newborns get a vitamin K shot.\n\nThe liver uses vitamin K to finish making certain clotting factors, adding a chemical group that lets them grab calcium and stick to platelet surfaces. Those factors are II, VII, IX and X, plus the anticlotting proteins C and S. Without vitamin K they are made but do not work.\n\nFactor VII affects the PT, factor IX affects the aPTT, and factors II and X affect both, so both tests are prolonged. Platelets and fibrinogen do not need vitamin K, so they stay normal.",
+"pick": [
+"",
+"Factors V and VIII are tempting because they are well-known clotting factors. But vitamin K is not needed to make them, so its lack does not affect them.",
+"Factors XI and XII are tempting as other cascade factors. But they are not vitamin K dependent, and their absence would prolong only the aPTT.",
+"Fibrinogen and factor XIII are tempting because both are needed for a stable clot. But fibrinogen is normal here, and neither needs vitamin K.",
+"von Willebrand factor with factor VIII is tempting as a common bleeding cause. But that would not prolong the PT, and missing a vitamin K shot would not cause it."
 ]
+}
 },
 {
 "id": "ncp1116",
@@ -9485,17 +9557,29 @@ window.NBME_QUIZZES = [
 "Factors XIIa and XIIIa"
 ],
 "a": 1,
-"e": "The thrombin-thrombomodulin complex activates protein C, so the low protein is protein C. Activated protein C with protein S normally degrades factors Va and VIIIa, so deficiency leaves prothrombinase and tenase active and causes recurrent venous thrombosis.\n\nTakeaway: protein C deficiency leaves Va and VIIIa active, producing thrombophilia.",
+"e": "Two unprovoked DVTs and a mother who clotted in pregnancy suggest an inherited tendency to clot (thrombophilia). The stem then describes the missing protein by its activation: normal thrombin, normal thrombomodulin, but very low levels of what the thrombin–thrombomodulin complex activates. That protein is protein C.\n\nThrombin is a pro-clotting enzyme, but when it binds thrombomodulin on intact endothelium, it switches roles and activates protein C. Activated protein C, with protein S as its cofactor, cleaves and inactivates factors Va and VIIIa. Those two are cofactors that speed up the key steps: VIIIa in the tenase complex (activating X) and Va in prothrombinase (making thrombin).\n\nWith protein C deficient, Va and VIIIa stay active longer than they should, more thrombin is produced, and clots form in veins. Factor V Leiden causes a similar picture from the other side: factor V is altered so activated protein C cannot cleave it.\n\nTakeaway: Activated protein C and protein S inactivate factors Va and VIIIa; deficiency leaves them active and causes venous thrombosis.",
 "w": [
-"Those factors are neutralized by antithrombin III, a separate inhibitor system.",
+"IXa and XIa are not substrates of activated protein C.",
 "",
-"Thrombin and factor Xa are the main targets of antithrombin III.",
-"The TF-VIIa complex is controlled by tissue factor pathway inhibitor.",
-"Factor XIIa is cleared by antithrombin III and XIIIa cross-links fibrin."
+"Thrombin and Xa are inactivated mainly by antithrombin, not protein C.",
+"TF–VIIa is inhibited by tissue factor pathway inhibitor, not protein C.",
+"XIIa and XIIIa are not targets of protein C."
 ],
 "fig": [
+"figs/lib/coag-cascade.svg",
 "figs/crs/hm-anticoag"
+],
+"xp": {
+"ask": "The stem describes recurrent clots and a low level of the protein activated by the thrombin–thrombomodulin complex, and asks which factors stay active too long. It is testing the protein C pathway.",
+"core": "Clotting needs brakes, or clots would spread through the whole circulation. One important brake starts with thrombin itself.\n\nWhen thrombin lands on healthy vessel wall, it binds a receptor called thrombomodulin. That changes its job: instead of making clots, it activates protein C. Activated protein C, with its helper protein S, chops up factors Va and VIIIa. Those two factors normally speed up clotting a lot, so cutting them slows the cascade down.\n\nIf protein C is missing, Va and VIIIa keep working longer than they should, more thrombin is made, and clots form too easily, especially in veins.",
+"pick": [
+"IXa and XIa are tempting because they are intrinsic pathway factors near VIIIa. But protein C does not attack them.",
+"",
+"Thrombin and Xa are tempting because they are the main clotting enzymes. But their brake is antithrombin, the protein heparin enhances, not protein C.",
+"Tissue factor and VIIa are tempting because they start clotting. Their brake is a different protein, tissue factor pathway inhibitor.",
+"XIIa and XIIIa are tempting as the first and last factors. Neither is controlled by protein C."
 ]
+}
 },
 {
 "id": "ncp1117",
@@ -9509,17 +9593,29 @@ window.NBME_QUIZZES = [
 "Prothrombin from the liver"
 ],
 "a": 2,
-"e": "Normal PT, aPTT, platelet count and bleeding time mean the platelet plug and the cascade through fibrin formation all work. Delayed bleeding with a clot that forms and then breaks down points to factor XIII, the fibrin-stabilizing factor, whose transglutaminase activity covalently cross-links fibrin.\n\nTakeaway: delayed bleeding with normal routine tests suggests factor XIII deficiency.",
+"e": "Prolonged bleeding from the umbilical stump at birth and bleeding that starts again hours after minor injuries, even though it stops normally at first, describe clots that form but do not hold.\n\nEvery screening test is normal. A normal platelet count and bleeding time show the platelet plug forms well. A normal PT and aPTT show the cascade runs all the way to fibrin, since those tests end when fibrin strands first appear. So whatever is missing must act after fibrin forms.\n\nThat is factor XIII, the fibrin-stabilizing factor. Thrombin activates it to XIIIa, a transglutaminase that forms covalent cross-links between fibrin monomers. Cross-linking turns a soft gel into a tough mesh that resists stress and plasmin. Without it, the clot forms on time but falls apart or is digested within hours, so bleeding returns later. A special test, clot solubility in urea, is needed to find it.\n\nTakeaway: Delayed rebleeding with all routine tests normal suggests factor XIII deficiency.",
 "w": [
-"Von Willebrand disease prolongs the bleeding time and usually the aPTT.",
-"Factor VIII deficiency prolongs the aPTT, which is normal here.",
+"von Willebrand factor deficiency prolongs the bleeding time and often the aPTT.",
+"Antihemophilic factor is factor VIII, whose deficiency prolongs the aPTT.",
 "",
-"Tissue factor is released from injured tissue and is not a plasma deficiency state.",
-"Prothrombin deficiency prolongs both the prothrombin time and the aPTT."
+"Tissue thromboplastin is tissue factor; its absence would prolong the PT.",
+"Low prothrombin would prolong both the PT and the aPTT."
 ],
 "fig": [
+"figs/lib/bleeding-labs.svg",
 "figs/crs/hm-common"
+],
+"xp": {
+"ask": "The stem describes bleeding that stops normally and then starts again hours later, with every routine clotting test normal, and asks which protein is missing. It is testing the final, stabilizing step of clot formation.",
+"core": "The routine clotting tests measure how quickly a clot first appears. The PT and aPTT stop the clock as soon as fibrin strands form. The bleeding time checks the platelet plug. So if all of them are normal, the clot is forming on time.\n\nBut a freshly formed fibrin clot is soft, like jelly. To become strong, its strands need to be stitched together. Factor XIII does that stitching, linking fibrin strands with strong chemical bonds.\n\nWithout factor XIII, the clot forms on schedule but is weak. Over the next few hours it breaks down, and bleeding starts again. That is the pattern in this boy, and it is also why the newborn umbilical stump bled for days.",
+"pick": [
+"von Willebrand factor is tempting as the most common inherited bleeding disorder. But it would prolong the bleeding time, which is normal here.",
+"Antihemophilic factor (factor VIII) is tempting because hemophilia causes bleeding after injury. But it would prolong the aPTT.",
+"",
+"Tissue thromboplastin is tempting because it starts clotting after injury. But without it the PT would be long.",
+"Prothrombin is tempting because thrombin is central to clotting. But a low level would prolong both the PT and the aPTT."
 ]
+}
 },
 {
 "id": "ncp1118",
@@ -9533,17 +9629,28 @@ window.NBME_QUIZZES = [
 "It irreversibly inhibits platelet cyclooxygenase"
 ],
 "a": 3,
-"e": "Alteplase is recombinant tissue plasminogen activator. It converts plasminogen that was trapped in the clot during formation into plasmin, which digests fibrin fibers and releases fibrin degradation products and D-dimers.\n\nPlasmin also digests fibrinogen and factors V, VIII and XII, releasing fibrin degradation products.\n\nTakeaway: t-PA makes plasmin, and plasmin digests fibrin.",
+"e": "Alteplase is recombinant tissue plasminogen activator (t-PA), the same enzyme the endothelium releases naturally to clear clots.\n\nWhen a clot forms, plasminogen, an inactive enzyme from plasma, is trapped inside it, bound to the fibrin strands. t-PA binds fibrin as well and converts that bound plasminogen into plasmin right where it is needed. Plasmin then digests the fibrin mesh, breaking the clot into fibrin degradation products and D-dimers and reopening the artery. Plasmin can also break down fibrinogen and factors V and VIII, which adds to the bleeding risk.\n\nBecause brain tissue dies quickly without blood, alteplase must be given within a few hours of stroke onset, after a CT has excluded hemorrhage.\n\nTakeaway: Alteplase (t-PA) converts plasminogen into plasmin, which digests fibrin and dissolves the clot.",
 "w": [
-"That is heparin, which prevents clot extension but does not dissolve a formed clot.",
-"That is warfarin, which prevents new clots over days.",
-"Blocking aggregation prevents a platelet plug but does not lyse fibrin.",
+"Enhancing antithrombin III is how heparin works; it prevents new clot but does not dissolve existing clot.",
+"Blocking vitamin K dependent carboxylation is warfarin, which takes days and does not dissolve clots.",
+"GpIIb/IIIa blockers such as abciximab stop platelet aggregation but do not break down fibrin.",
 "",
-"Aspirin blocks thromboxane synthesis and does not dissolve fibrin."
+"Irreversible COX inhibition is aspirin, an antiplatelet drug that prevents rather than dissolves clots."
 ],
 "fig": [
 "figs/crs/hm-fibrinolysis"
+],
+"xp": {
+"ask": "The question asks how alteplase dissolves the clot in an acute ischemic stroke. It is testing the fibrinolytic system.",
+"core": "Your body has a built-in clot-dissolving system. Its key enzyme is plasmin, which chops up fibrin. Plasmin normally circulates in an inactive form, plasminogen, and some of it gets trapped inside every clot as it forms.\n\nBlood vessel walls release an activator called tissue plasminogen activator, t-PA. It switches the trapped plasminogen into plasmin, and the plasmin then breaks the clot apart from within.\n\nAlteplase is t-PA made in the lab. Given early in a stroke, it dissolves the clot blocking the brain artery. Drugs like heparin, warfarin and aspirin only prevent new clots; they cannot remove one already there.",
+"pick": [
+"Heparin's mechanism is tempting because heparin is a well-known anticoagulant used in clots. But it stops clots from growing; it does not break down existing fibrin.",
+"Warfarin's mechanism is tempting as another anticoagulant. It lowers clotting factor production over days and has no effect on a clot that has already formed.",
+"GpIIb/IIIa blockade is tempting because platelets are part of the clot. These drugs stop platelets clumping but cannot break the fibrin mesh.",
+"",
+"Aspirin is tempting because it is used in stroke. It reduces future platelet clumping but does not dissolve the clot causing this stroke."
 ]
+}
 },
 {
 "id": "ncp1119",
@@ -9557,17 +9664,29 @@ window.NBME_QUIZZES = [
 "Cleavage of factor IX by factor XIa"
 ],
 "a": 4,
-"e": "Ionic calcium, factor IV, is required for every cascade step except the first two intrinsic steps, XII to XIIa and XIIa cleaving XI. Factor XIa cleaves factor IX only in the presence of ionic calcium, so the chelator stops the cascade there.\n\nTakeaway: only XII to XIIa and XIIa to XIa proceed without calcium.",
+"e": "Ionic calcium (factor IV) is needed for nearly every step of the coagulation cascade, because the vitamin K dependent factors use calcium to bind the phospholipid surfaces where reactions happen. A calcium chelator such as citrate or EDTA removes it, which is how blood collection tubes stop blood from clotting.\n\nThere is one exception. The first two steps of the intrinsic pathway, contact activation of factor XII to XIIa and XIIa's cleavage of XI to XIa, do not need calcium. They happen on negatively charged surfaces like glass or collagen without it.\n\nThe next step is where calcium becomes essential: factor XIa cleaves factor IX to IXa only in the presence of ionic calcium. So in this tube XIIa and XIa appear, but the cascade stops at the activation of IX, and nothing downstream (IXa, Xa, thrombin, fibrin) is made.\n\nTakeaway: Only XII → XIIa and XIIa → XIa proceed without calcium; XIa cleaving IX is the first calcium-dependent step.",
 "w": [
-"That step proceeds in the experiment and needs no calcium.",
-"That step also proceeds and is the second calcium-independent step.",
-"No tissue was added, and tissue factor release is not a cascade step here.",
-"That is a platelet adhesion step and not part of the cascade in plasma.",
+"XII → XIIa occurred, as the stem says, and does not need calcium.",
+"XI → XIa also occurred and does not need calcium.",
+"Tissue factor release is part of the extrinsic pathway and is not involved in this collagen-triggered reaction.",
+"vWF binding to collagen concerns platelet adhesion, which is not tested in this plasma system.",
 ""
 ],
 "fig": [
+"figs/lib/coag-cascade.svg",
 "figs/crs/hm-intrinsic-steps"
+],
+"xp": {
+"ask": "The stem describes plasma with a calcium chelator where XII and XI are activated but nothing further happens, and asks which step is blocked. It is testing which cascade steps need calcium.",
+"core": "Most clotting reactions happen on the surface of platelets, and calcium acts like glue that holds the clotting factors onto that surface. Remove the calcium and most reactions stop. That is how blood tubes with citrate or EDTA keep blood liquid.\n\nThe first two steps of the intrinsic pathway are different. When factor XII touches a charged surface like collagen or glass, it activates itself and then activates factor XI, and neither step needs calcium.\n\nThe very next step, factor XIa activating factor IX, does need calcium. So in this tube the cascade gets as far as XIa and then stops.",
+"pick": [
+"Activation of XII is tempting because it is the first step. But the stem says XIIa formed, and this step does not need calcium.",
+"Activation of XI is tempting as the step just before the block. But the stem says XIa formed, and this step also works without calcium.",
+"Tissue factor release is tempting because it is how clotting begins in a wound. But this experiment uses collagen and plasma, which run the intrinsic pathway.",
+"vWF binding is tempting because collagen is involved. But that step attaches platelets, and the question asks about clotting factor activation.",
+""
 ]
+}
 },
 {
 "id": "ncp1120",
@@ -9581,17 +9700,29 @@ window.NBME_QUIZZES = [
 "Activation of protein C by thrombomodulin"
 ],
 "a": 0,
-"e": "Within 20 to 60 minutes a normal clot contracts and expresses serum. Platelet spicules attached to fibrin contract through thrombosthenin, actin and myosin, pulling the vessel edges together. Severe thrombocytopenia causes failed clot retraction along with petechiae and a prolonged bleeding time.\n\nTakeaway: clot retraction needs platelets, so it fails in severe thrombocytopenia.",
+"e": "A normal clot does not just sit there. Within 20 to 60 minutes it shrinks and squeezes out serum. That clot retraction pulls the edges of a damaged vessel together and makes the plug denser.\n\nRetraction is done by platelets. Activated platelets send out spicules that attach to the fibrin strands. Inside the platelets, contractile proteins (thrombosthenin, actin and myosin) contract, pulling on the fibrin like a hand closing on a net. More platelets mean more contraction.\n\nWith a platelet count of 12,000/µL, there are far too few platelets to pull the fibrin together. Her blood still clots, because fibrin formation depends on clotting factors, which are normal, but the clot stays loose and does not express serum. The same lack of platelets explains her petechiae.\n\nTakeaway: Clot retraction is performed by platelets and fails in severe thrombocytopenia.",
 "w": [
 "",
-"Fibrin still formed, since a clot was produced in the tube.",
-"Cross-linking strengthens the mesh but does not pull it tighter.",
-"Plasmin dissolves a clot rather than contracting it.",
-"That anticoagulant pathway limits clotting and has no role in retraction."
+"Fibrinogen-to-fibrin conversion occurred, since her blood did clot.",
+"Factor XIII cross-linking strengthens fibrin but does not shrink the clot or squeeze out serum.",
+"Plasmin digests clots over hours to days; a failure of it would not stop the clot from shrinking.",
+"Protein C activation is an anticoagulant pathway and is not involved in retraction."
 ],
 "fig": [
+"figs/lib/bleeding-labs.svg",
 "figs/crs/hm-fibrinolysis"
+],
+"xp": {
+"ask": "The stem describes a patient with very low platelets whose blood clots but does not shrink or release serum, and asks which process failed. It is testing the role of platelets in clot retraction.",
+"core": "After blood clots, the clot slowly tightens. Within an hour it shrinks and squeezes out a clear fluid, serum. This pulls the edges of a cut vessel together.\n\nPlatelets do the squeezing. They latch onto the fibrin strands with tiny arms, then their internal muscle-like proteins contract, drawing the strands closer together.\n\nWith very few platelets, there is not enough pulling force. The blood still clots, because the clotting factors make fibrin normally, but the clot stays loose and swollen. Her low platelets also explain the tiny red spots on her shins.",
+"pick": [
+"",
+"Fibrin formation is tempting because it is the core of clotting. But her blood did clot, so fibrin was made.",
+"Factor XIII cross-linking is tempting because it strengthens the clot. But it does not make the clot shrink; platelets do.",
+"Plasmin digestion is tempting because it acts on clots afterward. But it breaks clots down over a longer time and does not cause shrinkage.",
+"Protein C is tempting as part of clot regulation. But it turns off clotting factors and has no role in pulling the clot tight."
 ]
+}
 },
 {
 "id": "ncp1121",
@@ -9605,17 +9736,29 @@ window.NBME_QUIZZES = [
 "Fibrinogen concentration"
 ],
 "a": 1,
-"e": "Aspirin irreversibly inhibits platelet COX-1, blocking thromboxane A2 synthesis for the 8 to 12 day platelet lifespan. That impairs platelet recruitment and aggregation, which is measured by the bleeding time, while the clotting cascade tests stay normal.\n\nTakeaway: aspirin prolongs the bleeding time and leaves PT and aPTT normal.",
+"e": "Aspirin irreversibly acetylates cyclooxygenase-1 in platelets. Platelets have no nucleus, so they cannot make new enzyme, and the effect lasts for the rest of each platelet's 8–12 day life.\n\nCOX-1 is needed to make thromboxane A₂, the signal an activated platelet releases to recruit and activate more platelets and to constrict the vessel. Without thromboxane, platelets still stick to collagen, but they do not recruit neighbors or aggregate well, so the platelet plug forms slowly.\n\nThe bleeding time tests exactly that: how long a small standard cut takes to stop bleeding, which depends on the platelet plug. So aspirin prolongs the bleeding time. The PT and aPTT measure the clotting factor cascade in plasma, which aspirin does not touch. Platelet count and fibrinogen are also unchanged.\n\nTakeaway: Aspirin blocks platelet thromboxane A₂ and prolongs the bleeding time, leaving PT and aPTT normal.",
 "w": [
-"The PT measures the extrinsic and common pathways, which aspirin does not affect.",
+"The PT measures extrinsic and common factors, which aspirin does not affect.",
 "",
-"The aPTT measures the intrinsic and common pathways, unaffected by aspirin.",
-"Aspirin impairs platelet function without reducing the number of platelets.",
-"Aspirin does not change the plasma fibrinogen level."
+"The aPTT measures intrinsic and common factors, which aspirin does not affect.",
+"Aspirin impairs platelet function, not platelet numbers.",
+"Aspirin has no effect on fibrinogen."
 ],
 "fig": [
+"figs/lib/bleeding-labs.svg",
 "figs/crs/hm-labs-drugs"
+],
+"xp": {
+"ask": "The question asks which lab test daily aspirin will make abnormal. It is testing what each coagulation test measures and how aspirin works.",
+"core": "Clotting has two parts: the platelet plug and the clotting factor cascade. Each lab test looks at one of them. The PT and aPTT time how fast plasma makes fibrin, so they test clotting factors. The bleeding time times how long a small cut takes to stop, which depends on platelets plugging it.\n\nAspirin acts on platelets. It permanently disables an enzyme, COX-1, that platelets need to make thromboxane, the chemical signal that calls other platelets in and makes them clump. Without it, the plug forms slowly.\n\nSo the bleeding time gets longer, while the clotting factor tests stay normal. The platelet count is also normal: the platelets are there, they just do not work as well.",
+"pick": [
+"The PT is tempting because people often think of aspirin as a blood thinner like warfarin. But aspirin does not affect clotting factors, so the PT stays normal.",
+"",
+"The aPTT is tempting because it is the test used for heparin, another blood thinner. Aspirin acts on platelets, not the factors the aPTT measures.",
+"Platelet count is tempting because aspirin is an antiplatelet drug. But it disables platelets without lowering their number.",
+"Fibrinogen is tempting as part of clotting. Aspirin has no effect on how much fibrinogen the liver makes."
 ]
+}
 },
 {
 "id": "ncp1122",
@@ -9629,17 +9772,29 @@ window.NBME_QUIZZES = [
 "Mechanical shearing of cells by fibrin strands"
 ],
 "a": 0,
-"e": "Her plasma already contains anti-A, because a type B person makes antibody against the antigen her own cells lack. These naturally occurring agglutinins are predominantly pentameric IgM.\n\nThat structure is what makes the reaction so fast. A single IgM molecule has 10 antigen-binding arms, so it binds many A antigens on one donor cell at once and holds its binding sites close together. C1q requires exactly that geometry to be activated, and the classical complement pathway then proceeds to the membrane attack complex, which punches pores in the red cell membrane. The cells burst inside the blood vessels, releasing free hemoglobin that appears in the plasma and then in the urine as hemoglobinuria. Because the antibody is already present, this happens within minutes rather than days.\n\nWhy the other choices are wrong:\n• IgG opsonization with splenic macrophage phagocytosis: IgG-mediated opsonization and splenic removal is extravascular hemolysis, the slower mechanism behind delayed reactions days later, not hemoglobinuria in 15 minutes.\n• Direct lysis by donor cytotoxic T lymphocytes: Donor T lymphocytes cause transfusion-associated graft-versus-host disease days to weeks later, and they attack host tissue rather than lysing red cells.\n• Osmotic swelling of donor cells in hypotonic plasma: Donor units are suspended in isotonic additive solution, and osmotic lysis would occur only if a hypotonic fluid such as dextrose were infused with the blood.\n• Mechanical shearing of cells by fibrin strands: Fibrin strand shearing produces the schistocytes of microangiopathic hemolysis, as in DIC or TTP, which is not an antibody-mediated transfusion reaction.\n\nTakeaway: ABO incompatibility is IgM-mediated complement activation producing intravascular lysis within minutes.",
+"e": "A type B person's red cells carry B antigen, and her plasma already contains anti-A. These \"naturally occurring\" antibodies form in infancy after exposure to gut bacteria with A- and B-like sugars, so no previous transfusion is needed. They are mainly IgM.\n\nWhen type A cells enter her circulation, her anti-A IgM binds them within minutes. IgM is a pentamer with ten binding sites, so one molecule grips many A antigens on the same cell. That close cluster of bound antibody is exactly what complement protein C1q needs to attach, so the classical complement pathway is triggered at once. Complement builds the membrane attack complex (C5b–9), which punches holes in the donor cells and destroys them inside the blood vessels: intravascular hemolysis.\n\nFree hemoglobin then spills into the plasma and urine (red-brown urine), and complement fragments and cytokines cause fever, chills, back pain and hypotension. Severe cases develop DIC and acute kidney injury.\n\nTakeaway: ABO-incompatible transfusion = preformed IgM + complement → rapid intravascular hemolysis.",
 "w": [
 "",
-"IgG-mediated opsonization and splenic removal is extravascular hemolysis, the slower mechanism behind delayed reactions days later, not hemoglobinuria in 15 minutes.",
-"Donor T lymphocytes cause transfusion-associated graft-versus-host disease days to weeks later, and they attack host tissue rather than lysing red cells.",
-"Donor units are suspended in isotonic additive solution, and osmotic lysis would occur only if a hypotonic fluid such as dextrose were infused with the blood.",
-"Fibrin strand shearing produces the schistocytes of microangiopathic hemolysis, as in DIC or TTP, which is not an antibody-mediated transfusion reaction."
+"IgG opsonization with splenic clearance is extravascular hemolysis, typical of delayed reactions to minor antigens.",
+"Donor T cells cause transfusion-associated GVHD, which develops over weeks, not minutes.",
+"Transfused red cells are suspended in isotonic solution; osmotic swelling does not cause this reaction.",
+"Mechanical shearing by fibrin occurs in microangiopathic hemolysis, not an ABO-mismatched transfusion."
 ],
 "fig": [
+"figs/lib/transfusion-reactions.svg",
 "figs/crs/bg-igm-mac"
+],
+"xp": {
+"ask": "The stem describes a type B woman given type A blood who within 15 minutes has fever, back pain and dark urine, and asks how the red cells are destroyed. It is testing the mechanism of acute hemolytic transfusion reaction.",
+"core": "Everyone with type B blood already carries antibodies against type A cells. They form in infancy without any transfusion, and they are mostly IgM, a large antibody shaped like a five-pointed star.\n\nWhen type A cells arrive, those IgM antibodies latch onto them right away. IgM is especially good at switching on complement, a set of blood proteins that drill holes in the cells they target. The donor cells burst inside the blood vessels.\n\nThe burst cells release hemoglobin, which turns the urine dark. The immune reaction causes fever, chills and back pain. This all happens within minutes, which is why ABO errors are so dangerous.",
+"pick": [
+"",
+"IgG with splenic clearance is tempting because it is how many antibody-coated cells are removed. But that is slower, happens outside blood vessels, and usually involves antibodies to minor antigens days later.",
+"Donor T cells are tempting because they also attack after transfusion. But that is graft-versus-host disease, which takes weeks and attacks the patient's tissues.",
+"Osmotic swelling is tempting because it can burst red cells. But stored blood is isotonic, and the timing and ABO mismatch point to antibodies.",
+"Mechanical shearing is tempting as a cause of intravascular hemolysis. But it occurs in conditions like TTP or faulty heart valves, not in a mismatched transfusion."
 ]
+}
 },
 {
 "id": "ncp1123",
@@ -9653,17 +9808,28 @@ window.NBME_QUIZZES = [
 "Administer anti-D only if the fetus is anemic"
 ],
 "a": 2,
-"e": "A negative antibody screen in an Rh-negative woman means she has not yet been sensitized, which is exactly the situation in which prophylaxis works. Small fetomaternal hemorrhages can occur during the third trimester as well as at delivery, so routine anti-D immunoglobulin is given at 28 to 30 weeks.\n\nThe injected anti-D binds any fetal D-positive red cells in her circulation and clears them before her B lymphocytes can be primed, which prevents memory cell formation. A second dose follows within 72 hours of delivery if the newborn is confirmed Rh-positive, and additional doses are given after amniocentesis, chorionic villus sampling, abortion or abdominal trauma.\n\nWhy the other choices are wrong:\n• Repeat the antibody screen at 36 weeks only: Waiting means a third-trimester fetomaternal hemorrhage could sensitize her before any prophylaxis is given, which is the event the 28-week dose exists to prevent.\n• Plan intrauterine transfusion of the fetus: Intrauterine transfusion treats established fetal anemia from alloimmunization, and this unsensitized woman has no antibody and no affected fetus.\n• Begin maternal plasmapheresis: Plasmapheresis removes circulating antibody in severe established alloimmunization, and she has none to remove.\n• Administer anti-D only if the fetus is anemic: Prophylaxis must be given before sensitization. By the time a fetus is anemic the mother is already alloimmunized and RhoGAM cannot help.\n\nTakeaway: Give anti-D immunoglobulin at 28 to 30 weeks to an unsensitized Rh-negative woman, and again within 72 hours of delivering an Rh-positive infant.",
+"e": "An Rh-negative mother can make anti-D antibodies if Rh-positive fetal red cells enter her circulation. Small fetal-maternal bleeds occur during the third trimester and especially at delivery. Once she makes anti-D (IgG), it can cross the placenta in later pregnancies and destroy the red cells of an Rh-positive fetus: hemolytic disease of the newborn.\n\nA negative antibody screen at 28 weeks tells you she has not yet been sensitized. That is the window for prevention. Giving anti-D immunoglobulin (RhoGAM) now coats and clears any fetal Rh-positive cells that enter her blood before her immune system can respond, so she never makes her own anti-D. A second dose is given within 72 hours of delivery if the baby is Rh positive, and after any event that could cause fetal-maternal bleeding (amniocentesis, trauma, miscarriage).\n\nTakeaway: Rh-negative, unsensitized mother: give anti-D immunoglobulin at 28 weeks and again after delivery if the baby is Rh positive.",
 "w": [
-"Waiting means a third-trimester fetomaternal hemorrhage could sensitize her before any prophylaxis is given, which is the event the 28-week dose exists to prevent.",
-"Intrauterine transfusion treats established fetal anemia from alloimmunization, and this unsensitized woman has no antibody and no affected fetus.",
+"Waiting until 36 weeks misses the period when sensitization can occur in the third trimester.",
+"Intrauterine transfusion treats a fetus already anemic from maternal antibodies, which she does not have.",
 "",
-"Plasmapheresis removes circulating antibody in severe established alloimmunization, and she has none to remove.",
-"Prophylaxis must be given before sensitization. By the time a fetus is anemic the mother is already alloimmunized and RhoGAM cannot help."
+"Plasmapheresis removes existing antibodies; she has none.",
+"Waiting for fetal anemia defeats the purpose; anti-D works only before sensitization."
 ],
 "fig": [
 "figs/crs/bg-rhogam"
+],
+"xp": {
+"ask": "The stem describes an Rh-negative first-time pregnant woman with a negative antibody screen at 28 weeks, and asks for the next step. It is testing prevention of Rh sensitization.",
+"core": "If a mother is Rh negative and her baby is Rh positive, a few of the baby's red cells can leak into her blood, mostly late in pregnancy and at birth. Her immune system may see them as foreign and make anti-D antibodies.\n\nThose antibodies are IgG, which can cross the placenta. In a later pregnancy they can attack the next baby's red cells. The first baby is usually spared because the antibodies form too late.\n\nA negative screen means she has not made any antibodies yet. Giving her anti-D immunoglobulin now clears any leaked fetal cells before her immune system notices them, so she never becomes sensitized. She gets another dose after delivery if the baby is Rh positive.",
+"pick": [
+"Waiting and rescreening is tempting because her screen is negative. But the risk of sensitization rises in the third trimester, so prevention at 28 weeks is standard.",
+"Intrauterine transfusion is tempting as an Rh disease treatment. It is used when a fetus is already anemic from maternal antibodies; this mother has none.",
+"",
+"Plasmapheresis is tempting because it removes antibodies. But there are no antibodies to remove.",
+"Giving anti-D only after anemia appears is tempting as a cautious approach. But once she has made antibodies, anti-D can no longer prevent it."
 ]
+}
 },
 {
 "id": "ncp1124",
@@ -9677,17 +9843,29 @@ window.NBME_QUIZZES = [
 "Supportive oxygen without diuretics"
 ],
 "a": 4,
-"e": "Fever, hypotension, bilateral infiltrates and a normal BNP within hours of a plasma-rich product identify transfusion-related acute lung injury. Donor anti-HLA or anti-neutrophil antibodies activate the recipient's neutrophils that are sequestered in the pulmonary capillaries, and those activated neutrophils damage the capillary endothelium. The result is a protein-rich exudate filling the alveoli, which is noncardiogenic pulmonary edema.\n\nBecause the patient is not volume overloaded, the treatment is supportive: oxygen and mechanical ventilation as required, while the lung injury resolves over the next few days. Diuretics are specifically avoided, since the patient is often hypotensive and intravascular volume is not the problem. TRALI is the leading cause of transfusion-related mortality, so recognizing it and withholding diuretics matters.\n\nWhy the other choices are wrong:\n• Intravenous furosemide and fluid restriction: Diuresis is the treatment for TACO, which presents with hypertension, raised jugular venous pressure, an S3 and a high BNP rather than fever and a normal BNP.\n• Immediate exchange transfusion: Exchange transfusion is used for severe neonatal hyperbilirubinemia and for sickle cell crises, not for acute lung injury.\n• Intravenous epinephrine and antihistamines: Epinephrine and antihistamines treat an anaphylactic transfusion reaction, which presents with urticaria, bronchospasm and angioedema rather than bilateral infiltrates.\n• Intravenous sodium bicarbonate and mannitol: Bicarbonate and mannitol protect the kidneys after a hemolytic reaction, and there is no evidence of hemolysis here.\n\nTakeaway: TRALI is treated supportively with oxygen and ventilation, and diuretics are withheld because the edema is not cardiogenic.",
+"e": "Breathing trouble within six hours of a transfusion with bilateral infiltrates on chest x-ray means fluid in the lungs. There are two causes, and the rest of the picture separates them.\n\nTransfusion-related acute lung injury (TRALI) is caused by antibodies in the donor plasma, usually anti-HLA or anti-neutrophil antibodies, often from multiparous female donors. They bind the recipient's neutrophils, which gather in the lung capillaries and damage them. The capillaries leak, and protein-rich fluid floods the alveoli. Plasma-rich products like FFP carry the highest risk. Patients are hypoxic, often febrile and hypotensive, and BNP is normal because the heart is not overloaded.\n\nTransfusion-associated circulatory overload (TACO) is the contrast: too much volume too fast, with hypertension, raised JVP and a high BNP.\n\nThis patient has fever, hypotension and a normal BNP, so it is TRALI. Treatment is supportive: oxygen and ventilation if needed. Diuretics do not help, because the problem is leaky capillaries, not excess volume, and in a hypotensive patient they can worsen shock.\n\nTakeaway: TRALI = hypoxia, fever, hypotension, normal BNP → supportive oxygen, no diuretics.",
 "w": [
-"Diuresis is the treatment for TACO, which presents with hypertension, raised jugular venous pressure, an S3 and a high BNP rather than fever and a normal BNP.",
-"Exchange transfusion is used for severe neonatal hyperbilirubinemia and for sickle cell crises, not for acute lung injury.",
-"Epinephrine and antihistamines treat an anaphylactic transfusion reaction, which presents with urticaria, bronchospasm and angioedema rather than bilateral infiltrates.",
-"Bicarbonate and mannitol protect the kidneys after a hemolytic reaction, and there is no evidence of hemolysis here.",
+"Furosemide is for TACO with hypertension and a high BNP; in TRALI it can worsen hypotension.",
+"Exchange transfusion is not a treatment for TRALI.",
+"Epinephrine and antihistamines treat anaphylaxis, which causes wheeze and shock without bilateral infiltrates and fever.",
+"Bicarbonate and mannitol were used to protect the kidneys in hemolytic reactions, not lung injury.",
 ""
 ],
 "fig": [
+"figs/lib/transfusion-reactions.svg",
 "figs/crs/bg-trali-taco"
+],
+"xp": {
+"ask": "The stem describes breathlessness, fever, hypotension and bilateral lung infiltrates two hours after plasma, with a normal BNP, and asks how to treat it. It is testing the difference between TRALI and TACO.",
+"core": "Two transfusion reactions fill the lungs with fluid. In TACO, the patient simply got too much volume too fast. The heart cannot keep up, pressures rise, blood pressure is high and BNP, a heart-strain marker, is high. Diuretics fix it.\n\nIn TRALI, antibodies in the donor's plasma attack the patient's white blood cells, which then damage the lung capillaries. Fluid leaks into the lungs because the vessels are injured, not because there is too much volume. Patients often have fever and low blood pressure, and BNP is normal.\n\nThis patient has fever, low blood pressure and a normal BNP, so it is TRALI. Treatment is oxygen and support while the lungs heal. Diuretics will not help and may drop the blood pressure further.",
+"pick": [
+"Diuretics are tempting because the lungs are full of fluid. That works in TACO, but here the fluid comes from leaky vessels, and a low blood pressure makes diuretics risky.",
+"Exchange transfusion is tempting as a way to remove the bad blood. But the lung damage is already done and this does not treat it.",
+"Epinephrine is tempting because the patient is hypotensive after a transfusion. But anaphylaxis causes wheeze and hives, not fever and bilateral infiltrates.",
+"Bicarbonate and mannitol are tempting as a transfusion reaction treatment. They were used for hemolytic reactions to protect the kidneys, not for lung injury.",
+""
 ]
+}
 },
 {
 "id": "ncp1125",
@@ -9701,17 +9879,28 @@ window.NBME_QUIZZES = [
 "A deficiency of complement regulatory proteins"
 ],
 "a": 1,
-"e": "The antibody screen is an indirect Coombs test in which the patient's plasma is incubated with reagent red cells and antihuman globulin is added to reveal bound IgG. The reagent cells are deliberately group O, so they carry no A or B antigen and the patient's own anti-A or anti-B cannot react with them.\n\nAnything that does react must therefore be an unexpected alloantibody directed at a non-ABO antigen, such as anti-Kell, anti-Kidd, anti-Duffy or anti-D. Finding one changes management: the antibody must be identified, antigen-negative units selected, and a full serologic indirect Coombs crossmatch performed rather than an electronic crossmatch.\n\nWhy the other choices are wrong:\n• Anti-A or anti-B in his own plasma: Anti-A and anti-B are expected in every person according to their blood group, and group O reagent cells are used precisely so these do not interfere.\n• Antibodies on the surface of his own red cells: Antibody already bound to the patient's own red cells is what the direct Coombs test detects, which is a different test used for autoimmune hemolysis and transfusion reactions.\n• HLA antibodies in the donor plasma: The screen tests the recipient's plasma, not the donor's. Donor anti-HLA antibodies matter in TRALI and are not sought by this test.\n• A deficiency of complement regulatory proteins: Complement regulatory protein deficiency causes paroxysmal nocturnal hemoglobinuria and is diagnosed by flow cytometry, not by an antibody screen.\n\nTakeaway: The antibody screen is an indirect Coombs test for unexpected non-ABO alloantibodies in the recipient's plasma.",
+"e": "Before a transfusion, the lab runs a type and screen. The type finds the patient's ABO and Rh group. ABO antibodies (anti-A, anti-B) are expected from the type itself, so they are not what the screen looks for.\n\nThe antibody screen mixes the patient's plasma with reagent red cells of group O that carry many known minor antigens: Kell, Duffy, Kidd, other Rh antigens such as c and E, and so on. If the plasma reacts, the patient has an unexpected alloantibody against a non-ABO red cell antigen, usually formed after a previous transfusion or pregnancy. The lab then identifies which antigen, and the patient receives units that lack it. Missing such an antibody can cause a hemolytic reaction, often a delayed one.\n\nTakeaway: A positive antibody screen means the patient's plasma contains an antibody to a non-ABO red cell antigen.",
 "w": [
-"Anti-A and anti-B are expected in every person according to their blood group, and group O reagent cells are used precisely so these do not interfere.",
+"Anti-A and anti-B are expected and are detected by typing, not by the antibody screen.",
 "",
-"Antibody already bound to the patient's own red cells is what the direct Coombs test detects, which is a different test used for autoimmune hemolysis and transfusion reactions.",
-"The screen tests the recipient's plasma, not the donor's. Donor anti-HLA antibodies matter in TRALI and are not sought by this test.",
-"Complement regulatory protein deficiency causes paroxysmal nocturnal hemoglobinuria and is diagnosed by flow cytometry, not by an antibody screen."
+"Antibodies on the patient's own red cells are detected by the direct Coombs test.",
+"The antibody screen tests the recipient's plasma, not the donor plasma, and uses red cells, not HLA.",
+"Complement regulatory protein deficiency (PNH) is found by flow cytometry, not an antibody screen."
 ],
 "fig": [
 "figs/crs/bg-pretx"
+],
+"xp": {
+"ask": "The question asks what a positive antibody screen means in a patient needing red cells. It is testing what pretransfusion tests detect.",
+"core": "Before blood is given, the lab checks two things. First the blood type: A, B, AB or O, and Rh. A type tells you which ABO antibodies the patient already has, because those come naturally.\n\nSecond, the antibody screen. The lab mixes the patient's plasma with test red cells that carry many other, smaller blood group antigens, such as Kell, Duffy and Kidd. People only make antibodies to these after being exposed, through an earlier transfusion or pregnancy.\n\nA positive screen means the patient has one of those unexpected antibodies. The lab then works out which one and chooses blood that lacks that antigen.",
+"pick": [
+"Anti-A or anti-B is tempting because they are the best-known red cell antibodies. But they are expected from the blood type, and the screen uses group O cells precisely to avoid detecting them.",
+"",
+"Antibodies coating his own cells is tempting because it also involves red cell antibodies. That is what the direct Coombs test looks for; the screen tests antibodies free in the plasma.",
+"Donor HLA antibodies are tempting because they cause TRALI. But the screen tests the recipient's plasma against red cells, not donor plasma.",
+"Complement regulator deficiency is tempting as a cause of red cell destruction. That is PNH, diagnosed by flow cytometry, not by an antibody screen."
 ]
+}
 },
 {
 "id": "ncp1126",
@@ -9725,17 +9914,28 @@ window.NBME_QUIZZES = [
 "Storage of unconjugated bilirubin in macrophages"
 ],
 "a": 3,
-"e": "Maternal anti-D IgG crosses the placenta and coats fetal D-positive red cells, which are then removed by fetal macrophages. The resulting anemia drives a compensatory increase in red cell production, but the fetal marrow cannot meet the demand alone.\n\nProduction therefore shifts back to the liver and spleen, the organs that performed hematopoiesis earlier in fetal life. That extramedullary hematopoiesis enlarges both organs, and because production is hurried, immature nucleated erythroblasts are released into the circulation. The old name for the condition, erythroblastosis fetalis, comes from exactly this finding. Jaundice within the first 24 hours of life is never physiologic and should always prompt a search for hemolysis.\n\nWhy the other choices are wrong:\n• Bilirubin deposition in hepatocytes: Bilirubin causes the jaundice and, if it reaches the basal ganglia, kernicterus, but it does not enlarge the liver and spleen or release nucleated red cells.\n• Portal venous congestion from heart failure: Severe anemia can progress to high-output heart failure and hydrops, but congestion would not explain the nucleated red cells on the smear.\n• Bacterial sepsis with reticuloendothelial activation: Sepsis is an important cause of neonatal jaundice, but it does not produce the nucleated red cells that point to accelerated erythropoiesis.\n• Storage of unconjugated bilirubin in macrophages: Macrophages process heme into bilirubin and release it rather than storing it, so this does not explain organ enlargement.\n\nTakeaway: Hepatosplenomegaly with nucleated red cells in HDFN reflects extramedullary hematopoiesis compensating for hemolysis.",
+"e": "Jaundice in the first 24 hours of life in the baby of an Rh-negative mother is hemolytic disease of the newborn until proven otherwise. Maternal anti-D IgG crossed the placenta and has been destroying the baby's Rh-positive red cells.\n\nAs the red cells are destroyed, the baby becomes anemic. The fetal marrow cannot keep up, so the body turns to the organs that made blood earlier in fetal life: the liver and spleen. They resume making red cells, called extramedullary hematopoiesis, and they enlarge. The rushed production releases immature nucleated red cells into the blood, which is why they appear on the smear.\n\nThe spleen also enlarges because it is removing antibody-coated red cells. The jaundice itself comes from the unconjugated bilirubin released by hemolysis, which the immature liver cannot clear quickly.\n\nTakeaway: Hemolytic disease of the newborn causes hepatosplenomegaly through extramedullary hematopoiesis in the liver and spleen.",
 "w": [
-"Bilirubin causes the jaundice and, if it reaches the basal ganglia, kernicterus, but it does not enlarge the liver and spleen or release nucleated red cells.",
-"Severe anemia can progress to high-output heart failure and hydrops, but congestion would not explain the nucleated red cells on the smear.",
-"Sepsis is an important cause of neonatal jaundice, but it does not produce the nucleated red cells that point to accelerated erythropoiesis.",
+"Bilirubin causes jaundice and, in the brain, kernicterus, but it does not enlarge the liver.",
+"Heart failure (hydrops) can occur in severe cases, but the direct cause of organ enlargement is blood production.",
+"Nothing suggests sepsis; the timing, Rh-negative mother and nucleated red cells point to hemolysis.",
 "",
-"Macrophages process heme into bilirubin and release it rather than storing it, so this does not explain organ enlargement."
+"Macrophages do process bilirubin from broken cells, but storing it does not explain organ enlargement."
 ],
 "fig": [
 "figs/crs/bg-hdn"
+],
+"xp": {
+"ask": "The stem describes a newborn of an Rh-negative mother with early jaundice, an enlarged liver and spleen and nucleated red cells, and asks what directly enlarges the organs. It is testing the consequences of fetal hemolysis.",
+"core": "The mother's antibodies have been destroying the baby's red cells before birth. The baby becomes anemic and needs to make red cells much faster than the bone marrow can manage.\n\nBefore the bone marrow took over, the fetal liver and spleen were the main blood-making organs. Under this pressure they start making blood again. That extra work makes them swell, and the rush releases immature red cells that still have a nucleus.\n\nThe jaundice comes from bilirubin released when red cells break down. It is a sign of hemolysis, but it is not what enlarges the liver and spleen.",
+"pick": [
+"Bilirubin in liver cells is tempting because jaundice is the most visible problem. But bilirubin turns the skin yellow without making the liver bigger.",
+"Heart failure is tempting because severe fetal anemia can cause hydrops. But the stem points to blood production, shown by the nucleated red cells.",
+"Sepsis is tempting because it can cause jaundice and an enlarged spleen. But the timing and the Rh-negative mother point to antibody-driven hemolysis.",
+"",
+"Bilirubin in macrophages is tempting because macrophages do process broken red cells. But that does not explain why the liver and spleen grow."
 ]
+}
 },
 {
 "id": "ncp1127",
@@ -9749,17 +9949,29 @@ window.NBME_QUIZZES = [
 "A man with hemophilia A receiving factor concentrate"
 ],
 "a": 0,
-"e": "Transfusion-associated graft-versus-host disease occurs when viable donor T lymphocytes in a cellular product survive in the recipient, engraft and attack the recipient's skin, gut, liver and bone marrow. It is almost always fatal.\n\nTwo risk factors combine in this child. Chemotherapy has suppressed his immune system, so he cannot eliminate the donor T cells, and the donor is a first-degree relative who shares an HLA haplotype, so his immune system may not recognize those cells as foreign at all. Gamma irradiation at 25 Gy damages donor lymphocyte DNA so they cannot divide, and it prevents more than 90% of fatal cases. Leukoreduction alone is not sufficient, because enough T cells remain to engraft.\n\nWhy the other choices are wrong:\n• An adult with iron deficiency anemia receiving a random unit: An immunocompetent adult receiving blood from an unrelated donor destroys the donor T cells normally, so the risk is negligible.\n• A pregnant woman receiving a unit before delivery: Pregnancy is not an indication for irradiation, since the mother's immune system remains competent.\n• A patient with sickle cell disease on chronic transfusion: Chronic transfusion in sickle cell disease raises the risk of alloimmunization and iron overload, but these patients are not immunosuppressed.\n• A man with hemophilia A receiving factor concentrate: Factor concentrates are plasma-derived and acellular, so they contain no viable donor lymphocytes to engraft.\n\nTakeaway: Irradiate cellular products for immunocompromised recipients and for donations from relatives to prevent TA-GVHD.",
+"e": "Transfusion-associated graft-versus-host disease happens when living T lymphocytes in a donor unit survive in the recipient, multiply, and attack the recipient's tissues. It is almost always fatal, with rash, diarrhea, liver injury and marrow failure.\n\nNormally the recipient's immune system recognizes donor T cells as foreign and destroys them. Two situations stop that from happening. One is an immunocompromised recipient, such as a child on chemotherapy, who cannot reject the donor cells. The other is a donor who is a close relative. Relatives may share an HLA haplotype, so the recipient's immune system does not see the donor cells as foreign, while the donor T cells still see the recipient's other haplotype as foreign and attack.\n\nA child on chemotherapy receiving blood from a sibling combines both risks. Irradiating the unit, which stops donor lymphocytes from dividing, prevents it.\n\nTakeaway: TA-GVHD risk is highest in immunocompromised recipients and with blood from relatives; irradiate the unit.",
 "w": [
 "",
-"An immunocompetent adult receiving blood from an unrelated donor destroys the donor T cells normally, so the risk is negligible.",
-"Pregnancy is not an indication for irradiation, since the mother's immune system remains competent.",
-"Chronic transfusion in sickle cell disease raises the risk of alloimmunization and iron overload, but these patients are not immunosuppressed.",
-"Factor concentrates are plasma-derived and acellular, so they contain no viable donor lymphocytes to engraft."
+"An immunocompetent adult receiving an unrelated unit will destroy donor lymphocytes.",
+"Pregnancy does not suppress immunity enough to allow TA-GVHD.",
+"Chronic transfusion raises the risk of alloantibodies and iron overload, but not TA-GVHD in an immunocompetent patient.",
+"Factor concentrate contains no living lymphocytes."
 ],
 "fig": [
+"figs/lib/transfusion-reactions.svg",
 "figs/crs/bg-processing"
+],
+"xp": {
+"ask": "The question asks which patient is most at risk of transfusion-associated graft-versus-host disease. It is testing what allows donor lymphocytes to survive and attack.",
+"core": "A unit of blood contains a few of the donor's white blood cells, including T cells. Usually the recipient's immune system spots them as foreign and kills them.\n\nTwo things can stop that. A recipient whose immune system is suppressed, such as a child on chemotherapy, cannot destroy them. And a donor who is a close relative may share tissue markers with the recipient, so the recipient does not recognize the donor cells as foreign. Those surviving donor T cells then multiply and attack the recipient's skin, gut, liver and bone marrow.\n\nThe child on chemotherapy receiving a sibling's blood has both risks. Irradiating the blood stops the donor T cells from dividing and prevents this.",
+"pick": [
+"",
+"Iron deficiency anemia is tempting because it is a common reason to transfuse. But this patient's immune system works normally, and the donor is unrelated.",
+"Pregnancy is tempting because it involves some immune tolerance. But it does not weaken immunity enough to let donor T cells take hold.",
+"Sickle cell disease is tempting because these patients get many transfusions. Their risk is antibodies and iron overload, not GVHD.",
+"Hemophilia is tempting because these patients receive blood products often. But factor concentrate contains no living cells."
 ]
+}
 },
 {
 "id": "ncp1128",
@@ -9773,17 +9985,28 @@ window.NBME_QUIZZES = [
 "Lactate accumulation binds calcium in the plasma"
 ],
 "a": 2,
-"e": "Blood products are anticoagulated with citrate, which prevents clotting by binding calcium, since calcium is factor IV and is needed for almost every step of the coagulation cascade. The liver normally metabolizes citrate within minutes, so a single unit causes no trouble.\n\nIn massive transfusion the citrate load arrives faster than the liver can clear it, especially if hepatic perfusion is poor from shock. The excess citrate chelates the patient's own ionized calcium. Falling ionized calcium destabilizes excitable membranes, producing perioral tingling and muscle cramps, and it prolongs the plateau phase of the cardiac action potential, which lengthens the QT interval. Treatment is intravenous calcium given separately from the blood, never added to the unit, where it would cause clotting.\n\nWhy the other choices are wrong:\n• Potassium leaking from stored red cells displaces calcium: Potassium does leak from stored cells and can cause hyperkalemia, but it does not bind or displace calcium, and hyperkalemia produces peaked T waves rather than a long QT.\n• Dilution of albumin lowers total calcium: Albumin dilution lowers total calcium while leaving the ionized fraction and the QT interval unchanged, so it does not explain these findings.\n• Hypothermia shifts calcium into the cells: Hypothermia is a genuine risk of massive transfusion and causes arrhythmias and coagulopathy, but it does not chelate calcium.\n• Lactate accumulation binds calcium in the plasma: Lactate accumulates in shock and causes acidosis, which if anything raises ionized calcium by displacing it from albumin.\n\nTakeaway: Citrate in massively transfused blood chelates ionized calcium, causing tetany and a prolonged QT.",
+"e": "Stored blood is kept from clotting with citrate, which binds ionized calcium. Normally the liver metabolizes citrate quickly, so a unit or two has no effect.\n\nIn a massive transfusion, like 12 units for a ruptured aneurysm, citrate arrives faster than the liver can clear it, especially when the patient is hypotensive, cold and the liver is poorly perfused. The excess citrate chelates the recipient's ionized calcium. Ionized calcium is the form that matters for heart and muscle function, so its fall causes a prolonged QT, low blood pressure, reduced cardiac contractility, tetany and paresthesias. Calcium is replaced during massive transfusion for this reason.\n\nTakeaway: Massive transfusion lowers ionized calcium because citrate in stored blood chelates it.",
 "w": [
-"Potassium does leak from stored cells and can cause hyperkalemia, but it does not bind or displace calcium, and hyperkalemia produces peaked T waves rather than a long QT.",
-"Albumin dilution lowers total calcium while leaving the ionized fraction and the QT interval unchanged, so it does not explain these findings.",
+"Stored blood does leak potassium, which can cause hyperkalemia, but potassium does not displace calcium.",
+"Lower albumin reduces total calcium, but ionized calcium, which is what fell, stays normal.",
 "",
-"Hypothermia is a genuine risk of massive transfusion and causes arrhythmias and coagulopathy, but it does not chelate calcium.",
-"Lactate accumulates in shock and causes acidosis, which if anything raises ionized calcium by displacing it from albumin."
+"Hypothermia is a real risk of massive transfusion, but it does not shift calcium into cells.",
+"Lactate does not bind enough calcium to cause hypocalcemia; citrate is the chelator."
 ],
 "fig": [
 "figs/crs/bg-components"
+],
+"xp": {
+"ask": "The stem describes a man who received 12 units of red cells and now has low ionized calcium and a long QT, and asks why. It is testing a complication of massive transfusion.",
+"core": "Blood bags contain citrate to stop the blood from clotting in storage. Citrate works by grabbing calcium, which clotting needs.\n\nWhen a patient gets one or two units, the liver breaks the citrate down quickly. When they get many units quickly, citrate builds up in their blood and starts grabbing their own calcium.\n\nFree calcium is what the heart and muscles need. When it falls, the QT interval lengthens, the heart pumps less forcefully and muscles twitch. That is why calcium is given during massive transfusions.",
+"pick": [
+"Potassium is tempting because stored blood does leak potassium, and high potassium affects the heart. But it does not lower calcium, and the ECG change would be peaked T waves, not a long QT.",
+"Albumin dilution is tempting because it lowers total calcium. But it leaves ionized calcium normal, and here ionized calcium fell.",
+"",
+"Hypothermia is tempting because cold blood is a known problem. It causes arrhythmias and bleeding but does not shift calcium into cells.",
+"Lactate is tempting because it rises in shock. It does not bind calcium enough to explain this."
 ]
+}
 },
 {
 "id": "ncp1129",
@@ -9797,17 +10020,28 @@ window.NBME_QUIZZES = [
 "7 to 9 g/dL"
 ],
 "a": 4,
-"e": "The TRICC trial compared a restrictive strategy, transfusing at a hemoglobin below 7.0 g/dL and targeting 7 to 9 g/dL, with a liberal strategy targeting around 10 g/dL. The restrictive approach reduced 30-day mortality and cardiac events.\n\nThe explanation is that transfusion is not risk-free: each unit carries the possibility of hemolytic and febrile reactions, TRALI, TACO, alloimmunization and infection, and stored red cells have reduced 2,3-BPG and deformability immediately after transfusion. For a hemodynamically stable patient, tolerating a moderate anemia is safer than correcting it to a normal number. Since one unit raises the hemoglobin by about 1 g/dL, this patient usually needs one unit to reach the target.\n\nWhy the other choices are wrong:\n• 10 to 12 g/dL: Ten to twelve is the liberal strategy, which performed worse than the restrictive approach in the TRICC trial.\n• 9 to 10 g/dL: Nine to ten overshoots the evidence-based target and leads to unnecessary units.\n• 12 to 14 g/dL: Twelve to fourteen is a normal hemoglobin and would require many unnecessary transfusions, each adding risk.\n• Above 11 g/dL in all patients: A universal threshold above 11 ignores the trial evidence entirely and maximizes exposure to transfusion risk.\n\nTakeaway: The restrictive standard is to transfuse below 7 g/dL and target 7 to 9 g/dL.",
+"e": "For most stable hospitalized patients, including ICU patients without active bleeding, a restrictive transfusion strategy is standard. Red cells are given when hemoglobin falls below 7 g/dL, and the goal is to bring it into the 7–9 g/dL range.\n\nLarge trials comparing restrictive with liberal thresholds (transfusing at 9–10 g/dL) found that the restrictive approach is at least as safe and avoids unnecessary transfusion risks: infection, TRALI, TACO, alloimmunization and iron overload. Healthy tissues tolerate a hemoglobin of 7 g/dL well because cardiac output and oxygen extraction increase to compensate.\n\nSome patients use a slightly higher threshold, such as 8 g/dL for those with coronary artery disease or undergoing cardiac or orthopedic surgery, but this patient fits the standard rule.\n\nTakeaway: Restrictive strategy: transfuse below 7 g/dL and aim for 7–9 g/dL.",
 "w": [
-"Ten to twelve is the liberal strategy, which performed worse than the restrictive approach in the TRICC trial.",
-"Nine to ten overshoots the evidence-based target and leads to unnecessary units.",
-"Twelve to fourteen is a normal hemoglobin and would require many unnecessary transfusions, each adding risk.",
-"A universal threshold above 11 ignores the trial evidence entirely and maximizes exposure to transfusion risk.",
+"A 10–12 g/dL target is the old liberal approach, which adds transfusion risk without benefit.",
+"9–10 g/dL was the liberal threshold in the trials; it is not the restrictive target.",
+"12–14 g/dL is a normal range and far above any transfusion target.",
+"No guideline aims for above 11 g/dL in all patients.",
 ""
 ],
 "fig": [
 "figs/crs/bg-components"
+],
+"xp": {
+"ask": "The question asks the hemoglobin target after transfusion in a stable ICU patient using the restrictive strategy. It is testing current transfusion thresholds.",
+"core": "Doctors used to transfuse blood until hemoglobin was back near 10 g/dL. Large studies showed that waiting until hemoglobin falls below 7 g/dL, and then aiming for 7 to 9, works just as well for most stable patients.\n\nThe body copes with moderate anemia by pumping more blood and pulling more oxygen from each red cell. Every unit of blood carries risks, from reactions to infections to fluid overload, so giving less is safer.\n\nThat is the restrictive strategy: transfuse below 7 and target 7 to 9 g/dL.",
+"pick": [
+"10–12 g/dL is tempting because it feels closer to normal. But aiming that high means more transfusions without better outcomes.",
+"9–10 g/dL is tempting because it is close to the right range. It was the liberal threshold that the restrictive strategy was tested against.",
+"12–14 g/dL is tempting because it is a normal hemoglobin. Transfusion is not meant to restore normal levels.",
+"Above 11 in everyone is tempting as a simple rule. No guideline recommends it, and it would mean many needless transfusions.",
+""
 ]
+}
 },
 {
 "id": "ncp1130",
@@ -9821,17 +10055,28 @@ window.NBME_QUIZZES = [
 "Donor lymphocytes attacking recipient tissue"
 ],
 "a": 1,
-"e": "Failure within minutes of reperfusion is hyperacute rejection, and the timing itself identifies the mechanism. Nothing can be newly synthesized that fast, so the effector must already have been present in the recipient's circulation.\n\nPreformed antibodies, typically anti-ABO or anti-HLA from prior transfusions, pregnancies or transplants, bind the donor vascular endothelium as soon as blood enters the graft. They activate complement, which triggers widespread thrombosis in the graft vessels, so the organ becomes mottled and infarcts on the operating table. This is a type II hypersensitivity reaction, and it is prevented by ABO matching and a pretransplant crossmatch that tests recipient serum against donor lymphocytes.\n\nWhy the other choices are wrong:\n• T lymphocyte-mediated attack on donor HLA: T cell-mediated rejection is acute rejection, which takes weeks to months because naive T cells must be activated and clonally expanded first.\n• Calcineurin inhibitor nephrotoxicity: Calcineurin inhibitor nephrotoxicity develops with ongoing drug exposure over days to weeks and does not cause immediate intraoperative graft loss.\n• Recurrence of the original glomerular disease: Recurrent glomerular disease affects the graft over months to years and cannot explain failure within minutes.\n• Donor lymphocytes attacking recipient tissue: Donor lymphocytes attacking the recipient is graft-versus-host disease, which damages skin, gut and liver rather than destroying the graft itself.\n\nTakeaway: Hyperacute rejection occurs within minutes from preformed recipient antibodies causing complement activation and graft vessel thrombosis.",
+"e": "A kidney that turns mottled and stops working within minutes of the clamps coming off is hyperacute rejection.\n\nIt is caused by antibodies the recipient already had before the transplant, most often against the donor's ABO antigens or HLA molecules, formed after earlier transfusions, pregnancies or transplants. As soon as donor blood vessels fill with the recipient's blood, these antibodies bind the graft endothelium. They activate complement immediately, the endothelium is damaged, platelets aggregate and thrombi plug the small vessels. The kidney becomes ischemic, mottled and cyanotic, and has to be removed.\n\nThis is why ABO matching and a pre-transplant crossmatch, which tests the recipient's serum against donor cells, are done. A positive crossmatch means the transplant should not go ahead.\n\nTakeaway: Hyperacute rejection within minutes = preformed recipient antibodies against the graft.",
 "w": [
-"T cell-mediated rejection is acute rejection, which takes weeks to months because naive T cells must be activated and clonally expanded first.",
+"T-cell attack on donor HLA causes acute cellular rejection over days to weeks.",
 "",
-"Calcineurin inhibitor nephrotoxicity develops with ongoing drug exposure over days to weeks and does not cause immediate intraoperative graft loss.",
-"Recurrent glomerular disease affects the graft over months to years and cannot explain failure within minutes.",
-"Donor lymphocytes attacking the recipient is graft-versus-host disease, which damages skin, gut and liver rather than destroying the graft itself."
+"Calcineurin inhibitor toxicity develops over days to months of drug use, not minutes after reperfusion.",
+"Recurrent glomerular disease takes months to years to appear in a transplant.",
+"Donor lymphocytes attacking the recipient is graft-versus-host disease, which affects the host's tissues, not the graft."
 ],
 "fig": [
 "figs/crs/bg-transplant"
+],
+"xp": {
+"ask": "The stem describes a transplanted kidney that becomes mottled and fails within minutes of reperfusion and asks for the cause. It is testing the types of transplant rejection by timing.",
+"core": "Transplant rejection is sorted by how fast it happens, and the timing tells you the mechanism.\n\nRejection within minutes means the immune attack was ready before surgery. The recipient already had antibodies against the donor tissue, for example from blood type mismatch or from earlier pregnancies or transfusions. As soon as the new kidney fills with the recipient's blood, those antibodies stick to its blood vessels and trigger complement and clotting. The small vessels clot off and the kidney dies.\n\nRejection over days to weeks is usually T cells. Rejection over months to years is chronic damage to the vessels. A crossmatch before surgery is done to catch preformed antibodies.",
+"pick": [
+"T-cell attack is tempting because it is the most common form of rejection. But it needs days to build up, not minutes.",
+"",
+"Drug toxicity is tempting because calcineurin inhibitors damage the kidney. But that takes days or longer, and the drug has barely been given.",
+"Recurrent disease is tempting because some kidney diseases return in the new kidney. That happens over months or years.",
+"Donor lymphocytes are tempting because they are part of the transplant. But they attack the recipient's body, not the transplanted kidney."
 ]
+}
 },
 {
 "id": "ncp1131",
@@ -9845,17 +10090,28 @@ window.NBME_QUIZZES = [
 "Peripheral neuropathy with foot drop"
 ],
 "a": 3,
-"e": "Binding cyclophilin identifies the drug as cyclosporine. Tacrolimus is the other calcineurin inhibitor, but it binds FKBP instead. Both drugs prevent calcineurin from dephosphorylating NFAT, so NFAT cannot enter the nucleus and IL-2 is not transcribed, which blocks T-helper cell proliferation without depressing the bone marrow.\n\nCyclosporine's characteristic toxicities are nephrotoxicity, which is dose-dependent and the main limit on its use, together with gingival hyperplasia and hirsutism. Hypertension and hyperuricemia with gout also occur. Tacrolimus shares the nephrotoxicity and neurotoxicity but causes more hyperglycemia and new-onset diabetes, and it does not cause gingival overgrowth.\n\nWhy the other choices are wrong:\n• Bone marrow suppression with megaloblastic change: Marrow suppression is the hallmark of antimetabolites such as azathioprine and mycophenolate, whereas calcineurin inhibitors spare the marrow.\n• Hemorrhagic cystitis: Hemorrhagic cystitis is caused by the acrolein metabolite of cyclophosphamide and is prevented with mesna.\n• Pulmonary fibrosis: Pulmonary fibrosis is associated with bleomycin, busulfan and amiodarone rather than with calcineurin inhibitors.\n• Peripheral neuropathy with foot drop: Peripheral neuropathy with foot drop suggests vincristine, which is a vinca alkaloid used in chemotherapy.\n\nTakeaway: Cyclosporine binds cyclophilin to block calcineurin and IL-2 transcription, and causes nephrotoxicity with gingival hyperplasia and hirsutism.",
+"e": "A drug that binds cyclophilin and blocks calcineurin is cyclosporine. (Tacrolimus also blocks calcineurin but binds FKBP-12 instead.)\n\nCalcineurin is a phosphatase that activates the transcription factor NFAT in T cells after antigen recognition. Activated NFAT enters the nucleus and switches on interleukin-2, the growth signal T cells need to multiply. Blocking calcineurin stops IL-2 production, so T cells cannot expand and the graft is protected.\n\nCyclosporine's characteristic toxicity is nephrotoxicity: it constricts the afferent arterioles, lowering GFR, and causes interstitial fibrosis with long use. Other typical effects are gingival hyperplasia, hirsutism, hypertension, hyperkalemia and tremor. Tacrolimus shares the nephrotoxicity but causes more neurotoxicity and diabetes, without the gum and hair changes.\n\nTakeaway: Cyclosporine (cyclophilin, calcineurin) → nephrotoxicity, gingival hyperplasia and hirsutism.",
 "w": [
-"Marrow suppression is the hallmark of antimetabolites such as azathioprine and mycophenolate, whereas calcineurin inhibitors spare the marrow.",
-"Hemorrhagic cystitis is caused by the acrolein metabolite of cyclophosphamide and is prevented with mesna.",
-"Pulmonary fibrosis is associated with bleomycin, busulfan and amiodarone rather than with calcineurin inhibitors.",
+"Megaloblastic marrow suppression is typical of methotrexate.",
+"Hemorrhagic cystitis is caused by cyclophosphamide.",
+"Pulmonary fibrosis is typical of bleomycin or busulfan.",
 "",
-"Peripheral neuropathy with foot drop suggests vincristine, which is a vinca alkaloid used in chemotherapy."
+"Peripheral neuropathy is caused by vincristine."
 ],
 "fig": [
 "figs/crs/bg-transplant"
+],
+"xp": {
+"ask": "The stem describes a transplant drug that binds cyclophilin and blocks calcineurin, and asks for its characteristic side effect. It is testing recognition of cyclosporine.",
+"core": "T cells need a signal to multiply after they recognize a foreign graft. That signal depends on an enzyme called calcineurin, which turns on the gene for interleukin-2, the T-cell growth factor.\n\nCyclosporine binds a protein called cyclophilin, and together they block calcineurin. Without IL-2, T cells cannot expand and the graft is protected.\n\nIts signature side effects are kidney damage, from tightening of the small arteries supplying the glomeruli, and overgrowth of the gums. It can also cause excess hair growth, high blood pressure and high potassium.",
+"pick": [
+"Megaloblastic marrow suppression is tempting because many immunosuppressants affect the marrow. It is the hallmark of methotrexate, which blocks folate metabolism.",
+"Hemorrhagic cystitis is tempting as a well-known drug toxicity. It comes from cyclophosphamide's metabolite, acrolein.",
+"Pulmonary fibrosis is tempting as another classic toxicity. It belongs to bleomycin and busulfan.",
+"",
+"Peripheral neuropathy is tempting as another drug side effect. It is the hallmark of vincristine."
 ]
+}
 },
 {
 "id": "ncp1132",
@@ -9869,17 +10125,28 @@ window.NBME_QUIZZES = [
 "Biliary atresia presenting in the first day"
 ],
 "a": 0,
-"e": "ABO hemolytic disease of the newborn differs from Rh disease in an important way. Type O individuals produce not only IgM anti-A and anti-B but also a significant IgG component, and IgG is the only immunoglobulin class transported across the placenta.\n\nThat maternal IgG anti-A coats the type A infant's red cells, giving a weakly positive direct Coombs test and mild hemolysis. Because fetal A and B antigens are not fully developed and are also expressed on many other tissues that absorb the antibody, the hemolysis is mild. Two features distinguish it from Rh disease: it can affect a first pregnancy, since the antibodies are naturally occurring rather than requiring sensitization, and it is usually mild enough to treat with phototherapy alone. Jaundice within the first 24 hours is never physiologic.\n\nWhy the other choices are wrong:\n• Maternal anti-A IgM crossing the placenta: IgM is a large pentamer that cannot cross the placenta, which is why ABO disease depends on the IgG fraction that type O mothers produce.\n• Physiologic jaundice of the newborn: Physiologic jaundice appears after 24 hours of life and has a negative direct Coombs test, since no antibody is coating the cells.\n• Glucose-6-phosphate dehydrogenase deficiency: G6PD deficiency can cause neonatal jaundice, but the direct Coombs test is negative because the hemolysis is oxidative rather than immune.\n• Biliary atresia presenting in the first day: Biliary atresia causes conjugated hyperbilirubinemia presenting after the first few weeks, with pale stools and dark urine.\n\nTakeaway: ABO hemolytic disease occurs when a type O mother's IgG anti-A or anti-B crosses the placenta, and it can affect a first pregnancy.",
+"e": "A type O mother naturally makes anti-A and anti-B antibodies. Unlike type A or B individuals, whose ABO antibodies are mostly IgM, type O people make a significant amount of IgG anti-A and anti-B. IgG is the only antibody class that crosses the placenta.\n\nHer IgG anti-A crosses to her type A baby and coats the baby's red cells, causing mild hemolysis. That explains jaundice within the first 24 hours and a weakly positive direct Coombs test (antibody on the baby's cells). It is usually mild because fetal red cells express A and B antigens weakly, and because A and B antigens on other fetal tissues soak up some antibody. ABO disease can occur in a first pregnancy, since the antibodies exist without prior exposure.\n\nTakeaway: Type O mother + type A or B baby → maternal IgG anti-A/B crosses the placenta → mild hemolytic disease, even in a first pregnancy.",
 "w": [
 "",
-"IgM is a large pentamer that cannot cross the placenta, which is why ABO disease depends on the IgG fraction that type O mothers produce.",
-"Physiologic jaundice appears after 24 hours of life and has a negative direct Coombs test, since no antibody is coating the cells.",
-"G6PD deficiency can cause neonatal jaundice, but the direct Coombs test is negative because the hemolysis is oxidative rather than immune.",
-"Biliary atresia causes conjugated hyperbilirubinemia presenting after the first few weeks, with pale stools and dark urine."
+"IgM cannot cross the placenta because it is too large.",
+"Physiologic jaundice appears after 24 hours and does not give a positive Coombs test.",
+"G6PD deficiency causes hemolysis without antibodies, so the Coombs test is negative.",
+"Biliary atresia causes conjugated jaundice after the first weeks, not hemolysis on day one."
 ],
 "fig": [
 "figs/crs/bg-abo-table"
+],
+"xp": {
+"ask": "The stem describes a type A baby of a type O mother with jaundice in the first day and a weakly positive Coombs test, and asks for the explanation. It is testing ABO hemolytic disease of the newborn.",
+"core": "Everyone makes antibodies against the ABO antigens they lack. Type O people lack both A and B, so they make anti-A and anti-B. In type O people, some of these antibodies are IgG.\n\nIgG is small enough to cross the placenta. So the mother's anti-A crosses to her type A baby, sticks to the baby's red cells and breaks some of them down. That causes jaundice on the first day and a positive Coombs test, which detects antibody on the baby's red cells.\n\nIt is usually mild because babies' red cells carry only weak A and B antigens. It can happen in a first pregnancy, since the mother already has these antibodies.",
+"pick": [
+"",
+"IgM is tempting because most ABO antibodies are IgM. But IgM is too big to cross the placenta, so it cannot reach the baby.",
+"Physiologic jaundice is tempting because it is so common. But it appears after the first day and the Coombs test is negative.",
+"G6PD deficiency is tempting as a cause of newborn hemolysis. But it is not antibody-driven, so the Coombs test would be negative.",
+"Biliary atresia is tempting as a cause of newborn jaundice. But it causes conjugated jaundice after a few weeks, not hemolysis on day one."
 ]
+}
 },
 {
 "id": "ncp1133",
@@ -9893,17 +10160,29 @@ window.NBME_QUIZZES = [
 "Fresh units less than 7 days old"
 ],
 "a": 2,
-"e": "Patients with selective IgA deficiency can form anti-IgA antibodies. When a product containing donor IgA is infused, those antibodies trigger an anaphylactic reaction within minutes, with urticaria, bronchospasm, angioedema and hypotension.\n\nThe trigger is a soluble plasma protein, so the solution is to remove the plasma. Saline washing rinses residual plasma, including IgA, from the cellular component, and the slide lists this indication explicitly alongside severe anaphylactic reactions. An alternative is to obtain components from IgA-deficient donors through a rare donor registry.\n\nWhy the other choices are wrong:\n• Irradiated red cells: Irradiation inactivates donor T lymphocytes to prevent graft-versus-host disease and has no effect on plasma IgA.\n• Leukoreduced red cells: Leukoreduction removes white cells to prevent febrile reactions, HLA alloimmunization and CMV transmission, but soluble IgA remains in the unit.\n• Volume-reduced red cells: Volume reduction limits the infused volume to prevent circulatory overload and does not reliably remove enough IgA.\n• Fresh units less than 7 days old: Unit age affects potassium load and 2,3-BPG content rather than IgA content, so fresher units would not prevent anaphylaxis.\n\nTakeaway: Wash cellular products to remove plasma IgA in IgA-deficient patients with anti-IgA antibodies.",
+"e": "People with selective IgA deficiency can make antibodies against IgA, because their immune system has never seen it as self. If they receive a blood product containing donor plasma, the donor IgA binds their anti-IgA and can trigger anaphylaxis within minutes: hypotension, wheeze and shock, without fever.\n\nThe danger lies in the plasma, not the red cells. Washing red cells with saline removes almost all the residual plasma proteins, including IgA, so the unit can be given safely. Blood from IgA-deficient donors is the alternative for plasma products.\n\nThe other modifications target different risks: irradiation stops donor lymphocytes from dividing (prevents TA-GVHD), leukoreduction removes white cells (prevents febrile reactions, CMV transmission and HLA sensitization).\n\nTakeaway: IgA deficiency with anti-IgA → give washed red cells to remove plasma IgA and prevent anaphylaxis.",
 "w": [
-"Irradiation inactivates donor T lymphocytes to prevent graft-versus-host disease and has no effect on plasma IgA.",
-"Leukoreduction removes white cells to prevent febrile reactions, HLA alloimmunization and CMV transmission, but soluble IgA remains in the unit.",
+"Irradiation inactivates donor lymphocytes to prevent TA-GVHD; it does not remove IgA.",
+"Leukoreduction removes white cells but leaves plasma proteins, including IgA, in the unit.",
 "",
-"Volume reduction limits the infused volume to prevent circulatory overload and does not reliably remove enough IgA.",
-"Unit age affects potassium load and 2,3-BPG content rather than IgA content, so fresher units would not prevent anaphylaxis."
+"Volume reduction removes some plasma but not enough to prevent anaphylaxis to IgA.",
+"Fresh units still contain plasma IgA."
 ],
 "fig": [
+"figs/lib/transfusion-reactions.svg",
 "figs/crs/bg-processing"
+],
+"xp": {
+"ask": "The stem describes a patient with IgA deficiency and anti-IgA antibodies who needs red cells, and asks how to modify the unit. It is testing which blood product modification prevents which reaction.",
+"core": "People who make no IgA at all may see IgA as foreign and form antibodies against it. Donor blood contains a little plasma, and that plasma contains IgA. If it meets the patient's anti-IgA, it can trigger anaphylaxis.\n\nThe fix is to remove the plasma. Washing the red cells with saline rinses away nearly all of it, IgA included.\n\nThe other modifications solve different problems. Irradiation stops donor white cells from multiplying, preventing graft-versus-host disease. Leukoreduction filters out white cells to prevent fevers and infections. Neither removes IgA.",
+"pick": [
+"Irradiation is tempting as the most familiar blood modification. But it targets donor lymphocytes and leaves IgA in the plasma.",
+"Leukoreduction is tempting because it removes part of the unit. But it filters white cells, not plasma proteins.",
+"",
+"Volume reduction is tempting because it removes some plasma. But it leaves enough IgA to cause a reaction.",
+"Fresh blood is tempting if you think older blood is riskier. Fresh units still contain plasma IgA."
 ]
+}
 },
 {
 "id": "ncp1134",
@@ -9917,18 +10196,30 @@ window.NBME_QUIZZES = [
 "Intrapleural pressure stays at −5 and alveolar pressure falls to −5"
 ],
 "a": 0,
-"e": "Normally intrapleural pressure is about −5 cmH2O because the lungs recoil inward while the chest wall springs outward. Transpulmonary pressure (Ptp = Palv − Ppl) = 0 − (−5) = +5 cmH2O is the distending pressure that keeps the lungs open. A penetrating wound lets atmospheric air into the pleural space, so Ppl rises to 0. Ptp = 0 − 0 = 0, nothing holds the lung open, and its elastic recoil (two thirds from surface tension, one third from elastic fibers) collapses it. The chest wall on that side springs slightly outward.\n\nWhy the other choices are wrong:\n• Intrapleural pressure falls to −10 and transpulmonary pressure rises to +10: This would hold the lung more open; it is the pattern of a deep inspiration, not a pneumothorax. The open wound lets air in, so intrapleural pressure equalizes with atmosphere instead of falling.\n• Alveolar pressure rises to +5 and transpulmonary pressure rises to +5: Alveolar pressure stays near atmospheric during quiet breathing, and a rising transpulmonary pressure would expand the lung. A student who confuses Palv with Ppl may choose this.\n• Intrapleural pressure stays at −5 and alveolar pressure falls to −5: If intrapleural pressure stayed −5, the lung would remain coupled to the chest wall. Alveolar pressure of −5 with Ppl −5 also gives a Ptp of 0, but the mechanism is wrong: the wound changes pleural, not alveolar, pressure.\n• Alveolar and intrapleural pressures both fall to −7.5: Equal fall in both would describe nothing physiologic here, and a negative intrapleural pressure would keep the lung inflated rather than letting it collapse.\n\nTakeaway: Pneumothorax: Ppl rises to atmospheric, Ptp falls to 0, the lung recoils and collapses.",
+"e": "The lungs are elastic and always trying to recoil inward, like a stretched balloon. The chest wall tends to spring outward. The thin fluid-filled pleural space between them is pulled from both sides, so its pressure is below atmospheric, about −5 cmH₂O at the end of a quiet expiration.\n\nWhat keeps the lung open is the transpulmonary pressure: alveolar pressure minus pleural pressure. At rest, with no airflow, alveolar pressure is 0, so transpulmonary pressure is 0 − (−5) = +5 cmH₂O. That positive distending pressure balances the lung's elastic recoil.\n\nA stab wound opens the right pleural space to the atmosphere. Air rushes in until pleural pressure on that side equals atmospheric pressure: 0. Alveolar pressure is still 0, so transpulmonary pressure becomes 0 − 0 = 0. Nothing is left to hold the lung open against its recoil, so it collapses toward the hilum, and breath sounds disappear on that side. The chest wall, freed from the lung's inward pull, springs slightly outward.\n\nTakeaway: Pneumothorax raises pleural pressure to 0, transpulmonary pressure falls to 0, and the lung recoils shut.",
 "w": [
 "",
-"Equal fall in both would describe nothing physiologic here, and a negative intrapleural pressure would keep the lung inflated rather than letting it collapse.",
-"Alveolar pressure stays near atmospheric during quiet breathing, and a rising transpulmonary pressure would expand the lung. A student who confuses Palv with Ppl may choose this.",
-"This would hold the lung more open; it is the pattern of a deep inspiration, not a pneumothorax. The open wound lets air in, so intrapleural pressure equalizes with atmosphere instead of falling.",
-"If intrapleural pressure stayed −5, the lung would remain coupled to the chest wall. Alveolar pressure of −5 with Ppl −5 also gives a Ptp of 0, but the mechanism is wrong: the wound changes pleural, not alveolar, pressure."
+"A more negative pleural pressure would hold the lung open, not collapse it.",
+"A rise in transpulmonary pressure would expand the lung, the opposite of collapse.",
+"Pleural pressure of −10 occurs during deep inspiration and keeps the lung inflated.",
+"If pleural pressure stayed at −5 the lung would remain inflated; air in the pleural space raises it to 0."
 ],
 "fig": [
+"figs/lib/pleural-pressures.svg",
 "figs/crs/rph-pressures",
 "figs/crs/rph-cycle"
+],
+"xp": {
+"ask": "The stem describes a stab wound to the chest with absent breath sounds, and asks which pressure changes collapse the lung. It is testing pleural and transpulmonary pressure.",
+"core": "The lung is like a stretched balloon that always wants to shrink. The chest wall is springy and wants to pull outward. The thin space between them, the pleural space, is caught in the middle, so its pressure is slightly below the air outside: about −5.\n\nThat suction is what keeps the lung inflated. The pressure across the lung wall, inside minus outside, is 0 minus −5, or +5. That positive pressure holds the lung open.\n\nWhen a knife opens the pleural space, air rushes in and the pressure there rises to 0, the same as the air outside. Now the pressure across the lung wall is 0 minus 0, which is zero. Nothing holds the lung open, so it springs shut.",
+"pick": [
+"",
+"Both pressures falling to −7.5 is tempting if you think of a big breath. But air entering the pleural space makes its pressure rise, not fall.",
+"A positive alveolar pressure is tempting if you imagine air being pushed into the lung. But a rise in transpulmonary pressure would inflate the lung, not collapse it.",
+"A more negative pleural pressure is tempting because pressures swing during breathing. But a pressure of −10 is a deep inspiration and keeps the lung wide open.",
+"Unchanged pleural pressure is tempting if you forget that air enters the pleural space. Once it is open to the atmosphere, its pressure can no longer stay negative."
 ]
+}
 },
 {
 "id": "ncp1135",
@@ -9942,18 +10233,30 @@ window.NBME_QUIZZES = [
 "FEV1/FVC 0.52, decreased TLC and low compliance"
 ],
 "a": 1,
-"e": "A smoker with a barrel chest and prolonged expiration has emphysema (centriacinar, from smoking). Destruction of alveolar walls removes elastic fibers, so compliance rises and recoil falls: the lungs fill easily but empty poorly. Lost radial traction lets small airways collapse during forced expiration, so FEV1 falls much more than FVC and the FEV1/FVC ratio drops below 0.70. Trapped air raises RV, FRC and TLC, giving the barrel chest.\n\nWhy the other choices are wrong:\n• FEV1/FVC 0.88, decreased TLC and low compliance: This is the restrictive pattern of pulmonary fibrosis, where stiff lungs and strong radial traction keep the ratio normal or high while all volumes fall.\n• FEV1/FVC 0.80, normal TLC and normal compliance: Normal values would not explain his barrel chest and prolonged expiration; a 50-pack-year smoker with these signs has obstruction.\n• FEV1/FVC 0.52, decreased TLC and low compliance: The low ratio is correct for obstruction, but emphysema raises TLC from air trapping and raises compliance from lost elastic tissue. Mixing the obstructive ratio with restrictive volumes is a common error.\n• FEV1/FVC 0.88, increased TLC and high compliance: High TLC and compliance fit emphysema, but the ratio would be low, not high, because airways collapse during forced expiration.\n\nTakeaway: Emphysema = obstructive: FEV1/FVC < 0.70, ↑TLC, ↑compliance.",
+"e": "A heavy smoker with a barrel chest, progressive dyspnea and prolonged expiration has emphysema. Smoke-driven inflammation releases elastase from neutrophils and macrophages, which destroys the alveolar walls and their elastic fibers.\n\nLosing elastic tissue has two effects. First, the lung's recoil falls, so compliance (change in volume per change in pressure) rises: the lung is floppy and easy to inflate. Second, the small airways lose the radial traction from surrounding tissue that normally holds them open. During forced expiration they collapse early, trapping air.\n\nThat gives the PFT pattern. Air trapping makes the lungs over-inflated, so TLC (and RV) rise. Airflow during forced expiration is slow, so FEV₁ falls much more than FVC and the FEV₁/FVC ratio drops below 0.70, here 0.52.\n\nRestrictive disease, like fibrosis, is the mirror image: a stiff lung with low compliance, low TLC and a normal or high FEV₁/FVC.\n\nTakeaway: Emphysema = low FEV₁/FVC, high TLC and high compliance.",
 "w": [
-"High TLC and compliance fit emphysema, but the ratio would be low, not high, because airways collapse during forced expiration.",
+"An FEV₁/FVC of 0.88 is not obstructive and does not fit a smoker with prolonged expiration.",
 "",
-"Normal values would not explain his barrel chest and prolonged expiration; a 50-pack-year smoker with these signs has obstruction.",
-"This is the restrictive pattern of pulmonary fibrosis, where stiff lungs and strong radial traction keep the ratio normal or high while all volumes fall.",
-"The low ratio is correct for obstruction, but emphysema raises TLC from air trapping and raises compliance from lost elastic tissue. Mixing the obstructive ratio with restrictive volumes is a common error."
+"These values are normal and would not explain progressive dyspnea and a barrel chest.",
+"A normal-to-high ratio with low TLC and compliance is the restrictive pattern of fibrosis.",
+"A low ratio with low TLC would be a mixed picture; emphysema raises TLC and compliance."
 ],
 "fig": [
+"figs/lib/lung-volumes-loops.svg",
 "figs/crs/rph-emphysema",
 "figs/crs/rph-compliance"
+],
+"xp": {
+"ask": "The stem describes a long-time smoker with a barrel chest and prolonged expiration and asks which PFT pattern to expect. It is testing the lung mechanics of emphysema.",
+"core": "In emphysema, smoking destroys the walls between alveoli and the elastic fibers in them. Without that elastic tissue, the lung is floppy: easy to fill, but weak at springing back. That is high compliance.\n\nThe elastic tissue also holds small airways open from the outside, like guy-ropes. Without it, those airways collapse when the person breathes out hard, and air gets stuck behind them. The lungs stay overfilled, so total lung capacity rises and the chest becomes barrel-shaped.\n\nAir comes out slowly, so the first second of a forced breath (FEV₁) is small compared with the total breath (FVC). The ratio falls well below 0.70.",
+"pick": [
+"A high ratio with high TLC is tempting because it gets the big lungs right. But a ratio of 0.88 means air comes out quickly, which rules out obstruction.",
+"",
+"Normal values are tempting if you think early disease may look normal. But this patient has a barrel chest and progressive symptoms, so his tests will be clearly abnormal.",
+"This is the restrictive pattern. It is tempting because fibrosis also causes dyspnea, but it shrinks and stiffens the lungs, the opposite of emphysema.",
+"This gets the low ratio right but the lung size and stiffness wrong. Emphysema makes the lungs larger and floppier, not smaller and stiffer."
 ]
+}
 },
 {
 "id": "ncp1136",
@@ -9967,17 +10270,28 @@ window.NBME_QUIZZES = [
 "Excess elastic fibers increasing tissue recoil"
 ],
 "a": 2,
-"e": "At 29 weeks, type II pneumocytes have not made enough surfactant (DPPC). Without it, surface tension at the air-liquid interface stays high. By the law of Laplace, P = 2T/r, so small alveoli with high T have a very high collapsing pressure and empty into larger ones, causing widespread atelectasis (the ground-glass x-ray). Lung compliance falls sharply, so the infant works hard to breathe (grunting, retractions). Treatment is exogenous surfactant and CPAP; antenatal steroids before delivery help prevent it.\n\nWhy the other choices are wrong:\n• Low surface tension lowering compliance of large alveoli: Low surface tension would make the lungs easier, not harder, to inflate. The problem in IRDS is too little surfactant, which leaves surface tension high.\n• Excess elastic fibers increasing tissue recoil: Elastic tissue provides only about one third of recoil and isn't increased in prematurity; the dominant problem is surface tension.\n• Increased alveolar radius lowering collapsing pressure: By Laplace's law a larger radius lowers collapsing pressure and stabilizes alveoli; it wouldn't cause collapse.\n• Thickened respiratory membrane slowing CO2 diffusion: CO2 diffuses about 20 times faster than O2, and the primary defect is alveolar collapse, not membrane thickness.\n\nTakeaway: IRDS: no surfactant → high T → high 2T/r in small alveoli → atelectasis and low compliance.",
+"e": "A baby born at 29 weeks with grunting, nasal flaring, retractions and a ground-glass chest x-ray has neonatal respiratory distress syndrome. Type II pneumocytes do not make enough surfactant until about 34–35 weeks.\n\nAlveoli are lined by a thin layer of fluid, and the surface tension of that fluid pulls the alveolus inward. By the law of Laplace, the pressure needed to keep an alveolus open is P = 2T/r: higher surface tension (T) or a smaller radius (r) means a greater tendency to collapse.\n\nSurfactant lowers surface tension, especially as alveoli get smaller, so small alveoli stay open and are not emptied into larger ones. Without it, surface tension is high, and the smallest alveoli collapse at the end of each breath (atelectasis). The lungs become stiff (low compliance), each breath takes great effort, and collapsed alveoli cause hypoxemia. The grunting is the baby closing the glottis to keep end-expiratory pressure up.\n\nTakeaway: Without surfactant, high surface tension collapses small alveoli (P = 2T/r) and lowers compliance.",
 "w": [
-"Low surface tension would make the lungs easier, not harder, to inflate. The problem in IRDS is too little surfactant, which leaves surface tension high.",
-"By Laplace's law a larger radius lowers collapsing pressure and stabilizes alveoli; it wouldn't cause collapse.",
+"Surface tension is high, not low, without surfactant, and low surface tension would raise compliance.",
+"Alveoli get smaller, not larger; a smaller radius raises collapsing pressure.",
 "",
-"CO2 diffuses about 20 times faster than O2, and the primary defect is alveolar collapse, not membrane thickness.",
-"Elastic tissue provides only about one third of recoil and isn't increased in prematurity; the dominant problem is surface tension."
+"The membrane is not thickened, and CO₂ diffuses easily; the problem is alveolar collapse.",
+"Premature lungs have fewer elastic fibers, not more; the stiffness comes from surface tension."
 ],
 "fig": [
 "figs/crs/rph-surfactant"
+],
+"xp": {
+"ask": "The stem describes a 29-week premature infant with respiratory distress and a ground-glass x-ray and asks which physical change explains it. It is testing surfactant and surface tension.",
+"core": "The inside of each alveolus is coated with a thin film of water. Water molecules pull on each other, and in a curved bubble that pull squeezes the alveolus inward. The smaller the alveolus, the stronger the squeeze.\n\nSurfactant is a detergent made by type II cells. It breaks up that pull, especially when alveoli are small, so they do not collapse at the end of each breath. The lungs do not make enough surfactant until about 34 weeks.\n\nThis baby, born at 29 weeks, does not have enough. The small alveoli collapse each time he breathes out and are hard to reopen. His lungs are stiff, breathing takes huge effort, and he cannot get enough oxygen.",
+"pick": [
+"Low surface tension is tempting because surface tension is the key word. But without surfactant, surface tension is high, not low.",
+"A larger radius is tempting because the law of Laplace involves radius. But without surfactant the alveoli shrink and collapse; a larger radius would protect them.",
+"",
+"A thickened membrane is tempting because some diseases slow diffusion this way. But the problem here is collapsed alveoli, and CO₂ diffuses very easily anyway.",
+"Extra elastic fibers are tempting as an explanation for stiff lungs. But premature lungs have fewer, not more, and the stiffness comes from surface tension."
 ]
+}
 },
 {
 "id": "ncp1137",
@@ -9991,17 +10305,28 @@ window.NBME_QUIZZES = [
 "About 100 mmHg"
 ],
 "a": 3,
-"e": "Dalton's law: each gas contributes its fraction of the total pressure. Air is warmed and fully humidified in the conducting airways, and water vapor at 37°C always exerts 47 mmHg. So PIO2 = (PB − 47) × FiO2 = (380 − 47) × 0.21 = 333 × 0.21 ≈ 70 mmHg. At altitude the fixed 47 mmHg takes a bigger share of a smaller total, so PO2 falls even further than barometric pressure alone suggests, and alveolar PO2 will be lower still.\n\nWhy the other choices are wrong:\n• About 80 mmHg: 80 mmHg is 380 × 0.21 without subtracting water vapor. Water vapor pressure stays 47 mmHg at body temperature regardless of altitude, so it must be subtracted first.\n• About 150 mmHg: 150 mmHg is the sea-level value, (760 − 47) × 0.21, and ignores the lower barometric pressure.\n• About 60 mmHg: 60 mmHg roughly subtracts water vapor twice; the formula subtracts 47 mmHg only once before multiplying by 0.21.\n• About 100 mmHg: 100 mmHg is about normal alveolar PO2 at sea level, not tracheal PO2 at this altitude.\n\nTakeaway: PIO2 = (PB − 47) × 0.21; water vapor is fixed at 47 mmHg.",
+"e": "Dalton's law says each gas in a mixture contributes a partial pressure equal to its fraction times the total pressure. Air is 21% oxygen at any altitude; what changes on a mountain is the total pressure.\n\nBut air entering the trachea is warmed to body temperature and fully saturated with water vapor. At 37 °C water vapor exerts 47 mmHg regardless of altitude, and it takes up part of the total pressure, diluting the other gases. So the oxygen fraction applies only to the dry part:\n\nPO₂ = (PB − PH₂O) × FiO₂ = (380 − 47) × 0.21 = 333 × 0.21 ≈ 70 mmHg.\n\nAt sea level the same calculation gives (760 − 47) × 0.21 ≈ 150 mmHg, so at this altitude the climber inhales about half the oxygen pressure he would at sea level.\n\nTakeaway: Inspired tracheal PO₂ = (PB − 47) × 0.21.",
 "w": [
-"80 mmHg is 380 × 0.21 without subtracting water vapor. Water vapor pressure stays 47 mmHg at body temperature regardless of altitude, so it must be subtracted first.",
-"150 mmHg is the sea-level value, (760 − 47) × 0.21, and ignores the lower barometric pressure.",
-"60 mmHg roughly subtracts water vapor twice; the formula subtracts 47 mmHg only once before multiplying by 0.21.",
+"80 mmHg is 380 × 0.21, forgetting to subtract water vapor pressure.",
+"150 mmHg is the tracheal PO₂ at sea level, not at 380 mmHg.",
+"60 mmHg would need a larger subtraction than water vapor alone.",
 "",
-"100 mmHg is about normal alveolar PO2 at sea level, not tracheal PO2 at this altitude."
+"100 mmHg is the normal sea-level alveolar PO₂, not the tracheal value at altitude."
 ],
 "fig": [
 "figs/crs/rph-dalton"
+],
+"xp": {
+"ask": "The question asks for the PO₂ of humidified tracheal air at a barometric pressure of 380 mmHg. It is a calculation using Dalton's law and water vapor pressure.",
+"core": "Air is always about 21% oxygen. Its partial pressure is 21% of the total air pressure. At altitude the total pressure is lower, so oxygen's pressure falls too.\n\nBut inside the airway, air is warmed and becomes full of water vapor. Water vapor at body temperature always takes up 47 mmHg, at any altitude. That leaves less room for the other gases.\n\nSo subtract the water first, then take 21%: 380 minus 47 is 333, and 21% of 333 is about 70 mmHg.",
+"pick": [
+"80 mmHg is tempting because it is 21% of 380. That skips the water vapor step; once the air is humidified, the dry gas pressure is only 333.",
+"150 mmHg is tempting because it is the famous tracheal PO₂. But that is at sea level, with a total pressure of 760.",
+"60 mmHg is tempting if you subtract too much. Only water vapor, 47 mmHg, is subtracted before taking 21%.",
+"",
+"100 mmHg is tempting because it is the normal alveolar PO₂. But that is at sea level and after CO₂ is added in the alveoli."
 ]
+}
 },
 {
 "id": "ncp1138",
@@ -10015,18 +10340,29 @@ window.NBME_QUIZZES = [
 "M3 receptor coupled to Gq, IP3 and Ca²⁺"
 ],
 "a": 4,
-"e": "Parasympathetic fibers in the vagus release acetylcholine onto M3 receptors on bronchial smooth muscle and glands. M3 couples to Gq → phospholipase C → IP3 and DAG → Ca²⁺ release → contraction and mucus secretion. Ipratropium (short-acting) and tiotropium (long-acting) are inhaled M3 antagonists that block this pathway, used alongside albuterol in acute asthma and as maintenance in COPD.\n\nWhy the other choices are wrong:\n• β2 receptor coupled to Gs and cAMP: β2 activation relaxes airway muscle through cAMP; blocking it would worsen bronchospasm. Albuterol stimulates this receptor rather than blocking it.\n• M2 receptor coupled to Gi lowering cAMP: M2 receptors are mainly cardiac and presynaptic; bronchial smooth muscle contraction is mediated by M3.\n• H1 receptor coupled to Gq, IP3 and Ca²⁺: H1 is the histamine receptor; it shares the Gq pathway, but the drug described blocks the acetylcholine receptor.\n• Leukotriene receptor coupled to Gq: That is the target of montelukast, which blocks leukotriene D4 rather than acetylcholine.\n\nTakeaway: Ipratropium/tiotropium block M3 (Gq → IP3/Ca²⁺) bronchoconstriction.",
+"e": "The vagus nerve releases acetylcholine onto airway smooth muscle. Acetylcholine acts on M3 muscarinic receptors, which are coupled to Gq. Gq activates phospholipase C, which splits PIP₂ into IP₃ and DAG; IP₃ releases Ca²⁺ from the sarcoplasmic reticulum, and calcium–calmodulin activates myosin light-chain kinase. The muscle contracts and the airway narrows. M3 receptors also increase mucus secretion.\n\nAn inhaled drug that blocks this receptor is an antimuscarinic such as ipratropium (short-acting) or tiotropium (long-acting). By blocking M3, it removes the vagal constrictor tone and relaxes the airway. In acute asthma, ipratropium is added to a β₂ agonist.\n\nM2 receptors sit on the vagal nerve endings and inhibit further acetylcholine release; they are not the main contraction receptor.\n\nTakeaway: Vagal bronchoconstriction = ACh on M3 (Gq → IP₃ → Ca²⁺); ipratropium blocks it.",
 "w": [
-"β2 activation relaxes airway muscle through cAMP; blocking it would worsen bronchospasm. Albuterol stimulates this receptor rather than blocking it.",
-"That is the target of montelukast, which blocks leukotriene D4 rather than acetylcholine.",
-"H1 is the histamine receptor; it shares the Gq pathway, but the drug described blocks the acetylcholine receptor.",
-"M2 receptors are mainly cardiac and presynaptic; bronchial smooth muscle contraction is mediated by M3.",
+"β₂ receptors relax airways through Gs and cAMP; blocking them would worsen asthma.",
+"Leukotriene receptors also cause bronchoconstriction, but they respond to leukotrienes, not vagal acetylcholine.",
+"H1 receptors use Gq too, but they respond to histamine from mast cells, not vagal acetylcholine.",
+"M2 receptors on nerve terminals reduce acetylcholine release; they are not the main contractile receptor.",
 ""
 ],
 "fig": [
 "figs/crs/rph-innervation",
 "figs/crs/rph-mediators"
+],
+"xp": {
+"ask": "The stem describes an inhaled drug for asthma that blocks the receptor through which vagal acetylcholine constricts the airways, and asks which receptor and pathway it blocks. It is testing airway smooth muscle signaling.",
+"core": "The vagus nerve tightens the airways by releasing acetylcholine. Acetylcholine binds a muscarinic receptor called M3 on the smooth muscle.\n\nM3 works through a G protein called Gq. Gq starts a chain that releases calcium inside the muscle cell, and calcium makes the muscle contract. The airway narrows and more mucus is made.\n\nDrugs like ipratropium block M3. Acetylcholine can no longer squeeze the airway, so it relaxes. That is why it is added to albuterol in an asthma attack.",
+"pick": [
+"β₂ is tempting because it is the main airway receptor in asthma treatment. But β₂ relaxes the airway, and drugs stimulate it, not block it.",
+"Leukotriene receptors are tempting because they cause bronchoconstriction and are blocked by montelukast. But they respond to leukotrienes, not the vagus nerve.",
+"H1 is tempting because it uses the same Gq pathway. But it responds to histamine, not acetylcholine from the vagus.",
+"M2 is tempting because it is also a muscarinic receptor in the lung. But it sits on the nerve endings and limits acetylcholine release; M3 on the muscle causes the contraction.",
+""
 ]
+}
 },
 {
 "id": "ncp1139",
@@ -10040,17 +10376,28 @@ window.NBME_QUIZZES = [
 "5.2 L/min"
 ],
 "a": 0,
-"e": "Alveolar ventilation = (VT − VD) × RR. The tubing acts as extra conducting airway, so total dead space = 150 + 100 = 250 mL. VA = (500 − 250) × 12 = 3,000 mL/min = 3.0 L/min, down from 4.2 L/min. With less fresh air reaching the alveoli, PaCO2 would rise unless tidal volume is increased.\n\nWhy the other choices are wrong:\n• 4.2 L/min: 4.2 L/min is his original alveolar ventilation, (500 − 150) × 12, before the tubing was added.\n• 6.0 L/min: 6.0 L/min is minute ventilation, 500 × 12, which ignores all dead space.\n• 1.8 L/min: 1.8 L/min subtracts the tubing twice, (500 − 350) × 12, double-counting the added dead space.\n• 5.2 L/min: 5.2 L/min adds the tubing instead of subtracting it, a sign error that makes ventilation rise.\n\nTakeaway: Added tubing is dead space: VA = (VT − total VD) × RR.",
+"e": "Not all inspired air reaches the alveoli. The first part of each breath fills the conducting airways, the anatomical dead space, where no gas exchange occurs. Only what is left over ventilates alveoli:\n\nAlveolar ventilation = (tidal volume − dead space) × respiratory rate.\n\nBefore: (500 − 150) × 12 = 350 × 12 = 4,200 mL/min = 4.2 L/min.\n\nThe ventilator tubing between the Y-piece and his mouth adds 100 mL of dead space, because air in it moves in and out without reaching the alveoli. Total dead space is now 250 mL:\n\n(500 − 250) × 12 = 250 × 12 = 3,000 mL/min = 3.0 L/min.\n\nHis minute ventilation is unchanged at 6.0 L/min, but alveolar ventilation falls by about a quarter, so his PaCO₂ would rise unless the ventilator settings are adjusted.\n\nTakeaway: Alveolar ventilation = (VT − VD) × RR; added dead space lowers it even when minute ventilation is unchanged.",
 "w": [
 "",
-"4.2 L/min is his original alveolar ventilation, (500 − 150) × 12, before the tubing was added.",
-"6.0 L/min is minute ventilation, 500 × 12, which ignores all dead space.",
-"1.8 L/min subtracts the tubing twice, (500 − 350) × 12, double-counting the added dead space.",
-"5.2 L/min adds the tubing instead of subtracting it, a sign error that makes ventilation rise."
+"4.2 L/min is his alveolar ventilation before the tubing dead space was added.",
+"6.0 L/min is minute ventilation (500 × 12), which ignores dead space.",
+"1.8 L/min would require a dead space of 350 mL.",
+"5.2 L/min comes from subtracting only the 100 mL of tubing and forgetting the anatomical dead space."
 ],
 "fig": [
 "figs/crs/rph-zones"
+],
+"xp": {
+"ask": "The stem gives tidal volume, dead space and rate, adds 100 mL of tubing dead space, and asks for the new alveolar ventilation. It is a calculation testing the concept of dead space.",
+"core": "With each breath, the first air in only fills the pipes: the nose, trachea and bronchi. It never reaches the alveoli, so it does not take part in gas exchange. That wasted volume is the dead space.\n\nTo find how much fresh air reaches the alveoli each minute, subtract the dead space from each breath and multiply by the breathing rate.\n\nVentilator tubing that air moves back and forth in acts as extra dead space. So his dead space is now 150 + 100 = 250 mL. Each breath gives 500 − 250 = 250 mL to the alveoli, and 250 × 12 = 3.0 L per minute.",
+"pick": [
+"",
+"4.2 L/min is tempting because it is the correct answer before the change. The question asks for the value after the tubing adds dead space.",
+"6.0 L/min is tempting because it is the total air moved per minute. But dead space air never reaches the alveoli.",
+"1.8 L/min is tempting if you subtract too much. Total dead space is 250 mL, which leaves 250 mL per breath, not 150.",
+"5.2 L/min is tempting if you subtract only the 100 mL of tubing. The body's own 150 mL of dead space still counts."
 ]
+}
 },
 {
 "id": "ncp1140",
@@ -10064,18 +10411,29 @@ window.NBME_QUIZZES = [
 "X fibrosis, Y normal, Z emphysema"
 ],
 "a": 1,
-"e": "Compliance = ΔV/ΔPtp. X: 500/2.5 = 200 mL/cmH2O, the normal isolated-lung value. Y: 500/5 = 100 mL/cmH2O, low compliance, stiff lungs as in fibrosis (excess collagen), giving a restrictive pattern. Z: 500/1.25 = 400 mL/cmH2O, high compliance from destroyed elastic tissue as in emphysema, giving easy inflation but poor recoil and an obstructive pattern.\n\nWhy the other choices are wrong:\n• X normal, Y emphysema, Z fibrosis: This reverses the two diseases. Emphysema needs less pressure per volume (high compliance), while fibrosis needs more (low compliance).\n• X fibrosis, Y normal, Z emphysema: Lung X has a compliance of 200 mL/cmH2O, the normal value, so it can't be fibrotic.\n• X emphysema, Y fibrosis, Z normal: Lung Z, at 400 mL/cmH2O, is far above normal and fits emphysema, not a normal lung.\n• X normal, Y IRDS, Z normal: Lung Z's compliance is double normal, which can't be normal tissue; IRDS lowers compliance like fibrosis.\n\nTakeaway: Compliance = ΔV/ΔP: normal 200, fibrosis low, emphysema high.",
+"e": "Compliance is the change in lung volume per change in transpulmonary pressure: C = ΔV/ΔP. A compliant lung takes in a lot of volume for a small pressure change; a stiff lung needs a large pressure change.\n\nCalculate each lung for 500 mL:\nLung X: 500 / 2.5 = 200 mL/cmH₂O, which is normal lung compliance.\nLung Y: 500 / 5 = 100 mL/cmH₂O, half normal: a stiff lung.\nLung Z: 500 / 1.25 = 400 mL/cmH₂O, double normal: a floppy lung.\n\nPulmonary fibrosis lays down collagen in the interstitium, stiffening the lung and lowering compliance, so Y is fibrosis. Emphysema destroys elastic fibers, so the lung inflates easily with little recoil and compliance rises: Z is emphysema.\n\nTakeaway: Compliance = ΔV/ΔP; fibrosis lowers it, emphysema raises it.",
 "w": [
-"Lung Z's compliance is double normal, which can't be normal tissue; IRDS lowers compliance like fibrosis.",
+"Z has double normal compliance, which cannot be a normal lung, and IRDS fits a stiff lung only.",
 "",
-"This reverses the two diseases. Emphysema needs less pressure per volume (high compliance), while fibrosis needs more (low compliance).",
-"Lung Z, at 400 mL/cmH2O, is far above normal and fits emphysema, not a normal lung.",
-"Lung X has a compliance of 200 mL/cmH2O, the normal value, so it can't be fibrotic."
+"This reverses the diseases: emphysema raises compliance and fibrosis lowers it.",
+"X has normal compliance (200 mL/cmH₂O), not the high compliance of emphysema.",
+"X needs 2.5 cmH₂O for 500 mL, which is normal, not stiff like fibrosis."
 ],
 "fig": [
 "figs/crs/rph-compliance",
 "figs/crs/rph-pv"
+],
+"xp": {
+"ask": "The stem gives how much pressure each of three lungs needs to take in 500 mL and asks which disease goes with which lung. It is testing lung compliance.",
+"core": "Compliance measures how easily a lung stretches: how much volume you get for each unit of pressure. Divide volume by pressure.\n\nLung X takes 500 mL for 2.5, so 200 mL per cmH₂O. That is normal. Lung Y needs twice the pressure for the same volume, so it is stiff, with half normal compliance. Lung Z needs half the pressure, so it is floppy, with double compliance.\n\nFibrosis fills the lung with scar tissue, making it stiff: that is Y. Emphysema destroys the elastic fibers, so the lung stretches too easily and does not spring back: that is Z.",
+"pick": [
+"Calling Z normal is tempting if you think easy inflation is healthy. But Z stretches twice as easily as normal, which is abnormal.",
+"",
+"This is the classic swap. Remember that fibrosis means scar, which is stiff, and emphysema means lost elastic fibers, which makes the lung floppy.",
+"Calling X emphysema is tempting if you mix up the numbers. X's 200 mL/cmH₂O is normal compliance.",
+"Calling X fibrosis is tempting if you think 2.5 cmH₂O is a lot of pressure. It is the normal amount; Y needs double that."
 ]
+}
 },
 {
 "id": "ncp1141",
@@ -10089,17 +10447,28 @@ window.NBME_QUIZZES = [
 "Dissolved O2 is 2.8 mL/dL, about nine times the dissolved CO2"
 ],
 "a": 2,
-"e": "Henry's law: dissolved gas = partial pressure × solubility. CO2: 40 × 0.07 = 2.8 mL/dL. O2: 100 × 0.003 = 0.3 mL/dL. Even at a lower partial pressure, about nine times more CO2 than O2 is dissolved, because CO2 is roughly 20 times more soluble. This is also why CO2 diffuses so easily that a small 6-mmHg gradient (46 → 40) is enough to clear it, while O2 needs a 64-mmHg gradient.\n\nWhy the other choices are wrong:\n• Dissolved CO2 is 0.12 mL/dL, less than the dissolved O2: 0.12 mL/dL applies the O2 solubility of 0.003 to CO2. CO2 is far more soluble, which is why its dissolved amount is much higher.\n• Dissolved O2 is 2.8 mL/dL, about nine times the dissolved CO2: This swaps the gases. Dissolved O2 at PO2 100 is only 0.3 mL/dL, too little to meet tissue needs, which is why hemoglobin is required.\n• Both gases dissolve equally because their pressures are similar: Henry's law depends on solubility as well as partial pressure, and the two gases differ more than 20-fold in solubility.\n• Dissolved CO2 is 28 mL/dL, about ninety times the dissolved O2: 28 mL/dL is a decimal error; 40 × 0.07 equals 2.8, not 28.\n\nTakeaway: Dissolved gas = P × solubility; CO2 is ~20× more soluble than O2.",
+"e": "Henry's law says the amount of gas dissolved in a liquid equals its partial pressure times its solubility.\n\nDissolved CO₂ = 40 mmHg × 0.07 mL/100 mL/mmHg = 2.8 mL/100 mL (2.8 mL/dL).\nDissolved O₂ = 100 mmHg × 0.003 mL/100 mL/mmHg = 0.3 mL/dL.\n\nSo even though O₂ has the higher partial pressure, about nine times more CO₂ than O₂ is dissolved (2.8 ÷ 0.3 ≈ 9), because CO₂ is about 20–24 times more soluble.\n\nThis is why dissolved oxygen is too small to meet the body's needs, so hemoglobin is essential, and why CO₂ diffuses across the alveolar membrane so easily even though its pressure gradient is small.\n\nTakeaway: Dissolved gas = partial pressure × solubility; CO₂'s high solubility makes it far more dissolved than O₂.",
 "w": [
-"Henry's law depends on solubility as well as partial pressure, and the two gases differ more than 20-fold in solubility.",
-"28 mL/dL is a decimal error; 40 × 0.07 equals 2.8, not 28.",
+"Partial pressures differ (40 versus 100), and solubilities differ about 20-fold, so amounts are not equal.",
+"28 mL/dL comes from a decimal error, multiplying 40 by 0.7.",
 "",
-"0.12 mL/dL applies the O2 solubility of 0.003 to CO2. CO2 is far more soluble, which is why its dissolved amount is much higher.",
-"This swaps the gases. Dissolved O2 at PO2 100 is only 0.3 mL/dL, too little to meet tissue needs, which is why hemoglobin is required."
+"0.12 mL/dL comes from using O₂'s solubility for CO₂ (40 × 0.003).",
+"This swaps the two gases: O₂ is the one with low solubility."
 ],
 "fig": [
 "figs/crs/rph-henry"
+],
+"xp": {
+"ask": "The stem gives arterial PCO₂ and PO₂ with their solubilities and asks how much of each is dissolved. It is a Henry's law calculation.",
+"core": "How much gas dissolves in a liquid depends on two things: how hard it is pushed in (its partial pressure) and how willing it is to dissolve (its solubility). Multiply them.\n\nCO₂: 40 × 0.07 = 2.8 mL per 100 mL of blood. O₂: 100 × 0.003 = 0.3 mL per 100 mL.\n\nSo even though oxygen's pressure is higher, about nine times more CO₂ is dissolved, because CO₂ is far more soluble. That tiny amount of dissolved oxygen is why we need hemoglobin to carry most of it.",
+"pick": [
+"Equal amounts is tempting if you look only at pressures. But solubility matters, and CO₂ is much more soluble.",
+"28 mL/dL is tempting if a decimal slips. 40 × 0.07 is 2.8, not 28.",
+"",
+"0.12 mL/dL is tempting if you use the wrong solubility for CO₂. Each gas has its own.",
+"This swaps the gases. Oxygen is the poorly soluble one, so less of it dissolves."
 ]
+}
 },
 {
 "id": "ncp1142",
@@ -10113,18 +10482,29 @@ window.NBME_QUIZZES = [
 "Plethysmography measures residual volume instead of FRC"
 ],
 "a": 1,
-"e": "With FEV1/FVC of 48% this smoker has severe obstruction (COPD/emphysema). Helium dilution measures only gas in airways that communicate with the mouth; air trapped behind collapsed small airways and bullae never mixes with helium, so FRC is underestimated. Body plethysmography uses Boyle's law at the end of a quiet expiration and measures all thoracic gas, including trapped air. The 1.5-L difference estimates trapped gas.\n\nWhy the other choices are wrong:\n• Helium dilution overestimates FRC in emphysema: Helium dilution underestimates, not overestimates, FRC in emphysema because it misses non-communicating gas.\n• Plethysmography measures residual volume instead of FRC: The shutter closes at the end of a quiet expiration, so plethysmography measures FRC, not RV.\n• Helium was absorbed into the pulmonary circulation: Helium is inert and insoluble, so absorption isn't the reason for the difference.\n• The difference reflects normal test variation: A 1.5-L gap far exceeds normal variation and shows substantial air trapping.\n\nTakeaway: In COPD, plethysmography FRC exceeds helium FRC by the volume of trapped gas.",
+"e": "FRC cannot be measured by simple spirometry because it includes the residual volume, which is never exhaled. Two methods are used, and they measure slightly different things.\n\nHelium dilution: the patient breathes from a spirometer containing a known concentration of helium until it equilibrates with the gas in his lungs. Helium only reaches spaces that communicate with the airways. Body plethysmography: the patient sits in a sealed box and pants against a closed shutter. Boyle's law (P₁V₁ = P₂V₂) is used to calculate the volume of all gas compressed in the chest, whether or not it connects with the airways.\n\nIn a healthy lung the two agree. In emphysema, with an FEV₁/FVC of 48%, airways collapse and trap gas in bullae and poorly ventilated areas that helium cannot reach during the test. Plethysmography still counts that trapped gas. So plethysmography gives a larger FRC (4.6 L) than helium (3.1 L); the 1.5 L difference is trapped gas.\n\nTakeaway: Plethysmography measures all thoracic gas; helium dilution misses trapped gas, so in COPD plethysmography reads higher.",
 "w": [
-"A 1.5-L gap far exceeds normal variation and shows substantial air trapping.",
-"Correct: In COPD, plethysmography FRC exceeds helium FRC by the volume of trapped gas.",
-"Helium is inert and insoluble, so absorption isn't the reason for the difference.",
-"Helium dilution underestimates, not overestimates, FRC in emphysema because it misses non-communicating gas.",
-"The shutter closes at the end of a quiet expiration, so plethysmography measures FRC, not RV."
+"A 1.5 L difference is far too large for test variation, especially with obstruction.",
+"",
+"Helium is chosen because it is barely absorbed into the blood.",
+"Helium dilution underestimates, not overestimates, FRC when gas is trapped.",
+"Plethysmography measures FRC (thoracic gas volume at end of expiration), not RV."
 ],
 "fig": [
 "figs/crs/rph2-helium",
 "figs/crs/rph2-pleth"
+],
+"xp": {
+"ask": "The stem gives two FRC values in a smoker with obstruction, one from helium dilution and a larger one from plethysmography, and asks why they differ. It is testing how each method measures lung volume.",
+"core": "Helium dilution works by letting helium mix with the air in the lungs. You only measure the air the helium can reach, which means air connected to open airways.\n\nBody plethysmography works differently. The patient sits in a sealed box and pants against a closed valve. The changes in pressure let you calculate all the gas inside the chest, whether it is connected to the airways or not.\n\nIn emphysema, some air is trapped behind collapsed airways or in large air sacs. Helium never reaches it, so helium dilution gives a smaller number. Plethysmography counts everything, so it reads higher. The difference is the trapped gas.",
+"pick": [
+"Test variation is tempting because no test is perfect. But 1.5 L is a big gap, and it follows a known pattern in obstruction.",
+"",
+"Helium absorption is tempting as a reason for a low helium reading. But helium is used precisely because it barely dissolves in blood.",
+"This gets the direction backward. Helium reads lower, not higher, because it cannot reach trapped gas.",
+"This confuses which volume each test measures. Plethysmography gives the thoracic gas volume at FRC."
 ]
+}
 },
 {
 "id": "ncp1143",
@@ -10138,17 +10518,28 @@ window.NBME_QUIZZES = [
 "150 mL"
 ],
 "a": 3,
-"e": "Bohr equation: VD = VT × (PaCO2 − PECO2)/PaCO2 = 450 × (36 − 18)/36 = 450 × 0.5 = 225 mL. Normal physiological dead space is about 150 mL and equals anatomical dead space. The extra 75 mL is alveolar dead space from alveoli ventilated but not perfused, as in pulmonary embolism, which fits her sudden pleuritic pain.\n\nWhy the other choices are wrong:\n• 150 mL: 150 mL is a normal anatomical dead space; her expired PCO2 is far too low for that.\n• 180 mL: 180 mL uses the expired PCO2 as the dead space fraction numerator by mistake.\n• 90 mL: 90 mL divides by twice the arterial PCO2, halving the true fraction.\n• 405 mL: 405 mL multiplies tidal volume by 0.9, an arithmetic error in the fraction.\n\nTakeaway: VD = VT × (PaCO2 − PECO2)/PaCO2; a high VD with acute dyspnea suggests PE.",
+"e": "Physiological dead space is all the inspired air that does not take part in gas exchange: the anatomical dead space of the conducting airways plus any alveoli that are ventilated but not perfused. Sudden pleuritic chest pain and dyspnea suggest a pulmonary embolism, which creates exactly that: alveoli whose blood supply is blocked.\n\nThe Bohr equation measures it. Only gas from perfused alveoli carries CO₂, so expired CO₂ is diluted by gas from dead space. The more dilution, the larger the dead space:\n\nVD = VT × (PaCO₂ − PECO₂) / PaCO₂\nVD = 450 × (36 − 18) / 36 = 450 × 0.5 = 225 mL.\n\nHalf of each breath is dead space, much more than the normal anatomical dead space of about 150 mL (about 30% of tidal volume). The extra is alveolar dead space from the embolus.\n\nTakeaway: Bohr equation: VD = VT × (PaCO₂ − PECO₂)/PaCO₂; a PE increases dead space.",
 "w": [
-"180 mL uses the expired PCO2 as the dead space fraction numerator by mistake.",
-"90 mL divides by twice the arterial PCO2, halving the true fraction.",
-"405 mL multiplies tidal volume by 0.9, an arithmetic error in the fraction.",
-"Correct: VD = VT × (PaCO2 − PECO2)/PaCO2; a high VD with acute dyspnea suggests PE.",
-"150 mL is a normal anatomical dead space; her expired PCO2 is far too low for that."
+"180 mL would require a ratio of 0.4, not the 0.5 given by these numbers.",
+"90 mL would mean a dead space fraction of 0.2, below even normal.",
+"405 mL would mean almost all of each breath was dead space.",
+"",
+"150 mL is a typical normal anatomical dead space, not the value calculated here."
 ],
 "fig": [
 "figs/crs/rph2-deadspace"
+],
+"xp": {
+"ask": "The stem gives tidal volume, arterial PCO₂ and mixed expired PCO₂ in a woman with likely pulmonary embolism, and asks for the physiological dead space. It is a Bohr equation calculation.",
+"core": "Air that reaches alveoli with good blood flow picks up CO₂. Air in dead space, the airways or alveoli without blood flow, comes back out with no CO₂. When you breathe out, the two mix, so the dead space air dilutes the CO₂.\n\nThe Bohr equation uses that dilution. Compare the CO₂ in arterial blood, which matches well-perfused alveoli, with the CO₂ in the breath you exhale. If exhaled CO₂ is half the arterial value, half of each breath was dead space.\n\nHere, 36 versus 18 means half: 450 × 0.5 = 225 mL. A blood clot in the lungs blocks blood flow to some alveoli, adding to the dead space.",
+"pick": [
+"180 mL is tempting if the arithmetic slips. Work it through: (36 − 18)/36 is 0.5, and half of 450 is 225.",
+"90 mL is tempting if you divide by the wrong value. The ratio uses arterial PCO₂ as the denominator.",
+"405 mL is tempting if you use 18/36 differently. It would mean nine-tenths of each breath is wasted.",
+"",
+"150 mL is tempting because it is the textbook normal dead space. But this question asks you to calculate hers, which is larger because of the clot."
 ]
+}
 },
 {
 "id": "ncp1144",
@@ -10162,17 +10553,28 @@ window.NBME_QUIZZES = [
 "About 120 mmHg"
 ],
 "a": 4,
-"e": "PACO2 = (VCO2 × K)/VA. With VCO2 constant, PaCO2 is inversely proportional to alveolar ventilation. Cutting VA to one-third triples PaCO2: 40 × 3 = 120 mmHg, causing severe respiratory acidosis.\n\nWhy the other choices are wrong:\n• About 13 mmHg: 13 mmHg is what happens if ventilation triples, not falls to a third.\n• About 80 mmHg: 80 mmHg corresponds to halving ventilation, not cutting it to one-third.\n• About 60 mmHg: 60 mmHg assumes PaCO2 rises by only half its value.\n• Unchanged at 40 mmHg: PaCO2 can't stay normal when ventilation falls and CO2 production doesn't.\n\nTakeaway: PaCO2 is inversely proportional to alveolar ventilation.",
+"e": "Arterial PCO₂ is set by the balance between CO₂ production and its removal by alveolar ventilation:\n\nPaCO₂ ∝ VCO₂ / VA.\n\nCO₂ production (VCO₂) is unchanged. If alveolar ventilation (VA) falls to one-third, PaCO₂ rises threefold:\n40 mmHg × 3 = 120 mmHg.\n\nThe relationship is inverse: halving ventilation doubles PaCO₂, and cutting it to a third triples it. Sedatives depress the medullary respiratory center, producing this kind of hypoventilation, with respiratory acidosis and, if severe, CO₂ narcosis.\n\nTakeaway: PaCO₂ is inversely proportional to alveolar ventilation; one-third the ventilation means three times the PaCO₂.",
 "w": [
-"13 mmHg is what happens if ventilation triples, not falls to a third.",
-"PaCO2 can't stay normal when ventilation falls and CO2 production doesn't.",
-"60 mmHg assumes PaCO2 rises by only half its value.",
-"80 mmHg corresponds to halving ventilation, not cutting it to one-third.",
-"Correct: PaCO2 is inversely proportional to alveolar ventilation."
+"13 mmHg comes from dividing instead of multiplying; less ventilation raises PaCO₂.",
+"PaCO₂ cannot stay at 40 mmHg if ventilation falls and CO₂ production is unchanged.",
+"60 mmHg is a 50% rise, which would follow only a one-third fall in ventilation.",
+"80 mmHg is double, which would follow halving ventilation, not cutting it to a third.",
+""
 ],
 "fig": [
 "figs/crs/rph2-deadspace"
+],
+"xp": {
+"ask": "The stem describes a sedative overdose that cuts alveolar ventilation to one-third with unchanged CO₂ production, and asks for the new PaCO₂. It is testing the inverse relationship between ventilation and PaCO₂.",
+"core": "The body makes CO₂ at a steady rate, and breathing removes it. The CO₂ level in the blood depends on the balance between the two.\n\nIf he breathes less, CO₂ builds up. The relationship is simple: if alveolar ventilation falls to half, PaCO₂ doubles. If it falls to a third, PaCO₂ triples.\n\nSo 40 × 3 = 120 mmHg. Sedatives suppress the breathing center in the brainstem, which is why overdoses cause this.",
+"pick": [
+"13 mmHg is tempting if you divide 40 by 3. But less breathing raises CO₂, so you multiply.",
+"Unchanged is tempting if you think CO₂ production alone sets the level. Removal matters just as much.",
+"60 mmHg is tempting as a modest rise. That would fit a smaller drop in ventilation.",
+"80 mmHg is tempting because doubling is the familiar example. But one-third ventilation means three times the CO₂.",
+""
 ]
+}
 },
 {
 "id": "ncp1145",
@@ -10186,18 +10588,29 @@ window.NBME_QUIZZES = [
 "Loss of surfactant at low lung volumes"
 ],
 "a": 0,
-"e": "Forced expiration makes pleural pressure strongly positive. Pressure inside the airway falls along its length; at the equal pressure point it equals pleural pressure, and downstream the airway is compressed. More effort raises both driving and compressing pressures equally, so flow depends only on lung volume and recoil. Only the first ~20% (peak flow) and all of inspiration are effort dependent.\n\nWhy the other choices are wrong:\n• Expiratory muscle fatigue after the peak: Fatigue would make later curves differ between efforts, not overlap exactly.\n• Rising airway resistance from mucus: Mucus would affect all phases and doesn't explain effort independence in a healthy person.\n• Negative pleural pressure opening the airways: Negative pleural pressure occurs in inspiration and opens airways; forced expiration makes it positive.\n• Loss of surfactant at low lung volumes: Surfactant isn't consumed during a breath and doesn't cause flow limitation.\n\nTakeaway: After peak flow, expiration is effort independent because of dynamic compression.",
+"e": "During a forced expiration, flow early in the breath, near TLC, depends on effort: blowing harder raises peak flow. But after the first part of the breath, the curves overlap no matter how hard the person blows. That effort-independent flow is caused by dynamic airway compression.\n\nWhen someone blows out hard, the expiratory muscles raise pleural pressure well above atmospheric, and it squeezes both the alveoli and the airways. Inside the airways, pressure falls from the alveoli toward the mouth because of resistance. At some point, the equal pressure point, airway pressure equals pleural pressure. Beyond it, toward the mouth, pleural pressure exceeds airway pressure and compresses the airway.\n\nBlowing harder raises pleural pressure, which raises alveolar driving pressure but compresses the airway equally, so flow does not increase. Flow is then set by the lung's elastic recoil and airway resistance upstream of the compression point. In emphysema, loss of recoil moves the equal pressure point toward the alveoli and airways collapse early, trapping air.\n\nTakeaway: Dynamic airway compression makes forced expiratory flow effort-independent after the early part of the breath.",
 "w": [
-"Correct: After peak flow, expiration is effort independent because of dynamic compression.",
-"Fatigue would make later curves differ between efforts, not overlap exactly.",
-"Negative pleural pressure occurs in inspiration and opens airways; forced expiration makes it positive.",
-"Mucus would affect all phases and doesn't explain effort independence in a healthy person.",
-"Surfactant isn't consumed during a breath and doesn't cause flow limitation."
+"",
+"Muscle fatigue would vary from breath to breath and would not produce identical overlapping curves.",
+"Pleural pressure is positive, not negative, during forced expiration; it compresses rather than opens airways.",
+"There is no mucus in a healthy volunteer, and mucus would not explain the effort-independent overlap.",
+"Surfactant is not lost at low volumes in normal lungs; the overlap is a pressure effect."
 ],
 "fig": [
 "figs/crs/rph2-effort",
 "figs/crs/rph2-fvloop"
+],
+"xp": {
+"ask": "The stem describes forced expirations with increasing effort: peak flow rises, but the curves overlap after the first part of the breath. It asks why. It is testing effort-independent flow and dynamic airway compression.",
+"core": "When you blow out as hard as you can, your chest muscles squeeze the whole lung, including the airways. Pressure in the airways drops along their length toward the mouth.\n\nSomewhere along the airway, the squeezing pressure outside becomes greater than the pressure inside, and the airway narrows. The harder you blow, the more it narrows. So extra effort pushes air harder but also pinches the airway more, and the two cancel out.\n\nThat is why, after the very beginning of the breath, flow is the same no matter how hard you try. In COPD this pinching happens early and traps air.",
+"pick": [
+"",
+"Muscle fatigue is tempting because the breaths are repeated forceful efforts. But fatigue would make curves differ, not overlap exactly.",
+"Negative pleural pressure is tempting because it does open airways during inspiration. In forced expiration pleural pressure is positive and squeezes them.",
+"Mucus is tempting as a cause of resistance. But this is a healthy volunteer, and mucus would not explain why effort stops mattering.",
+"Surfactant loss is tempting because low lung volumes are involved. In normal lungs surfactant works fine; the overlap comes from airway compression."
 ]
+}
 },
 {
 "id": "ncp1146",
@@ -10211,18 +10624,30 @@ window.NBME_QUIZZES = [
 "Moderate persistent asthma"
 ],
 "a": 2,
-"e": "FEV1/FVC = 1.9/2.3 = 83%, normal or high; TLC is reduced. This is a restrictive defect. Stiff fibrotic lungs shrink all volumes, while strong recoil and radial traction keep airways open and flow high for the volume, giving a tall, narrow loop shifted to low volumes.\n\nWhy the other choices are wrong:\n• Chronic obstructive pulmonary disease: COPD lowers the ratio below 70% and raises TLC through air trapping.\n• Moderate persistent asthma: Asthma is obstructive with a low ratio and a scooped expiratory limb.\n• Centriacinar emphysema: Emphysema raises TLC, FRC and RV and lowers the ratio.\n• Normal lung function: A TLC of 62% of predicted is clearly reduced.\n\nTakeaway: Normal or high FEV1/FVC with low TLC and a narrow loop = restriction (fibrosis).",
+"e": "Work through the numbers. FEV₁/FVC = 1.9 / 2.3 ≈ 0.83, which is normal or high, so there is no obstruction. TLC is 62% of predicted, well under 80%, so the lungs are small: a restrictive pattern.\n\nThe flow-volume loop fits. A restrictive lung starts and ends at low volumes, so the loop is shifted to the right on the volume axis. It is narrow because vital capacity is small. It is tall relative to its width because the stiff, fibrotic lung recoils strongly and pulls the airways open (radial traction), so flow at any given lung volume is high.\n\nIdiopathic pulmonary fibrosis is the classic restrictive lung disease: collagen in the interstitium makes the lung stiff, low in compliance and small. Emphysema, COPD and asthma all lower the FEV₁/FVC and shift the loop toward high volumes with a scooped expiratory limb.\n\nTakeaway: Normal or high FEV₁/FVC + low TLC + narrow loop at low volumes = restrictive disease such as pulmonary fibrosis.",
 "w": [
-"COPD lowers the ratio below 70% and raises TLC through air trapping.",
-"Emphysema raises TLC, FRC and RV and lowers the ratio.",
-"Correct: Normal or high FEV1/FVC with low TLC and a narrow loop = restriction (fibrosis).",
-"A TLC of 62% of predicted is clearly reduced.",
-"Asthma is obstructive with a low ratio and a scooped expiratory limb."
+"COPD lowers FEV₁/FVC below 0.70 and raises TLC; both are the opposite here.",
+"Emphysema is obstructive with a high TLC and a scooped loop at high volumes.",
+"",
+"A TLC of 62% of predicted is clearly abnormal.",
+"Asthma is obstructive, lowering FEV₁/FVC, and does not reduce TLC."
 ],
 "fig": [
+"figs/lib/lung-volumes-loops.svg",
 "figs/crs/rph2-loops",
 "figs/crs/rph2-matrix"
+],
+"xp": {
+"ask": "The stem gives FEV₁, FVC, TLC and a narrow flow-volume loop at low volumes, and asks which condition fits. It is testing how PFTs separate obstructive from restrictive disease.",
+"core": "Start with the ratio: 1.9 divided by 2.3 is about 0.83, which is normal. So air is not having trouble getting out; there is no obstruction.\n\nNext, lung size. TLC is only 62% of what it should be, so the lungs are small. Small lungs with a normal ratio means restriction.\n\nThe flow-volume loop matches: small and shifted toward low volumes, but tall, because stiff scarred lungs spring back hard and push air out quickly. Pulmonary fibrosis is the textbook restrictive lung disease.",
+"pick": [
+"COPD is tempting because it is the most common chronic lung disease. But it lowers the FEV₁/FVC ratio and enlarges the lungs.",
+"Emphysema is tempting because it is a structural lung disease. But it makes the lungs larger and causes obstruction.",
+"",
+"Normal is tempting because the FEV₁/FVC ratio is normal. But the lungs are much too small.",
+"Asthma is tempting as a common cause of abnormal PFTs. But it is obstructive and does not shrink the lungs."
 ]
+}
 },
 {
 "id": "ncp1147",
@@ -10236,17 +10661,29 @@ window.NBME_QUIZZES = [
 "6.8 L"
 ],
 "a": 3,
-"e": "FRC = ERV + RV = 1.0 + 1.3 = 2.3 L. TLC = IC + FRC = 3.5 + 2.3 = 5.8 L. Check: VC = IC + ERV = 4.5 L, and VC + RV = 5.8 L.\n\nWhy the other choices are wrong:\n• 4.8 L: 4.8 L adds IC and RV but leaves out ERV, which is part of FRC.\n• 4.5 L: 4.5 L is IC plus ERV, the vital capacity, without RV.\n• 2.3 L: 2.3 L is the FRC, ERV plus RV, not the whole lung.\n• 6.8 L: 6.8 L counts ERV twice by adding VC and FRC.\n\nTakeaway: TLC = IC + FRC = VC + RV.",
+"e": "Lung capacities are sums of the basic volumes. Start from the top of a full breath and work down.\n\nInspiratory capacity (IC) is the most you can breathe in from the resting end-expiratory position: tidal volume plus inspiratory reserve volume. It spans from FRC up to TLC.\n\nFunctional residual capacity (FRC) is what is left in the lungs at the end of a normal breath out: expiratory reserve volume plus residual volume.\n\nSo total lung capacity is IC + FRC = IC + ERV + RV:\nTLC = 3.5 + 1.0 + 1.3 = 5.8 L.\n\nTakeaway: TLC = IC + ERV + RV (IC + FRC).",
 "w": [
-"2.3 L is the FRC, ERV plus RV, not the whole lung.",
-"4.5 L is IC plus ERV, the vital capacity, without RV.",
-"4.8 L adds IC and RV but leaves out ERV, which is part of FRC.",
-"Correct: TLC = IC + FRC = VC + RV.",
-"6.8 L counts ERV twice by adding VC and FRC."
+"2.3 L is ERV + RV, which is FRC, not TLC.",
+"4.5 L is IC + ERV, which is vital capacity; it omits residual volume.",
+"4.8 L is IC + RV; it omits expiratory reserve volume.",
+"",
+"6.8 L adds an extra liter, possibly counting ERV twice."
 ],
 "fig": [
+"figs/lib/lung-volumes-loops.svg",
 "figs/crs/rph2-spirogram"
+],
+"xp": {
+"ask": "The question gives IC, ERV and RV and asks for total lung capacity. It is testing how lung volumes add up to capacities.",
+"core": "Picture a full breath in as far as you can, then out as far as you can. The total air in the lungs at the top is the total lung capacity.\n\nBreak it into pieces. From the resting level, the most you can breathe in is the inspiratory capacity. Below the resting level, the extra you can push out is the expiratory reserve volume. And even after that, some air always stays in, the residual volume.\n\nAdd the three pieces: 3.5 + 1.0 + 1.3 = 5.8 L.",
+"pick": [
+"2.3 L is tempting because it is a real capacity, the FRC. But it is only the air left after a normal breath out, not the whole lung.",
+"4.5 L is tempting because it is the vital capacity. But TLC also includes the residual volume that can never be breathed out.",
+"4.8 L is tempting if you skip one piece. Remember the expiratory reserve volume sits between the resting level and the residual volume.",
+"",
+"6.8 L is tempting if you add one piece twice. Use each volume once: IC, ERV and RV."
 ]
+}
 }
 ]
 }

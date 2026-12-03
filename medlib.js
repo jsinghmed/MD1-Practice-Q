@@ -713,5 +713,186 @@ window.MEDLIB = [
 "ncp1108",
 "ncp1109"
 ]
+},
+{
+"id": "coagulation-labs",
+"subj": "Physiology",
+"sec": "Hemostasis",
+"topic": "Coagulation cascade, lab tests and bleeding disorders",
+"tags": [
+"coagulation cascade",
+"intrinsic pathway",
+"extrinsic pathway",
+"PT",
+"aPTT",
+"bleeding time",
+"hemophilia",
+"von Willebrand disease",
+"vitamin K",
+"DIC",
+"factor XIII",
+"protein C",
+"antithrombin",
+"heparin",
+"warfarin",
+"aspirin",
+"alteplase",
+"plasmin",
+"clot retraction",
+"calcium"
+],
+"body": "Hemostasis has two parts: the platelet plug and the clotting factor cascade. Platelet problems cause surface bleeding (petechiae, nosebleeds, gums, heavy periods) and a long bleeding time. Factor problems cause deep bleeding into joints and muscles.\n\nThe extrinsic pathway starts when tissue factor (thromboplastin) binds factor VII; TF–VIIa activates X directly and can clot blood in about 15 seconds. The PT measures it. The intrinsic pathway starts on collagen or glass: XII → XI → IX, with VIIIa as cofactor; the aPTT measures it. Both feed the common pathway: Xa with Va makes thrombin, thrombin makes fibrin, and XIIIa cross-links it. Only XII → XIIa and XIIa → XIa proceed without calcium.\n\nVitamin K lets the liver γ-carboxylate II, VII, IX, X and proteins C and S. Brakes: antithrombin (inactivates thrombin and Xa; boosted by heparin), activated protein C with protein S (degrades Va and VIIIa; activated by thrombin–thrombomodulin), and TFPI. Fibrinolysis: t-PA (alteplase) converts plasminogen to plasmin, which digests fibrin into D-dimers. Platelets also contract the clot (retraction).\n\nPatterns: hemophilia A/B, long aPTT only, X-linked joint bleeding. von Willebrand disease: long bleeding time, often long aPTT (vWF carries VIII), autosomal. Vitamin K deficiency or warfarin: long PT and aPTT. DIC: long PT and aPTT, low platelets and fibrinogen, high D-dimer. ITP: low platelets, long bleeding time. Aspirin: long bleeding time only. Factor XIII deficiency: all screening tests normal, delayed rebleeding.",
+"figs": [
+{
+"src": "figs/lib/coag-cascade.svg",
+"cap": "The coagulation cascade arranged by the test that measures each pathway, with the vitamin K dependent factors and natural anticoagulants."
+},
+{
+"src": "figs/lib/bleeding-labs.svg",
+"cap": "Bleeding disorders by their PT, aPTT, bleeding time and platelet count."
+}
+],
+"qs": [
+"ncp1110",
+"ncp1111",
+"ncp1112",
+"ncp1113",
+"ncp1114",
+"ncp1115",
+"ncp1116",
+"ncp1117",
+"ncp1118",
+"ncp1119",
+"ncp1120",
+"ncp1121"
+]
+},
+{
+"id": "blood-groups-transfusion",
+"subj": "Physiology",
+"sec": "Blood groups & transfusion",
+"topic": "ABO and Rh, pretransfusion testing, reactions and transplant rejection",
+"tags": [
+"ABO",
+"Rh",
+"anti-D immunoglobulin",
+"hemolytic disease of the newborn",
+"antibody screen",
+"acute hemolytic reaction",
+"TRALI",
+"TACO",
+"febrile reaction",
+"anaphylaxis",
+"IgA deficiency",
+"washed red cells",
+"irradiation",
+"leukoreduction",
+"TA-GVHD",
+"citrate",
+"hypocalcemia",
+"restrictive transfusion",
+"hyperacute rejection",
+"cyclosporine"
+],
+"body": "ABO antibodies form naturally in infancy and are mainly IgM; type O people also make IgG anti-A and anti-B, which can cross the placenta and cause mild ABO hemolytic disease, even in a first pregnancy. An ABO-mismatched transfusion lets preformed IgM bind donor cells and fix complement within minutes: intravascular hemolysis with fever, back pain, red urine and DIC.\n\nRh(D) antibodies form only after exposure. An unsensitized Rh-negative mother gets anti-D immunoglobulin at 28 weeks and within 72 hours of delivering an Rh-positive baby. In hemolytic disease of the newborn, fetal anemia drives extramedullary hematopoiesis, enlarging the liver and spleen and releasing nucleated red cells.\n\nPretransfusion testing: the type finds ABO and Rh; the antibody screen tests the recipient's plasma against group O reagent cells for non-ABO alloantibodies; the direct Coombs test looks for antibody on the patient's own cells.\n\nReactions by time: anaphylaxis (minutes, anti-IgA in IgA deficiency, give washed cells); acute hemolytic (minutes); TRALI (within 6 h, donor anti-HLA, fever, hypotension, normal BNP, supportive care); TACO (volume overload, hypertension, high BNP, diuretics); febrile non-hemolytic (donor leukocyte cytokines, prevented by leukoreduction); delayed hemolytic (days, IgG to minor antigens); TA-GVHD (weeks, prevented by irradiation, highest risk with immunosuppressed recipients and related donors). Massive transfusion causes hypocalcemia because citrate chelates ionized calcium. The restrictive strategy transfuses below 7 g/dL, aiming for 7–9 g/dL.\n\nTransplant rejection: hyperacute (minutes, preformed antibodies), acute (days to weeks, T cells), chronic (months to years). Cyclosporine binds cyclophilin and blocks calcineurin, stopping IL-2; it causes nephrotoxicity, gingival hyperplasia and hirsutism.",
+"figs": [
+{
+"src": "figs/lib/transfusion-reactions.svg",
+"cap": "Transfusion reactions arranged by time of onset, with the cause, the clinical clue and the management of each."
+}
+],
+"qs": [
+"ncp1122",
+"ncp1123",
+"ncp1124",
+"ncp1125",
+"ncp1126",
+"ncp1127",
+"ncp1128",
+"ncp1129",
+"ncp1130",
+"ncp1131",
+"ncp1132",
+"ncp1133"
+]
+},
+{
+"id": "respiratory-mechanics",
+"subj": "Physiology",
+"sec": "Respiratory mechanics",
+"topic": "Pleural pressure, compliance, surfactant and airway control",
+"tags": [
+"pleural pressure",
+"transpulmonary pressure",
+"pneumothorax",
+"compliance",
+"emphysema",
+"pulmonary fibrosis",
+"surfactant",
+"law of Laplace",
+"neonatal respiratory distress",
+"M3 receptor",
+"ipratropium",
+"Dalton's law",
+"Henry's law",
+"water vapor pressure"
+],
+"body": "The lung recoils inward and the chest wall springs outward, so pleural pressure is about −5 cmH₂O at rest. Transpulmonary pressure (alveolar − pleural) is the distending pressure that holds the lung open. In a pneumothorax pleural pressure rises to 0, transpulmonary pressure falls to 0 and the lung collapses.\n\nCompliance = ΔV/ΔP, about 200 mL/cmH₂O normally. Fibrosis stiffens the lung and lowers it; emphysema destroys elastic fibers and raises it. Surface tension in the alveolar fluid adds to recoil; by Laplace, P = 2T/r, so small alveoli collapse first. Surfactant from type II cells lowers surface tension, especially in small alveoli; it is deficient before about 34 weeks, causing neonatal respiratory distress.\n\nAirway smooth muscle: vagal acetylcholine acts on M3 (Gq → IP₃ → Ca²⁺) to constrict; ipratropium blocks it. β₂ agonists relax via Gs and cAMP.\n\nGas laws: inspired tracheal PO₂ = (PB − 47) × 0.21, about 150 mmHg at sea level and about 70 mmHg at 380 mmHg. Dissolved gas = partial pressure × solubility; CO₂ is about 20 times more soluble than O₂, so far more is dissolved despite a lower partial pressure.",
+"figs": [
+{
+"src": "figs/lib/pleural-pressures.svg",
+"cap": "Pleural, alveolar and transpulmonary pressures in a normal chest and after a pneumothorax."
+}
+],
+"qs": [
+"ncp1134",
+"ncp1135",
+"ncp1136",
+"ncp1137",
+"ncp1138",
+"ncp1139",
+"ncp1140",
+"ncp1141"
+]
+},
+{
+"id": "lung-volumes-ventilation",
+"subj": "Physiology",
+"sec": "Lung volumes & ventilation",
+"topic": "Lung volumes, dead space, alveolar ventilation and flow-volume loops",
+"tags": [
+"TLC",
+"FRC",
+"RV",
+"IC",
+"ERV",
+"vital capacity",
+"helium dilution",
+"plethysmography",
+"dead space",
+"Bohr equation",
+"alveolar ventilation",
+"PaCO2",
+"dynamic airway compression",
+"flow-volume loop",
+"obstructive",
+"restrictive",
+"FEV1/FVC"
+],
+"body": "Volumes add into capacities: TLC = IC + ERV + RV; FRC = ERV + RV; VC = IC + ERV. Spirometry cannot measure RV, so FRC and TLC need helium dilution (measures only gas connected to the airways) or body plethysmography (Boyle's law, measures all thoracic gas). In COPD plethysmography reads higher; the difference is trapped gas.\n\nAlveolar ventilation = (VT − VD) × rate. Added dead space, such as ventilator tubing, lowers it even when minute ventilation is unchanged. The Bohr equation measures physiological dead space: VD = VT × (PaCO₂ − PECO₂)/PaCO₂; pulmonary embolism adds alveolar dead space. PaCO₂ is inversely proportional to alveolar ventilation: one-third the ventilation means three times the PaCO₂.\n\nDuring forced expiration, flow is effort-dependent only near TLC. After that, dynamic airway compression makes it effort-independent: pleural pressure exceeds airway pressure beyond the equal pressure point.\n\nObstructive disease (COPD, emphysema, asthma): FEV₁/FVC below 0.70, high TLC and RV, scooped loop shifted to high volumes. Restrictive disease (fibrosis): normal or high FEV₁/FVC, low TLC, tall narrow loop shifted to low volumes.",
+"figs": [
+{
+"src": "figs/lib/lung-volumes-loops.svg",
+"cap": "A spirogram labeled with the lung volumes and capacities, beside normal, obstructive and restrictive flow-volume loops."
+}
+],
+"qs": [
+"ncp1142",
+"ncp1143",
+"ncp1144",
+"ncp1145",
+"ncp1146",
+"ncp1147"
+]
 }
 ];
