@@ -1114,6 +1114,28 @@ html.jjlock .cpick{visibility:hidden}
 .usR .exp{margin-top:0}
 :root[data-theme="light"] .app.usmle .usR .exp::before{content:none}
 :root .app.usmle .usR .exp,:root[data-theme="light"] .app.usmle .usR .exp{margin-top:0;padding-top:0;border-top:none}
+.mlbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:4px 0 14px}
+.mltabs{display:flex;gap:6px;flex-wrap:wrap}.mltab{border:1px solid var(--line2);background:var(--card);color:var(--text);border-radius:999px;padding:6px 13px;font:inherit;font-size:13px;cursor:pointer}.mltab b{color:var(--muted);font-weight:600;margin-left:3px}.mltab.on{background:#1f4e79;border-color:#1f4e79;color:#fff}.mltab.on b{color:#cfe0f0}
+.mlq{flex:1;min-width:220px;border:1px solid var(--line2);background:var(--card);color:var(--text);border-radius:8px;padding:8px 12px;font:inherit}
+.mlgrid{display:grid;grid-template-columns:280px 1fr;gap:16px;align-items:start}
+.mllist{border:1px solid var(--line);border-radius:10px;background:var(--card);max-height:72vh;overflow:auto}
+.mlgrp{border-bottom:1px solid var(--line)}.mlgrp>summary{cursor:pointer;list-style:none;padding:10px 12px;font-weight:700;font-size:13px;color:#1f4e79;background:var(--hover);display:flex;justify-content:space-between}.mlgrp>summary::-webkit-details-marker{display:none}.mlgrp>summary span{color:var(--muted);font-weight:600}.mlgrp .mlitem{padding-left:20px}
+.mlitem{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;color:var(--text);padding:10px 12px;font:inherit;cursor:pointer}.mlitem small{display:block;color:var(--muted);font-size:12px;margin-top:2px}.mlitem.on{background:var(--hover);box-shadow:inset 3px 0 0 #1f4e79}
+.mldoc{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:18px 22px}.mldoc h3{margin:2px 0 10px;font-size:22px}.mldoc p{line-height:1.65;margin:0 0 12px}
+.mlkick{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#1f4e79;font-weight:700}
+.mlfigs{display:grid;gap:14px;margin:14px 0}.mlfigs figure{margin:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}.mlfigs img{display:block;width:100%;height:auto;cursor:zoom-in}.mlfigs figcaption{font-size:13px;color:#445;padding:8px 12px;border-top:1px solid #e3e8ee;background:#f7f9fb}
+.mlqs{margin-top:10px}.mlqs h4{margin:0 0 8px}.mlqs .dpill{margin:0 6px 6px 0}
+@media (max-width:900px){.mlgrid{grid-template-columns:1fr}.mllist{max-height:40vh}}
+.xpwrap{margin:4px 0 14px}
+.xpbtn{display:inline-flex;align-items:center;gap:7px;border:1.5px solid #1f4e79;background:transparent;color:#1f4e79;border-radius:8px;padding:7px 13px;font:inherit;font-weight:600;font-size:14px;cursor:pointer}
+.xpbtn:hover,.xpbtn.on{background:#1f4e79;color:#fff}
+.xppanel{margin-top:10px;border:1px solid var(--line);border-left:4px solid #1f4e79;border-radius:8px;background:var(--card);padding:4px 16px}
+.xps{padding:10px 0;border-bottom:1px solid var(--line)}.xps:last-child{border-bottom:0}
+.xps h5{margin:4px 0 6px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#1f4e79}
+.xps p{margin:0 0 8px;line-height:1.6}
+.xpme{background:rgba(192,57,43,.05);margin:0 -16px;padding:10px 16px}.xpme h5{color:#b03a2e}
+.xptrap{display:flex;gap:8px}.xptrap>b{flex:none;color:#1f4e79}
+:root:not([data-theme="light"]) .mlgrp>summary,:root:not([data-theme="light"]) .mlkick{color:#9cc4ea}:root:not([data-theme="light"]) .xpbtn{border-color:#7fb0dd;color:#9cc4ea}:root:not([data-theme="light"]) .xpbtn:hover,:root:not([data-theme="light"]) .xpbtn.on{background:#2b5d8c;color:#fff}:root:not([data-theme="light"]) .xps h5,:root:not([data-theme="light"]) .xptrap>b{color:#9cc4ea}
 .uchx{margin:16px 0 4px}
 .uchx p{margin:0 0 12px;line-height:1.6}
 .uchoices .ch{position:relative}
@@ -1508,7 +1530,8 @@ button.dst:hover{background:var(--hover)}
 <script src="crs-anatomy.js?v=4"></script>
 <script src="crs-biochem.js?v=15"></script>
 <script src="crs-physiology.js?v=26"></script>
-<script src="nbme.js?v=29"></script>
+<script src="nbme.js?v=30"></script>
+<script src="medlib.js?v=2"></script>
 <script src="xp-crs.js?v=1"></script>
 <script src="viz-links.js?v=3"></script>
 <script src="followups/manifest.js?v=14"></script>
@@ -2550,6 +2573,41 @@ function renderGuides(){
   } else h += `<div class="h3">NBME-style quizzes</div><div class="emptybox"><p>No NBME-style quizzes for ${esc(co.name)} yet.</p></div>`;
   showPage(h + `</div>` + nbModalHTML());
 }
+// ---- Medical Library (admin only for now): every figure JJ QBank generates, grouped by subject → topic
+function mlAdmin(){ try { return isAdminUser(firebase.auth().currentUser); } catch(e) { return false; } }
+const ML = {subj:"", id:"", q:""};
+function renderMedLib(){
+  if (!mlAdmin()) { showPage(`<div class="page dash"><div class="emptybox"><p>The Medical Library isn't available yet.</p></div></div>`); return; }
+  const L = window.MEDLIB || [], subs = [...new Set(L.map(t=>t.subj))].sort();
+  if (!ML.subj || !subs.includes(ML.subj)) ML.subj = subs[0] || "";
+  const q = ML.q.trim().toLowerCase();
+  const list = L.filter(t=> q ? (t.topic+" "+t.subj+" "+(t.tags||[]).join(" ")+" "+t.body).toLowerCase().includes(q) : t.subj===ML.subj).sort((a,b)=>a.topic.localeCompare(b.topic));
+  if (!list.some(t=>t.id===ML.id)) ML.id = list[0] ? list[0].id : "";
+  const cur = L.find(t=>t.id===ML.id), nFig = L.reduce((n,t)=>n+(t.figs||[]).length,0);
+  let h = `<div class="page dash mlib"><div class="dtop"><div><h2>Medical Library</h2><p class="sub">Every figure and explanation JJ QBank makes, grouped by subject and topic · ${L.length} topics · ${nFig} figures · visible to admins only</p></div></div>`;
+  h += `<div class="mlbar"><div class="mltabs">${subs.map(x=>`<button class="mltab${!q&&x===ML.subj?" on":""}" data-mlsub="${esc(x)}">${esc(x)} <b>${L.filter(t=>t.subj===x).length}</b></button>`).join("")}</div><input id="mlq" class="mlq" placeholder="Search topics, e.g. atherosclerosis" value="${esc(ML.q)}" autocomplete="off"></div>`;
+  // topics are grouped by section inside each subject (e.g. Physiology › Cardiac electrophysiology)
+  const groups = {}; list.forEach(t=>{ const g = q ? t.subj+" › "+(t.sec||"General") : (t.sec||"General"); (groups[g] = groups[g] || []).push(t); });
+  const curSec = cur0 => cur0 ? (q ? cur0.subj+" › "+(cur0.sec||"General") : (cur0.sec||"General")) : "";
+  const openG = curSec(L.find(t=>t.id===ML.id));
+  const item = t=>`<button class="mlitem${t.id===ML.id?" on":""}" data-mlid="${esc(t.id)}"><b>${esc(t.topic)}</b>${(t.figs||[]).length?`<small>${t.figs.length} figure${t.figs.length>1?"s":""}</small>`:""}</button>`;
+  h += `<div class="mlgrid"><div class="mllist">${list.length ? Object.keys(groups).sort().map(g=>`<details class="mlgrp"${(g===openG||q)?" open":""}><summary>${esc(g)} <span>${groups[g].length}</span></summary>${groups[g].map(item).join("")}</details>`).join("") : `<p class="muted" style="padding:12px">No topics match.</p>`}</div>`;
+  if (cur) {
+    h += `<article class="mldoc"><div class="mlkick">${esc(cur.subj)}${cur.sec?" › "+esc(cur.sec):""}</div><h3>${esc(cur.topic)}</h3>` + String(cur.body||"").split(/\n{2,}/).map(p=>`<p>${esc(p.trim())}</p>`).join("");
+    if ((cur.figs||[]).length) h += `<div class="mlfigs">` + cur.figs.map(f=>`<figure><img class="zoom" src="./${esc(f.src)}" alt="${esc(f.cap||"")}" loading="lazy"><figcaption>${esc(f.cap||"")}</figcaption></figure>`).join("") + `</div>`;
+    const qs = (cur.qs||[]).filter(id=>byId[id]);
+    if (qs.length) h += `<div class="mlqs"><h4>Questions that use this</h4>${qs.map(id=>`<button class="dpill" data-mlq="${esc(id)}">${esc(byId[id].sec||"")} · Q${byId[id].num||""}</button>`).join("")}</div>`;
+    h += `</article>`;
+  } else h += `<article class="mldoc"><p class="muted">Nothing here yet.</p></article>`;
+  showPage(h + `</div></div>`);
+}
+document.addEventListener("click", e=>{
+  if (view!=="medlib") return; const g = s=>e.target.closest && e.target.closest(s); let b;
+  if ((b = g("[data-mlsub]"))) { ML.subj = b.dataset.mlsub; ML.q = ""; ML.id = ""; renderMedLib(); return; }
+  if ((b = g("[data-mlid]"))) { ML.id = b.dataset.mlid; renderMedLib(); const d = document.querySelector(".mldoc"); if (d && window.innerWidth < 900) d.scrollIntoView(); return; }
+  if ((b = g("[data-mlq]"))) { openInSection(b.dataset.mlq); return; }
+});
+document.addEventListener("input", e=>{ if (e.target.id!=="mlq") return; const pos = e.target.selectionStart; ML.q = e.target.value; renderMedLib(); const i = $("mlq"); if (i) { i.focus(); i.setSelectionRange(pos,pos); } });
 function renderNbGuides(){
   const co = course(), guides = GUIDES[co.id]||[];
   let h = `<div class="page dash"><div class="dtop"><div><h2>NBME Study Guides (${esc(co.name)})</h2><p class="sub">${esc(co.full)} · read here or download the PDF</p></div></div>`;
@@ -2816,6 +2874,7 @@ function osceSide(){
   if (!osceAllowed || S.course!=="crs") return "";
   return `<div class="chap-h">OSCE ROOM</div><div class="sec open"><div class="sec-b"><button class="chap ${view==="osce"?"on":""}" data-osce="1"><span>Cardiovascular OSCE stations</span></button></div></div>`;
 }
+document.addEventListener("click", e=>{ const b = e.target.closest && e.target.closest("[data-xpt]"); if (!b) return; const p = b.nextElementSibling, open = p.hidden; p.hidden = !open; b.setAttribute("aria-expanded", String(open)); b.classList.toggle("on", open); });
 document.addEventListener("click", e=>{ const b = e.target.closest && e.target.closest("[data-labtab]"); if (!b) return; try { localStorage.setItem("jj-lab-tab", b.dataset.labtab); } catch(e) {} view = "viva"; renderAll(); });
 document.addEventListener("click", e=>{ const b = e.target.closest && e.target.closest("[data-osce]"); if (!b) return; $("side").classList.remove("open"); view = "osce"; renderAll(); });
 function thxState(){ try { return JSON.parse(localStorage.getItem("jj-thorax-v1")||"{}"); } catch(e) { return {}; } }
@@ -2897,6 +2956,7 @@ function renderChaps(){
         mocks.map(m=>kid(`data-mockv="${esc(m.id)}"`, m.title.replace(/^.*?(Version \w+|Form \w+)$/, "Mock Exam · $1"), vw==="assess" && S.mockV===m.id, "", "form")).join("")))
     + navRow('data-act="anki"', NVI.cards, "Flashcards", (S.anki.length + S.fc.length)||"", vw==="anki")
     + navRow('data-act="notebook"'+hid, NVI.book, "My Notebook", "", vw==="notebook")
+    + (mlAdmin() ? navRow('data-act="medlib"', NVS('<path d="M4 4h4v16H4zM10 4h4v16h-4z"/><path d="m16.5 4.6 3.8-1 3.2 15.5-3.8.9z"/>'), "Medical Library", "", vw==="medlib") : "")
     + `</div>`;
   const navRest = ``;
   if (thxAllowed && S.course==="crs") { const tO = vw==="thorax" && NO.thx!==false; h += `<div class="nvg pnav">` + grp("thx", NVI.guide, "Thorax Study Guide", vw==="thorax", tO, thxSide().replace(/^<div class="chap-h">[\s\S]*?<\/div>/, "")) + `</div>`; }
@@ -3756,6 +3816,17 @@ function vizClose(){ const m = $("vizM"); if (!m) return; m.hidden = true; $("vi
 document.addEventListener("click", e=>{ const b = e.target.closest && e.target.closest("[data-viz]"); if (!b) return;
   vizOpen(b.dataset.viz, b.dataset.vizh, b.dataset.vizt, b.dataset.vizs); });
 
+function xpBlock(q, o, pick){
+  const X = q.xp, right = pick === q.a, para = t=>String(t||"").split(/\n{2,}/).map(p=>`<p>${esc(p.trim())}</p>`).join("");
+  let h = `<div class="xpwrap"><button class="xpbtn" data-xpt="1" aria-expanded="false"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5h.01"/></svg>Explain my answer</button><div class="xppanel" hidden>`;
+  if (X.ask) h += `<div class="xps"><h5>What the question is asking</h5>${para(X.ask)}</div>`;
+  if (X.core) h += `<div class="xps"><h5>The concept explained</h5>${para(X.core)}</div>`;
+  const P = X.pick || [];
+  if (!right && P[pick]) h += `<div class="xps xpme"><h5>Why ${LET[o.indexOf(pick)]} was tempting, and where it goes wrong</h5>${para(P[pick])}</div>`;
+  else if (right) { const L = o.map((oi,k)=>[k,oi]).filter(([k,oi])=>oi!==q.a && P[oi]);
+    if (L.length) h += `<div class="xps"><h5>You got it right. The traps other students fall into</h5>` + L.map(([k,oi])=>`<div class="xptrap"><b>${LET[k]}.</b>${para(P[oi])}</div>`).join("") + `</div>`; }
+  return h + `</div></div>`;
+}
 function explanation(q, o, s){
   s = s || store();
   let h = `<div class="exp">`;
@@ -3777,6 +3848,8 @@ function explanation(q, o, s){
     const m = s.ans[q.id];
     h += `<div class="verdict ${m==="bad"?"r":"g"}">Answer: ${esc(q.ans)}</div>`;
   }
+  // "Explain my answer": a deeper walk-through, tailored to the choice this student picked
+  if (o && q.xp && s.ans[q.id] !== undefined) h += xpBlock(q, o, s.ans[q.id]);
   if (q.eh) h += `<h4>Explanation</h4><div class="eh">${q.eh}</div>`;
   if (q.ref) h += `<div class="srcnote">Source: ${esc(q.ref)}</div>`;
   if (q.se) h += `<h4>${q.seLabel || "Explanation from the slides"}</h4><p class="pre">${esc(q.se)}</p>`;
@@ -3789,7 +3862,7 @@ function explanation(q, o, s){
     if (L2.length) h += `<div class="uchx">` + L2.map(([k,oi])=>`<p><b>(Choice ${LET[k]})</b>&nbsp; ${esc(String(q.w[oi]).trim())}</p>`).join("") + `</div>`;
   }
   if (q.x) h += `<h4>Breaking it down</h4><div class="xexp">${q.x}</div>`;
-  const imgs = (q.eimg||[]).concat((q.fig||[]).map(f=>`./${f}.jpg`));
+  const imgs = (q.eimg||[]).concat((q.fig||[]).map(f=>/\.(svg|png|jpe?g|webp)$/i.test(f) ? `./${f}` : `./${f}.jpg`));
   if (imgs.length) h += `<h4>${q.fig ? (q.pfx==="ce" ? "Figures from the guide" : "Figures from the slides") : "Figure"}</h4><div class="eimgs">${imgs.map(x=>`<img class="zoom" src="${x}" alt="" loading="lazy">`).join("")}</div>`;
   // (choice-by-choice notes now appear inside each answer choice, above)
   if (!o && q.w && q.w.length) {
@@ -5492,6 +5565,7 @@ function renderAll(){
   else if (view==="perf") renderPerf();
   else if (view==="qsearch") renderQSearch();
   else if (view==="notebook") JJP.notebookPage();
+  else if (view==="medlib") renderMedLib();
   else if (view==="planner") JJP.page();
   else if (view==="toolshub") JJP.toolsPage();
   else if (view==="jjm") { view = "planner"; JJP.page("method"); }
@@ -5508,7 +5582,7 @@ function renderAll(){
   renderTopbar();
 }
 // Top bar over every page: page title, What's New and the next exam. Hidden on the question screen.
-const VIEW_TITLES = {home:"Dashboard", qbank:"QBank", assess:"Assessments", tests:"Previous Tests", perf:"Performance", qsearch:"Search", notebook:"My Notebook", planner:"Study Planner", toolshub:"Study Tools", jjm:"JJ Method", news:"What's New", settings:"Settings", help:"Help",
+const VIEW_TITLES = {home:"Dashboard", qbank:"QBank", assess:"Assessments", tests:"Previous Tests", perf:"Performance", qsearch:"Search", notebook:"My Notebook", medlib:"Medical Library", planner:"Study Planner", toolshub:"Study Tools", jjm:"JJ Method", news:"What's New", settings:"Settings", help:"Help",
   builder:"Create Test", notes:"Question Notes", anki:"Flashcards", guides:"NBME Dashboard", nbguides:"Study Guides", guide:"NBME Study Guide", search:"Search", report:"Score Report", osce:"OSCE Room", viva:"Anatomy Lab", thorax:"Thorax Study Guide"};
 function renderTopbar(){
   if (view!=="planner" && window.JJP && JJP.left) JJP.left();
@@ -5837,7 +5911,7 @@ document.addEventListener("click", e=>{
   if (t.closest("[data-g3d]")) { const b = t.closest("[data-g3d]"), op = b.getAttribute("aria-expanded")!=="true"; try { localStorage.setItem("jj-3d-open", op?"1":"0"); } catch(e) {} b.setAttribute("aria-expanded", op); b.classList.toggle("on", !op && !!(b.nextElementSibling && b.nextElementSibling.querySelector(".on"))); if (b.nextElementSibling) b.nextElementSibling.hidden = !op; return; }
   if (t.closest("[data-toolstoggle]")) { const b = t.closest("[data-toolstoggle]"), op = b.getAttribute("aria-expanded")!=="true"; try { localStorage.setItem("jj-tools-open", op?"1":"0"); } catch(e) {} renderAll(); return; }
   const act = t.closest("[data-act]");
-  if (act) { view = ({build:"builder", plexus:"plexus", limbmov:"limbmov", limb3d:"limb3d", leg3d:"leg3d", cap:"cap", pvl:"pvl", fcurve:"fcurve", lipo:"lipo", etc:"etc", tca:"tca", hb3d:"hb3d", starling:"starling", micro:"micro", spiro:"spiro", murmur:"murmur", nephron:"nephron", gfr:"gfr", heart3d:"heart3d", heartemb:"heartemb", heartinj:"heartinj", ribcage:"ribcage", viva:"viva", ethics:"ethics", guides:"guides", nbguides:"nbguides", anki:"anki", notes:"notes", qbank:"qbank", assess:"assess", tests:"tests", perf:"perf", qsearch:"qsearch", notebook:"notebook", planner:"planner", toolshub:"toolshub", jjm:"jjm", news:"news", settings:"settings", help:"help", home:"home"})[act.dataset.act] || "notes"; $("side").classList.remove("open"); renderAll(); $("main").scrollTo({top:0}); return; }
+  if (act) { view = ({build:"builder", plexus:"plexus", limbmov:"limbmov", limb3d:"limb3d", leg3d:"leg3d", cap:"cap", pvl:"pvl", fcurve:"fcurve", lipo:"lipo", etc:"etc", tca:"tca", hb3d:"hb3d", starling:"starling", micro:"micro", spiro:"spiro", murmur:"murmur", nephron:"nephron", gfr:"gfr", heart3d:"heart3d", heartemb:"heartemb", heartinj:"heartinj", ribcage:"ribcage", viva:"viva", ethics:"ethics", guides:"guides", nbguides:"nbguides", anki:"anki", notes:"notes", qbank:"qbank", assess:"assess", tests:"tests", perf:"perf", qsearch:"qsearch", notebook:"notebook", medlib:"medlib", planner:"planner", toolshub:"toolshub", jjm:"jjm", news:"news", settings:"settings", help:"help", home:"home"})[act.dataset.act] || "notes"; $("side").classList.remove("open"); renderAll(); $("main").scrollTo({top:0}); return; }
   if (t.closest("[data-plexback]")) { view = TOOL_GROUPS[S.course] ? "toolshub" : "home"; renderAll(); $("main").scrollTo({top:0}); return; }
   // sidebar
   const rv = t.closest("[data-rv]");
@@ -6504,7 +6578,7 @@ window.JJ_STATS = function(st){
 // ---- Updates: version.json says which version is live. When it's newer than this page, a card offers a refresh
 // (skips the logo intro). After a refresh to a new version, "What's new" lists every change since the last one seen.
 const JJ_VERSION = "2026-12-03a";
-const JJ_BUILD = "20261203173206";      // changes on every push, quiet ones included
+const JJ_BUILD = "20261203184328";      // changes on every push, quiet ones included
 const UPD_ICON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>';
 let updLater = "";
 async function updFetch(){ const r = await fetch("version.json?t=" + Date.now(), {cache:"no-store"}); if (!r.ok) throw new Error(r.status); return r.json(); }

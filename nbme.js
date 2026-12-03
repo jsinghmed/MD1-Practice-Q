@@ -5559,13 +5559,27 @@ window.NBME_QUIZZES = [
 "Ca²⁺-induced SR Ca²⁺ release"
 ],
 "a": 4,
-"e": "Cardiac myocytes require extracellular Ca²⁺ entering through L-type channels in Phase 2 to trigger Ca²⁺-induced Ca²⁺ release from the SR. Without it, excitation is uncoupled from contraction.",
+"e": "The whole question turns on one contrast in the stem: the cells still fire action potentials, but they no longer shorten. Electrical activity is working and mechanical activity is not, so something that links the two has failed. In heart muscle that link is called excitation–contraction coupling, and it depends on calcium from outside the cell.\n\nHere is how the link normally works. When a ventricular myocyte fires, the plateau of its action potential (Phase 2) opens L-type Ca²⁺ channels in the T-tubules. Only a small amount of Ca²⁺ comes in this way, not nearly enough to make the cell contract on its own. Its job is to act as a trigger: it binds ryanodine receptors (RyR2) on the sarcoplasmic reticulum, the cell's internal calcium store, and makes them open. The SR then pours out a much larger amount of Ca²⁺. This is called Ca²⁺-induced Ca²⁺ release, and it is that large burst that binds troponin C and lets actin and myosin pull.\n\nNow take the outside calcium away. The action potential still runs, because its upstroke is carried by Na⁺ and its repolarization by K⁺. But when the L-type channels open there is no Ca²⁺ to let in, so there is no trigger, the RyR2 channels stay shut, and the SR keeps its calcium. The cell is electrically normal but cannot contract, exactly as the stem describes.\n\nThis is tested because it is the key difference between heart and skeletal muscle. In skeletal muscle the voltage sensor is physically linked to RyR1 and pulls it open, so skeletal muscle keeps contracting in a Ca²⁺-free bath. Heart muscle cannot, because it needs that outside trigger every beat.\n\nTakeaway: Cardiac muscle needs extracellular Ca²⁺ to trigger SR release; remove it and the cells fire but do not contract.",
 "w": [
-"APs still fire, so Na⁺ channels still open.",
-"IK1 holds rest and does not need extracellular Ca²⁺.",
-"Cells still fire, so impulses still spread.",
-"Recovery is voltage driven, not Ca²⁺ driven.",
+"Fast Na⁺ channels carry the Phase 0 upstroke, and the stem tells you the cells still fire action potentials, so these channels must still be opening. Their job does not depend on calcium at all.",
+"IK1 is the K⁺ current that holds the resting potential near −90 mV. It does not need extracellular Ca²⁺, and if it failed the cells would struggle to fire normally, which is not what the stem describes.",
+"Gap junctions pass the electrical signal from cell to cell. The cells still fire when stimulated, so the signal is getting through; the failure is inside each cell, after the signal arrives.",
+"The h gate of the Na⁺ channel reopens when the membrane repolarizes, so its recovery is driven by voltage, not calcium. Repolarization still happens here, so the h gate still recovers.",
 ""
+],
+"xp": {
+"ask": "The stem describes cells that are electrically fine but mechanically silent, and it removes one thing: calcium outside the cell. It is really asking where in the chain from “the cell fires” to “the cell shortens” outside calcium is needed.\n\nThat is a question about excitation–contraction coupling in heart muscle, and specifically about why heart muscle, unlike skeletal muscle, depends on calcium from outside.",
+"core": "Think of the cardiac myocyte as having two calcium sources: a small one outside the cell and a big one inside, stored in the sarcoplasmic reticulum. The big inside store does the actual work of contraction, but it is locked. The small outside supply is the key that unlocks it.\n\nDuring each action potential, the plateau opens L-type calcium channels and a little calcium slips in. That little bit binds RyR2 on the SR and opens it, and the SR releases its large store. Calcium then binds troponin C, tropomyosin moves aside, and actin and myosin form cross-bridges. When the beat ends, pumps put the calcium back and the muscle relaxes.\n\nRemove the outside calcium and the key is gone. Everything electrical still works, since sodium makes the upstroke and potassium resets the cell, but the SR never opens, so there is no contraction. That is why the stem's cells fire and do not shorten.\n\nSkeletal muscle is the contrast examiners love. Its voltage sensor is mechanically tied to RyR1 and pulls it open directly, so it does not need any outside calcium to contract.",
+"pick": [
+"Na⁺ channel opening is the best-known step of the cardiac action potential, so it is a natural pick when something is “lost”. The catch is in the stem: the cells still fire action potentials, which is impossible without the Na⁺ upstroke. Picking this usually means answering “what starts a heartbeat?” instead of “what fails here?”. When a stem tells you something still works, cross off every choice that would stop it.",
+"IK1 can feel right if you read “Ca²⁺-free solution” as an electrolyte problem and reach for the current that sets the resting potential. But IK1 carries potassium, not calcium, and if the resting potential were broken the cells would not fire normally. The stem says they do fire, so the resting potential is intact and the problem lies after excitation.",
+"Gap junctions are tempting because they explain how the whole heart contracts together, so losing them sounds like losing contraction. But gap junctions only spread the electrical signal, and the stem says each cell still fires when stimulated. The question is about a single cell that fires but cannot shorten, which happens after the signal has already arrived.",
+"The h gate is tempting if you remember that Na⁺ channel recovery controls refractoriness and the next beat. But the h gate reopens because the membrane repolarizes, a voltage event, and repolarization still happens without outside calcium. If the h gate truly failed, the cells would stop firing, and the stem says they keep firing.",
+""
+]
+},
+"fig": [
+"figs/lib/ec-coupling-cardiac.svg"
 ]
 },
 {
@@ -5579,13 +5593,27 @@ window.NBME_QUIZZES = [
 "Phase 4"
 ],
 "a": 2,
-"e": "Lidocaine, a local anesthetic antiarrhythmic, blocks the fast Na⁺ current (INa), which produces the Phase 0 upstroke.",
+"e": "Lidocaine is a local anesthetic that is also used as an antiarrhythmic, and in both roles it does the same thing: it blocks fast voltage-gated Na⁺ channels. So the question is really asking which phase of the ventricular action potential is carried by fast Na⁺ channels.\n\nThat is Phase 0, the upstroke. When a ventricular myocyte reaches threshold, thousands of fast Na⁺ channels open at once, Na⁺ rushes in down its steep gradient, and the membrane jumps from about −90 mV to slightly above 0 mV in a millisecond or two. Everything after that uses other channels: a brief K⁺ current makes the Phase 1 notch, Ca²⁺ and K⁺ balance each other in the Phase 2 plateau, K⁺ leaving the cell repolarizes it in Phase 3, and the inward-rectifier K⁺ current holds the cell at rest in Phase 4.\n\nBlocking fast Na⁺ channels makes the upstroke slower and smaller, so the impulse spreads more slowly through ventricular muscle. That is why lidocaine can calm down ventricular tachycardia after an infarction, where damaged, partly depolarized tissue fires and conducts abnormally. Lidocaine also binds most strongly to Na⁺ channels in cells that are firing fast or are depolarized, which makes it target ischemic tissue.\n\nTakeaway: Lidocaine (class I) blocks fast Na⁺ channels, so it acts on Phase 0.",
 "w": [
-"Phase 1 is Ito.",
-"Phase 2 is L-type Ca²⁺ with K⁺ efflux.",
+"Phase 1 is the small notch after the peak, made by the transient outward K⁺ current (I_to) as Na⁺ channels inactivate. Lidocaine does not target I_to.",
+"Phase 2, the plateau, depends on L-type Ca²⁺ channels balanced by K⁺ efflux. That is where Ca²⁺ channel blockers such as verapamil act, not lidocaine.",
 "",
-"Phase 3 is delayed-rectifier K⁺.",
-"Phase 4 is held by IK1."
+"Phase 3 is repolarization through delayed-rectifier K⁺ channels. Drugs that act here are class III antiarrhythmics such as amiodarone and sotalol, which prolong the action potential.",
+"Phase 4 is the stable resting potential held by the inward-rectifier K⁺ current (I_K1) in ventricular cells. Lidocaine does not act on it."
+],
+"xp": {
+"ask": "The stem names a drug and asks which phase of the action potential its target channel controls. To answer, you need two facts: what lidocaine blocks, and which phase that channel produces.",
+"core": "Every phase of the ventricular action potential belongs to one main current, so you can think of the action potential as a relay of ion channels handing off to each other. Sodium starts it (Phase 0), potassium makes a brief dip (Phase 1), calcium and potassium hold a long plateau (Phase 2), potassium brings it back down (Phase 3), and potassium keeps it at rest (Phase 4).\n\nAntiarrhythmic drugs are grouped by which of those channels they block, so they line up with the phases. Class I drugs like lidocaine block sodium channels and act on Phase 0. Class II (β-blockers) mainly act on nodal Phase 4. Class III drugs block potassium channels and lengthen Phase 3. Class IV (verapamil, diltiazem) block calcium channels, affecting the plateau and the nodes.\n\nLidocaine is a sodium channel blocker, so it flattens the Phase 0 upstroke and slows conduction through ventricular muscle.",
+"pick": [
+"Phase 1 can look right if you remember that lidocaine works early in the action potential and pick the first phase you think of. But Phase 1 is a potassium event, the notch made by I_to. Lidocaine's target, the fast sodium channel, is the one that makes the upstroke just before the notch.",
+"Phase 2 is tempting because it is the longest and most distinctive phase, and many cardiac drugs work there. Those drugs are calcium channel blockers. Lidocaine is a local anesthetic, and local anesthetics block sodium channels, which belong to Phase 0.",
+"",
+"Phase 3 is the choice if lidocaine was mixed up with class III antiarrhythmics such as amiodarone or sotalol, which block potassium channels and prolong repolarization. Lidocaine is class I: it blocks sodium channels and acts on the upstroke.",
+"Phase 4 is tempting if you think of antiarrhythmics as drugs that stop cells firing on their own, which is a Phase 4 idea. In ventricular muscle Phase 4 is a stable resting potential held by I_K1, and lidocaine does not target it; it slows the Phase 0 upstroke."
+]
+},
+"fig": [
+"figs/lib/ventricular-ap-currents.svg"
 ]
 },
 {
@@ -5599,13 +5627,28 @@ window.NBME_QUIZZES = [
 "A more negative resting potential"
 ],
 "a": 1,
-"e": "Ca²⁺ channel blockers reduce L-type Ca²⁺ influx in Phase 2 → less Ca²⁺-induced Ca²⁺ release → reduced contractility. In vessels they relax smooth muscle, causing vasodilation.",
+"e": "Verapamil is a calcium channel blocker. It blocks L-type Ca²⁺ channels, which in ventricular myocytes open during the Phase 2 plateau. So the question is asking what happens to a ventricular cell when less calcium gets in during the plateau.\n\nThe calcium that enters during the plateau is the trigger for contraction. It opens ryanodine receptors on the sarcoplasmic reticulum, which then release the cell's large internal calcium store, and that calcium binds troponin C so actin and myosin can pull. If less trigger calcium enters, the SR releases less calcium, fewer cross-bridges form, and each contraction is weaker. That is a negative inotropic effect.\n\nVerapamil's other effects come from the same channel in other tissues. In the SA and AV nodes, the upstroke itself is carried by L-type Ca²⁺ channels, so verapamil slows the heart rate and AV conduction. In arteriolar smooth muscle, less calcium entry means relaxation, so vessels dilate and blood pressure falls, which is why it is used for hypertension.\n\nTakeaway: Blocking L-type Ca²⁺ channels means less trigger calcium, less SR release and weaker ventricular contraction.",
 "w": [
-"Phase 0 is Na⁺ carried.",
+"The ventricular Phase 0 upstroke is carried by fast Na⁺ channels, not Ca²⁺ channels, so verapamil does not speed it up. If anything, calcium blockers leave ventricular Phase 0 unchanged.",
 "",
-"Less trigger Ca²⁺ means less release.",
-"Ventricular cells do not gain automaticity.",
-"Rest is held by IK1."
+"SR Ca²⁺ release needs trigger calcium entering through L-type channels. Verapamil reduces that trigger, so SR release falls rather than rises.",
+"Ventricular myocytes have no pacemaker current and do not fire on their own. Verapamil, if anything, suppresses automaticity in nodal tissue rather than creating it in ventricular cells.",
+"The resting potential of ventricular cells is set by K⁺ through I_K1, which verapamil does not affect. The resting potential stays near −90 mV."
+],
+"xp": {
+"ask": "The stem gives you a drug and a cell type and asks what changes. It is testing whether you know what verapamil blocks and what that channel does in a ventricular myocyte, as opposed to in the nodes or in blood vessels.",
+"core": "L-type calcium channels do different jobs in different tissues, and verapamil blocks all of them. In ventricular muscle they open during the plateau and let in the small amount of calcium that triggers the sarcoplasmic reticulum to release its large store. Less trigger calcium means less released calcium and a weaker beat.\n\nIn the SA and AV nodes, the same channels carry the upstroke itself, so blocking them slows the heart rate and AV conduction. In arteriolar smooth muscle they let in the calcium that keeps the vessel constricted, so blocking them dilates the vessel.\n\nFor a question about ventricular myocytes specifically, the answer is the contractility effect: the plateau still happens, but less calcium gets in and the contraction is weaker.",
+"pick": [
+"A faster upstroke is tempting if you know verapamil changes Phase 0 somewhere. It does, but in the SA and AV nodes, where the upstroke is calcium-carried, and there it makes Phase 0 slower, not faster. Ventricular Phase 0 is sodium-carried and verapamil leaves it alone.",
+"",
+"This choice reverses the mechanism. It is tempting because SR calcium release is the core of contraction and you know verapamil affects contraction. But verapamil lowers the trigger calcium that opens the SR, so release falls, not rises.",
+"Spontaneous firing is tempting if you link calcium channels with pacemaker activity, since T-type and L-type calcium currents drive nodal firing. Ventricular cells have no pacemaker drift, and blocking calcium channels suppresses automaticity rather than creating it.",
+"A more negative resting potential is tempting if you assume less positive charge entering the cell must make it more negative. But calcium enters during the plateau, not at rest. The resting potential is set by potassium through I_K1, and verapamil does not change it."
+]
+},
+"fig": [
+"figs/lib/ventricular-ap-currents.svg",
+"figs/lib/ec-coupling-cardiac.svg"
 ]
 },
 {
@@ -5619,13 +5662,27 @@ window.NBME_QUIZZES = [
 "Relative refractory period"
 ],
 "a": 4,
-"e": "120 ms is within the ARP (Phases 0–2 and early 3). At 260 ms, a strong stimulus gives a lower-amplitude AP — the relative refractory period of late Phase 3.",
+"e": "After a ventricular myocyte fires, it cannot fire again normally until its fast Na⁺ channels recover. The stem uses that idea by testing a second stimulus at two different times.\n\nAt 120 ms the cell is still in the plateau. Its Na⁺ channels are inactivated: the inactivation (h) gate has closed and will not reopen until the membrane repolarizes. Inactivated channels cannot open whatever the stimulus, so no action potential fires at any strength. That is the absolute (effective) refractory period, which runs from Phase 0 through the plateau and into the first half of Phase 3.\n\nBy 260 ms the cell is partway down Phase 3. As the membrane repolarizes, h gates begin to reopen, so some Na⁺ channels are available again but not all of them. A normal stimulus cannot open enough channels to reach threshold, but a stronger one can, and the action potential it makes is smaller and rises more slowly because fewer channels take part. That is the relative refractory period, in the second half of Phase 3.\n\nTakeaway: No AP at any strength = absolute refractory period; a small AP only with a strong stimulus = relative refractory period.",
 "w": [
-"At 120 ms no AP fires; at 260 ms one can.",
-"In this period a weaker stimulus would suffice.",
-"At rest a normal stimulus gives a normal AP.",
-"The plateau is inside the ARP.",
+"The absolute refractory period is the 120 ms result, when no stimulus of any strength works. At 260 ms a strong stimulus does produce an action potential, so the cell has left the absolute period.",
+"The supranormal period comes right at the end of repolarization, when a weaker than normal stimulus can fire the cell. Here a stronger than normal stimulus is needed, the opposite.",
+"At full recovery a normal stimulus would fire a normal-sized action potential. Needing a strong stimulus and getting a small AP means recovery is still incomplete.",
+"The plateau is part of the absolute refractory period, when no stimulus works. A small AP with a strong stimulus places the cell later, in late Phase 3.",
 ""
+],
+"xp": {
+"ask": "The experiment probes the cell at two moments and describes what happens each time. The question is asking you to read those results and name the refractory period at 260 ms, which depends on how many sodium channels have recovered by then.",
+"core": "A sodium channel has two gates. The activation (m) gate opens when the cell depolarizes; the inactivation (h) gate closes shortly afterward and stays closed until the membrane repolarizes. A channel with its h gate closed cannot conduct, no matter how hard you stimulate.\n\nRight after the upstroke and through the plateau, nearly every h gate is closed, so the cell is absolutely refractory: nothing can make it fire. As Phase 3 brings the voltage back down, h gates reopen one by one. In the middle of that process some channels are ready and some are not, so you need a stronger push to open enough of them, and the action potential you get is smaller. That is the relative refractory period.\n\nSo the results map directly: total failure at 120 ms is absolute; a small AP that needs a strong stimulus at 260 ms is relative.",
+"pick": [
+"Absolute refractory is tempting because the stem mentions a stimulus that fails at any strength, and that phrase is the definition of the absolute period. But that describes the 120 ms stimulus. The question asks about 260 ms, when a strong stimulus does work, so the cell has moved into the relative period.",
+"Supranormal is tempting because it is the other “special” period near the end of repolarization. In the supranormal period a weaker than normal stimulus fires the cell. The stem says a stronger than normal stimulus was needed, which points to the relative period.",
+"Full recovery is tempting if you see that an action potential fired at 260 ms and conclude the cell is back to normal. The clues against it are that the stimulus had to be strong and the AP was small. A fully recovered cell fires a normal AP with a normal stimulus.",
+"Phase 2 is tempting if you match 260 ms to the plateau because the plateau lasts 150–300 ms. But during the plateau the cell is absolutely refractory and cannot fire at all. Since it did fire, it must already be repolarizing in late Phase 3.",
+""
+]
+},
+"fig": [
+"figs/lib/refractory-periods.svg"
 ]
 },
 {
@@ -5639,13 +5696,27 @@ window.NBME_QUIZZES = [
 "They fire larger APs"
 ],
 "a": 1,
-"e": "Recovery from inactivation needs the h gate to reopen in late Phase 3. If it never reopens, channels stay inactivated — closed and unavailable — so no new AP can fire.",
+"e": "Fast Na⁺ channels have two gates. The activation (m) gate opens at threshold to let Na⁺ in, and the inactivation (h) gate closes a moment later to stop it. After every beat the h gate has to reopen, which happens as the cell repolarizes in late Phase 3, so the channel can be used again. A channel whose h gate is closed is inactivated: it is closed and cannot be opened by any stimulus.\n\nThe toxin in the stem stops the h gate from ever reopening. The first beat happens normally, because the channels start out ready. But once they inactivate after that first upstroke they stay inactivated forever. With no available Na⁺ channels, the cell cannot make a Phase 0 upstroke, so it can never fire another action potential. It behaves as though it were stuck in a permanent absolute refractory period.\n\nThis is the same gating logic behind refractoriness. The absolute refractory period exists because h gates are closed; the relative refractory period is the window while they are reopening.\n\nTakeaway: Without h-gate recovery, Na⁺ channels stay inactivated and the cell cannot fire again.",
 "w": [
-"The plateau is a Ca²⁺/K⁺ balance.",
+"The plateau is carried by Ca²⁺ and K⁺ currents, not by Na⁺ channel recovery, so the toxin does not lengthen it. The problem only shows up when the cell tries to fire again.",
 "",
-"Myocytes have no Phase 4 depolarization.",
-"Rest is held by IK1.",
-"No channels are available to fire."
+"Ventricular cells have no pacemaker current, and inactivated Na⁺ channels cannot open at all. The toxin removes excitability rather than adding spontaneous firing.",
+"The resting potential is set by K⁺ through I_K1, which the toxin does not touch. The cell repolarizes to about −90 mV as normal; it simply has no usable Na⁺ channels.",
+"A larger AP would need more Na⁺ channels opening. Here no Na⁺ channels are available after the first beat, so there is no AP at all."
+],
+"xp": {
+"ask": "The question changes one detail of how the fast sodium channel works, the h gate can no longer reopen, and asks what that does to the cell after its first beat. It is testing whether you understand what the h gate is for.",
+"core": "Picture the fast sodium channel as a door with two locks. The m gate is the main door: it opens when the cell reaches threshold. The h gate is a safety latch: it swings shut a moment after the door opens, stopping the sodium flood. Before the channel can be used again, the latch has to swing back open, and that only happens when the membrane returns to a negative voltage during repolarization.\n\nNormally that reset happens every beat, and the time it takes is what makes the heart refractory. If a toxin jams the latch shut, the first beat works, because the channels start out reset. After that, every channel is stuck in the inactivated state. Stimulating the cell can open m gates, but sodium still cannot pass, so there is no upstroke and no new action potential.",
+"pick": [
+"A longer plateau is tempting if you think of the toxin as prolonging the action potential, the way some Na⁺ channel mutations keep a small current flowing through the plateau. But this toxin does the opposite: it keeps the channels shut, not open. The plateau depends on calcium and potassium and stays the same.",
+"",
+"Spontaneous firing is tempting if you imagine the toxin making the cells unstable. But spontaneous firing needs a pacemaker current that ventricular cells do not have, and inactivated sodium channels cannot open at all. The cells become less excitable, not more.",
+"A resting potential of 0 mV is tempting if you think the channels are stuck open, letting sodium flood in permanently. The h gate is stuck closed, which blocks sodium entry. Potassium still sets the resting potential near −90 mV.",
+"Larger action potentials are tempting if you think of the toxin as strengthening the sodium current. Jamming the h gate shut removes the sodium current completely after the first beat, so no action potential can be made at all."
+]
+},
+"fig": [
+"figs/lib/refractory-periods.svg"
 ]
 },
 {
@@ -5659,13 +5730,27 @@ window.NBME_QUIZZES = [
 "A Na⁺-carried upstroke"
 ],
 "a": 0,
-"e": "Steep Na⁺ upstroke → fast conduction. Nodal cells use a slow Ca²⁺ upstroke through L-type channels, so they conduct slowly.",
+"e": "How fast an impulse travels through cardiac tissue depends mostly on how fast the upstroke of each cell's action potential rises. A steep, powerful upstroke depolarizes the next cell quickly; a slow, weak upstroke takes longer to bring the neighbor to threshold.\n\nVentricular muscle and Purkinje fibers use fast Na⁺ channels for Phase 0. The upstroke is steep and large, so the impulse spreads quickly. Cells of the SA and AV nodes are different: their fast Na⁺ channels are inactivated at their less negative resting voltage, so their upstroke is carried by L-type Ca²⁺ channels. That upstroke is slow and small, so conduction through nodal tissue is slow.\n\nThe slow AV node is useful. It creates the AV delay that lets the atria finish emptying into the ventricles before the ventricles contract, and it limits how many impulses reach the ventricles when the atria beat very fast, as in atrial fibrillation.\n\nTakeaway: Nodal cells conduct slowly because their upstroke is carried by Ca²⁺, not fast Na⁺.",
 "w": [
 "",
-"Nodal cells have no plateau.",
-"Nodal cells have no stable rest.",
-"Not the reason for slow conduction.",
-"That would conduct fast."
+"Nodal cells have no plateau; a long Phase 2 belongs to ventricular myocytes. A plateau affects how long the AP lasts, not how fast the impulse spreads.",
+"A stable −90 mV resting potential is a feature of ventricular myocytes. Nodal cells have an unstable, less negative baseline around −60 mV.",
+"IK1 is large in ventricular cells and keeps them stable at −90 mV. Nodal cells have little IK1, which is part of why their baseline drifts upward.",
+"A Na⁺-carried upstroke is what makes ventricular muscle conduct fast. Nodal cells lack it, which is exactly why they are slow."
+],
+"xp": {
+"ask": "The stem compares conduction speed in the AV node with ventricular muscle and asks which property of nodal cells explains the slowness. It is testing the link between the type of upstroke and conduction velocity.",
+"core": "An impulse moves through the heart cell by cell. Each cell that fires pushes current into its neighbor through gap junctions, and the neighbor fires once it reaches threshold. The faster and stronger the first cell's upstroke, the faster the neighbor gets there.\n\nVentricular cells have a fast sodium upstroke: thousands of sodium channels open at once and the voltage shoots up in about a millisecond, so the signal races along. Nodal cells rest at a less negative voltage, around −60 mV, where their fast sodium channels are inactivated and unusable. They depend instead on L-type calcium channels, which open slowly and carry a smaller current, so their upstroke is gentle and the signal creeps.\n\nThat slow conduction is the AV delay, and it is protective: the atria get time to finish filling the ventricles, and very fast atrial rhythms are filtered before they reach the ventricles.",
+"pick": [
+"",
+"A long plateau is tempting because it is the most distinctive feature of cardiac action potentials. But nodal cells do not have one; the plateau belongs to ventricular muscle. And a plateau affects how long an action potential lasts, not how quickly it spreads.",
+"A stable −90 mV rest is tempting if you remember that resting voltage affects sodium channels. That is true, but it points the other way: a stable −90 mV rest keeps sodium channels ready and supports fast conduction. Nodal cells rest near −60 mV, which is why their sodium channels are out of action.",
+"A large IK1 is tempting because it is a key ventricular current and you may be looking for any current difference. Nodal cells actually have very little IK1, and IK1 sets the resting potential rather than the speed of the upstroke.",
+"A sodium-carried upstroke is the feature of fast conduction, so it is easy to pick when you see conduction in the stem. The question asks why nodal cells are slow, and the reason is that they lack this sodium upstroke and use calcium instead."
+]
+},
+"fig": [
+"figs/lib/fast-vs-slow-ap.svg"
 ]
 },
 {
@@ -5679,13 +5764,27 @@ window.NBME_QUIZZES = [
 "A more negative resting potential"
 ],
 "a": 2,
-"e": "Constant K⁺ efflux through IK1 holds the RMP near −90 mV. Blocking it removes that hold, so the resting potential becomes less negative.",
+"e": "In ventricular muscle at rest, potassium channels of the inward-rectifier type (IK1) are open and K⁺ leaks steadily out of the cell. Because the membrane is far more permeable to K⁺ than to anything else at rest, the resting potential sits close to the K⁺ equilibrium potential, about −90 mV. IK1 is what holds the cell there.\n\nBlock IK1 and the cell loses most of its resting K⁺ permeability. The small background leak of positive ions into the cell is no longer balanced by K⁺ leaving, so the membrane drifts toward a less negative value. The resting potential becomes less negative (partly depolarized).\n\nThat has knock-on effects. A partly depolarized cell has some of its fast Na⁺ channels inactivated, so its upstroke is smaller and conduction slows, and it sits closer to threshold, so it can become more excitable or fire abnormally. The same mechanism explains why hyperkalemia, which shrinks the K⁺ gradient, depolarizes the resting potential.\n\nTakeaway: IK1 holds the ventricular resting potential near −90 mV; blocking it makes rest less negative.",
 "w": [
-"Losing IK1 does not make the upstroke taller.",
-"Not the direct effect of IK1 block.",
+"A less negative resting potential inactivates some fast Na⁺ channels, so the upstroke becomes smaller, not taller.",
+"IK1 mainly works at rest and in late Phase 3. Blocking it does not shorten refractoriness; if anything, slower final repolarization and Na⁺ channel inactivation lengthen recovery.",
 "",
-"The notch is Ito.",
-"IK1 holds the cell negative."
+"The Phase 1 notch is made by the transient outward current I_to, a different K⁺ channel. IK1 block leaves the notch in place.",
+"Removing an outward K⁺ current takes away the force holding the cell negative, so the resting potential moves toward zero, not further from it."
+],
+"xp": {
+"ask": "The stem blocks one specific current, IK1, and asks what changes. To answer you need to know what IK1 does and when it is active.",
+"core": "A cell's resting voltage is set by whichever ion the membrane lets through most easily. In a resting ventricular myocyte that ion is potassium, and the channels letting it through are the inward-rectifier channels, IK1. Potassium leaking out leaves the inside negative, and the voltage settles near potassium's equilibrium potential, about −90 mV.\n\nThink of IK1 as an anchor that holds the resting voltage down. Remove the anchor and the small inward leaks of positive charge are no longer cancelled, so the voltage drifts up toward zero. The cell is now partly depolarized at rest.\n\nThis is a favorite exam idea because the same thing happens in hyperkalemia: a smaller potassium gradient weakens the anchor and depolarizes the cell, which partly inactivates sodium channels and slows conduction.",
+"pick": [
+"A taller upstroke is tempting if you think a cell closer to threshold must fire more strongly. Being partly depolarized actually inactivates some fast sodium channels, so fewer channels are available and the upstroke gets smaller.",
+"A shorter refractory period is tempting if you think of potassium blockers as speeding the cell up. Potassium channel block tends to slow repolarization, and a depolarized resting potential delays sodium channel recovery, so refractoriness does not shorten.",
+"",
+"Losing the Phase 1 notch is tempting because the notch is also made by a potassium current, so any potassium blocker seems to fit. The notch comes from I_to, the transient outward current, which is a different channel. IK1 controls the resting potential.",
+"A more negative resting potential is the direction mix-up. Since IK1 moves positive charge out, blocking it might sound like it would trap positive charge outside. In fact the potassium leak is what holds the cell negative; remove it and the voltage rises toward zero."
+]
+},
+"fig": [
+"figs/lib/ventricular-ap-currents.svg"
 ]
 },
 {
@@ -5699,13 +5798,27 @@ window.NBME_QUIZZES = [
 "A more negative resting potential"
 ],
 "a": 0,
-"e": "Phase 3 is due to massive K⁺ efflux through voltage-gated slow (delayed-rectifier) K⁺ channels. Blocking them slows repolarization and lengthens the AP.",
+"e": "After the plateau, ventricular myocytes repolarize because Ca²⁺ channels inactivate while delayed-rectifier K⁺ channels (IK) carry a large outward K⁺ current. Positive charge leaving the cell brings the voltage back down to about −90 mV. That is Phase 3.\n\nIf a drug blocks the delayed-rectifier channels, there is much less outward current to pull the voltage down. Repolarization still happens, carried by what K⁺ current remains, but it is slow, so Phase 3 is drawn out and the whole action potential gets longer. The refractory period gets longer too, because Na⁺ channels cannot recover until the membrane repolarizes.\n\nOn the ECG, a longer ventricular action potential shows as a longer QT interval. That is the intended effect of class III antiarrhythmics such as amiodarone and sotalol, but too much QT prolongation can trigger torsades de pointes.\n\nTakeaway: Blocking the delayed-rectifier K⁺ current prolongs Phase 3, the action potential and the QT interval.",
 "w": [
 "",
-"The upstroke is Na⁺ carried.",
-"The notch is Ito.",
-"Not the main expected change.",
-"Rest is held by IK1."
+"Phase 0 is carried by fast Na⁺ channels. A K⁺ channel blocker does not change how fast the upstroke rises.",
+"The Phase 1 notch comes from the transient outward current I_to, not the delayed rectifier, so it stays.",
+"Plateau height is set by the balance of Ca²⁺ in and K⁺ out early in Phase 2. The delayed rectifier's main job is ending the plateau, so blocking it lengthens the AP rather than raising the plateau.",
+"Resting potential is held by IK1, a different K⁺ channel. Blocking the delayed rectifier leaves rest at about −90 mV."
+],
+"xp": {
+"ask": "The question names a specific potassium current, the delayed rectifier, and asks what blocking it does to the action potential. You need to know which phase depends on that current.",
+"core": "Cardiac cells have several kinds of potassium channel, and each one matters at a different time. The transient outward current makes the brief Phase 1 notch. The inward rectifier holds the resting potential. The delayed rectifier is the one that slowly builds up during the plateau and then takes over, pulling the cell back down in Phase 3.\n\nSo blocking the delayed rectifier slows down the end of the action potential. The plateau runs on, the descent is slow, and the action potential gets longer. Because the cell stays depolarized longer, it also stays refractory longer.\n\nThis is how class III antiarrhythmics work: by stretching out repolarization and refractoriness, they make it harder for a re-entrant loop to keep going. The cost is a longer QT interval and a risk of torsades de pointes.",
+"pick": [
+"",
+"A slower upstroke is tempting because slowing things down is what most antiarrhythmics are known for. But a slower Phase 0 comes from blocking sodium channels (class I). The delayed rectifier is a potassium channel, so it affects repolarization, not the upstroke.",
+"Losing the Phase 1 notch is tempting because the notch is the other famous potassium event. But it is made by I_to, a separate channel that opens and closes quickly right after the peak. The delayed rectifier works later, during Phase 3.",
+"A higher plateau is tempting if you reason that less potassium leaving should push the voltage up. The early plateau is set mostly by the calcium–potassium balance, and the delayed rectifier's main job is ending the plateau. Blocking it makes the action potential longer rather than taller.",
+"A more negative resting potential is tempting if potassium block and resting voltage get linked in your mind. The resting potential depends on IK1, not the delayed rectifier. And removing an outward current would, if anything, make the cell less negative."
+]
+},
+"fig": [
+"figs/lib/ventricular-ap-currents.svg"
 ]
 },
 {
@@ -5719,13 +5832,28 @@ window.NBME_QUIZZES = [
 "A re-entrant arrhythmia"
 ],
 "a": 4,
-"e": "Heterogeneous refractory periods make re-entrant arrhythmias possible when an impulse arrives at the wrong time.",
+"e": "After a myocardial infarction, the heart muscle around the scar is patchy: some regions are healthy, some are damaged and partly depolarized, and they recover from each beat at different times. In other words, their refractory periods are uneven.\n\nThat unevenness is the setup for re-entry. Imagine a premature beat arriving early. Where one pathway has recovered it conducts, and where a neighboring pathway is still refractory it is blocked. The impulse travels around the blocked area by the recovered route, and by the time it reaches the far side of the blocked region, that region has recovered too. The impulse can now pass through it backward and come around again, re-exciting tissue in a loop. That circuit drives re-entrant arrhythmias such as ventricular tachycardia, which can degenerate into ventricular fibrillation.\n\nThe normal heart is protected because all its cells have long and similar refractory periods. Damage breaks that uniformity, and a well-timed premature beat finds the gap.\n\nTakeaway: Uneven refractory periods plus a premature beat = re-entry.",
 "w": [
-"Cardiac muscle cannot tetanize.",
-"Not the risk described.",
-"Not caused by unequal refractoriness.",
-"Not the risk described.",
+"The long cardiac refractory period prevents tetany even in diseased hearts, because each cell still cannot be re-excited until it has nearly relaxed. Uneven recovery causes arrhythmias, not sustained contraction.",
+"Complete heart block is a failure of AV conduction, usually from disease of the AV node or His–Purkinje system. Uneven ventricular refractory periods do not block AV conduction.",
+"The plateau is driven by Ca²⁺ and K⁺ currents within each cell. Differences in refractory period between regions do not remove it.",
+"The SA node is in the right atrium and is not affected by uneven ventricular recovery. A premature ventricular beat does not arrest it.",
 ""
+],
+"xp": {
+"ask": "The stem gives you two ingredients, regions with very different refractory periods and a premature beat, and asks what the patient is at risk of. It is testing whether you can recognize the recipe for re-entry.",
+"core": "In a healthy ventricle every cell has a long refractory period, and they all recover at roughly the same time. A wave of excitation sweeps across, everything becomes refractory together, and the wave dies out because there is nothing left to excite.\n\nAfter an infarction that uniformity is lost. Picture two routes side by side: one recovers quickly, the other slowly. A premature beat arrives while the slow route is still refractory, so the impulse is blocked there but passes along the fast route. It travels around and reaches the far end of the slow route just as that route recovers. Now it can go through the slow route backward and arrive back at the start, where the tissue has recovered again. The impulse keeps circling: that is re-entry.\n\nRe-entry is the mechanism behind most ventricular tachycardia after a heart attack, and it explains why antiarrhythmic drugs try to slow conduction or lengthen refractoriness: both make it harder for the loop to find recovered tissue ahead of it.",
+"pick": [
+"Tetanic contraction is tempting because the stem talks about refractory periods, and the long refractory period is famous for preventing tetany. But that protection still holds in each individual cell. The danger of uneven refractoriness between regions is an electrical loop, not a sustained contraction.",
+"Complete heart block is tempting because you may link an infarction with conduction block. Heart block is about the AV node or His–Purkinje system failing to conduct from atria to ventricles. The stem describes uneven recovery within the ventricular muscle, which sets up re-entry instead.",
+"Loss of the plateau is tempting if you think damaged tissue must lose the normal shape of its action potential. Damaged cells may have altered action potentials, but the clinical risk the stem points to, a premature beat meeting uneven recovery, is re-entry.",
+"Sinus arrest is tempting if you think of a premature beat as resetting or suppressing the pacemaker. A premature ventricular beat does not stop the SA node, and the stem's problem is in the ventricles.",
+""
+]
+},
+"fig": [
+"figs/lib/refractory-periods.svg",
+"figs/lib/re-entry.svg"
 ]
 },
 {
