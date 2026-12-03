@@ -42,8 +42,19 @@
       events:{ onReady:()=>{ ytReady=true; ytErr=""; try{ yt.setVolume(st.vol); }catch(e){} sync(); paint(); },
                onError:()=>{ ytErr="This video can't play here. Paste a different link."; paint(); },
                onStateChange:()=>paint() }}); }
-  function loadTrack(){ ytErr=""; if (!ytReady) return; const t = cur();
-    try{ if (t.list) yt.cuePlaylist({listType:"playlist", list:t.list}); else yt.cueVideoById(t.v); }catch(e){} setTimeout(sync, 400); }
+  function loadTrack(){ ytErr=""; if (!ytReady) return; const t = cur(), was = playing();
+    try{ if (t.list) (was ? yt.loadPlaylist : yt.cuePlaylist).call(yt, {listType:"playlist", list:t.list}); else (was ? yt.loadVideoById : yt.cueVideoById).call(yt, t.v); }catch(e){} setTimeout(()=>{ sync(); paint(); }, 400); }
+  // previous / next: songs inside a pasted playlist, otherwise the track list (your pasted video counts as the last one)
+  function step(d){ const t = cur();
+    if (t.list && ytReady) { try{ d<0 ? yt.previousVideo() : yt.nextVideo(); }catch(e){} setTimeout(paint, 500); return; }
+    const ids = TRACKS.map((x,i)=>i).concat(st.custom ? [-1] : []), i = ids.indexOf(st.track);
+    st.track = ids[((i<0?0:i)+d+ids.length) % ids.length]; save(); loadTrack(); paint(); }
+  function pos(){ try{ if (!ytReady) return null; const d = yt.getDuration(), c = yt.getCurrentTime(); return d>0 ? {c, d} : null; }catch(e){ return null; } }
+  const hms = s=>{ s = Math.max(0, Math.floor(s)); const h = Math.floor(s/3600), m = Math.floor(s%3600/60), x = s%60;
+    return (h ? h+":"+String(m).padStart(2,"0") : String(m)) + ":" + String(x).padStart(2,"0"); };
+  function seekTick(){ const r = document.getElementById("pmSeek"); if (!r || document.activeElement===r && r.dataset.drag) return; const P = pos();
+    r.disabled = !P; r.max = P ? Math.floor(P.d) : 1; r.value = P ? Math.floor(P.c) : 0;
+    document.getElementById("pmCur").textContent = P ? hms(P.c) : "0:00"; document.getElementById("pmDur").textContent = P ? hms(P.d) : "--:--"; }
   function playing(){ try{ return ytReady && yt.getPlayerState()===1; }catch(e){ return false; } }
   function sync(){ ytWant = st.music && st.run && st.mode==="focus";
     if (ytWant && !yt) { loadAPI(); return; }
@@ -69,7 +80,7 @@
   function mount(){ document.querySelectorAll(".pomoSlot").forEach(el=>{ if (!el.querySelector(".pomopill")) el.innerHTML = pillHTML(); }); }
   function tick(){ document.querySelectorAll(".pomopill").forEach(b=>{ const on = st.run || remain() < st.len[st.mode]*60;
       b.querySelector(".pt").textContent = on ? fmt(remain()) : "Pomodoro"; b.classList.toggle("run", st.run); b.classList.toggle("brk", st.mode!=="focus"); });
-    const big = document.getElementById("pomoBig"); if (big) big.textContent = fmt(remain());
+    const big = document.getElementById("pomoBig"); if (big) big.textContent = fmt(remain()); seekTick();
     if (st.run) { if (!document.title.startsWith("⏱")) baseTitle = document.title; document.title = "⏱ " + fmt(remain()) + " · " + LAB[st.mode]; }
     else if (document.title.startsWith("⏱")) document.title = baseTitle; }
   let baseTitle = document.title;
@@ -81,8 +92,9 @@
       <div class="pomomus">
         <div class="pmh">${NOTE}<b>Study music</b><label class="pmsw"><input type="checkbox" id="pmOn" ${st.music?"checked":""}> On</label></div>
         <div class="pmnow"><div><div class="pmt">${esc(t.name)}</div><div class="pms">${ytErr ? `<span class="pmerr">${esc(ytErr)}</span>` : !st.music ? "Music off" : np ? "Playing" : st.run && st.mode!=="focus" ? "Paused for break" : "Plays during focus"}</div></div>
-          <button class="pmbtn" data-pa="mtoggle" title="${np?"Pause music":"Play music now"}">${np?"❚❚":"▶"}</button></div>
-        <input type="range" id="pmVol" min="0" max="100" step="1" value="${st.vol}" aria-label="Music volume">
+          <div class="pmbtns"><button class="pmbtn pmsk" data-pa="prev" title="${t.list?"Previous song":"Previous track"}" aria-label="Previous"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button><button class="pmbtn" data-pa="mtoggle" title="${np?"Pause music":"Play music now"}">${np?"❚❚":"▶"}</button><button class="pmbtn pmsk" data-pa="next" title="${t.list?"Next song":"Next track"}" aria-label="Next"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button></div></div>
+        <div class="pmseek"><span id="pmCur">0:00</span><input type="range" id="pmSeek" min="0" max="1" step="1" value="0" aria-label="Position in track" disabled><span id="pmDur">--:--</span></div>
+        <div class="pmvolr" title="Volume"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg><input type="range" id="pmVol" min="0" max="100" step="1" value="${st.vol}" aria-label="Music volume"></div>
         <div class="pmchips">${TRACKS.map((x,i)=>`<button class="${st.track===i?"on":""}" data-pt="${i}">${esc(x.name)}</button>`).join("")}${st.custom ? `<button class="${st.track===-1?"on":""}" data-pt="-1">${esc(st.custom.name)}</button>` : ""}</div>
         <form class="pmform" id="pmForm"><input id="pmUrl" placeholder="Paste a YouTube link" autocomplete="off"><button>Use</button></form>
       </div>
@@ -93,7 +105,8 @@
     panel.style.top = (r.bottom+8)+"px"; panel.style.left = Math.max(8, Math.min(window.innerWidth-w-8, r.right-w))+"px"; }
   function paint(){ mount(); tick(); document.querySelectorAll(".pomopill").forEach(b=>{ const n = b.querySelector(".pn"), want = st.run && st.mode==="focus" && st.music && playing();
       if (want && !n) b.insertAdjacentHTML("beforeend", `<span class="pn">${NOTE}</span>`); if (!want && n) n.remove(); });
-    if (panel) { const L0 = document.getElementById("pomoLens"), lensOpen = !!(L0 && !L0.hidden); panel.innerHTML = panelHTML(); if (lensOpen) document.getElementById("pomoLens").hidden = false; } }
+    if (panel) { const S0 = document.getElementById("pmSeek"); if (S0 && S0.dataset.drag) return;
+      const L0 = document.getElementById("pomoLens"), lensOpen = !!(L0 && !L0.hidden); panel.innerHTML = panelHTML(); if (lensOpen) document.getElementById("pomoLens").hidden = false; seekTick(); } }
   function open(btn){ if (panel) { close(); return; } anchor = btn; panel = document.createElement("div"); panel.className="pomopanel"; document.body.appendChild(panel); paint(); place(); }
   function close(){ if (panel) panel.remove(); panel = null; anchor = null; }
   document.addEventListener("click", e=>{
@@ -103,6 +116,7 @@
     const a = e.target.closest("[data-pa]"); if (a) { const k = a.dataset.pa;
       if (k==="start") start(); else if (k==="pause") pause(); else if (k==="reset") reset();
       else if (k==="skip") { st.run=false; finish(); }
+      else if (k==="prev") step(-1); else if (k==="next") step(1);
       else if (k==="lens") { const L = document.getElementById("pomoLens"); L.hidden = !L.hidden; }
       else if (k==="mtoggle") { if (!yt) { st.music=true; save(); loadAPI(); ytWant=true; setTimeout(()=>{ try{ yt && ytReady && yt.playVideo(); }catch(e){} }, 1500); return; }
         try{ playing() ? yt.pauseVideo() : yt.playVideo(); }catch(e){} setTimeout(paint, 300); }
@@ -110,10 +124,12 @@
     const t = e.target.closest("[data-pt]"); if (t) { st.track = +t.dataset.pt; save(); loadTrack(); paint(); return; }
   });
   document.addEventListener("change", e=>{
+    if (e.target.id==="pmSeek") { delete e.target.dataset.drag; try{ ytReady && yt.seekTo(+e.target.value, true); }catch(er){} return; }
     if (e.target.id==="pmOn") { st.music = e.target.checked; save(); sync(); paint(); }
     if (e.target.dataset && e.target.dataset.pl) { const v = Math.max(1, Math.min(120, Math.round(+e.target.value||1))); st.len[e.target.dataset.pl] = v; if (!st.run && st.mode===e.target.dataset.pl) st.left = v*60; save(); tick(); }
   });
-  document.addEventListener("input", e=>{ if (e.target.id==="pmVol") { st.vol = +e.target.value; save(); try{ yt && ytReady && yt.setVolume(st.vol); }catch(er){} } });
+  document.addEventListener("input", e=>{ if (e.target.id==="pmSeek") { e.target.dataset.drag = "1"; const c = document.getElementById("pmCur"); if (c) c.textContent = hms(+e.target.value); return; }
+    if (e.target.id==="pmVol") { st.vol = +e.target.value; save(); try{ yt && ytReady && yt.setVolume(st.vol); }catch(er){} } });
   document.addEventListener("submit", e=>{ if (e.target.id!=="pmForm") return; e.preventDefault();
     const inp = document.getElementById("pmUrl"), r = parseYT(inp.value);
     if (!r) { inp.value=""; inp.placeholder="That isn't a YouTube link"; return; }

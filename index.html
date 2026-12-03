@@ -1035,9 +1035,10 @@ html.jjlock .cpick{visibility:hidden}
 .pmh{display:flex;align-items:center;gap:7px;margin-bottom:8px} .pmh b{font-weight:600}
 .pmsw{margin-left:auto;font-size:12px;color:var(--muted);display:flex;align-items:center;gap:4px}
 .pmnow{display:flex;align-items:center;gap:10px;background:rgba(127,127,127,.09);border-radius:8px;padding:8px 10px}
-.pmnow>div{flex:1;min-width:0} .pmt{font-weight:600} .pms{font-size:12px;color:var(--muted)} .pmerr{color:var(--red)}
+.pmnow>div:first-child{flex:1;min-width:0} .pmbtns{display:flex;align-items:center;gap:6px;flex:none} .pmbtn.pmsk{width:28px;height:28px;background:transparent;color:inherit;border:1px solid rgba(127,127,127,.35);display:grid;place-items:center;padding:0} .pmbtn.pmsk:hover{border-color:#1f4e79;color:#1f4e79}
+.pmseek{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums} .pmseek span{min-width:36px} .pmseek span:last-child{text-align:right} #pmSeek{flex:1;margin:0;accent-color:#1f4e79} #pmSeek:disabled{opacity:.45} .pmt{font-weight:600} .pms{font-size:12px;color:var(--muted)} .pmerr{color:var(--red)}
 .pmbtn{width:34px;height:34px;border-radius:50%;border:none;background:#1f4e79;color:#fff;font-size:12px;cursor:pointer;flex:none}
-#pmVol{width:100%;margin:10px 0 6px}
+.pmvolr{display:flex;align-items:center;gap:8px;margin:10px 0 6px;color:var(--muted)} #pmVol{flex:1;width:auto;margin:0}
 .pmchips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px} .pmchips button{border-radius:14px;padding:4px 10px;font-size:12px}
 .pmform{display:flex;gap:6px} .pmform input{flex:1;min-width:0;font:inherit;font-size:12.5px;padding:6px 8px;border:1px solid var(--line2);border-radius:7px;background:transparent;color:var(--text)}
 .pomofoot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line2);margin-top:12px;padding-top:10px;font-size:12px;color:var(--muted)} .pomofoot b{color:var(--text)}
@@ -1500,7 +1501,7 @@ button.dst:hover{background:var(--hover)}
 <script src="crs-histology.js?v=3"></script>
 <script src="crs-genetics.js?v=4"></script>
 <script src="eth-final.js?v=2"></script>
-<script src="pomo.js?v=2"></script>
+<script src="pomo.js?v=3"></script>
 <script src="genetics-blueprint.js?v=1"></script>
 <script src="pbmr.js?v=1"></script>
 <script src="mocks.js?v=4"></script>
@@ -6503,7 +6504,7 @@ window.JJ_STATS = function(st){
 // ---- Updates: version.json says which version is live. When it's newer than this page, a card offers a refresh
 // (skips the logo intro). After a refresh to a new version, "What's new" lists every change since the last one seen.
 const JJ_VERSION = "2026-12-03a";
-const JJ_BUILD = "20261203165525";      // changes on every push, quiet ones included
+const JJ_BUILD = "20261203170507";      // changes on every push, quiet ones included
 const UPD_ICON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>';
 let updLater = "";
 async function updFetch(){ const r = await fetch("version.json?t=" + Date.now(), {cache:"no-store"}); if (!r.ok) throw new Error(r.status); return r.json(); }
