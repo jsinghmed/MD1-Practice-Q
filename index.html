@@ -1417,7 +1417,7 @@ button.dst:hover{background:var(--hover)}
 #hlmHint{position:fixed;left:50%;bottom:72px;transform:translateX(-50%);z-index:61;display:flex;gap:14px;align-items:center;background:#1e3a5f;color:#fff;border-radius:99px;padding:8px 18px;font-size:13px;box-shadow:0 6px 20px rgba(0,0,0,.25);white-space:nowrap}
 #hlmHint span{opacity:.85}
 </style>
-<link rel="stylesheet" href="pages.css?v=23">
+<link rel="stylesheet" href="pages.css?v=24">
 </head>
 <body>
 <div class="c100v" id="c100v" hidden role="dialog" aria-label="100 D&amp;GA Conceptions">
@@ -4260,8 +4260,14 @@ function renderQBank(){
     <label class="qxnum">Number <input type="number" id="qxN" min="1" max="${Math.max(1,avail)}" step="1" placeholder="All" value="${esc(X.n)}"></label>
     <span class="qxmode">${[["tutor","Tutor"],["timed","Timed"]].map(([k,l])=>`<button class="qxpill ${X.mode===k?"on":""}" data-qxm="${k}">${cb(X.mode===k,"")}${l}</button>`).join("")}</span>
     <button class="qxstart" data-qx="start" ${avail?"":"disabled"}>${avail ? `Start ${n.toLocaleString()} question${n===1?"":"s"}` : "No questions match"}</button></div>`;
-  showPage(h + `</div>`);
+  showPage(h + `</div>`); qxPin();
 }
+function qxPin(){   // the start bar is pinned to the bottom edge of the window, across the main area
+  const g = document.querySelector(".qbx .qxgo"), m = $("main"); if (!g || !m) return;
+  const r = m.getBoundingClientRect(); g.style.left = r.left + "px"; g.style.width = m.clientWidth + "px";
+  const pg = document.querySelector(".qbx"); if (pg) pg.style.paddingBottom = (g.offsetHeight + 20) + "px";
+}
+window.addEventListener("resize", ()=>qxPin());
 function qxStart(){
   const X = qxState(), T = qxTree(), ids = qxPool(X, T).filter(id=>qxPass(byId[id], X));
   if (!ids.length) return;
@@ -6486,7 +6492,7 @@ window.JJ_STATS = function(st){
 // ---- Updates: version.json says which version is live. When it's newer than this page, a card offers a refresh
 // (skips the logo intro). After a refresh to a new version, "What's new" lists every change since the last one seen.
 const JJ_VERSION = "2026-12-02b";
-const JJ_BUILD = "20261203161242";      // changes on every push, quiet ones included
+const JJ_BUILD = "20261203162444";      // changes on every push, quiet ones included
 const UPD_ICON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>';
 let updLater = "";
 async function updFetch(){ const r = await fetch("version.json?t=" + Date.now(), {cache:"no-store"}); if (!r.ok) throw new Error(r.status); return r.json(); }

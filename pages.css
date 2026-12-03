@@ -841,3 +841,7 @@ button.pev{width:100%;text-align:left;border-top:0;border-right:0;border-bottom:
  .qxstart{width:100%;margin-left:0;padding:10px}
  .dxci b{white-space:normal} .dxcont{gap:10px} .dxcont .dxgo,.dxcont .dxgo2{flex:1}
 }
+.qbx .qxgo{position:fixed!important;bottom:0;margin:0!important;border-radius:0!important;border-left:none!important;border-right:none!important;border-bottom:none!important;z-index:40;padding:12px 28px!important;box-shadow:0 -6px 18px rgba(0,0,0,.08)}
+.qbx{min-height:0!important}
+.qbx .qxgo{padding-right:86px!important}
+@media (max-width:700px){ .qbx .qxgo{padding:10px 12px 10px!important;padding-right:12px!important} }
