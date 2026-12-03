@@ -1,6 +1,57 @@
 {
- "v": "2026-12-02b",
+ "v": "2026-12-03a",
  "notes": [
+  {
+   "v": "2026-12-03a",
+   "date": "Dec 3, 2026",
+   "groups": [
+    {
+     "h": "New look",
+     "items": [
+      {
+       "tag": "new",
+       "title": "New QBank page",
+       "text": "Pick subjects, lectures or single topics, filter by Unused, Incorrect, Marked, source and difficulty, then start in Tutor or Timed mode from the bar at the bottom. Each lecture still has its own quick Start button."
+      },
+      {
+       "tag": "new",
+       "title": "Exam-style explanations",
+       "text": "After you answer, the explanation opens on the right half of the screen, with each answer choice explained as (Choice A), (Choice B) and so on. The Question Status list shows a dot next to unanswered questions."
+      },
+      {
+       "tag": "imp",
+       "title": "Cleaner dashboard and sidebar",
+       "text": "A simpler dashboard with your performance, QBank usage and a countdown to your next exam. The sidebar is navy, the module switcher sits at the top of it, and NBME now has its own group with the dashboard and study guides."
+      }
+     ]
+    },
+    {
+     "h": "Tools",
+     "items": [
+      {
+       "tag": "new",
+       "title": "Pomodoro timer with study music",
+       "text": "Tap Pomodoro in the top bar for 25-minute focus sessions and breaks. Pick saxophone, lofi, ambient, classical or brown noise, or paste your own YouTube link. Music plays during focus and pauses on breaks."
+      }
+     ]
+    },
+    {
+     "h": "New questions",
+     "items": [
+      {
+       "tag": "new",
+       "title": "CRS Physiology · Lecture 17 · Lung Volumes and Capacities",
+       "text": "New slide questions added."
+      },
+      {
+       "tag": "new",
+       "title": "Ethics Final Review",
+       "text": "New questions added."
+      }
+     ]
+    }
+   ]
+  },
   {
    "v": "2026-12-02b",
    "date": "Dec 2, 2026",

@@ -8637,6 +8637,147 @@ window.NBME_QUIZZES = [
  "fig": [
   "figs/crs/rph-henry"
  ]
+},
+{
+ "t": "Lecture 17 · Lung Volumes and Capacities",
+ "s": "A 68-year-old man with a 50-pack-year history has pulmonary function tests. Helium dilution gives an FRC of 3.1 L; body plethysmography gives 4.6 L. FEV1/FVC is 48%. Which statement best explains the two FRC values?",
+ "c": [
+  "The difference reflects normal test variation",
+  "Plethysmography also counts trapped gas",
+  "Helium was absorbed into the pulmonary circulation",
+  "Helium dilution overestimates FRC in emphysema",
+  "Plethysmography measures residual volume instead of FRC"
+ ],
+ "a": 1,
+ "e": "With FEV1/FVC of 48% this smoker has severe obstruction (COPD/emphysema). Helium dilution measures only gas in airways that communicate with the mouth; air trapped behind collapsed small airways and bullae never mixes with helium, so FRC is underestimated. Body plethysmography uses Boyle's law at the end of a quiet expiration and measures all thoracic gas, including trapped air. The 1.5-L difference estimates trapped gas.\n\nWhy the other choices are wrong:\n• Helium dilution overestimates FRC in emphysema: Helium dilution underestimates, not overestimates, FRC in emphysema because it misses non-communicating gas.\n• Plethysmography measures residual volume instead of FRC: The shutter closes at the end of a quiet expiration, so plethysmography measures FRC, not RV.\n• Helium was absorbed into the pulmonary circulation: Helium is inert and insoluble, so absorption isn't the reason for the difference.\n• The difference reflects normal test variation: A 1.5-L gap far exceeds normal variation and shows substantial air trapping.\n\nTakeaway: In COPD, plethysmography FRC exceeds helium FRC by the volume of trapped gas.",
+ "w": [
+  "A 1.5-L gap far exceeds normal variation and shows substantial air trapping.",
+  "Correct: In COPD, plethysmography FRC exceeds helium FRC by the volume of trapped gas.",
+  "Helium is inert and insoluble, so absorption isn't the reason for the difference.",
+  "Helium dilution underestimates, not overestimates, FRC in emphysema because it misses non-communicating gas.",
+  "The shutter closes at the end of a quiet expiration, so plethysmography measures FRC, not RV."
+ ],
+ "fig": [
+  "figs/crs/rph2-helium",
+  "figs/crs/rph2-pleth"
+ ]
+},
+{
+ "t": "Lecture 17 · Lung Volumes and Capacities",
+ "s": "A 45-year-old woman presents with sudden pleuritic chest pain and dyspnea. Her tidal volume is 450 mL, PaCO2 is 36 mmHg and mixed expired PCO2 is 18 mmHg. What is her physiological dead space?",
+ "c": [
+  "180 mL",
+  "90 mL",
+  "405 mL",
+  "225 mL",
+  "150 mL"
+ ],
+ "a": 3,
+ "e": "Bohr equation: VD = VT × (PaCO2 − PECO2)/PaCO2 = 450 × (36 − 18)/36 = 450 × 0.5 = 225 mL. Normal physiological dead space is about 150 mL and equals anatomical dead space. The extra 75 mL is alveolar dead space from alveoli ventilated but not perfused, as in pulmonary embolism, which fits her sudden pleuritic pain.\n\nWhy the other choices are wrong:\n• 150 mL: 150 mL is a normal anatomical dead space; her expired PCO2 is far too low for that.\n• 180 mL: 180 mL uses the expired PCO2 as the dead space fraction numerator by mistake.\n• 90 mL: 90 mL divides by twice the arterial PCO2, halving the true fraction.\n• 405 mL: 405 mL multiplies tidal volume by 0.9, an arithmetic error in the fraction.\n\nTakeaway: VD = VT × (PaCO2 − PECO2)/PaCO2; a high VD with acute dyspnea suggests PE.",
+ "w": [
+  "180 mL uses the expired PCO2 as the dead space fraction numerator by mistake.",
+  "90 mL divides by twice the arterial PCO2, halving the true fraction.",
+  "405 mL multiplies tidal volume by 0.9, an arithmetic error in the fraction.",
+  "Correct: VD = VT × (PaCO2 − PECO2)/PaCO2; a high VD with acute dyspnea suggests PE.",
+  "150 mL is a normal anatomical dead space; her expired PCO2 is far too low for that."
+ ],
+ "fig": [
+  "figs/crs/rph2-deadspace"
+ ]
+},
+{
+ "t": "Lecture 17 · Lung Volumes and Capacities",
+ "s": "A 30-year-old man takes a large dose of a sedative. His CO2 production is unchanged, and his alveolar ventilation falls to one-third of normal. If his baseline PaCO2 was 40 mmHg, what is his new PaCO2?",
+ "c": [
+  "About 13 mmHg",
+  "Unchanged at 40 mmHg",
+  "About 60 mmHg",
+  "About 80 mmHg",
+  "About 120 mmHg"
+ ],
+ "a": 4,
+ "e": "PACO2 = (VCO2 × K)/VA. With VCO2 constant, PaCO2 is inversely proportional to alveolar ventilation. Cutting VA to one-third triples PaCO2: 40 × 3 = 120 mmHg, causing severe respiratory acidosis.\n\nWhy the other choices are wrong:\n• About 13 mmHg: 13 mmHg is what happens if ventilation triples, not falls to a third.\n• About 80 mmHg: 80 mmHg corresponds to halving ventilation, not cutting it to one-third.\n• About 60 mmHg: 60 mmHg assumes PaCO2 rises by only half its value.\n• Unchanged at 40 mmHg: PaCO2 can't stay normal when ventilation falls and CO2 production doesn't.\n\nTakeaway: PaCO2 is inversely proportional to alveolar ventilation.",
+ "w": [
+  "13 mmHg is what happens if ventilation triples, not falls to a third.",
+  "PaCO2 can't stay normal when ventilation falls and CO2 production doesn't.",
+  "60 mmHg assumes PaCO2 rises by only half its value.",
+  "80 mmHg corresponds to halving ventilation, not cutting it to one-third.",
+  "Correct: PaCO2 is inversely proportional to alveolar ventilation."
+ ],
+ "fig": [
+  "figs/crs/rph2-deadspace"
+ ]
+},
+{
+ "t": "Lecture 17 · Lung Volumes and Capacities",
+ "s": "A healthy volunteer performs three forced expirations with increasing effort. Peak flow rises each time, but the curves overlap after the first 20% of the breath. What is the mechanism of the overlap?",
+ "c": [
+  "Dynamic airway compression",
+  "Expiratory muscle fatigue after the peak",
+  "Negative pleural pressure opening the airways",
+  "Rising airway resistance from mucus",
+  "Loss of surfactant at low lung volumes"
+ ],
+ "a": 0,
+ "e": "Forced expiration makes pleural pressure strongly positive. Pressure inside the airway falls along its length; at the equal pressure point it equals pleural pressure, and downstream the airway is compressed. More effort raises both driving and compressing pressures equally, so flow depends only on lung volume and recoil. Only the first ~20% (peak flow) and all of inspiration are effort dependent.\n\nWhy the other choices are wrong:\n• Expiratory muscle fatigue after the peak: Fatigue would make later curves differ between efforts, not overlap exactly.\n• Rising airway resistance from mucus: Mucus would affect all phases and doesn't explain effort independence in a healthy person.\n• Negative pleural pressure opening the airways: Negative pleural pressure occurs in inspiration and opens airways; forced expiration makes it positive.\n• Loss of surfactant at low lung volumes: Surfactant isn't consumed during a breath and doesn't cause flow limitation.\n\nTakeaway: After peak flow, expiration is effort independent because of dynamic compression.",
+ "w": [
+  "Correct: After peak flow, expiration is effort independent because of dynamic compression.",
+  "Fatigue would make later curves differ between efforts, not overlap exactly.",
+  "Negative pleural pressure occurs in inspiration and opens airways; forced expiration makes it positive.",
+  "Mucus would affect all phases and doesn't explain effort independence in a healthy person.",
+  "Surfactant isn't consumed during a breath and doesn't cause flow limitation."
+ ],
+ "fig": [
+  "figs/crs/rph2-effort",
+  "figs/crs/rph2-fvloop"
+ ]
+},
+{
+ "t": "Lecture 17 · Lung Volumes and Capacities",
+ "s": "A 55-year-old woman has FEV1 1.9 L, FVC 2.3 L and TLC 62% of predicted. Her flow-volume loop is tall, narrow and shifted to low volumes. Which condition fits best?",
+ "c": [
+  "Chronic obstructive pulmonary disease",
+  "Centriacinar emphysema",
+  "Idiopathic pulmonary fibrosis",
+  "Normal lung function",
+  "Moderate persistent asthma"
+ ],
+ "a": 2,
+ "e": "FEV1/FVC = 1.9/2.3 = 83%, normal or high; TLC is reduced. This is a restrictive defect. Stiff fibrotic lungs shrink all volumes, while strong recoil and radial traction keep airways open and flow high for the volume, giving a tall, narrow loop shifted to low volumes.\n\nWhy the other choices are wrong:\n• Chronic obstructive pulmonary disease: COPD lowers the ratio below 70% and raises TLC through air trapping.\n• Moderate persistent asthma: Asthma is obstructive with a low ratio and a scooped expiratory limb.\n• Centriacinar emphysema: Emphysema raises TLC, FRC and RV and lowers the ratio.\n• Normal lung function: A TLC of 62% of predicted is clearly reduced.\n\nTakeaway: Normal or high FEV1/FVC with low TLC and a narrow loop = restriction (fibrosis).",
+ "w": [
+  "COPD lowers the ratio below 70% and raises TLC through air trapping.",
+  "Emphysema raises TLC, FRC and RV and lowers the ratio.",
+  "Correct: Normal or high FEV1/FVC with low TLC and a narrow loop = restriction (fibrosis).",
+  "A TLC of 62% of predicted is clearly reduced.",
+  "Asthma is obstructive with a low ratio and a scooped expiratory limb."
+ ],
+ "fig": [
+  "figs/crs/rph2-loops",
+  "figs/crs/rph2-matrix"
+ ]
+},
+{
+ "t": "Lecture 17 · Lung Volumes and Capacities",
+ "s": "A man has inspiratory capacity 3.5 L, expiratory reserve volume 1.0 L and residual volume 1.3 L. What is his total lung capacity?",
+ "c": [
+  "2.3 L",
+  "4.5 L",
+  "4.8 L",
+  "5.8 L",
+  "6.8 L"
+ ],
+ "a": 3,
+ "e": "FRC = ERV + RV = 1.0 + 1.3 = 2.3 L. TLC = IC + FRC = 3.5 + 2.3 = 5.8 L. Check: VC = IC + ERV = 4.5 L, and VC + RV = 5.8 L.\n\nWhy the other choices are wrong:\n• 4.8 L: 4.8 L adds IC and RV but leaves out ERV, which is part of FRC.\n• 4.5 L: 4.5 L is IC plus ERV, the vital capacity, without RV.\n• 2.3 L: 2.3 L is the FRC, ERV plus RV, not the whole lung.\n• 6.8 L: 6.8 L counts ERV twice by adding VC and FRC.\n\nTakeaway: TLC = IC + FRC = VC + RV.",
+ "w": [
+  "2.3 L is the FRC, ERV plus RV, not the whole lung.",
+  "4.5 L is IC plus ERV, the vital capacity, without RV.",
+  "4.8 L adds IC and RV but leaves out ERV, which is part of FRC.",
+  "Correct: TLC = IC + FRC = VC + RV.",
+  "6.8 L counts ERV twice by adding VC and FRC."
+ ],
+ "fig": [
+  "figs/crs/rph2-spirogram"
+ ]
 }
 ]
 }
