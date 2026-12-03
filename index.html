@@ -2494,7 +2494,8 @@ function addSection(sec){            // same as the start-up loop above, for a s
   SEARCH_IDX.push(...qs.map(searchEntry));   // so the late-loaded section (Ethics) is searchable too
   const add = c=>{ STATIC.push(c); STATIC_BY_KEY[c.key] = c; };
   add({key:sec.prefix+":all", name:sec.all, sec:sec.name, pfx:sec.prefix, course:co, head:true, ids:qs.map(q=>q.id), kind:"static"});
-  sec.topics.forEach(t=>{ const ids = qs.filter(q=>q.t===t).map(q=>q.id); if (ids.length) add({key:sec.prefix+":t:"+t, name:t, sec:sec.name, pfx:sec.prefix, course:co, ids, kind:"static"}); });
+  if (!sec.hideTopics) sec.topics.forEach(t=>{ const ids = qs.filter(q=>q.t===t).map(q=>q.id); if (ids.length) add({key:sec.prefix+":t:"+t, name:t, sec:sec.name, pfx:sec.prefix, course:co, ids, kind:"static"}); });
+  (sec.extra||[]).forEach(x=>{ const ids = qs.filter(x.f).map(q=>q.id); if (ids.length) add({key:sec.prefix+":x:"+(x.key||x.name), name:x.name, sec:sec.name, pfx:sec.prefix, course:co, ids, sub:!x.main, hide:!!x.hide, kind:"static"}); });
   SECTIONS.push(sec); SEC_BY_PFX[sec.prefix] = sec;
   const c = COURSE_BY_ID[co]; c.sections.push(sec); c.items.push(...qs);
 }
@@ -2563,7 +2564,7 @@ async function usmleDataKey(personal){
 async function usmleLoadEnc(k){
   const key = await usmleDataKey(k);
   for (const f of USMLE_FILES) {
-    const r = await fetch(f, {cache:"force-cache"}); if (!r.ok) continue;
+    const r = await fetch(f, {cache:"no-cache"}); if (!r.ok) continue;
     const buf = await r.arrayBuffer();
     const plain = await crypto.subtle.decrypt({name:"AES-GCM", iv:new Uint8Array(buf.slice(0,12))}, key, buf.slice(12));
     const D = JSON.parse(await new Response(new Blob([plain]).stream().pipeThrough(new DecompressionStream("gzip"))).text());
@@ -2571,7 +2572,9 @@ async function usmleLoadEnc(k){
     (D.sections||[]).forEach(sec=>{
       if (SEC_BY_PFX[sec.prefix] || !COURSE_BY_ID[sec.course]) return;
       sec.qs.forEach(q=>{ if (q.eimg) q.eimg = q.eimg.map(fix); if (q.chtml) q.c = q.c.map(fix); });
-      addSection({course:sec.course, name:sec.name, all:sec.all, prefix:sec.prefix, topics:sec.topics||[], qs:sec.qs, adminOnly:true});
+      // Organized by body system (broad subject), then topic under it; every question keeps its document ID (q.qid).
+      const extra = (sec.groups||[]).flatMap(([sy,ts])=>[{main:true, name:sy, key:sy, f:q=>q.sys===sy}].concat(ts.map(t=>({name:t, key:sy+" · "+t, f:q=>q.sys===sy && q.t===t}))));
+      addSection({course:sec.course, name:sec.name, all:sec.all, prefix:sec.prefix, topics:sec.topics||[], qs:sec.qs, adminOnly:true, hideTopics:!!sec.groups, extra});
     });
   }
 }
