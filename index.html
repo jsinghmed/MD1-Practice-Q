@@ -1508,7 +1508,7 @@ button.dst:hover{background:var(--hover)}
 <script src="crs-anatomy.js?v=4"></script>
 <script src="crs-biochem.js?v=15"></script>
 <script src="crs-physiology.js?v=26"></script>
-<script src="nbme.js?v=28"></script>
+<script src="nbme.js?v=29"></script>
 <script src="xp-crs.js?v=1"></script>
 <script src="viz-links.js?v=3"></script>
 <script src="followups/manifest.js?v=14"></script>
@@ -2057,8 +2057,8 @@ const UWORLD = {
 const MEHL_BOOKS = {
   cardio: {name:"HY Cardio", url:"mehlman/HY%20Cardio.pdf", pfx:["cpr","ncp1"]},
   biochem: {name:"HY Biochem", url:"mehlman/HY%20Biochem.pdf", pfx:["cbr","ncb1"]},
-  pulm: {name:"HY Pulmonary", url:"mehlman/HY%20Pulmonary.pdf", pfx:["cbr","ncb1","cpr","ncp1"]},
-  arrows: {name:"HY Arrows", url:"mehlman/HY%20Arrows.pdf", pfx:["cpr","ncp1","cbr","ncb1"]}
+  pulm: {name:"HY Pulmonary", url:"mehlman/HY%20Pulmonary.pdf", pfx:["cbr","ncb1","cpr","ncp1","ncr1"]},
+  arrows: {name:"HY Arrows", url:"mehlman/HY%20Arrows.pdf", pfx:["cpr","ncp1","ncr1","cbr","ncb1"]}
 };
 const MEHL = [
   ["cardio", /torsades|QT prolong/i, 24, "Torsades, QT prolongation & ECG waves"],
@@ -2402,7 +2402,7 @@ const GUIDES = {
         ["msk-biochem","MSK Biochemistry","Glycolysis, glycogen & storage diseases, GAGs, collagen & elastin",4],
         ["msk-anatomy","MSK Anatomy","Upper & lower limb: plexus, nerve injuries, compartments, joints, vessels",6],
         ["msk-embryology","MSK Embryology","Bone formation, growth plate, vertebrae, skull & sutures, limbs, skin",3]],
-  crs: [["crs-biochem","CRS Biochemistry NBME guide","High-yield, commonly tested NBME content · Lecture 1–10 · grows with each lecture",0],["crs-physiology","CRS Physiology NBME guide","High-yield, commonly tested NBME content · Lecture 1–17 · grows with each lecture",0],["crs-histology","CRS Histology NBME guide","Every slide from Lectures 1–5 and 8: smooth & cardiac muscle, arteries, capillaries & veins, blood, granulopoiesis & megakaryocytopoiesis, alveoli & pneumocytes",0],["crs-anatomy","CRS Anatomy NBME guide","Thorax, Lectures 1–11: chest wall, mediastinum, heart, pericardium, lungs, airways, diaphragm, esophagus, radiology, clinicals",0],["crs-embryology","CRS Embryology HY guide","Cardiovascular and respiratory embryology: heart tube, septation, defects, fetal circulation, arches, veins, lungs, diaphragm",0]]
+  crs: [["crs-biochem","CRS Biochemistry NBME guide","High-yield, commonly tested NBME content · Lecture 1–10 · grows with each lecture",0],["crs-physiology","CRS Cardiovascular Physiology NBME guide","High-yield, commonly tested NBME content · Lectures 1–13: cardiac AP, cycle, hemodynamics, BP control, ECG, microcirculation, heart sounds",0],["crs-physiology-resp","CRS Respiratory & Blood Physiology NBME guide","High-yield, commonly tested NBME content · Lectures 14–17: hemostasis, blood groups, respiratory physiology · grows with each lecture",0],["crs-histology","CRS Histology NBME guide","Every slide from Lectures 1–5 and 8: smooth & cardiac muscle, arteries, capillaries & veins, blood, granulopoiesis & megakaryocytopoiesis, alveoli & pneumocytes",0],["crs-anatomy","CRS Anatomy NBME guide","Thorax, Lectures 1–11: chest wall, mediastinum, heart, pericardium, lungs, airways, diaphragm, esophagus, radiology, clinicals",0],["crs-embryology","CRS Embryology HY guide","Cardiovascular and respiratory embryology: heart tube, septation, defects, fetal circulation, arches, veins, lungs, diaphragm",0]]
 };
 function guideCards(list){
   return `<div class="gdgrid">` + list.map(([f,nm,desc,pg])=>`<div class="gdcard"><div class="gdi">${NVI.guide}</div><div class="gdt"><b>${esc(nm)}</b><small>${esc(desc)}</small><span class="gdm">${pg?"PDF":"Read on site or download as PDF · updated each lecture"}</span></div>
@@ -2417,7 +2417,7 @@ function renderGuideView(){
     <div class="gvhead"><h2>${esc(nm)}</h2><p class="sub">${esc(desc)}</p><div class="gvleg"><span><span class="hy">Red</span> = extra high yield (classic NBME)</span><span>Black/white = core content</span><span class="mn">Italic = mnemonic</span><span class="ghlnote">Select any text to highlight it</span></div></div>`;
   if (!window.GUIDE_HTML) {
     showPage(`<div class="page gview">${top}<div class="emptybox"><p>Loading study guide…</p></div></div>`);
-    if (!guideLoading) { guideLoading = true; const sc = document.createElement("script"); sc.src = "guides.js?v=29";
+    if (!guideLoading) { guideLoading = true; const sc = document.createElement("script"); sc.src = "guides.js?v=30";
       sc.onload = ()=>{ guideLoading = false; if (view==="guide") renderGuideView(); };
       sc.onerror = ()=>{ guideLoading = false; toast("Couldn't load the study guide — check your connection"); };
       document.head.appendChild(sc); }
@@ -2439,7 +2439,7 @@ async function guidePdf(f, btn, withHl){
   const nm = info.g[1].replace(/ NBME guide$/,""), desc = info.g[2], old = btn.innerHTML;
   btn.dataset.busy = "1"; btn.innerHTML = "Preparing PDF…";
   try {
-    if (!window.GUIDE_HTML) await gpdfScript("guides.js?v=29");
+    if (!window.GUIDE_HTML) await gpdfScript("guides.js?v=30");
     for (const s of GPDF_LIBS) await gpdfScript(s);
     const yr = new Date().getFullYear(), RED = "#c00000", NAVY = "#0b2447";
     let ghtml = window.GUIDE_HTML[f] || "";
@@ -3879,7 +3879,7 @@ function splitShow(src){
   if (k==="u") { const [url, t] = v.split("|"); frame(url, t||"Study tool"); return; }
   if (k==="g") {
     if (!window.GUIDE_HTML) { b.innerHTML = `<div class="spempty">Loading study guide…</div>`;
-      const sc = document.createElement("script"); sc.src = "guides.js?v=29"; sc.onload = ()=>{ if (splitSrc==="g:"+v) splitShow(splitSrc); }; document.head.appendChild(sc); return; }
+      const sc = document.createElement("script"); sc.src = "guides.js?v=30"; sc.onload = ()=>{ if (splitSrc==="g:"+v) splitShow(splitSrc); }; document.head.appendChild(sc); return; }
     b.innerHTML = `<article class="gvbody" data-gk="${esc(v)}">${window.GUIDE_HTML[v] || "<p>Study guide not found.</p>"}</article>`; fixImgs && fixImgs(b); ghlApply(b.querySelector(".gvbody")); b.scrollTop = 0; }
 }
 document.addEventListener("click", e=>{ const b = e.target.closest && e.target.closest("[data-split]"); if (!b) return; e.preventDefault(); $("side").classList.remove("open"); splitToggle(); });
@@ -6504,7 +6504,7 @@ window.JJ_STATS = function(st){
 // ---- Updates: version.json says which version is live. When it's newer than this page, a card offers a refresh
 // (skips the logo intro). After a refresh to a new version, "What's new" lists every change since the last one seen.
 const JJ_VERSION = "2026-12-03a";
-const JJ_BUILD = "20261203172016";      // changes on every push, quiet ones included
+const JJ_BUILD = "20261203173206";      // changes on every push, quiet ones included
 const UPD_ICON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>';
 let updLater = "";
 async function updFetch(){ const r = await fetch("version.json?t=" + Date.now(), {cache:"no-store"}); if (!r.ok) throw new Error(r.status); return r.json(); }
