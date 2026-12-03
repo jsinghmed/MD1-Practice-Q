@@ -5867,13 +5867,27 @@ window.NBME_QUIZZES = [
 "The atria lack gap junctions"
 ],
 "a": 2,
-"e": "The AV bundle of His runs in the interventricular septum and is the ONLY muscular connection between the atria and ventricles.",
+"e": "The atria and ventricles are separated by the cardiac fibrous skeleton, a ring of dense connective tissue around the valves. Connective tissue does not conduct electrical impulses, so it acts like insulation between the upper and lower chambers.\n\nThere is exactly one way through that insulation: the AV bundle of His. The impulse from the atria reaches the AV node in the interatrial septum, passes into the bundle of His, which pierces the fibrous skeleton in the interventricular septum, and then spreads down the bundle branches and Purkinje fibers. Because the bundle of His is the only muscular link, destroying it leaves no other route, and atrial activity can no longer reach the ventricles. That is complete (third-degree) heart block.\n\nThe atria keep beating at the SA node's rate. The ventricles, now cut off, are driven by a slower escape pacemaker below the block, usually Purkinje fibers at 20–40/min, so the ECG shows P waves and QRS complexes that have no relationship to each other.\n\nTakeaway: The bundle of His is the only muscular connection between atria and ventricles; destroy it and the result is complete heart block.",
 "w": [
-"The SA node is in the right atrial wall.",
-"The AV node is in the interatrial septum.",
+"The SA node is in the right atrial wall, not the fibrous skeleton. Even if the atria were driven by another focus, the problem here is that their impulses cannot cross to the ventricles.",
+"The AV node sits in the interatrial septum, above the fibrous skeleton. The structure that crosses into the ventricles is the bundle of His.",
 "",
-"Purkinje fibers are ventricular.",
-"Atria have gap junctions."
+"Purkinje fibers spread the impulse through the ventricles; they do not conduct back up to the atria. Their direction is not why atrial activity fails to reach the ventricles.",
+"Atrial myocytes are joined by gap junctions just like ventricular cells. The atria still conduct well among themselves; the barrier is the fibrous skeleton between atria and ventricles."
+],
+"xp": {
+"ask": "The stem destroys one structure, the bundle of His, and asks why that alone stops atrial activity from reaching the ventricles. It is testing whether you know that the heart's upper and lower chambers are electrically insulated from each other except at one point.",
+"core": "Think of the heart as two rooms separated by a wall of insulation, the fibrous skeleton that holds the valves. The electrical signal can spread freely within each room through gap junctions, but it cannot pass through the wall.\n\nThere is a single doorway in that wall: the bundle of His. Every normal beat goes SA node, across the atria, into the AV node, through the bundle of His, then down the bundle branches and Purkinje fibers. Close the doorway and the signal is trapped in the atria.\n\nThe ventricles do not stop, because lower pacemaker tissue takes over at its own slow rate. That is why complete heart block shows atria and ventricles beating independently, and why these patients feel dizzy or faint from the slow ventricular rate.",
+"pick": [
+"Picking the SA node is tempting because it is the heart's pacemaker, so losing it sounds like losing the beat. But the stem destroys the bundle of His, not the SA node, and the question is about why atrial activity cannot cross to the ventricles. The atria are still active; the connection is what is gone.",
+"This choice puts the AV node in the wrong place. It is easy to think the AV node lies below the valves because it controls entry into the ventricles. In fact it sits in the interatrial septum, above the fibrous skeleton, and hands off to the bundle of His, which is the part that crosses.",
+"",
+"This choice gets the direction of Purkinje conduction backward. Purkinje fibers carry the impulse away from the bundle of His into the ventricular walls. They have nothing to do with whether atrial impulses can get down to the ventricles.",
+"This is tempting if you reason that something must be wrong with conduction in the atria. But atrial cells are well connected by gap junctions, and the stem's lesion is in the fibrous skeleton, not the atria. The atria conduct normally; they just have no exit."
+]
+},
+"fig": [
+"figs/lib/conduction-system.svg"
 ]
 },
 {
@@ -5887,13 +5901,28 @@ window.NBME_QUIZZES = [
 "Larger K⁺ efflux"
 ],
 "a": 3,
-"e": "Neuron ≈ 1 ms, skeletal muscle ≈ 10 ms, cardiac ≈ 300 ms. The Phase 2 plateau (L-type Ca²⁺ ≈ delayed-rectifier K⁺) stretches the cardiac AP.",
+"e": "All three cells fire action potentials, but they last very different lengths of time. A motor neuron's action potential is over in about 1 ms, a skeletal muscle fiber's in about 10 ms, and a ventricular myocyte's lasts about 300 ms. The question asks what feature only the myocyte has that stretches it out.\n\nThe answer is the Phase 2 plateau. After the upstroke, L-type Ca²⁺ channels open and Ca²⁺ flows in at the same time as K⁺ leaks out. The inward and outward currents roughly cancel, so the voltage stays near 0 mV for 150–300 ms instead of falling straight back down. Only when the Ca²⁺ channels close and the delayed-rectifier K⁺ current wins does the cell repolarize.\n\nThe plateau matters for two reasons. The Ca²⁺ that enters triggers contraction, and the long depolarization keeps Na⁺ channels inactivated, so the refractory period covers almost the whole contraction. That is why the heart cannot be tetanized.\n\nTakeaway: The Phase 2 plateau, Ca²⁺ in balancing K⁺ out, is what makes the cardiac action potential about 30 times longer than skeletal muscle's.",
 "w": [
-"All three have a fast Na⁺ upstroke.",
-"Not the reason for a longer AP.",
-"The notch is brief.",
+"A fast Na⁺ upstroke is shared by neurons and skeletal muscle, and an upstroke lasts only a millisecond or two. It cannot explain an AP that lasts hundreds of milliseconds.",
+"Neurons and skeletal muscle also rest at strongly negative potentials. A more negative rest would not lengthen the action potential.",
+"The Phase 1 notch is a brief dip lasting a few milliseconds. It shapes the start of the plateau but does not create the length.",
 "",
-"More K⁺ efflux would shorten the AP."
+"Larger K⁺ efflux would repolarize the cell faster and shorten the action potential, the opposite of what the myocyte shows."
+],
+"xp": {
+"ask": "The question lines up three excitable cells and asks which feature unique to the cardiac myocyte explains its very long action potential. It is testing whether you can name the plateau and what holds it there.",
+"core": "Neurons and skeletal muscle both fire a quick spike: sodium rushes in, then potassium rushes out, and the whole event is over in a few milliseconds. The cardiac myocyte starts the same way, with a sodium upstroke, but then something different happens.\n\nAfter the upstroke, calcium channels open and let calcium in, while potassium continues to leak out. These two currents nearly cancel each other, so the voltage hangs around 0 mV instead of dropping. That long flat section is the plateau, and it keeps the action potential going for a few hundred milliseconds.\n\nThe plateau is not just a curiosity. The calcium that enters triggers contraction, and the long depolarization makes the refractory period cover almost the whole contraction, so the heart has to relax before it can beat again.",
+"pick": [
+"A faster upstroke is tempting because Phase 0 is the most dramatic part of the action potential. But a fast sodium upstroke is the same in neurons and skeletal muscle, and it lasts about a millisecond. Speed of the start cannot explain why the whole event lasts 300 ms.",
+"A more negative rest is tempting if you think of the myocyte's −90 mV as unusually low. Skeletal muscle rests at a similar voltage, and resting potential does not set how long an action potential lasts. The difference comes after the upstroke, not before it.",
+"The notch is tempting because it is unique-looking and sits right where the long part begins. But Phase 1 is a dip of a few milliseconds caused by a transient potassium current. The length comes from the plateau that follows it.",
+"",
+"This choice gets the effect of potassium backward. More potassium leaving the cell speeds up repolarization and makes the action potential shorter. The myocyte's action potential is long because outward potassium current is balanced by inward calcium current during the plateau."
+]
+},
+"fig": [
+"figs/lib/ventricular-ap-currents.svg",
+"figs/lib/ap-duration-tetany.svg"
 ]
 },
 {
@@ -5907,13 +5936,27 @@ window.NBME_QUIZZES = [
 "Gap junctions block summation"
 ],
 "a": 1,
-"e": "The long refractory period covers most of the contraction, so the muscle cannot be re-excited until it starts relaxing. This prevents tetany, which would be fatal in the heart.",
+"e": "In skeletal muscle, a second stimulus that arrives before the first twitch has finished adds force on top of it. Rapid stimulation fuses the twitches into a sustained contraction called tetanus. Skeletal muscle can do this because its action potential and refractory period last only a few milliseconds, while the twitch lasts far longer, so there is plenty of time to re-excite the fiber mid-contraction.\n\nCardiac muscle is built differently. Its action potential lasts about 300 ms because of the Phase 2 plateau, and throughout that time its Na⁺ channels are inactivated. The absolute refractory period therefore covers the whole period of contraction and runs into early relaxation. A second stimulus arriving during the contraction finds no available Na⁺ channels and cannot start a new action potential.\n\nSo the heart always relaxes, at least partly, before it can contract again. That is essential: a tetanized heart would stop pumping, because it would never relax and refill.\n\nTakeaway: The cardiac refractory period lasts into relaxation, so twitches cannot summate and the heart cannot be tetanized.",
 "w": [
-"Cardiac muscle has an SR.",
+"Cardiac muscle has a well-developed sarcoplasmic reticulum that releases most of the Ca²⁺ for each beat. Lack of an SR is not the reason it cannot summate.",
 "",
-"They are longer.",
-"They have troponin.",
-"Not the mechanism."
+"Cardiac action potentials are far longer than skeletal ones, about 300 ms versus 10 ms. The long duration is exactly what prevents summation.",
+"Troponin C is the Ca²⁺ sensor in both cardiac and skeletal muscle. Without it the heart could not contract at all.",
+"Gap junctions spread excitation from cell to cell so the heart contracts as one unit. They do not stop a cell from being re-excited."
+],
+"xp": {
+"ask": "The question asks why heart muscle never shows summation of twitches, the building-up of force that leads to tetanus in skeletal muscle. It is testing the link between the length of the refractory period and the length of the contraction.",
+"core": "Summation needs a gap: the muscle must be able to fire again while it is still contracting from the last stimulus. Skeletal muscle has a big gap. Its action potential and refractory period are over in a few milliseconds, but the twitch lasts much longer, so a second stimulus can arrive mid-twitch and add more force.\n\nHeart muscle has no such gap. Its action potential lasts about 300 ms, and while the membrane is depolarized its sodium channels are inactivated. That refractory period covers the whole contraction. By the time the cell can be excited again, it is already relaxing.\n\nThat design protects the pump. The heart must relax and refill between beats, and a sustained, tetanic contraction would stop blood flow completely.",
+"pick": [
+"Lacking an SR is tempting if you remember that cardiac muscle depends on extracellular calcium, so its SR seems less important. In fact the SR still supplies most of the calcium each beat. The real reason is timing: the refractory period outlasts the contraction.",
+"",
+"This choice reverses the key fact. It is tempting because a shorter action potential would seem to make summation harder. But the cardiac action potential is much longer than skeletal muscle's, and that length, with its long refractory period, is what prevents summation.",
+"Missing troponin C is tempting if you link summation to how calcium is handled at the myofilaments. Heart muscle has troponin C and needs it to contract at all. Summation is blocked electrically, by the refractory period, not at the myofilaments.",
+"Gap junctions are tempting because they are a distinctive feature of cardiac muscle. But they spread excitation, making the heart contract as a unit. They do not decide whether a single cell can be re-excited mid-contraction."
+]
+},
+"fig": [
+"figs/lib/ap-duration-tetany.svg"
 ]
 },
 {
@@ -5927,13 +5970,27 @@ window.NBME_QUIZZES = [
 "h gate reopening"
 ],
 "a": 3,
-"e": "Sustained depolarization leaves the channels inactivated: m open · h closed. They are closed and unavailable regardless of stimulus strength until repolarization.",
+"e": "Each fast Na⁺ channel has two gates. The m (activation) gate opens quickly when the membrane depolarizes. The h (inactivation) gate closes more slowly after depolarization and stays closed as long as the membrane remains depolarized; it reopens only when the membrane goes back to a negative voltage.\n\nIn this experiment the channels are held depolarized for 200 ms. Early on, the m gates open and the h gates are still open, so Na⁺ flows. But within a few milliseconds the h gates close and stay closed because the membrane never repolarizes. When the voltage is then stepped further positive, the m gates are already open, so there is nothing more for them to do, and the h gates are shut. No Na⁺ current can flow. The channels are inactivated: m open, h closed.\n\nThis is the same state the channels are in during the plateau of a normal action potential, which is why the cell is absolutely refractory then. It also explains why sustained depolarization, as in hyperkalemia, makes cells less excitable.\n\nTakeaway: Inactivated Na⁺ channel = m gate open, h gate closed; it cannot conduct until the membrane repolarizes.",
 "w": [
-"That is the resting state, which could open.",
-"That would let Na⁺ flow.",
-"Not the expected state after depolarization.",
+"m closed, h open is the resting state, ready to fire. A depolarizing step would open the m gate and produce a large current, which is not what the experiment shows.",
+"m open, h open is the open state of Phase 0, when Na⁺ floods in. If the channels were in this state, current would be flowing.",
+"m closed with h closed is not a normal state in this scheme. After depolarization the m gate stays open; it is the h gate that blocks the channel.",
 "",
-"That needs repolarization."
+"h gate reopening happens during repolarization. The membrane in this experiment was held depolarized, so the h gates had no chance to reopen."
+],
+"xp": {
+"ask": "The stem describes a voltage-clamp experiment: the channels are held depolarized for a long time, then stimulated, and almost no current flows. The question asks which combination of gate positions explains that silence.",
+"core": "The fast sodium channel has two gates in series, and sodium can pass only when both are open. The m gate is the fast responder: depolarize the membrane and it swings open within a fraction of a millisecond. The h gate is the timer: it closes a moment later and will not reopen until the membrane becomes negative again.\n\nThat pairing creates three normal states. At rest, m is closed and h is open: the channel is ready. During the upstroke, both are open: sodium rushes in. Shortly afterward, m is still open but h has closed: the channel is inactivated and cannot conduct.\n\nHolding the membrane depolarized for 200 ms parks every channel in that inactivated state. Stepping the voltage further positive cannot help, because the blocking gate is the h gate, and it needs repolarization, not more depolarization, to reopen.",
+"pick": [
+"This is the resting state, and it is tempting because it describes channels that are not conducting. But resting channels are ready to fire: a depolarizing step would open the m gate and produce a big current. The experiment produced almost none, so the channels cannot be resting.",
+"Both gates open is tempting if you think a positive voltage step should simply open the channel. That is what happens at the start of Phase 0. But after 200 ms of depolarization the h gates have closed, so the channels are no longer open.",
+"Both gates closed is tempting because it sounds like the most completely shut-down state. But in this model the m gate stays open as long as the membrane is depolarized. The only gate shutting the channel is the h gate.",
+"",
+"Recovery is tempting if you think about what has to happen before the channel works again. But h gates reopen only when the membrane repolarizes, and the experiment held the membrane depolarized the whole time. Recovery never started."
+]
+},
+"fig": [
+"figs/lib/refractory-periods.svg"
 ]
 },
 {
@@ -5947,13 +6004,27 @@ window.NBME_QUIZZES = [
 "Motor neuron"
 ],
 "a": 0,
-"e": "A 150–300 ms plateau is a feature of fast response cardiac myocytes, such as ventricular myocytes. SA and AV nodal cells lack a plateau.",
+"e": "A plateau is a long flat stretch near 0 mV in the middle of an action potential, held there because inward Ca²⁺ current through L-type channels balances outward K⁺ current. A plateau lasting 150–300 ms is the signature of the fast-response cardiac action potential, the type fired by ventricular (and atrial) myocytes and Purkinje fibers.\n\nNone of the other cells listed have one. SA and AV nodal cells fire slow-response action potentials made of only three phases (4, 0 and 3): a drifting pacemaker potential, a slow Ca²⁺ upstroke and repolarization, with no Phase 1 or Phase 2. Skeletal muscle fibers and motor neurons fire brief spikes lasting about 10 ms and 1 ms.\n\nSo a 250 ms plateau points straight to a ventricular myocyte. Recognizing action potential shapes is commonly tested: stable −90 mV rest plus a plateau means working myocardium; drifting baseline with no plateau means nodal tissue.\n\nTakeaway: A 150–300 ms plateau = fast-response cardiac myocyte, such as a ventricular cell.",
 "w": [
 "",
-"Nodal cells have no plateau.",
-"Nodal cells have no plateau.",
-"Skeletal APs last ~10 ms.",
-"Neuron APs last ~1 ms."
+"SA nodal cells have no plateau; their action potential has only Phases 4, 0 and 3.",
+"AV nodal cells are slow-response cells like the SA node, with no Phase 1 or 2.",
+"Skeletal muscle action potentials last about 10 ms with no plateau.",
+"A motor neuron's action potential is about 1 ms long, a brief spike with no plateau."
+],
+"xp": {
+"ask": "The stem gives one feature of an action potential, a 250 ms plateau, and asks which cell produced it. It is testing whether you can match action potential shapes to cell types.",
+"core": "Each excitable cell has a characteristic action potential shape. Neurons and skeletal muscle fire brief spikes, over in a millisecond or a few milliseconds. Cardiac cells come in two types.\n\nWorking myocardium, the atrial and ventricular muscle that does the pumping, fires the fast response: a stable resting potential, a sharp sodium upstroke, then a long plateau held near 0 mV by calcium coming in and potassium going out. Nodal cells in the SA and AV nodes fire the slow response: no stable rest, a gentle calcium upstroke and no plateau at all.\n\nSo a plateau lasting hundreds of milliseconds can only come from working cardiac muscle, and of the choices, that is the ventricular myocyte.",
+"pick": [
+"",
+"The SA node is tempting because it is the most famous cardiac cell, and the stem says the cell is cardiac. But SA nodal cells have no plateau; their action potential goes straight from upstroke to repolarization. A plateau rules them out.",
+"The AV node is tempting for the same reason as the SA node, and because it is known for slowness, which you might link to a long action potential. But its slowness is in conduction, from its calcium upstroke. It has no plateau either.",
+"Skeletal muscle is tempting if you think of all muscle as having similar action potentials. Skeletal muscle fires a 10 ms spike with no plateau; only cardiac muscle has the long Phase 2.",
+"A motor neuron is tempting only if the stem's word “plateau” is overlooked. Neurons fire the shortest action potentials of all, about 1 ms, with no plateau."
+]
+},
+"fig": [
+"figs/lib/fast-vs-slow-ap.svg"
 ]
 },
 {
@@ -5967,13 +6038,27 @@ window.NBME_QUIZZES = [
 "Opening of gap junctions"
 ],
 "a": 3,
-"e": "The Na⁺/Ca²⁺ exchanger and ATPases restore ionic gradients after Phase 3.",
+"e": "Every action potential moves a little Na⁺ and Ca²⁺ into the cell and a little K⁺ out. Over many beats those small shifts would run down the gradients the cell depends on, so after each beat the cell actively puts things back.\n\nTwo kinds of transporter do that. The Na⁺/K⁺-ATPase uses ATP to pump 3 Na⁺ out and 2 K⁺ in, restoring both gradients. Calcium is cleared by SERCA, which pumps it back into the sarcoplasmic reticulum, and by the Na⁺/Ca²⁺ exchanger (NCX), which uses the Na⁺ gradient to push Ca²⁺ out of the cell, along with a plasma membrane Ca²⁺-ATPase. Together these exchangers and pumps reset the ion balance during and after Phase 3, ready for the next beat.\n\nThis is also where digoxin acts. By blocking the Na⁺/K⁺-ATPase it raises intracellular Na⁺, which slows Ca²⁺ removal through NCX, so more Ca²⁺ is available for the next contraction.\n\nTakeaway: After each beat, the Na⁺/K⁺-ATPase, SERCA and the Na⁺/Ca²⁺ exchanger restore the ion gradients.",
 "w": [
-"These let more Ca²⁺ in.",
-"These let more Na⁺ in.",
-"IK1 does not restore gradients.",
+"Opening L-type channels lets Ca²⁺ in during the plateau. That adds to cytosolic Ca²⁺ rather than removing it.",
+"Opening fast Na⁺ channels lets Na⁺ in during the upstroke. It worsens the Na⁺ load rather than correcting it.",
+"Closing IK1 channels would reduce K⁺ movement at rest, not pump ions back against their gradients. Only active transport can restore gradients.",
 "",
-"These connect cells."
+"Gap junctions connect neighboring cells' cytoplasm. They spread ions between cells but cannot restore gradients across the membrane."
+],
+"xp": {
+"ask": "The stem says that after a beat the cell has gained Na⁺ and Ca²⁺, and asks what puts the gradients back. It is testing whether you know that only active transport, using energy, can move ions back up their gradients.",
+"core": "Ion channels are passive: when they open, ions flow downhill, from high concentration to low. Each action potential uses channels, so it always lets ions run down their gradients: sodium in, calcium in, potassium out. Channels can never undo that.\n\nTo restore gradients the cell needs transporters that push ions uphill. The sodium–potassium ATPase spends ATP to move sodium out and potassium in. Calcium is cleared by SERCA, which pumps it into the sarcoplasmic reticulum, and by the sodium–calcium exchanger, which uses the energy of sodium flowing in to push calcium out.\n\nSo any answer that opens a channel adds to the problem. Only the pumps and exchangers fix it.",
+"pick": [
+"L-type channels are tempting because they are central to calcium handling in the heart. But opening a channel lets calcium flow in, down its gradient. The cell needs calcium removed, which takes a pump or exchanger.",
+"Fast sodium channels are tempting because sodium is part of the problem the stem describes. But opening them lets more sodium in. Removing sodium needs the sodium–potassium ATPase.",
+"Closing IK1 is tempting if you are looking for a potassium-related fix. Closing a channel only stops further flow; it cannot move ions back. Restoring a gradient always takes active transport.",
+"",
+"Gap junctions are tempting if you imagine ions spreading out to neighboring cells. But gap junctions only connect cell interiors, so they share the problem rather than solve it. Gradients across the membrane need pumps."
+]
+},
+"fig": [
+"figs/lib/ec-coupling-cardiac.svg"
 ]
 },
 {
@@ -5987,13 +6072,27 @@ window.NBME_QUIZZES = [
 "Faster conduction through the AV node"
 ],
 "a": 0,
-"e": "HCN channels carry If, the funny current of Phase 4. Blocking it flattens the pacemaker potential, so threshold is reached later and heart rate falls.",
+"e": "Ivabradine blocks HCN channels, which carry the funny current (I_f). In SA node cells, I_f is the main driver of the early pacemaker potential: after each beat, as the membrane repolarizes to about −60 mV, HCN channels open and let Na⁺ in, so the voltage starts to drift upward toward threshold. That drift is Phase 4.\n\nThe heart rate depends on how steep that drift is. A steep Phase 4 reaches threshold (about −40 mV) quickly, so the SA node fires often. Blocking I_f removes much of the inward current, so Phase 4 rises more slowly, the cell takes longer to reach threshold, and each cycle is longer. The heart rate falls.\n\nBecause HCN channels are concentrated in the SA node, ivabradine slows the heart without weakening ventricular contraction or slowing AV conduction. That is why it is used in heart failure patients who need a lower heart rate but cannot tolerate β-blockers.\n\nTakeaway: Ivabradine blocks I_f, flattens Phase 4 and lowers the heart rate, with no effect on contractility.",
 "w": [
 "",
-"Blocking If slows, not speeds, the rate.",
-"Nodal cells have no plateau.",
-"HCN block mainly slows rate.",
-"Not the main effect."
+"Phase 0 in nodal cells is carried by L-type Ca²⁺ channels, not HCN channels. Blocking I_f also lowers, not raises, the heart rate.",
+"Nodal cells do not have a Phase 2 plateau to lose; their action potential is only Phases 4, 0 and 3.",
+"Ivabradine is selective for the SA node and does not weaken ventricular contraction. Its effect is on rate, not force.",
+"HCN channels are not the main current in AV nodal conduction, which depends on L-type Ca²⁺. Ivabradine does not speed AV conduction."
+],
+"xp": {
+"ask": "The stem names a channel, the HCN channel that carries the funny current, and asks what blocking it does. It is testing whether you know which phase of the SA node action potential that current drives and how that phase sets the heart rate.",
+"core": "The SA node sets the heart rate by firing on its own. After each beat its voltage falls to about −60 mV and then immediately starts to creep back up. When it reaches about −40 mV it fires again. How fast it creeps up decides how often it fires.\n\nThe creep is Phase 4, and the funny current is what starts it. HCN channels open when the cell repolarizes and let sodium trickle in, pushing the voltage upward. Later, T-type calcium channels add to the push.\n\nBlock the funny current and the creep becomes slower. The cell still fires, but it takes longer to get there, so the heart rate drops. Because HCN channels matter mostly in the SA node, the ventricles are left alone: no change in force or AV conduction.",
+"pick": [
+"",
+"This choice gets both direction and phase wrong. It is tempting if you know ivabradine changes the action potential and assume it must change the upstroke. But the nodal upstroke is calcium-carried, not HCN-carried, and taking away an inward current slows the heart rather than speeding it up.",
+"Losing the plateau is tempting if you think of drugs as shortening action potentials. But nodal cells never had a plateau; their action potential has only three phases. There is nothing to lose.",
+"Weaker ventricular contraction is tempting because many rate-lowering drugs, like β-blockers and verapamil, also weaken contraction. Ivabradine's selling point is that it does not: it acts only on the SA node's funny current.",
+"Faster AV conduction is tempting only if you assume blocking a channel speeds something up somewhere. The AV node's conduction depends on L-type calcium channels, and ivabradine does not make it faster."
+]
+},
+"fig": [
+"figs/lib/pacemaker-ap.svg"
 ]
 },
 {
@@ -6007,13 +6106,28 @@ window.NBME_QUIZZES = [
 "SA cells use fast Na⁺ channels"
 ],
 "a": 2,
-"e": "Calcium channel blockers affect the SA node more than ventricular contraction: the nodal upstroke is carried by ICa-L.",
+"e": "Verapamil blocks L-type Ca²⁺ channels, and those channels do different jobs in different parts of the heart. Which job each tissue gives them explains why verapamil slows the heart more than it weakens it.\n\nIn the SA node, the upstroke of the action potential (Phase 0) is carried by L-type Ca²⁺ channels, because nodal fast Na⁺ channels are inactivated at the cell's less negative voltage. Blocking those channels makes the upstroke slower and harder to trigger, so the SA node fires less often and the heart rate falls. The same is true of the AV node, so AV conduction slows too.\n\nIn ventricular myocytes, Phase 0 is carried by fast Na⁺ channels, which verapamil does not block. L-type channels there only supply the trigger Ca²⁺ for contraction, and only part of the contraction's Ca²⁺ depends on it. So contractility falls, but less dramatically than the rate.\n\nTakeaway: SA nodal Phase 0 depends on L-type Ca²⁺, so verapamil lowers the heart rate strongly.",
 "w": [
-"Ventricular Phase 0 is Na⁺.",
-"It does not block ICa-T.",
+"Ventricular Phase 0 is carried by fast Na⁺ channels, not Ca²⁺. That is why verapamil spares the ventricular upstroke.",
+"Verapamil blocks L-type, not T-type, Ca²⁺ channels. Its effect on the SA node comes from the L-type upstroke.",
 "",
-"It does not block If.",
-"They are inactivated in nodal cells."
+"I_f is carried by HCN channels and blocked by ivabradine, not verapamil.",
+"SA node cells do not use fast Na⁺ channels for their upstroke, which is exactly why verapamil affects them so strongly."
+],
+"xp": {
+"ask": "The stem says verapamil lowered this man's heart rate more than it weakened his ventricles, and asks why. It is testing whether you know that L-type calcium channels carry the upstroke in nodal cells but not in ventricular muscle.",
+"core": "Every cardiac cell needs an upstroke to fire, but different cells use different channels for it. Ventricular muscle uses fast sodium channels. Nodal cells rest at about −60 mV, where their fast sodium channels are out of action, so they use L-type calcium channels instead.\n\nVerapamil blocks L-type calcium channels. In the SA node that hits the upstroke itself, so the node fires less readily and the heart rate falls. In the ventricles the upstroke is untouched; verapamil only trims the calcium that triggers contraction, so force falls somewhat.\n\nThat difference in what each tissue uses the channel for is why the rate effect is bigger than the force effect.",
+"pick": [
+"This is tempting if you assume every cardiac cell uses calcium for its upstroke. In ventricular muscle the upstroke is sodium-carried, and that is exactly why verapamil has less effect on the ventricles than on the SA node.",
+"T-type channels are tempting because they also carry calcium and help the SA node reach threshold. But verapamil is an L-type blocker; it does not block T-type channels. Its effect on rate comes from the L-type upstroke.",
+"",
+"The funny current is tempting because it is the famous pacemaker current, and verapamil lowers the heart rate. But the drug that blocks I_f is ivabradine. Verapamil acts on L-type calcium channels.",
+"This choice gets the nodal upstroke backward. If SA cells used fast sodium channels, a calcium blocker would hardly affect them. They use L-type calcium, which is why verapamil slows them so much."
+]
+},
+"fig": [
+"figs/lib/pacemaker-ap.svg",
+"figs/lib/fast-vs-slow-ap.svg"
 ]
 },
 {
@@ -6027,13 +6141,27 @@ window.NBME_QUIZZES = [
 "Bundle branches"
 ],
 "a": 1,
-"e": "When the SA node fails, the next fastest autorhythmic tissue, the AV node (40–50/min), takes over.",
+"e": "In a healthy heart the SA node fires fastest, about 60–80 times a minute, so it sets the rhythm for everyone. Other tissues can also fire on their own but more slowly, and normally the SA node resets them before they get the chance. If the SA node stops, the next fastest pacemaker takes over.\n\nThat next pacemaker is the AV node and the tissue around it, the AV junction, with an intrinsic rate of about 40–50/min. This patient's rhythm fits exactly: about 45/min. The complexes are narrow because an impulse starting at the AV junction still travels down the bundle of His and the Purkinje system normally, so the ventricles depolarize in the usual fast, coordinated way. There are no normal P waves before each QRS because the SA node is silent.\n\nIf the AV junction also failed, the Purkinje fibers would take over at 20–40/min, and because the impulse would then start in the ventricle and spread slowly through muscle, the QRS would be wide.\n\nTakeaway: Narrow-complex escape rhythm at 40–50/min = AV junction; wide complexes at 20–40/min = ventricular (Purkinje) escape.",
 "w": [
-"Purkinje would give 30–40/min.",
+"Purkinje fibers fire at 20–40/min, and an impulse starting there spreads slowly through muscle and gives wide QRS complexes. This rhythm is narrow and faster.",
 "",
-"Not autorhythmic.",
-"Not autorhythmic.",
-"Slower than the AV node."
+"Atrial working myocardium does not fire on its own. Only specialized pacemaker tissue has automaticity.",
+"Ventricular working myocardium does not have automaticity, and a ventricular rhythm would produce wide QRS complexes.",
+"The bundle branches can act as pacemakers at about 30–40/min, but their rhythm would usually be slower than 45/min and often wider. The AV junction is the usual first backup."
+],
+"xp": {
+"ask": "The SA node has stopped, and the stem gives you the rate (45/min) and the shape of the QRS (narrow). The question asks which tissue has taken over. It is testing the pacemaker hierarchy and what QRS width tells you about where a rhythm starts.",
+"core": "Several parts of the conduction system can fire on their own, each at its own natural rate, and they are ranked: SA node fastest (60–80), then the AV junction (40–50), then the His–bundle branch system (30–40), then Purkinje fibers (20–40). The fastest one always wins, because it fires first and resets everyone else.\n\nWhen the SA node fails, the AV junction is next in line. Two clues confirm it here. The rate, about 45/min, matches the AV junction's natural rate. The QRS is narrow, which means the ventricles are being activated through the normal His–Purkinje highway, so the impulse must have started at or above the bundle of His.\n\nA rhythm that starts lower, in the Purkinje fibers or ventricular muscle, is slower and has to spread through muscle, which makes the QRS wide.",
+"pick": [
+"Purkinje fibers are tempting because they are the famous backup when the heart's normal pathway fails. But they fire slower, 20–40/min, and a rhythm that starts in the ventricles gives a wide QRS. A narrow rhythm at 45 points higher, to the AV junction.",
+"",
+"Atrial myocardium is tempting because the SA node sits in the atrium, so the atrium seems like the natural replacement. But ordinary atrial muscle has no automaticity. Only specialized pacemaker tissue can take over.",
+"Ventricular myocardium is tempting if you think the ventricles simply beat on their own when the top of the heart stops. Working ventricular muscle has no automaticity, and any rhythm starting in the ventricles would be wide.",
+"The bundle branches are tempting because they can act as pacemakers and are near the AV junction. But they are lower in the hierarchy, with a slower rate, and the AV junction always gets the first chance because it fires faster."
+]
+},
+"fig": [
+"figs/lib/conduction-system.svg"
 ]
 },
 {
@@ -6047,13 +6175,27 @@ window.NBME_QUIZZES = [
 "0 /min"
 ],
 "a": 0,
-"e": "AV node \"derailed\": the SA node keeps the atria at its rate, while the ventricles follow the Purkinje fibers at 30–40/min.",
+"e": "In complete heart block at the AV node, no atrial impulses get through to the ventricles. The two halves of the heart then run independently.\n\nThe atria are unaffected: the SA node keeps firing and they beat at 72/min. The ventricles receive nothing from above, so a pacemaker below the block must take over. Because the block is at the AV node itself, the AV junction cannot provide a reliable rhythm, and the ventricles are driven by the fourth-order pacemakers, the Purkinje fibers, at about 30–40/min (the lecture's figure; standard sources give 20–40/min). On the ECG, P waves march along at 72/min, wide QRS complexes march along at 30–40/min, and the two have no fixed relationship.\n\nThat slow ventricular rate is why patients with complete heart block are dizzy or faint, and why they need a pacemaker.\n\nTakeaway: Complete block at the AV node: atria follow the SA node; ventricles follow a Purkinje escape rhythm at about 30–40/min.",
 "w": [
 "",
-"The impulse cannot cross the block.",
-"The AV node is the blocked site.",
-"That is the SA rate.",
-"Purkinje fibers take over."
+"72/min is the atrial rate set by the SA node. In complete heart block none of those impulses reach the ventricles.",
+"40–50/min is the AV node's own rate. With the block at the AV node, the escape rhythm comes from below it, at a slower rate.",
+"60–80/min is the SA node's rate. The ventricles are cut off from it.",
+"The ventricles do not stop; a lower pacemaker takes over. Otherwise the patient could not survive."
+],
+"xp": {
+"ask": "The block is at the AV node, the atria are beating at 72/min, and the question asks what the ventricles do. It is testing whether you know that the atria and ventricles separate in complete block, and which pacemaker drives the ventricles.",
+"core": "In complete heart block the electrical connection between atria and ventricles is cut. Each half follows its own pacemaker.\n\nThe atria still have the SA node, so they keep the normal rate, here 72/min. The ventricles need a pacemaker below the block. Since the AV node itself is the site of the block, the next working pacemakers are lower down, in the His–Purkinje system, and they fire slowly: about 30–40/min.\n\nSo the patient has two rhythms at once: P waves at 72 and QRS complexes at 30–40, unrelated to each other. The slow ventricular rate is what causes symptoms.",
+"pick": [
+"",
+"72/min is tempting because it is the only number in the stem. But that is the atrial rate. In complete heart block, the atrial impulses never reach the ventricles, so the ventricles cannot follow it.",
+"40–50/min is tempting because it is the backup rate you usually learn first, the AV junction. But here the AV node is the blocked structure, so the ventricles need a pacemaker below it, which fires more slowly.",
+"60–80/min is tempting if you forget that the block cuts the ventricles off from the SA node. That is the SA node's rate, which only the atria still follow.",
+"Zero is tempting if you think that cutting off the signal stops the ventricles. Lower pacemaker tissue in the ventricles takes over automatically. That backup is what keeps these patients alive until a pacemaker is placed."
+]
+},
+"fig": [
+"figs/lib/conduction-system.svg"
 ]
 },
 {
@@ -6067,13 +6209,27 @@ window.NBME_QUIZZES = [
 "↓ PNa through funny channels"
 ],
 "a": 2,
-"e": "Early Phase 4: ↑PNa⁺ (f) and ↓PK⁺; T-type Ca²⁺ joins near −50/−55 mV; L-type fires at −40 mV.",
+"e": "The stem describes the very start of the SA node's pacemaker potential: the voltage is rising from −60 mV, the most negative point after repolarization, toward −50 mV. The question is which permeability change pushes it up in that early stretch.\n\nAt −60 mV, HCN channels open. They are unusual because they are activated by hyperpolarization, the reverse of most channels, and they let Na⁺ into the cell. That inward Na⁺ current is the funny current (I_f), and it is the main driver of early Phase 4. At the same time, the K⁺ channels that repolarized the cell are closing, so less positive charge is leaving. More Na⁺ in and less K⁺ out together tilt the membrane upward.\n\nLater in Phase 4, around −55 to −50 mV, T-type Ca²⁺ channels add more inward current, and at threshold, about −40 mV, L-type Ca²⁺ channels open to produce the upstroke.\n\nTakeaway: Early Phase 4 in the SA node is driven by ↑ PNa through funny (HCN) channels with ↓ PK.",
 "w": [
-"L-type opens at −40 mV.",
-"That is Phase 3.",
+"L-type Ca²⁺ channels open at threshold, about −40 mV, to make the upstroke. They are not active at −60 to −50 mV.",
+"The delayed-rectifier K⁺ current is what repolarized the cell in Phase 3. During early Phase 4 it is switching off, so PK falls rather than rises.",
 "",
-"Fast Na⁺ channels are inactivated.",
-"If is rising early in Phase 4."
+"Fast Na⁺ channels are inactivated at the SA node's resting voltage and do not contribute to its pacemaker potential.",
+"PNa through funny channels rises in early Phase 4; it falls later, as T-type and then L-type Ca²⁺ take over."
+],
+"xp": {
+"ask": "The stem pins down a precise window, the SA node voltage rising from −60 to −50 mV, and asks which permeability change dominates there. It is testing the order in which pacemaker currents switch on during Phase 4.",
+"core": "The SA node's pacemaker potential is a relay of three inward currents, each taking over as the voltage climbs.\n\nIt starts at about −60 mV, right after repolarization. That negative voltage opens HCN channels, which let sodium in: the funny current. At the same time the potassium channels that brought the voltage down are closing, so less positive charge leaves. Those two changes start the climb.\n\nAround −55 to −50 mV, T-type calcium channels open and add their current. At about −40 mV the cell reaches threshold, L-type calcium channels open, and the upstroke fires. So in the window from −60 to −50, sodium through funny channels is in charge.",
+"pick": [
+"L-type calcium is tempting because it is the current most closely tied to the SA node. But L-type channels open at threshold, around −40 mV, to fire the upstroke. Between −60 and −50 the cell has not reached them yet.",
+"Rising potassium permeability is tempting if you think of the delayed rectifier as active after repolarization. It is actually switching off during early Phase 4. Less potassium leaving is part of what lets the voltage drift upward.",
+"",
+"Fast sodium channels are tempting because the right answer also involves sodium. But fast sodium channels are inactivated at the SA node's voltages and play no role in its pacemaker potential. The sodium current here flows through funny channels.",
+"This choice reverses the direction. Sodium permeability through funny channels rises early in Phase 4, then falls as the calcium currents take over. At −60 to −50 mV it is at its most important."
+]
+},
+"fig": [
+"figs/lib/pacemaker-ap.svg"
 ]
 },
 {
@@ -6087,13 +6243,27 @@ window.NBME_QUIZZES = [
 "A steep Na⁺-driven upstroke"
 ],
 "a": 1,
-"e": "SA node: 3 phases, unstable Phase 4 with spontaneous depolarization, overshoot up to +10 mV, less steep Phase 0.",
+"e": "A ventricular myocyte and an SA node cell both fire action potentials, but they look very different, and the most important difference is what happens between beats.\n\nA ventricular myocyte sits at a stable resting potential of about −90 mV, held there by IK1, and does nothing until a neighboring cell excites it. An SA node cell has no stable rest. As soon as it repolarizes to about −60 mV, its voltage begins to rise on its own, carried by the funny current and T-type Ca²⁺ channels, until it reaches threshold and fires. That spontaneous Phase 4 depolarization is automaticity, and it is why the SA node can set the heart rate.\n\nThe other choices describe the ventricular action potential: a long plateau, a stable resting potential, five phases including a resting potential, and a steep Na⁺-driven upstroke. The SA node action potential has only three phases (4, 0 and 3), a gentle Ca²⁺ upstroke and no plateau.\n\nTakeaway: Spontaneous Phase 4 depolarization (automaticity) is found in SA node cells, not ventricular myocytes.",
 "w": [
-"That is ventricular.",
+"A 150–300 ms plateau is a ventricular feature; SA node cells have no plateau.",
 "",
-"That is ventricular.",
-"That is ventricular.",
-"That is ventricular."
+"A stable resting potential belongs to ventricular myocytes. SA node cells have no true rest because their Phase 4 drifts upward.",
+"Five phases including a resting potential describes the ventricular action potential. The SA node has only three (4, 0 and 3).",
+"A steep Na⁺-driven upstroke is ventricular. The SA node upstroke is slow and carried by L-type Ca²⁺."
+],
+"xp": {
+"ask": "The question asks which feature belongs only to the SA node action potential. Every wrong answer is a ventricular feature, so it is testing whether you can tell the two action potential types apart.",
+"core": "The two action potentials differ at almost every point. Ventricular muscle rests quietly at −90 mV, fires a sharp sodium upstroke, holds a long plateau and repolarizes: five phases in all. It never fires unless something stimulates it.\n\nThe SA node does almost the opposite. It never really rests. After each beat its voltage settles at about −60 mV and then immediately starts climbing, pushed by the funny current and T-type calcium channels. When it reaches threshold it fires a gentle calcium upstroke and repolarizes, three phases in all, with no plateau.\n\nThat self-starting climb in Phase 4 is automaticity, and it is the one feature on the list that only the SA node has.",
+"pick": [
+"The plateau is tempting because it is the most memorable feature of cardiac action potentials. But it belongs to ventricular muscle. The SA node action potential has no plateau at all.",
+"",
+"A stable resting potential is tempting if you think every cell must have a resting state. The SA node is the exception: its voltage never stays put, which is what lets it pace the heart.",
+"Five phases is tempting because it is the number usually taught for the cardiac action potential. That count describes ventricular cells. The SA node skips Phases 1 and 2.",
+"A steep sodium upstroke is tempting because it is how most excitable cells fire. SA node cells cannot use fast sodium channels at their voltage, so their upstroke is a slower calcium event."
+]
+},
+"fig": [
+"figs/lib/fast-vs-slow-ap.svg"
 ]
 },
 {
@@ -6107,13 +6277,27 @@ window.NBME_QUIZZES = [
 "Purkinje cells are fourth-order only by location"
 ],
 "a": 3,
-"e": "Overdrive suppression: the fastest pacemaker, the SA node, keeps resetting slower pacemakers before they reach threshold.",
+"e": "Purkinje fibers have automaticity: left alone, they would fire on their own at about 20–40/min. Yet in a healthy heart they never set the rate. The reason is timing.\n\nThe SA node fires at 60–80/min, much faster than any other pacemaker. Each SA node impulse spreads through the conduction system and depolarizes the Purkinje fibers long before their own slow Phase 4 drift could bring them to threshold. Every time that happens, their pacemaker cycle is reset and has to start again. So they are always beaten to it. This is called overdrive suppression: the fastest pacemaker keeps the slower ones from ever reaching threshold on their own.\n\nOverdrive suppression also explains the pause after a fast rhythm stops suddenly. The suppressed pacemakers take a few seconds to recover and start firing, which is why escape rhythms appear only after a delay.\n\nTakeaway: Overdrive suppression: the SA node fires first and resets slower pacemakers before they reach threshold.",
 "w": [
-"They have automaticity.",
-"They conduct fastest.",
-"It delays, it does not block.",
+"Purkinje fibers do have HCN channels and a slow Phase 4 drift; that is why they can serve as escape pacemakers.",
+"Purkinje fibers are the fastest-conducting tissue in the heart, so they certainly can conduct.",
+"The AV node delays impulses but does not block them in a healthy heart. SA node impulses reach the Purkinje fibers every beat.",
 "",
-"Rate, not location, decides."
+"Purkinje fibers rank fourth because of their slow intrinsic rate, not because of where they sit in the heart."
+],
+"xp": {
+"ask": "The stem points out that Purkinje cells can fire on their own and asks why they still never set the heart rate. It is testing the idea of overdrive suppression, how the fastest pacemaker silences the slower ones.",
+"core": "Several parts of the heart can pace it, but only one gets to at a time. Each pacemaker slowly charges up during Phase 4 and fires when it reaches threshold. The SA node charges fastest, so it fires first.\n\nWhen the SA node fires, the impulse travels through the whole heart, including the Purkinje fibers, and depolarizes them. That resets their slow charging back to the beginning. They start climbing again, but the next SA node beat arrives and resets them again before they get anywhere near threshold.\n\nSo the Purkinje fibers' ability to fire on their own is real but never used, unless the impulses from above stop arriving, for example in complete heart block. Then they take over as an escape rhythm.",
+"pick": [
+"Missing HCN channels is tempting because it would neatly explain why Purkinje cells do not pace. But they do have HCN channels and a slow Phase 4 drift; the stem even says they can fire on their own. The issue is that the SA node always fires first.",
+"This choice contradicts what Purkinje fibers are famous for. They are the fastest-conducting tissue in the heart. Conduction is not their problem; their slow intrinsic rate is.",
+"This is tempting because the AV node does slow impulses down. But it delays them; it does not block them in a healthy heart. Every SA node beat reaches the Purkinje fibers, which is exactly what keeps resetting them.",
+"",
+"This choice gets the ranking backward. Purkinje fibers are fourth-order pacemakers because their natural rate is the slowest, not because of their location. Rate is what decides which pacemaker wins."
+]
+},
+"fig": [
+"figs/lib/conduction-system.svg"
 ]
 },
 {
@@ -6127,13 +6311,27 @@ window.NBME_QUIZZES = [
 "Slower Phase 3 repolarization"
 ],
 "a": 4,
-"e": "Phase 3 in the node: Ca²⁺ channels inactivate and delayed-rectifier K⁺ efflux returns the cell to about −60 mV. Blocking IK slows this.",
+"e": "After the slow Ca²⁺ upstroke, an SA node cell has to come back down to about −60 mV before it can start its next pacemaker potential. That return is Phase 3. It happens because the L-type Ca²⁺ channels inactivate while delayed-rectifier K⁺ channels (I_K) let K⁺ flow out of the cell, carrying positive charge out and pulling the voltage down.\n\nBlock the delayed rectifier and much less K⁺ leaves, so the cell repolarizes more slowly. Phase 3 is drawn out and the action potential lasts longer. Because the next pacemaker potential cannot start until repolarization is finished, each cycle also takes longer, so the rate tends to fall.\n\nThe drug does nothing to the other phases. Phase 0 still depends on L-type Ca²⁺, Phase 4 still depends on the funny current and T-type Ca²⁺, the threshold stays near −40 mV, and nodal cells still have no plateau.\n\nTakeaway: In the SA node, the delayed-rectifier K⁺ current drives Phase 3; blocking it slows repolarization.",
 "w": [
-"Phase 0 is ICa-L.",
-"Not the direct effect.",
-"Not the expected change.",
-"Threshold is set by L-type channels.",
+"The nodal upstroke is carried by L-type Ca²⁺ channels. A K⁺ channel blocker does not make it faster.",
+"Phase 4 is driven by the funny current and T-type Ca²⁺. Blocking the delayed rectifier does not steepen it, and slower repolarization tends to delay the next cycle.",
+"Nodal cells have no plateau, and blocking a K⁺ channel does not create one; it only slows the descent.",
+"The SA node threshold is about −40 mV, set by when L-type channels open. A K⁺ blocker does not move it to −65 mV.",
 ""
+],
+"xp": {
+"ask": "The question blocks one current, the delayed-rectifier potassium current, in SA node cells and asks what changes. You need to know which phase of the nodal action potential that current is responsible for.",
+"core": "The SA node action potential has only three phases, and each has its own current. Phase 4, the slow climb, is pushed by the funny current and T-type calcium channels. Phase 0, the upstroke, is carried by L-type calcium channels. Phase 3, the fall back down, is carried by potassium leaving the cell through delayed-rectifier channels.\n\nSo the delayed rectifier's job is to bring the cell back down. Block it and the fall becomes slow and drawn out. The other phases depend on other channels and stay the same.\n\nThis is the same channel family that class III antiarrhythmics block in the ventricles, where slower repolarization shows up as a longer QT interval.",
+"pick": [
+"A faster upstroke is tempting if you think blocking potassium leaves more positive charge inside and so speeds everything up. But the nodal upstroke is driven by calcium channels opening at threshold, and the delayed rectifier does not affect it. Its job is the descent, not the rise.",
+"A steeper Phase 4 is tempting because less potassium leaving could seem to help the cell climb faster. But Phase 4 depends on the funny current and T-type calcium, and the delayed rectifier is mainly active during repolarization. If anything, slower repolarization delays the next climb.",
+"A new plateau is tempting if you picture repolarization being blocked so the voltage stays up. Slowing the descent is not the same as creating the balanced calcium–potassium plateau of ventricular cells. The nodal action potential simply becomes longer.",
+"A threshold of −65 mV is tempting if you think potassium block makes the cell easier to fire. Threshold is set by when L-type calcium channels open, around −40 mV, and this drug does not change that. −65 mV is even below the SA node's starting voltage.",
+""
+]
+},
+"fig": [
+"figs/lib/pacemaker-ap.svg"
 ]
 },
 {
@@ -6147,13 +6345,28 @@ window.NBME_QUIZZES = [
 "Fast Na⁺ channels inactivate during phase 4"
 ],
 "a": 1,
-"e": "Vasovagal syncope: a surge of vagal tone. ACh → M2 → Gi; the βγ subunit directly opens IK-ACh channels → K⁺ efflux → hyperpolarization, and αi lowers cAMP → ↓ If and ICa. The direct βγ arm acts within a beat, explaining the abrupt slowing.",
+"e": "Fainting at the sight of blood is vasovagal syncope: a sudden surge of vagal (parasympathetic) activity slows the heart and dilates blood vessels, blood pressure drops and the brain is briefly underperfused. The question asks what the vagus does inside SA node cells to drop the rate so abruptly, from 80 to 40/min.\n\nThe vagus releases acetylcholine onto M2 receptors, which are coupled to Gi. When Gi is activated it splits into two parts that act in parallel. The βγ subunit binds K⁺ channels (I_K-ACh) directly and opens them, so K⁺ leaves the cell and the membrane hyperpolarizes; the pacemaker potential now starts from a more negative voltage. The αi subunit inhibits adenylyl cyclase, lowering cAMP and reducing the funny current and Ca²⁺ currents, so Phase 4 rises more slowly. Both effects delay threshold.\n\nThe βγ arm explains how sudden the slowing is: it opens the channels directly, with no second messenger to build up, so the effect appears within a beat. That is why vagal slowing is faster in onset than sympathetic speeding.\n\nTakeaway: Vagal tone acts through M2 → Gi; βγ opens K⁺ channels and hyperpolarizes the SA node within a beat.",
 "w": [
-"This would speed the heart.",
+"Gs activating adenylyl cyclase and raising cAMP is the sympathetic pathway, which speeds the heart up.",
 "",
-"This is the sympathetic pathway.",
-"Not a cause of acute bradycardia.",
-"Nodal cells do not rely on fast Na⁺ channels."
+"PKA phosphorylating L-type Ca²⁺ channels is a sympathetic, cAMP-driven effect that increases rate and force.",
+"β1 receptor internalization is a slow desensitization process and would not drop the rate suddenly to 40/min.",
+"Fast Na⁺ channels are already inactivated in SA node cells and play no role in Phase 4."
+],
+"xp": {
+"ask": "The stem describes a sudden vagal surge, fainting at the sight of blood, and asks which change inside the SA node explains the abrupt fall in heart rate. It is testing the parasympathetic signaling pathway and why it acts so fast.",
+"core": "The vagus nerve slows the heart through acetylcholine acting on M2 receptors. M2 receptors are coupled to a G protein called Gi, and when Gi is activated it splits into two pieces that do two different jobs.\n\nOne piece, αi, switches off adenylyl cyclase, so cAMP falls. Less cAMP means less funny current and less calcium current, so the pacemaker potential climbs more slowly.\n\nThe other piece, βγ, goes straight to potassium channels in the membrane and opens them. Potassium leaves, the cell becomes more negative, and the next climb starts from further down. Because this arm needs no second messenger, it works almost instantly, which is why vagal slowing can drop the heart rate within a single beat.",
+"pick": [
+"This is the sympathetic pathway, and it is tempting because it is the best-known G protein cascade in the heart. But Gs and rising cAMP speed the heart up. The stem describes sudden slowing, which comes from Gi.",
+"",
+"PKA phosphorylating calcium channels is tempting because it is a key step in how the SA node rate is controlled. But it happens when cAMP rises, which is the sympathetic side. Vagal stimulation lowers cAMP and opens potassium channels.",
+"Receptor internalization is tempting if you think the heart is losing its sympathetic drive. But internalization takes minutes to hours and only blunts sympathetic effects. It cannot halve the heart rate within seconds.",
+"Fast sodium channel inactivation is tempting because inactivation stops cells firing. But SA node cells do not use fast sodium channels at all; their channels are already inactivated at nodal voltages. The vagal effect works on potassium channels and cAMP."
+]
+},
+"fig": [
+"figs/lib/sa-node-autonomic.svg",
+"figs/lib/autonomic-signaling.svg"
 ]
 },
 {
@@ -6167,13 +6380,27 @@ window.NBME_QUIZZES = [
 "Digoxin"
 ],
 "a": 3,
-"e": "Ivabradine selectively inhibits If in the SA node → flatter phase 4 → ↓ heart rate only. No effect on contractility or AV conduction, and no β2 bronchospasm risk.",
+"e": "This man needs a lower heart rate to ease his angina, but there are three restrictions: no β-blocker (because of asthma), no loss of contractility and no slowing of AV conduction. The question is which drug lowers rate alone.\n\nIvabradine blocks the funny current (I_f) carried by HCN channels in the SA node. That flattens the Phase 4 pacemaker potential, so the SA node takes longer to reach threshold and fires less often. HCN channels matter mainly in the SA node, so ivabradine leaves ventricular contractility and AV conduction alone, and because it has nothing to do with β2 receptors it cannot cause bronchospasm.\n\nThe alternatives all fail one restriction. Verapamil and other non-dihydropyridine Ca²⁺ blockers slow the heart but also weaken contraction and slow AV conduction. Metoprolol is a β-blocker. Adenosine works for seconds and causes transient AV block. Digoxin increases contractility and slows the AV node.\n\nTakeaway: Ivabradine lowers heart rate only, by blocking I_f in the SA node.",
 "w": [
-"Verapamil also slows AV conduction and reduces contractility.",
-"β-blockers are avoided in his asthma and reduce contractility.",
-"Adenosine causes only transient AV block.",
+"Verapamil slows the heart but also reduces contractility and slows AV conduction, both of which the physician wants to avoid.",
+"Metoprolol is a β-blocker, which he cannot take because of asthma. It also reduces contractility.",
+"Adenosine acts for only seconds and causes transient AV block, so it cannot be used to lower a resting heart rate.",
 "",
-"Digoxin is not the drug discussed for selective rate control."
+"Digoxin increases contractility and slows AV conduction through vagal effects, so it does not meet the requirement of changing rate alone."
+],
+"xp": {
+"ask": "The stem sets several conditions at once: lower the heart rate, but no β-blocker, no drop in contractility and no slowing of AV conduction. The question is which drug passes every condition, so the skill being tested is knowing each drug's full set of cardiac effects.",
+"core": "Most drugs that slow the heart do more than one thing. β-blockers lower rate and force. Verapamil and diltiazem lower rate, force and AV conduction. Digoxin raises force and slows AV conduction.\n\nIvabradine is the exception. It blocks only the funny current, and the funny current is a major player only in the SA node's pacemaker potential. With less funny current, the SA node's climb to threshold is slower and it fires less often. The ventricles and the AV node do not rely on that current, so their function is unchanged.\n\nThat precision is why ivabradine is used in heart failure and angina when a lower heart rate is wanted without touching contractility, especially in patients who cannot take β-blockers.",
+"pick": [
+"Verapamil is tempting because it is the usual alternative for rate control when β-blockers are not an option. But it blocks L-type calcium channels everywhere in the heart, so it also weakens contraction and slows AV conduction, which breaks two of the stem's conditions.",
+"Metoprolol is tempting because β-blockers are first-line for angina and rate control. But the stem says he has asthma and cannot take β-blockers, and metoprolol also reduces contractility.",
+"Adenosine is tempting because it powerfully slows the AV node. But it acts for only a few seconds and its effect is AV block, not a lower sinus rate, so it is useless for chronic rate control.",
+"",
+"Digoxin is tempting because it is an old heart drug that slows the heart rate in atrial fibrillation. But it works by raising vagal tone at the AV node, slowing conduction, and it increases contractility. It does not selectively lower the sinus rate."
+]
+},
+"fig": [
+"figs/lib/pacemaker-ap.svg"
 ]
 },
 {
@@ -6187,13 +6414,28 @@ window.NBME_QUIZZES = [
 "Resting membrane potential"
 ],
 "a": 1,
-"e": "Phosphorylated phospholamban releases its inhibition of SERCA, so Ca²⁺ is pumped back into the SR faster → faster relaxation (positive lusitropy) and more SR Ca²⁺ for the next beat. Blocking that step mainly impairs relaxation.",
+"e": "When norepinephrine binds β1 receptors on ventricular myocytes, cAMP rises and PKA phosphorylates several targets. Two matter most. PKA phosphorylates L-type Ca²⁺ channels, so more trigger Ca²⁺ enters and contraction is stronger. It also phosphorylates phospholamban.\n\nPhospholamban normally sits on SERCA, the pump that moves Ca²⁺ back into the sarcoplasmic reticulum, and slows it down. When PKA phosphorylates phospholamban, phospholamban lets go, SERCA speeds up, and Ca²⁺ is cleared from the cytosol faster. Faster Ca²⁺ removal means faster relaxation (a positive lusitropic effect), and the SR refills more quickly, leaving more Ca²⁺ ready for the next beat.\n\nIf phospholamban cannot be phosphorylated, the cells lose that speeding of relaxation. They may still contract somewhat more strongly, because the L-type channel arm still works, but relaxation stays slow. That matters most during exercise, when the heart rate is high and diastole is short.\n\nTakeaway: PKA phosphorylation of phospholamban releases SERCA and speeds relaxation; block it and lusitropy is lost.",
 "w": [
-"Heart rate is set in the SA node, not by ventricular phospholamban.",
+"Heart rate depends on the SA node, and these are isolated ventricular myocytes. Phospholamban is not the rate-setting step.",
 "",
-"AV conduction depends on nodal L-type Ca²⁺ channels.",
-"Phase 0 is the fast Na⁺ current.",
-"The resting potential is set by IK1."
+"AV nodal conduction is a nodal property involving L-type Ca²⁺ channels in nodal cells, not phospholamban in ventricular myocytes.",
+"The Phase 0 upstroke depends on fast Na⁺ channels, which neither PKA nor phospholamban controls.",
+"The resting potential is set by IK1 and is not changed by phospholamban."
+],
+"xp": {
+"ask": "The stem blocks one specific step in the sympathetic pathway, PKA phosphorylating phospholamban, and asks which of norepinephrine's effects is most impaired. It is testing whether you know what phospholamban does.",
+"core": "Every heartbeat has two halves: contraction, when calcium floods the cytosol, and relaxation, when the calcium is cleared away. Most of the clearing is done by SERCA, a pump that moves calcium back into the sarcoplasmic reticulum.\n\nPhospholamban is SERCA's brake. In its normal state it slows the pump. When sympathetic stimulation raises cAMP, PKA phosphorylates phospholamban, the brake comes off, and SERCA pumps faster. Calcium is cleared quickly, so the muscle relaxes quickly, and the SR is refilled for a strong next beat.\n\nThat faster relaxation is called lusitropy, and it matters at high heart rates because diastole is short. If phospholamban cannot be phosphorylated, the brake stays on and relaxation stays slow, even though other sympathetic effects still happen.",
+"pick": [
+"Heart rate is tempting because it is the most obvious sympathetic effect. But heart rate is set by the SA node, and these are isolated ventricular myocytes. Phospholamban controls calcium handling in muscle cells, not pacemaking.",
+"",
+"AV conduction is tempting because it is one of the three classic sympathetic effects. But it happens in nodal cells through L-type calcium channels. Phospholamban sits on the SR of ventricular muscle and affects relaxation.",
+"The upstroke is tempting if you think every sympathetic effect must change the action potential. Phase 0 in ventricular cells is carried by fast sodium channels, which have nothing to do with phospholamban.",
+"The resting potential is tempting only if you link phospholamban to ion gradients across the membrane. It works inside the cell, on the SR's calcium pump, and does not set the resting potential."
+]
+},
+"fig": [
+"figs/lib/ec-coupling-cardiac.svg",
+"figs/lib/autonomic-signaling.svg"
 ]
 },
 {
@@ -6207,13 +6449,27 @@ window.NBME_QUIZZES = [
 "Block of fast Na⁺ channels in the His bundle"
 ],
 "a": 0,
-"e": "Adenosine activates inhibitory A1 receptors on the SA and AV nodes → ↑ outward K⁺ current (like ACh) → hyperpolarization → transient high-grade AV block. Its effect lasts seconds.",
+"e": "Paroxysmal supraventricular tachycardia at 190/min is usually a re-entrant circuit that runs through the AV node. The drug in the stem produced a few seconds of high-grade AV block, broke the circuit and let sinus rhythm return. A drug given as an IV bolus with an effect lasting seconds is adenosine.\n\nAdenosine binds A1 receptors on SA and AV nodal cells. Those receptors work like the M2 muscarinic receptor: they couple to Gi, whose βγ subunit opens the same K⁺ channels that acetylcholine opens. K⁺ flows out, the nodal cells hyperpolarize, and the AV node briefly stops conducting. Any re-entrant loop that depends on the AV node is interrupted.\n\nAdenosine is broken down within seconds by red cells and endothelium, which is why its effect is so short and why it must be given as a fast bolus close to the heart. Caffeine and theophylline block adenosine receptors and blunt its effect.\n\nTakeaway: Adenosine acts on A1 receptors, opens K⁺ channels like ACh and causes seconds of AV block.",
 "w": [
 "",
-"That describes verapamil, which acts longer.",
-"That describes a β-blocker.",
-"That describes ivabradine, which spares the AV node.",
-"That is a Class I action."
+"Blocking L-type Ca²⁺ channels describes verapamil or diltiazem, which act for hours, not the seconds-long effect in the stem.",
+"β1 blockers such as metoprolol slow the AV node over hours and do not cause a few seconds of high-grade block.",
+"Blocking I_f with ivabradine slows the SA node and has no meaningful effect on the AV node.",
+"Fast Na⁺ channel block by class I drugs slows conduction in His–Purkinje and muscle tissue, not a brief AV nodal block."
+],
+"xp": {
+"ask": "The stem gives three clues: a supraventricular tachycardia, a drug given as an IV bolus, and a brief burst of AV block lasting a few seconds. Together they identify the drug, and the question asks how it works.",
+"core": "Most supraventricular tachycardias loop through the AV node, so briefly blocking the AV node can stop them. Adenosine is the drug used to do that.\n\nAdenosine acts on A1 receptors on the SA and AV nodes. These receptors behave like the vagus nerve's M2 receptors: they open potassium channels in the membrane. Potassium leaves the cell, the nodal cells become more negative, and for a few seconds the AV node cannot conduct. The loop breaks, and the normal sinus rhythm takes over again.\n\nThe effect is short because adenosine is cleared from the blood within seconds. That is also why patients feel a brief, intense discomfort and why caffeine, which blocks adenosine receptors, can reduce its effect.",
+"pick": [
+"",
+"Calcium channel block is tempting because verapamil and diltiazem also slow the AV node and are used for SVT. But they work for hours, not seconds, and the stem's “several seconds” of block is the signature of adenosine.",
+"β1 block is tempting because β-blockers slow AV conduction and are used for rate control. But they do not create a few seconds of high-grade block and then wear off; their effect builds and lasts for hours.",
+"I_f block is tempting if you associate any nodal slowing with the funny current. Ivabradine lowers the sinus rate but does not block the AV node, so it cannot terminate a re-entrant SVT.",
+"Sodium channel block is tempting because class I drugs are antiarrhythmics too. But the AV node depends on calcium, not fast sodium channels, and class I drugs act on His–Purkinje and muscle tissue over a longer time."
+]
+},
+"fig": [
+"figs/lib/autonomic-signaling.svg"
 ]
 },
 {
@@ -6227,13 +6483,27 @@ window.NBME_QUIZZES = [
 "Purkinje fibers, because they lack adenylyl cyclase"
 ],
 "a": 0,
-"e": "Summary table: ventricular muscle — sympathetic ↑ contractility; parasympathetic minimal or no effect. The innervation pattern explains it: parasympathetic fibers supply the atria and nodes, sympathetic supply atria and ventricles.",
+"e": "Sympathetic and parasympathetic nerves do not reach the same parts of the heart. Sympathetic fibers supply the SA node, AV node, atria and the ventricular muscle. Parasympathetic (vagal) fibers supply the SA node, AV node and atria, but very few reach the ventricular muscle.\n\nThat innervation pattern decides where each system has an effect. Sympathetic stimulation raises the heart rate (SA node), speeds AV conduction (AV node) and increases the force of both atrial and ventricular contraction. Vagal stimulation slows the rate and AV conduction and slightly weakens the atria, but it has little or no direct effect on ventricular contractility, because its fibers are not there.\n\nSo the ventricles are the tissue with a strong sympathetic effect and little parasympathetic effect, and the reason is anatomical, not a missing receptor or G protein.\n\nTakeaway: Vagal fibers supply the atria and nodes, not ventricular muscle, so ventricular force has a sympathetic but little parasympathetic effect.",
 "w": [
 "",
-"The SA node has M2 receptors; vagal slows it.",
-"The AV node has β1 receptors; sympathetic speeds conduction.",
-"Atria have M2/Gi; vagal can reduce atrial contractility.",
-"Not the reason taught."
+"The SA node has plenty of M2 receptors; vagal stimulation slows it powerfully.",
+"The AV node has β1 receptors, which is how sympathetic stimulation speeds AV conduction.",
+"Atrial muscle has Gi proteins and responds to vagal stimulation with weaker contraction and a shorter action potential.",
+"Purkinje fibers have adenylyl cyclase and respond to sympathetic stimulation. That is not why ventricular force lacks a vagal effect."
+],
+"xp": {
+"ask": "The question asks which part of the heart responds to sympathetic nerves but hardly at all to parasympathetic nerves, and why. It is testing the pattern of autonomic innervation in the heart.",
+"core": "The two autonomic systems reach different parts of the heart. Sympathetic fibers spread everywhere: the nodes, the atria and the ventricles. Parasympathetic fibers from the vagus concentrate on the SA node, the AV node and the atria, and very few reach the ventricular muscle.\n\nThat is why sympathetic activity can raise the rate, speed AV conduction and strengthen the ventricles, while vagal activity mainly slows the rate and AV conduction. The ventricles' force does not drop much with vagal stimulation, not because their cells lack receptors in principle, but because the nerve fibers are not there to release acetylcholine onto them.\n\nThe other choices invent a missing receptor or enzyme in tissues that clearly respond to both systems.",
+"pick": [
+"",
+"The SA node is tempting because it is the most famous site of autonomic control. But it is strongly affected by both systems, and vagal stimulation can slow it dramatically through its M2 receptors.",
+"The AV node is tempting because it is a key autonomic target. But it has β1 receptors and speeds up with sympathetic stimulation, and it slows with vagal stimulation. It responds to both.",
+"Atrial muscle is tempting because its parasympathetic effect is smaller than its sympathetic one. But it does respond to the vagus, through Gi, with weaker contraction. The tissue with almost no vagal effect is ventricular muscle.",
+"Purkinje fibers are tempting because they are part of the ventricles. But they respond to sympathetic stimulation through cAMP, and the reason ventricular force lacks a vagal effect is the absence of vagal fibers, not a missing enzyme."
+]
+},
+"fig": [
+"figs/lib/autonomic-signaling.svg"
 ]
 },
 {
@@ -6247,13 +6517,28 @@ window.NBME_QUIZZES = [
 "↑ If only, with no change in K⁺ current"
 ],
 "a": 2,
-"e": "Parasympathetic effect on the pacemaker potential: ↓ ICa-T and ↓ If flatten phase 4, and ↑ IK-ACh hyperpolarizes the cell, so it starts lower. Threshold is reached later → (−) chronotropic.",
+"e": "The recording shows three changes in the SA node's pacemaker potential. It starts at a more negative voltage, it rises more slowly, and it reaches the usual threshold later. Together those slow the heart rate, so this is a negative chronotropic effect, the pattern of parasympathetic (vagal) stimulation.\n\nEach change has its own current. Starting more negative means the cell is hyperpolarized, which happens when K⁺ channels opened by acetylcholine (I_K-ACh) let more K⁺ out. Rising more slowly means less inward current during Phase 4: lower cAMP reduces the funny current (I_f) and the T-type Ca²⁺ current (I_Ca-T). The threshold itself stays the same, around −40 mV, but because the cell starts lower and climbs more slowly, it gets there later.\n\nSo the combination is ↓ I_f, ↓ I_Ca-T and ↑ I_K-ACh, exactly what acetylcholine on M2 receptors produces through Gi.\n\nTakeaway: Vagal effect on the SA node: ↓ I_f and ↓ I_Ca-T flatten Phase 4, ↑ I_K-ACh hyperpolarizes; rate falls.",
 "w": [
-"This is the sympathetic pattern.",
-"Fast Na⁺ does not drive the nodal pacemaker potential.",
+"↑ I_f, ↑ I_Ca-T and ↓ I_K-ACh is the sympathetic pattern, which steepens Phase 4 and speeds the heart.",
+"SA node cells do not use fast Na⁺ current, and more L-type Ca²⁺ current would affect the upstroke, not slow Phase 4.",
 "",
-"This would not hyperpolarize the cell.",
-"↑ If would steepen phase 4."
+"Less delayed-rectifier K⁺ current would slow repolarization, not lower the starting voltage, and more L-type Ca²⁺ current does not slow Phase 4.",
+"More I_f would steepen Phase 4 and speed the heart, the opposite of what the recording shows."
+],
+"xp": {
+"ask": "The stem describes how the SA node's pacemaker potential has changed: lower start, slower climb, later firing. The question asks which set of current changes produces that shape. It is testing the ionic basis of vagal slowing.",
+"core": "The SA node's rate depends on two things you can see on its pacemaker potential: where the climb starts, and how steep it is. Threshold stays at about −40 mV.\n\nThe vagus changes both. It opens potassium channels (I_K-ACh), so the cell starts its climb from a more negative voltage: further to go. It also lowers cAMP, which reduces the funny current and the T-type calcium current, so the climb is shallower: slower progress. Starting lower and climbing more slowly means threshold is reached later, so the node fires less often.\n\nSympathetic stimulation does the reverse: more funny and calcium current, a steeper climb and a faster rate.",
+"pick": [
+"This is the sympathetic pattern, and it is tempting because all three currents are the right ones to think about. But every arrow points the wrong way: more funny and T-type current with less potassium current would steepen the climb and speed the heart.",
+"More sodium and L-type calcium current is tempting if you think any change in pacemaking must involve the upstroke. But SA node cells do not use fast sodium current, and L-type calcium affects Phase 0, not the slow climb.",
+"",
+"This is tempting because it mixes a potassium change and a calcium change, like the right answer. But less delayed-rectifier current slows repolarization rather than lowering the starting point, and more L-type current does not flatten Phase 4.",
+"More funny current alone is tempting because the funny current is the famous pacemaker current. But more of it would make the climb steeper and the heart faster, the opposite of what the recording shows."
+]
+},
+"fig": [
+"figs/lib/autonomic-signaling.svg",
+"figs/lib/sa-node-autonomic.svg"
 ]
 },
 {
@@ -6267,13 +6552,27 @@ window.NBME_QUIZZES = [
 "Rising cAMP activating PKA"
 ],
 "a": 4,
-"e": "NE → β1 → Gs → adenylyl cyclase → ↑ cAMP → PKA. PKA phosphorylates If and Ca²⁺ channels in the SA node (rate) and L-type Ca²⁺ channels plus SR proteins/phospholamban in ventricular muscle (contractility and relaxation).",
+"e": "During exercise both the heart rate and the stroke volume go up. The question asks for one signal inside the cells that explains both.\n\nThe sympathetic nerves release norepinephrine, and adrenal epinephrine joins it. Both bind β1 receptors, which are coupled to Gs. Gs activates adenylyl cyclase, cAMP rises, and cAMP activates protein kinase A (PKA). PKA then phosphorylates different targets in different cells. In the SA node it increases the funny current and Ca²⁺ currents, so Phase 4 becomes steeper and the rate rises. In ventricular muscle it phosphorylates L-type Ca²⁺ channels, so more trigger Ca²⁺ enters, and phospholamban, so SERCA refills the SR faster. Both make contraction stronger, and the faster Ca²⁺ reuptake also speeds relaxation.\n\nSo one signal, rising cAMP activating PKA, drives the faster rate, the stronger beat and the quicker relaxation.\n\nTakeaway: β1 → Gs → ↑ cAMP → PKA raises both heart rate and contractility.",
 "w": [
-"Falling cAMP is the vagal arm.",
-"This slows the heart.",
-"Not the cardiac β1 pathway.",
-"That is the α1 pathway.",
+"Falling cAMP from αi is the vagal (Gi) pathway, which slows the heart.",
+"Opening I_K-ACh channels hyperpolarizes nodal cells and slows the rate; it is a parasympathetic effect.",
+"cGMP from guanylyl cyclase mediates nitric oxide and natriuretic peptide effects, not the sympathetic increase in rate and force.",
+"Gq and IP₃ mediate α1 effects in vascular smooth muscle; the cardiac rate and force response runs through β1 and Gs.",
 ""
+],
+"xp": {
+"ask": "The stem describes exercise raising both heart rate and stroke volume and asks for the single intracellular signal behind both. It is testing whether you can follow the sympathetic pathway from the receptor to its effects in different cells.",
+"core": "During exercise the sympathetic nervous system takes over. Norepinephrine and epinephrine bind β1 receptors, which turn on a G protein called Gs. Gs switches on adenylyl cyclase, which makes cAMP. cAMP activates protein kinase A.\n\nPKA is the common messenger, but it does different jobs in different cells. In the SA node, it boosts the funny current and calcium currents, so the pacemaker potential climbs faster and the heart rate rises. In ventricular muscle, it opens more L-type calcium channels and releases phospholamban's brake on SERCA, so each beat is stronger and relaxation is quicker.\n\nThat is why one pathway can explain the faster rate, the bigger stroke volume and the shorter relaxation time you see during exercise.",
+"pick": [
+"Falling cAMP is tempting because it is part of a famous cardiac pathway. But it is the vagal pathway through Gi, and it slows the heart. Exercise raises cAMP.",
+"Potassium channel opening is tempting because it is a fast, direct effect on nodal cells. But it is the vagal βγ effect and it slows the heart. It cannot explain a faster rate and stronger beat.",
+"cGMP is tempting because it is the other well-known cyclic nucleotide. In the cardiovascular system it mainly mediates vasodilation by nitric oxide and natriuretic peptides. The heart's response to exercise runs on cAMP.",
+"Gq and IP₃ are tempting because they are another way catecholamines raise intracellular calcium. That pathway belongs to α1 receptors in blood vessels. In the heart, rate and force are driven by β1 and cAMP.",
+""
+]
+},
+"fig": [
+"figs/lib/autonomic-signaling.svg"
 ]
 },
 {
@@ -6287,13 +6586,27 @@ window.NBME_QUIZZES = [
 "25%"
 ],
 "a": 0,
-"e": "SV = EDV − ESV = 160 − 104 = 56 mL. EF = SV/EDV = 56/160 = 35%, which is reduced (normal about 55–70%) and indicates impaired contractility.",
+"e": "Ejection fraction is the share of the blood in the full ventricle that is pumped out with each beat. To get it, first find the stroke volume, the amount ejected: stroke volume = end-diastolic volume − end-systolic volume = 160 − 104 = 56 mL. Then divide by how full the ventricle was: EF = 56 ÷ 160 = 0.35, or 35%.\n\nA normal ejection fraction is about 55–70%, so 35% is clearly reduced. That means the ventricle is contracting weakly, as expected after a myocardial infarction that has damaged muscle. Notice what the large end-diastolic volume is doing: the ventricle has dilated, so even with weak contraction it still pushes out 56 mL. Stroke volume alone looks nearly normal; ejection fraction reveals the problem, which is why EF is the preferred bedside index of contractility.\n\nTakeaway: EF = (EDV − ESV) ÷ EDV; here 56 ÷ 160 = 35%, a reduced ejection fraction.",
 "w": [
 "",
-"56 is the stroke volume in mL, not the EF.",
-"65% would be ESV/EDV, the fraction left behind.",
-"54% is not SV/EDV for these values.",
-"25% understates the ratio 56/160."
+"56 is the stroke volume in mL. Reading it as a percentage skips the final step of dividing by the end-diastolic volume.",
+"65% is the ratio of ESV to EDV (104 ÷ 160), the fraction left behind, not the fraction ejected.",
+"54% would need a stroke volume of about 86 mL from an EDV of 160 mL; it does not follow from these numbers.",
+"25% would need a stroke volume of 40 mL; the stroke volume here is 56 mL."
+],
+"xp": {
+"ask": "The stem gives two volumes from an echocardiogram and asks for the ejection fraction. It is a short calculation, and the traps are using the wrong number at each step.",
+"core": "Think of the ventricle as a cup. At the end of filling it holds the end-diastolic volume. After it squeezes, the end-systolic volume is what is left. The difference is the stroke volume, the amount pumped out.\n\nEjection fraction asks: of everything in the cup, what share got pumped out? So divide the stroke volume by the end-diastolic volume. Here: 160 − 104 = 56 mL pumped out, and 56 ÷ 160 = 35%.\n\nNormal is about 55–70%. A dilated, damaged ventricle after a heart attack often keeps its stroke volume near normal by holding more blood, which is why EF, not stroke volume, is the number doctors use to judge how well the ventricle contracts.",
+"pick": [
+"",
+"56% is the stroke volume read as a percentage. It is an easy slip because 56 is the first number you calculate. The last step is to divide that 56 mL by the 160 mL the ventricle held.",
+"65% comes from dividing the end-systolic volume by the end-diastolic volume. That gives the fraction left behind, not the fraction pumped out. Ejection fraction uses the stroke volume on top.",
+"54% is close to the stroke volume and to a normal ejection fraction, so it can feel safe. But it does not come from these numbers. Calculate: 56 ÷ 160 is 35%.",
+"25% would mean only 40 mL was ejected. It usually comes from a subtraction error. Recheck: 160 − 104 = 56, and 56 ÷ 160 = 35%."
+]
+},
+"fig": [
+"figs/lib/wiggers-diagram.svg"
 ]
 },
 {
@@ -6307,13 +6620,27 @@ window.NBME_QUIZZES = [
 "An opening snap"
 ],
 "a": 0,
-"e": "LV pressure is falling and is below aortic pressure but still above LA pressure → isovolumetric relaxation. This phase begins with aortic (and pulmonic) valve closure, which produces S2.",
+"e": "Use the three pressures to work out which valves are open. Left ventricular pressure (30 mm Hg) is below aortic pressure (95 mm Hg), so the aortic valve must be closed. It is still above left atrial pressure (9 mm Hg), so the mitral valve must also be closed. Both valves closed while ventricular pressure is falling rapidly is isovolumetric relaxation, phase E of the cardiac cycle.\n\nIsovolumetric relaxation begins the moment the aortic and pulmonic valves snap shut, at the end of ejection. Valve closure produces the second heart sound, S2, which also lines up with the dicrotic notch on the aortic pressure curve. So S2 is the most recent heart sound.\n\nThe phase ends when ventricular pressure drops below atrial pressure and the mitral valve opens; rapid filling follows, and an S3 (if present) would come after that.\n\nTakeaway: LV pressure below aortic but above atrial, and falling = isovolumetric relaxation, which begins with S2.",
 "w": [
 "",
-"S1 comes at the start of isovolumetric contraction, when LV pressure rises.",
-"S3 occurs in rapid filling, after the mitral valve opens.",
-"S4 occurs with atrial systole, at the end of diastole.",
-"An opening snap would follow mitral opening, which has not happened yet."
+"S1 is closure of the mitral and tricuspid valves at the start of systole. That happened before ejection, earlier than S2.",
+"S3 occurs during rapid filling, after the mitral valve opens. Here the mitral valve is still closed.",
+"S4 occurs with atrial contraction in late diastole, just before S1. The ventricle here is relaxing after systole.",
+"An opening snap comes when a stenotic mitral valve opens, at the end of isovolumetric relaxation. The mitral valve has not opened yet."
+],
+"xp": {
+"ask": "The stem gives three pressures and says left ventricular pressure is falling fast. The question asks which heart sound came most recently. To answer, you first need to place the moment in the cardiac cycle, then know what sound starts that phase.",
+"core": "Valves open and close because of pressure differences. The aortic valve is open only when the ventricle's pressure is higher than the aorta's. The mitral valve is open only when the atrium's pressure is higher than the ventricle's.\n\nHere the ventricle (30) is below the aorta (95), so the aortic valve is shut, and above the atrium (9), so the mitral valve is shut too. With both valves closed and the pressure dropping, the ventricle is relaxing without any change in volume: isovolumetric relaxation.\n\nThat phase starts with the aortic valve closing, and valve closure makes a sound: S2. It ends when the ventricle's pressure falls below the atrium's and the mitral valve opens. So the last sound heard was S2.",
+"pick": [
+"",
+"S1 is tempting because it is the first sound people think of. But S1 is the mitral and tricuspid valves closing at the start of contraction. The stem describes the ventricle relaxing after contraction, which comes after S2.",
+"S3 is tempting because the ventricle is relaxing and S3 is a diastolic sound. But S3 happens during rapid filling, after the mitral valve opens. With LV pressure still above LA pressure, filling has not started.",
+"S4 is tempting because it is also a diastolic sound. But S4 comes with atrial contraction at the very end of diastole, just before S1. The stem's moment is at the start of diastole.",
+"An opening snap is tempting because it happens near this point in the cycle. But it marks a stenotic mitral valve opening, which happens when LV pressure falls below LA pressure. Here LV pressure is still above it, so the valve has not opened."
+]
+},
+"fig": [
+"figs/lib/wiggers-diagram.svg"
 ]
 },
 {
@@ -6327,13 +6654,27 @@ window.NBME_QUIZZES = [
 "Atrial systole"
 ],
 "a": 2,
-"e": "As heart rate rises, diastole shortens much more than systole. The longest phase, reduced filling (diastasis), is cut first. Because it adds little volume, EDV is largely preserved until very high rates.",
+"e": "At 60/min each cardiac cycle lasts 1 s; at 150/min it lasts only 0.4 s. Most of that lost time comes out of diastole, because systole, the time needed to contract and eject, can only shorten a little. So the question becomes which part of diastole is cut most.\n\nDiastole has three parts after the valves open: rapid filling, reduced filling (also called diastasis) and atrial systole. Rapid filling happens right after the mitral valve opens, when the pressure difference between atrium and ventricle is largest, and it delivers most of the filling. Reduced filling is the long, slow stretch that follows, when the ventricle is nearly full and blood trickles in. At a slow heart rate it is the longest phase of the whole cycle.\n\nWhen the rate rises, reduced filling is what disappears first. Because it adds very little volume, end-diastolic volume is largely preserved at moderate rates. Only at very high rates, when rapid filling and atrial systole are also squeezed, does filling start to suffer.\n\nTakeaway: As heart rate rises, diastole shortens more than systole, and reduced filling (diastasis) is cut the most.",
 "w": [
-"Isovolumetric contraction is brief and changes little.",
-"Ejection time is relatively preserved.",
+"Isovolumetric contraction is a short phase of systole and changes little with heart rate.",
+"Rapid ejection is part of systole and is relatively fixed; systole shortens much less than diastole.",
 "",
-"Isovolumetric relaxation is brief.",
-"Atrial systole is preserved and becomes more important at high rates."
+"Isovolumetric relaxation is short and changes little with heart rate.",
+"Atrial systole is preserved at higher rates and becomes relatively more important for filling."
+],
+"xp": {
+"ask": "The question asks which phase of the cardiac cycle loses the most time when the heart rate rises sharply. It is testing two ideas: diastole shortens more than systole, and within diastole the longest, least productive phase goes first.",
+"core": "Every beat needs a certain minimum time to contract and eject, so systole cannot shrink much. When the heart beats faster, the extra beats have to fit by taking time out of diastole.\n\nDiastole is not uniform. Right after the mitral valve opens, blood rushes in quickly, because the atrium is full and the ventricle is relaxed: that is rapid filling, and it does most of the work. Then comes a long quiet period when the ventricle is nearly full and blood barely trickles in: reduced filling, or diastasis. Atrial contraction then tops the ventricle up.\n\nAt a resting rate, reduced filling is the longest phase of the entire cycle. When the rate rises, it is the first to be cut. Since it adds so little blood, the ventricle still fills reasonably well until the rate gets very high.",
+"pick": [
+"Isovolumetric contraction is tempting if you think all phases shorten equally. It is a brief part of systole, and systole changes little with rate. The phase that loses the most time is the long one in diastole.",
+"Rapid ejection is tempting because it is short and you might expect it to be squeezed. But the heart needs that time to eject its stroke volume, so systolic phases are relatively fixed.",
+"",
+"Isovolumetric relaxation is tempting because it is in diastole. But it is a brief phase set by how fast the ventricle relaxes, and it changes little. The long reduced-filling phase is what disappears.",
+"Atrial systole is tempting because the atrial kick is often said to matter at high rates. That is exactly why it is preserved: as passive filling time shrinks, the atrial kick becomes more important, not shorter."
+]
+},
+"fig": [
+"figs/lib/wiggers-diagram.svg"
 ]
 },
 {
@@ -6347,13 +6688,27 @@ window.NBME_QUIZZES = [
 "Opening of the mitral valve"
 ],
 "a": 1,
-"e": "The dicrotic notch marks aortic valve closure and the end of ventricular systole. Blood briefly falls back toward the ventricle, snapping the valve shut, and then rebounds off it (dicrotic wave). It coincides with S2.",
+"e": "The aortic pressure curve rises during ejection and then falls as blood runs off into the arteries. Near the end of ejection a small notch interrupts that fall: the dicrotic notch.\n\nAt the end of systole, ventricular pressure drops below aortic pressure. For an instant blood starts to move backward toward the ventricle, the aortic valve cusps catch it and snap shut, and the backward movement stops abruptly. That brief backward flow and sudden stop make the small dip in aortic pressure. The pressure then rises slightly as blood rebounds off the closed valve (the dicrotic wave) before falling smoothly through diastole.\n\nSo the notch marks aortic valve closure, the end of ventricular systole, and it lines up in time with the second heart sound (S2).\n\nTakeaway: The dicrotic notch on the aortic pressure curve marks aortic valve closure and coincides with S2.",
 "w": [
-"Aortic opening is at the foot of the upstroke.",
+"Aortic valve opening happens at the start of ejection, at the foot of the aortic upstroke, not on the downstroke.",
 "",
-"Peak ejection is at the top of the curve.",
-"Mitral closure occurs before the aortic upstroke.",
-"Mitral opening occurs after isovolumetric relaxation, later than the notch."
+"Peak rapid ejection is at the top of the aortic pressure curve, not a notch on its downstroke.",
+"Mitral valve closure happens at the start of systole, before the aortic valve opens, and produces S1.",
+"Mitral valve opening happens at the end of isovolumetric relaxation, after the notch, and does not appear on the aortic curve."
+],
+"xp": {
+"ask": "The stem describes a small notch on the falling part of the aortic pressure curve and asks what event happens at the same moment. It is testing your knowledge of the dicrotic notch.",
+"core": "During ejection the aortic valve is open and the aorta's pressure follows the ventricle's. At the end of ejection the ventricle starts to relax and its pressure falls below the aorta's.\n\nAt that instant blood in the aorta begins to slip back toward the ventricle. The aortic valve's cusps fill and slam shut. That tiny backflow, stopped suddenly, makes a small dip in aortic pressure: the dicrotic notch. Blood then bounces off the closed valve, giving a small rebound.\n\nSo the notch is the aortic valve closing. It marks the end of systole and happens at the same moment as the second heart sound.",
+"pick": [
+"Aortic valve opening is tempting because it is the other big aortic valve event. But opening happens at the start of ejection, where the aortic curve begins to rise. The notch is on the downstroke, at the end.",
+"",
+"Peak rapid ejection is tempting because it is a landmark on the same curve. But it is the top of the curve, not a dip on the way down.",
+"Mitral valve closure is tempting because it is a valve event that also makes a heart sound. But it happens at the start of systole and makes S1. The notch comes at the end of systole and lines up with S2.",
+"Mitral valve opening is tempting because it happens soon after the notch, at the end of isovolumetric relaxation. But the mitral valve is on the left atrial side; it does not appear on the aortic pressure curve."
+]
+},
+"fig": [
+"figs/lib/wiggers-diagram.svg"
 ]
 },
 {
@@ -6367,13 +6722,27 @@ window.NBME_QUIZZES = [
 "The y descent, from tricuspid opening"
 ],
 "a": 3,
-"e": "Atrial depolarization (P wave) is followed by atrial contraction, which sends a retrograde pressure pulse up the valveless jugular vein: the a wave. The c wave follows the QRS (tricuspid bulging), and the v wave builds during late systole as the atrium fills.",
+"e": "The jugular venous pulse is a window on right atrial pressure. There are no valves between the right atrium and the jugular veins, so pressure changes in the atrium travel straight up into the neck.\n\nThe P wave on the ECG is atrial depolarization. It is followed within a fraction of a second by atrial contraction, which raises right atrial pressure. That pressure pulse travels up the jugular vein and appears as the a wave. So the a wave is the jugular wave that immediately follows the P wave.\n\nThe other waves come later. After the QRS, the ventricles contract and the tricuspid valve bulges back into the atrium, making the c wave. The x descent follows as the atrium relaxes and is pulled down during ejection. The v wave builds in late systole as venous blood fills the atrium against the closed tricuspid valve, and the y descent follows when the tricuspid valve opens and the atrium empties.\n\nTakeaway: P wave → atrial contraction → jugular a wave.",
 "w": [
-"The c wave follows the QRS, in early ventricular contraction.",
-"The v wave peaks in late systole, before the tricuspid opens.",
-"The x descent follows the a and c waves.",
+"The c wave comes from the tricuspid valve bulging into the atrium during ventricular contraction, after the QRS, not after the P wave.",
+"The v wave builds as the atrium fills during late ventricular systole, well after the P wave.",
+"The x descent is the fall in atrial pressure after the a and c waves, during ventricular ejection.",
 "",
-"The y descent follows the v wave, after tricuspid opening."
+"The y descent happens when the tricuspid valve opens and the atrium empties into the ventricle, in early diastole."
+],
+"xp": {
+"ask": "The stem lines up the jugular venous pulse with the ECG and asks which jugular wave comes right after the P wave. It is testing the order of the jugular waves and the event behind each.",
+"core": "The jugular vein connects to the right atrium with no valve in between, so what happens in the atrium shows up in the neck.\n\nFollow one cycle. The P wave is the atria depolarizing, and a moment later the atria contract. That squeeze raises atrial pressure and sends a pulse up the vein: the a wave. Then the ventricles contract (after the QRS), and the closed tricuspid valve bulges up into the atrium: the c wave. As the ventricle ejects, the atrium relaxes and its pressure falls: the x descent. Blood keeps returning from the body and fills the atrium against the closed valve: the v wave. Finally the tricuspid valve opens and the atrium empties: the y descent.\n\nSo the wave tied to the P wave is the a wave.",
+"pick": [
+"The c wave is tempting because it comes early in the cycle and is the next wave after the a wave. But it is caused by ventricular contraction, which follows the QRS, not the P wave.",
+"The v wave is tempting if you link “filling” with the start of the cycle. But the v wave builds late in systole, as the atrium fills against a closed tricuspid valve.",
+"The x descent is tempting because atrial relaxation follows atrial contraction. But the descent comes after the a and c waves, during ejection. The wave right after the P wave is the rise of the a wave itself.",
+"",
+"The y descent is tempting if you think of atrial emptying as happening with atrial activity. It happens when the tricuspid valve opens in early diastole, which is far from the P wave."
+]
+},
+"fig": [
+"figs/lib/wiggers-diagram.svg"
 ]
 },
 {
@@ -6387,13 +6756,27 @@ window.NBME_QUIZZES = [
 "Stroke volume is unchanged"
 ],
 "a": 1,
-"e": "More preload (↑EDV) with an unchanged ESV raises SV from 70 to 100 mL, the Frank–Starling effect. EF rises a little (58% → 67%) because the extra filling is all ejected, but contractility is unchanged.",
+"e": "A litre of saline increases the volume of blood returning to the heart, so the ventricle fills more: end-diastolic volume rises from 120 to 150 mL. That is an increase in preload. End-systolic volume stays at 50 mL, meaning the ventricle still empties down to the same point.\n\nStroke volume is end-diastolic minus end-systolic volume. Before: 120 − 50 = 70 mL. After: 150 − 50 = 100 mL. So stroke volume increases. This is the Frank–Starling mechanism: a more stretched ventricle contracts more forcefully and ejects the extra blood it received. Ejection fraction rises slightly too (70 ÷ 120 = 58% to 100 ÷ 150 = 67%), because all the extra filling is pumped out.\n\nContractility has not changed. The heart is working on the same force–length relationship; it is simply starting from a fuller ventricle. A true change in contractility would show up as a change in end-systolic volume at the same filling.\n\nTakeaway: More preload with the same ESV raises stroke volume (Frank–Starling); contractility is unchanged.",
 "w": [
-"More filling against the same ESV raises SV.",
+"Stroke volume rises from 70 to 100 mL, so it does not decrease.",
 "",
-"ESV is unchanged, so the ventricle still empties normally: contractility is unchanged.",
-"EF = SV/EDV rises from about 58% to 67%, since SV grows and ESV is unchanged.",
-"SV = EDV − ESV = 150 − 50 = 100 mL, up from 70 mL."
+"End-systolic volume is unchanged, so there is no sign of reduced contractility. The ventricle empties as well as before.",
+"Ejection fraction rises a little, from about 58% to 67%, because all the extra filling is ejected.",
+"Stroke volume changes from 70 to 100 mL, so it is not unchanged."
+],
+"xp": {
+"ask": "The stem gives end-diastolic and end-systolic volumes before and after a fluid bolus and asks what changes. You need to calculate stroke volume and recognize which determinant of stroke volume moved.",
+"core": "Three things set stroke volume: how full the ventricle is before it contracts (preload), how hard it has to push (afterload), and how strongly it squeezes at a given fullness (contractility).\n\nSaline adds volume, so more blood returns and the ventricle fills more. That is a preload change. A fuller ventricle stretches its fibers, and stretched fibers contract more strongly: the Frank–Starling law. The ventricle ejects the extra blood and empties to the same end-systolic volume as before.\n\nSo stroke volume goes from 70 to 100 mL. Contractility has not changed; you would know it had if the ventricle emptied further, to a lower end-systolic volume, from the same starting volume.",
+"pick": [
+"A falling stroke volume is tempting if you think extra fluid overstretches the heart. In a healthy heart, more filling increases stroke volume. Calculate it: 70 mL before, 100 mL after.",
+"",
+"Reduced contractility is tempting if you think the ventricle must be working harder to cope. But contractility shows up in how far the ventricle empties, and end-systolic volume did not change. The ventricle simply started fuller.",
+"A lower ejection fraction is tempting if you think a bigger denominator must shrink the fraction. But the extra filling is all ejected, so the fraction actually rises a little, from 58% to 67%.",
+"Unchanged stroke volume is tempting if you focus only on the unchanged end-systolic volume. Stroke volume depends on both volumes, and end-diastolic volume rose by 30 mL."
+]
+},
+"fig": [
+"figs/lib/wiggers-diagram.svg"
 ]
 },
 {
@@ -6407,13 +6790,27 @@ window.NBME_QUIZZES = [
 "Mitral closed and aortic closed"
 ],
 "a": 4,
-"e": "Pressure rising at constant volume is isovolumetric contraction: the mitral valve has closed (S1) and the aortic valve has not yet opened. It ends when LV pressure exceeds aortic pressure (≈ 80 mm Hg).",
+"e": "Left ventricular pressure rising steeply while volume stays constant means the ventricle is contracting but no blood is leaving or entering. For that to happen, every valve into and out of the left ventricle must be closed. This is isovolumetric contraction, phase B of the cardiac cycle.\n\nThe phase starts when the ventricle begins to contract and its pressure rises above left atrial pressure, closing the mitral valve (that closure makes S1). Pressure then climbs rapidly, but the aortic valve stays shut because ventricular pressure is still lower than aortic pressure, about 80 mm Hg at the end of diastole. Only when ventricular pressure passes aortic pressure does the aortic valve open and ejection begin.\n\nSo during this phase the mitral valve is closed and the aortic valve is closed.\n\nTakeaway: Rising pressure at constant volume = isovolumetric contraction, with both the mitral and aortic valves closed.",
 "w": [
-"An open mitral valve means filling, with rising volume.",
-"An open aortic valve means ejection, with falling volume.",
-"Both valves are never open together in a normal heart.",
-"The pulmonic valve belongs to the right ventricle.",
+"With the mitral valve open, blood would still be entering the ventricle and volume would change; that describes filling, not isovolumetric contraction.",
+"With the aortic valve open, blood would be leaving the ventricle and volume would fall; that is ejection.",
+"Both valves open at once never happens normally and would mean blood flowing straight through.",
+"The pulmonic valve belongs to the right ventricle. The question is about the left ventricle's valves, and the aortic valve is still closed in this phase.",
 ""
+],
+"xp": {
+"ask": "The stem describes left ventricular pressure rising steeply with no change in volume and asks which valves are open or closed. It is testing whether you can read a phase of the cardiac cycle from pressure and volume.",
+"core": "Volume in the ventricle can only change if blood can get in or out. Blood enters through the mitral valve and leaves through the aortic valve. If the volume is not changing, both must be shut.\n\nThat happens twice per beat. Right after the ventricle starts to contract, its pressure exceeds the atrium's, so the mitral valve closes, but it has not yet exceeded the aorta's, so the aortic valve stays closed. The ventricle squeezes a fixed volume of blood and its pressure climbs fast: isovolumetric contraction. The same thing happens in reverse after ejection, when pressure falls with both valves closed: isovolumetric relaxation.\n\nHere pressure is rising, so this is isovolumetric contraction, with both valves closed.",
+"pick": [
+"This combination describes filling: blood flowing in through an open mitral valve while the aortic valve is shut. But then volume would be rising. The stem says volume is constant, so the mitral valve must be closed too.",
+"This describes ejection: the mitral valve shut and the aortic valve open. But then blood would be leaving and volume would fall. Volume is constant, so the aortic valve has not opened yet.",
+"Both valves open is tempting only if you think pressure rising means the heart is pumping. Both valves are never open together in a normal heart; that would let blood flow straight through.",
+"This is tempting because the pulmonic valve does open during ventricular ejection. But it is the right ventricle's outflow valve, and the question is about the left ventricle. Its outflow valve, the aortic valve, is still closed in this phase.",
+""
+]
+},
+"fig": [
+"figs/lib/wiggers-diagram.svg"
 ]
 },
 {

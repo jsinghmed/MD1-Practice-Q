@@ -121,5 +121,175 @@ window.MEDLIB = [
 "qs": [
 "ncp19"
 ]
+},
+{
+"id": "conduction-system",
+"subj": "Physiology",
+"sec": "Cardiac electrophysiology",
+"topic": "Conduction system and pacemaker hierarchy",
+"tags": [
+"SA node",
+"AV node",
+"bundle of His",
+"Purkinje",
+"fibrous skeleton",
+"escape rhythm",
+"overdrive suppression",
+"complete heart block"
+],
+"body": "Each heartbeat starts in the SA node, in the right atrial wall near the opening of the superior vena cava. The impulse spreads across both atria, then reaches the AV node in the interatrial septum, where conduction is slowest. That AV delay lets the atria finish emptying into the ventricles before the ventricles contract.\n\nThe atria and ventricles are electrically insulated by the cardiac fibrous skeleton, the connective tissue ring that supports the valves. The only muscular path through it is the bundle of His, in the interventricular septum. From there the impulse runs down the left and right bundle branches into the Purkinje fibers, the fastest-conducting tissue in the heart, which spread it through the ventricular walls from the inside out.\n\nSeveral of these tissues can fire on their own, ranked by rate: SA node 60–80/min, AV junction 40–50/min, His and bundle branches 30–40/min, Purkinje fibers 20–40/min. The fastest pacemaker resets the slower ones before they reach threshold (overdrive suppression). If the SA node fails, the AV junction takes over with a narrow-complex rhythm. If conduction through the AV node or His bundle fails completely, the atria keep the SA rate while a slow Purkinje escape rhythm with wide QRS complexes drives the ventricles: complete heart block.",
+"figs": [
+{
+"src": "figs/lib/conduction-system.svg",
+"cap": "The conduction pathway, the fibrous skeleton that insulates atria from ventricles, and the intrinsic rate of each pacemaker."
+}
+],
+"qs": [
+"ncp110",
+"ncp118",
+"ncp119",
+"ncp122"
+]
+},
+{
+"id": "ap-duration-tetany",
+"subj": "Physiology",
+"sec": "Cardiac muscle & contraction",
+"topic": "Why the heart cannot be tetanized",
+"tags": [
+"summation",
+"tetanus",
+"refractory period",
+"plateau",
+"skeletal vs cardiac muscle"
+],
+"body": "A motor neuron's action potential lasts about 1 ms, a skeletal muscle fiber's about 10 ms, and a ventricular myocyte's about 300 ms. The difference is the cardiac Phase 2 plateau, during which L-type Ca²⁺ entry balances K⁺ exit and holds the membrane near 0 mV.\n\nIn skeletal muscle the action potential and refractory period are short while the twitch lasts much longer, so a second stimulus can re-excite the fiber mid-twitch and add force. Rapid stimulation fuses the twitches into tetanus.\n\nIn heart muscle the long plateau keeps Na⁺ channels inactivated, so the absolute refractory period covers the whole contraction and runs into relaxation. A new action potential cannot start until the muscle is already relaxing, so twitches cannot summate. That guarantees the ventricles relax and refill between beats, which a pump must do.",
+"figs": [
+{
+"src": "figs/lib/ap-duration-tetany.svg",
+"cap": "Action potential length against twitch length in a neuron, skeletal muscle and ventricular muscle."
+}
+],
+"qs": [
+"ncp111",
+"ncp112"
+]
+},
+{
+"id": "pacemaker-ap",
+"subj": "Physiology",
+"sec": "Cardiac electrophysiology",
+"topic": "SA node pacemaker potential",
+"tags": [
+"funny current",
+"HCN",
+"T-type calcium",
+"L-type calcium",
+"automaticity",
+"ivabradine",
+"verapamil"
+],
+"body": "SA node cells have no stable resting potential. After each beat their voltage settles at about −60 mV and immediately starts to climb: this is Phase 4, the pacemaker potential.\n\nThe climb begins with the funny current (I_f): HCN channels, which open when the cell is hyperpolarized, let Na⁺ in while the K⁺ channels that repolarized the cell close. Around −55 to −50 mV, T-type Ca²⁺ channels add inward current. At threshold, about −40 mV, L-type Ca²⁺ channels open and produce a slow Phase 0 upstroke, peaking around 0 to +10 mV. Delayed-rectifier K⁺ channels then repolarize the cell (Phase 3). Fast Na⁺ channels are inactivated at these voltages, and there is no Phase 1 or Phase 2.\n\nHeart rate depends on the slope of Phase 4, the threshold and the maximum diastolic potential. Sympathetic stimulation increases I_f and Ca²⁺ currents and steepens the slope. Vagal stimulation reduces them and opens K⁺ channels, flattening the slope and making the cell more negative. Ivabradine blocks I_f and slows the rate without affecting contractility; verapamil blocks the L-type upstroke and slows both rate and AV conduction.",
+"figs": [
+{
+"src": "figs/lib/pacemaker-ap.svg",
+"cap": "The SA node action potential, colored by the current that drives each segment."
+}
+],
+"qs": [
+"ncp116",
+"ncp117",
+"ncp120"
+]
+},
+{
+"id": "autonomic-heart",
+"subj": "Physiology",
+"sec": "Autonomic control of the heart",
+"topic": "Sympathetic and parasympathetic signaling in the heart",
+"tags": [
+"β1",
+"Gs",
+"cAMP",
+"PKA",
+"M2",
+"Gi",
+"phospholamban",
+"lusitropy",
+"adenosine",
+"chronotropy",
+"dromotropy",
+"inotropy"
+],
+"body": "The autonomic nerves do not create the heartbeat; they change how fast and how strongly the heart works by acting on receptors coupled to G proteins.\n\nSympathetic nerves release norepinephrine onto β1 receptors, which activate Gs. Gs turns on adenylyl cyclase, cAMP rises and protein kinase A (PKA) is activated. PKA increases the funny and Ca²⁺ currents in the SA node (steeper Phase 4, faster rate: positive chronotropy), increases L-type Ca²⁺ current in the AV node (faster conduction: positive dromotropy), and in ventricular muscle phosphorylates L-type Ca²⁺ channels and phospholamban (stronger contraction: positive inotropy; faster relaxation: positive lusitropy).\n\nThe vagus releases acetylcholine onto M2 receptors, which activate Gi. Gi splits into two arms. αi inhibits adenylyl cyclase, lowering cAMP and reducing the funny and Ca²⁺ currents. βγ opens K⁺-ACh channels directly, hyperpolarizing nodal cells. Because the βγ arm needs no second messenger, vagal slowing begins within a beat. Vagal fibers supply the nodes and atria but hardly the ventricular muscle, so vagal stimulation slows rate and AV conduction with little direct effect on ventricular force.\n\nAdenosine acts on A1 receptors through the same Gi/K⁺ channel pathway and causes seconds of AV block, which is why it terminates AV nodal re-entrant tachycardia.",
+"figs": [
+{
+"src": "figs/lib/autonomic-signaling.svg",
+"cap": "β1 → Gs → cAMP → PKA and its three targets, versus M2 → Gi with its αi and βγ arms."
+}
+],
+"qs": [
+"ncp124",
+"ncp126",
+"ncp127",
+"ncp128",
+"ncp130"
+]
+},
+{
+"id": "sa-node-autonomic",
+"subj": "Physiology",
+"sec": "Autonomic control of the heart",
+"topic": "How heart rate is changed at the SA node",
+"tags": [
+"Phase 4 slope",
+"maximum diastolic potential",
+"threshold",
+"ivabradine",
+"vasovagal syncope"
+],
+"body": "The SA node fires each time its pacemaker potential climbs from its most negative point (the maximum diastolic potential, about −60 mV) to threshold (about −40 mV). Rate therefore depends on three things: where the climb starts, how steep it is, and where threshold lies.\n\nSympathetic stimulation steepens the climb by increasing the funny current and Ca²⁺ currents, so threshold is reached sooner and the rate rises. Vagal stimulation does two things: it opens K⁺-ACh channels so the climb starts from a more negative voltage, and it lowers cAMP so the climb is flatter. Threshold itself usually does not move. Blocking the funny current with ivabradine also flattens the climb and slows the rate.\n\nA sudden vagal surge, as in vasovagal syncope, can halve the heart rate within a beat or two because the K⁺ channel arm acts directly.",
+"figs": [
+{
+"src": "figs/lib/sa-node-autonomic.svg",
+"cap": "SA node traces at baseline, with sympathetic stimulation and with vagal stimulation."
+}
+],
+"qs": [
+"ncp124",
+"ncp129"
+]
+},
+{
+"id": "wiggers",
+"subj": "Physiology",
+"sec": "Cardiac cycle & output",
+"topic": "The Wiggers diagram",
+"tags": [
+"cardiac cycle",
+"isovolumetric contraction",
+"isovolumetric relaxation",
+"dicrotic notch",
+"heart sounds",
+"jugular venous pulse",
+"ejection fraction",
+"diastasis"
+],
+"body": "The Wiggers diagram lines up, on one time axis, the pressures in the left atrium, left ventricle and aorta, left ventricular volume, the ECG and the heart sounds for a single beat. At 75/min one cycle lasts 0.8 s: ventricular systole about 0.3 s, ventricular diastole about 0.5 s; atrial systole about 0.1 s.\n\nEvery valve event follows a pressure crossover. When LV pressure rises above LA pressure the mitral valve closes (S1) and isovolumetric contraction begins. When LV pressure passes aortic pressure (about 80 mm Hg) the aortic valve opens and ejection starts: rapid ejection, carrying most of the stroke volume, then reduced ejection. When LV pressure falls below aortic pressure the aortic valve closes, producing S2 and the dicrotic notch, and isovolumetric relaxation begins. When LV pressure drops below LA pressure the mitral valve opens and filling starts: rapid filling (S3 if present), then reduced filling (diastasis), then atrial systole (S4 if the ventricle is stiff), which adds the last 20–30% of filling.\n\nVolumes: end-diastolic volume about 120 mL, end-systolic about 50 mL, stroke volume about 70 mL, ejection fraction about 58% (normal 55–70%). When heart rate rises, diastole shortens much more than systole, and reduced filling is cut first.\n\nThe jugular venous pulse mirrors right atrial pressure: the a wave follows the P wave (atrial contraction), the c wave follows the QRS (tricuspid bulging), the v wave builds in late systole (atrial filling), and the x and y descents follow atrial relaxation and tricuspid opening.",
+"figs": [
+{
+"src": "figs/lib/wiggers-diagram.svg",
+"cap": "One cardiac cycle: LA, LV and aortic pressures, LV volume, ECG and heart sounds, with phases A–G."
+}
+],
+"qs": [
+"ncp131",
+"ncp132",
+"ncp133",
+"ncp134",
+"ncp135",
+"ncp136",
+"ncp137"
+]
 }
 ];
