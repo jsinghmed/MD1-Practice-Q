@@ -7369,13 +7369,27 @@ window.NBME_QUIZZES = [
 "↑ CO, no change in RAP or return"
 ],
 "a": 3,
-"e": "Step 1: dobutamine is a β1 agonist and a positive inotrope, so the cardiac function curve shifts up.\nStep 2: the stronger ventricle empties more fully, so less blood is left behind and RAP falls.\nStep 3: a lower RAP widens the MSFP − RAP gradient, so venous return rises to match the higher CO.",
+"e": "Dobutamine is a β1 agonist, so it makes the damaged ventricle contract harder. On the function-curve graph that is a change in the heart, not the vessels: the cardiac function curve shifts upward, meaning the heart pumps more at any given filling pressure. Blood volume and venous tone have not changed, so the venous return curve stays where it was.\n\nThe new operating point is where the higher cardiac curve crosses the unchanged venous return curve, and that crossing sits up and to the left. Cardiac output rises. Right atrial pressure falls, because the stronger ventricle empties more completely and pulls more blood out of the right atrium, leaving less behind. A lower right atrial pressure widens the pressure gradient that drives blood back from the veins (mean systemic filling pressure minus right atrial pressure), so venous return rises to match the higher output.\n\nThat is the rule for any change in the heart itself: cardiac output and right atrial pressure move in opposite directions. It is why inotropes relieve congestion in heart failure.\n\nTakeaway: A positive inotrope raises CO, lowers RAP and raises venous return.",
 "w": [
-"A higher RAP with higher output fits added volume.",
-"Lower output with higher RAP fits negative inotropy.",
-"Both falling fits blood loss.",
+"A higher RAP would mean the heart was emptying less well; an inotrope does the opposite.",
+"Lower CO with higher RAP is the picture of a failing ventricle, not one given an inotrope.",
+"Lower CO with lower RAP is the picture of volume loss, such as hemorrhage.",
 "",
-"RAP changes when the cardiac curve moves."
+"RAP cannot stay the same: a stronger ventricle draws the atrium down, and venous return must change to match the higher CO."
+],
+"xp": {
+"ask": "The stem gives an inotrope to a patient after a large MI and asks how cardiac output, right atrial pressure and venous return change at the new steady state. It is testing how to read the cardiac and vascular function curves together.",
+"core": "The function-curve graph puts two relationships on one set of axes. The cardiac curve shows how much the heart pumps for a given right atrial pressure: the more it is filled, the more it pumps. The venous return curve shows how much blood comes back for a given right atrial pressure: the higher the pressure in the atrium, the less blood flows back into it. The real cardiac output is where the two curves cross, because what the heart pumps must equal what comes back.\n\nAn inotrope only changes the heart, so only the cardiac curve moves, upward. Slide up the venous return curve to the new crossing point and you land at a higher output and a lower right atrial pressure.\n\nIn plain terms: the stronger heart pumps blood out of the atrium faster, the atrial pressure drops, and that lower pressure lets more blood flow back from the veins.",
+"pick": [
+"This choice gets the cardiac output right but the atrial pressure wrong. It is tempting if you think more blood flowing back must raise atrial pressure. In fact the stronger heart drains the atrium, and the lower pressure is what lets more blood return.",
+"This is what a failing heart looks like, and it is tempting because the patient has just had a large MI. But the stem asks what happens after dobutamine, which strengthens the heart and reverses this picture.",
+"Lower output with lower atrial pressure is the pattern of losing volume, as in hemorrhage. Nothing in the stem changes blood volume; the drug acts on the heart.",
+"",
+"No change in atrial pressure is tempting if you only focus on the heart pumping more. But output and return must stay equal, and on these curves a higher output at the same venous return curve always comes with a lower atrial pressure."
+]
+},
+"fig": [
+"figs/lib/guyton-curves.svg"
 ]
 },
 {
@@ -7389,13 +7403,27 @@ window.NBME_QUIZZES = [
 "VR curve shifts right in parallel"
 ],
 "a": 0,
-"e": "Step 1: hemorrhage lowers blood volume.\nStep 2: lower volume lowers mean systemic filling pressure, the x-intercept of the venous return curve.\nStep 3: the curve shifts down and left with the same slope, so it meets the cardiac curve at a lower RAP and a lower CO.",
+"e": "Losing 1.5 L of blood lowers the volume in the circulation. The pressure that drives blood back to the heart starts with mean systemic filling pressure (MSFP), the pressure that would exist everywhere in the circulation if the heart stopped. MSFP depends on how full the system is (blood volume) and how tight the veins are (venous tone). Less blood means a lower MSFP.\n\nOn the function-curve graph, MSFP is where the venous return curve hits the x-axis. Lowering it slides the whole venous return curve down and to the left with the same slope, a parallel shift. The cardiac function curve is unchanged, because the heart itself is fine.\n\nThe new crossing point lies lower and to the left: lower cardiac output and lower right atrial pressure. That explains his hypotension and flat neck veins. Volume changes move cardiac output and right atrial pressure in the same direction.\n\nTakeaway: Hemorrhage lowers MSFP and shifts the venous return curve left in parallel: CO and RAP both fall.",
 "w": [
 "",
-"Rotation is a TPR effect.",
-"Contractility is not the primary problem.",
-"Contractility has not risen.",
-"That follows a transfusion."
+"Rotating the VR curve without changing MSFP is what a change in resistance (TPR) does, not a loss of volume.",
+"A downward shift of the cardiac curve is a problem with the heart, such as an MI; his heart is healthy.",
+"An upward cardiac shift is a stronger heart, which would raise output, not cause hypotension.",
+"A rightward VR shift means more volume, as with a transfusion, the opposite of bleeding."
+],
+"xp": {
+"ask": "The stem describes a young man who has lost 1.5 L of blood and asks which change in the function curves explains his low blood pressure. It is testing whether you can tell a volume change from a resistance change or a heart change.",
+"core": "Blood returns to the heart because the veins are under some pressure, and that pressure comes from how full they are. If the heart stopped, the pressure would even out everywhere at about 7 mmHg: the mean systemic filling pressure. It is the push that drives venous return.\n\nBleeding empties the system, so that push weakens. On the graph, the venous return curve keeps its slope but slides down and left, because the point where return falls to zero (the mean systemic filling pressure) is now lower.\n\nThe heart has not changed, so its curve stays put. The two curves now cross lower: less blood comes back, so less is pumped out, and the right atrium is emptier. Low output and low atrial pressure together are the signature of volume loss.",
+"pick": [
+"",
+"Rotation is tempting because it is the other way the venous return curve can move. But rotation, with the zero-flow point fixed, comes from a change in arteriolar resistance. Bleeding changes volume, which moves the zero-flow point and shifts the curve in parallel.",
+"A lower cardiac curve is tempting because the patient's output is low. But that curve describes the heart's pumping ability, which is normal in a young man after a stab wound. The problem is too little blood coming back.",
+"A higher cardiac curve is tempting if you are thinking of the sympathetic response that will follow. The stem asks what explains the hypotension before any treatment, and that is the loss of volume.",
+"A rightward shift is the direction mix-up. Adding volume shifts the curve right; losing volume shifts it left."
+]
+},
+"fig": [
+"figs/lib/guyton-curves.svg"
 ]
 },
 {
@@ -7409,13 +7437,27 @@ window.NBME_QUIZZES = [
 "Removing 500 mL of blood"
 ],
 "a": 2,
-"e": "Step 1: the pressure measured with the heart stopped is mean systemic filling pressure.\nStep 2: MSFP depends on blood volume and venous tone, not on arterioles or the heart.\nStep 3: adding blood raises MSFP and shifts the venous return curve up in parallel.",
+"e": "When the heart stops, blood stops moving and the pressure quickly evens out throughout the circulation. That equal pressure is the mean systemic filling pressure (MSFP), normally about 7 mmHg. It reflects how full the circulation is compared with its capacity.\n\nMSFP depends on two things: the volume of blood in the system and the tone of the veins, which hold most of that blood. It does not depend on the heart, which has stopped, and it barely depends on the arterioles, which hold only a small fraction of the blood.\n\nSo the way to raise it is to add volume: infusing a litre of whole blood fills the system more and raises the pressure everywhere. Venoconstriction would also raise it. Venodilation and removing blood lower it, and arteriolar dilators and negative inotropes leave it essentially unchanged.\n\nTakeaway: MSFP is set by blood volume and venous tone; adding blood raises it.",
 "w": [
-"Arterioles do not set MSFP.",
-"The heart is stopped, and inotropy does not set MSFP.",
+"Arteriolar dilators change resistance to venous return, not MSFP, because arterioles hold little blood.",
+"A negative inotrope acts on the heart, and the heart is stopped in this experiment; MSFP is unaffected.",
 "",
-"Venodilation lowers MSFP.",
+"A venodilator increases venous capacity, so the same blood volume fills the veins less and MSFP falls.",
 "Removing blood lowers MSFP."
+],
+"xp": {
+"ask": "The stem stops the heart and measures the pressure that settles throughout the circulation, then asks what would raise it. It is testing what mean systemic filling pressure is and what controls it.",
+"core": "Picture the circulation as a closed, stretchy bag filled with blood. With the heart stopped, the pressure inside the bag is the same everywhere. That pressure depends on how much fluid is in the bag and how tight the bag's walls are.\n\nIn the body, most of the blood sits in the veins, so the veins' tone is what matters for the walls. Add more blood and the pressure goes up. Tighten the veins and the pressure goes up. Loosen the veins or take blood out and it goes down.\n\nThe heart and the arterioles do not set this pressure. The heart has stopped, and the arterioles hold only a small share of the blood, so changing their diameter barely changes the overall fullness.",
+"pick": [
+"An arteriolar dilator is tempting because it powerfully changes blood pressure in a living circulation. But mean systemic filling pressure is about fullness, and arterioles hold too little blood to change it much. Dilating them changes resistance, not filling pressure.",
+"A negative inotrope is tempting if you think of the pressure as something the heart produces. With the heart stopped, the pressure comes only from volume and venous tone, so a drug acting on the heart has no effect.",
+"",
+"A venodilator is tempting because it acts on the veins, which do control this pressure. But dilating them makes room for more blood, so the same volume fills them less and the pressure falls. You need venoconstriction to raise it.",
+"Removing blood is the direction mix-up. Taking blood out of the circulation lowers the filling pressure; adding blood raises it."
+]
+},
+"fig": [
+"figs/lib/guyton-curves.svg"
 ]
 },
 {
@@ -7429,13 +7471,27 @@ window.NBME_QUIZZES = [
 "IV fluid with phenylephrine"
 ],
 "a": 4,
-"e": "Step 1: spinal anesthesia blocks sympathetic outflow, so veins dilate and pool blood.\nStep 2: lower venous tone lowers MSFP, shifting the venous return curve down, so RAP and CO fall.\nStep 3: fluid raises volume and phenylephrine restores venous and arterial tone, raising MSFP and venous return.",
+"e": "Spinal anesthesia blocks the sympathetic nerves that leave the spinal cord below the level of the block. Those nerves keep the veins partly constricted. Without them, the veins relax and pool blood, especially in the legs and abdomen. Arterioles in the blocked region also dilate.\n\nRelaxed veins mean lower venous tone, so mean systemic filling pressure falls. On the function-curve graph, the venous return curve shifts down and to the left. Less blood comes back to the heart, so right atrial pressure (seen here as central venous pressure falling from 6 to 1 mmHg) and cardiac output both fall, and blood pressure drops.\n\nThe treatment should directly reverse that mechanism. IV fluid raises blood volume to fill the enlarged venous space, and phenylephrine, an α1 agonist, restores venous and arterial tone. Both raise MSFP and venous return, restoring cardiac output and pressure.\n\nTakeaway: Spinal anesthesia lowers venous tone and MSFP; fluid plus an α1 agonist restores venous return.",
 "w": [
-"A diuretic lowers volume further.",
-"Nitroglycerin is a venodilator.",
-"A β-blocker lowers CO.",
-"Hydralazine lowers TPR without restoring MSFP.",
+"Furosemide would lower blood volume further and worsen the low filling pressure.",
+"Nitroglycerin is a venodilator; it would pool even more blood in the veins.",
+"Metoprolol slows the heart and weakens contraction, lowering cardiac output further.",
+"Hydralazine dilates arterioles and would drop blood pressure further without fixing the low venous return.",
 ""
+],
+"xp": {
+"ask": "The stem describes low blood pressure and a falling central venous pressure after spinal anesthesia and asks which treatment fixes the cause. It is testing whether you can identify a fall in venous tone and choose therapy that restores venous return.",
+"core": "Veins are not passive pipes. Sympathetic nerves keep them partly constricted, which squeezes blood toward the heart. Spinal anesthesia blocks those nerves below the level of the injection, so the veins relax and blood pools in the lower body.\n\nWith the same amount of blood sitting in a larger, relaxed venous system, the pressure driving blood back to the heart falls. Less returns, the right atrium is emptier (central venous pressure drops) and the heart has less to pump, so cardiac output and blood pressure fall.\n\nThe fix has two parts that both raise the filling pressure: give fluid to fill the larger space, and give a vasoconstrictor like phenylephrine to restore the tone the anesthetic took away.",
+"pick": [
+"Furosemide is tempting if you only see a cardiovascular problem and reach for a common cardiac drug. It removes fluid, which would empty the circulation further and make venous return even worse.",
+"Nitroglycerin is tempting if you think of it as a drug that helps the heart. But it dilates veins, which is exactly what the anesthetic already did. It would worsen the pooling.",
+"Metoprolol is tempting if a fast heart rate from the low pressure catches your attention. Slowing the heart and weakening its contraction would lower cardiac output further. The heart is not the problem.",
+"Hydralazine is tempting if you think of reducing the heart's workload. It dilates arterioles and lowers pressure even more, and does nothing to bring blood back from the pooled veins.",
+""
+]
+},
+"fig": [
+"figs/lib/guyton-curves.svg"
 ]
 },
 {
@@ -7449,13 +7505,27 @@ window.NBME_QUIZZES = [
 "VR curve rotates down alone"
 ],
 "a": 1,
-"e": "Step 1: a fistula lets blood bypass the arterioles, lowering TPR.\nStep 2: lower TPR rotates the venous return curve upward with the same MSFP, and lower afterload lifts the cardiac curve.\nStep 3: with both curves raised, they meet at a much higher CO with RAP about unchanged.",
+"e": "An arteriovenous fistula is a direct connection between an artery and a vein, made in the forearm for hemodialysis access. Blood flowing through it skips the arterioles and capillaries entirely, which adds a very low-resistance path in parallel with the rest of the body. Total peripheral resistance (TPR) falls.\n\nA fall in TPR affects both curves. The venous return curve rotates upward around the same mean systemic filling pressure: blood volume and venous tone are unchanged, so the x-intercept stays put, but with less resistance in the way, more blood returns at every right atrial pressure. The cardiac function curve also shifts up, because lower resistance means lower afterload, so the ventricle ejects more at the same filling pressure.\n\nWith both curves raised, they cross at a much higher cardiac output, while right atrial pressure stays about the same. That fits his resting output of 9 L/min with a normal RAP. Over years, a large fistula can push the heart into high-output heart failure.\n\nTakeaway: Lower TPR (AV fistula, exercise) raises both curves: CO rises with RAP about unchanged.",
 "w": [
-"That would raise RAP.",
+"Shifting only the VR curve right would mean more volume or venous tone, and it would raise RAP as well as CO.",
 "",
-"That would lower RAP.",
-"His output is high, not low.",
-"That follows a rise in TPR."
+"Shifting only the cardiac curve up would raise CO but lower RAP; the fistula changes the vessels too.",
+"Both curves shifting down is what higher TPR does, lowering CO.",
+"Rotating the VR curve down alone means higher resistance, which would lower CO."
+],
+"xp": {
+"ask": "The stem describes a patient with a large dialysis fistula, a high cardiac output and a normal right atrial pressure, and asks which change in the function curves explains it. It is testing how a fall in total peripheral resistance affects both curves at once.",
+"core": "A fistula is a shortcut from artery to vein that bypasses the tiny, high-resistance arterioles. It lowers the body's overall resistance to flow.\n\nThat changes both curves. On the vessel side, blood can get back to the heart more easily, so more returns at any atrial pressure; the curve tilts upward but still hits zero at the same filling pressure, because the amount of blood and the venous tone have not changed. On the heart side, lower resistance means less pressure to pump against, so the heart ejects more at the same filling.\n\nBoth curves move up together, so they meet at a much higher output without much change in atrial pressure. That is exactly the pattern in the stem, and it is also what happens in exercise when muscle arterioles dilate.",
+"pick": [
+"A rightward venous return shift is tempting because more output needs more return. But that shift comes from more blood volume or venous tone, and it would raise atrial pressure. The fistula changes resistance, not volume.",
+"",
+"Moving only the cardiac curve is tempting because the heart is pumping more. But an upward cardiac shift alone lowers atrial pressure, and the stem says it is normal. The fistula changes the vessels as well as the heart's afterload.",
+"Both curves falling is what a higher resistance does, for example with a vasopressor. It is the opposite of a fistula and would lower output.",
+"A downward rotation of the venous return curve also means higher resistance. A fistula lowers resistance, so the curve rotates up."
+]
+},
+"fig": [
+"figs/lib/guyton-curves.svg"
 ]
 },
 {
@@ -7469,13 +7539,27 @@ window.NBME_QUIZZES = [
 "From 4 to 10 L/min"
 ],
 "a": 3,
-"e": "Step 1: VR = (MSFP − RAP)/RVR.\nStep 2: before, (7 − 2)/1.25 = 4 L/min. After, (10 − 3)/1.25 = 5.6 L/min.\nStep 3: the rise in MSFP outweighs the small rise in RAP, so venous return and cardiac output both rise.",
+"e": "Venous return is driven by the pressure difference between the small veins (mean systemic filling pressure) and the right atrium, divided by the resistance to venous return: VR = (MSFP − RAP) ÷ RVR. It is Ohm's law applied to the venous side.\n\nBefore the infusion: (7 − 2) ÷ 1.25 = 5 ÷ 1.25 = 4 L/min. After: (10 − 3) ÷ 1.25 = 7 ÷ 1.25 = 5.6 L/min.\n\nThe saline raised MSFP by 3 mmHg, a big increase in the upstream pressure. Right atrial pressure rose too, by 1 mmHg, because the heart received more blood, but the gradient still widened from 5 to 7 mmHg. So venous return, and therefore cardiac output, rose from 4 to 5.6 L/min. This is a parallel shift of the venous return curve to the right, with cardiac output and right atrial pressure both rising.\n\nTakeaway: VR = (MSFP − RAP) ÷ RVR; here 4 → 5.6 L/min.",
 "w": [
-"This ignores the resistance of 1.25.",
-"This ignores the rise in RAP.",
-"This reverses the direction.",
+"From 5 to 7 L/min uses the pressure differences (5 and 7) without dividing by the resistance of 1.25.",
+"From 4 to 8 L/min uses MSFP alone after the infusion, ignoring the rise in RAP.",
+"From 5.6 to 4 L/min reverses the before and after values.",
 "",
-"This uses MSFP alone."
+"From 4 to 10 L/min divides the new MSFP by 1 and ignores RAP."
+],
+"xp": {
+"ask": "The stem gives the numbers for the venous return equation before and after a saline infusion and asks how venous return changes. It is a calculation question that tests the venous return formula and careful use of every term.",
+"core": "Blood flows back to the heart for the same reason water flows downhill: there is a pressure difference. The upstream pressure is the mean systemic filling pressure in the veins; the downstream pressure is the right atrial pressure. Divide that difference by the resistance in the veins and you get the flow coming back.\n\nBefore the saline: 7 minus 2 is 5, divided by 1.25 is 4 L/min. After: 10 minus 3 is 7, divided by 1.25 is 5.6 L/min.\n\nThe saline filled the veins more and raised the upstream pressure by 3, while the atrial pressure only rose by 1, so the gradient widened and more blood returned.",
+"pick": [
+"This answer forgets to divide by the resistance. The pressure differences are 5 and 7, which look like sensible flows, but the formula divides them by 1.25.",
+"This answer ignores the rise in right atrial pressure after the infusion. It is easy to treat the atrial pressure as fixed, but it rose from 2 to 3, so the new gradient is 7, not 8.",
+"These are the right two numbers in the wrong order. Venous return was 4 before and 5.6 after; adding volume increases return, it does not decrease it.",
+"",
+"This uses the new filling pressure of 10 with no atrial pressure and no resistance. Every term in the formula matters: subtract the atrial pressure, then divide by 1.25."
+]
+},
+"fig": [
+"figs/lib/guyton-curves.svg"
 ]
 },
 {
@@ -7489,13 +7573,27 @@ window.NBME_QUIZZES = [
 "Lower CO, much lower RAP"
 ],
 "a": 0,
-"e": "Step 1: higher TPR raises afterload, shifting the cardiac curve down.\nStep 2: higher TPR also rotates the venous return curve down without changing MSFP.\nStep 3: both curves fall together, so the operating point moves to a lower CO at about the same RAP.",
+"e": "Norepinephrine raises total peripheral resistance by constricting arterioles through α1 receptors. The stem says contractility and blood volume do not change, so this is a pure resistance change, and resistance affects both function curves.\n\nOn the vascular side, higher resistance makes it harder for blood to flow back, so the venous return curve rotates downward. Its x-intercept, the mean systemic filling pressure, does not change, because arterioles hold little blood and volume is unchanged. On the heart side, higher resistance means higher afterload, so the ventricle ejects less at the same filling pressure and the cardiac curve shifts down.\n\nBoth curves fall together, so they cross at a lower cardiac output with right atrial pressure about the same. Blood pressure still rises, because MAP = CO × TPR and the rise in resistance outweighs the fall in output, which is why norepinephrine helps in septic shock.\n\nTakeaway: Higher TPR lowers both curves: CO falls with RAP about unchanged.",
 "w": [
 "",
-"Higher TPR lowers output when nothing else changes.",
-"A large RAP rise fits pump failure.",
-"That pattern fits positive inotropy.",
-"A large RAP fall fits volume loss."
+"Higher CO would need lower resistance or more contractility; norepinephrine raised resistance.",
+"A much higher RAP would come from heart failure or extra volume, not from a resistance change that lowers both curves together.",
+"Higher CO with lower RAP is the pattern of a positive inotrope, and the stem says contractility did not change.",
+"A much lower RAP would come from volume loss; volume is unchanged here."
+],
+"xp": {
+"ask": "The stem raises total peripheral resistance with norepinephrine while holding contractility and volume constant, and asks how cardiac output and right atrial pressure change. It is testing how a resistance change moves both function curves.",
+"core": "Total peripheral resistance sits between the arteries and the veins, so it affects both the heart and the venous return.\n\nFor the heart, higher resistance is like a heavier load: the ventricle pumps less at any filling, so its curve drops. For venous return, higher resistance makes it harder for blood to get back, so less returns at any atrial pressure; but the filling pressure that drives it does not change, so the curve tilts down around the same zero point.\n\nBoth curves move down together, so they meet at a lower output while the atrial pressure stays about the same. The blood pressure still goes up because the jump in resistance is bigger than the drop in output.",
+"pick": [
+"",
+"Higher output is tempting because norepinephrine is used to treat shock and its β1 effect can raise contractility. But the stem holds contractility constant, so the only change is higher resistance, which lowers output.",
+"A much higher atrial pressure is tempting if you think a heavier load on the heart backs blood up, as in heart failure. With a resistance change, both curves drop together, so atrial pressure stays about the same.",
+"Higher output with lower atrial pressure is what an inotrope does. It is tempting if norepinephrine's β1 effect is assumed, but the stem rules that out.",
+"A much lower atrial pressure is the pattern of bleeding or venodilation. Norepinephrine does not reduce blood volume, so the atrial pressure does not drop much."
+]
+},
+"fig": [
+"figs/lib/guyton-curves.svg"
 ]
 },
 {
@@ -7509,13 +7607,27 @@ window.NBME_QUIZZES = [
 "CO falls further while RAP rises"
 ],
 "a": 2,
-"e": "Step 1: the MI shifts the cardiac curve down, lowering CO and raising RAP.\nStep 2: fluid retention raises blood volume and MSFP, shifting the venous return curve up.\nStep 3: the new crossing on the depressed cardiac curve is at a higher CO but an even higher RAP, which is why edema and congestion follow.",
+"e": "This question unfolds in two stages, so take them in order.\n\nFirst, the MI. A hypokinetic left ventricle pumps less at any filling pressure, so the cardiac function curve shifts down. It crosses the venous return curve at a lower cardiac output and a higher right atrial pressure. That fits the low output and raised jugular venous pressure within hours.\n\nSecond, the kidneys respond. Low cardiac output means poor renal perfusion, which activates the renin–angiotensin–aldosterone system and sympathetic nerves, and the kidneys retain salt and water. More blood volume raises mean systemic filling pressure, shifting the venous return curve up and to the right.\n\nThe new crossing point lies on the same depressed cardiac curve, but further up it. Cardiac output recovers somewhat because the weak heart is now filled more, but right atrial pressure rises even more, because a failing heart needs a lot of extra filling to gain a little output. That rising venous pressure is what produces edema and congestion in heart failure.\n\nTakeaway: In heart failure, fluid retention restores some CO but raises RAP much more, causing congestion.",
 "w": [
-"More volume raises CO and RAP.",
-"RAP rises with more volume.",
+"Fluid retention adds volume, which raises RAP, not lowers it.",
+"RAP cannot fall to normal while the cardiac curve is still depressed and volume is rising.",
 "",
-"More volume does not lower RAP.",
-"More volume raises CO on the depressed curve."
+"CO does not stay unchanged, and RAP rises rather than falls when volume is retained.",
+"Adding volume to a failing heart raises CO somewhat (Frank–Starling) rather than lowering it further."
+],
+"xp": {
+"ask": "The stem describes an MI followed days later by fluid retention and asks how the fluid retention moves the operating point. It is testing how the two curves interact in heart failure.",
+"core": "Start with the heart attack. A weakened ventricle pumps less at any filling, so its curve drops. Blood backs up and the atrial pressure rises, while output falls.\n\nThe kidneys then sense poor blood flow and hold on to salt and water. More fluid fills the veins more and raises the filling pressure, so the venous return curve shifts up. Blood is pushed into the weak heart harder.\n\nA weak heart still follows the Frank–Starling law, but its curve is flat. Filling it more gets a little more output, but only at the cost of a much higher atrial pressure. The patient gains some output and pays for it with congestion: raised neck veins, edema and, on the left side, fluid in the lungs.",
+"pick": [
+"Output falling with atrial pressure falling is tempting if you think the retained fluid is lost from the circulation. It stays in the circulation and raises filling pressure, so atrial pressure goes up.",
+"Atrial pressure returning to normal is tempting if you think the body's compensation fixes the problem. The heart is still weak, and adding volume to a weak heart can only raise atrial pressure further.",
+"",
+"Unchanged output is tempting if you think a damaged heart cannot respond to extra filling. It still follows the Frank–Starling law, just weakly, so output rises a little. And atrial pressure rises, not falls.",
+"Output falling further is tempting because fluid retention in heart failure is harmful. The harm is congestion from high atrial pressure; output itself improves a little with the extra filling."
+]
+},
+"fig": [
+"figs/lib/guyton-curves.svg"
 ]
 },
 {
@@ -7529,18 +7641,29 @@ window.NBME_QUIZZES = [
 "Aortic body via CN IX"
 ],
 "a": 2,
-"e": "Step 1: pressure on the neck stretches the carotid sinus as if blood pressure were high.\nStep 2: carotid sinus afferents travel in CN IX to the NTS.\nStep 3: the medulla raises vagal and lowers sympathetic outflow, slowing the heart. This is carotid sinus hypersensitivity.",
+"e": "The clue is that his slow heart rate happens with a tight collar and stops with loose shirts. Pressure on the side of the neck presses on the carotid sinus, the slight bulge at the start of the internal carotid artery where stretch receptors (baroreceptors) sit.\n\nSqueezing the carotid sinus stretches those receptors, and they cannot tell the difference between stretch from outside and stretch from high blood pressure. They fire more, sending signals up the glossopharyngeal nerve (CN IX) to the nucleus tractus solitarius in the medulla. The medulla responds as it would to a rise in pressure: it increases vagal output and reduces sympathetic output, so the heart slows and vessels dilate. In some older people this reflex is exaggerated, called carotid sinus hypersensitivity, and a tight collar or turning the head can drop the heart rate enough to cause dizziness or fainting.\n\nThe aortic arch baroreceptors use the vagus nerve (CN X), but they are deep in the chest and are not compressed by a collar.\n\nTakeaway: Carotid sinus baroreceptors send their signals in CN IX; neck pressure mimics high BP and slows the heart.",
 "w": [
-"The aortic arch is not pressed by a collar.",
-"The carotid body is a chemoreceptor and uses CN IX.",
+"The aortic arch baroreceptors use CN X, but they lie in the chest and cannot be compressed by a collar.",
+"The carotid body is a chemoreceptor that senses low O₂, and its afferents travel in CN IX, not CN X.",
 "",
-"Atrial receptors sense volume.",
-"Aortic bodies use CN X."
+"Atrial receptors sense volume and use CN X, and a collar does not affect them.",
+"The aortic body is a chemoreceptor and uses CN X; it senses blood gases, not neck pressure."
 ],
 "fig": [
 "figs/crs/bp-baro-arc",
 "figs/crs/bp-baro-panels"
+],
+"xp": {
+"ask": "The stem links a slow heart rate to a tight collar and asks which sensor and nerve carry the signal. It is testing the anatomy of the baroreceptor reflex: where the receptors are and which cranial nerve each uses.",
+"core": "The body watches blood pressure with stretch receptors in two places: the carotid sinus, at the fork of the carotid artery in the neck, and the aortic arch, in the chest. When pressure rises, the artery wall stretches and the receptors fire more.\n\nThe two sites report through different nerves. The carotid sinus uses the glossopharyngeal nerve (cranial nerve IX); the aortic arch uses the vagus (cranial nerve X). Both report to the same center in the medulla.\n\nA tight collar presses on the carotid sinus from outside. The receptors only sense stretch, so they report a high pressure that is not there. The medulla responds by slowing the heart through the vagus. That is why the problem goes away with loose shirts.",
+"pick": [
+"The aortic arch is tempting because it is the other major baroreceptor site. But it sits deep in the chest, so a collar cannot press on it. The collar affects the carotid sinus in the neck.",
+"The carotid body is tempting because it is right next to the carotid sinus. But it is a chemoreceptor that senses blood oxygen, not stretch, and its nerve is CN IX, not CN X.",
+"",
+"Atrial receptors are tempting because they also feed into cardiovascular reflexes through the vagus. But they sense how full the atria are, and a collar does not change that.",
+"The aortic body is tempting because it pairs with the carotid body as a chemoreceptor. It senses blood gases, not pressure, and it is in the chest, not the neck."
 ]
+}
 },
 {
 "t": "Lecture 8 · Regulation of Blood Pressure",
@@ -7553,18 +7676,29 @@ window.NBME_QUIZZES = [
 "↓ Baroreceptor firing, ↑ HR, ↑ TPR"
 ],
 "a": 4,
-"e": "Step 1: blood loss lowers arterial pressure and stretch at the carotid sinus and aortic arch.\nStep 2: baroreceptor firing falls, so sympathetic outflow rises and vagal outflow falls.\nStep 3: heart rate, contractility and arteriolar tone rise, raising CO and TPR to restore pressure.",
+"e": "Losing a litre of blood lowers venous return, cardiac output and arterial pressure. The baroreceptor reflex responds within seconds, and you can follow it in three links.\n\nFirst, the sensors. With lower arterial pressure, the carotid sinus and aortic arch are stretched less, so the baroreceptors fire less. Second, the brainstem. Baroreceptor firing normally restrains sympathetic output and supports vagal output; when it falls, the vasomotor center increases sympathetic output and reduces vagal output. Third, the effectors. More sympathetic drive raises heart rate and contractility, which raise cardiac output, and constricts arterioles, which raises total peripheral resistance. Venous constriction also pushes stored blood back toward the heart.\n\nSo the expected pattern is less baroreceptor firing, a faster heart rate and a higher TPR. That is why bleeding patients become tachycardic, pale and cool.\n\nTakeaway: Hypotension → ↓ baroreceptor firing → ↑ sympathetic, ↓ vagal → ↑ HR, ↑ contractility, ↑ TPR.",
 "w": [
-"That is the response to hypertension.",
-"HR and TPR rise.",
-"Firing falls in hypotension.",
-"TPR rises from vasoconstriction.",
+"Increased baroreceptor firing, a slow heart rate and vasodilation are the response to high pressure, not to blood loss.",
+"Firing does fall, but the response is a faster heart rate and higher TPR, not slower and lower.",
+"Baroreceptor firing falls, not rises, when pressure drops.",
+"Firing falls and heart rate rises, but TPR rises rather than falls as arterioles constrict.",
 ""
 ],
 "fig": [
 "figs/crs/bp-baro-hypo",
 "figs/crs/bp-baro-ans"
+],
+"xp": {
+"ask": "The stem describes acute blood loss and asks what the baroreceptor reflex does in the first 30 seconds. It is testing whether you can follow the reflex from the sensor through the brainstem to the heart and vessels.",
+"core": "The baroreceptor reflex is a fast pressure thermostat. Stretch receptors in the carotid sinus and aortic arch fire more when pressure rises and less when it falls, and the brainstem adjusts the heart and vessels to push pressure back toward normal.\n\nAfter bleeding, pressure falls, the arteries stretch less and the receptors fire less. The brainstem reads that as low pressure and turns up the sympathetic nerves and turns down the vagus.\n\nThe sympathetic nerves then speed up the heart, make it squeeze harder and tighten the arterioles. Faster, stronger beats raise output; tighter arterioles raise resistance. Both push blood pressure back up.",
+"pick": [
+"This is the reflex to high blood pressure, and it is tempting if you picture the receptors reacting strongly to an emergency. Bleeding lowers pressure, which reduces stretch and firing.",
+"This gets the sensor right but the response wrong. Less firing tells the brainstem pressure is low, so it speeds the heart and tightens the vessels, not the reverse.",
+"Rising receptor firing is tempting if you think any big change excites the receptors. They respond to stretch, and low pressure means less stretch, so firing falls.",
+"This gets the first two right but not the resistance. Sympathetic nerves constrict arterioles, raising resistance. Lower resistance would drop pressure further.",
+""
 ]
+}
 },
 {
 "t": "Lecture 8 · Regulation of Blood Pressure",
@@ -7577,17 +7711,28 @@ window.NBME_QUIZZES = [
 "They raise sympathetic outflow"
 ],
 "a": 0,
-"e": "Baroreceptors adapt within a few days of a sustained pressure change. They then defend the new level instead of the old one, which is why long-term pressure is set by renal control of volume through RAAS and ANP.",
+"e": "Baroreceptors are excellent at correcting sudden changes in blood pressure, such as standing up or a brief surge, but they cannot hold blood pressure down over weeks.\n\nThe reason is adaptation. When pressure stays high for a few days, the baroreceptors reset: their firing settles back toward baseline at the new, higher pressure. From then on they treat that pressure as normal and defend it, correcting any changes around 165/95 rather than pulling it back toward 120/80. In long-standing hypertension the arterial walls may also stiffen, which further dulls the receptors.\n\nThat is why long-term blood pressure is controlled by the kidneys rather than the nervous system. The kidneys adjust blood volume through sodium and water excretion, guided by the renin–angiotensin–aldosterone system and ANP, and that is where most antihypertensive drugs work.\n\nTakeaway: Baroreceptors reset to a sustained pressure within days, so they control short-term, not long-term, BP.",
 "w": [
 "",
-"They are stretched at the new level.",
-"They sense rises and falls.",
-"Signaling continues after resetting.",
-"High firing lowers sympathetic outflow."
+"His arteries are still stretched, and more than normal; the receptors have adapted to that level.",
+"Baroreceptors respond to both rises and falls in pressure, not only hypotension.",
+"The receptors still send signals; they have simply reset their baseline.",
+"If they raised sympathetic outflow they would make his pressure higher, but they are responding to their reset baseline, not driving the hypertension."
 ],
 "fig": [
 "figs/crs/bp-short-long"
+],
+"xp": {
+"ask": "The stem describes long-standing hypertension with working baroreceptors and asks why they do not bring the pressure down. It is testing the difference between short-term and long-term blood pressure control.",
+"core": "Baroreceptors behave like a thermostat that slowly forgets its setting. They react strongly to quick changes, so if you stand up and your pressure drops, they correct it within seconds. But if pressure stays at a new level for a few days, their firing drifts back toward baseline at that level. They then treat the new pressure as normal.\n\nSo in chronic hypertension the receptors are not broken. They are defending the wrong target.\n\nThat is why long-term pressure is set by the kidneys, which adjust blood volume by changing how much salt and water they excrete. Hormones such as angiotensin II, aldosterone and ANP guide that process, and they are the targets of most blood pressure drugs.",
+"pick": [
+"",
+"This is tempting if you think the receptors have stopped responding because nothing is stretching them. But high pressure stretches the arteries more, not less. The receptors have adjusted their baseline to that stretch.",
+"Responding only to hypotension is tempting because the baroreflex is often taught as a defense against fainting. It responds in both directions, to rises and falls, but around a baseline that resets over days.",
+"This is tempting if you think the receptors have failed completely. They still fire and still reach the brainstem; they simply report the high pressure as normal.",
+"This is tempting if you think the baroreceptors are causing his hypertension. They are not driving it; they have adapted to it, which is why they no longer correct it."
 ]
+}
 },
 {
 "t": "Lecture 8 · Regulation of Blood Pressure",
@@ -7600,17 +7745,28 @@ window.NBME_QUIZZES = [
 "No change in either"
 ],
 "a": 1,
-"e": "A PaO2 below 60 mmHg activates carotid and aortic body chemoreceptors. They excite the pressor and cardioaccelerator zones of the vasomotor center, raising sympathetic tone, TPR, CO and pressure, along with breathing.",
+"e": "The peripheral chemoreceptors are the carotid bodies, at the carotid bifurcation, and the aortic bodies, near the aortic arch. Their main stimulus is a low arterial oxygen pressure. They respond strongly once PaO2 falls below about 60 mmHg, and this man's PaO2 is 50.\n\nTheir main job is to drive breathing, but they also act on the vasomotor center in the medulla. They excite its pressor area and cardioaccelerator zone, which raises sympathetic outflow. More sympathetic drive constricts arterioles (higher TPR) and increases heart rate and contractility (higher cardiac output), so arterial pressure rises.\n\nThis reflex makes sense: when the blood carries too little oxygen, raising pressure and output helps deliver what oxygen there is to the tissues.\n\nTakeaway: Hypoxemia (PaO2 < 60 mmHg) activates peripheral chemoreceptors, raising sympathetic tone and blood pressure.",
 "w": [
-"Opposite.",
+"Chemoreceptor stimulation raises, not lowers, sympathetic activity.",
 "",
-"Higher sympathetic tone raises pressure.",
-"Pressure rises from sympathetic drive.",
-"Hypoxemia activates the reflex."
+"Higher sympathetic activity constricts arterioles and raises output, so pressure rises rather than falls.",
+"Lower sympathetic activity would not raise blood pressure through this reflex.",
+"A PaO2 of 50 mmHg is well below the threshold of about 60 mmHg, so the chemoreceptors are strongly activated."
 ],
 "fig": [
 "figs/crs/bp-chemo"
+],
+"xp": {
+"ask": "The stem gives a man with COPD and a PaO2 of 50 mmHg and asks what his peripheral chemoreceptors do to sympathetic activity and blood pressure. It is testing the cardiovascular side of the chemoreceptor reflex.",
+"core": "The carotid and aortic bodies are oxygen sensors. They stay fairly quiet while arterial oxygen is normal and fire strongly once it drops below about 60 mmHg.\n\nTheir best-known effect is to make you breathe more. But they also talk to the part of the brainstem that controls the circulation. They switch on the pressor and cardioaccelerator areas, which turn up the sympathetic nerves.\n\nMore sympathetic drive tightens the arterioles and makes the heart beat faster and harder, so blood pressure rises. The point is to push more blood, carrying what little oxygen there is, to the tissues.",
+"pick": [
+"Lower sympathetic activity and lower pressure is the response to high pressure through the baroreceptors. It is tempting if the two reflexes get mixed up. Chemoreceptors react to low oxygen by raising sympathetic drive.",
+"",
+"This gets the sympathetic change right but not its result. More sympathetic drive constricts vessels and strengthens the heart, which raises pressure, not lowers it.",
+"This combination does not fit together. Lower sympathetic activity could not raise blood pressure through this reflex.",
+"No change is tempting if you think the chemoreceptors only control breathing, or that a PaO2 of 50 is not low enough. It is below the 60 mmHg threshold, and the chemoreceptors also drive the vasomotor center."
 ]
+}
 },
 {
 "t": "Lecture 8 · Regulation of Blood Pressure",
@@ -7623,18 +7779,30 @@ window.NBME_QUIZZES = [
 "Hydrochlorothiazide"
 ],
 "a": 0,
-"e": "Step 1: Ang I rising while Ang II falls means the block is at ACE.\nStep 2: losing Ang II removes feedback on renin, so renin and Ang I rise.\nStep 3: less Ang II means less aldosterone. Enalapril is an ACE inhibitor.",
+"e": "Each drug that acts on the renin–angiotensin–aldosterone system leaves a different hormone fingerprint, so read the four changes as clues.\n\nAngiotensin I rising while angiotensin II falls means the conversion between them is blocked, and that conversion is done by angiotensin-converting enzyme (ACE). Angiotensin II normally feeds back to suppress renin release, so when it falls, renin rises, producing even more angiotensin I. Angiotensin II also stimulates aldosterone secretion, so aldosterone falls. That pattern is an ACE inhibitor: enalapril.\n\nCompare the others. An ARB such as losartan blocks the angiotensin II receptor, so angiotensin II itself rises. Spironolactone blocks the aldosterone receptor, so aldosterone levels rise. Metoprolol reduces renin release through β1 blockade, so renin falls. A thiazide lowers volume, which raises renin, angiotensin II and aldosterone together.\n\nTakeaway: ↑ renin, ↑ Ang I, ↓ Ang II, ↓ aldosterone = ACE inhibitor.",
 "w": [
 "",
-"An ARB raises Ang II.",
-"Spironolactone raises aldosterone.",
-"β-blockers lower renin.",
-"Thiazides raise renin but not by blocking ACE."
+"Losartan blocks the Ang II receptor, so Ang II rises rather than falls.",
+"Spironolactone blocks the aldosterone receptor, so aldosterone rises rather than falls.",
+"Metoprolol lowers renin release by blocking β1 receptors on JG cells, so renin would fall.",
+"Hydrochlorothiazide lowers volume and raises renin, Ang II and aldosterone together."
 ],
 "fig": [
+"figs/lib/raas-cascade.svg",
 "figs/crs/bp-raas-drugs",
 "figs/crs/bp-raas-hack"
+],
+"xp": {
+"ask": "The stem gives a set of hormone changes after a new drug and asks which drug it was. It is testing how each RAAS drug changes the levels of the hormones above and below the point it blocks.",
+"core": "The renin–angiotensin–aldosterone system is a chain: renin makes angiotensin I, ACE turns angiotensin I into angiotensin II, and angiotensin II acts on its receptor to raise blood pressure and release aldosterone. Angiotensin II also tells the kidney to release less renin.\n\nWhen a drug blocks one link, everything before the block piles up and everything after it falls. Block ACE and angiotensin I piles up while angiotensin II falls. With less angiotensin II, the brake on renin is released, so renin rises too, and with less angiotensin II, aldosterone falls.\n\nThat exact pattern, renin and angiotensin I up, angiotensin II and aldosterone down, points to an ACE inhibitor.",
+"pick": [
+"",
+"Losartan is tempting because ARBs are used in heart failure and also raise renin. But they block the receptor, not the enzyme, so angiotensin II keeps being made and actually rises. The stem says angiotensin II fell.",
+"Spironolactone is tempting because it is a heart failure drug that acts on this system. But it blocks aldosterone's receptor at the end of the chain, so aldosterone levels rise. The stem says aldosterone fell.",
+"Metoprolol is tempting because β-blockers do lower aldosterone and angiotensin II. But they do it by lowering renin release, so renin would fall, not rise.",
+"A thiazide is tempting because it is a common blood pressure drug. But by lowering volume it activates the whole system, raising renin, angiotensin II and aldosterone together."
 ]
+}
 },
 {
 "t": "Lecture 8 · Regulation of Blood Pressure",
@@ -7647,18 +7815,30 @@ window.NBME_QUIZZES = [
 "Normal renal arteries"
 ],
 "a": 3,
-"e": "Step 1: an abrupt creatinine rise after starting an ACE inhibitor suggests GFR depended on Ang II.\nStep 2: in bilateral stenosis, Ang II constricts the efferent arteriole to hold up glomerular pressure.\nStep 3: removing it drops glomerular pressure and GFR, causing AKI.",
+"e": "A creatinine that jumps from 1.1 to 2.6 mg/dL within a week of starting an ACE inhibitor means his glomerular filtration rate fell sharply. That only happens when GFR was depending on angiotensin II.\n\nIn a normal kidney, glomerular filtration pressure is maintained by autoregulation of the afferent arteriole. When a renal artery is narrowed, the pressure reaching the glomerulus is low, and the kidney protects filtration by having angiotensin II constrict the efferent arteriole, the vessel leaving the glomerulus. That raises the pressure inside the glomerulus, like partly closing a tap downstream. An ACE inhibitor removes angiotensin II, the efferent arteriole relaxes, glomerular pressure falls and GFR drops.\n\nIf only one kidney is affected, the healthy kidney keeps total GFR near normal and creatinine barely moves. A large rise in creatinine means both kidneys depend on angiotensin II: bilateral renal artery stenosis, which is common in older patients with widespread atherosclerosis such as peripheral artery disease.\n\nTakeaway: An abrupt creatinine rise on an ACE inhibitor suggests bilateral renal artery stenosis.",
 "w": [
-"The normal kidney keeps GFR up.",
-"Obstruction is not linked to ACE inhibitors.",
-"Not the classic cause.",
+"With one normal kidney, the healthy kidney keeps total GFR up and creatinine rises little.",
+"Ureteral obstruction would not be triggered by starting an ACE inhibitor.",
+"Polycystic kidney disease does not explain a sudden drop in GFR after an ACE inhibitor.",
 "",
-"A normal kidney tolerates ACE inhibition."
+"With normal renal arteries, glomerular pressure does not depend on Ang II, and creatinine would barely change."
 ],
 "fig": [
+"figs/lib/raas-cascade.svg",
 "figs/crs/bp-ras-tx",
 "figs/crs/bp-ras-zones"
+],
+"xp": {
+"ask": "The stem describes a sharp rise in creatinine a week after starting an ACE inhibitor in an older man with vascular disease, and asks what imaging will show. It is testing why some kidneys depend on angiotensin II to filter.",
+"core": "The glomerulus filters because the blood inside it is under pressure. That pressure sits between two arterioles: the afferent one bringing blood in and the efferent one taking it out. Squeeze the efferent arteriole and pressure backs up into the glomerulus, keeping filtration going.\n\nWhen a renal artery is narrowed, less pressure reaches the glomerulus. The kidney compensates by using angiotensin II to squeeze the efferent arteriole. Filtration is now being held up by angiotensin II.\n\nAn ACE inhibitor takes that support away, glomerular pressure falls and filtration drops. If one kidney is healthy, it makes up the difference and creatinine barely changes. A big rise means both kidneys were relying on angiotensin II, so both renal arteries are narrowed.",
+"pick": [
+"Unilateral stenosis is tempting because it is the classic cause of renovascular hypertension. But with one normal kidney, the healthy side keeps total filtration up, and creatinine would hardly change. A big rise needs both kidneys affected.",
+"Ureteral obstruction is tempting because it raises creatinine. But it has nothing to do with starting an ACE inhibitor. The timing points to the drug removing angiotensin II support.",
+"Polycystic kidneys are tempting as a common cause of kidney disease and hypertension. But they do not explain a sudden drop in filtration triggered by a new ACE inhibitor.",
+"",
+"Normal renal arteries are tempting if you assume a small creatinine rise on ACE inhibitors is always expected. A small rise is; a jump from 1.1 to 2.6 is not, and it means the kidneys depended on angiotensin II."
 ]
+}
 },
 {
 "t": "Lecture 8 · Regulation of Blood Pressure",
@@ -7671,18 +7851,30 @@ window.NBME_QUIZZES = [
 "Renin rises, ADH rises"
 ],
 "a": 1,
-"e": "Step 1: the saline stretches the atria.\nStep 2: atrial myocytes release ANP.\nStep 3: ANP causes vasodilation, natriuresis and diuresis and lowers renin and aldosterone, so volume and pressure fall.",
+"e": "A rapid 2 L saline infusion expands blood volume. Much of that extra volume ends up in the veins and returns to the heart, stretching the atria.\n\nStretched atrial myocytes release atrial natriuretic peptide (ANP). ANP works to get rid of the extra volume: it dilates arterioles and veins, increases glomerular filtration and makes the kidneys excrete more sodium and water (natriuresis and diuresis), and it suppresses renin and aldosterone. At the same time, the larger volume and higher renal perfusion pressure directly reduce renin release from the juxtaglomerular cells.\n\nSo the expected pattern is ANP up and renin down. The renin–angiotensin–aldosterone system, which conserves volume, is switched off, and ANP, which sheds volume, is switched on.\n\nTakeaway: Volume expansion stretches the atria: ANP rises, renin and aldosterone fall, and the kidneys excrete the extra salt and water.",
 "w": [
-"Volume expansion raises ANP.",
+"ANP falling and renin rising is the response to volume loss, not to a saline load.",
 "",
-"Renin falls.",
-"Aldosterone falls.",
-"Both fall with volume expansion."
+"ANP rises, but renin falls rather than rises, because the extra volume raises renal perfusion and ANP suppresses renin.",
+"Falling ANP and rising aldosterone would conserve volume, the opposite of what is needed after an infusion.",
+"Rising renin and ADH would retain more water, which is the response to low volume."
 ],
 "fig": [
+"figs/lib/raas-cascade.svg",
 "figs/crs/bp-anp",
 "figs/crs/bp-anp-steps"
+],
+"xp": {
+"ask": "The stem expands blood volume with a fast saline infusion and asks which hormone changes help bring volume back to normal. It is testing the opposite roles of ANP and the renin–angiotensin–aldosterone system.",
+"core": "The body has two sets of hormones for volume. One set holds on to salt and water when volume is low: renin, angiotensin II, aldosterone and ADH. The other gets rid of salt and water when volume is high: ANP.\n\nANP comes from the atria, and the signal for its release is stretch. A big saline infusion fills the veins, more blood returns to the heart and the atria stretch, so ANP is released. ANP relaxes blood vessels, makes the kidneys excrete more sodium and water, and turns down renin and aldosterone.\n\nSo after volume expansion, ANP goes up and renin goes down: the shedding system is on and the conserving system is off.",
+"pick": [
+"This is the pattern after blood loss, when the body needs to save volume. It is tempting if the two systems are mixed up. After a saline load the body needs to get rid of volume.",
+"",
+"This gets ANP right but not renin. It is tempting if you think every hormone rises when blood pressure changes. The extra volume and the ANP both suppress renin.",
+"This is another volume-conserving pattern, tempting for the same reason as choice A. After an infusion, ANP rises and aldosterone falls.",
+"This combination conserves water and salt, the response to dehydration or blood loss. After a saline load, renin and ADH fall."
 ]
+}
 },
 {
 "t": "Lecture 8 · Regulation of Blood Pressure",
@@ -7695,18 +7887,30 @@ window.NBME_QUIZZES = [
 "More Ang II acting on JG cells"
 ],
 "a": 2,
-"e": "Less dietary sodium lowers NaCl delivery to the macula densa, which signals the JG cells to release renin. Renin then raises Ang II and aldosterone to retain Na⁺.",
+"e": "Renin is the first, rate-limiting step of the renin–angiotensin–aldosterone system, and the juxtaglomerular (JG) cells of the afferent arteriole release it in response to three signals: low renal perfusion pressure, sympathetic stimulation through β1 receptors, and low sodium chloride at the macula densa.\n\nThe macula densa is a patch of specialized cells in the distal tubule, right next to the JG cells. It senses how much NaCl is flowing past. On a low-sodium diet, less NaCl is filtered and less reaches the macula densa, so it signals the neighboring JG cells to release more renin. Renin starts the chain that produces angiotensin II and aldosterone, and aldosterone makes the kidney reabsorb more sodium, conserving what little is being eaten.\n\nThe other choices would all suppress renin: more stretch of the afferent arteriole (higher perfusion pressure), more ANP, less β1 stimulation and more angiotensin II (negative feedback).\n\nTakeaway: Less NaCl at the macula densa signals JG cells to release renin.",
 "w": [
-"More stretch lowers renin.",
-"ANP lowers renin.",
+"More stretch of the afferent arteriole means higher perfusion pressure, which reduces renin release.",
+"ANP suppresses renin release.",
 "",
-"Less β1 lowers renin.",
-"Ang II lowers renin by feedback."
+"β1 stimulation increases renin; less β1 stimulation would reduce it.",
+"Angiotensin II inhibits renin release by negative feedback."
 ],
 "fig": [
+"figs/lib/raas-cascade.svg",
 "figs/crs/bp-md-jg",
 "figs/crs/bp-raas"
+],
+"xp": {
+"ask": "The stem puts a man on a low-sodium diet and asks which signal at the kidney raises renin. It is testing the three triggers for renin release and how the macula densa works.",
+"core": "Renin is released by the juxtaglomerular cells in the wall of the afferent arteriole. They listen for three signals that mean “the body needs more volume”: low pressure in the afferent arteriole, sympathetic nerves acting on β1 receptors, and a low salt signal from the macula densa.\n\nThe macula densa sits in the distal tubule, touching the JG cells. It measures how much sodium chloride is flowing past it. Less salt in the diet means less salt filtered and less reaching the macula densa, so it tells the JG cells to release renin.\n\nThe resulting rise in angiotensin II and aldosterone makes the kidney hold on to sodium, which is exactly what you want when there is little sodium coming in.",
+"pick": [
+"More stretch is tempting because stretch is the signal for ANP release from the atria. At the kidney, more stretch of the afferent arteriole means higher perfusion pressure, and that turns renin down.",
+"ANP is tempting because it is closely linked to renin as its opposite. But ANP suppresses renin; it does not stimulate it.",
+"",
+"Less β1 stimulation is the direction mix-up. Sympathetic β1 activity is one of the triggers for renin release, so less of it would lower renin.",
+"More angiotensin II is tempting because it is the product of renin. But angiotensin II feeds back to inhibit renin release, which is why ACE inhibitors make renin rise."
 ]
+}
 },
 {
 "t": "Lecture 9 · ECG Essentials Part 1",

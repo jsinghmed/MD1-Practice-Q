@@ -432,5 +432,77 @@ window.MEDLIB = [
 "ncp151",
 "ncp152"
 ]
+},
+{
+"id": "function-curves",
+"subj": "Physiology",
+"sec": "Hemodynamics",
+"topic": "Cardiac and vascular function curves (Guyton)",
+"tags": [
+"venous return",
+"mean systemic filling pressure",
+"MSFP",
+"right atrial pressure",
+"operating point",
+"AV fistula",
+"spinal anesthesia",
+"heart failure",
+"vasopressor"
+],
+"body": "Cardiac output and venous return must be equal at steady state, and the function-curve graph finds that point. Both are plotted against right atrial pressure (RAP). The cardiac function curve rises with RAP (Frank–Starling) until it plateaus. The vascular (venous return) curve falls as RAP rises, because venous return = (mean systemic filling pressure − RAP) ÷ resistance to venous return. It reaches zero when RAP equals the mean systemic filling pressure (MSFP, about 7 mmHg), and it plateaus below RAP ≈ 0 because the great veins collapse.\n\nMSFP is the pressure throughout the circulation if the heart stopped; it is set by blood volume and venous tone, not by arterioles or the heart.\n\nThree kinds of change, three patterns. Volume or venous tone (transfusion, hemorrhage, spinal anesthesia, venoconstrictors) shifts the venous return curve in parallel: CO and RAP move in the same direction. Contractility (inotropes, MI, heart failure) shifts the cardiac curve: CO and RAP move in opposite directions. Total peripheral resistance (vasopressors, AV fistula, exercise) rotates the venous return curve around the same MSFP and shifts the cardiac curve via afterload, so both curves move together: CO changes with RAP about the same.\n\nIn heart failure, renal fluid retention raises MSFP: output recovers slightly on the depressed cardiac curve but RAP rises much more, producing congestion and edema.",
+"figs": [
+{
+"src": "figs/lib/guyton-curves.svg",
+"cap": "Volume, contractility and resistance changes on the cardiac and venous return curves, and fluid retention in heart failure."
+}
+],
+"qs": [
+"ncp154",
+"ncp155",
+"ncp156",
+"ncp157",
+"ncp158",
+"ncp159",
+"ncp160",
+"ncp161"
+]
+},
+{
+"id": "bp-regulation",
+"subj": "Physiology",
+"sec": "Blood pressure regulation",
+"topic": "Baroreflex, chemoreceptors and the renin–angiotensin–aldosterone system",
+"tags": [
+"baroreceptor",
+"carotid sinus",
+"CN IX",
+"CN X",
+"NTS",
+"chemoreceptor",
+"renin",
+"ACE inhibitor",
+"ARB",
+"spironolactone",
+"ANP",
+"macula densa",
+"renal artery stenosis"
+],
+"body": "Blood pressure = cardiac output × total peripheral resistance, and it is controlled on two time scales.\n\nShort term, the baroreceptor reflex works in seconds. Stretch receptors in the carotid sinus (afferents in CN IX) and aortic arch (CN X) signal to the nucleus tractus solitarius. A fall in pressure reduces their firing, so sympathetic output rises and vagal output falls: heart rate, contractility and arteriolar and venous tone go up. Pressure on the carotid sinus (a tight collar, carotid massage) mimics high pressure and slows the heart. Baroreceptors reset to a sustained pressure within days, so they cannot correct chronic hypertension. Peripheral chemoreceptors (carotid and aortic bodies) fire when PaO2 falls below about 60 mmHg and raise sympathetic tone and pressure along with breathing.\n\nLong term, the kidneys set pressure by controlling volume. Renin from juxtaglomerular cells is the rate-limiting step; it is released by low renal perfusion pressure, sympathetic β1 stimulation and low NaCl at the macula densa. Angiotensin II (formed by ACE in lung endothelium) constricts arterioles and the efferent arteriole, releases aldosterone and ADH and causes thirst; it also feeds back to suppress renin. ANP, released by atrial stretch, opposes the whole system.\n\nDrug fingerprints: ACE inhibitors raise renin and Ang I and lower Ang II and aldosterone; ARBs raise Ang II; spironolactone raises aldosterone; β-blockers lower renin. In bilateral renal artery stenosis, GFR depends on Ang II constricting the efferent arteriole, so ACE inhibitors or ARBs can cause acute kidney injury.",
+"figs": [
+{
+"src": "figs/lib/raas-cascade.svg",
+"cap": "The RAAS cascade, its triggers, and where ACE inhibitors, ARBs and aldosterone antagonists act."
+}
+],
+"qs": [
+"ncp162",
+"ncp163",
+"ncp164",
+"ncp165",
+"ncp166",
+"ncp167",
+"ncp168",
+"ncp169"
+]
 }
 ];
