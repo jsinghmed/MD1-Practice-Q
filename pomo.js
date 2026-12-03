@@ -6,6 +6,10 @@
   const TRACKS = [
     {name:"Saxophone study session", v:"MtJi1euDm9k"},
     {name:"Smooth jazz saxophone", v:"_ytFg0hFad8"},
+    {name:"Lofi", v:"sF80I-TQiW0"},
+    {name:"Ambient study music", v:"sjkrrmBnpGE"},
+    {name:"Classical study music", v:"65J3eJH_yMY"},
+    {name:"Brown noise", v:"0GDfOAuUvQ0"},
   ];
   let st = Object.assign({mode:"focus", round:1, end:0, left:25*60, run:false, len:{focus:25, short:5, long:15}, music:true, vol:60, track:0, custom:null}, LS.get(K, {}));
   const save = ()=>LS.set(K, st);
