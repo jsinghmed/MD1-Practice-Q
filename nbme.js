@@ -3487,13 +3487,27 @@ window.NBME_QUIZZES = [
 "Imports VLCFA into peroxisomes"
 ],
 "a": 0,
-"e": "Primary carnitine deficiency: OCTN2 (SLC22A5), the organic cation transporter that takes up carnitine (including reabsorption in the kidney), is defective, so carnitine is wasted in urine and tissue levels fall.",
+"e": "Fasting hypoglycemia with no ketones means the body could not burn fat during the 18 hours without food. Normally, fasting liver burns fatty acids for energy and turns the acetyl CoA into ketone bodies, and that energy also powers gluconeogenesis. If fatty acids cannot be oxidized, glucose is used up with nothing to spare it, and no ketones are made: hypoketotic hypoglycemia. The dilated left ventricle fits, because heart muscle relies heavily on fatty acid oxidation.\n\nLong-chain fatty acids need carnitine to enter mitochondria. The clue that points to which step is broken is the carnitine pattern: very low plasma carnitine but high free carnitine in the urine. The body is losing carnitine through the kidney. The OCTN2 transporter (SLC22A5) is the plasma membrane carrier that takes carnitine into cells, including the kidney tubule cells that reabsorb filtered carnitine. When OCTN2 is defective, filtered carnitine is wasted in urine, plasma levels fall, and muscle and heart cannot take up what is left. This is primary carnitine deficiency, and it responds well to oral carnitine.\n\nTakeaway: Low plasma carnitine with high urinary carnitine = OCTN2 defect (primary carnitine deficiency).",
 "w": [
 "",
-"That is CACT.",
-"That is CPT I.",
-"That is MCAD.",
-"That is ALDP."
+"A translocase defect traps acyl-carnitine outside the matrix but does not cause urinary carnitine wasting.",
+"A CPT I defect raises, rather than lowers, plasma carnitine because carnitine is not used.",
+"MCAD deficiency causes hypoketotic hypoglycemia but no carnitine wasting or cardiomyopathy.",
+"VLCFA import into peroxisomes is lost in adrenoleukodystrophy, which causes neurologic disease, not fasting hypoglycemia."
+],
+"xp": {
+"ask": "The stem describes a toddler with fasting hypoglycemia, no ketones, a dilated heart, low plasma carnitine and high urinary carnitine, and asks what the defective protein normally does. It is testing the carnitine shuttle and where carnitine comes from.",
+"core": "When you fast, your liver switches to burning fat. It breaks fatty acids into acetyl CoA, uses that energy to make glucose, and turns the extra acetyl CoA into ketones. If fat cannot be burned, blood sugar falls and no ketones appear.\n\nLong fatty acids need a carrier, carnitine, to get into the mitochondria where they are burned. Cells take carnitine in through a transporter called OCTN2. The kidney uses the same transporter to pull filtered carnitine back into the blood.\n\nIf OCTN2 is broken, carnitine pours out in the urine and the blood level falls. Without carnitine, the liver, muscle and heart cannot burn long-chain fat. That explains the low sugar, no ketones, weak heart and the odd urine finding.",
+"pick": [
+"",
+"The translocase is tempting because it is part of the same shuttle. But its defect leaves carnitine trapped as acyl-carnitine; it does not make the kidney waste free carnitine.",
+"CPT I is tempting because it is the first enzyme that uses carnitine. But if it fails, carnitine is not used up, so blood carnitine is normal or high.",
+"MCAD is tempting because it is the most common cause of hypoketotic hypoglycemia. But it does not cause carnitine wasting in urine or a dilated heart.",
+"VLCFA import is tempting because it is another fat transport step. That defect is adrenoleukodystrophy, which harms the brain and adrenals, not blood sugar."
+]
+},
+"fig": [
+"figs/lib/carnitine-shuttle.svg"
 ]
 },
 {
@@ -3507,13 +3521,27 @@ window.NBME_QUIZZES = [
 "Low carbohydrate with added carnitine"
 ],
 "a": 0,
-"e": "CPT II deficiency: avoid fasting, high-carbohydrate diet, low-fat diet of MCFA (which bypass the carnitine system).",
+"e": "Muscle pain, weakness and dark urine (myoglobinuria) after prolonged exercise without food, with very high CK and normal health between episodes, is the adult form of CPT II deficiency, the most common inherited cause of recurrent rhabdomyolysis.\n\nDuring long exercise and fasting, muscle depends on long-chain fatty acids for energy. Those fatty acids must pass through the carnitine shuttle, and CPT II is the enzyme on the inner membrane that turns acyl-carnitine back into acyl CoA so it can enter β-oxidation. With CPT II deficient, the muscle runs out of fuel once glycogen is used up, its membranes break down, and myoglobin leaks out.\n\nThe diet follows from the mechanism. Avoid fasting and keep plenty of carbohydrate available, so muscle does not need to rely on fat. Keep long-chain fat low, and use medium-chain fatty acids (MCFA), which cross the inner mitochondrial membrane without carnitine, bypassing the block entirely.\n\nTakeaway: CPT II deficiency: avoid fasting, high carbohydrate, low long-chain fat, with MCFA as the fat source.",
 "w": [
 "",
-"Fat cannot be used and worsens attacks.",
-"Long-chain fats need CPT II.",
-"Fasting triggers attacks.",
-"Carbohydrate is the key fuel."
+"A high-fat, low-carbohydrate diet forces muscle to rely on the long-chain fat it cannot burn.",
+"Long-chain fats are exactly what cannot pass the CPT II block.",
+"Long fasts trigger episodes by forcing reliance on fatty acid oxidation.",
+"Carnitine does not bypass a CPT II defect, and low carbohydrate still forces fat use."
+],
+"xp": {
+"ask": "The stem describes repeated episodes of muscle breakdown after long exercise without food in a young man, and asks which diet he should follow. It is testing CPT II deficiency and how medium-chain fats bypass the carnitine shuttle.",
+"core": "During a long march without food, muscles run through their stored sugar and then burn fat. Long fat chains need the carnitine shuttle to get into the mitochondria. The last step is CPT II, which hands the fatty acid over for burning.\n\nIf CPT II is weak, the muscle cannot use fat. Once the sugar runs out, the muscle runs out of energy, breaks down, and releases myoglobin and CK. That gives muscle pain and dark urine.\n\nThe fix is to keep sugar available: eat often, eat plenty of carbohydrate and avoid long fasts. Medium-chain fats are useful because they slip into mitochondria without carnitine, bypassing the broken step.",
+"pick": [
+"",
+"High fat, low carbohydrate is tempting if you think extra fat fuel helps. But this patient cannot burn long-chain fat, so it makes the problem worse.",
+"High protein with long-chain fat is tempting as a 'strong muscle' diet. But long-chain fats are the fuel he cannot use.",
+"Low carbohydrate with long fasts is the exact situation that triggered his episodes.",
+"Added carnitine is tempting because the shuttle involves carnitine. But carnitine is not missing; the enzyme after it is."
+]
+},
+"fig": [
+"figs/lib/carnitine-shuttle.svg"
 ]
 },
 {
@@ -3527,13 +3555,27 @@ window.NBME_QUIZZES = [
 "Unchanged, as CPT I is not regulated by malonyl CoA"
 ],
 "a": 0,
-"e": "Less malonyl CoA means less inhibition of CPT I, so more fatty acyl CoA enters mitochondria for β-oxidation.",
+"e": "The cell has to stop itself from making fatty acids and burning them at the same time. The signal that keeps the two apart is malonyl CoA.\n\nAcetyl CoA carboxylase (ACC) makes malonyl CoA, the first committed step of fatty acid synthesis. Malonyl CoA also inhibits CPT I, the enzyme on the outer mitochondrial membrane that attaches fatty acyl groups to carnitine so they can enter the mitochondria for β-oxidation. So when the cell is making fat (fed state, insulin high), malonyl CoA is high and fatty acid oxidation is switched off.\n\nA drug that inhibits ACC lowers malonyl CoA. CPT I is released from inhibition, more long-chain fatty acyl CoA enters mitochondria, and β-oxidation increases. The same thing happens naturally in fasting, when glucagon and AMPK inactivate ACC.\n\nTakeaway: Malonyl CoA inhibits CPT I; lowering it (ACC inhibition, fasting, AMPK) increases fatty acid oxidation.",
 "w": [
 "",
-"Malonyl CoA would fall, not rise.",
-"Not the mechanism.",
-"Not the mechanism.",
-"CPT I is regulated by malonyl CoA."
+"Less malonyl CoA means less, not more, inhibition of CPT I.",
+"Thiolase is not directly activated by lower malonyl CoA; the control point is CPT I.",
+"Acetyl CoA does not build up and block thiolase as a result of ACC inhibition.",
+"CPT I is the main target of malonyl CoA, so oxidation does change."
+],
+"xp": {
+"ask": "The question asks what happens to fatty acid oxidation when a drug blocks acetyl CoA carboxylase in the liver. It is testing the malonyl CoA switch between fat synthesis and fat burning.",
+"core": "A liver cell should not build fat and burn fat at the same time. It uses one molecule, malonyl CoA, as the switch.\n\nAcetyl CoA carboxylase makes malonyl CoA, the first building block for new fatty acids. Malonyl CoA also blocks CPT I, the gate that lets fatty acids into the mitochondria to be burned. So when the cell is building fat, the burning gate is closed.\n\nBlock acetyl CoA carboxylase and malonyl CoA falls. The gate opens, fatty acids flow into the mitochondria, and fat burning goes up.",
+"pick": [
+"",
+"This gets the direction backward. Less malonyl CoA takes the brake off CPT I.",
+"Thiolase is tempting because it is a β-oxidation enzyme. But malonyl CoA does not control thiolase; it controls entry at CPT I.",
+"This invents a feedback loop. Blocking fat synthesis does not cause acetyl CoA to block thiolase.",
+"Unchanged is tempting if you forget the link between the two pathways. Malonyl CoA is the main regulator of CPT I."
+]
+},
+"fig": [
+"figs/lib/carnitine-shuttle.svg"
 ]
 },
 {
@@ -3547,13 +3589,27 @@ window.NBME_QUIZZES = [
 "Zellweger syndrome"
 ],
 "a": 1,
-"e": "Hypoglycin inactivates medium- and short-chain acyl CoA dehydrogenase, mimicking MCAD deficiency, with hypoglycemia and dicarboxylic aciduria.",
+"e": "Unripe ackee fruit contains hypoglycin A. Its metabolite inactivates medium- and short-chain acyl CoA dehydrogenases, the first enzymes of each β-oxidation turn for shorter fatty acids. This is Jamaican vomiting sickness.\n\nWith these dehydrogenases blocked, fatty acids cannot be fully oxidized. The liver cannot make ketones, and without energy from fat it cannot sustain gluconeogenesis, so glucose falls: hypoketotic hypoglycemia. Unused medium-chain fatty acids are diverted to ω-oxidation in the ER, producing dicarboxylic acids that appear in the urine.\n\nThat is the same picture as inherited medium-chain acyl CoA dehydrogenase (MCAD) deficiency, the most common inherited fatty acid oxidation disorder, which presents with hypoketotic hypoglycemia, vomiting and lethargy during fasting or illness.\n\nTakeaway: Hypoglycin of unripe ackee blocks MCAD, mimicking MCAD deficiency.",
 "w": [
-"Different enzyme.",
+"CPT II deficiency affects acyl-carnitine conversion and typically causes muscle breakdown, not ackee-like poisoning.",
 "",
-"Different defect.",
-"Different defect.",
-"Different defect."
+"X-linked adrenoleukodystrophy is a peroxisomal VLCFA transport defect, unrelated to ackee.",
+"Adult Refsum disease is an α-oxidation defect causing phytanic acid build-up.",
+"Zellweger syndrome is a failure to form peroxisomes, unrelated to acyl CoA dehydrogenases."
+],
+"xp": {
+"ask": "The stem describes vomiting and severe hypoglycemia after eating unripe ackee, and asks which inherited disorder affects the same enzyme. It is testing hypoglycin toxicity.",
+"core": "Unripe ackee contains a toxin called hypoglycin. Once metabolized, it disables the enzymes that start each round of fat burning for medium and short fatty acids, the medium-chain and short-chain acyl CoA dehydrogenases.\n\nWithout them, the liver cannot finish burning fat. It cannot make ketones and cannot make enough glucose, so blood sugar crashes without ketones.\n\nChildren born without the medium-chain enzyme, MCAD deficiency, have exactly the same problem during fasting or illness. So ackee poisoning is like a temporary, chemical MCAD deficiency.",
+"pick": [
+"CPT II deficiency is tempting as another fat-burning defect. But it involves a different step and usually causes muscle breakdown in adults.",
+"",
+"Adrenoleukodystrophy is tempting because it involves fatty acids. But it is a peroxisome transport problem with very long chains, and it causes brain and adrenal disease.",
+"Refsum disease is tempting as another fat oxidation disorder. It involves α-oxidation of phytanic acid, not the acyl CoA dehydrogenases.",
+"Zellweger syndrome is tempting as a fat metabolism disease. It is a failure to make peroxisomes, with problems from birth."
+]
+},
+"fig": [
+"figs/lib/carnitine-shuttle.svg"
 ]
 },
 {
@@ -3567,13 +3623,27 @@ window.NBME_QUIZZES = [
 "Methylmalonic acid"
 ],
 "a": 4,
-"e": "B12 is the coenzyme for methylmalonyl CoA mutase; B12 deficiency causes accumulation of methylmalonyl CoA/acid.",
+"e": "A strict vegan for many years risks vitamin B12 deficiency, since B12 comes only from animal foods. Paresthesias and a macrocytic anemia are its two classic effects.\n\nB12 is a cofactor for two enzymes. Methionine synthase uses methylcobalamin to convert homocysteine to methionine; its failure causes megaloblastic anemia (by trapping folate) and raises homocysteine. Methylmalonyl CoA mutase uses adenosylcobalamin to convert L-methylmalonyl CoA to succinyl CoA in the propionate pathway. When it fails, methylmalonyl CoA accumulates and is converted to methylmalonic acid, which spills into the urine. The abnormal fatty acids that build up are thought to damage myelin, contributing to the neuropathy.\n\nMethylmalonic acid is the marker that distinguishes B12 deficiency from folate deficiency: both raise homocysteine, but only B12 deficiency raises MMA.\n\nTakeaway: B12 deficiency raises methylmalonic acid (mutase) and homocysteine (methionine synthase).",
 "w": [
-"Refsum disease.",
-"β-oxidation defects.",
-"Urea cycle or pyrimidine defects.",
-"Alkaptonuria.",
+"Phytanic acid accumulates in Refsum disease, from a defect in α-oxidation.",
+"Dicarboxylic acids rise in MCAD deficiency, from ω-oxidation of unused fatty acids.",
+"Orotic acid rises in urea cycle (OTC) defects and orotic aciduria, not B12 deficiency.",
+"Homogentisic acid accumulates in alkaptonuria, a tyrosine metabolism defect.",
 ""
+],
+"xp": {
+"ask": "The stem describes an elderly strict vegan with tingling and a large-cell anemia, and asks which urinary compound rises. It is testing the role of vitamin B12 in the propionate pathway.",
+"core": "Vitamin B12 comes only from animal foods, so long-term strict vegans can run short. B12 helps two enzymes.\n\nOne makes methionine from homocysteine. When it fails, folate gets stuck in an unusable form, DNA synthesis slows and red cells grow large: macrocytic anemia.\n\nThe other enzyme, methylmalonyl CoA mutase, turns methylmalonyl CoA into succinyl CoA, the last step in handling odd-chain fats and some amino acids. Without B12, methylmalonyl CoA piles up and appears in urine as methylmalonic acid. That build-up also harms nerves, causing tingling. Folate deficiency causes a similar anemia, but without the methylmalonic acid.",
+"pick": [
+"Phytanic acid is tempting as a fatty acid that builds up with a diet link. It comes from dairy and ruminant fat and accumulates in Refsum disease, not B12 deficiency.",
+"Dicarboxylic acids are tempting because they also appear in urine with fat oxidation problems. They point to MCAD deficiency, not B12.",
+"Orotic acid is tempting as another urinary organic acid. It rises in urea cycle and pyrimidine synthesis defects.",
+"Homogentisic acid is tempting because it appears in urine and is a classic exam answer. It belongs to alkaptonuria.",
+""
+]
+},
+"fig": [
+"figs/lib/propionate-pathway.svg"
 ]
 },
 {
@@ -3587,13 +3657,27 @@ window.NBME_QUIZZES = [
 "Valine and isoleucine"
 ],
 "a": 4,
-"e": "Valine and isoleucine enter at propionyl CoA, upstream of methylmalonyl CoA mutase.",
+"e": "Methylmalonyl CoA mutase sits near the end of the propionate pathway: propionyl CoA → D-methylmalonyl CoA → L-methylmalonyl CoA → succinyl CoA. To reduce the build-up behind a mutase block, you reduce what feeds into propionyl CoA.\n\nPropionyl CoA comes from odd-chain fatty acids, cholesterol side chains, and four amino acids: valine, isoleucine, methionine and threonine (remembered as VOMIT, with odd-chain fatty acids). Of the choices, valine and isoleucine are the pair that both feed this pathway. Treatment combines a diet low in these amino acids with enough total protein for growth, plus a B12 trial in case the defect is B12-responsive.\n\nLeucine and lysine are purely ketogenic, entering as acetyl CoA or acetoacetate, so they do not feed propionyl CoA.\n\nTakeaway: Valine, isoleucine, methionine, threonine and odd-chain fatty acids feed propionyl CoA; restrict them in methylmalonic acidemia.",
 "w": [
-"These are carnitine precursors.",
-"Not shown feeding propionyl CoA.",
-"Not shown feeding propionyl CoA.",
-"Ketogenic; not shown feeding propionyl CoA.",
+"Lysine is purely ketogenic and does not feed propionyl CoA, though methionine does.",
+"Phenylalanine and tyrosine are restricted in PKU, not methylmalonic acidemia.",
+"Glycine and serine do not enter the propionate pathway.",
+"Leucine and lysine are the purely ketogenic amino acids and do not form propionyl CoA.",
 ""
+],
+"xp": {
+"ask": "The stem describes an infant with methylmalonic acidemia from a mutase defect, and asks which amino acids to restrict. It is testing which amino acids feed into propionyl CoA.",
+"core": "The mutase turns methylmalonyl CoA into succinyl CoA. If it is broken, everything upstream piles up. To ease that pile-up, you cut down on what flows in.\n\nWhat flows in starts as propionyl CoA, a three-carbon molecule. It comes from odd-chain fatty acids and from the breakdown of four amino acids: valine, isoleucine, methionine and threonine. A memory aid is VOMIT, adding odd-chain fats.\n\nSo the diet limits those amino acids. Valine and isoleucine are the pair in the choices that both feed the pathway.",
+"pick": [
+"Lysine and methionine is tempting because methionine is one of the right amino acids. But lysine is not; it breaks down to acetyl CoA, not propionyl CoA.",
+"Phenylalanine and tyrosine are tempting because they are the famous diet restriction in PKU. They do not feed the propionate pathway.",
+"Glycine and serine are tempting as simple amino acids. They do not form propionyl CoA.",
+"Leucine and lysine are tempting because leucine is a branched-chain amino acid like valine and isoleucine. But leucine and lysine are purely ketogenic and skip this pathway.",
+""
+]
+},
+"fig": [
+"figs/lib/propionate-pathway.svg"
 ]
 },
 {
@@ -3607,13 +3691,27 @@ window.NBME_QUIZZES = [
 "Medium-chain acyl CoA dehydrogenase deficiency"
 ],
 "a": 1,
-"e": "Only VLCFA transport is lost in X-ALD (ABCD1/ALDP), so other peroxisomal functions such as plasmalogen synthesis are preserved. In Zellweger, peroxisomes don't form, so plasmalogens fall too.",
+"e": "Very long-chain fatty acids (VLCFA, C22 and longer) are too long for mitochondria and are first shortened by β-oxidation in peroxisomes. To get into the peroxisome, they need an ATP-binding cassette transporter called ALDP, encoded by ABCD1 on the X chromosome.\n\nA high plasma VLCFA level tells you peroxisomal β-oxidation is failing. The other two findings tell you why. Normal numbers of peroxisomes and normal plasmalogens (ether lipids whose synthesis begins in peroxisomes) mean the peroxisomes themselves are present and working. Only one function is lost: VLCFA import. That isolated defect is X-linked adrenoleukodystrophy, which causes progressive demyelination and adrenal insufficiency, typically in boys.\n\nIn Zellweger syndrome and infantile Refsum disease, peroxisomes fail to form, so every peroxisomal function fails, including plasmalogen synthesis.\n\nTakeaway: High VLCFA with normal plasmalogens and normal peroxisomes = X-linked adrenoleukodystrophy (ABCD1/ALDP).",
 "w": [
-"Plasmalogens would be low.",
+"Zellweger syndrome lacks peroxisomes, so plasmalogens would be low.",
 "",
-"Zellweger spectrum; peroxisomes deficient.",
-"Phytanic acid rises, not VLCFA.",
-"Medium-chain species rise."
+"Infantile Refsum disease is a peroxisome biogenesis disorder with low plasmalogens.",
+"Adult Refsum disease raises phytanic acid, not VLCFA.",
+"MCAD deficiency affects medium-chain fatty acids in mitochondria, not VLCFA."
+],
+"xp": {
+"ask": "The stem describes a boy with high very long-chain fatty acids but normal plasmalogens and normal peroxisome numbers, and asks for the diagnosis. It is testing how to separate peroxisomal disorders.",
+"core": "Peroxisomes are small organelles that do several jobs, including shortening very long fatty acids and starting the synthesis of plasmalogens, special membrane lipids.\n\nIf the peroxisomes are missing altogether, as in Zellweger syndrome, all of those jobs fail: very long fatty acids build up and plasmalogens fall.\n\nThis boy has normal peroxisomes and normal plasmalogens, so the organelle works. Only the very long fatty acids pile up. That means just their entry into the peroxisome is broken: the ALDP transporter, encoded on the X chromosome. That is X-linked adrenoleukodystrophy.",
+"pick": [
+"Zellweger syndrome is tempting as the classic peroxisome disease with high VLCFA. But without peroxisomes, plasmalogens would also be low.",
+"",
+"Infantile Refsum disease is tempting because it also raises VLCFA. It belongs to the same peroxisome-formation group as Zellweger, so plasmalogens fall.",
+"Adult Refsum disease is tempting as a peroxisomal disease. But it raises phytanic acid, not VLCFA.",
+"MCAD deficiency is tempting as the common fatty acid oxidation disorder. It affects mitochondria and medium chains, not very long ones."
+]
+},
+"fig": [
+"figs/lib/carnitine-shuttle.svg"
 ]
 },
 {
@@ -3627,13 +3725,27 @@ window.NBME_QUIZZES = [
 "Carnitine shuttle transport"
 ],
 "a": 2,
-"e": "Adult Refsum disease is an α-oxidation defect (phytanoyl CoA hydroxylase deficiency).",
+"e": "Phytanic acid is a branched-chain fatty acid from dairy, ruminant fat and fish. It has a methyl group on carbon 3 (the β-carbon), which physically blocks β-oxidation.\n\nSo it is first handled by α-oxidation in peroxisomes. Phytanoyl CoA hydroxylase removes one carbon from the carboxyl end, producing pristanic acid, which now has its methyl group in a position β-oxidation can tolerate.\n\nA high phytanic acid with normal VLCFA and plasmalogens means peroxisomes are present and doing their other jobs, but α-oxidation is broken: adult Refsum disease, from phytanoyl CoA hydroxylase deficiency. It causes retinitis pigmentosa, peripheral neuropathy, ataxia and ichthyosis, and is treated by restricting dietary phytanic acid.\n\nTakeaway: High phytanic acid with normal VLCFA = peroxisomal α-oxidation defect (adult Refsum disease).",
 "w": [
-"Would not raise phytanic acid.",
-"Not the defect.",
+"Mitochondrial β-oxidation cannot act on phytanic acid at all because of its β-methyl group.",
+"ω-Oxidation is a minor backup pathway; it is not the defect in Refsum disease.",
 "",
-"VLCFA would rise.",
-"Phytanic acid would not rise."
+"Peroxisomal β-oxidation handles VLCFA, which are normal here.",
+"The carnitine shuttle does not handle phytanic acid, and its defects cause hypoglycemia, not phytanic acid build-up."
+],
+"xp": {
+"ask": "The stem describes high phytanic acid with normal very long-chain fatty acids and normal plasmalogens, and asks which pathway is defective. It is testing α-oxidation.",
+"core": "Most fatty acids are broken down two carbons at a time by β-oxidation. Phytanic acid, from dairy and red meat, has a branch sticking out at exactly the spot β-oxidation needs to work on, so it gets stuck.\n\nThe body solves this with α-oxidation in peroxisomes, which snips off one carbon first. That moves the branch out of the way, and β-oxidation can carry on.\n\nIf α-oxidation fails, phytanic acid builds up. VLCFA and plasmalogens are normal because the peroxisomes' other jobs still work. This is adult Refsum disease.",
+"pick": [
+"Mitochondrial β-oxidation is tempting because it is the main fat-burning pathway. But it cannot handle phytanic acid until α-oxidation has removed a carbon.",
+"ω-Oxidation is tempting as another named pathway in the ER. It is a minor backup, used more in MCAD deficiency.",
+"",
+"Peroxisomal β-oxidation is tempting because Refsum disease is peroxisomal. But that pathway shortens VLCFA, which are normal here.",
+"The carnitine shuttle is tempting as a fat transport step. It moves long-chain fatty acids into mitochondria; its defects cause hypoglycemia."
+]
+},
+"fig": [
+"figs/lib/carnitine-shuttle.svg"
 ]
 },
 {
@@ -3647,13 +3759,27 @@ window.NBME_QUIZZES = [
 "Peroxisomal oxidation of VLCFA"
 ],
 "a": 3,
-"e": "Both CPT enzymes can be inhibited by sulfonylurea drugs.",
+"e": "Long-chain fatty acids cross into mitochondria through the carnitine shuttle. CPT I on the outer membrane moves the acyl group from CoA onto carnitine; the translocase carries acyl-carnitine across the inner membrane; and CPT II inside moves the acyl group back onto CoA for β-oxidation. These two acyl-transfer steps control how fast fatty acids can be oxidized.\n\nAs taught in the lecture, sulfonylureas can inhibit both CPT I and CPT II. Blocking these transfer steps reduces the delivery of long-chain fatty acids to the matrix, so fasting fatty acid oxidation falls. That effect also lowers the energy and ketones available during fasting, which adds to the hypoglycemic effect of the drug's main action, stimulating insulin release.\n\nThe other choices are later or separate steps in β-oxidation, none of which the drug targets.\n\nTakeaway: Sulfonylureas can inhibit CPT I and CPT II, limiting fatty acid entry into mitochondria.",
 "w": [
-"Not listed.",
-"Not listed.",
-"Not listed.",
+"Activation to acyl CoA by acyl CoA synthetase happens before the shuttle and is not the drug's target.",
+"Hydration of trans-enoyl CoA is the second β-oxidation step, inside the matrix, not affected by sulfonylureas.",
+"Thiolytic cleavage is the last β-oxidation step and is not the drug's target.",
 "",
-"Not listed."
+"Peroxisomal VLCFA oxidation is separate from the mitochondrial pathway and not affected here."
+],
+"xp": {
+"ask": "The stem describes a diabetic on a sulfonylurea with impaired fasting fat oxidation and asks which step the drug affects. It is testing the carnitine shuttle as a control point.",
+"core": "Long fatty acids need a ferry to get into the mitochondria. The ferry has two enzymes: CPT I loads the fatty acid onto carnitine outside, and CPT II unloads it inside so it can be burned.\n\nThese steps limit how fast fat can be used. Sulfonylureas, the diabetes drugs that make the pancreas release insulin, can also inhibit both CPT enzymes.\n\nWith the ferry slowed, less fat reaches the mitochondria and fasting fat burning falls. That leaves less energy for glucose production and adds to the risk of low blood sugar.",
+"pick": [
+"Fatty acid activation is tempting because it is the first step in using fat. But sulfonylureas act on the CPT transfer steps, not on activation.",
+"Hydration is tempting as one of the β-oxidation steps. It happens after the fatty acid is already inside, and the drug does not target it.",
+"Thiolase is tempting as the step that releases acetyl CoA. It is not the drug's target.",
+"",
+"Peroxisomal oxidation is tempting as another fat-burning site. It handles very long chains and is not the pathway affected here."
+]
+},
+"fig": [
+"figs/lib/carnitine-shuttle.svg"
 ]
 },
 {
@@ -3667,13 +3793,27 @@ window.NBME_QUIZZES = [
 "Methylmalonic aciduria"
 ],
 "a": 2,
-"e": "Sodium valproate interferes with carnitine metabolism, causing secondary (acquired, non-genetic) carnitine deficiency.",
+"e": "Hypoketotic hypoglycemia during fasting means the liver could not oxidize fatty acids. Low plasma carnitine shows that the shuttle lacks its carrier. The question is why carnitine is low.\n\nPrimary carnitine deficiency comes from a genetic defect in the OCTN2 transporter. Secondary carnitine deficiency is acquired: something else drains or blocks carnitine. Valproate is a classic cause. It is a branched-chain fatty acid that forms valproyl-carnitine, which is excreted in the urine, and it also reduces carnitine synthesis and uptake. Other causes of secondary deficiency are organic acidemias, dialysis, liver disease and malnutrition.\n\nHere the child has a clear acquired cause, a long-term drug known to deplete carnitine, so the best classification is secondary carnitine deficiency. Carnitine supplementation is often given with valproate for this reason.\n\nTakeaway: Valproate causes secondary (acquired) carnitine deficiency.",
 "w": [
-"That is genetic (OCTN2).",
-"Not caused by the drug.",
+"Primary carnitine deficiency is genetic (OCTN2); here a drug explains the low carnitine.",
+"CPT II deficiency is genetic and usually raises acylcarnitines without being drug-induced.",
 "",
-"Not caused by the drug.",
-"Not caused by the drug."
+"MCAD deficiency is inherited and is not caused by valproate.",
+"Methylmalonic aciduria is a propionate pathway disorder, not a carnitine classification."
+],
+"xp": {
+"ask": "The stem describes a child on long-term valproate with hypoketotic hypoglycemia and low carnitine, and asks how to classify it. It is testing primary versus secondary carnitine deficiency.",
+"core": "Carnitine deficiency can be inherited or acquired. Inherited, or primary, comes from a faulty carnitine transporter. Acquired, or secondary, comes from something else using up or wasting carnitine.\n\nValproate, an anti-seizure drug, is a fatty acid itself. It binds to carnitine and the combination is lost in the urine. Over time this drains the body's carnitine.\n\nWithout enough carnitine, the liver cannot burn fat during fasting, so blood sugar drops and ketones are low. Since a drug caused it, it is secondary carnitine deficiency.",
+"pick": [
+"Primary deficiency is tempting because the carnitine is low and the symptoms match. But primary means genetic, and here a drug is the clear cause.",
+"CPT II deficiency is tempting as another carnitine shuttle problem. It is genetic and not caused by medication.",
+"",
+"MCAD deficiency is tempting because it causes the same hypoketotic hypoglycemia. But it is inherited, not caused by valproate.",
+"Methylmalonic aciduria is tempting because it can also lower carnitine. But it is a separate inherited disorder, not a way of classifying carnitine deficiency."
+]
+},
+"fig": [
+"figs/lib/carnitine-shuttle.svg"
 ]
 },
 {
@@ -3687,13 +3827,27 @@ window.NBME_QUIZZES = [
 "Normal, low, low"
 ],
 "a": 1,
-"e": "MCAD pathogenesis: hypoglycemia, hypoketosis and hyperammonemia (↓ acetyl CoA → ↓ NAG → ↓ urea cycle).",
+"e": "In MCAD deficiency, fatty acids cannot be fully oxidized during fasting. Three abnormalities follow, each with its own reason.\n\nGlucose is low. Gluconeogenesis needs energy (ATP and NADH) that normally comes from fatty acid oxidation, and without fat to burn, tissues keep using glucose, so it runs out.\n\nKetones are low. Ketone bodies are made from the acetyl CoA produced by β-oxidation. With β-oxidation blocked, there is little acetyl CoA to make them.\n\nAmmonia is high. The first step of the urea cycle (carbamoyl phosphate synthetase I) needs N-acetylglutamate as an activator, made from acetyl CoA and glutamate. Low acetyl CoA means low N-acetylglutamate, a sluggish urea cycle and rising ammonia.\n\nTakeaway: MCAD crisis = low glucose, low ketones, high ammonia.",
 "w": [
-"Ketones are low.",
+"High ketones would mean fatty acid oxidation is working.",
 "",
-"Glucose is low.",
-"Ketones are low and ammonia rises.",
-"Glucose is low and ammonia rises."
+"Glucose is low, not high, in an MCAD crisis.",
+"High ketones would point to normal fasting physiology, not MCAD deficiency.",
+"Glucose falls and ammonia rises in an MCAD crisis."
+],
+"xp": {
+"ask": "The question asks which glucose, ketone and ammonia pattern fits an MCAD crisis. It is testing the consequences of blocked fatty acid oxidation.",
+"core": "During a fast, the liver burns fat. That fat-burning does three useful things at once: it powers glucose production, it makes acetyl CoA for ketones, and that acetyl CoA helps switch on the urea cycle.\n\nIn MCAD deficiency, fat burning stalls. So glucose production slows and blood sugar falls. Little acetyl CoA is made, so ketones stay low. And without acetyl CoA, the activator of the urea cycle's first enzyme is not made, so ammonia builds up.\n\nLow sugar, low ketones, high ammonia.",
+"pick": [
+"High ketones is tempting because fasting normally raises ketones. In MCAD deficiency fat cannot be burned, so ketones stay low.",
+"",
+"High glucose is tempting if you think the body saves glucose when fat cannot be used. In fact the opposite happens: glucose is used up.",
+"This is the normal fasting pattern with high ketones. MCAD deficiency is defined by the failure to make ketones.",
+"Normal glucose and low ammonia miss the two most dangerous findings of a crisis."
+]
+},
+"fig": [
+"figs/lib/carnitine-shuttle.svg"
 ]
 },
 {
@@ -3707,13 +3861,27 @@ window.NBME_QUIZZES = [
 "Its FADH2 passes electrons to O2"
 ],
 "a": 4,
-"e": "Acyl CoA oxidase hands electrons from FADH2 directly to oxygen, forming H2O2 instead of feeding the electron transport chain.",
+"e": "Peroxisomes shorten very long-chain fatty acids by β-oxidation, using the same four reactions as mitochondria. The first step is where they differ.\n\nIn mitochondria, acyl CoA dehydrogenase passes electrons from the fatty acid to FAD, making FADH₂, which hands its electrons to the electron transport chain at coenzyme Q. That flow pumps protons and makes ATP (about 1.5 per FADH₂).\n\nIn peroxisomes, the first enzyme is acyl CoA oxidase. It also uses FAD, but FADH₂ passes its electrons directly to molecular oxygen, forming hydrogen peroxide (H₂O₂), which catalase breaks down. No electron transport chain is involved, so no protons are pumped and no ATP is made from that step; the energy is lost as heat.\n\nTakeaway: Peroxisomal acyl CoA oxidase passes electrons from FADH₂ straight to O₂ (forming H₂O₂), so that step yields no ATP.",
 "w": [
-"It uses FAD.",
-"Not the reason.",
-"The other steps are the same.",
-"Not the reason.",
+"The peroxisomal first step uses FAD, like the mitochondrial one, not NAD⁺.",
+"VLCFA enter peroxisomes via ALDP, not carnitine, and entry does not determine ATP yield.",
+"Peroxisomal β-oxidation includes a hydration step.",
+"Propionyl CoA comes from odd-chain fatty acids in any pathway and is unrelated to this step.",
 ""
+],
+"xp": {
+"ask": "The question asks why the first step of peroxisomal β-oxidation gives less ATP than the mitochondrial version. It is testing where the electrons from FADH₂ go.",
+"core": "In mitochondria, the first step of fat burning removes electrons from the fatty acid and loads them onto FAD, making FADH₂. FADH₂ then passes those electrons into the electron transport chain, which uses them to make ATP.\n\nPeroxisomes run the same reaction with a different enzyme, acyl CoA oxidase. Its FADH₂ hands the electrons straight to oxygen, making hydrogen peroxide. There is no electron transport chain in peroxisomes, so those electrons make no ATP.\n\nThe energy is simply released as heat, and the peroxide is broken down by catalase.",
+"pick": [
+"NAD⁺ is tempting because other dehydrogenase steps use it. But the first step uses FAD in both organelles.",
+"Carnitine is tempting because it controls mitochondrial entry. Peroxisomes use a different transporter, and entry is not why the ATP yield is lower.",
+"Skipping hydration is tempting if you think peroxisomes take a shortcut. They use all four steps.",
+"Propionyl CoA is tempting as a less useful product. It comes from odd-chain fatty acids, not from the first oxidation step.",
+""
+]
+},
+"fig": [
+"figs/lib/carnitine-shuttle.svg"
 ]
 },
 {
@@ -3727,13 +3895,27 @@ window.NBME_QUIZZES = [
 "Phytanic and pristanic acids"
 ],
 "a": 3,
-"e": "↑ Medium-chain fatty acids → ↑ acylcarnitines in urine.",
+"e": "In MCAD deficiency, medium-chain fatty acids (C6–C12) are partly oxidized down to the medium-chain length and then stop. Their acyl CoA esters build up in the mitochondria.\n\nThe cell relieves the build-up by transferring those acyl groups onto carnitine, forming medium-chain acylcarnitines such as octanoylcarnitine (C8). Acylcarnitines can leave the cell, so they appear in the blood and urine. This is the basis of newborn screening: tandem mass spectrometry of a blood spot shows elevated C8 acylcarnitine. Because carnitine is used up in this way, free carnitine falls.\n\nOther urinary markers in MCAD deficiency include dicarboxylic acids from ω-oxidation and acylglycines, but the acylcarnitine is the one that reflects substrate bound to carnitine.\n\nTakeaway: MCAD deficiency raises medium-chain acylcarnitines (C8), the newborn screening marker.",
 "w": [
-"Not the marker.",
-"Long chains are processed normally.",
-"Methylmalonic aciduria.",
+"Free carnitine falls, not rises, because it is used up binding the excess acyl groups.",
+"Long-chain acylcarnitines rise in long-chain or CPT II defects.",
+"Methylmalonic acid rises in B12 deficiency or mutase defects.",
 "",
-"Refsum disease."
+"Phytanic and pristanic acids rise in peroxisomal α-oxidation disorders."
+],
+"xp": {
+"ask": "The question asks which urinary marker in MCAD deficiency reflects the backed-up substrate bound to carnitine. It is testing how acylcarnitines are used for diagnosis.",
+"core": "In MCAD deficiency, fatty acids are burned down until they are medium length, and then the process stops. Medium-chain pieces pile up inside the mitochondria.\n\nThe cell offloads them by attaching them to carnitine. These medium-chain acylcarnitines can leave the cell and show up in blood and urine.\n\nThat is how newborn screening finds MCAD deficiency: a blood spot test showing high medium-chain acylcarnitines, especially the eight-carbon one.",
+"pick": [
+"Free carnitine is tempting because carnitine is involved. But it is used up binding the stuck fatty acids, so it falls.",
+"Long-chain acylcarnitines are tempting as the same kind of marker. But they point to long-chain defects, not medium-chain.",
+"Methylmalonic acid is tempting as a classic urinary organic acid. It belongs to B12 deficiency.",
+"",
+"Phytanic and pristanic acids are tempting as fatty acid markers. They point to peroxisome disorders like Refsum disease."
+]
+},
+"fig": [
+"figs/lib/carnitine-shuttle.svg"
 ]
 },
 {
@@ -3747,13 +3929,27 @@ window.NBME_QUIZZES = [
 "Acyl CoA oxidase"
 ],
 "a": 3,
-"e": "CPT I deficiency affects primarily the liver, with reduced fatty acid oxidation and ketogenesis.",
+"e": "There are two forms of CPT I: a liver form and a muscle/heart form, coded by different genes. CPT I deficiency usually affects the liver isoform.\n\nWhen liver CPT I is missing, long-chain fatty acids cannot enter liver mitochondria during fasting. The liver cannot make ketones or fuel gluconeogenesis, so the infant develops hypoketotic hypoglycemia, and unused fat is stored in the liver, enlarging it. Muscle and heart keep their own CPT I isoform, so they are spared: no cardiomyopathy, no rhabdomyolysis.\n\nThat organ pattern separates CPT I deficiency from the others. CPT II and OCTN2 defects affect muscle and heart as well as liver. Plasma carnitine is typically normal or high in CPT I deficiency, because carnitine is not being used.\n\nTakeaway: Hypoketotic hypoglycemia with hepatomegaly but no muscle or heart disease suggests liver CPT I deficiency.",
 "w": [
-"Also involves cardiac and skeletal muscle.",
-"Also causes cardiomyopathy and hypotonia.",
-"X-ALD.",
+"CPT II deficiency affects muscle (rhabdomyolysis) and, in severe forms, the heart.",
+"OCTN2 deficiency causes cardiomyopathy and low plasma carnitine.",
+"ALDP is the peroxisomal VLCFA transporter in adrenoleukodystrophy.",
 "",
-"Peroxisomal pathway."
+"Acyl CoA oxidase is a peroxisomal enzyme; its deficiency causes neurologic disease."
+],
+"xp": {
+"ask": "The stem describes an infant with fasting hypoketotic hypoglycemia and an enlarged liver, but no muscle or heart problems, and asks which enzyme is deficient. It is testing how organ involvement distinguishes fat oxidation disorders.",
+"core": "Liver and muscle both burn fat, but they use slightly different versions of the gate enzyme CPT I. The liver has its own form.\n\nIf the liver form is missing, the liver cannot burn fat during fasting. Blood sugar falls, no ketones are made, and the unburned fat builds up in the liver, making it big. Muscle and heart use a different CPT I, so they keep working.\n\nOther defects like CPT II or the carnitine transporter usually damage muscle or heart too, which this infant does not have.",
+"pick": [
+"CPT II is tempting because it is in the same shuttle. But its deficiency typically causes muscle breakdown and can affect the heart.",
+"OCTN2 is tempting because it also causes hypoketotic hypoglycemia. But it typically causes a weak, dilated heart and low blood carnitine.",
+"ALDP is tempting as a fatty acid transporter. It moves very long chains into peroxisomes and causes brain disease when broken.",
+"",
+"Acyl CoA oxidase is tempting as a fat oxidation enzyme. It works in peroxisomes, and its defect causes neurologic disease, not fasting hypoglycemia."
+]
+},
+"fig": [
+"figs/lib/carnitine-shuttle.svg"
 ]
 },
 {
@@ -3767,13 +3963,27 @@ window.NBME_QUIZZES = [
 "Fumarate"
 ],
 "a": 2,
-"e": "Propionyl CoA (3C) → D-methylmalonyl CoA → L-methylmalonyl CoA → succinyl CoA, a citric acid cycle intermediate.",
+"e": "β-Oxidation removes two carbons at a time from a fatty acid as acetyl CoA. An even-chain fatty acid ends as acetyl CoA. An odd-chain fatty acid ends with a three-carbon piece: propionyl CoA.\n\nPropionyl CoA cannot enter the TCA cycle as acetyl CoA. It takes a separate route. Propionyl CoA carboxylase (biotin-dependent) adds CO₂ to make D-methylmalonyl CoA. An epimerase converts that to L-methylmalonyl CoA. Methylmalonyl CoA mutase (B12-dependent) rearranges the carbon skeleton into succinyl CoA, a TCA cycle intermediate.\n\nBecause succinyl CoA can be converted to oxaloacetate and then glucose, the last three carbons of odd-chain fatty acids are the only part of fat that can be used for net glucose synthesis.\n\nTakeaway: Odd-chain fatty acids → propionyl CoA → methylmalonyl CoA → succinyl CoA (biotin, then B12).",
 "w": [
-"Acetyl CoA comes from the other 2C units.",
-"Not the entry point.",
+"Acetyl CoA is the product of the two-carbon units, not the final three carbons.",
+"Oxaloacetate is downstream of succinyl CoA in the cycle, not the entry point.",
 "",
-"Not a TCA intermediate.",
-"Not the entry point."
+"Malonyl CoA is the building block of fatty acid synthesis, not a breakdown product.",
+"Fumarate is a later cycle intermediate; the three carbons enter earlier, as succinyl CoA."
+],
+"xp": {
+"ask": "The question asks where the last three carbons of an odd-chain fatty acid enter the citric acid cycle. It is testing the propionate pathway.",
+"core": "Fat burning chops a fatty acid two carbons at a time. An even-numbered chain ends neatly. An odd-numbered chain leaves a three-carbon piece at the end, called propionyl CoA.\n\nThe body converts that three-carbon piece in three steps: add a carbon with a biotin enzyme, flip its shape, and rearrange it with a B12 enzyme. The result is succinyl CoA, which joins the citric acid cycle.\n\nThis is also why odd-chain fatty acids are the only fats that can make a little new glucose.",
+"pick": [
+"Acetyl CoA is tempting because it is how most fat enters the cycle. But it carries two carbons; the three-carbon end takes a different path.",
+"Oxaloacetate is tempting because it is where acetyl CoA joins the cycle. The propionate pathway enters earlier, as succinyl CoA.",
+"",
+"Malonyl CoA is tempting because the names sound alike. Malonyl CoA builds fat; methylmalonyl CoA is the breakdown intermediate.",
+"Fumarate is tempting as a nearby cycle intermediate. The three carbons enter as succinyl CoA, one step earlier."
+]
+},
+"fig": [
+"figs/lib/propionate-pathway.svg"
 ]
 },
 {
@@ -3787,13 +3997,27 @@ window.NBME_QUIZZES = [
 "Acetyl-CoA carboxylase"
 ],
 "a": 0,
-"e": "Acetyl-CoA cannot cross the inner mitochondrial membrane. It leaves as citrate, and cytosolic ATP-citrate lyase cleaves citrate to acetyl-CoA and oxaloacetate.",
+"e": "After a big carbohydrate meal, the liver turns excess glucose into fat. Glucose is broken down to pyruvate, and pyruvate dehydrogenase converts it to acetyl CoA inside the mitochondria. But fatty acids are built in the cytosol, and acetyl CoA cannot cross the inner mitochondrial membrane.\n\nThe solution is the citrate shuttle. In the mitochondria, citrate synthase joins acetyl CoA to oxaloacetate, forming citrate. When the cell is well fed and ATP is high, the TCA cycle slows (isocitrate dehydrogenase is inhibited), so citrate builds up and is exported to the cytosol by the citrate transporter. In the cytosol, ATP-citrate lyase splits citrate back into acetyl CoA and oxaloacetate, using ATP. That acetyl CoA is now available for acetyl CoA carboxylase and fatty acid synthase.\n\nThe leftover oxaloacetate is reduced to malate and then converted by malic enzyme to pyruvate, generating NADPH for fatty acid synthesis.\n\nTakeaway: Acetyl CoA leaves the mitochondria as citrate; ATP-citrate lyase releases it in the cytosol.",
 "w": [
 "",
-"This forms citrate in the matrix.",
-"This forms acetyl-CoA in the matrix.",
-"This moves fatty acyl groups into mitochondria.",
-"This uses acetyl-CoA in the cytosol."
+"Citrate synthase makes citrate in the mitochondria; it does not release acetyl CoA in the cytosol.",
+"Pyruvate dehydrogenase makes acetyl CoA inside the mitochondria, not in the cytosol.",
+"CPT I moves fatty acids into the mitochondria for oxidation, the opposite direction.",
+"Acetyl CoA carboxylase uses cytosolic acetyl CoA; it does not release it."
+],
+"xp": {
+"ask": "The stem describes acetyl CoA made in liver mitochondria being used for fatty acid synthesis in the cytosol, and asks which enzyme releases it in the cytosol. It is testing the citrate shuttle.",
+"core": "After a big meal, the liver turns extra sugar into fat. Sugar is broken down to acetyl CoA inside the mitochondria. But fat is built outside the mitochondria, in the cytosol, and acetyl CoA cannot get through the inner mitochondrial membrane.\n\nSo the cell disguises it. Acetyl CoA is joined to oxaloacetate to make citrate, and citrate can leave the mitochondria. Once outside, an enzyme called ATP-citrate lyase splits citrate back into acetyl CoA and oxaloacetate.\n\nNow the acetyl CoA is in the right place to be built into fatty acids.",
+"pick": [
+"",
+"Citrate synthase is tempting because it handles citrate. But it makes citrate inside the mitochondria; the question asks what releases acetyl CoA outside.",
+"Pyruvate dehydrogenase is tempting because it makes acetyl CoA. But it works inside the mitochondria, which is the problem the shuttle solves.",
+"CPT I is tempting because it moves fatty acids across membranes. But it carries them into the mitochondria for burning, not out.",
+"Acetyl CoA carboxylase is tempting because it is the next step in fat synthesis. It uses acetyl CoA; it does not release it from citrate."
+]
+},
+"fig": [
+"figs/lib/fa-synthesis.svg"
 ]
 },
 {
@@ -3807,13 +4031,27 @@ window.NBME_QUIZZES = [
 "Malonyl CoA"
 ],
 "a": 1,
-"e": "Malic enzyme supplies 8 of the 14 NADPH per palmitate; the HMP pathway supplies the other 6.",
+"e": "Each turn of fatty acid synthesis adds two carbons from malonyl CoA and then needs two reductions, each using NADPH. Making one palmitate (C16) takes seven turns, so 14 NADPH.\n\nThat NADPH comes from two sources in the cytosol. The HMP (pentose phosphate) shunt makes NADPH from glucose 6-phosphate. Malic enzyme makes NADPH while converting malate to pyruvate, as part of the citrate shuttle: the oxaloacetate released with acetyl CoA is reduced to malate, and malic enzyme turns malate into pyruvate plus NADPH. As taught on the slides, malic enzyme supplies about 8 of the 14 NADPH and the HMP shunt the other 6.\n\nBlocking malic enzyme removes the larger share of NADPH. Acetyl CoA, ATP and malonyl CoA are still made, but fatty acid synthase cannot carry out its reduction steps without NADPH, so synthesis falls even though the HMP shunt is working.\n\nTakeaway: Malic enzyme and the HMP shunt supply the 14 NADPH per palmitate; malic enzyme provides most of it.",
 "w": [
-"ATP is not made by malic enzyme.",
+"ATP comes mainly from mitochondrial oxidative phosphorylation, not from malic enzyme.",
 "",
-"Malic enzyme acts after acetyl-CoA is released.",
-"Biotin is a vitamin cofactor.",
-"Made by ACC, not malic enzyme."
+"Acetyl CoA supply depends on ATP-citrate lyase, not malic enzyme.",
+"Biotin is a vitamin cofactor for ACC and is not made by malic enzyme.",
+"Malonyl CoA is made by ACC, which does not depend on malic enzyme."
+],
+"xp": {
+"ask": "The stem describes hepatocytes with malic enzyme blocked, whose fatty acid synthesis falls even though the HMP shunt works normally, and asks what shortage explains it. It is testing where NADPH for fat synthesis comes from.",
+"core": "Building a fatty acid is a reduction process: each round adds two carbons and then uses NADPH twice to turn the new piece into a saturated chain. A palmitate needs 14 NADPH.\n\nTwo pathways in the cytosol make that NADPH. One is the HMP shunt, which runs off glucose. The other is malic enzyme, which works on the leftovers of the citrate shuttle and makes NADPH as it converts malate to pyruvate. Malic enzyme supplies the bigger share.\n\nBlock malic enzyme, and the cell is short of NADPH. Fatty acid synthase cannot finish its reduction steps, so fat synthesis falls.",
+"pick": [
+"ATP is tempting because synthesis uses energy. But malic enzyme makes NADPH, not ATP.",
+"",
+"Acetyl CoA is tempting as the building block. But it comes from citrate via ATP-citrate lyase, which is still working.",
+"Biotin is tempting as a cofactor for fat synthesis. It is a vitamin the cell cannot make; malic enzyme has nothing to do with it.",
+"Malonyl CoA is tempting because it is the donor for each round. It is made by acetyl CoA carboxylase, which does not need malic enzyme."
+]
+},
+"fig": [
+"figs/lib/fa-synthesis.svg"
 ]
 },
 {
@@ -3827,13 +4065,27 @@ window.NBME_QUIZZES = [
 "Riboflavin"
 ],
 "a": 1,
-"e": "Biotin is the prosthetic group of carboxylases, including acetyl-CoA carboxylase and pyruvate carboxylase.",
+"e": "A rash, hair loss (alopecia) and lactic acidosis in an infant suggest biotin deficiency or, more often in infants, biotinidase deficiency, which prevents the body from recycling biotin.\n\nBiotin is the cofactor for the carboxylases, enzymes that add CO₂ to their substrate. The two named in the stem are both carboxylases. Pyruvate carboxylase converts pyruvate to oxaloacetate, the first step of gluconeogenesis and a key anaplerotic reaction. Without it, pyruvate builds up and is converted to lactate, causing lactic acidosis. Acetyl CoA carboxylase converts acetyl CoA to malonyl CoA, the committed step of fatty acid synthesis; impaired fat synthesis may contribute to the skin and hair changes. Propionyl CoA carboxylase is a third biotin enzyme.\n\nRaw egg white contains avidin, which binds biotin and can cause deficiency.\n\nTakeaway: Biotin is the cofactor for carboxylases: pyruvate, acetyl CoA and propionyl CoA carboxylase.",
 "w": [
-"A cofactor for PDH, not carboxylases.",
+"Thiamine is the cofactor for dehydrogenases like PDH, not carboxylases.",
 "",
-"A component of CoA and ACP.",
-"Forms NAD and NADP.",
-"Forms FAD and FMN."
+"Pantothenate forms coenzyme A, which carries acyl groups but is not a carboxylase cofactor.",
+"Niacin forms NAD⁺ for redox reactions, not carboxylations.",
+"Riboflavin forms FAD for redox reactions, not carboxylations."
+],
+"xp": {
+"ask": "The stem describes an infant with rash, hair loss and lactic acidosis, and asks which vitamin is the cofactor for both pyruvate carboxylase and acetyl CoA carboxylase. It is testing biotin.",
+"core": "Some enzymes add a carbon dioxide molecule to their substrate. They are called carboxylases, and they all need the vitamin biotin to carry the CO₂.\n\nPyruvate carboxylase turns pyruvate into oxaloacetate, the first step in making new glucose. Without it, pyruvate piles up and becomes lactate, so lactic acid builds up. Acetyl CoA carboxylase makes malonyl CoA, the first step in making fat.\n\nA child who cannot use biotin, often because of a missing recycling enzyme, has both enzymes slowed, with lactic acidosis and skin and hair changes.",
+"pick": [
+"Thiamine is tempting because its deficiency also causes lactic acidosis. But thiamine helps dehydrogenases such as PDH, not carboxylases.",
+"",
+"Pantothenate is tempting because it is part of coenzyme A, which these pathways use. But it is not the carboxylase cofactor.",
+"Niacin is tempting because its deficiency causes dermatitis. But niacin makes NAD⁺ for oxidation-reduction reactions.",
+"Riboflavin is tempting as another B vitamin that causes skin changes. It makes FAD, not a carboxylase cofactor."
+]
+},
+"fig": [
+"figs/lib/fa-synthesis.svg"
 ]
 },
 {
@@ -3847,13 +4099,27 @@ window.NBME_QUIZZES = [
 "Phosphorylation by AMPK"
 ],
 "a": 4,
-"e": "Metformin activates AMPK, which phosphorylates and inactivates ACC, lowering malonyl CoA and fatty acid synthesis.",
+"e": "Metformin's main action is to activate AMP-activated protein kinase (AMPK) in the liver. AMPK is the cell's energy sensor: it switches on when energy is low and turns off energy-consuming pathways.\n\nOne of its key targets is acetyl CoA carboxylase (ACC), the committed step of fatty acid synthesis. AMPK phosphorylates ACC, which inactivates it. Less malonyl CoA is made, so less fatty acid is synthesized. Because malonyl CoA also inhibits CPT I, its fall allows more fatty acid oxidation as well, helping reduce liver fat.\n\nThe other choices all activate ACC: dephosphorylation by insulin-stimulated phosphatase, polymerization by citrate, and increased gene expression by SREBP-1c (insulin) and ChREBP (glucose).\n\nTakeaway: Metformin activates AMPK, which phosphorylates and inactivates ACC, lowering fat synthesis.",
 "w": [
-"This activates ACC.",
-"This activates ACC.",
-"This increases ACC.",
-"This increases ACC.",
+"Dephosphorylation activates ACC; this is how insulin turns it on.",
+"Citrate polymerizes and activates ACC.",
+"SREBP-1c increases ACC synthesis and would raise fat synthesis.",
+"ChREBP increases ACC synthesis in response to glucose.",
 ""
+],
+"xp": {
+"ask": "The stem describes a woman starting metformin whose liver fat synthesis decreases, and asks what change in acetyl CoA carboxylase explains it. It is testing how ACC is regulated.",
+"core": "Acetyl CoA carboxylase is the on-off switch for making fat. It is turned on when the body is well fed and off when energy is short.\n\nMetformin activates AMPK, an enzyme that senses when the cell is low on energy. AMPK puts a phosphate group onto acetyl CoA carboxylase, which shuts it off.\n\nWith the switch off, less malonyl CoA is made, and the liver makes less fat. All the other choices describe ways the enzyme is turned on.",
+"pick": [
+"Dephosphorylation is tempting because it is a change in phosphate. But removing the phosphate turns ACC on; that is what insulin does.",
+"Citrate polymerization is tempting as a regulatory change. But it activates ACC, the opposite of what is seen.",
+"SREBP-1c is tempting as a regulator of fat synthesis. It increases the enzyme and would raise fat production.",
+"ChREBP is tempting for the same reason. It responds to glucose by increasing the enzyme.",
+""
+]
+},
+"fig": [
+"figs/lib/fa-synthesis.svg"
 ]
 },
 {
@@ -3867,13 +4133,27 @@ window.NBME_QUIZZES = [
 "Induced by SREBP-1c"
 ],
 "a": 1,
-"e": "Low energy (high AMP → AMPK) and stress hormones (glucagon/epinephrine) both phosphorylate and inactivate ACC.",
+"e": "During a marathon, muscle burns ATP faster than it can be replaced, so AMP rises. Stress hormones, glucagon and epinephrine, are also high. Both signals point the same way: stop storing fuel and start burning it.\n\nHigh AMP activates AMPK, which phosphorylates acetyl CoA carboxylase. Glucagon and epinephrine raise cAMP and activate protein kinase A, which also phosphorylates ACC. Phosphorylated ACC is inactive. Malonyl CoA levels fall, CPT I is released from inhibition, and fatty acids flow into the mitochondria for β-oxidation, exactly what a long-distance runner needs.\n\nTakeaway: Low energy (AMPK) and glucagon/epinephrine (PKA) both phosphorylate and inactivate ACC.",
 "w": [
-"This is the fed state.",
+"Dephosphorylated, active ACC is the fed, insulin-driven state.",
 "",
-"Phosphorylation inactivates ACC.",
-"Citrate is the fed-state activator.",
-"SREBP-1c is the insulin signal."
+"Phosphorylation inactivates ACC; it does not activate it.",
+"Citrate polymerization activates ACC in the fed state, when citrate is high.",
+"SREBP-1c induction is driven by insulin in the fed state."
+],
+"xp": {
+"ask": "The stem describes a marathon runner with high muscle AMP, glucagon and epinephrine, and asks what state acetyl CoA carboxylase will be in. It is testing hormonal and energy control of fat synthesis.",
+"core": "During a marathon the body needs fuel, not storage. Muscle burns through ATP, so AMP rises. Glucagon and adrenaline are released to free up stored fuel.\n\nBoth signals work by adding a phosphate group to acetyl CoA carboxylase, the enzyme that starts fat synthesis. AMP does it through AMPK, and the hormones do it through protein kinase A. A phosphorylated ACC is switched off.\n\nWith fat synthesis off, malonyl CoA falls. That opens the door for fatty acids to enter mitochondria and be burned for energy.",
+"pick": [
+"Dephosphorylated and active is tempting as the default. But it is the fed state under insulin, the opposite of a marathon.",
+"",
+"Phosphorylated and active is tempting because phosphorylation activates many enzymes. For ACC, phosphorylation switches it off.",
+"Citrate polymerization is tempting as a known ACC regulator. But it happens when the cell is full of energy, not during exercise.",
+"SREBP-1c is tempting as an ACC regulator. It is driven by insulin after meals."
+]
+},
+"fig": [
+"figs/lib/fa-synthesis.svg"
 ]
 },
 {
@@ -3887,13 +4167,27 @@ window.NBME_QUIZZES = [
 "Low citrate activates fatty acid synthase"
 ],
 "a": 2,
-"e": "Excess carbohydrate → insulin (protein phosphatase + SREBP-1c) and ChREBP → ↑ ACC → ↑ fatty acids → ↑ TAG, exported as VLDL.",
+"e": "A diet high in carbohydrate raises blood glucose and insulin. The liver converts the extra carbohydrate into fatty acids, packages them into triacylglycerol, and exports them in VLDL, raising serum triglycerides.\n\nThe mechanism runs through acetyl CoA carboxylase (ACC). Insulin activates a protein phosphatase that dephosphorylates ACC, switching it on immediately. Over hours to days, insulin also increases the transcription factor SREBP-1c, and glucose increases ChREBP; both raise the amount of ACC and fatty acid synthase made. Citrate, plentiful in the fed state, further activates ACC by polymerization.\n\nMore malonyl CoA means more fatty acid synthesis and, combined with glycerol 3-phosphate from glucose, more TAG.\n\nTakeaway: High carbohydrate → insulin activates ACC and induces it through SREBP-1c → more fatty acids, TAG and VLDL.",
 "w": [
-"This increases lipolysis.",
-"AMPK inhibits ACC.",
+"Glucagon and hormone-sensitive lipase break TAG down in fasting, not after carbohydrate meals.",
+"AMPK inhibits, not activates, ACC.",
 "",
-"Fatty acyl CoA inhibits ACC.",
-"Citrate activates ACC when high."
+"Long-chain fatty acyl CoA inhibits ACC as feedback; it does not activate it.",
+"Citrate activates ACC when high; low citrate would reduce fat synthesis."
+],
+"xp": {
+"ask": "The stem describes high triglycerides on a high-carbohydrate diet and asks which mechanism links the diet to more TAG synthesis. It is testing insulin's control of fat synthesis.",
+"core": "When you eat lots of carbohydrate, more glucose reaches the liver than it can store as glycogen. The liver turns the extra into fat and ships it out as triglyceride in VLDL.\n\nInsulin drives this. Right away, it turns on acetyl CoA carboxylase by removing a phosphate. Over longer periods, it raises a gene switch called SREBP-1c, which makes more of the fat-building enzymes. Glucose adds to this through another switch, ChREBP.\n\nMore active enzyme means more fat made, and more triglyceride in the blood.",
+"pick": [
+"Glucagon and lipase are tempting because they involve fat. But they break fat down during fasting.",
+"AMPK is tempting because it regulates ACC. But it switches ACC off.",
+"",
+"Fatty acyl CoA is tempting because it is a product of the pathway. It feeds back to inhibit ACC, not activate it.",
+"Low citrate is tempting because citrate affects ACC. But it is high citrate that activates the enzyme."
+]
+},
+"fig": [
+"figs/lib/fa-synthesis.svg"
 ]
 },
 {
@@ -3907,13 +4201,27 @@ window.NBME_QUIZZES = [
 "The cycle halts at crotonyl ACP"
 ],
 "a": 0,
-"e": "Thioesterase (domain 3) hydrolyzes C16-acyl ACP to release palmitate; it acts as the ruler for chain length.",
+"e": "Fatty acid synthase builds a fatty acid while it is attached to the acyl carrier protein (ACP) domain of the enzyme. After each cycle, the growing chain stays bound through a thioester bond and gets two carbons longer.\n\nWhen the chain reaches 16 carbons, the thioesterase domain hydrolyzes that thioester bond, releasing free palmitate. Thioesterase is the \"ruler\" that sets the product length: it acts on C16-acyl ACP but not on shorter chains.\n\nIf the thioesterase domain is missing, the chain grows to palmitoyl ACP but cannot be cut off. Palmitate stays bound to ACP, the enzyme cannot start a new chain, and free palmitate is not released.\n\nTakeaway: Thioesterase releases palmitate from ACP and determines the 16-carbon chain length.",
 "w": [
 "",
-"That needs malonyl transferase.",
-"That needs β-ketoacyl reductase.",
-"That needs ACC.",
-"That needs enoyl reductase."
+"Loading malonyl groups is done by the transacylase, not thioesterase.",
+"Reduction of acetoacetyl ACP is done by the ketoacyl reductase.",
+"Malonyl CoA is formed by acetyl CoA carboxylase, a separate enzyme.",
+"Crotonyl ACP is reduced by enoyl reductase, not thioesterase."
+],
+"xp": {
+"ask": "The question asks what happens when fatty acid synthase lacks its thioesterase domain. It is testing the steps of fatty acid synthase.",
+"core": "Fatty acid synthase builds a fatty acid on a carrier arm, the acyl carrier protein. Each cycle adds two carbons, and the growing chain stays attached to the arm the whole time.\n\nWhen the chain is 16 carbons long, the thioesterase part of the enzyme cuts it free, releasing palmitate. This is also what decides the length: the thioesterase only cuts once the chain reaches 16 carbons.\n\nWithout the thioesterase, the finished chain cannot be released. It stays stuck to the carrier arm.",
+"pick": [
+"",
+"Loading malonyl is tempting because it happens on the same enzyme. But a different domain does it, so it still works.",
+"Reducing acetoacetyl ACP is tempting as another domain step. It is done by the ketoacyl reductase, which is intact.",
+"Malonyl CoA is tempting because it is the substrate. But it is made by acetyl CoA carboxylase, a separate enzyme.",
+"Crotonyl ACP is tempting as a named intermediate. It builds up when enoyl reductase is blocked, not thioesterase."
+]
+},
+"fig": [
+"figs/lib/fa-synthesis.svg"
 ]
 },
 {
@@ -3927,13 +4235,27 @@ window.NBME_QUIZZES = [
 "Malonyl ACP"
 ],
 "a": 3,
-"e": "Enoyl reductase uses NADPH to reduce crotonyl ACP to butyryl ACP; blocking it builds up crotonyl ACP.",
+"e": "Each cycle of fatty acid synthase has four main reactions after loading: condensation, reduction, dehydration and a second reduction.\n\nFirst cycle: acetyl ACP and malonyl ACP condense to acetoacetyl ACP (4 C), releasing CO₂. Ketoacyl reductase uses NADPH to reduce the keto group, giving D-3-hydroxybutyryl ACP. A dehydratase removes water, creating a double bond: crotonyl ACP (trans-Δ2-enoyl ACP). Enoyl reductase then uses a second NADPH to reduce that double bond, giving butyryl ACP, the saturated four-carbon chain that starts the next cycle.\n\nIf enoyl reductase is blocked, the reaction just before it still happens but cannot proceed, so crotonyl ACP accumulates.\n\nTakeaway: Fatty acid synthase cycle: condense → reduce → dehydrate → reduce; blocking enoyl reductase builds up crotonyl ACP.",
 "w": [
-"This needs β-ketoacyl reductase.",
-"This needs dehydratase.",
-"This is the product of enoyl reductase.",
+"Acetoacetyl ACP is reduced by ketoacyl reductase, which still works.",
+"D-3-Hydroxybutyryl ACP is dehydrated by the dehydratase, which still works.",
+"Butyryl ACP is the product of enoyl reductase, so it falls.",
 "",
-"This is a substrate."
+"Malonyl ACP is consumed in the condensation step, which still works."
+],
+"xp": {
+"ask": "The question asks which intermediate accumulates in the first cycle when enoyl reductase is blocked. It is testing the order of reactions in fatty acid synthase.",
+"core": "Each round of fatty acid synthesis goes through four steps on the enzyme. Two carbons are added, making a keto group. That keto group is reduced to an alcohol. Water is removed, making a double bond. Finally the double bond is reduced, giving a plain saturated chain.\n\nIn the first round, those intermediates are acetoacetyl, then hydroxybutyryl, then crotonyl, then butyryl. The last step, double bond to saturated, is done by enoyl reductase.\n\nIf enoyl reductase is blocked, everything up to the double bond still happens, but the double bond cannot be removed. Crotonyl ACP, with its double bond, piles up.",
+"pick": [
+"Acetoacetyl ACP is tempting because it is the first intermediate. It is processed normally by the next enzyme, which still works.",
+"Hydroxybutyryl ACP is tempting as a middle step. The dehydratase that acts on it is not blocked.",
+"Butyryl ACP is tempting because it is the end of the first cycle. But it is what enoyl reductase makes, so it falls.",
+"",
+"Malonyl ACP is tempting as the donor. It is used in the first step, which is not affected."
+]
+},
+"fig": [
+"figs/lib/fa-synthesis.svg"
 ]
 },
 {
@@ -3947,13 +4269,27 @@ window.NBME_QUIZZES = [
 "28"
 ],
 "a": 3,
-"e": "Two NADPH per cycle × 7 cycles = 14 NADPH: acetyl-CoA + 7 malonyl CoA + 14 NADPH + 20 H⁺ → palmitate + 7 CO2 + 14 NADP⁺ + 8 CoA + 6 H2O.",
+"e": "Palmitate has 16 carbons. Fatty acid synthesis starts with one acetyl CoA (2 C) as a primer, and each cycle adds 2 carbons from malonyl CoA. To get from 2 to 16 carbons takes 7 cycles, using 7 malonyl CoA, which were themselves made from 7 of the 8 acetyl CoA.\n\nEach cycle has two reductions: the ketoacyl reductase and the enoyl reductase, each using one NADPH. So:\n2 NADPH per cycle × 7 cycles = 14 NADPH.\n\nOverall: acetyl CoA + 7 malonyl CoA + 14 NADPH + 20 H⁺ → palmitate + 7 CO₂ + 14 NADP⁺ + 8 CoA + 6 H₂O.\n\nTakeaway: One palmitate needs 7 cycles × 2 NADPH = 14 NADPH.",
 "w": [
-"7 is the number of malonyl CoA.",
-"8 is the number of acetyl-CoA.",
-"16 is the carbon count.",
+"7 counts one NADPH per cycle; each cycle has two reductions.",
+"8 matches the number of acetyl CoA, not the NADPH.",
+"16 matches the carbons in palmitate, not the NADPH.",
 "",
-"Too many; 2 per cycle × 7 cycles = 14."
+"28 counts four NADPH per cycle, double the real number."
+],
+"xp": {
+"ask": "The question asks how many NADPH are needed to make one palmitate from 8 acetyl CoA. It is a stoichiometry calculation for fatty acid synthesis.",
+"core": "Palmitate has 16 carbons. The first two come from one acetyl CoA. Every other two carbons are added by a cycle using malonyl CoA. Going from 2 to 16 carbons takes 7 cycles.\n\nEach cycle has two reduction steps, and each uses one NADPH. So each cycle costs 2 NADPH.\n\n7 cycles × 2 NADPH = 14 NADPH.",
+"pick": [
+"7 is tempting if you count one NADPH per cycle. Each cycle has two reductions.",
+"8 is tempting because there are 8 acetyl CoA. The NADPH count depends on cycles, not acetyl CoA.",
+"16 is tempting because palmitate has 16 carbons. NADPH is not one per carbon.",
+"",
+"28 is tempting if you double count. Each cycle uses exactly two NADPH."
+]
+},
+"fig": [
+"figs/lib/fa-synthesis.svg"
 ]
 },
 {
@@ -3967,13 +4303,27 @@ window.NBME_QUIZZES = [
 "Palmitoleate"
 ],
 "a": 2,
-"e": "Human desaturases cannot act beyond C9, so linoleate (18:2 Δ9,12) and linolenate (18:3 Δ9,12,15) are essential.",
+"e": "Long-term fat-free parenteral nutrition removes all dietary fat, and the scaly dermatitis is the classic sign of essential fatty acid deficiency.\n\nHumans can make saturated fatty acids such as palmitate and stearate, and can add double bonds with desaturases, but only at positions up to carbon 9 (counting from the carboxyl end). We cannot add double bonds beyond carbon 9. Linoleate (18:2, Δ9,12, an omega-6) and α-linolenate (18:3, Δ9,12,15, an omega-3) have double bonds at positions 12 and 15, so they must come from the diet. Linoleate is also the precursor of arachidonic acid and the eicosanoids, and of skin ceramides that maintain the water barrier, which is why deficiency causes scaly skin.\n\nOleate (18:1, Δ9) and palmitoleate (16:1, Δ9) have double bonds only at carbon 9, so we can make them.\n\nTakeaway: Linoleate and α-linolenate are essential because humans cannot desaturate beyond carbon 9.",
 "w": [
-"Humans can make oleate with a Δ9 desaturase.",
-"The main product of fatty acid synthase.",
+"Oleate (Δ9) can be made from stearate by human Δ9 desaturase.",
+"Palmitate is made by fatty acid synthase.",
 "",
-"Made by elongation of palmitate.",
-"Made by Δ9 desaturation."
+"Stearate is made by elongating palmitate.",
+"Palmitoleate (Δ9) can be made from palmitate by Δ9 desaturase."
+],
+"xp": {
+"ask": "The stem describes scaly dermatitis on long-term fat-free nutrition and asks which fatty acid must be supplied in the diet. It is testing essential fatty acids.",
+"core": "The body can build saturated fatty acids from scratch and can put in a double bond up to the ninth carbon. It cannot place double bonds further along the chain.\n\nLinoleate has double bonds at carbons 9 and 12, and linolenate at 9, 12 and 15. Because we cannot make those beyond-9 double bonds, these fats must come from food. They are needed for skin barrier lipids and for making signaling molecules like prostaglandins.\n\nWithout any fat in the diet, the skin barrier breaks down and becomes scaly. Oleate, palmitate, stearate and palmitoleate can all be made by the body.",
+"pick": [
+"Oleate is tempting because it is unsaturated. But its only double bond is at carbon 9, which we can make.",
+"Palmitate is tempting as the main fatty acid. We make it ourselves with fatty acid synthase.",
+"",
+"Stearate is tempting as a common fatty acid. We make it by lengthening palmitate.",
+"Palmitoleate is tempting because it is unsaturated. Its double bond is at carbon 9, which we can add."
+]
+},
+"fig": [
+"figs/lib/fa-synthesis.svg"
 ]
 },
 {
@@ -3987,13 +4337,27 @@ window.NBME_QUIZZES = [
 "Electrons go to cyt b5, not the ETC"
 ],
 "a": 4,
-"e": "The ER desaturase system (NADH-cytochrome b5 reductase, cytochrome b5, desaturase) is uncoupled from oxidative phosphorylation.",
+"e": "Oxidizing NADH normally makes ATP, because in the mitochondria its electrons pass through the electron transport chain, which pumps protons and drives ATP synthase.\n\nDesaturating stearoyl CoA to oleoyl CoA happens in the smooth endoplasmic reticulum, using a small electron transfer chain of its own: NADH–cytochrome b5 reductase passes electrons from NADH to cytochrome b5, which passes them to the desaturase. The desaturase uses those electrons and molecular oxygen to remove two hydrogens from the fatty acid, creating the double bond and forming two waters.\n\nNADH is oxidized and O₂ is reduced, but the electrons never enter the mitochondrial electron transport chain. No protons are pumped, so no ATP is made.\n\nTakeaway: ER desaturation sends NADH electrons through cytochrome b5 to O₂, bypassing the electron transport chain, so no ATP is made.",
 "w": [
-"NADH is used by the reductase.",
-"O2 is reduced to water.",
-"It is in the ER.",
-"No ATP is made or used.",
+"NADH is oxidized in the reaction; it donates the electrons.",
+"O₂ is reduced to water in the reaction.",
+"The desaturase is in the ER, not the mitochondria.",
+"The desaturase does not consume ATP.",
 ""
+],
+"xp": {
+"ask": "The question asks why desaturating stearoyl CoA uses NADH and oxygen but makes no ATP. It is testing where the electrons go.",
+"core": "Normally, when NADH gives up its electrons in the mitochondria, those electrons pass through a chain of proteins that pump protons and make ATP.\n\nThe desaturase that puts a double bond into stearate works in the endoplasmic reticulum, not the mitochondria. It uses its own short chain: NADH hands electrons to a protein called cytochrome b5, which passes them to the desaturase, which uses them with oxygen to create the double bond.\n\nThose electrons never reach the mitochondrial chain, so no protons are pumped and no ATP is made.",
+"pick": [
+"NADH never oxidized is tempting because no ATP is made. But NADH does give up its electrons here.",
+"O₂ not reduced is tempting for the same reason. But oxygen does accept the electrons, forming water.",
+"Mitochondria is tempting because NADH and O₂ suggest the electron transport chain. But the desaturase is in the ER, which is why no ATP is made.",
+"ATP consumption is tempting as an explanation for no net ATP. The desaturase does not use ATP.",
+""
+]
+},
+"fig": [
+"figs/lib/fa-synthesis.svg"
 ]
 },
 {
@@ -4007,13 +4371,27 @@ window.NBME_QUIZZES = [
 "Phosphatidylcholine"
 ],
 "a": 3,
-"e": "Glucose → DHAP → glycerol-3-phosphate dehydrogenase → glycerol-3-phosphate, then acylation to TAG.",
+"e": "Triacylglycerol is built on a glycerol 3-phosphate backbone, onto which three fatty acids are added.\n\nThere are two ways to make glycerol 3-phosphate. The liver has glycerol kinase, which phosphorylates free glycerol directly. Adipose tissue has very little glycerol kinase, so it cannot use free glycerol from the plasma. Instead it relies on glucose: glucose enters adipocytes through insulin-dependent GLUT4, goes through glycolysis to dihydroxyacetone phosphate (DHAP), and glycerol 3-phosphate dehydrogenase reduces DHAP to glycerol 3-phosphate.\n\nThis is one reason fat storage in adipose depends on insulin: insulin brings in the glucose that provides the backbone.\n\nTakeaway: Adipose tissue lacks glycerol kinase, so its TAG backbone comes from glucose via DHAP.",
 "w": [
-"Needs glycerol kinase, mainly in liver.",
-"Not used for the backbone.",
-"Used for fatty acids, not glycerol.",
+"Free glycerol needs glycerol kinase, which adipose lacks.",
+"Pyruvate is past DHAP in glycolysis and does not form glycerol 3-phosphate.",
+"Acetyl CoA supplies fatty acid carbons, not the glycerol backbone.",
 "",
-"A phospholipid, not a precursor."
+"Phosphatidylcholine is a membrane phospholipid, not a source of the TAG backbone."
+],
+"xp": {
+"ask": "The question asks what provides the glycerol backbone for triacylglycerol in fat cells, which have little glycerol kinase. It is testing how adipose makes glycerol 3-phosphate.",
+"core": "Triglycerides are three fatty acids attached to a glycerol 3-phosphate backbone.\n\nThe liver can make that backbone directly from free glycerol, because it has glycerol kinase. Fat cells have almost none of that enzyme, so they cannot use free glycerol.\n\nInstead, fat cells take in glucose, break it down partway to dihydroxyacetone phosphate, and reduce that to glycerol 3-phosphate. That is why fat cells need insulin, which brings in glucose, to store fat.",
+"pick": [
+"Free glycerol is tempting because it seems the obvious source. But adipose lacks the kinase needed to use it.",
+"Pyruvate is tempting as a glycolysis product. But the backbone branches off earlier, at DHAP.",
+"Acetyl CoA is tempting because it builds fatty acids. It does not make the glycerol backbone.",
+"",
+"Phosphatidylcholine is tempting as a glycerol-containing lipid. It is a membrane lipid, not a backbone source."
+]
+},
+"fig": [
+"figs/lib/fa-synthesis.svg"
 ]
 },
 {
@@ -4027,13 +4405,27 @@ window.NBME_QUIZZES = [
 "Pancreatic lipase, phosphorylated"
 ],
 "a": 0,
-"e": "Fasting: glucagon and epinephrine phosphorylate and activate hormone-sensitive lipase, which converts DAG to monoacylglycerol.",
+"e": "Triacylglycerol in adipose is broken down in three steps, each removing one fatty acid. Adipose triglyceride lipase (ATGL) removes the first, giving diacylglycerol. Hormone-sensitive lipase (HSL) removes the second, giving monoacylglycerol. Monoacylglycerol lipase removes the third, releasing glycerol.\n\nDuring a 24-hour fast, insulin is low and glucagon and epinephrine are high. They raise cAMP in adipocytes, activating protein kinase A. PKA phosphorylates hormone-sensitive lipase, activating it and moving it onto the fat droplet. It also phosphorylates perilipin, which uncovers the droplet so the lipases can reach it.\n\nSo the enzyme converting DAG to MAG is hormone-sensitive lipase, and in fasting it is phosphorylated and active.\n\nTakeaway: In fasting, PKA phosphorylates and activates hormone-sensitive lipase, which converts DAG to MAG.",
 "w": [
 "",
-"Dephosphorylated HSL is inactive.",
-"LPL acts on lipoproteins in capillaries.",
-"ATGL acts on TAG.",
-"Acts in the gut."
+"Dephosphorylated HSL is inactive; that is the fed state under insulin.",
+"Lipoprotein lipase acts on circulating lipoproteins in capillaries, not stored fat.",
+"ATGL acts on TAG, not DAG, and is not described by phosphorylation state here.",
+"Pancreatic lipase digests dietary fat in the intestine."
+],
+"xp": {
+"ask": "The stem describes a man fasting for 24 hours and asks which adipocyte enzyme converts diacylglycerol to monoacylglycerol, and in what state. It is testing the hormonal control of fat breakdown.",
+"core": "Stored fat is released by removing its three fatty acids one at a time. The middle step, turning diacylglycerol into monoacylglycerol, is done by hormone-sensitive lipase.\n\nAs the name suggests, hormones control it. During a fast, glucagon and adrenaline are high. They switch on protein kinase A, which adds a phosphate to hormone-sensitive lipase and turns it on.\n\nAfter a meal, insulin removes that phosphate and turns it off, so fat stays stored.",
+"pick": [
+"",
+"Dephosphorylated is tempting because it matches the enzyme. But that is its inactive, fed state.",
+"Lipoprotein lipase is tempting because it also breaks down fat. It works on fat in the blood, in lipoproteins, not on fat stored in the cell.",
+"ATGL is tempting because it also breaks down stored fat. But it removes the first fatty acid, turning TAG into DAG.",
+"Pancreatic lipase is tempting as a famous lipase. It digests fat in the gut."
+]
+},
+"fig": [
+"figs/lib/fa-synthesis.svg"
 ]
 },
 {
@@ -4047,13 +4439,27 @@ window.NBME_QUIZZES = [
 "Red blood cells"
 ],
 "a": 2,
-"e": "Fate of glycerol → enters the liver → phosphorylated (glycerol kinase), and can feed gluconeogenesis.",
+"e": "When adipose tissue breaks down triacylglycerol during fasting, it releases three fatty acids and one glycerol. The fatty acids travel on albumin to muscle, heart and liver for oxidation. Glycerol takes a different route.\n\nAdipose tissue cannot reuse glycerol because it lacks glycerol kinase. Glycerol is water-soluble and travels freely in the blood to the liver, which does have glycerol kinase. The liver phosphorylates it to glycerol 3-phosphate, oxidizes that to DHAP, and feeds it into gluconeogenesis. That makes glycerol the only part of triacylglycerol that can contribute to new glucose in significant amounts.\n\nTakeaway: Glycerol from fat breakdown goes to the liver, which uses glycerol kinase to turn it into glucose.",
 "w": [
-"Adipose has little glycerol kinase.",
-"Muscle uses the fatty acids.",
+"Adipose lacks glycerol kinase and cannot reuse it.",
+"Skeletal muscle uses fatty acids and ketones, not glycerol.",
 "",
-"The brain does not take up glycerol for this.",
-"RBCs use glucose."
+"The brain uses glucose and ketones, not glycerol.",
+"Red cells depend on glucose and cannot use glycerol."
+],
+"xp": {
+"ask": "The question asks which organ mainly uses the glycerol released from fat during prolonged fasting. It is testing the fate of glycerol.",
+"core": "When stored fat is broken down, it releases fatty acids and glycerol. The fatty acids are burned by muscle, heart and liver.\n\nGlycerol goes to the liver. The liver has glycerol kinase, the enzyme needed to use it, which fat tissue lacks. The liver turns glycerol into an intermediate of glucose production and makes new glucose from it.\n\nThat is why glycerol is the small part of fat that helps keep blood sugar up during fasting.",
+"pick": [
+"Adipose tissue is tempting because it released the glycerol. But it lacks the kinase to use it.",
+"Skeletal muscle is tempting as a big energy user. It burns the fatty acids, not the glycerol.",
+"",
+"The brain is tempting because it needs fuel during fasting. It uses glucose, some of which comes from glycerol, but not glycerol directly.",
+"Red blood cells are tempting because they need glucose. They cannot use glycerol themselves."
+]
+},
+"fig": [
+"figs/lib/fa-synthesis.svg"
 ]
 },
 {
@@ -4067,13 +4473,27 @@ window.NBME_QUIZZES = [
 "It is dephosphorylated and inhibited"
 ],
 "a": 4,
-"e": "Insulin dephosphorylates and inhibits hormone-sensitive lipase, so adipose stores TAG as depot fat instead of releasing fatty acids.",
+"e": "After a meal, insulin rises and the body switches to storage mode. In adipocytes, insulin activates a phosphodiesterase that lowers cAMP, reducing protein kinase A activity, and activates a protein phosphatase. The phosphatase removes the phosphate from hormone-sensitive lipase, inactivating it.\n\nWith hormone-sensitive lipase off, stored triacylglycerol is no longer broken down, and fatty acids stay in the fat droplet as depot fat. At the same time, insulin increases lipoprotein lipase in adipose capillaries, so fat from chylomicrons and VLDL is taken up and stored.\n\nTakeaway: Insulin dephosphorylates and inactivates hormone-sensitive lipase, stopping fat release.",
 "w": [
-"That's the fasting response to glucagon and epinephrine.",
-"Dephosphorylation turns HSL off.",
-"Phosphorylation turns HSL on.",
-"That's lipoprotein lipase, not HSL.",
+"Phosphorylation and activation happen in fasting, under glucagon and epinephrine.",
+"Dephosphorylation inactivates HSL; it does not activate it.",
+"Phosphorylation by PKA activates HSL; it does not inhibit it.",
+"Lipoprotein lipase, not HSL, works on the capillary endothelium.",
 ""
+],
+"xp": {
+"ask": "The stem describes a man after a meal with rising insulin, and asks what happens to hormone-sensitive lipase in his fat cells. It is testing insulin's effect on fat breakdown.",
+"core": "Hormone-sensitive lipase releases stored fat. It is turned on by adding a phosphate group and off by removing it.\n\nAfter a meal, the body wants to store fuel, not burn it. Insulin activates a phosphatase that removes the phosphate from hormone-sensitive lipase, switching it off. Insulin also lowers cAMP, so the enzyme is not re-phosphorylated.\n\nWith the lipase off, fat stays stored in the fat cells.",
+"pick": [
+"Phosphorylated and active is tempting because that is how the enzyme is turned on. But that is the fasting state.",
+"Dephosphorylated and activated mixes up the direction. Removing the phosphate turns this enzyme off.",
+"Phosphorylated and inhibited mixes it up the other way. For this enzyme, phosphorylation activates it.",
+"Moving to the capillary is tempting because lipoprotein lipase works there. Hormone-sensitive lipase stays inside the fat cell.",
+""
+]
+},
+"fig": [
+"figs/lib/fa-synthesis.svg"
 ]
 },
 {
@@ -4087,13 +4507,28 @@ window.NBME_QUIZZES = [
 "Mitochondrial pyruvate carboxylase"
 ],
 "a": 0,
-"e": "Hypoketotic hypoglycemia after fasting plus dicarboxylic aciduria (ω-oxidation of medium-chain fatty acids) points to MCAD deficiency, the most common fatty acid oxidation disorder. Without β-oxidation the liver cannot make acetyl-CoA for ketones or ATP for gluconeogenesis.",
+"e": "An overnight fast during a febrile illness is the classic trigger for a fatty acid oxidation disorder, because fever raises energy needs while the child is not eating. Glucose of 38 mg/dL with no urinary ketones is hypoketotic hypoglycemia: the liver could not burn fat to make ketones or to power gluconeogenesis.\n\nThe urine organic acids identify the block. When medium-chain fatty acids cannot finish β-oxidation, they are diverted to ω-oxidation in the smooth ER, which oxidizes the far (omega) end and produces dicarboxylic acids such as adipic, suberic and sebacic acid. Dicarboxylic aciduria with hypoketotic hypoglycemia points to medium-chain acyl CoA dehydrogenase (MCAD) deficiency, the most common inherited fatty acid oxidation disorder, typically presenting between 3 and 24 months.\n\nThe other enzymes would not fit: a ketolysis defect raises ketones, a gluconeogenesis or glycogen defect still allows ketone production, and HMG-CoA reductase makes cholesterol.\n\nTakeaway: Fasting hypoketotic hypoglycemia + dicarboxylic aciduria = MCAD deficiency.",
 "w": [
 "",
-"HMG-CoA reductase is the cholesterol synthesis enzyme.",
-"Glucose-6-phosphatase deficiency (von Gierke) gives hypoglycemia with high ketones and lactate.",
-"Thiophorase deficiency impairs ketone use, so ketones accumulate.",
-"Pyruvate carboxylase deficiency is listed with hyperketosis."
+"HMG-CoA reductase makes cholesterol and does not affect fasting glucose or ketones.",
+"Glucose-6-phosphatase deficiency causes hypoglycemia with lactic acidosis, and ketones are still made.",
+"Thiophorase deficiency blocks ketone use, causing high, not absent, ketones.",
+"Pyruvate carboxylase deficiency causes lactic acidosis, and ketones are usually raised."
+],
+"xp": {
+"ask": "The stem describes an infant with low glucose, no ketones and urinary dicarboxylic acids after an overnight fast during a fever, and asks which enzyme is deficient. It is testing the presentation of MCAD deficiency.",
+"core": "When a baby fasts overnight, especially while sick with a fever, the liver must burn fat to keep going. Burning fat gives the energy to make glucose and produces ketones.\n\nThis baby has low sugar and no ketones, so fat burning failed. The urine shows the clue to where: dicarboxylic acids. When medium-length fatty acids get stuck, the cell oxidizes them from the other end instead, making these unusual acids.\n\nThat pattern is MCAD deficiency, the most common inherited fat-burning disorder, which usually shows up in the first two years during an illness or fast.",
+"pick": [
+"",
+"HMG-CoA reductase is tempting because its substrate is also used in ketone synthesis. But reductase makes cholesterol; the ketone pathway uses a different enzyme.",
+"Glucose-6-phosphatase is tempting because its deficiency causes fasting hypoglycemia. But fat burning still works, so ketones are made, and lactate is high.",
+"Thiophorase is tempting as a ketone enzyme. But it is needed to use ketones; its absence makes ketones build up.",
+"Pyruvate carboxylase is tempting because it is needed for glucose production. But fat burning still works, so ketones are present."
+]
+},
+"fig": [
+"figs/lib/carnitine-shuttle.svg",
+"figs/lib/ketone-bodies.svg"
 ]
 },
 {
@@ -4107,13 +4542,27 @@ window.NBME_QUIZZES = [
 "Brain"
 ],
 "a": 3,
-"e": "The liver lacks succinyl-CoA:acetoacetate CoA transferase (thiophorase), so it cannot activate acetoacetate to acetoacetyl-CoA. It exports ketone bodies to extrahepatic tissues instead.",
+"e": "Ketone bodies are made in liver mitochondria from acetyl CoA, but the liver cannot use them for energy.\n\nTo burn acetoacetate, a tissue must first activate it to acetoacetyl CoA. That step is done by succinyl CoA:acetoacetate CoA transferase (thiophorase), which moves CoA from succinyl CoA onto acetoacetate. Acetoacetyl CoA is then split by thiolase into two acetyl CoA, which enter the TCA cycle.\n\nThe liver lacks thiophorase. So it cannot activate acetoacetate and cannot oxidize it, even though it has mitochondria. This is useful: it ensures the liver exports the ketones it makes to the heart, muscle, kidney and brain rather than burning them itself. Red blood cells also cannot use ketones, but because they have no mitochondria at all.\n\nTakeaway: The liver lacks thiophorase, so it makes ketone bodies but cannot use them.",
 "w": [
-"The heart readily oxidizes ketone bodies.",
-"Muscle uses ketone bodies.",
-"The kidney uses ketone bodies.",
+"Heart muscle uses ketones well and has thiophorase.",
+"Skeletal muscle uses ketones during fasting.",
+"The kidney cortex readily oxidizes ketones.",
 "",
-"The brain uses ketones in prolonged starvation."
+"The brain adapts to use ketones during prolonged fasting."
+],
+"xp": {
+"ask": "The question asks which tissue cannot oxidize acetoacetate even though it has mitochondria. It is testing the enzyme needed to use ketones.",
+"core": "The liver makes ketone bodies during fasting and sends them out to other organs as fuel. Curiously, it cannot use them itself.\n\nTo burn a ketone, a cell has to attach coenzyme A to it first. That step needs an enzyme called thiophorase. The liver does not make thiophorase.\n\nSo the liver exports all of its ketones. The heart, muscle, kidney and, after a few days of fasting, the brain all have thiophorase and burn them. Red blood cells cannot use ketones, but that is because they have no mitochondria.",
+"pick": [
+"Heart is tempting because it is a hard-working organ. It actually burns ketones readily.",
+"Skeletal muscle is tempting because it prefers fatty acids. It still uses ketones well during fasting.",
+"Kidney cortex is tempting as a less obvious organ. It has thiophorase and uses ketones.",
+"",
+"Brain is tempting because it depends on glucose normally. With longer fasting it adapts to use ketones."
+]
+},
+"fig": [
+"figs/lib/ketone-bodies.svg"
 ]
 },
 {
@@ -4127,13 +4576,27 @@ window.NBME_QUIZZES = [
 "The brain uses amino acids for most of its energy"
 ],
 "a": 1,
-"e": "With prolonged starvation the brain adapts to ketone bodies: ~25% by day 3, ~50% by day 7, and ~2/3 by 2–3 weeks. This lowers its glucose need and spares muscle protein.",
+"e": "The brain cannot burn fatty acids, which do not cross the blood–brain barrier well, so normally it runs on glucose. In early fasting, that glucose comes from glycogen and then gluconeogenesis, largely from muscle amino acids.\n\nAs fasting continues, blood ketone levels rise steadily, and the brain increases its transporters and enzymes for using them. Ketones supply about a quarter of the brain's energy by day 3, about half by a week, and about two-thirds by two to three weeks. That sharply reduces the brain's need for glucose, which in turn reduces how much muscle protein must be broken down for gluconeogenesis, protecting muscle during prolonged starvation.\n\nTakeaway: After 2–3 weeks of starvation, ketone bodies supply about two-thirds of brain energy.",
 "w": [
-"The brain cannot use fatty acids as a fuel.",
+"Fatty acids do not cross the blood–brain barrier in useful amounts.",
 "",
-"By 3 weeks most energy comes from ketones.",
-"10% understates the adaptation.",
-"Amino acids feed gluconeogenesis; they are not the brain's main fuel."
+"The brain shifts away from glucose during prolonged fasting.",
+"About 10% describes the first day or two, not three weeks.",
+"Amino acids are not a major brain fuel; they feed gluconeogenesis in the liver."
+],
+"xp": {
+"ask": "The stem describes a woman three weeks into a fast and asks how her brain's fuel use has changed. It is testing adaptation to prolonged starvation.",
+"core": "Normally the brain runs almost entirely on glucose. Fatty acids cannot get into the brain in useful amounts.\n\nDuring a long fast, the liver makes more and more ketone bodies from fat. The brain gradually adapts to use them. By three days ketones provide about a quarter of its energy, by a week about half, and by two to three weeks about two-thirds.\n\nThis matters because the brain then needs much less glucose. Less glucose needed means less muscle protein broken down to make it, so the body protects its muscle during long starvation.",
+"pick": [
+"Fatty acids are tempting because fat is the main fuel store. But they cannot reach the brain in useful amounts.",
+"",
+"All glucose is tempting because it is true on day one. But the brain adapts over weeks.",
+"10% is tempting as a modest change. That is closer to the first few days, not three weeks.",
+"Amino acids are tempting because protein is broken down in fasting. They are used by the liver to make glucose, not burned by the brain."
+]
+},
+"fig": [
+"figs/lib/ketone-bodies.svg"
 ]
 },
 {
@@ -4147,13 +4610,27 @@ window.NBME_QUIZZES = [
 "β-Hydroxybutyrate dehydrogenase"
 ],
 "a": 0,
-"e": "Mitochondrial HMG-CoA synthase (acetoacetyl-CoA + acetyl-CoA → HMG-CoA) is the rate-limiting step of ketogenesis. HMG-CoA lyase then releases acetoacetate.",
+"e": "Ketogenesis takes place in liver mitochondria in three steps. Thiolase joins two acetyl CoA into acetoacetyl CoA. Mitochondrial HMG CoA synthase adds a third acetyl CoA, forming HMG CoA. HMG CoA lyase then splits HMG CoA into acetoacetate and acetyl CoA. Acetoacetate can be reduced to β-hydroxybutyrate or decarboxylate spontaneously to acetone.\n\nThe rate-limiting and regulated step is mitochondrial HMG CoA synthase. It is induced during fasting and by glucagon, and inhibited in the fed state.\n\nWatch for the look-alike: cytosolic HMG CoA reductase is the rate-limiting enzyme of cholesterol synthesis. Both pathways go through HMG CoA, but in different compartments with different enzymes.\n\nTakeaway: Mitochondrial HMG CoA synthase is rate-limiting for ketogenesis; cytosolic HMG CoA reductase is rate-limiting for cholesterol.",
 "w": [
 "",
-"HMG-CoA reductase is rate-limiting for cholesterol synthesis.",
-"Lyase acts after the rate-limiting step.",
-"Thiolase starts the pathway but is not rate-limiting.",
-"This enzyme interconverts acetoacetate and β-hydroxybutyrate."
+"HMG CoA reductase is the rate-limiting enzyme of cholesterol synthesis, not ketogenesis.",
+"HMG CoA lyase acts after the rate-limiting step to release acetoacetate.",
+"Thiolase makes acetoacetyl CoA but is not the regulated step.",
+"β-Hydroxybutyrate dehydrogenase interconverts ketones after they are made."
+],
+"xp": {
+"ask": "The question asks which enzyme is rate-limiting for ketone body synthesis in the liver. It is testing the steps of ketogenesis and a common look-alike.",
+"core": "Ketone bodies are made in three steps in liver mitochondria. Two acetyl CoA join together. A third acetyl CoA is added to make HMG CoA. Then HMG CoA is split to release acetoacetate, the first ketone body.\n\nThe middle step, making HMG CoA, is done by mitochondrial HMG CoA synthase. It is the step the body controls, so it is rate-limiting.\n\nBe careful: cholesterol synthesis also uses HMG CoA, but in the cytosol, and its rate-limiting step is a different enzyme, HMG CoA reductase.",
+"pick": [
+"",
+"HMG CoA reductase is tempting because it is the famous rate-limiting enzyme with HMG in its name. But it belongs to cholesterol synthesis.",
+"HMG CoA lyase is tempting because it makes acetoacetate. But it comes after the controlled step.",
+"Thiolase is tempting because it is the first step. It is not where the pathway is controlled.",
+"β-Hydroxybutyrate dehydrogenase is tempting as a ketone enzyme. It only interconverts ketones that have already been made."
+]
+},
+"fig": [
+"figs/lib/ketone-bodies.svg"
 ]
 },
 {
@@ -4167,13 +4644,27 @@ window.NBME_QUIZZES = [
 "β-Hydroxybutyrate"
 ],
 "a": 4,
-"e": "In DKA the high mitochondrial NADH/NAD⁺ ratio favors reduction of acetoacetate to β-hydroxybutyrate, the predominant ketone body in blood and urine. Nitroprusside dipsticks detect acetoacetate, not β-hydroxybutyrate, so they can underestimate ketosis.",
+"e": "In diabetic ketoacidosis, low insulin and high glucagon drive massive fatty acid oxidation in the liver. The liver produces acetoacetate, which can be reduced to β-hydroxybutyrate by β-hydroxybutyrate dehydrogenase using NADH.\n\nWhich form predominates depends on the NADH/NAD⁺ ratio in liver mitochondria. In DKA, the flood of β-oxidation generates large amounts of NADH, pushing the reaction strongly toward β-hydroxybutyrate. The ratio of β-hydroxybutyrate to acetoacetate, normally about 1:1 to 3:1, can reach 10:1 or more.\n\nThat explains the weak dipstick. Urine and serum ketone dipsticks use nitroprusside, which reacts with acetoacetate (and acetone) but not with β-hydroxybutyrate. So a patient in severe DKA can have only a weakly positive test, and measuring serum β-hydroxybutyrate directly is more reliable. As treatment works, β-hydroxybutyrate converts back to acetoacetate, and the dipstick may paradoxically become more positive.\n\nTakeaway: In DKA, high NADH favors β-hydroxybutyrate, which nitroprusside dipsticks do not detect.",
 "w": [
-"Acetoacetate is present but is outnumbered by β-hydroxybutyrate when NADH is high.",
-"Acetone is a minor, volatile product.",
-"Acetoacetyl-CoA is an intracellular intermediate, not a circulating ketone body.",
-"HMG-CoA is an intracellular intermediate of ketogenesis.",
+"Acetoacetate is detected by the dipstick, which is only weakly positive, so it is not the main ketone.",
+"Acetone is a minor, volatile product of acetoacetate decarboxylation.",
+"Acetoacetyl CoA is an intracellular intermediate, not a circulating ketone body.",
+"HMG CoA is an intracellular intermediate in the liver, not a blood ketone.",
 ""
+],
+"xp": {
+"ask": "The stem describes severe DKA with only a weakly positive urine ketone dipstick and asks which ketone body is most abundant. It is testing ketone forms and how they are measured.",
+"core": "In DKA the liver burns huge amounts of fat and makes acetoacetate. Much of that acetoacetate is converted into β-hydroxybutyrate, using NADH.\n\nBurning so much fat produces a lot of NADH, which pushes the conversion strongly toward β-hydroxybutyrate. In DKA it becomes by far the main ketone in the blood.\n\nThe standard dipstick only detects acetoacetate and acetone, not β-hydroxybutyrate. So a patient can be very ketotic while the dipstick looks only mildly positive. That is why serum β-hydroxybutyrate is measured directly.",
+"pick": [
+"Acetoacetate is tempting because it is the first ketone made. But the dipstick detects it and is only weakly positive, so there must be little of it.",
+"Acetone is tempting because it gives the fruity breath. It is only a small fraction of ketones.",
+"Acetoacetyl CoA is tempting as a ketone pathway intermediate. It stays inside liver cells and does not circulate.",
+"HMG CoA is tempting for the same reason. It is a step in making ketones, not a ketone in the blood.",
+""
+]
+},
+"fig": [
+"figs/lib/ketone-bodies.svg"
 ]
 },
 {
@@ -4187,13 +4678,27 @@ window.NBME_QUIZZES = [
 "Increased glycogen stores in the liver"
 ],
 "a": 2,
-"e": "Ethanol metabolism raises the NADH/NAD⁺ ratio, pushing oxaloacetate to malate (and pyruvate to lactate) and starving gluconeogenesis. With glycogen depleted, he becomes hypoglycemic, while acetyl-CoA is diverted to ketones, so this is hypoglycemia with hyperketosis.",
+"e": "Alcohol is metabolized in the liver by alcohol dehydrogenase and aldehyde dehydrogenase, and both steps reduce NAD⁺ to NADH. A binge with no food floods the liver with NADH and depletes NAD⁺.\n\nThat high NADH/NAD⁺ ratio pushes reversible reactions toward their reduced side. Oxaloacetate is converted to malate, and pyruvate to lactate. Both oxaloacetate and pyruvate are needed for gluconeogenesis, so glucose production stalls. With glycogen already depleted by poor intake, blood glucose falls.\n\nMeanwhile, the lack of oxaloacetate also slows the TCA cycle, so acetyl CoA from fatty acid oxidation and from ethanol itself is diverted into ketone bodies, mostly β-hydroxybutyrate because of the high NADH. That is alcoholic ketoacidosis with hypoglycemia.\n\nTakeaway: Ethanol raises NADH/NAD⁺, shifting oxaloacetate to malate and pyruvate to lactate, which blocks gluconeogenesis.",
 "w": [
-"Ethanol does not raise insulin; low insulin is why ketones rise.",
-"The problem is a lack of oxaloacetate, not low carboxylase activity.",
+"Ethanol does not significantly increase insulin secretion.",
+"Pyruvate carboxylase is not increased; its substrate is diverted to lactate.",
 "",
-"β-oxidation continues and supplies the acetyl-CoA for ketones.",
-"Poor intake depletes, rather than builds, glycogen."
+"Hepatic β-oxidation continues; the ketones show fatty acids are being oxidized.",
+"Glycogen stores are depleted, not increased, after a binge with poor intake."
+],
+"xp": {
+"ask": "The stem describes hypoglycemia with high ketones after an alcohol binge with poor food intake, and asks what most directly causes the low glucose. It is testing how alcohol metabolism changes the liver's redox state.",
+"core": "When the liver breaks down alcohol, each step converts NAD⁺ into NADH. A heavy binge leaves the liver with far too much NADH and too little NAD⁺.\n\nThat imbalance pushes certain reactions backward. Oxaloacetate gets turned into malate, and pyruvate into lactate. Those are exactly the molecules the liver needs to make new glucose. Without them, glucose production stops.\n\nSince he has not eaten, his glycogen is gone too, so his blood sugar falls. The fat he burns cannot go through the citric acid cycle well, so it turns into ketones instead.",
+"pick": [
+"Increased insulin is tempting because insulin lowers glucose. But alcohol does not meaningfully raise insulin; the problem is in the liver.",
+"More pyruvate carboxylase activity would help make glucose. In fact its substrate, pyruvate, is being turned into lactate.",
+"",
+"Less β-oxidation is tempting if you think the liver stops burning fat. But high ketones show fat is still being burned.",
+"More glycogen is tempting if you forget the poor food intake. His glycogen is depleted."
+]
+},
+"fig": [
+"figs/lib/ketone-bodies.svg"
 ]
 },
 {
@@ -4207,13 +4712,27 @@ window.NBME_QUIZZES = [
 "Golgi apparatus"
 ],
 "a": 3,
-"e": "• Both VLCFA and phytanic acid are high, so two pathways are down at once: β-oxidation of VLCFA and α-oxidation of branched phytanic acid.\n• Both happen in peroxisomes, so the whole organelle is failing: a peroxisome biogenesis (PEX) disorder.\n• Neonatal seizures, profound hypotonia, craniofacial features and hepatomegaly in early infancy fit Zellweger syndrome.\nCompare: X-ALD raises only VLCFA (ABCD1 transporter); adult Refsum disease raises only phytanic acid (PHYH).",
+"e": "The infant has two abnormal fatty acid markers at once: high very long-chain fatty acids (VLCFA) and high phytanic acid. Those come from two different pathways. VLCFA are shortened by β-oxidation in peroxisomes; phytanic acid is handled by α-oxidation, also in peroxisomes. His fibroblasts cannot oxidize VLCFA, confirming peroxisomal failure.\n\nWhen two separate peroxisomal pathways fail together, the problem is the organelle itself, not one enzyme. In peroxisome biogenesis disorders, mutations in PEX genes prevent proteins from being imported into peroxisomes, so functional peroxisomes do not form. Plasmalogen synthesis fails as well.\n\nThe clinical picture fits Zellweger syndrome, the most severe form: seizures from birth, profound hypotonia, poor feeding, a high forehead and wide fontanelle, and hepatomegaly. Most affected infants die within the first year.\n\nTakeaway: High VLCFA plus high phytanic acid = whole-peroxisome failure (Zellweger spectrum).",
 "w": [
-"Lysosomal storage diseases build up undigested macromolecules, not VLCFA and phytanic acid.",
-"Mitochondria oxidize short-, medium- and long-chain fatty acids, not VLCFA or branched chains.",
-"The smooth ER makes lipids and steroids; it doesn't oxidize VLCFA.",
+"Lysosomal disorders cause storage of undigested material, not VLCFA and phytanic acid build-up.",
+"Mitochondria oxidize long-chain fatty acids but not VLCFA or phytanic acid.",
+"Smooth ER performs ω-oxidation, which is a minor backup, not the defect here.",
 "",
-"The Golgi modifies and sorts proteins."
+"The Golgi modifies and sorts proteins and is not involved in fatty acid oxidation."
+],
+"xp": {
+"ask": "The stem describes an infant with seizures, hypotonia, a distinctive face and enlarged liver, with high VLCFA and phytanic acid, and asks which organelle is defective. It is testing peroxisome biogenesis disorders.",
+"core": "Two kinds of unusual fatty acids are high in this baby. Very long-chain fatty acids are normally shortened in peroxisomes. Phytanic acid, a branched fatty acid from the diet, is also broken down in peroxisomes, by a different pathway.\n\nWhen both pathways fail together, the problem is not one enzyme but the whole organelle. In Zellweger syndrome, the cell cannot import the right proteins into peroxisomes, so working peroxisomes never form.\n\nThat causes severe problems from birth: seizures, floppy muscles, a high forehead, a wide soft spot and liver enlargement.",
+"pick": [
+"Lysosome is tempting because lysosomal storage diseases also cause severe infant illness. But they store undigested molecules, not these fatty acids.",
+"Mitochondrion is tempting because it is where most fatty acids are burned. But very long and branched fatty acids are handled in peroxisomes.",
+"Smooth ER is tempting because it does some fat oxidation. Its ω-oxidation is only a minor backup.",
+"",
+"Golgi is tempting as another organelle. It processes proteins and has no role in fatty acid oxidation."
+]
+},
+"fig": [
+"figs/lib/carnitine-shuttle.svg"
 ]
 },
 {
@@ -4227,13 +4746,27 @@ window.NBME_QUIZZES = [
 "Low glucose, high ketones, normal ammonia"
 ],
 "a": 1,
-"e": "• High methylmalonic acid in a newborn → methylmalonic acidemia: a defect in methylmalonyl-CoA mutase (or its B12 cofactor) in the propionate pathway, propionyl-CoA → methylmalonyl-CoA → succinyl-CoA.\n• Organic acids pile up → metabolic acidosis, with fast breathing to compensate; propionic acid rises too.\n• They also impair gluconeogenesis → hypoglycemia with increased ketones, and inhibit the urea cycle → hyperammonemia.\nSo: low glucose, high ketones, high ammonia. Propionic acidemia looks the same but without methylmalonic acid.",
+"e": "High urine methylmalonic acid in a sick newborn means methylmalonic acidemia: a block at methylmalonyl CoA mutase (or its B12 cofactor) in the propionate pathway. The older brother dying in a metabolic crisis fits an inherited, autosomal recessive defect.\n\nSeveral effects follow from the block. Methylmalonic and propionic acids accumulate, causing an anion-gap metabolic acidosis, which she compensates by breathing fast. Propionyl CoA inhibits N-acetylglutamate synthase, so the urea cycle is not activated and ammonia rises. Organic acidemias also interfere with gluconeogenesis, so glucose tends to fall. Unlike fatty acid oxidation disorders, β-oxidation still works, and organic acids promote ketone production, so ketones are high; ketosis in a newborn is a strong clue to an organic acidemia.\n\nSo expect low glucose, high ketones and high ammonia.\n\nTakeaway: Methylmalonic acidemia: metabolic acidosis, ketosis, hyperammonemia and often hypoglycemia.",
 "w": [
-"That's a urea cycle defect: no hypoglycemia or ketosis.",
+"Glucose tends to be low, and ketones are high, not absent, in organic acidemias.",
 "",
-"Hypoketotic hypoglycemia points to a fatty acid oxidation defect.",
-"That's diabetic ketoacidosis, not a newborn organic acidemia.",
-"Organic acids also block the urea cycle, so ammonia rises."
+"Absent ketones point to a fatty acid oxidation defect, not an organic acidemia.",
+"High glucose and normal ammonia do not fit an organic acidemia crisis.",
+"Ammonia is typically high, because propionyl CoA inhibits N-acetylglutamate synthase."
+],
+"xp": {
+"ask": "The stem describes a sick newborn with metabolic acidosis and very high urine methylmalonic acid, whose brother died in infancy, and asks which other findings are most likely. It is testing the metabolic picture of an organic acidemia.",
+"core": "Methylmalonic acid builds up when the last step of the propionate pathway fails. The acids that pile up make the blood acidic, so the baby breathes fast to blow off CO₂.\n\nThe build-up causes other problems. Propionyl CoA blocks the activator of the urea cycle, so ammonia rises. Glucose production is disturbed, so blood sugar tends to fall.\n\nFat burning itself still works, so ketones are made, and the acidemia pushes ketone production up. A newborn with ketones in a metabolic crisis is a strong hint of an organic acidemia, as opposed to a fat-burning disorder, where ketones are absent.",
+"pick": [
+"Normal glucose with no ketones is tempting if you think of a fat-burning defect. But fat burning works in this condition, and ketones are high.",
+"",
+"No ketones is tempting because it fits MCAD deficiency, the more famous newborn crisis. But methylmalonic acidemia makes ketones.",
+"High glucose is tempting if you confuse this with diabetes. Organic acidemias tend to lower glucose and raise ammonia.",
+"Normal ammonia is tempting because ammonia is usually linked to urea cycle defects. But propionyl CoA blocks the urea cycle's activator, so ammonia rises."
+]
+},
+"fig": [
+"figs/lib/propionate-pathway.svg"
 ]
 },
 {
@@ -4247,13 +4780,28 @@ window.NBME_QUIZZES = [
 "Arachidonic acid"
 ],
 "a": 2,
-"e": "• Weakness with exertion, cardiomyopathy (S3) and fasting hypoglycemia without ketones → muscle and liver can't burn fat.\n• Low muscle carnitine → primary carnitine deficiency: long-chain fatty acids can't cross the inner mitochondrial membrane as acylcarnitine.\n• No β-oxidation → no acetyl-CoA → the liver can't make ketone bodies such as acetoacetate, and heart and muscle lose their main fuel.",
+"e": "Exertional fatigue, mild motor delay and an S3 gallop (a dilated, failing heart) point to muscle and heart that cannot get enough energy. Fasting glucose of 37 mg/dL with no urinary ketones shows the liver cannot burn fat either. A muscle biopsy with very low carnitine identifies the cause: carnitine deficiency.\n\nWithout carnitine, long-chain fatty acids cannot be carried across the inner mitochondrial membrane as acyl-carnitine, so β-oxidation stops. In the liver, β-oxidation supplies the acetyl CoA from which ketone bodies are made. HMG CoA synthase and lyase convert acetyl CoA to acetoacetate, the first ketone body, which can then be reduced to β-hydroxybutyrate. So the production most directly impaired is acetoacetate.\n\nLack of fat oxidation also starves gluconeogenesis of energy, causing the hypoglycemia, and leaves heart and muscle short of their main fuel, causing cardiomyopathy and weakness.\n\nTakeaway: Carnitine deficiency blocks β-oxidation, so ketone (acetoacetate) production fails.",
 "w": [
-"Fatty acid synthesis is cytosolic and doesn't need carnitine.",
-"Lactate comes from pyruvate and is made normally.",
+"Palmitate synthesis in the cytosol does not need carnitine.",
+"Lactate production from glycolysis is not impaired; it may rise as cells rely on glucose.",
 "",
-"Glutathione is made from glutamate, cysteine and glycine.",
-"Arachidonic acid comes from the diet and membrane phospholipids."
+"Glutathione synthesis depends on amino acids, not fatty acid oxidation.",
+"Arachidonic acid is made from dietary linoleate, independent of carnitine."
+],
+"xp": {
+"ask": "The stem describes a child with exertional weakness, a failing heart, fasting hypoglycemia without ketones and very low muscle carnitine, and asks which substance's production is most directly impaired. It is testing what fatty acid oxidation produces.",
+"core": "Muscle and heart rely heavily on burning fat, especially during exercise and fasting. Long fatty acids need carnitine to get into the mitochondria to be burned.\n\nThis child has very little carnitine, so fat cannot be burned. Her muscles tire quickly and her heart weakens.\n\nIn the liver, burning fat produces acetyl CoA, which is turned into ketone bodies, starting with acetoacetate. No fat burning means no acetoacetate, which is why there are no ketones in her urine.",
+"pick": [
+"Palmitate is tempting because it is a fatty acid. But making fat happens in the cytosol and does not need carnitine.",
+"Lactate is tempting because energy problems often involve lactate. Lactate comes from glucose breakdown, which is not blocked.",
+"",
+"Glutathione is tempting as an important molecule in energy-stressed cells. It is made from amino acids, not from fat oxidation.",
+"Arachidonic acid is tempting as a fatty acid product. It comes from dietary linoleate and does not depend on carnitine."
+]
+},
+"fig": [
+"figs/lib/ketone-bodies.svg",
+"figs/lib/carnitine-shuttle.svg"
 ]
 },
 {
@@ -4267,13 +4815,28 @@ window.NBME_QUIZZES = [
 "Acyl-CoA dehydrogenase"
 ],
 "a": 4,
-"e": "• A long fast → hypoglycemia with no ketones → the liver can't oxidize fatty acids. A glycogen disorder would still make ketones.\n• A β-oxidation defect that shows up in childhood after a long fast, with hepatomegaly and seizures, is classically medium-chain acyl-CoA dehydrogenase (MCAD) deficiency, the first β-oxidation step for medium chains.\n• Treatment: avoid fasting and give glucose promptly during illness.",
+"e": "About 24 hours without food is when the body shifts from glycogen to fat. Glucose of 24 mg/dL with undetectable acetoacetate means the liver cannot oxidize fatty acids, since that is the source of ketones.\n\nThat observation also rules out the glycogen disorders. In glycogen storage diseases (glucose-6-phosphatase, phosphorylase deficiency), the liver cannot release glucose from glycogen, but fat oxidation works, so ketones are made. In Pompe disease (acid α-glucosidase), the problem is lysosomal glycogen in muscle and heart, without fasting hypoglycemia.\n\nA defect in β-oxidation fits instead. The enzyme in the choices that performs β-oxidation is acyl CoA dehydrogenase, the first step of each turn. A childhood presentation after a long fast, with an enlarged fatty liver, raised transaminases and a seizure from hypoglycemia, is classic medium-chain acyl CoA dehydrogenase (MCAD) deficiency.\n\nTakeaway: Fasting hypoglycemia without ketones means a β-oxidation defect, classically MCAD deficiency.",
 "w": [
-"Glycogen storage disorders still make ketones during a fast.",
-"Glycogen phosphorylase defects leave ketogenesis intact.",
-"ACC makes fatty acids and is switched off during fasting.",
-"Pompe disease is a lysosomal glycogen disease with cardiomyopathy, not fasting hypoglycemia.",
+"Glucose-6-phosphatase deficiency (von Gierke) causes hypoglycemia with lactic acidosis, but ketones are still made.",
+"Glycogen phosphorylase deficiency (Hers) causes mild hypoglycemia with ketosis.",
+"Acetyl CoA carboxylase makes malonyl CoA for fat synthesis; its loss would not block fat oxidation.",
+"Acid α-glucosidase deficiency (Pompe) affects muscle and heart, not fasting glucose.",
 ""
+],
+"xp": {
+"ask": "The stem describes a 7-year-old with severe hypoglycemia, no ketones, an enlarged liver and a seizure after a day without food, and asks which enzyme is deficient. It is testing how to separate fat oxidation defects from glycogen disorders.",
+"core": "After about a day without food, glycogen runs out and the liver switches to burning fat. Burning fat makes ketones and powers glucose production.\n\nThis boy has very low sugar and no ketones, so fat burning failed. That rules out the glycogen diseases: in those, the liver cannot release glucose from glycogen, but it can still burn fat, so ketones appear.\n\nThe enzyme that starts each turn of fat burning is acyl CoA dehydrogenase. Its medium-chain form, MCAD, is the classic culprit in a child who gets sick after a long fast.",
+"pick": [
+"Glucose-6-phosphatase is tempting because it causes severe fasting hypoglycemia and a big liver. But fat burning works, so ketones would be present.",
+"Glycogen phosphorylase is tempting as another liver glycogen enzyme. Its deficiency also leaves ketones intact.",
+"Acetyl CoA carboxylase is tempting as a fat-related enzyme. But it makes fat; losing it would not stop fat burning.",
+"Acid α-glucosidase is tempting as a glycogen enzyme. It causes Pompe disease, which affects muscle and heart, not fasting sugar.",
+""
+]
+},
+"fig": [
+"figs/lib/ketone-bodies.svg",
+"figs/lib/carnitine-shuttle.svg"
 ]
 },
 {
@@ -4287,13 +4850,28 @@ window.NBME_QUIZZES = [
 "Acetoacetate"
 ],
 "a": 0,
-"e": "• Fed state → insulin and high citrate activate acetyl-CoA carboxylase → malonyl-CoA, the committed step of fatty acid synthesis.\n• Malonyl-CoA inhibits carnitine acyltransferase I (CPT I), the gate into the mitochondria.\n• So newly made fatty acids aren't burned right away.",
+"e": "In the fed state (high carbohydrate and protein), insulin is high and the liver has plenty of citrate. Insulin dephosphorylates and activates acetyl CoA carboxylase (ACC), and citrate polymerizes and activates it. ACC makes malonyl CoA, the committed building block of fatty acid synthesis.\n\nMalonyl CoA has a second job. It inhibits carnitine palmitoyltransferase I (CPT I), the enzyme on the outer mitochondrial membrane that attaches long-chain fatty acids to carnitine so they can enter the mitochondria. With CPT I blocked, fatty acids cannot reach the matrix, so β-oxidation stops.\n\nThis prevents a futile cycle: the liver does not burn the fatty acids it has just made. In fasting, glucagon and AMPK switch ACC off, malonyl CoA falls and β-oxidation resumes.\n\nTakeaway: Malonyl CoA, made by ACC in the fed state, inhibits CPT I and blocks β-oxidation.",
 "w": [
 "",
-"Citrate activates ACC but doesn't block fatty acid entry itself.",
-"Carnitine carries fatty acids in; more would help β-oxidation.",
-"NADPH drives synthesis; it doesn't inhibit β-oxidation.",
-"Ketones rise in fasting, not on a high-carbohydrate diet."
+"Citrate activates ACC but does not directly block β-oxidation.",
+"Carnitine is needed for fatty acid entry; more carnitine would not block oxidation.",
+"NADPH is used in fatty acid synthesis but does not inhibit CPT I.",
+"Acetoacetate is a ketone body produced by fat oxidation, not an inhibitor of it."
+],
+"xp": {
+"ask": "The stem describes rats on a high-carbohydrate, high-protein diet whose livers are making fat and barely burning it, and asks which molecule blocks β-oxidation. It is testing reciprocal control of fat synthesis and oxidation.",
+"core": "When food is plentiful, insulin tells the liver to build fat. The first committed step makes malonyl CoA.\n\nMalonyl CoA also works as a stop sign for fat burning. It blocks CPT I, the gate fatty acids must pass to get into the mitochondria. With the gate shut, fat cannot be burned.\n\nThat is sensible: the liver should not burn the fat it is busy making. When fasting starts, malonyl CoA falls, the gate opens and fat burning resumes.",
+"pick": [
+"",
+"Citrate is tempting because it is high in the fed state and activates fat synthesis. But it acts through ACC; it does not directly block fat burning.",
+"Carnitine is tempting because it controls fat entry into mitochondria. But carnitine is needed for entry; it does not block it.",
+"NADPH is tempting because it is needed to make fat. It does not block fat burning.",
+"Acetoacetate is tempting as a fat metabolism molecule. It is a product of fat burning, not a brake on it."
+]
+},
+"fig": [
+"figs/lib/carnitine-shuttle.svg",
+"figs/lib/fa-synthesis.svg"
 ]
 },
 {

@@ -1,6 +1,160 @@
 // Medical Library: every figure and topic write-up JJ QBank generates (admin-only view for now)
 window.MEDLIB = [
 {
+"id": "fatty-acid-oxidation",
+"subj": "Biochemistry",
+"sec": "Lipid metabolism",
+"topic": "Fatty acid oxidation and its disorders",
+"tags": [
+"β-oxidation",
+"carnitine",
+"OCTN2",
+"CPT I",
+"CPT II",
+"malonyl CoA",
+"MCAD deficiency",
+"hypoketotic hypoglycemia",
+"ackee",
+"hypoglycin",
+"valproate",
+"dicarboxylic acids",
+"acylcarnitines",
+"peroxisome",
+"VLCFA",
+"adrenoleukodystrophy",
+"Zellweger",
+"Refsum",
+"phytanic acid",
+"α-oxidation",
+"propionyl CoA",
+"methylmalonic acid",
+"vitamin B12"
+],
+"body": "Long-chain fatty acids are activated to acyl CoA in the cytosol, then cross into mitochondria by the carnitine shuttle: CPT I (outer membrane, inhibited by malonyl CoA, and by sulfonylureas per the lecture) makes acyl-carnitine, the translocase moves it across the inner membrane, and CPT II regenerates acyl CoA. Carnitine enters cells through OCTN2, which also reabsorbs it in the kidney. Medium-chain fatty acids enter without carnitine.\n\nEach turn of β-oxidation: acyl CoA dehydrogenase (FADH₂; VLCAD, LCAD, MCAD, SCAD), hydratase, dehydrogenase (NADH), thiolase (acetyl CoA). In the liver, acetyl CoA feeds ketogenesis and powers gluconeogenesis, and it supplies N-acetylglutamate to activate the urea cycle.\n\nDefects cause fasting hypoketotic hypoglycemia. MCAD deficiency (most common): low glucose, low ketones, high ammonia, dicarboxylic aciduria from ω-oxidation, and high medium-chain (C8) acylcarnitines on newborn screening; hypoglycin from unripe ackee mimics it. Primary carnitine deficiency (OCTN2): low plasma carnitine, urinary wasting, cardiomyopathy. Secondary carnitine deficiency: valproate, organic acidemias, dialysis. Liver CPT I deficiency: hypoglycemia and hepatomegaly without muscle or heart disease. CPT II deficiency (adult): exercise-induced rhabdomyolysis after fasting; avoid fasting, high carbohydrate, MCFA as fat.\n\nPeroxisomes shorten VLCFA (their acyl CoA oxidase passes electrons straight to O₂, making H₂O₂ and no ATP) and perform α-oxidation of phytanic acid. X-linked adrenoleukodystrophy: ABCD1/ALDP, high VLCFA only. Adult Refsum: phytanoyl CoA hydroxylase, high phytanic acid only. Zellweger spectrum (PEX): no peroxisomes, so VLCFA and phytanic acid rise and plasmalogens fall.\n\nOdd-chain fatty acids end as propionyl CoA → (biotin) methylmalonyl CoA → (B12) succinyl CoA. Valine, isoleucine, methionine and threonine feed the same path. B12 deficiency raises methylmalonic acid and homocysteine; methylmalonic acidemia causes acidosis, ketosis and hyperammonemia.",
+"figs": [
+{
+"src": "figs/lib/carnitine-shuttle.svg",
+"cap": "The carnitine shuttle drawn across the mitochondrial membranes, with the four steps of β-oxidation."
+},
+{
+"src": "figs/lib/propionate-pathway.svg",
+"cap": "Odd-chain fatty acids and VOMIT amino acids enter the TCA cycle as succinyl CoA via biotin and B12 dependent steps."
+}
+],
+"qs": [
+"ncb11",
+"ncb12",
+"ncb13",
+"ncb14",
+"ncb15",
+"ncb16",
+"ncb17",
+"ncb18",
+"ncb19",
+"ncb110",
+"ncb111",
+"ncb112",
+"ncb113",
+"ncb114",
+"ncb115",
+"ncb137",
+"ncb138",
+"ncb139",
+"ncb140"
+]
+},
+{
+"id": "fatty-acid-synthesis",
+"subj": "Biochemistry",
+"sec": "Lipid metabolism",
+"topic": "Fatty acid and triacylglycerol synthesis, lipolysis",
+"tags": [
+"citrate shuttle",
+"ATP-citrate lyase",
+"acetyl CoA carboxylase",
+"biotin",
+"malonyl CoA",
+"AMPK",
+"metformin",
+"SREBP-1c",
+"ChREBP",
+"fatty acid synthase",
+"thioesterase",
+"enoyl reductase",
+"NADPH",
+"malic enzyme",
+"HMP shunt",
+"essential fatty acids",
+"linoleate",
+"desaturase",
+"cytochrome b5",
+"glycerol 3-phosphate",
+"hormone-sensitive lipase",
+"glycerol kinase"
+],
+"body": "In the fed liver, mitochondrial acetyl CoA leaves as citrate; ATP-citrate lyase releases it in the cytosol. The oxaloacetate returns via malate, and malic enzyme makes NADPH.\n\nAcetyl CoA carboxylase (biotin) makes malonyl CoA, the committed step. It is activated by insulin (dephosphorylation), citrate (polymerization), and induced by SREBP-1c (insulin) and ChREBP (glucose). It is inactivated by phosphorylation from AMPK (high AMP, metformin) and PKA (glucagon, epinephrine), and inhibited by long-chain acyl CoA. Malonyl CoA blocks CPT I so the liver does not burn what it makes.\n\nFatty acid synthase runs 7 cycles for palmitate: condense (releases CO₂), reduce (NADPH), dehydrate, reduce (enoyl reductase, NADPH). Crotonyl ACP builds up if enoyl reductase is blocked. Thioesterase releases palmitate at C16. Total: 14 NADPH, about 8 from malic enzyme and 6 from the HMP shunt.\n\nHuman desaturases cannot work beyond C9, so linoleate and α-linolenate are essential; deficiency causes scaly dermatitis. ER desaturation passes NADH electrons via cytochrome b5 to O₂, making no ATP.\n\nTAG is built on glycerol 3-phosphate. Liver has glycerol kinase; adipose lacks it and makes the backbone from glucose via DHAP. In fasting, PKA phosphorylates and activates hormone-sensitive lipase (DAG → MAG; ATGL acts first); insulin dephosphorylates and inhibits it. Released glycerol goes to the liver for gluconeogenesis.",
+"figs": [
+{
+"src": "figs/lib/fa-synthesis.svg",
+"cap": "The citrate shuttle carrying acetyl CoA to the cytosol, the NADPH sources, and how acetyl CoA carboxylase is switched on and off."
+}
+],
+"qs": [
+"ncb116",
+"ncb117",
+"ncb118",
+"ncb119",
+"ncb120",
+"ncb121",
+"ncb122",
+"ncb123",
+"ncb124",
+"ncb125",
+"ncb126",
+"ncb127",
+"ncb128",
+"ncb129",
+"ncb130",
+"ncb141"
+]
+},
+{
+"id": "ketone-bodies",
+"subj": "Biochemistry",
+"sec": "Lipid metabolism",
+"topic": "Ketone body synthesis, use and clinical states",
+"tags": [
+"ketogenesis",
+"HMG CoA synthase",
+"HMG CoA lyase",
+"acetoacetate",
+"β-hydroxybutyrate",
+"acetone",
+"thiophorase",
+"DKA",
+"nitroprusside",
+"alcoholic ketoacidosis",
+"NADH/NAD⁺",
+"starvation",
+"brain fuel"
+],
+"body": "Ketone bodies are made in liver mitochondria from acetyl CoA: thiolase forms acetoacetyl CoA, mitochondrial HMG CoA synthase (rate-limiting; induced in fasting) forms HMG CoA, and HMG CoA lyase releases acetoacetate. Acetoacetate is reduced to β-hydroxybutyrate (NADH) or decarboxylates to acetone. Cytosolic HMG CoA reductase belongs to cholesterol synthesis.\n\nExtrahepatic tissues activate acetoacetate with succinyl CoA:acetoacetate CoA transferase (thiophorase) and split it to two acetyl CoA. The liver lacks thiophorase and exports all its ketones; red cells lack mitochondria. During starvation the brain shifts to ketones: about 25% of its energy by day 3, 50% by a week, two-thirds by 2–3 weeks, sparing muscle protein.\n\nDKA: high NADH favors β-hydroxybutyrate, which nitroprusside dipsticks miss. Alcohol: high NADH/NAD⁺ shifts oxaloacetate to malate and pyruvate to lactate, blocking gluconeogenesis, so hypoglycemia occurs with ketosis. Fatty acid oxidation defects (MCAD, carnitine) cause hypoglycemia without ketones; glycogen disorders and organic acidemias keep or raise ketones.",
+"figs": [
+{
+"src": "figs/lib/ketone-bodies.svg",
+"cap": "Ketone bodies made in the liver and burned in other tissues, with the shift in brain fuel during starvation."
+}
+],
+"qs": [
+"ncb131",
+"ncb132",
+"ncb133",
+"ncb134",
+"ncb135",
+"ncb136"
+]
+},
+{
 "id": "ec-coupling-cardiac",
 "subj": "Physiology",
 "sec": "Cardiac muscle & contraction",
