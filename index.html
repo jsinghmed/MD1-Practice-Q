@@ -1869,6 +1869,10 @@ function getChap0(key){
     if (L) { const A = Math.max(1, +a || 1), B = Math.max(A, Math.min(L.ids.length, +b || L.ids.length));
       return Object.assign({}, L, {key, head:false, ids:L.ids.slice(A-1, B), off:A-1, name:(L.head ? L.sec : L.name)+" · Q"+A+"–"+B, rng:k}); }
   }
+  if (key.startsWith("qx|")) {   // a QBank-page practice set: answers count toward the QBank like any lecture
+    const co = key.split("|")[1], ids = (S.snap[key]||[]).filter(id=>byId[id]), nm = (S.snapName||{})[key] || "Practice set";
+    return {key, kind:"review", name:nm, sec:(COURSE_BY_ID[co]||{}).name||"", course:co, title:nm, ids};
+  }
   if (key==="search") {
     const ids = (S.snap.search||[]).filter(id=>byId[id]);
     return {key, kind:"search", name:"Search", title:"Search · “"+(S.searchQ||"")+"”", ids};
@@ -4267,6 +4271,12 @@ function qxStart(){
   if (unf && X.mode==="tutor" && n===ids.length && lecs.length===1 && !T.some(t=>t.lecs.some(L=>!X.sel[L.c.key] && L.kids.some(k=>X.sel[k.key])))) { goKey(lecs[0].c.key); return; }
   let pick = ids.slice();
   if (n < pick.length) { for (let i = pick.length-1; i>0; i--) { const j = Math.floor(Math.random()*(i+1)); [pick[i],pick[j]] = [pick[j],pick[i]]; } pick = pick.slice(0, n); }
+  if (X.mode==="tutor") {   // tutor sets use your normal QBank answers, so done questions show as done and new answers count everywhere
+    const key = "qx|"+S.course, secN = T.filter(t=>t.lecs.some(L=>X.sel[L.c.key] || L.kids.some(k=>X.sel[k.key]))).map(t=>t.sec.name.replace(new RegExp("^"+course().name+" "), ""));
+    const filt = [X.st!=="all" && (QX_ST.find(x=>x[0]===X.st)||[])[1], X.src!=="all" && (QX_SRC.find(x=>x[0]===X.src)||[])[1], X.lv!=="all" && X.lv].filter(Boolean);
+    S.snapName = S.snapName || {}; S.snapName[key] = course().name + (secN.length ? " · " + secN.join(", ") : "") + (filt.length ? " · " + filt.join(", ") : "") + " · " + pick.length + " Qs";
+    S.snap[key] = pick; const at = Math.max(0, pick.findIndex(id=>!answered(byId[id],S))); save(); openChapter(key, at); return;
+  }
   startTest(pick, {mode:X.mode, per:90, scr:false, ui:S.ui||"usmle"});
 }
 document.addEventListener("click", e=>{
@@ -4467,6 +4477,7 @@ function renderBuilder(){
 function saveBuilder(){ S.builder = B; save(); }
 function startTest(ids, opts){
   if (!ids.length) { toast("No questions match those settings"); return; }
+  if (!(S.testSeq < 10000)) S.testSeq = S.tests.length;
   S.testSeq += 1;
   const courses = COURSES.map(c=>c.id).filter(id=>ids.some(x=>byId[x] && byId[x].course===id));
   const home = courses.includes(S.course) ? S.course : courses[0];
@@ -6475,7 +6486,7 @@ window.JJ_STATS = function(st){
 // ---- Updates: version.json says which version is live. When it's newer than this page, a card offers a refresh
 // (skips the logo intro). After a refresh to a new version, "What's new" lists every change since the last one seen.
 const JJ_VERSION = "2026-12-02b";
-const JJ_BUILD = "20261203160111";      // changes on every push, quiet ones included
+const JJ_BUILD = "20261203160716";      // changes on every push, quiet ones included
 const UPD_ICON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>';
 let updLater = "";
 async function updFetch(){ const r = await fetch("version.json?t=" + Date.now(), {cache:"no-store"}); if (!r.ok) throw new Error(r.status); return r.json(); }
