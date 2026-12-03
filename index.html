@@ -2574,11 +2574,31 @@ function renderGuides(){
   showPage(h + `</div>` + nbModalHTML());
 }
 // ---- Medical Library (admin only for now): every figure JJ QBank generates, grouped by subject → topic
+// USMLE figures in the Medical Library: topics live encrypted in usl.bin; each picture is read from the USMLE banks and stamped with the JJ QBank copyright when shown.
+let USL = [], USL_STATE = 0; const USL_CACHE = {};
+function usmleImgWait(bank){ return USMLE_IMGS[bank] ? Promise.resolve(USMLE_IMGS[bank]) : new Promise(res=>{ (USMLE_IMGR[bank] = USMLE_IMGR[bank] || []).push(res); }); }
+async function uslLoad(){
+  if (USL_STATE || !USMLE_DKEY) return; USL_STATE = 1;
+  try { const r = await fetch("usl.bin", {cache:"no-cache"}); if (!r.ok) throw new Error("usl.bin "+r.status);
+    USL = (await usmleDecode(await r.arrayBuffer(), USMLE_DKEY)).entries || []; USL_STATE = 2; if (view==="medlib") renderMedLib();
+  } catch(e) { USL_STATE = 0; console.warn("Medical Library (USMLE):", e && e.message || e); }
+}
+function uslMark(src){ return new Promise(res=>{ const im = new Image(); im.onload = ()=>{
+  const w = im.naturalWidth, h = im.naturalHeight, bar = Math.max(30, Math.round(w*0.045)), c = document.createElement("canvas"); c.width = w; c.height = h+bar;
+  const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0,0,w,h+bar); x.drawImage(im,0,0);
+  x.strokeStyle = "#e4e8ee"; x.lineWidth = 1; x.beginPath(); x.moveTo(w*0.02,h+0.5); x.lineTo(w*0.98,h+0.5); x.stroke();
+  x.fillStyle = "#8a94a3"; x.textAlign = "right"; x.font = Math.round(bar*0.42)+"px Helvetica, Arial, sans-serif"; x.fillText("\u00A9 2026 JJ QBank \u00B7 jjqbank.com", w*0.98, h+bar*0.68);
+  res(c.toDataURL("image/jpeg", 0.92)); }; im.onerror = ()=>res(src); im.src = src; }); }
+function uslStamp(){ document.querySelectorAll("img[data-usl]:not([data-done])").forEach(async im=>{
+  const [b,n] = im.dataset.usl.split(":").map(Number), k = b+":"+n; let url = USL_CACHE[k];
+  if (!url) { const imgs = await usmleImgWait(b); if (!imgs[n]) return; url = USL_CACHE[k] = await uslMark(imgs[n]); }
+  im.src = url; im.dataset.done = "1"; }); }
 function mlAdmin(){ try { return isAdminUser(firebase.auth().currentUser); } catch(e) { return false; } }
 const ML = {subj:"", id:"", q:""};
 function renderMedLib(){
   if (!mlAdmin()) { showPage(`<div class="page dash"><div class="emptybox"><p>The Medical Library isn't available yet.</p></div></div>`); return; }
-  const L = window.MEDLIB || [], subs = [...new Set(L.map(t=>t.subj))].sort();
+  if (usmleOK && !USL_STATE) uslLoad();
+  const L = (window.MEDLIB || []).concat(USL), subs = [...new Set(L.map(t=>t.subj))].sort();
   if (!ML.subj || !subs.includes(ML.subj)) ML.subj = subs[0] || "";
   const q = ML.q.trim().toLowerCase();
   const list = L.filter(t=> q ? (t.topic+" "+t.subj+" "+(t.tags||[]).join(" ")+" "+t.body).toLowerCase().includes(q) : t.subj===ML.subj).sort((a,b)=>a.topic.localeCompare(b.topic));
@@ -2594,12 +2614,12 @@ function renderMedLib(){
   h += `<div class="mlgrid"><div class="mllist">${list.length ? Object.keys(groups).sort().map(g=>`<details class="mlgrp"${(g===openG||q)?" open":""}><summary>${esc(g)} <span>${groups[g].length}</span></summary>${groups[g].map(item).join("")}</details>`).join("") : `<p class="muted" style="padding:12px">No topics match.</p>`}</div>`;
   if (cur) {
     h += `<article class="mldoc"><div class="mlkick">${esc(cur.subj)}${cur.sec?" › "+esc(cur.sec):""}</div><h3>${esc(cur.topic)}</h3>` + String(cur.body||"").split(/\n{2,}/).map(p=>`<p>${esc(p.trim())}</p>`).join("");
-    if ((cur.figs||[]).length) h += `<div class="mlfigs">` + cur.figs.map(f=>`<figure><img class="zoom" src="./${esc(f.src)}" alt="${esc(f.cap||"")}" loading="lazy"><figcaption>${esc(f.cap||"")}</figcaption></figure>`).join("") + `</div>`;
+    if ((cur.figs||[]).length) h += `<div class="mlfigs">` + cur.figs.map(f=>f.src ? `<figure><img class="zoom" src="./${esc(f.src)}" alt="${esc(f.cap||"")}" loading="lazy"><figcaption>${esc(f.cap||"")}</figcaption></figure>` : `<figure><img class="zoom" data-usl="${f.b}:${f.n}" src="${USMLE_PH}" alt="${esc(f.cap||"")}" style="min-height:140px;background:#eef1f5"><figcaption>${esc(f.cap||"")}</figcaption></figure>`).join("") + `</div>`;
     const qs = (cur.qs||[]).filter(id=>byId[id]);
     if (qs.length) h += `<div class="mlqs"><h4>Questions that use this</h4>${qs.map(id=>`<button class="dpill" data-mlq="${esc(id)}">${esc(byId[id].sec||"")} · Q${byId[id].num||""}</button>`).join("")}</div>`;
     h += `</article>`;
   } else h += `<article class="mldoc"><p class="muted">Nothing here yet.</p></article>`;
-  showPage(h + `</div></div>`);
+  showPage(h + `</div></div>`); setTimeout(uslStamp, 0);
 }
 document.addEventListener("click", e=>{
   if (view!=="medlib") return; const g = s=>e.target.closest && e.target.closest(s); let b;
@@ -2786,7 +2806,7 @@ async function usmleDataKey(personal){
   throw new Error("this key isn't on the list");
 }
 let usmleOK = false, usmleBusy = false, usmleErr = "";
-let USMLE_PRE = null, USMLE_PRE_I = null;
+let USMLE_PRE = null, USMLE_PRE_I = null, USMLE_DKEY = null, USMLE_IMGS = {}, USMLE_IMGR = {};
 try { if (localStorage.getItem("jj_ukey")) { usmleBusy = true; setTimeout(()=>{ if (usmleBusy && !usmleOK) { usmleBusy = false; try { renderAll(); } catch(e) {} } }, 45000);
   USMLE_PRE = ["usb-1.bin","usb-2.bin","usb-3.bin","usb-4.bin","usb-5.bin","usb-6.bin","usb-7.bin","usb-8.bin"].map(f=>fetch(f,{cache:"no-cache"}).then(r=>r.ok ? r.arrayBuffer() : null).catch(()=>null));
   USMLE_PRE_I = []; Promise.all(USMLE_PRE).then(()=>{ ["usi-1.bin","usi-2.bin","usi-3.bin","usi-4.bin","usi-5.bin","usi-6.bin","usi-7.bin","usi-8.bin"].forEach((f,i)=>{ USMLE_PRE_I[i] = fetch(f,{cache:"no-cache"}).then(r=>r.ok ? r.arrayBuffer() : null).catch(()=>null); }); }); } } catch(e) {}
@@ -2809,7 +2829,7 @@ async function usmleImgs(key, bank, secs){   // pictures load in the background;
     let buf = null; if (USMLE_PRE_I && USMLE_PRE_I[bank]) { buf = await USMLE_PRE_I[bank]; USMLE_PRE_I[bank] = null; }
     for (let i=0; i<3 && !buf; i++) { try { const r = await fetch(USMLE_IMG_FILES[bank], {cache:"no-cache"}); if (r.ok) buf = await r.arrayBuffer(); } catch(e) {} if (!buf) await new Promise(r=>setTimeout(r, 600*(i+1))); }
     if (!buf) return;
-    const imgs = (await usmleDecode(buf, key)).images || [], re = new RegExp(USMLE_PH.replace(/[+/=]/g, "\\$&") + "#b"+bank+":(\\d+)", "g"), fx = s => typeof s === "string" ? s.replace(re, (m,i)=>imgs[+i] || m) : s;
+    const imgs = (await usmleDecode(buf, key)).images || []; USMLE_IMGS[bank] = imgs; (USMLE_IMGR[bank]||[]).forEach(f=>f(imgs)); const re = new RegExp(USMLE_PH.replace(/[+/=]/g, "\\$&") + "#b"+bank+":(\\d+)", "g"), fx = s => typeof s === "string" ? s.replace(re, (m,i)=>imgs[+i] || m) : s;
     secs.forEach(sec=>sec.qs.forEach(q=>{ if (q.s) q.s = fx(q.s); if (q.eimg) q.eimg = q.eimg.map(fx); if (q.chtml) q.c = q.c.map(fx); }));
     const pre = USMLE_PH + "#b" + bank + ":";
     document.querySelectorAll('img[src^="'+pre+'"]').forEach(im=>{ const n = +im.getAttribute("src").slice(pre.length); if (imgs[n]) im.src = imgs[n]; });
@@ -2828,7 +2848,7 @@ async function usmleGet(f, key){
   throw err;
 }
 async function usmleLoadEnc(k){
-  const key = await usmleDataKey(k);
+  const key = await usmleDataKey(k); USMLE_DKEY = key;
   // all banks' questions download and decrypt together; each retries on its own, and a failure in one never blocks the others
   const res = await Promise.allSettled(USMLE_FILES.map(f=>usmleGet(f, key)));
   let ok = 0;
