@@ -2621,9 +2621,10 @@ async function usmleDataKey(personal){
   throw new Error("this key isn't on the list");
 }
 let usmleOK = false, usmleBusy = false, usmleErr = "";
-let USMLE_PRE = null;
+let USMLE_PRE = null, USMLE_PRE_I = null;
 try { if (localStorage.getItem("jj_ukey")) { usmleBusy = true; setTimeout(()=>{ if (usmleBusy && !usmleOK) { usmleBusy = false; try { renderAll(); } catch(e) {} } }, 45000);
-  USMLE_PRE = ["usb-1.bin","usb-2.bin","usb-3.bin","usb-4.bin","usb-5.bin","usb-6.bin","usb-7.bin"].map(f=>fetch(f,{cache:"no-cache"}).then(r=>r.ok ? r.arrayBuffer() : null).catch(()=>null)); } } catch(e) {}
+  USMLE_PRE = ["usb-1.bin","usb-2.bin","usb-3.bin","usb-4.bin","usb-5.bin","usb-6.bin","usb-7.bin"].map(f=>fetch(f,{cache:"no-cache"}).then(r=>r.ok ? r.arrayBuffer() : null).catch(()=>null));
+  USMLE_PRE_I = []; Promise.all(USMLE_PRE).then(()=>{ ["usi-1.bin","usi-2.bin","usi-3.bin","usi-4.bin","usi-5.bin","usi-6.bin","usi-7.bin"].forEach((f,i)=>{ USMLE_PRE_I[i] = fetch(f,{cache:"no-cache"}).then(r=>r.ok ? r.arrayBuffer() : null).catch(()=>null); }); }); } } catch(e) {}
 const ukIDB = () => new Promise((res,rej)=>{ try { const r = indexedDB.open("jjqbank-keys",1); r.onupgradeneeded = ()=>r.result.createObjectStore("k"); r.onsuccess = ()=>res(r.result); r.onerror = ()=>rej(r.error); } catch(e) { rej(e); } });
 async function ukGet(){ let v = ""; try { v = localStorage.getItem("jj_ukey") || ""; } catch(e) {}
   if (!v) { try { const db = await ukIDB(); v = await new Promise(r=>{ const q = db.transaction("k").objectStore("k").get("jj_ukey"); q.onsuccess = ()=>r(q.result||""); q.onerror = ()=>r(""); });
@@ -2632,6 +2633,23 @@ async function ukGet(){ let v = ""; try { v = localStorage.getItem("jj_ukey") ||
 async function ukSet(v){ try { localStorage.setItem("jj_ukey", v); } catch(e) {}
   try { const db = await ukIDB(); db.transaction("k","readwrite").objectStore("k").put(v,"jj_ukey"); } catch(e) {}
   try { if (navigator.storage && navigator.storage.persist) await navigator.storage.persist(); } catch(e) {} }
+const USMLE_IMG_FILES = USMLE_FILES.map(f=>f.replace("usb-","usi-"));
+const USMLE_PH = "data:image/gif;base64,R0lGODlhAQABAAAAACw=";   // 1px stand-in; "#b<bank>:<n>" says which picture belongs here until it arrives
+async function usmleDecode(buf, key){
+  const plain = await crypto.subtle.decrypt({name:"AES-GCM", iv:new Uint8Array(buf.slice(0,12))}, key, buf.slice(12));
+  return JSON.parse(await new Response(new Blob([plain]).stream().pipeThrough(new DecompressionStream("gzip"))).text());
+}
+async function usmleImgs(key, bank, secs){   // pictures load in the background; questions are usable before they arrive
+  try {
+    let buf = null; if (USMLE_PRE_I && USMLE_PRE_I[bank]) { buf = await USMLE_PRE_I[bank]; USMLE_PRE_I[bank] = null; }
+    for (let i=0; i<3 && !buf; i++) { try { const r = await fetch(USMLE_IMG_FILES[bank], {cache:"no-cache"}); if (r.ok) buf = await r.arrayBuffer(); } catch(e) {} if (!buf) await new Promise(r=>setTimeout(r, 600*(i+1))); }
+    if (!buf) return;
+    const imgs = (await usmleDecode(buf, key)).images || [], re = new RegExp(USMLE_PH.replace(/[+/=]/g, "\\$&") + "#b"+bank+":(\\d+)", "g"), fx = s => typeof s === "string" ? s.replace(re, (m,i)=>imgs[+i] || m) : s;
+    secs.forEach(sec=>sec.qs.forEach(q=>{ if (q.s) q.s = fx(q.s); if (q.eimg) q.eimg = q.eimg.map(fx); if (q.chtml) q.c = q.c.map(fx); }));
+    const pre = USMLE_PH + "#b" + bank + ":";
+    document.querySelectorAll('img[src^="'+pre+'"]').forEach(im=>{ const n = +im.getAttribute("src").slice(pre.length); if (imgs[n]) im.src = imgs[n]; });
+  } catch(e) { console.warn("USMLE images:", e && e.message || e); }
+}
 async function usmleGet(f, key){
   let err;
   for (let i=0; i<4; i++) {
@@ -2639,28 +2657,31 @@ async function usmleGet(f, key){
       let buf = null;
       if (i === 0 && USMLE_PRE) { const pj = USMLE_PRE[USMLE_FILES.indexOf(f)]; if (pj) { buf = await pj; USMLE_PRE[USMLE_FILES.indexOf(f)] = null; } }
       if (!buf) { const r = await fetch(f, {cache:"no-cache"}); if (!r.ok) throw new Error(f+" "+r.status); buf = await r.arrayBuffer(); }
-      const plain = await crypto.subtle.decrypt({name:"AES-GCM", iv:new Uint8Array(buf.slice(0,12))}, key, buf.slice(12));
-      return JSON.parse(await new Response(new Blob([plain]).stream().pipeThrough(new DecompressionStream("gzip"))).text());
+      return await usmleDecode(buf, key);
     } catch(e) { err = e; await new Promise(r=>setTimeout(r, 400*(i+1))); }
   }
   throw err;
 }
 async function usmleLoadEnc(k){
   const key = await usmleDataKey(k);
-  // all five banks download and decrypt together; each retries on its own, and a failure in one never blocks the others
+  // all banks' questions download and decrypt together; each retries on its own, and a failure in one never blocks the others
   const res = await Promise.allSettled(USMLE_FILES.map(f=>usmleGet(f, key)));
   let ok = 0;
   res.forEach((r,i)=>{
     if (r.status !== "fulfilled") { console.warn("USMLE bank file failed:", USMLE_FILES[i], r.reason && r.reason.message || r.reason); return; }
     ok++;
-    const D = r.value, imgs = D.images || [], fix = t => typeof t === "string" ? t.replace(/@img:(\d+)/g, (m,i)=>imgs[+i] || "") : t;
+    const D = r.value, old = D.images || null;   // an older bank file carries its pictures inline
+    const fix = t => typeof t === "string" ? t.replace(/@img:(\d+)/g, (m,n)=> old ? (old[+n] || "") : USMLE_PH+"#b"+i+":"+n) : t;
+    const added = [];
     (D.sections||[]).forEach(sec=>{
       if (SEC_BY_PFX[sec.prefix] || !COURSE_BY_ID[sec.course]) return;
       sec.qs.forEach(q=>{ if (q.s) q.s = fix(q.s); if (q.eimg) q.eimg = q.eimg.map(fix); if (q.chtml) q.c = q.c.map(fix); });
+      added.push(sec);
       // Organized by body system (broad subject), then topic under it; every question keeps its document ID (q.qid).
       const extra = (sec.groups||[]).flatMap(([sy,ts])=>[{main:true, name:sy, key:sy, f:q=>q.sys===sy}].concat(ts.map(t=>({name:t, key:sy+" · "+t, f:q=>q.sys===sy && q.t===t}))));
       addSection({course:sec.course, name:sec.name, all:sec.all, prefix:sec.prefix, topics:sec.topics||[], qs:sec.qs, adminOnly:true, hideTopics:!!sec.groups, extra});
     });
+    if (!old && added.length) usmleImgs(key, i, added);
   });
   if (ok) usmleOK = true;
   if (ok < USMLE_FILES.length) throw new Error(ok+" of "+USMLE_FILES.length+" banks loaded");
