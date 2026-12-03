@@ -578,5 +578,140 @@ window.MEDLIB = [
 "ncp177",
 "ncp184"
 ]
+},
+{
+"id": "starling-edema",
+"subj": "Physiology",
+"sec": "Microcirculation & edema",
+"topic": "Starling forces, edema and lymph",
+"tags": [
+"Starling forces",
+"net filtration pressure",
+"capillary hydrostatic pressure",
+"plasma oncotic pressure",
+"albumin",
+"filtration coefficient",
+"Kf",
+"edema",
+"lymphedema",
+"chylothorax",
+"kwashiorkor",
+"heart failure",
+"amlodipine"
+],
+"body": "Four forces decide whether fluid leaves or enters a capillary. Capillary hydrostatic pressure (Pc) and interstitial oncotic pressure (πif) push fluid out; plasma oncotic pressure (πp, mainly albumin) and interstitial hydrostatic pressure (Pif) push it back in. Net filtration pressure = (Pc + πif) − (πp + Pif). A negative Pif acts as suction and increases filtration; when tissue fluid builds up, Pif turns positive and pushes back, a safety factor against edema. Flow = Kf × NFP, where Kf (permeability × surface area) is highest in the fenestrated glomerulus and lowest in brain and retina, sealed by tight junctions.\n\nPc is highest at the arteriolar end and falls along the capillary, so fluid is filtered early and partly reabsorbed late. About 20 L/day is filtered, 16–18 L reabsorbed, and the remaining 2–4 L, with the protein that leaked, returns as lymph.\n\nEdema has four causes. Raised Pc: heart failure (left → pulmonary edema, right → ankle edema, raised JVP, hepatomegaly), venous obstruction, and arteriolar dilators such as amlodipine that pass more arterial pressure to the capillaries. Low πp: nephrotic syndrome, cirrhosis, kwashiorkor. Raised permeability: burns, sepsis, inflammation (protein-rich exudate). Lymphatic obstruction: node dissection, filariasis (protein-rich, firm, eventually non-pitting). Fat-rich lymph from the gut (chyle) runs in the thoracic duct; injury causes a milky chylothorax that worsens after fatty meals.",
+"figs": [
+{
+"src": "figs/lib/starling-capillary.svg",
+"cap": "Starling forces along a capillary: filtration at the arteriolar end, reabsorption at the venular end, with the net filtration pressure formula worked at each end."
+},
+{
+"src": "figs/lib/edema-mechanisms.svg",
+"cap": "The four mechanisms of edema with clinical examples and the character of the fluid each produces."
+}
+],
+"qs": [
+"ncp186",
+"ncp187",
+"ncp188",
+"ncp189",
+"ncp190",
+"ncp191",
+"ncp192",
+"ncp193"
+]
+},
+{
+"id": "special-circulations",
+"subj": "Physiology",
+"sec": "Special circulations",
+"topic": "Coronary, cerebral, pulmonary, renal and fetal circulations",
+"tags": [
+"coronary blood flow",
+"diastole",
+"tachycardia",
+"adenosine",
+"cerebral blood flow",
+"PaCO2",
+"hyperventilation",
+"Cushing reflex",
+"hypoxic pulmonary vasoconstriction",
+"fetal circulation",
+"foramen ovale",
+"ductus arteriosus",
+"PDA",
+"indomethacin",
+"prostaglandin E1",
+"efferent arteriole",
+"angiotensin II",
+"renal artery stenosis"
+],
+"body": "Each organ adjusts its own flow to its job. Coronary: the contracting left ventricle squeezes its own vessels, so LV perfusion happens mainly in diastole. Tachycardia shortens diastole and cuts perfusion time just as demand rises; metabolic vasodilators (adenosine, NO, CO₂) match flow to work.\n\nCerebral: flow is autoregulated over a wide pressure range and is controlled chiefly by PaCO₂. Hyperventilation lowers PaCO₂, constricts cerebral arterioles and causes lightheadedness. Rising intracranial pressure produces the Cushing reflex: brainstem ischemia drives sympathetic hypertension, and carotid and aortic baroreceptors then slow the heart; irregular breathing completes the triad.\n\nPulmonary: the only bed where hypoxia causes vasoconstriction, diverting blood to ventilated alveoli. Global hypoxia (altitude, COPD) raises pulmonary pressure and can lead to cor pulmonale. Gravity sends more blood to dependent lung, so \"good lung down\" improves oxygenation.\n\nRenal: GFR depends on glomerular capillary pressure. Angiotensin II constricts the efferent arteriole and props up GFR when perfusion is low, which is why ACE inhibitors and ARBs drop GFR in bilateral renal artery stenosis. Prostaglandins dilate the afferent arteriole; NSAIDs remove that support.\n\nFetal: oxygenated umbilical vein blood bypasses the liver (ductus venosus), enters the IVC, crosses the foramen ovale to the left heart and goes to the brain. SVC blood goes to the right ventricle and through the ductus arteriosus to the lower body. Prostaglandin E keeps the ductus open; indomethacin closes a PDA and PGE₁ keeps it open in duct-dependent lesions.",
+"figs": [
+{
+"src": "figs/crs/sc-coronary.jpg",
+"cap": "Coronary blood flow through the cardiac cycle: left ventricular flow falls in systole and peaks in diastole."
+},
+{
+"src": "figs/crs/sc-fetal.jpg",
+"cap": "Fetal circulation with its three shunts: ductus venosus, foramen ovale and ductus arteriosus."
+}
+],
+"qs": [
+"ncp194",
+"ncp195",
+"ncp196",
+"ncp197",
+"ncp198",
+"ncp199",
+"ncp1100",
+"ncp1101"
+]
+},
+{
+"id": "heart-sounds-murmurs",
+"subj": "Physiology",
+"sec": "Heart sounds & murmurs",
+"topic": "Heart sounds, splitting and valve murmurs",
+"tags": [
+"S1",
+"S2",
+"physiologic splitting",
+"paradoxical splitting",
+"S3",
+"S4",
+"aortic stenosis",
+"aortic regurgitation",
+"mitral stenosis",
+"mitral regurgitation",
+"opening snap",
+"papillary muscle rupture",
+"rheumatic fever",
+"atrial fibrillation",
+"eccentric hypertrophy",
+"concentric hypertrophy",
+"pulse pressure"
+],
+"body": "S1 is mitral and tricuspid closure at the start of systole; S2 is aortic (A2) and pulmonic (P2) closure at its end. Inspiration draws more blood into the right heart and lowers pulmonary impedance, delaying P2, so S2 splits normally on inspiration. Wide fixed splitting suggests an ASD; paradoxical splitting (split on expiration) suggests LBBB or aortic stenosis.\n\nS3 follows S2 in early diastole, from rapid ventricular filling: normal in children, athletes and pregnancy, but in older adults a sign of a dilated, volume-overloaded ventricle. S4 comes just before S1, when the atrium contracts into a stiff ventricle: concentric LVH from hypertension, aortic stenosis or HCM. S4 needs atrial contraction, so it vanishes in AF.\n\nSystolic murmurs: aortic stenosis is crescendo-decrescendo at the right upper sternal border radiating to the carotids, with an LV–aortic systolic gradient, narrow pulse pressure, syncope and angina. Mitral regurgitation is holosystolic and blowing at the apex radiating to the axilla; acute MR days after an MI points to papillary muscle rupture with sudden pulmonary edema.\n\nDiastolic murmurs: aortic regurgitation is an early decrescendo at the left sternal border with a wide pulse pressure and bounding pulse signs (de Musset, Quincke). Mitral stenosis, usually rheumatic, gives an opening snap then a low mid-diastolic rumble at the apex; the dilated left atrium predisposes to AF.\n\nLoad patterns: regurgitant lesions cause volume overload and eccentric hypertrophy; stenotic outflow lesions and hypertension cause pressure overload and concentric hypertrophy.",
+"figs": [
+{
+"src": "figs/lib/murmur-timing.svg",
+"cap": "Murmur timing against S1 and S2 for the main valve lesions, with location and radiation of each."
+},
+{
+"src": "figs/lib/wiggers-diagram.svg",
+"cap": "Wiggers diagram linking heart sounds to pressure and volume changes in the cardiac cycle."
+}
+],
+"qs": [
+"ncp1102",
+"ncp1103",
+"ncp1104",
+"ncp1105",
+"ncp1106",
+"ncp1107",
+"ncp1108",
+"ncp1109"
+]
 }
 ];

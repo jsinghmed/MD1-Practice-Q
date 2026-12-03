@@ -8482,18 +8482,31 @@ window.NBME_QUIZZES = [
 "Increased capillary wall permeability"
 ],
 "a": 1,
-"e": "Precapillary arteriolar dilation transmits more arterial pressure into the capillaries, raising Pc and filtration beyond what lymph can clear. Albumin and permeability are normal.\n\nTakeaway: Arteriolar dilators cause edema by raising capillary hydrostatic pressure.",
+"e": "Swollen ankles after starting amlodipine is a well-known side effect, and the stem rules out the other causes: albumin is normal and there is no protein in the urine, so plasma oncotic pressure is fine, and nothing suggests leaky capillaries or blocked lymphatics.\n\nAmlodipine is a dihydropyridine Ca²⁺ channel blocker that relaxes arteriolar smooth muscle. The precapillary arterioles normally act as a pressure-reducing valve: most of the arterial pressure is lost across them, so the capillaries see a much lower pressure. When those arterioles dilate, more of the arterial pressure is passed on to the capillaries downstream, and capillary hydrostatic pressure (Pc) rises. The veins do not dilate as much, so the extra pressure is not relieved on the outflow side.\n\nHigher Pc pushes more fluid out along the whole capillary, and the effect is greatest in the legs, where gravity adds to the pressure. Once filtration outruns what the lymphatics can carry away, fluid collects as pitting edema.\n\nTakeaway: Arteriolar dilators raise capillary hydrostatic pressure and cause dependent edema.",
 "w": [
-"Her albumin is normal.",
+"Plasma oncotic pressure depends on albumin, which is normal here.",
 "",
-"Lymphatics are intact.",
-"Less interstitial protein would oppose edema.",
-"Nothing damages the endothelium."
+"Nothing in the stem suggests lymphatic blockage, and lymphedema is usually protein-rich and non-pitting.",
+"A lower interstitial oncotic pressure would actually reduce filtration, so it could not cause edema.",
+"Increased permeability comes from inflammation, burns or sepsis, not from a Ca²⁺ channel blocker."
 ],
 "fig": [
+"figs/lib/edema-mechanisms.svg",
+"figs/lib/starling-capillary.svg",
 "figs/crs/mc-starling"
 ],
-"viz": false
+"viz": false,
+"xp": {
+"ask": "The stem describes leg swelling that started with amlodipine, with normal albumin and no proteinuria, and asks which Starling force changed. It is testing how drug-induced arteriolar dilation alters capillary pressure.",
+"core": "Fluid moves out of a capillary when the pressure pushing it out beats the forces pulling it back in. The main pushing force is the blood pressure inside the capillary. The main pulling force is albumin in the plasma.\n\nThe small arterioles just before the capillaries normally take most of the pressure out of the blood, so capillaries see a gentle pressure. Amlodipine relaxes those arterioles. With the valve opened up, more of the arterial pressure reaches the capillaries, so they push more fluid out.\n\nIn the legs, gravity adds to that pressure, so that is where the fluid collects first. Albumin and the capillary walls are normal, so the cause is purely the higher pressure inside the capillaries.",
+"pick": [
+"Low plasma oncotic pressure is tempting because it is the classic cause of generalized edema. But that needs low albumin, and the stem says albumin is normal.",
+"",
+"Lymphatic obstruction is tempting because lymphatics drain extra fluid. But nothing in the stem blocks them, and the swelling started with a new drug that dilates arterioles.",
+"Lower interstitial oncotic pressure is tempting because it is one of the four Starling forces. But less protein outside the capillary would draw less fluid out, reducing edema rather than causing it.",
+"Higher permeability is tempting because edema often comes from leaky vessels. That happens with inflammation, burns or sepsis. A calcium channel blocker changes vessel diameter, not wall permeability."
+]
+}
 },
 {
 "t": "Lecture 11 · Microcirculation, Lymphatics & Edema",
@@ -8506,18 +8519,30 @@ window.NBME_QUIZZES = [
 "10 mmHg favoring filtration"
 ],
 "a": 0,
-"e": "NFP = (Pc + πif) − (πp + Pif) = (28 + 6) − (26 + 4) = 34 − 30 = +4 mmHg. Before the drug it was 34 − 24 = +10 mmHg; a positive interstitial pressure opposes filtration.\n\nTakeaway: Rising interstitial pressure is a safety factor against edema.",
+"e": "Net filtration pressure is the balance of four forces: NFP = (Pc + πif) − (πp + Pif). Capillary hydrostatic pressure (Pc) and interstitial oncotic pressure (πif) push fluid out; plasma oncotic pressure (πp) and interstitial hydrostatic pressure (Pif) push it back in. A positive result means filtration.\n\nBefore the drug: (28 + 6) − (26 + (−2)) = 34 − 24 = +10 mmHg. A negative Pif counts as a suction pulling fluid out, which is why it increases filtration.\n\nAfter the drug, Pif is +4 mmHg: (28 + 6) − (26 + 4) = 34 − 30 = +4 mmHg, still favoring filtration but less so.\n\nThat is one of the body's safety factors against edema. When fluid starts to collect in the tissues, interstitial pressure rises from slightly negative to positive, pushing back against further filtration.\n\nTakeaway: NFP = (Pc + πif) − (πp + Pif); a rise in Pif from −2 to +4 lowers NFP from +10 to +4.",
 "w": [
 "",
-"16 mmHg treats Pif as an outward force.",
-"Outward forces still exceed inward ones.",
-"Zero ignores the interstitial oncotic pressure.",
-"10 mmHg is the value before the change."
+"16 mmHg treats the new Pif of +4 as if it pushes fluid out, adding it instead of subtracting.",
+"The result is +4, which favors filtration, not absorption; the sign was reversed.",
+"0 mmHg would need the inward and outward forces to be equal; here outward exceeds inward by 4.",
+"10 mmHg is the value before the drug, when Pif was −2 mmHg."
 ],
 "fig": [
+"figs/lib/starling-capillary.svg",
 "figs/crs/mc-starling"
 ],
-"viz": false
+"viz": false,
+"xp": {
+"ask": "The stem gives the four Starling forces, changes one of them, and asks for the new net filtration pressure. It is a calculation question where the trap is the sign of interstitial pressure.",
+"core": "Think of two teams pulling on the fluid. Pushing out: the blood pressure in the capillary (Pc) and the protein outside it in the tissue (πif). Pulling in: the albumin in the plasma (πp) and the pressure in the tissue (Pif).\n\nInterstitial pressure is the tricky one. When it is negative, it acts like a slight suction on the outside of the capillary and helps pull fluid out. When it turns positive, it pushes back against filtration.\n\nSo with Pif at +4: out = 28 + 6 = 34, in = 26 + 4 = 30, net = +4 mmHg outward. Before, with Pif at −2, the inward side was only 24, so the net was +10. The drug cut filtration by raising tissue pressure.",
+"pick": [
+"",
+"16 mmHg comes from putting interstitial pressure on the wrong side, as if a positive tissue pressure pushed fluid out of the capillary. A positive pressure outside the capillary pushes fluid back in.",
+"This gets the size right but the direction wrong. The outward forces total 34 and the inward forces 30, so the net is 4 mmHg outward, favoring filtration.",
+"Zero is tempting if you think the drug has balanced everything out. Calculate both sides: 34 out versus 30 in leaves a net 4 outward.",
+"10 mmHg is the starting value. It is easy to land on if you plug in the old Pif of −2. The question asks for the new value with Pif at +4."
+]
+}
 },
 {
 "t": "Lecture 11 · Microcirculation, Lymphatics & Edema",
@@ -8530,18 +8555,31 @@ window.NBME_QUIZZES = [
 "Low plasma oncotic pressure, more filtration"
 ],
 "a": 4,
-"e": "Protein malnutrition lowers albumin synthesis, so πp falls. With less inward pull, filtration exceeds reabsorption plus lymph flow, causing edema and ascites.\n\nTakeaway: Protein malnutrition → ↓ albumin → ↓ πp → edema.",
+"e": "Kwashiorkor is protein malnutrition: the child gets some calories but very little protein. Without enough amino acids, the liver cannot make enough albumin, and albumin is what gives plasma its oncotic pressure (πp), the force that pulls fluid back into capillaries.\n\nWith plasma oncotic pressure low, the inward pull along the capillary is weaker. Filtration out of the capillary increases and reabsorption at the venous end decreases, so more fluid is left in the interstitium than the lymphatics can return. Fluid collects in dependent areas as pitting edema and in the abdomen as ascites, giving the classic swollen belly. A fatty liver from failure to export lipids adds to the distension.\n\nThis is a different picture from marasmus, total calorie starvation, in which albumin is relatively preserved and the child is wasted without edema.\n\nTakeaway: Kwashiorkor: low protein → low albumin → low plasma oncotic pressure → more filtration → edema and ascites.",
 "w": [
-"Lower Pc would reduce edema.",
-"πp is low, not high.",
-"Pc is not the primary change.",
-"Capillary walls are not leaky.",
+"Capillary pressure is not low in kwashiorkor, and less filtration would not cause edema.",
+"Plasma oncotic pressure is low, not high, because albumin synthesis falls.",
+"Capillary hydrostatic pressure is not the primary change; the problem is low albumin.",
+"Permeability is not the main problem, and the edema fluid is low in protein, not protein-rich.",
 ""
 ],
 "fig": [
+"figs/lib/edema-mechanisms.svg",
+"figs/lib/starling-capillary.svg",
 "figs/crs/mc-starling"
 ],
-"viz": false
+"viz": false,
+"xp": {
+"ask": "The stem describes a child with kwashiorkor, a swollen abdomen and leg edema, and asks which Starling changes explain it. It is testing how protein malnutrition changes the forces across capillaries.",
+"core": "Albumin is the main protein in plasma, and it acts like a sponge that keeps water inside the blood vessels. The liver makes it from the protein we eat.\n\nIn kwashiorkor the diet lacks protein, so the liver cannot make enough albumin. With less albumin, the blood holds on to its water less well. Along each capillary, more fluid leaks out and less is drawn back in at the venous end.\n\nThe extra fluid collects in the tissues of the legs and in the abdomen. That is why children with kwashiorkor have swollen legs and a distended belly even though they are malnourished.",
+"pick": [
+"Low capillary pressure is tempting because a malnourished child might have low blood pressure. But low pressure inside capillaries would reduce filtration, which cannot explain edema.",
+"High plasma oncotic pressure is the direction mix-up. Oncotic pressure comes from albumin, and protein malnutrition lowers albumin.",
+"High capillary pressure is tempting because it is the most common cause of edema, as in heart failure. Nothing in kwashiorkor raises capillary pressure; the force that changes is the inward pull from albumin.",
+"High permeability is tempting because edema often involves leaky vessels. But the problem here is low albumin, and the fluid is a low-protein transudate.",
+""
+]
+}
 },
 {
 "t": "Lecture 11 · Microcirculation, Lymphatics & Edema",
@@ -8554,18 +8592,29 @@ window.NBME_QUIZZES = [
 "Red blood cells from a torn artery"
 ],
 "a": 1,
-"e": "The thoracic duct carries intestinal lymph containing chylomicrons absorbed by lacteals. Its injury leaks this milky chyle into the pleura (chylothorax), worse after fatty meals.\n\nTakeaway: Lacteals → thoracic duct carry dietary fat as chylomicrons.",
+"e": "Fat absorbed from the intestine does not go straight into the blood. Inside intestinal cells it is packaged into large lipoprotein particles called chylomicrons, which are too big to enter blood capillaries. Instead they enter lacteals, the lymphatic capillaries in each villus. Intestinal lymph, milky with chylomicrons, is called chyle, and it travels up through the cisterna chyli and the thoracic duct, which empties into the venous system at the junction of the left subclavian and internal jugular veins.\n\nThe thoracic duct runs through the posterior mediastinum right beside the esophagus, so esophageal surgery can injure it. Chyle then leaks into the pleural space, producing a chylothorax: a milky effusion that gets worse after fatty meals, when more chylomicrons are flowing. Testing the fluid shows high triglycerides and chylomicrons.\n\nTakeaway: Thoracic duct injury → chylothorax: milky fluid full of chylomicrons, worse after fatty meals.",
 "w": [
-"Infection gives pus, not post-meal milky fluid.",
+"Pus from infection is cloudy but not milky with fat, and its timing does not depend on meals.",
 "",
-"Bile is green-yellow and not in the chest here.",
-"Inflammatory exudate is not milky.",
-"Blood would be red."
+"Bile is green-yellow and would not come from the thoracic duct.",
+"Albumin-rich inflammatory fluid is not milky and does not worsen after meals.",
+"Blood in the pleural space (hemothorax) is red, not milky."
 ],
 "fig": [
 "figs/crs/mc-lymph"
 ],
-"viz": false
+"viz": false,
+"xp": {
+"ask": "The stem describes a milky pleural effusion that worsens after meals, following injury to the thoracic duct during esophageal surgery. The question asks what the fluid contains. It is testing how dietary fat travels through the lymphatic system.",
+"core": "Most nutrients absorbed from the gut go straight into blood capillaries and on to the liver. Fat is the exception. Intestinal cells pack absorbed fat into big particles called chylomicrons, too large for blood capillaries, so they enter the lymphatic vessels in the villi, the lacteals.\n\nThat fat-rich lymph, called chyle, looks milky. It flows up through the abdomen and chest in the thoracic duct and finally drains into the large veins in the neck.\n\nThe thoracic duct runs right next to the esophagus, so surgery there can tear it. Chyle then leaks into the chest, and because more fat is flowing after a fatty meal, the milky effusion gets worse after eating.",
+"pick": [
+"Pus is tempting because a cloudy effusion after surgery suggests infection. But pus is not milky with fat and does not change with meals.",
+"",
+"Bile is tempting because the stem mentions a duct injury. But the thoracic duct carries lymph, not bile, and bile is yellow-green.",
+"Albumin from inflamed capillaries is tempting because effusions are often inflammatory. That fluid is protein-rich but clear or straw-colored, not milky, and it does not worsen after eating.",
+"Blood is tempting because surgery can tear vessels. A hemothorax is red, not milky."
+]
+}
 },
 {
 "t": "Lecture 11 · Microcirculation, Lymphatics & Edema",
@@ -8578,18 +8627,30 @@ window.NBME_QUIZZES = [
 "Low plasma oncotic pressure from albumin loss"
 ],
 "a": 1,
-"e": "Paroxysmal nocturnal dyspnea and crackles without systemic congestion indicate left heart failure. Raised LVEDP backs up into the LA and pulmonary capillaries, pushing fluid into the lungs.\n\nTakeaway: LHF → ↑ pulmonary capillary hydrostatic pressure → pulmonary edema.",
+"e": "Waking at night gasping for breath and needing to sit up (paroxysmal nocturnal dyspnea and orthopnea), with crackles at the lung bases, means fluid in the lungs. Normal neck veins and no ankle swelling mean the systemic veins are not congested. That combination points to the left side of the heart.\n\nWhen the left ventricle fails, its end-diastolic pressure rises. That pressure backs up through the open mitral valve into the left atrium and then into the pulmonary veins and pulmonary capillaries. Pulmonary capillary hydrostatic pressure rises, and once it exceeds the forces keeping fluid in the vessels, fluid is pushed into the lung interstitium and alveoli: pulmonary edema.\n\nLying flat makes it worse, because blood that pooled in the legs during the day returns to the chest, raising pulmonary capillary pressure further. Sitting up lets it pool in the legs again. Right-sided failure, by contrast, raises systemic venous pressure and causes ankle edema, a raised JVP and hepatomegaly.\n\nTakeaway: Left heart failure raises pulmonary capillary hydrostatic pressure, causing pulmonary edema.",
 "w": [
-"A normal JVP and no edema argue against systemic congestion.",
+"Raised systemic venous pressure is right-sided failure, which causes ankle edema and a raised JVP; she has neither.",
 "",
-"Lymphatic obstruction is not the cause.",
-"Permeability edema (ARDS) is not suggested.",
-"Nothing suggests low albumin."
+"Pulmonary lymphatic obstruction is rare and would not explain nocturnal dyspnea relieved by sitting up.",
+"Increased permeability, as in ARDS, is not suggested; her picture is a pressure problem from the left heart.",
+"Low albumin would cause generalized edema, including the ankles, not isolated pulmonary congestion."
 ],
 "fig": [
+"figs/lib/edema-mechanisms.svg",
 "figs/crs/mc-lhf"
 ],
-"viz": false
+"viz": false,
+"xp": {
+"ask": "The stem describes breathlessness at night relieved by sitting up, with lung crackles but no ankle swelling or raised neck veins, and asks which pressure change is responsible. It is testing how left heart failure causes pulmonary edema.",
+"core": "When the left ventricle cannot pump forward well, blood backs up behind it. Behind the left ventricle are the left atrium, the pulmonary veins and the lung capillaries. Pressure rises all the way back, and when lung capillary pressure gets high enough, fluid is pushed out into the lungs.\n\nLying down makes it worse: blood that had settled in the legs returns to the chest, adding to the load. Sitting up lets some of it pool again, so breathing eases. That is why these patients sleep on several pillows or wake up gasping.\n\nThe other side of the heart behaves the same way. When the right ventricle fails, blood backs up into the body's veins, causing ankle swelling and raised neck veins, which this patient does not have.",
+"pick": [
+"Raised systemic venous pressure is the right-heart story. It is tempting because both sides can fail together, but this patient has normal neck veins and no ankle edema, so her right side is coping.",
+"",
+"Lymphatic obstruction is tempting because lymph drains the lungs. But it is rare and would not cause breathlessness that comes on lying down and eases on sitting up.",
+"Leaky capillaries are tempting because pulmonary edema also occurs in ARDS. But nothing here suggests sepsis or lung injury, and the positional breathlessness points to a pressure problem from the heart.",
+"Low albumin is tempting because it causes edema. But it lowers oncotic pressure everywhere, so the ankles would swell too."
+]
+}
 },
 {
 "t": "Lecture 11 · Microcirculation, Lymphatics & Edema",
@@ -8602,18 +8663,30 @@ window.NBME_QUIZZES = [
 "Raised pulmonary pressure leaks into the legs"
 ],
 "a": 3,
-"e": "RV failure backs blood into the RA and venae cavae, raising systemic venous and capillary hydrostatic pressure. Fluid collects in dependent regions, the liver and the peritoneum.\n\nTakeaway: RHF → systemic venous congestion → dependent edema, hepatomegaly, ascites.",
+"e": "Cor pulmonale is right ventricular failure caused by lung disease. Chronic lung disease (and the hypoxic pulmonary vasoconstriction it triggers) raises pulmonary artery pressure, and the right ventricle eventually fails against it.\n\nWhen the right ventricle fails, blood backs up into the right atrium and the venae cavae, raising systemic venous pressure. That is visible as a raised JVP. Higher venous pressure is transmitted back to the capillaries, raising capillary hydrostatic pressure throughout the body. Fluid is pushed out where pressure is highest: in the legs because of gravity (pitting ankle edema), in the congested liver (tender hepatomegaly) and in the portal circulation and peritoneum (ascites).\n\nHis lungs are clear because the left side of the heart is working, so pulmonary capillary pressure is not raised.\n\nTakeaway: Right heart failure → raised systemic venous pressure → raised capillary pressure → dependent edema, hepatomegaly and ascites.",
 "w": [
-"Congestion, not liver failure, drives his edema.",
-"Permeability is not the mechanism.",
-"There is no lymphatic obstruction.",
+"The liver is congested, not failing to make albumin; his edema follows his raised venous pressure.",
+"Nothing suggests leaky capillaries; this is a low-protein transudate from raised pressure.",
+"Lymph node blockage would cause local, protein-rich swelling, not bilateral ankle edema with a raised JVP.",
 "",
-"Pulmonary pressure does not cause leg edema directly."
+"Fluid does not travel from the lungs to the legs; high pulmonary pressure acts by causing right heart failure."
 ],
 "fig": [
+"figs/lib/edema-mechanisms.svg",
 "figs/crs/mc-rhf"
 ],
-"viz": false
+"viz": false,
+"xp": {
+"ask": "The stem describes cor pulmonale with a raised JVP, liver enlargement, ascites and ankle edema but clear lungs, and asks how the ankle edema develops. It is testing how right heart failure leads to systemic congestion.",
+"core": "The right ventricle pumps blood into the lungs. In lung disease the pulmonary arteries tighten and stiffen, so the right ventricle has to push much harder, and eventually it fails.\n\nWhen it fails, blood backs up behind it: into the right atrium, the big veins and then every vein in the body. You can see it in the neck as a raised jugular venous pressure. That higher venous pressure is passed back into the capillaries, which then push fluid out into the tissues.\n\nGravity makes the legs swell first. The liver, which drains straight into the vena cava, becomes swollen and tender, and fluid collects in the abdomen. The lungs stay clear because the left side of the heart is fine.",
+"pick": [
+"Low albumin is tempting because the liver is involved and ascites is present. But his liver is congested with backed-up blood, not failing to make protein. The swelling follows the raised venous pressure.",
+"Leaky capillaries are tempting because edema is the common feature. But there is no inflammation or burn here, and his fluid is from pressure, not from permeability.",
+"Blocked lymph nodes are tempting because lymphatics clear fluid from the legs. But that causes firm, often one-sided swelling, not two swollen ankles with a raised JVP and a big liver.",
+"",
+"This choice imagines fluid moving from the lungs to the legs. High lung pressure matters only because it makes the right ventricle fail. The leg fluid comes from raised systemic venous pressure."
+]
+}
 },
 {
 "t": "Lecture 11 · Microcirculation, Lymphatics & Edema",
@@ -8626,18 +8699,30 @@ window.NBME_QUIZZES = [
 "A higher protein content"
 ],
 "a": 4,
-"e": "Lymph normally returns leaked protein. When it is blocked, protein accumulates in the interstitium, so lymphedema fluid is protein-rich and often non-pitting and firm. Heart failure fluid is a low-protein transudate.\n\nTakeaway: Lymphedema traps protein; HF edema is a low-protein transudate.",
+"e": "Capillaries normally leak a small amount of protein into the interstitium every day, along with filtered fluid. The lymphatics are the only route by which that protein returns to the blood.\n\nAfter an axillary lymph node dissection, lymph from the arm cannot drain normally. Fluid collects, but so does the protein that lymph should have carried away. The interstitial protein concentration rises, which raises interstitial oncotic pressure and draws still more fluid out of the capillaries. Over time the protein-rich fluid triggers fibrosis and fat deposition, so lymphedema becomes firm and often non-pitting.\n\nHeart failure edema is different: high capillary pressure pushes out fluid that is mostly water and salt, with little protein, a low-protein transudate. Its lymphatics are working, carrying protein away.\n\nTakeaway: Lymphedema fluid is protein-rich because lymph is the only route for returning leaked protein.",
 "w": [
-"Red cells are not a feature.",
-"Edema is mostly water in both.",
-"Lymphedema fluid is protein-rich.",
-"Sodium content is not the distinguishing feature.",
+"Edema fluid of either type is not rich in red cells.",
+"Both kinds of edema are mostly water; lymphedema is not drier.",
+"A lower protein content describes the transudate of heart failure, not lymphedema.",
+"Sodium concentration is similar to plasma in both and does not separate them.",
 ""
 ],
 "fig": [
+"figs/lib/edema-mechanisms.svg",
 "figs/crs/mc-lymph"
 ],
-"viz": false
+"viz": false,
+"xp": {
+"ask": "The stem describes arm swelling after removal of axillary lymph nodes and asks how its fluid differs from heart failure edema. It is testing the role of lymphatics in returning protein.",
+"core": "Every day a little protein leaks out of the capillaries into the tissues. Veins cannot take it back, because protein does not cross back through capillary walls easily. Lymphatic vessels are the clean-up crew: they collect that protein along with extra fluid and return it to the blood.\n\nTake out the lymph nodes draining the arm and that clean-up stops. Fluid builds up, and so does protein. The protein outside the capillaries pulls even more water out, and over months the tissue becomes thick and firm.\n\nIn heart failure the clean-up crew still works. The swelling there comes from high capillary pressure pushing out water and salt, so the fluid has little protein.",
+"pick": [
+"A higher red cell count is tempting if you think of blocked drainage causing bleeding. Neither type of edema contains many red cells.",
+"Lower water content is tempting if you think lymphedema is more solid because it is firm. The firmness comes from fibrosis over time; the fluid itself is still mostly water.",
+"This is the direction mix-up. Low protein describes heart failure edema. Lymphedema traps protein.",
+"A lower sodium content is tempting if you link heart failure with salt retention. But edema fluid of both types has sodium close to plasma levels; protein is what differs.",
+""
+]
+}
 },
 {
 "t": "Lecture 11 · Microcirculation, Lymphatics & Edema",
@@ -8650,18 +8735,30 @@ window.NBME_QUIZZES = [
 "Retinal capillaries"
 ],
 "a": 2,
-"e": "Kf = permeability × surface area. Fenestrated glomerular capillaries with a huge surface have the highest Kf, so they filter about 180 L/day.\n\nTakeaway: Highest Kf = glomerulus; lowest = brain.",
+"e": "How much fluid a capillary bed filters depends on two things: the net filtration pressure and the filtration coefficient, Kf. Kf combines how permeable the capillary wall is to water and how much surface area there is. A bed with a high Kf filters a lot of fluid even at a modest pressure.\n\nGlomerular capillaries have the highest Kf in the body. Their endothelium is fenestrated, full of large pores, the filtration barrier is extremely permeable to water, and the two kidneys together have an enormous capillary surface area. They also have an unusually high capillary pressure, held up by the efferent arteriole. The result is about 180 L of filtrate a day, far more than any other capillary bed.\n\nCerebral and retinal capillaries are the opposite: tight junctions form the blood–brain and blood–retina barriers, giving a very low Kf. Skeletal muscle has continuous capillaries with moderate Kf, and pulmonary capillaries are kept relatively dry by low pressure.\n\nTakeaway: Kf = permeability × surface area; it is highest in the glomerulus and lowest in the brain.",
 "w": [
-"Pulmonary capillaries are kept relatively dry.",
-"Muscle capillaries are continuous with a moderate Kf.",
+"Pulmonary capillaries filter relatively little because pulmonary pressure is low and their Kf is moderate.",
+"Skeletal muscle has continuous capillaries with a moderate Kf, far below the glomerulus.",
 "",
-"Brain capillaries have tight junctions and the lowest Kf.",
-"Retinal capillaries are like brain capillaries."
+"Cerebral capillaries have tight junctions (blood–brain barrier) and the lowest Kf.",
+"Retinal capillaries also have tight junctions (blood–retina barrier) and a very low Kf."
 ],
 "fig": [
+"figs/lib/starling-capillary.svg",
 "figs/crs/mc-transport"
 ],
-"viz": false
+"viz": false,
+"xp": {
+"ask": "The question asks which capillary bed filters the most fluid because of its filtration coefficient. It is testing what Kf means and how capillary structure differs between organs.",
+"core": "The filtration coefficient, Kf, measures how easily water can get through a capillary bed. It depends on how leaky each capillary wall is and how much total wall there is.\n\nCapillaries come in different types. Continuous capillaries, as in muscle, have a solid wall with small gaps between cells. Brain and retinal capillaries are sealed by tight junctions, forming a barrier, so they barely leak. Fenestrated capillaries have actual holes through the cells.\n\nThe glomerulus has fenestrated capillaries, a very water-permeable filter and a huge surface area, so its Kf is far higher than anywhere else. That is how the kidneys filter about 180 litres of plasma a day.",
+"pick": [
+"Pulmonary capillaries are tempting because the lungs have a huge surface area. But the pulmonary circulation runs at low pressure and filtration is kept low to keep the alveoli dry. Their Kf is nowhere near the glomerulus.",
+"Skeletal muscle is tempting because muscle is a large tissue with many capillaries. But muscle capillaries are continuous, with only small gaps, so their Kf is moderate.",
+"",
+"Cerebral capillaries are the opposite extreme. Their tight junctions form the blood–brain barrier, giving the lowest Kf in the body.",
+"Retinal capillaries are tempting if you think of fine, delicate vessels as leaky. Like brain capillaries, they are sealed by tight junctions, so they filter very little."
+]
+}
 },
 {
 "t": "Lecture 12 · Special Circulation",
@@ -8674,18 +8771,30 @@ window.NBME_QUIZZES = [
 "Shortened diastole"
 ],
 "a": 4,
-"e": "LV coronary flow occurs mainly in diastole because systole compresses intramyocardial vessels. Faster heart rates shorten diastole much more than systole, reducing perfusion time.\n\nTakeaway: Tachycardia shortens diastole and limits coronary perfusion.",
+"e": "Blood flow to the left ventricular muscle has a peculiar timing. During systole, the contracting ventricle squeezes the coronary vessels that run through its wall, especially in the inner layers, and flow almost stops. Most left ventricular coronary flow therefore happens during diastole, when the muscle relaxes and the vessels open.\n\nWhen heart rate rises from 70 to 160/min, each cardiac cycle gets shorter, and nearly all of the lost time comes out of diastole. Systole shortens only a little. So the time available for perfusing the left ventricle shrinks just as the heart's oxygen demand rises with the faster rate. That mismatch is why tachycardia can provoke angina in someone with coronary disease, and why slowing the heart rate (with β-blockers or ivabradine) helps.\n\nAdenosine and other metabolites do dilate coronary arterioles during exercise, which helps, but they cannot create extra perfusion time.\n\nTakeaway: Tachycardia shortens diastole, the period when the left ventricle is perfused.",
 "w": [
-"Wall tension rises with exercise.",
-"Systole changes relatively little.",
-"Systolic pressure does not perfuse the compressed LV.",
-"Adenosine increases flow.",
+"Wall tension rises, not falls, during exercise and further compresses the coronary vessels.",
+"Systole shortens only slightly; and coronary flow to the LV happens mainly in diastole.",
+"A higher aortic pressure would tend to increase coronary perfusion pressure, not limit it.",
+"Adenosine dilates coronary arterioles and increases flow; it does not limit perfusion time.",
 ""
 ],
 "fig": [
+"figs/lib/wiggers-diagram.svg",
 "figs/crs/sc-coronary"
 ],
-"viz": false
+"viz": false,
+"xp": {
+"ask": "The stem raises heart rate from 70 to 160 during a treadmill test and asks what most limits the time for left ventricular coronary perfusion. It is testing the timing of coronary flow within the cardiac cycle.",
+"core": "The coronary arteries run along the outside of the heart and send branches into the muscle. When the left ventricle contracts, it squeezes those branches shut, so very little blood flows into its own muscle during systole. The left ventricle gets most of its blood supply during diastole, when it relaxes.\n\nA faster heart rate means shorter cycles, and almost all of the time saved comes from diastole. So at 160 beats per minute, the ventricle has much less relaxation time in which to be perfused, at the very moment it needs more oxygen.\n\nThat is why fast heart rates are dangerous in coronary artery disease, and why slowing the heart relieves angina.",
+"pick": [
+"Lower wall tension is tempting if you think the heart relaxes more during exercise. In fact wall tension rises with harder contraction, squeezing the vessels even more during systole.",
+"Shorter systole is tempting because the whole cycle is shorter. But systole shortens much less than diastole, and the left ventricle is perfused mainly in diastole.",
+"Higher aortic pressure is tempting because pressure rises during exercise. But a higher pressure pushes more blood into the coronaries, helping perfusion rather than limiting it.",
+"Adenosine is tempting because it is the main coronary vasodilator in exercise. It increases flow; it does not shorten the time available for flow.",
+""
+]
+}
 },
 {
 "t": "Lecture 12 · Special Circulation",
@@ -8698,18 +8807,29 @@ window.NBME_QUIZZES = [
 "High pH dilates cerebral arterioles"
 ],
 "a": 0,
-"e": "Hyperventilation lowers PaCO₂ and raises pH. Cerebral arterioles constrict, cerebral blood flow falls, and she feels lightheaded. Alkalosis also lowers ionized calcium, causing tingling.\n\nTakeaway: ↓ PaCO₂ → cerebral vasoconstriction → ↓ CBF.",
+"e": "During a panic attack she breathes too fast and too deeply, blowing off more CO₂ than her body makes. Her arterial PaCO₂ falls (and her blood becomes alkaline).\n\nCerebral blood flow is controlled mainly by PaCO₂. CO₂ crosses the blood–brain barrier freely and changes the pH around cerebral arterioles. High PaCO₂ makes the fluid more acidic and dilates them; low PaCO₂ makes it more alkaline and constricts them. So when she hyperventilates, her cerebral arterioles constrict and cerebral blood flow falls. That reduced brain perfusion is why she feels lightheaded and dizzy.\n\nThe tingling in her fingers comes from the alkalosis: a higher pH makes albumin bind more calcium, lowering ionized calcium and making nerves more excitable. The same CO₂ effect is used deliberately in brief hyperventilation to lower intracranial pressure.\n\nTakeaway: Hyperventilation lowers PaCO₂, which constricts cerebral arterioles and reduces brain blood flow.",
 "w": [
 "",
-"Her PaCO₂ is low.",
-"Her PaO₂ is normal or high.",
-"Nothing suggests hypoglycemia.",
-"Alkalosis constricts, not dilates."
+"Hyperventilation lowers PaCO₂; high PaCO₂ would come from hypoventilation.",
+"Hyperventilation does not lower PaO₂, and low PaO₂ dilates, not constricts, cerebral vessels.",
+"Panic attacks do not lower blood glucose; the symptoms come from low CO₂.",
+"The alkalosis is real, but its effect on cerebral arterioles is constriction, not dilation."
 ],
 "fig": [
 "figs/crs/sc-cbf"
 ],
-"viz": false
+"viz": false,
+"xp": {
+"ask": "The stem describes hyperventilation during a panic attack with lightheadedness and tingling, and asks why she feels lightheaded. It is testing how carbon dioxide controls blood flow to the brain.",
+"core": "The brain's blood vessels watch carbon dioxide closely. More CO₂ in the blood makes them widen and brings more blood; less CO₂ makes them narrow and brings less. This keeps the brain's chemistry stable.\n\nWhen she breathes fast and deep, she blows off CO₂ faster than she makes it. Her CO₂ level drops, her brain's arterioles tighten, and less blood reaches her brain. She feels lightheaded.\n\nThe tingling has a separate cause. Losing CO₂ makes the blood alkaline, and in alkaline blood more calcium sticks to proteins, leaving less free calcium. Low free calcium makes nerves twitchy, causing pins and needles around the mouth and fingers.",
+"pick": [
+"",
+"High CO₂ dilating vessels is a true fact, but it describes the opposite situation, too little breathing. She is breathing too much, so her CO₂ is low.",
+"Low oxygen is tempting because breathing problems are linked to oxygen. But hyperventilation keeps oxygen normal or high, and low oxygen would dilate brain vessels anyway.",
+"Low glucose is tempting because it also causes lightheadedness and tingling. But a panic attack does not lower blood sugar; the symptoms come from blowing off CO₂.",
+"This choice gets the alkalosis right but the vessel response wrong. Alkalosis from low CO₂ constricts brain arterioles."
+]
+}
 },
 {
 "t": "Lecture 12 · Special Circulation",
@@ -8722,18 +8842,29 @@ window.NBME_QUIZZES = [
 "Juxtaglomerular cells"
 ],
 "a": 3,
-"e": "Rising ICP lowers CPP and triggers a sympathetic surge that raises BP (Cushing reflex). The hypertension stimulates carotid and aortic baroreceptors, which increase vagal tone and slow the heart.\n\nTakeaway: Cushing bradycardia is baroreflex-mediated.",
+"e": "The combination of rising blood pressure, a falling pulse and irregular breathing in a patient with a brain bleed is the Cushing triad, a sign that intracranial pressure is high and the brainstem is in danger. The question asks which receptors cause the slow heart rate.\n\nAs intracranial pressure rises, cerebral perfusion pressure (mean arterial pressure minus intracranial pressure) falls and the brainstem becomes ischemic. The vasomotor center responds with a massive sympathetic discharge that raises arterial pressure, trying to force blood into the brain. That very high arterial pressure then stretches the carotid sinus and aortic arch baroreceptors, which signal the medulla to increase vagal output, and the heart slows. So the bradycardia is a baroreflex response to the hypertension. The irregular breathing comes from pressure on the brainstem's respiratory centers.\n\nTakeaway: In the Cushing reflex, the bradycardia is mediated by carotid and aortic baroreceptors responding to the hypertension.",
 "w": [
-"Atrial receptors regulate volume.",
-"Central chemoreceptors respond to CO₂ and pH.",
-"Peripheral chemoreceptors sense hypoxia.",
+"Atrial stretch receptors respond to volume, not to the sudden arterial hypertension of the Cushing reflex.",
+"Central chemoreceptors respond to CSF pH and drive breathing; they do not mediate the bradycardia.",
+"Peripheral chemoreceptors sense low PaO₂ and tend to raise heart rate and pressure.",
 "",
-"JG cells release renin."
+"Juxtaglomerular cells release renin and do not control heart rate."
 ],
 "fig": [
 "figs/crs/sc-cushing"
 ],
-"viz": false
+"viz": false,
+"xp": {
+"ask": "The stem describes the Cushing triad in a patient with a brain bleed and asks which receptors slow the heart. It is testing the sequence of events in the Cushing reflex.",
+"core": "When pressure inside the skull rises, the brain's blood supply is squeezed. The brainstem senses that it is short of blood and fires the sympathetic nervous system as hard as it can, sending blood pressure very high to force blood into the brain.\n\nThe body's normal pressure sensors, the baroreceptors in the carotid sinus and aortic arch, then detect that very high pressure. They do their usual job: tell the brainstem to slow the heart through the vagus nerve. So the slow pulse is a consequence of the high blood pressure.\n\nMeanwhile, pressure on the brainstem disrupts breathing. High blood pressure, slow pulse and irregular breathing together warn that the brain is about to herniate.",
+"pick": [
+"Atrial stretch receptors are tempting because they are another cardiovascular sensor feeding the vagus. But they sense blood volume in the atria, not the sudden arterial pressure surge that drives this reflex.",
+"Central chemoreceptors are tempting because the problem is in the brain and the medulla is involved. But they sense CSF acidity and control breathing, not heart rate.",
+"Peripheral chemoreceptors are tempting because they also affect heart rate. They respond to low oxygen, and they tend to speed the heart up, not slow it.",
+"",
+"Juxtaglomerular cells are tempting as a blood pressure sensor. They respond to kidney perfusion by releasing renin and have no direct effect on heart rate."
+]
+}
 },
 {
 "t": "Lecture 12 · Special Circulation",
@@ -8746,18 +8877,29 @@ window.NBME_QUIZZES = [
 "Coronary metabolic vasodilation"
 ],
 "a": 2,
-"e": "Hypoxic pulmonary vasoconstriction diverts blood away from poorly ventilated alveoli. With the diseased lung dependent, gravity sends more blood there, increasing shunt and lowering saturation.\n\nTakeaway: HPV matches perfusion to ventilation in the lung.",
+"e": "In the lung, low oxygen in an alveolus makes the arterioles supplying it constrict. This hypoxic pulmonary vasoconstriction is the lung's way of matching blood flow to ventilation: blood is steered away from poorly ventilated alveoli toward well-ventilated ones, so less blood passes through the lung without picking up oxygen.\n\nIn this patient, the right lower lobe is filled with pneumonia and barely ventilated. Hypoxic vasoconstriction there normally limits how much blood goes through it. But gravity pulls blood toward the lowest parts of the lung. When he lies with the diseased lung down, gravity sends more blood into exactly the region that cannot oxygenate it, partly overriding the vasoconstriction. More blood bypasses gas exchange (a larger shunt), so his saturation falls. Turning him with the healthy lung down puts gravity on the side of the good lung and improves oxygenation (\"good lung down\").\n\nTakeaway: Hypoxic pulmonary vasoconstriction diverts blood from poorly ventilated alveoli; positioning the bad lung down partly overcomes it.",
 "w": [
-"Autoregulation controls brain flow.",
-"Skin flow serves thermoregulation.",
+"Cerebral autoregulation keeps brain flow constant and has nothing to do with lung perfusion.",
+"Skin sympathetic constriction controls heat loss, not ventilation–perfusion matching.",
 "",
-"TGF controls GFR.",
-"Adenosine controls coronary flow."
+"Tubuloglomerular feedback regulates GFR in the kidney.",
+"Coronary metabolic vasodilation matches heart muscle flow to its oxygen use, not lung perfusion."
 ],
 "fig": [
 "figs/crs/sc-hpv"
 ],
-"viz": false
+"viz": false,
+"xp": {
+"ask": "The stem describes worsening oxygenation when a patient with lobar pneumonia lies with that lung down, and asks which normal lung mechanism gravity is overriding. It is testing hypoxic pulmonary vasoconstriction.",
+"core": "In most of the body, low oxygen makes blood vessels open up to bring more blood. The lung does the opposite. When an alveolus is not getting air, the small arteries feeding it tighten, sending blood elsewhere. That way, blood goes to the parts of the lung that can actually load oxygen.\n\nIn pneumonia, the infected lobe is filled with fluid and gets little air, so its vessels constrict and blood is redirected to healthy lung. This limits the drop in oxygen.\n\nGravity can undo some of that. Blood flows toward the lowest part of the lung, so lying with the sick side down pulls blood into the region that cannot oxygenate it. More blood passes through unventilated lung and oxygen saturation falls. Lying with the healthy lung down does the opposite.",
+"pick": [
+"Cerebral autoregulation is tempting as a famous local control mechanism. But it controls blood flow to the brain, not how the lungs match blood to air.",
+"Skin sympathetic constriction is tempting because it involves vessels responding to conditions. It controls heat loss and has nothing to do with oxygenation.",
+"",
+"Tubuloglomerular feedback is tempting as another local feedback loop. It controls filtration in the kidney.",
+"Coronary metabolic vasodilation is tempting because it also responds to oxygen. But it widens vessels in the heart; the lung's special response to low oxygen is constriction."
+]
+}
 },
 {
 "t": "Lecture 12 · Special Circulation",
@@ -8770,18 +8912,29 @@ window.NBME_QUIZZES = [
 "Neither bed responds to hypoxia"
 ],
 "a": 2,
-"e": "Hypoxia dilates systemic arterioles to raise O₂ delivery, but the lung is the only place where it causes vasoconstriction, redirecting flow to ventilated alveoli.\n\nTakeaway: The lung is the only bed where hypoxia causes vasoconstriction.",
+"e": "Almost every vascular bed in the body answers low oxygen the same way: its arterioles dilate. Hypoxia, along with the metabolites that build up when tissue is short of oxygen (adenosine, CO₂, H⁺, lactate), relaxes arteriolar smooth muscle so more blood arrives. That makes sense for an organ that needs oxygen: more flow means more delivery.\n\nThe lung is the exception, because its job is the opposite. Pulmonary blood is not there to feed the lung; it is there to pick up oxygen. Sending more blood to a poorly ventilated alveolus would waste it, since that blood cannot load oxygen there. So low alveolar oxygen closes K⁺ channels in pulmonary arteriolar smooth muscle, depolarizing it and opening Ca²⁺ channels: the vessels constrict, and blood is redirected to ventilated alveoli.\n\nWhen the whole lung is hypoxic, as at high altitude or in chronic lung disease, this constriction happens everywhere at once, raising pulmonary artery pressure and eventually straining the right ventricle.\n\nTakeaway: Hypoxia dilates systemic arterioles but constricts pulmonary arterioles.",
 "w": [
-"Systemic vessels dilate to hypoxia.",
-"This reverses both responses.",
+"Systemic arterioles dilate in hypoxia to increase oxygen delivery; only the lung constricts.",
+"This reverses both responses: lung vessels constrict and systemic vessels dilate.",
 "",
-"Pulmonary vessels constrict to hypoxia.",
-"Both beds respond, in opposite directions."
+"Lung vessels do not dilate in hypoxia; they constrict to divert blood to ventilated alveoli.",
+"Both beds respond strongly to hypoxia; it is one of the main local controls of flow."
 ],
 "fig": [
 "figs/crs/sc-hpv"
 ],
-"viz": false
+"viz": false,
+"xp": {
+"ask": "The question asks how the lung's blood vessels respond to low oxygen compared with the rest of the body. It is testing a basic contrast that underlies ventilation–perfusion matching.",
+"core": "In muscle, brain, heart and gut, a lack of oxygen tells the small arteries to open up. The tissue is hungry, so it calls for more blood.\n\nThe lung plays by different rules because it is not using the blood for itself; it is loading the blood with oxygen. If one part of the lung is not getting air, sending blood there is pointless, because the blood will leave still short of oxygen. So in the lung, low oxygen makes the small arteries tighten, and blood is sent to areas that are breathing well.\n\nThis works well when only a patch of lung is affected. When the whole lung is low on oxygen, the vessels tighten everywhere, pulmonary pressure rises, and the right ventricle has to work harder.",
+"pick": [
+"Both constricting is tempting if you remember only the lung's response and apply it everywhere. The rest of the body dilates when short of oxygen.",
+"This is the classic mix-up, swapping the two beds. Remember that systemic tissues want more blood when hypoxic, while the lung wants to avoid wasting blood on unventilated alveoli.",
+"",
+"Both dilating is tempting because dilation is the usual response to hypoxia. The lung is the one place where hypoxia does the opposite.",
+"No response is tempting if you think oxygen control is only neural. Local oxygen levels are actually a powerful controller of vessel diameter in both beds."
+]
+}
 },
 {
 "t": "Lecture 12 · Special Circulation",
@@ -8794,17 +8947,28 @@ window.NBME_QUIZZES = [
 "Portal vein to the right ventricle"
 ],
 "a": 3,
-"e": "Oxygenated umbilical vein blood reaches the IVC via the ductus venosus. In the RA most of it crosses the foramen ovale into the LA, LV and ascending aorta, supplying the head and heart.\n\nTakeaway: Foramen ovale carries the most oxygenated blood to the left heart and brain.",
+"e": "Before birth the placenta does the work of the lungs. Oxygenated blood returns from the placenta in the umbilical vein, and most of it bypasses the liver through the ductus venosus into the inferior vena cava. So the IVC carries the best-oxygenated blood in the fetus into the right atrium.\n\nIn the right atrium, the shape of the atrial wall (the crista dividens and the eustachian valve) directs that IVC stream straight across the foramen ovale into the left atrium. From there it goes to the left ventricle and out the ascending aorta. The first branches of the aorta are the coronary arteries and the vessels to the head and arms, so the heart and brain receive the richest blood.\n\nBlood from the SVC, which is poorly oxygenated blood returning from the head, takes a different route: down through the tricuspid valve into the right ventricle and pulmonary trunk, then through the ductus arteriosus into the descending aorta, past the brain, to the lower body and back to the placenta.\n\nTakeaway: IVC → right atrium → foramen ovale → left heart → ascending aorta delivers the most oxygenated blood to the brain.",
 "w": [
-"Little blood returns from fetal lungs.",
-"Umbilical arteries leave the fetus.",
-"SVC blood goes mainly through the ductus to the descending aorta.",
+"Fetal lungs are not ventilated and receive little blood, so pulmonary veins carry little, poorly oxygenated blood.",
+"Umbilical arteries carry deoxygenated blood from the fetus to the placenta, not to the aortic arch.",
+"SVC blood crosses the ductus into the descending aorta, which supplies the lower body, not the brain.",
 "",
-"Portal blood does not take this route."
+"The portal vein does not connect to the right ventricle; umbilical blood bypasses the liver via the ductus venosus."
 ],
 "fig": [
 "figs/crs/sc-fetal"
+],
+"xp": {
+"ask": "The question asks which route carries the best-oxygenated blood to the fetal brain. It is testing the layout of the fetal circulation and its shunts.",
+"core": "A fetus gets its oxygen from the placenta, not the lungs. Oxygen-rich blood travels from the placenta in the umbilical vein, skips most of the liver through a shortcut called the ductus venosus, and enters the inferior vena cava, heading for the right atrium.\n\nInside the right atrium, that stream is aimed at a hole in the wall between the atria, the foramen ovale. It crosses into the left atrium, then the left ventricle, and is pumped into the ascending aorta. The first arteries off the ascending aorta go to the heart and the head, so the brain gets the best blood.\n\nBlood returning from the head through the superior vena cava goes the other way, into the right ventricle and through the ductus arteriosus to the lower body.",
+"pick": [
+"The pulmonary veins are the oxygen source after birth, which makes this tempting. In the fetus the lungs are filled with fluid and not breathing, so they add no oxygen.",
+"Umbilical arteries are tempting because they are umbilical vessels. But they carry used blood away from the fetus to the placenta; the umbilical vein brings oxygenated blood in.",
+"This route is real, but it carries the less oxygenated SVC blood, and the ductus joins the aorta beyond the head vessels, so it supplies the lower body.",
+"",
+"The portal vein is tempting because the umbilical vein runs near the liver. But oxygenated blood mostly bypasses the liver through the ductus venosus, and the portal vein does not reach the right ventricle."
 ]
+}
 },
 {
 "t": "Lecture 12 · Special Circulation",
@@ -8817,17 +8981,28 @@ window.NBME_QUIZZES = [
 "Prostaglandin E₁ infusion"
 ],
 "a": 2,
-"e": "A patent ductus arteriosus is kept open by prostaglandin E. Indomethacin inhibits prostaglandin synthesis and closes it.\n\nTakeaway: Indomethacin closes a PDA; PGE₁ keeps it open.",
+"e": "A continuous \"machine-like\" murmur, heard through both systole and diastole, with bounding pulses in a premature infant is a patent ductus arteriosus. After birth, aortic pressure is higher than pulmonary pressure throughout the whole cycle, so blood flows from the aorta into the pulmonary artery continuously, making a continuous murmur. Blood leaking out of the aorta in diastole lowers diastolic pressure, widening the pulse pressure and giving bounding pulses.\n\nIn the fetus the ductus is held open by prostaglandin E₂, made by the placenta and the ductus itself, along with low oxygen tension. At birth the rise in oxygen and the loss of placental prostaglandins normally close it within days. Premature infants often keep it open because their ductus is less responsive to oxygen.\n\nIndomethacin (or ibuprofen) is an NSAID that blocks cyclooxygenase, lowering prostaglandin production and letting the ductus close. Prostaglandin E₁ (alprostadil) does the reverse and is used to keep the ductus open in duct-dependent congenital heart disease.\n\nTakeaway: Indomethacin closes a PDA; prostaglandin E₁ keeps it open.",
 "w": [
-"Beta-blockers do not close the ductus.",
-"ACE inhibitors do not close the ductus.",
+"β-blockers lower heart rate and contractility but do not affect the prostaglandins holding the ductus open.",
+"ACE inhibitors lower afterload but have no effect on ductal closure.",
 "",
-"Oxygen helps but is not the drug treatment.",
-"PGE₁ keeps the ductus open."
+"Oxygen helps the ductus close naturally, but on its own it is not the treatment used to close a PDA.",
+"Prostaglandin E₁ keeps the ductus open, the opposite of what is needed here."
 ],
 "fig": [
 "figs/crs/sc-fetal"
+],
+"xp": {
+"ask": "The stem describes a premature infant with a continuous machine-like murmur and bounding pulses and asks which drug closes the abnormal vessel. It is testing recognition of a PDA and the role of prostaglandins in keeping it open.",
+"core": "Before birth, a short vessel called the ductus arteriosus lets blood skip the lungs by joining the pulmonary artery to the aorta. Prostaglandins keep it open.\n\nAfter birth, oxygen levels rise and prostaglandin levels fall, so the ductus normally shuts within a few days. In premature babies it often stays open. Then blood leaks from the high-pressure aorta into the lower-pressure pulmonary artery all the time, causing a murmur that runs right through systole and diastole, like machinery.\n\nBecause prostaglandins hold the ductus open, the fix is a drug that blocks prostaglandin production. Indomethacin, an NSAID, does exactly that. Giving prostaglandin E₁ would do the opposite and keep it open.",
+"pick": [
+"Propranolol is tempting because a fast, bounding circulation sounds like something to slow down. It treats the heart rate, not the prostaglandins that keep the ductus open.",
+"Captopril is tempting because it lowers afterload in heart failure. It does nothing to close the ductus.",
+"",
+"Oxygen is tempting because rising oxygen is one trigger for natural closure. But oxygen alone is not how a persistent PDA is closed; blocking prostaglandins is.",
+"Prostaglandin E₁ is the drug you remember for the ductus, which makes it tempting. It keeps the ductus open, used when a baby depends on it; here we want it closed."
 ]
+}
 },
 {
 "t": "Lecture 12 · Special Circulation",
@@ -8840,18 +9015,29 @@ window.NBME_QUIZZES = [
 "Prostaglandins constricting afferent arterioles"
 ],
 "a": 0,
-"e": "With low renal perfusion pressure, angiotensin II constricts the efferent arteriole, keeping glomerular capillary pressure up. Blocking it lowers glomerular pressure and GFR.\n\nTakeaway: In renal artery stenosis, GFR depends on AngII efferent constriction.",
+"e": "GFR depends mostly on the pressure inside the glomerular capillaries. That pressure is set by two arterioles: the afferent arteriole that brings blood in and the efferent arteriole that carries it out. Constricting the efferent arteriole is like pinching the outflow of a hose: pressure builds up in the glomerulus behind it, and filtration is maintained.\n\nWith bilateral renal artery stenosis, the pressure reaching both kidneys is low. The kidneys sense this and release renin, so angiotensin II levels rise. Angiotensin II preferentially constricts the efferent arteriole, propping up glomerular capillary pressure and keeping GFR close to normal despite the reduced inflow.\n\nAn ARB blocks angiotensin II at its AT1 receptor. The efferent arteriole relaxes, glomerular pressure collapses, and GFR falls sharply, often with a rise in creatinine. That is why ACE inhibitors and ARBs are avoided in bilateral renal artery stenosis.\n\nTakeaway: In renal artery stenosis, GFR depends on angiotensin II constricting the efferent arteriole.",
 "w": [
 "",
-"Sympathetic nerves constrict arterioles.",
-"AngII constricts rather than dilates.",
-"Adenosine is not the protective mechanism.",
-"Prostaglandins dilate afferent arterioles."
+"Sympathetic stimulation constricts renal arterioles; it does not dilate the efferent arteriole.",
+"Angiotensin II acts mainly on the efferent arteriole, and it constricts rather than dilates.",
+"Efferent dilation would lower glomerular pressure, and adenosine acts mainly on the afferent arteriole.",
+"Prostaglandins dilate, not constrict, afferent arterioles, which is why NSAIDs can also lower GFR."
 ],
 "fig": [
 "figs/crs/sc-renal"
 ],
-"viz": false
+"viz": false,
+"xp": {
+"ask": "The stem describes bilateral renal artery stenosis and a sharp fall in GFR after starting an ARB, and asks what had been keeping GFR up. It is testing how angiotensin II controls glomerular pressure.",
+"core": "Each glomerulus sits between two small arteries: one feeding blood in, the afferent arteriole, and one draining it out, the efferent arteriole. Filtration depends on the pressure in between. Squeezing the outflow vessel raises that pressure, like partly closing the end of a hose.\n\nWhen both renal arteries are narrowed, less pressure reaches the kidneys. The kidneys respond by making angiotensin II, which squeezes the efferent arterioles. That keeps pressure in the glomeruli high enough to filter, so GFR stays near normal.\n\nAn ARB blocks angiotensin II. The efferent arterioles relax, pressure in the glomeruli drops, and filtration falls. That is why these drugs are risky when both renal arteries are narrowed.",
+"pick": [
+"",
+"Sympathetic input is tempting because it does change renal blood flow. But sympathetic nerves constrict renal arterioles, and the drug in the stem blocks angiotensin, not nerves.",
+"This names the right hormone but the wrong vessel and action. Angiotensin II mainly constricts the outflow arteriole.",
+"Adenosine is tempting as a local renal regulator. But it mainly constricts the afferent arteriole, and dilating the efferent arteriole would lower glomerular pressure, not maintain it.",
+"Prostaglandins are tempting because they also protect GFR. But they do it by dilating the afferent arteriole, and the drug here blocks angiotensin II, not prostaglandins."
+]
+}
 },
 {
 "t": "Lecture 13 · Heart Sounds & Murmurs",
@@ -8864,17 +9050,29 @@ window.NBME_QUIZZES = [
 "Delayed mitral valve closure"
 ],
 "a": 0,
-"e": "Inspiration increases venous return, RV filling and RV ejection time, and lowers pulmonary impedance, so P2 is delayed relative to A2. This is normal physiologic splitting.\n\nTakeaway: Inspiration delays P2 and widens the normal split.",
+"e": "The second heart sound has two parts: A2, the aortic valve closing, and P2, the pulmonic valve closing. At rest in expiration they close almost together and S2 sounds single.\n\nDuring inspiration, intrathoracic pressure falls. More blood is drawn into the right side of the heart, so the right ventricle fills more and takes longer to eject it. At the same time, the expanding lungs lower pulmonary vascular resistance and increase the capacitance of the pulmonary bed, so pulmonic pressure falls more slowly and the valve stays open a little longer. Both effects delay P2. The left side gets slightly less blood (it pools in the expanded lungs), so A2 comes marginally earlier. The gap between A2 and P2 widens and the split becomes audible.\n\nOn expiration everything reverses and the two sounds merge. This is normal, physiologic splitting, best heard at the left upper sternal border.\n\nTakeaway: Inspiration delays P2, producing normal physiologic splitting of S2.",
 "w": [
 "",
-"A2 timing changes little.",
-"P2 is late, not early.",
-"Tricuspid closure is part of S1.",
-"Mitral closure is part of S1."
+"A2 comes slightly earlier, not later, on inspiration, because left ventricular filling falls a little.",
+"P2 comes later, not earlier, on inspiration; an early P2 would narrow the split.",
+"The tricuspid valve closes at S1, not S2, so it cannot cause S2 splitting.",
+"The mitral valve closes at S1, not S2; it plays no part in splitting of the second sound."
 ],
 "fig": [
+"figs/lib/wiggers-diagram.svg",
 "figs/crs/hs-splitting"
+],
+"xp": {
+"ask": "The stem describes S2 that splits on inspiration and becomes single on expiration in a healthy young man, and asks what causes the split. It is testing the physiology of normal S2 splitting.",
+"core": "The second heart sound is made by two valves shutting at the end of systole: the aortic valve (A2) and the pulmonic valve (P2). Usually they close almost together.\n\nWhen you breathe in, the chest pressure drops and pulls extra blood into the right side of the heart. The right ventricle has more to pump out, so it takes a little longer, and the pulmonic valve shuts later. The lungs also expand, letting blood flow through them more easily, which keeps the pulmonic valve open a bit longer still.\n\nSo with each breath in, P2 drifts away from A2 and you hear two sounds. When you breathe out, they come back together. This is normal and is called physiologic splitting.",
+"pick": [
+"",
+"A delayed aortic valve is tempting because splitting means one valve closes late. But in normal inspiration it is the pulmonic valve that is late; A2 actually comes slightly earlier.",
+"This gets the valve right but the timing backwards. An early P2 would bring the two sounds closer together.",
+"The tricuspid valve is tempting because it is on the right side, which fills more in inspiration. But it closes at S1, not S2.",
+"Mitral closure is tempting as another valve sound, but it is part of S1, so it cannot split S2."
 ]
+}
 },
 {
 "t": "Lecture 13 · Heart Sounds & Murmurs",
@@ -8887,17 +9085,29 @@ window.NBME_QUIZZES = [
 "A normal S3 from rapid filling"
 ],
 "a": 4,
-"e": "An early diastolic sound after S2 is S3, from rapid ventricular filling. In children and young adults it is normal.\n\nTakeaway: S3 is normal in the young, pathologic in older adults.",
+"e": "A soft, low-pitched sound just after S2, best heard at the apex with the patient on the left side, is a third heart sound (S3). It occurs in early diastole, right after the mitral valve opens, when blood rushes from the atrium into the ventricle during rapid filling. The sound comes from that blood decelerating as it hits the ventricular wall.\n\nIn children, teenagers, athletes and pregnant women, rapid filling is vigorous and the ventricle is compliant, so an S3 is common and normal. In adults over about 40, an S3 usually means the ventricle is volume overloaded and dilated, as in systolic heart failure or severe mitral regurgitation, and it is then pathologic.\n\nHis age and good health make this a normal finding. An S4 would come just before S1, from the atrial kick against a stiff ventricle, and is usually pathologic at any age.\n\nTakeaway: S3 is a rapid-filling sound in early diastole: normal in the young, pathologic in older adults.",
 "w": [
-"Paradoxical splitting relates to A2 timing.",
-"An opening snap is high-pitched and in MS.",
-"A rub has multiple components.",
-"S4 occurs just before S1.",
+"Paradoxical splitting is a change in S2 itself, not an extra sound after it, and suggests LBBB or aortic stenosis.",
+"An opening snap is a sharp, high-pitched sound and comes with a diastolic rumble in mitral stenosis.",
+"A friction rub is a scratchy sound with up to three components, not a single soft diastolic thud.",
+"S4 comes just before S1 in late diastole, not just after S2.",
 ""
 ],
 "fig": [
+"figs/lib/murmur-timing.svg",
 "figs/crs/hs-wiggers"
+],
+"xp": {
+"ask": "The stem describes a soft, low-pitched sound right after S2 at the apex in a healthy 19-year-old and asks what it represents. It is testing the timing and meaning of extra heart sounds.",
+"core": "After the second heart sound, the mitral valve opens and blood pours from the left atrium into the ventricle. In a young, healthy heart that early rush is fast and strong. When the blood hits the ventricle wall and slows down, it can make a soft thud: the third heart sound, S3.\n\nIt is easiest to hear at the apex with the bell, with the person turned on their left side. In children, teenagers and athletes it is normal.\n\nIn older adults it usually means trouble: a big, overfilled ventricle, as in heart failure. The fourth heart sound is different. It comes just before S1, when the atrium pushes blood into a stiff ventricle.",
+"pick": [
+"Paradoxical splitting is tempting because it involves S2. But it changes how S2's two parts separate, rather than adding a new sound after S2, and it points to left bundle branch block or aortic stenosis.",
+"An opening snap is tempting because it also follows S2 at the apex. But it is sharp and high-pitched, followed by a rumble, and the patient has no history of rheumatic disease.",
+"A friction rub is tempting as another extra sound. But it is scratchy and often has several parts tied to atrial and ventricular movement, and it comes with chest pain from pericarditis.",
+"S4 is the other extra heart sound, so it is easy to swap with S3. S4 comes right before S1; this sound comes right after S2.",
+""
 ]
+}
 },
 {
 "t": "Lecture 13 · Heart Sounds & Murmurs",
@@ -8910,17 +9120,29 @@ window.NBME_QUIZZES = [
 "A dilated, thin-walled left ventricle cavity"
 ],
 "a": 3,
-"e": "S4 is the atrial kick into a stiff, noncompliant ventricle, typical of LVH from hypertension, aortic stenosis or HCM.\n\nTakeaway: S4 = stiff ventricle, usually concentric LVH.",
+"e": "S4 is a low-pitched sound in late diastole, just before S1. It is made when the atrium contracts and pushes its final bolus of blood into a ventricle that is too stiff to accept it easily. The blood decelerates abruptly against the stiff wall and produces the sound. Because it needs an atrial contraction, S4 disappears in atrial fibrillation.\n\nLong-standing hypertension means the left ventricle has been pumping against a high pressure for years. It adapts by laying down new sarcomeres in parallel, thickening the wall without enlarging the cavity: concentric hypertrophy. A thick wall is a stiff wall, so diastolic filling depends more on the atrial kick, and an S4 appears. The same picture is seen in aortic stenosis and hypertrophic cardiomyopathy.\n\nTakeaway: S4 = atrial kick into a stiff ventricle, usually from concentric left ventricular hypertrophy.",
 "w": [
-"Root dilation causes AR.",
-"An ASD causes fixed splitting.",
-"MS gives a rumble, not S4.",
+"A dilated aortic root causes aortic regurgitation with an early diastolic murmur, not an S4.",
+"An atrial septal defect causes wide fixed splitting of S2, not an S4.",
+"A thickened rumbling mitral valve is mitral stenosis, which prevents rather than produces an S4.",
 "",
-"A dilated ventricle gives S3."
+"A dilated, thin-walled ventricle from volume overload produces an S3, not an S4."
 ],
 "fig": [
+"figs/lib/murmur-timing.svg",
 "figs/crs/hs-wiggers"
+],
+"xp": {
+"ask": "The stem describes an S4 in an elderly man with hypertension and asks what the echocardiogram would show. It is testing what an S4 means about ventricular structure.",
+"core": "Just before the ventricle contracts, the atrium gives a final squeeze to top it up. If the ventricle wall is stiff, the blood hits it abruptly and makes a sound: S4.\n\nYears of high blood pressure make the left ventricle push against a heavy load. Like a weightlifter's muscle, its wall gets thicker, but the chamber inside does not get bigger. This is called concentric hypertrophy. A thick wall is a stiff wall, and a stiff ventricle produces an S4.\n\nIn contrast, a big, floppy, dilated ventricle from too much volume tends to give an S3.",
+"pick": [
+"A dilated aortic root is tempting because it is linked with hypertension and age. But it causes aortic regurgitation and a diastolic murmur, not a stiff ventricle.",
+"A shunt between the atria is tempting because S4 involves the atrium. But an ASD causes wide fixed splitting of S2, not an S4.",
+"Mitral stenosis is tempting because it involves atrial pressure. But a narrowed mitral valve limits atrial emptying, so the atrial kick cannot slam into the ventricle and an S4 does not occur.",
+"",
+"This is the S3 picture. It is easy to mix up the two extra sounds, but a dilated, thin ventricle comes from volume overload, while S4 points to a thick, stiff one."
 ]
+}
 },
 {
 "t": "Lecture 13 · Heart Sounds & Murmurs",
@@ -8933,17 +9155,29 @@ window.NBME_QUIZZES = [
 "Aortic diastolic pressure is very low"
 ],
 "a": 1,
-"e": "Aortic stenosis obstructs ejection, so the LV must generate much higher systolic pressure than the aorta: a large systolic gradient across the valve.\n\nTakeaway: AS = LV–aortic systolic gradient.",
+"e": "Syncope on exertion in an elderly man with a harsh, crescendo-decrescendo systolic murmur at the right second intercostal space radiating to the carotids is aortic stenosis, usually from age-related calcification of the valve. The later the murmur peaks, the more severe the narrowing.\n\nA narrowed valve is a fixed obstruction to outflow. To push blood through it, the left ventricle must generate a much higher systolic pressure than the aorta receives. At catheterization this appears as a large systolic pressure gradient: LV systolic pressure might be 200 mmHg while aortic systolic pressure is only 120 mmHg. Normally the two are almost equal during ejection because the open valve offers almost no resistance.\n\nThe fixed obstruction explains the symptoms too. During exercise the muscles' arterioles dilate, but cardiac output cannot rise across the stenosis, so blood pressure falls and he faints. The thick, hypertrophied ventricle also needs more oxygen, causing angina.\n\nTakeaway: Aortic stenosis creates a systolic pressure gradient between the left ventricle and the aorta.",
 "w": [
-"Large v waves fit MR.",
+"Large v waves in the left atrium are a sign of mitral regurgitation.",
 "",
-"LA above LV in diastole fits MS.",
-"Equal pressures mean no stenosis.",
-"Low diastolic aortic pressure fits AR."
+"A diastolic gradient from left atrium to left ventricle is mitral stenosis.",
+"Equal LV and aortic pressures in systole are normal and rule out aortic stenosis.",
+"Very low aortic diastolic pressure is a feature of aortic regurgitation."
 ],
 "fig": [
+"figs/lib/murmur-timing.svg",
 "figs/crs/hs-phono"
+],
+"xp": {
+"ask": "The stem describes exertional syncope and a harsh systolic murmur radiating to the neck in an elderly man and asks what catheterization would show. It is testing how aortic stenosis changes pressures across the valve.",
+"core": "Normally, when the aortic valve opens, the left ventricle and the aorta share almost the same pressure, because blood flows freely between them.\n\nIn aortic stenosis the valve opening is narrowed by calcium. To force blood through that small hole, the ventricle must squeeze much harder. So the pressure inside the ventricle climbs well above the pressure in the aorta beyond the valve. That difference is the pressure gradient, and it grows as the stenosis worsens.\n\nThe narrow valve also limits how much the heart can increase its output. During exercise, the body's vessels open up, but the heart cannot pump enough through the narrowed valve, blood pressure falls and he faints.",
+"pick": [
+"Big v waves are tempting because they are a classic pressure-tracing finding. They come from blood leaking back into the left atrium in systole, which is mitral regurgitation, a different lesion.",
+"",
+"Left atrial pressure above ventricular pressure in diastole is the mitral stenosis pattern. It is tempting because it is another obstruction, but it affects filling, not ejection.",
+"Equal pressures are what you expect in a normal heart. In aortic stenosis the valve causes a large gap between them.",
+"Very low diastolic pressure is tempting because valve disease changes aortic pressure. But that pattern comes from aortic regurgitation, where blood leaks back into the ventricle."
 ]
+}
 },
 {
 "t": "Lecture 13 · Heart Sounds & Murmurs",
@@ -8956,17 +9190,29 @@ window.NBME_QUIZZES = [
 "Rheumatic mitral stenosis"
 ],
 "a": 2,
-"e": "A new apical holosystolic murmur radiating to the axilla after an MI is acute mitral regurgitation from papillary muscle rupture, typically 2–7 days post-MI.\n\nTakeaway: Post-MI new MR murmur = papillary muscle rupture.",
+"e": "A few days after a myocardial infarction, the dead muscle is at its softest: neutrophils and macrophages are clearing the necrotic tissue before scar tissue has formed. That is the window, roughly 3–7 days, for mechanical rupture.\n\nThe papillary muscles anchor the mitral valve leaflets through the chordae tendineae. The posteromedial papillary muscle has a single blood supply (usually from the right coronary artery), making it vulnerable after an inferior MI. If it ruptures, the mitral leaflet flails and the valve leaks wide open in systole: acute mitral regurgitation.\n\nA new holosystolic murmur at the apex radiating to the axilla is the mitral regurgitation murmur. Because it is sudden, the left atrium has not had time to enlarge. Its pressure shoots up, backs into the pulmonary veins, and causes sudden pulmonary edema.\n\nTakeaway: Sudden pulmonary edema and a new apical holosystolic murmur days after an MI = papillary muscle rupture.",
 "w": [
-"Dressler causes pericarditis.",
-"Free wall rupture causes tamponade.",
+"Dressler syndrome is autoimmune pericarditis weeks after an MI, with a friction rub, not a holosystolic murmur.",
+"Free wall rupture causes tamponade and sudden collapse, not a new murmur.",
 "",
-"Calcification causes AS.",
-"MS is a diastolic rumble."
+"Aortic valve calcification develops over years and gives a systolic ejection murmur at the right upper sternal border.",
+"Rheumatic mitral stenosis is chronic and causes a diastolic rumble, not a new holosystolic murmur."
 ],
 "fig": [
+"figs/lib/murmur-timing.svg",
 "figs/crs/hs-mr-vwave"
+],
+"xp": {
+"ask": "The stem describes sudden pulmonary edema and a new apical holosystolic murmur radiating to the axilla four days after an MI, and asks for the cause. It is testing the timing and features of post-MI mechanical complications.",
+"core": "A few days after a heart attack, the damaged muscle is being cleared away by white blood cells, and the scar has not formed yet. This is when the weakened tissue is most likely to tear.\n\nThe papillary muscles are small muscles inside the left ventricle that hold the mitral valve leaflets in place through string-like chordae. If one tears, a leaflet flops back into the atrium with each heartbeat, so the valve leaks during systole. That leak produces a murmur that lasts all through systole, heard at the apex and spreading toward the armpit.\n\nBecause it happens suddenly, the left atrium cannot stretch to accommodate the leak. Pressure backs up into the lungs, and fluid floods them.",
+"pick": [
+"Dressler syndrome is tempting because it is a famous post-MI complication. But it is an inflammation of the pericardium weeks later, causing a scratchy rub rather than a holosystolic murmur.",
+"Free wall rupture happens in the same time window, which makes it tempting. But blood fills the pericardial sac, causing tamponade and collapse, not a new murmur with pulmonary edema.",
+"",
+"Aortic valve calcification is tempting because it causes a systolic murmur in older patients. It develops over years, and its murmur is crescendo-decrescendo at the right upper sternal border, radiating to the neck.",
+"Rheumatic mitral stenosis also involves the mitral valve. But it is a chronic disease, and stenosis gives a diastolic rumble, not a sudden holosystolic murmur."
 ]
+}
 },
 {
 "t": "Lecture 13 · Heart Sounds & Murmurs",
@@ -8979,17 +9225,29 @@ window.NBME_QUIZZES = [
 "Pressure overload with concentric hypertrophy"
 ],
 "a": 1,
-"e": "In MR, regurgitated blood returns to the LV each diastole, increasing preload. The LV dilates with eccentric hypertrophy and can eventually fail.\n\nTakeaway: Regurgitant lesions = volume overload = eccentric hypertrophy.",
+"e": "A holosystolic, blowing murmur at the apex radiating to the axilla is mitral regurgitation. With every systole, part of the left ventricular stroke volume goes backward into the left atrium instead of out the aorta.\n\nThat regurgitated blood does not disappear. In the next diastole it returns to the left ventricle along with the normal pulmonary venous return. So the ventricle must hold more blood at the end of diastole: its preload is raised. The problem is extra volume, not extra pressure.\n\nThe heart adapts to volume overload by adding sarcomeres in series, lengthening the muscle fibers and enlarging the chamber. This is eccentric hypertrophy: a larger cavity with a wall that thickens only in proportion. For a while the bigger ventricle maintains forward output, but over years it can dilate further and fail, causing fatigue and breathlessness.\n\nTakeaway: Regurgitant valve lesions cause volume overload and eccentric hypertrophy; stenotic outflow lesions cause pressure overload and concentric hypertrophy.",
 "w": [
-"MR adds volume to the LV.",
+"Mitral regurgitation definitely adds load: the regurgitated blood returns to the ventricle every beat.",
 "",
-"Preload rises in MR.",
-"The LV is the chamber loaded.",
-"Pressure overload fits AS."
+"Preload is raised, not reduced, because the regurgitated volume comes back each diastole.",
+"The main load falls on the left ventricle; right-sided effects appear only late with pulmonary hypertension.",
+"Pressure overload with concentric hypertrophy is the pattern of aortic stenosis or hypertension."
 ],
 "fig": [
+"figs/lib/murmur-timing.svg",
 "figs/crs/hs-mr"
+],
+"xp": {
+"ask": "The stem describes the murmur of mitral regurgitation and asks what kind of load it places on the left ventricle. It is testing the difference between volume and pressure overload.",
+"core": "In mitral regurgitation, some of the blood the ventricle pumps leaks backward into the left atrium. In the next filling phase that same blood flows back into the ventricle, on top of the usual amount returning from the lungs.\n\nSo the ventricle is handling extra volume every beat. Over time it stretches to make room, adding length to its muscle cells so the chamber gets bigger. This is called eccentric hypertrophy, and it is the heart's response to too much volume.\n\nCompare that with aortic stenosis or high blood pressure, where the problem is pushing against resistance. There the wall thickens inward, a pattern called concentric hypertrophy.",
+"pick": [
+"No change in load is tempting if you think the leaked blood is simply lost. It is not; it returns to the ventricle and adds to each fill.",
+"",
+"Reduced preload is tempting if you focus on the lower forward output. But the backward leak comes back to the ventricle, so filling increases.",
+"The right ventricle is tempting because high left atrial pressure can eventually raise lung pressures. That is a late effect; the direct load is on the left ventricle.",
+"Concentric hypertrophy is the other famous pattern, so it is easy to mix them up. It comes from pressure overload, as in aortic stenosis, not from a leaking valve."
 ]
+}
 },
 {
 "t": "Lecture 13 · Heart Sounds & Murmurs",
@@ -9002,17 +9260,29 @@ window.NBME_QUIZZES = [
 "Crescendo-decrescendo systolic at the right upper sternal border"
 ],
 "a": 0,
-"e": "Wide pulse pressure, de Musset sign and Quincke pulses indicate aortic regurgitation, with an early diastolic, high-pitched blowing decrescendo murmur at the left sternal border.\n\nTakeaway: AR DANCE signs + early diastolic decrescendo = AR.",
+"e": "A blood pressure of 170/50 mmHg means a pulse pressure of 120 mmHg, far above normal. Head bobbing with each beat (de Musset sign) and visible pulsation in the nail beds (Quincke pulse) are signs of a hyperdynamic, wide pulse pressure circulation, and together they point to aortic regurgitation.\n\nIn aortic regurgitation the aortic valve does not seal in diastole, so blood leaks back from the aorta into the left ventricle. Aortic pressure falls fast during diastole, giving the very low diastolic pressure. The ventricle then has to eject both the normal stroke volume and the volume that leaked back, so systolic pressure and stroke volume are large. The large stroke volume followed by a quick runoff produces the bounding pulses and visible pulsations.\n\nThe murmur comes from that backflow: it begins right after S2, when aortic pressure is highest, and fades as the pressure difference narrows, an early diastolic, high-pitched, blowing decrescendo murmur, best heard at the left sternal border with the patient leaning forward.\n\nTakeaway: Wide pulse pressure with bounding pulse signs + early diastolic decrescendo murmur at the left sternal border = aortic regurgitation.",
 "w": [
 "",
-"This is mitral stenosis.",
-"This is a patent ductus arteriosus.",
-"This is mitral regurgitation.",
-"This is aortic stenosis."
+"An opening snap and mid-diastolic rumble at the apex is mitral stenosis, which narrows rather than widens pulse pressure.",
+"A continuous machine-like murmur is a PDA, usually found in infants.",
+"A holosystolic apical murmur is mitral regurgitation, which does not cause a wide pulse pressure.",
+"A crescendo-decrescendo systolic murmur at the right upper sternal border is aortic stenosis, with a narrow pulse pressure."
 ],
 "fig": [
+"figs/lib/murmur-timing.svg",
 "figs/crs/hs-ar"
+],
+"xp": {
+"ask": "The stem describes a wide pulse pressure with head bobbing and nail bed pulsations and asks which murmur you would hear. It is testing recognition of aortic regurgitation from its physical signs.",
+"core": "Start with the blood pressure: 170 over 50. The gap between the top and bottom numbers is huge. A low bottom number means blood is draining out of the aorta very quickly between beats.\n\nThat happens when the aortic valve leaks. After each beat, some blood flows back into the left ventricle. The ventricle then has extra blood to push out next time, so the top number rises. The big swing between high and low pressure makes the pulse bound so strongly that the head nods and the nail beds pulse.\n\nThe leak happens in diastole, right after the valve should have closed, when the pressure difference is greatest. So the murmur starts right after S2 and fades: an early diastolic decrescendo murmur at the left sternal border.",
+"pick": [
+"",
+"Mitral stenosis is tempting because it also has a diastolic murmur. But its rumble comes later in diastole after an opening snap, and it does not widen pulse pressure.",
+"A PDA is tempting because it also causes bounding pulses and a wide pulse pressure. But it occurs in infants and gives a continuous murmur, not one confined to diastole.",
+"Mitral regurgitation is tempting as another leaky valve. But it leaks in systole, gives a holosystolic murmur at the apex, and does not cause this wide pulse pressure.",
+"Aortic stenosis is tempting because it is the other aortic valve disease in older adults. It narrows the pulse pressure and gives a systolic murmur, the opposite of this picture."
 ]
+}
 },
 {
 "t": "Lecture 13 · Heart Sounds & Murmurs",
@@ -9025,17 +9295,29 @@ window.NBME_QUIZZES = [
 "Crescendo-decrescendo murmur to the carotids"
 ],
 "a": 3,
-"e": "Rheumatic heart disease most often causes mitral stenosis. High LA pressure dilates the LA, predisposing to AF. MS gives an opening snap and a low-pitched mid-diastolic rumble at the apex.\n\nTakeaway: Rheumatic MS → LA dilation → AF; OS + diastolic rumble.",
+"e": "Rheumatic fever in childhood can damage heart valves through an autoimmune reaction to streptococcal antigens. Years later the most common consequence is mitral stenosis: the leaflets thicken and their edges fuse, narrowing the opening.\n\nWith a narrow mitral valve, blood cannot leave the left atrium easily in diastole. Left atrial pressure rises, and over time the atrium dilates. A large, stretched atrium has disorganized electrical activity, which leads to atrial fibrillation. That is the link in this stem: rheumatic fever → mitral stenosis → left atrial enlargement → AF.\n\nThe sounds come from the stiff valve. When left ventricular pressure falls below the high left atrial pressure, the stiff leaflets snap open, producing an opening snap just after S2. Blood then flows turbulently through the narrow opening, giving a low-pitched mid-diastolic rumble, best heard at the apex with the bell and the patient on the left side.\n\nTakeaway: Rheumatic fever → mitral stenosis → left atrial enlargement → atrial fibrillation; opening snap followed by a diastolic rumble.",
 "w": [
-"This is AR.",
-"This is mitral valve prolapse.",
-"This is MR.",
+"An early diastolic decrescendo murmur is aortic regurgitation, a less common rheumatic lesion that does not dilate the left atrium the same way.",
+"A midsystolic click with a late systolic murmur is mitral valve prolapse, which is not rheumatic.",
+"Mitral regurgitation can be rheumatic, but stenosis is the most common rheumatic lesion and the classic cause of AF.",
 "",
-"This is AS."
+"A crescendo-decrescendo murmur to the carotids is aortic stenosis, usually calcific in older patients."
 ],
 "fig": [
+"figs/lib/murmur-timing.svg",
 "figs/crs/hs-ms"
+],
+"xp": {
+"ask": "The stem describes a woman with childhood rheumatic fever who now has atrial fibrillation, and asks which murmur she most likely has. It is testing the link between rheumatic mitral disease and atrial enlargement.",
+"core": "Rheumatic fever can scar the heart valves years after a strep infection. The mitral valve is hit most often, and the usual result is stenosis: the leaflets stiffen and stick together, leaving a narrow opening.\n\nWith a narrow valve, the left atrium struggles to empty into the ventricle. Pressure builds up and the atrium stretches over time. A stretched atrium is prone to chaotic electrical activity, so atrial fibrillation develops.\n\nOn listening, the stiff valve makes a snap as it is forced open early in diastole, then blood rumbles through the narrow opening. So you hear an opening snap followed by a low diastolic rumble at the apex.",
+"pick": [
+"Aortic regurgitation is tempting because rheumatic disease can affect the aortic valve too. But mitral stenosis is far more common and is the lesion that enlarges the left atrium and triggers AF.",
+"Mitral valve prolapse is tempting because it is another mitral lesion with a distinctive sound. It is a connective tissue problem, not rheumatic, and rarely leads to AF in this way.",
+"Mitral regurgitation is tempting because it also enlarges the left atrium and can be rheumatic. But stenosis is the classic rheumatic lesion, and the question asks for the most likely one.",
+"",
+"Aortic stenosis is tempting as a common valve disease. In older adults it is usually calcific, not rheumatic, and it does not dilate the left atrium."
 ]
+}
 }
 ]
 },
