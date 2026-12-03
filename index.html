@@ -2582,19 +2582,25 @@ function ethLockPage(){
 const ADMQ_OWNER = "0kOaBNsAcbVR4l4pm1957RiE1k02";
 let admLoaded = false, admBusy = false;
 async function admLoad(u){
-  if (admLoaded || admBusy || !isAdminUser(u)) return;
+  if (admLoaded || admBusy) return; if (!isAdminUser(u)) { usmleBusy = false; return; }
   admBusy = true;
   try {
-    try {
-      const d = await firebase.firestore().collection("users").doc(ADMQ_OWNER).collection("private").doc("adminQs").get();
-      if (d.exists) { const dat = d.data();
-        if (dat.s) { const D = JSON.parse(dat.s);
-          (D.sections||[]).forEach(s=>{ if (!SEC_BY_PFX[s.prefix] && COURSE_BY_ID[s.course]) addSection({course:s.course, name:s.name, all:s.all, prefix:s.prefix, topics:s.topics||[], qs:s.qs, adminOnly:true}); }); } }
-    } catch(e) { console.warn("admin questions:", e && e.message || e); }
+    const fsP = (async()=>{
+      try {
+        const d = await firebase.firestore().collection("users").doc(ADMQ_OWNER).collection("private").doc("adminQs").get();
+        if (d.exists) { const dat = d.data();
+          if (dat.s) { const D = JSON.parse(dat.s);
+            (D.sections||[]).forEach(s=>{ if (!SEC_BY_PFX[s.prefix] && COURSE_BY_ID[s.course]) addSection({course:s.course, name:s.name, all:s.all, prefix:s.prefix, topics:s.topics||[], qs:s.qs, adminOnly:true}); }); } }
+      } catch(e) { console.warn("admin questions:", e && e.message || e); }
+    })();
     const uk = await ukGet();
-    if (uk) { usmleBusy = true; try { renderAll(); } catch(e) {}
+    const usP = (async()=>{
+      if (!uk) { usmleBusy = false; return; }
+      usmleBusy = true;
       try { await usmleLoadEnc(uk); } catch(e) { usmleErr = (e && e.message) || String(e); console.warn("USMLE bank:", usmleErr); }
-      usmleBusy = false; if (usmleOK) ukSet(uk); }
+      usmleBusy = false; if (usmleOK) ukSet(uk);
+    })();
+    await Promise.all([fsP, usP]);
     admLoaded = true; if (window.JJ_RESTAT) JJ_RESTAT();
     if (String(S.cur||"").startsWith("rrv:")) renderAll(); else { try { renderChaps(); } catch(e) {} try { renderAll(); } catch(e) {} }
   } catch(e) { console.warn("admin load:", e && e.message || e); }
@@ -2615,6 +2621,9 @@ async function usmleDataKey(personal){
   throw new Error("this key isn't on the list");
 }
 let usmleOK = false, usmleBusy = false, usmleErr = "";
+let USMLE_PRE = null;
+try { if (localStorage.getItem("jj_ukey")) { usmleBusy = true; setTimeout(()=>{ if (usmleBusy && !usmleOK) { usmleBusy = false; try { renderAll(); } catch(e) {} } }, 45000);
+  USMLE_PRE = ["usb-1.bin","usb-2.bin","usb-3.bin","usb-4.bin","usb-5.bin","usb-6.bin","usb-7.bin"].map(f=>fetch(f,{cache:"no-cache"}).then(r=>r.ok ? r.arrayBuffer() : null).catch(()=>null)); } } catch(e) {}
 const ukIDB = () => new Promise((res,rej)=>{ try { const r = indexedDB.open("jjqbank-keys",1); r.onupgradeneeded = ()=>r.result.createObjectStore("k"); r.onsuccess = ()=>res(r.result); r.onerror = ()=>rej(r.error); } catch(e) { rej(e); } });
 async function ukGet(){ let v = ""; try { v = localStorage.getItem("jj_ukey") || ""; } catch(e) {}
   if (!v) { try { const db = await ukIDB(); v = await new Promise(r=>{ const q = db.transaction("k").objectStore("k").get("jj_ukey"); q.onsuccess = ()=>r(q.result||""); q.onerror = ()=>r(""); });
@@ -2627,8 +2636,9 @@ async function usmleGet(f, key){
   let err;
   for (let i=0; i<4; i++) {
     try {
-      const r = await fetch(f, {cache:"no-cache"}); if (!r.ok) throw new Error(f+" "+r.status);
-      const buf = await r.arrayBuffer();
+      let buf = null;
+      if (i === 0 && USMLE_PRE) { const pj = USMLE_PRE[USMLE_FILES.indexOf(f)]; if (pj) { buf = await pj; USMLE_PRE[USMLE_FILES.indexOf(f)] = null; } }
+      if (!buf) { const r = await fetch(f, {cache:"no-cache"}); if (!r.ok) throw new Error(f+" "+r.status); buf = await r.arrayBuffer(); }
       const plain = await crypto.subtle.decrypt({name:"AES-GCM", iv:new Uint8Array(buf.slice(0,12))}, key, buf.slice(12));
       return JSON.parse(await new Response(new Blob([plain]).stream().pipeThrough(new DecompressionStream("gzip"))).text());
     } catch(e) { err = e; await new Promise(r=>setTimeout(r, 400*(i+1))); }
