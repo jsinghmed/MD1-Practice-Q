@@ -1011,6 +1011,38 @@ html.jjlock .cpick{visibility:hidden}
 :root[data-theme="light"] .ustab span{background:#f2f3fa;border-color:#d5d8e6;color:#1c2733;font-weight:400;font-size:17px;padding:13px 28px}
 :root[data-theme="light"] .ustab{border-bottom-color:#d5d8e6}
 :root[data-theme="light"] .uchx p{color:#1c2733;line-height:1.75}
+/* Pomodoro + study music */
+#pomoYT{position:fixed;left:-10000px;top:0;width:200px;height:200px;overflow:hidden;pointer-events:none}
+.pomoSlot{display:inline-flex;align-items:center}
+.pomopill{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:16px;border:1.5px solid var(--line2);background:var(--card);color:var(--text);font:inherit;font-size:13px;font-weight:600;cursor:pointer;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pomopill.run{border-color:#1f4e79;color:#1f4e79}
+:root:not([data-theme="light"]) .pomopill.run{border-color:#7fb0e0;color:#a9cbef}
+.pomopill.brk.run{border-color:#2e9d5b;color:#2e9d5b}
+.pomopill .pn{display:inline-flex;animation:pmpulse 1.6s ease-in-out infinite}
+@keyframes pmpulse{50%{opacity:.35}}
+.uslot .pomopill{background:transparent;border-color:rgba(255,255,255,.55);color:#fff;height:34px;margin:0 6px}
+.uslot .pomopill.run,.uslot .pomopill.brk.run{border-color:#fff;color:#fff}
+.pomopanel{position:fixed;z-index:9000;width:320px;background:var(--card);color:var(--text);border:1px solid var(--line2);border-radius:12px;padding:16px;box-shadow:0 12px 32px rgba(0,0,0,.18);font-size:13px;font-family:inherit}
+.pomomodes{display:flex;gap:4px;margin-bottom:12px}
+.pomomodes button,.pomoctl button,.pmform button,.pomofoot button,.pmchips button{font:inherit;font-size:12.5px;border:1px solid var(--line2);background:none;color:var(--text);border-radius:7px;padding:6px 10px;cursor:pointer}
+.pomomodes button{flex:1}
+.pomomodes button.on,.pomoctl .pgo,.pmchips button.on{background:#1f4e79;border-color:#1f4e79;color:#fff}
+.pomobig{text-align:center;font-size:46px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:1px;line-height:1.1}
+.pomolab{text-align:center;color:var(--muted);font-size:12px;margin:2px 0 12px}
+.pomoctl{display:flex;gap:8px;justify-content:center;margin-bottom:14px}
+.pomoctl .pgo{padding:6px 24px}
+.pomomus{border-top:1px solid var(--line2);padding-top:12px}
+.pmh{display:flex;align-items:center;gap:7px;margin-bottom:8px} .pmh b{font-weight:600}
+.pmsw{margin-left:auto;font-size:12px;color:var(--muted);display:flex;align-items:center;gap:4px}
+.pmnow{display:flex;align-items:center;gap:10px;background:rgba(127,127,127,.09);border-radius:8px;padding:8px 10px}
+.pmnow>div{flex:1;min-width:0} .pmt{font-weight:600} .pms{font-size:12px;color:var(--muted)} .pmerr{color:var(--red)}
+.pmbtn{width:34px;height:34px;border-radius:50%;border:none;background:#1f4e79;color:#fff;font-size:12px;cursor:pointer;flex:none}
+#pmVol{width:100%;margin:10px 0 6px}
+.pmchips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px} .pmchips button{border-radius:14px;padding:4px 10px;font-size:12px}
+.pmform{display:flex;gap:6px} .pmform input{flex:1;min-width:0;font:inherit;font-size:12.5px;padding:6px 8px;border:1px solid var(--line2);border-radius:7px;background:transparent;color:var(--text)}
+.pomofoot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line2);margin-top:12px;padding-top:10px;font-size:12px;color:var(--muted)} .pomofoot b{color:var(--text)}
+.pomolens{display:grid;gap:6px;margin-top:8px;font-size:12.5px} .pomolens input{width:56px;font:inherit;padding:3px 6px;border:1px solid var(--line2);border-radius:6px;background:transparent;color:var(--text);margin:0 4px}
+@media (max-width:700px){ .pomopill .pt{display:none} }
 .usplit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;align-items:start}
 .usL{padding-right:28px;min-width:0}
 .usR{border-left:1px solid var(--line2);padding-left:28px;min-width:0;position:sticky;top:0;max-height:calc(100vh - 150px);overflow:auto}
@@ -1406,6 +1438,7 @@ button.dst:hover{background:var(--hover)}
 <script src="crs-histology.js?v=3"></script>
 <script src="crs-genetics.js?v=4"></script>
 <script src="eth-final.js?v=2"></script>
+<script src="pomo.js?v=1"></script>
 <script src="genetics-blueprint.js?v=1"></script>
 <script src="pbmr.js?v=1"></script>
 <script src="mocks.js?v=4"></script>
@@ -2902,6 +2935,7 @@ function renderUBar(){
         <div class="gnote">Pre-filled with this question${done?" and its answer":""} — edit it or type your own. Tip: select any words in the question or explanation to Google just those.</div></div></span>`;
   h += `<button class="ubtn ${uNotes?"on":""}" id="uNotes" title="Show or hide your note for this question">${uico("notes")}<span class="lb">Notes</span></button>`;
   if (window.C100 && !timed && q.c100 && q.c100.length) h += `<button class="ubtn" data-c100p="${pg}" title="${done && q.c100 ? "Open the matching page of the 100 Concepts PDF" : "Open the 100 Concepts PDF"}">${uico("book")}<span class="lb">100 Concepts</span></button>`;
+  h += `<span class="pomoSlot uslot"></span>`;
   h += textMenu();
   h += `<button class="ubtn" id="uTheme" title="Switch light / dark">${uico(light?"moon":"sun")}<span class="lb">${light?"Dark":"Light"}</span></button>`;
   h += `<button class="ubtn" id="uSwitch" title="Switch to the normal JJ QBank layout">${uico("view")}<span class="lb">Normal view</span></button>`;
@@ -2972,6 +3006,7 @@ function renderTools(){
       <button class="mi danger" id="resetBtn"><span class="ck"></span>Reset chapter</button></div>`:""}</div>`;
   }
   if (!focusOn && !(t && t.mode==="timed" && !t.finished)) h += `<button class="btn" id="uSwitch" title="Switch to the USMLE-style exam interface">Exam view</button>`;
+  h += `<span class="pomoSlot"></span>`;
   h += textMenu();
   h += focusOn ? `<button class="btn on" id="focusBtn" title="Exit focus mode (Esc)">✕ Exit focus</button>` : `<button class="btn" id="focusBtn" title="Hide everything except the question">Focus</button>`;
   $("tools").innerHTML = h;
@@ -5259,7 +5294,7 @@ function renderTopbar(){
   tb.hidden = !show; if (!show) return;
   const ex = window.JJP && JJP.nextExam ? JJP.nextExam() : null;
   const title = VIEW_TITLES[view] || (TOOL_VIEWS.has(view) ? "Study Tools" : course().name);
-  tb.innerHTML = `<h1>${esc(title)}</h1><button class="tbmod" id="tbMod" title="Switch module">${esc(course().name)} Module<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><span class="tbsp"></span>
+  tb.innerHTML = `<h1>${esc(title)}</h1><button class="tbmod" id="tbMod" title="Switch module">${esc(course().name)} Module<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><span class="tbsp"></span><span class="pomoSlot"></span>
     <button class="tblink ${newsSeen() ? "" : "unseen"}" data-act="news">${NVI.news}<span>What's New</span></button>
     ${ex ? `<button class="tbmeta" data-act="planner" title="Open the Study Planner">${NVI.plan}<span>Next exam: <b>${esc(ex.x.replace(/ End Module Exam$/, " exam"))}</b> · ${JJP.daysTo(ex.d)===0 ? "today" : JJP.daysTo(ex.d)===1 ? "tomorrow" : "in "+JJP.daysTo(ex.d)+" days"}</span></button>` : ""}
     <button class="tbavatar" id="tbAvatar" title="Account">${(acctInfo()||{}).av || '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0z"/></svg>'}</button>`;
@@ -6245,7 +6280,7 @@ window.JJ_STATS = function(st){
 // ---- Updates: version.json says which version is live. When it's newer than this page, a card offers a refresh
 // (skips the logo intro). After a refresh to a new version, "What's new" lists every change since the last one seen.
 const JJ_VERSION = "2026-12-02b";
-const JJ_BUILD = "20261203042203";      // changes on every push, quiet ones included
+const JJ_BUILD = "20261203150422";      // changes on every push, quiet ones included
 const UPD_ICON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>';
 let updLater = "";
 async function updFetch(){ const r = await fetch("version.json?t=" + Date.now(), {cache:"no-store"}); if (!r.ok) throw new Error(r.status); return r.json(); }

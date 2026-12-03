@@ -1,0 +1,122 @@
+// Pomodoro timer + study music. A pill in the top bar (and the exam-screen bar) opens the panel.
+// Timer state lives in localStorage (end time), so it survives page changes and reloads.
+// Music: YouTube player kept off-screen; it plays during focus and pauses on breaks.
+(function(){
+  const K = "jj-pomo", LS = {get(k,d){ try{ const v = localStorage.getItem(k); return v==null ? d : JSON.parse(v); }catch(e){ return d; } }, set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }};
+  const TRACKS = [
+    {name:"Saxophone study session", v:"MtJi1euDm9k"},
+    {name:"Smooth jazz saxophone", v:"_ytFg0hFad8"},
+  ];
+  let st = Object.assign({mode:"focus", round:1, end:0, left:25*60, run:false, len:{focus:25, short:5, long:15}, music:true, vol:60, track:0, custom:null}, LS.get(K, {}));
+  const save = ()=>LS.set(K, st);
+  const today = ()=>new Date().toISOString().slice(0,10);
+  const cnt = ()=>{ const c = LS.get(K+"-n", {}); return c.d===today() ? c.n : 0; };
+  const bump = ()=>LS.set(K+"-n", {d:today(), n:cnt()+1});
+  const fmt = s=>{ s = Math.max(0, Math.round(s)); return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0"); };
+  const remain = ()=>st.run ? Math.max(0, (st.end-Date.now())/1000) : st.left;
+  const LAB = {focus:"Focus", short:"Short break", long:"Long break"};
+  const esc = s=>String(s).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+  // ---- chime
+  function chime(){ try{ const A = new (window.AudioContext||window.webkitAudioContext)(); [0,0.25,0.5].forEach((t,i)=>{ const o = A.createOscillator(), g = A.createGain(); o.type="sine"; o.frequency.value=[880,1047,1319][i]; g.gain.setValueAtTime(0.0001,A.currentTime+t); g.gain.exponentialRampToValueAtTime(0.25,A.currentTime+t+0.02); g.gain.exponentialRampToValueAtTime(0.0001,A.currentTime+t+0.6); o.connect(g); g.connect(A.destination); o.start(A.currentTime+t); o.stop(A.currentTime+t+0.7); }); }catch(e){} }
+
+  // ---- YouTube (hidden)
+  let yt = null, ytReady = false, ytErr = "", ytWant = false;
+  function parseYT(u){ u = String(u||"").trim(); let m;
+    if ((m = u.match(/[?&]list=([\w-]+)/))) return {list:m[1]};
+    if ((m = u.match(/(?:youtu\.be\/|v=|embed\/|shorts\/|live\/)([\w-]{11})/))) return {v:m[1]};
+    if (/^[\w-]{11}$/.test(u)) return {v:u}; return null; }
+  const cur = ()=> st.track===-1 && st.custom ? st.custom : TRACKS[st.track] || TRACKS[0];
+  function loadAPI(){ if (window.YT && window.YT.Player) return makePlayer(); if (document.getElementById("ytApi")) return;
+    const s = document.createElement("script"); s.id="ytApi"; s.src="https://www.youtube.com/iframe_api"; document.head.appendChild(s);
+    const prev = window.onYouTubeIframeAPIReady; window.onYouTubeIframeAPIReady = ()=>{ if (prev) try{prev();}catch(e){} makePlayer(); }; }
+  function makePlayer(){ if (yt) return; let box = document.getElementById("pomoYT");
+    if (!box) { box = document.createElement("div"); box.id="pomoYT"; box.setAttribute("aria-hidden","true"); box.innerHTML='<div id="pomoYTp"></div>'; document.body.appendChild(box); }
+    const t = cur(), pv = {autoplay:0, controls:0, loop:1, playsinline:1, rel:0};
+    if (t.list) { pv.listType="playlist"; pv.list=t.list; } else pv.playlist = t.v;
+    yt = new YT.Player("pomoYTp", {width:200, height:200, videoId:t.v||undefined, playerVars:pv,
+      events:{ onReady:()=>{ ytReady=true; ytErr=""; try{ yt.setVolume(st.vol); }catch(e){} sync(); paint(); },
+               onError:()=>{ ytErr="This video can't play here. Paste a different link."; paint(); },
+               onStateChange:()=>paint() }}); }
+  function loadTrack(){ ytErr=""; if (!ytReady) return; const t = cur();
+    try{ if (t.list) yt.cuePlaylist({listType:"playlist", list:t.list}); else yt.cueVideoById(t.v); }catch(e){} setTimeout(sync, 400); }
+  function playing(){ try{ return ytReady && yt.getPlayerState()===1; }catch(e){ return false; } }
+  function sync(){ ytWant = st.music && st.run && st.mode==="focus";
+    if (ytWant && !yt) { loadAPI(); return; }
+    if (!ytReady) return;
+    try{ if (ytWant) { if (!playing()) yt.playVideo(); } else if (playing()) yt.pauseVideo(); }catch(e){} }
+
+  // ---- timer
+  function setMode(m, autostart){ st.mode=m; st.left=st.len[m]*60; st.run=!!autostart; if (st.run) st.end=Date.now()+st.left*1000; save(); sync(); paint(); }
+  function start(){ if (st.run) return; const r = remain(); st.run=true; st.end=Date.now()+r*1000; save(); sync(); paint(); }
+  function pause(){ if (!st.run) return; st.left=remain(); st.run=false; save(); sync(); paint(); }
+  function reset(){ st.run=false; st.left=st.len[st.mode]*60; save(); sync(); paint(); }
+  function finish(){ chime();
+    if (st.mode==="focus") { bump(); const r = st.round; st.round = r%4+1; setMode(r%4===0 ? "long" : "short", true); }
+    else setMode("focus", true);
+    try{ if (window.Notification && Notification.permission==="granted") new Notification(st.mode==="focus" ? "Break over, back to focus" : "Focus done, take a break"); }catch(e){} }
+  setInterval(()=>{ if (st.run && remain()<=0) finish(); tick(); }, 1000);
+
+  // ---- UI
+  const ICON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 3h6"/></svg>';
+  const NOTE = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 18V5l10-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/></svg>';
+  function pillHTML(){ const on = st.run || remain() < st.len[st.mode]*60;
+    return `<button class="pomopill ${st.run?"run":""} ${st.mode!=="focus"?"brk":""}" data-pomo="1" title="Pomodoro timer and study music">${ICON}<span class="pt">${on ? fmt(remain()) : "Pomodoro"}</span>${st.run && st.mode==="focus" && st.music && playing() ? `<span class="pn">${NOTE}</span>` : ""}</button>`; }
+  function mount(){ document.querySelectorAll(".pomoSlot").forEach(el=>{ if (!el.querySelector(".pomopill")) el.innerHTML = pillHTML(); }); }
+  function tick(){ document.querySelectorAll(".pomopill").forEach(b=>{ const on = st.run || remain() < st.len[st.mode]*60;
+      b.querySelector(".pt").textContent = on ? fmt(remain()) : "Pomodoro"; b.classList.toggle("run", st.run); b.classList.toggle("brk", st.mode!=="focus"); });
+    const big = document.getElementById("pomoBig"); if (big) big.textContent = fmt(remain());
+    if (st.run) { if (!document.title.startsWith("⏱")) baseTitle = document.title; document.title = "⏱ " + fmt(remain()) + " · " + LAB[st.mode]; }
+    else if (document.title.startsWith("⏱")) document.title = baseTitle; }
+  let baseTitle = document.title;
+  function panelHTML(){ const t = cur(), np = playing();
+    return `<div class="pomomodes">${["focus","short","long"].map(m=>`<button class="${st.mode===m?"on":""}" data-pm="${m}">${m==="focus"?"Focus":m==="short"?"Short":"Long"} ${st.len[m]}</button>`).join("")}</div>
+      <div class="pomobig" id="pomoBig">${fmt(remain())}</div>
+      <div class="pomolab">${st.mode==="focus" ? `Round ${st.round} of 4 · focus` : LAB[st.mode]}</div>
+      <div class="pomoctl"><button class="pgo" data-pa="${st.run?"pause":"start"}">${st.run?"Pause":"Start"}</button><button data-pa="reset">Reset</button><button data-pa="skip" title="Skip to the next session">Skip</button></div>
+      <div class="pomomus">
+        <div class="pmh">${NOTE}<b>Study music</b><label class="pmsw"><input type="checkbox" id="pmOn" ${st.music?"checked":""}> On</label></div>
+        <div class="pmnow"><div><div class="pmt">${esc(t.name)}</div><div class="pms">${ytErr ? `<span class="pmerr">${esc(ytErr)}</span>` : !st.music ? "Music off" : np ? "Playing" : st.run && st.mode!=="focus" ? "Paused for break" : "Plays during focus"}</div></div>
+          <button class="pmbtn" data-pa="mtoggle" title="${np?"Pause music":"Play music now"}">${np?"❚❚":"▶"}</button></div>
+        <input type="range" id="pmVol" min="0" max="100" step="1" value="${st.vol}" aria-label="Music volume">
+        <div class="pmchips">${TRACKS.map((x,i)=>`<button class="${st.track===i?"on":""}" data-pt="${i}">${esc(x.name)}</button>`).join("")}${st.custom ? `<button class="${st.track===-1?"on":""}" data-pt="-1">${esc(st.custom.name)}</button>` : ""}</div>
+        <form class="pmform" id="pmForm"><input id="pmUrl" placeholder="Paste a YouTube link" autocomplete="off"><button>Use</button></form>
+      </div>
+      <div class="pomofoot"><span>Pomodoros today: <b>${cnt()}</b></span><button data-pa="lens">Lengths</button></div>
+      <div class="pomolens" id="pomoLens" hidden>${["focus","short","long"].map(m=>`<label>${m==="focus"?"Focus":m==="short"?"Short break":"Long break"} <input type="number" min="1" max="120" step="1" data-pl="${m}" value="${st.len[m]}"> min</label>`).join("")}</div>`; }
+  let panel = null, anchor = null;
+  function place(){ if (!panel || !anchor) return; const r = anchor.getBoundingClientRect(), w = 320;
+    panel.style.top = (r.bottom+8)+"px"; panel.style.left = Math.max(8, Math.min(window.innerWidth-w-8, r.right-w))+"px"; }
+  function paint(){ mount(); tick(); document.querySelectorAll(".pomopill").forEach(b=>{ const n = b.querySelector(".pn"), want = st.run && st.mode==="focus" && st.music && playing();
+      if (want && !n) b.insertAdjacentHTML("beforeend", `<span class="pn">${NOTE}</span>`); if (!want && n) n.remove(); });
+    if (panel) { const L0 = document.getElementById("pomoLens"), lensOpen = !!(L0 && !L0.hidden); panel.innerHTML = panelHTML(); if (lensOpen) document.getElementById("pomoLens").hidden = false; } }
+  function open(btn){ if (panel) { close(); return; } anchor = btn; panel = document.createElement("div"); panel.className="pomopanel"; document.body.appendChild(panel); paint(); place(); }
+  function close(){ if (panel) panel.remove(); panel = null; anchor = null; }
+  document.addEventListener("click", e=>{
+    const p = e.target.closest(".pomopill"); if (p) { e.preventDefault(); open(p); return; }
+    if (!panel) return; if (!panel.contains(e.target)) { close(); return; }
+    const m = e.target.closest("[data-pm]"); if (m) { setMode(m.dataset.pm, false); return; }
+    const a = e.target.closest("[data-pa]"); if (a) { const k = a.dataset.pa;
+      if (k==="start") start(); else if (k==="pause") pause(); else if (k==="reset") reset();
+      else if (k==="skip") { st.run=false; finish(); }
+      else if (k==="lens") { const L = document.getElementById("pomoLens"); L.hidden = !L.hidden; }
+      else if (k==="mtoggle") { if (!yt) { st.music=true; save(); loadAPI(); ytWant=true; setTimeout(()=>{ try{ yt && ytReady && yt.playVideo(); }catch(e){} }, 1500); return; }
+        try{ playing() ? yt.pauseVideo() : yt.playVideo(); }catch(e){} setTimeout(paint, 300); }
+      return; }
+    const t = e.target.closest("[data-pt]"); if (t) { st.track = +t.dataset.pt; save(); loadTrack(); paint(); return; }
+  });
+  document.addEventListener("change", e=>{
+    if (e.target.id==="pmOn") { st.music = e.target.checked; save(); sync(); paint(); }
+    if (e.target.dataset && e.target.dataset.pl) { const v = Math.max(1, Math.min(120, Math.round(+e.target.value||1))); st.len[e.target.dataset.pl] = v; if (!st.run && st.mode===e.target.dataset.pl) st.left = v*60; save(); tick(); }
+  });
+  document.addEventListener("input", e=>{ if (e.target.id==="pmVol") { st.vol = +e.target.value; save(); try{ yt && ytReady && yt.setVolume(st.vol); }catch(er){} } });
+  document.addEventListener("submit", e=>{ if (e.target.id!=="pmForm") return; e.preventDefault();
+    const inp = document.getElementById("pmUrl"), r = parseYT(inp.value);
+    if (!r) { inp.value=""; inp.placeholder="That isn't a YouTube link"; return; }
+    st.custom = Object.assign({name:r.list ? "Your playlist" : "Your video"}, r); st.track = -1; save(); loadTrack(); paint(); });
+  window.addEventListener("resize", place); document.addEventListener("keydown", e=>{ if (e.key==="Escape") close(); });
+  new MutationObserver(mount).observe(document.documentElement, {childList:true, subtree:true});
+  window.JJPOMO = {mount, open, state:()=>st};
+  if (st.run && st.mode==="focus" && st.music) document.addEventListener("click", function once(){ document.removeEventListener("click", once, true); sync(); }, true);
+  mount();
+})();
