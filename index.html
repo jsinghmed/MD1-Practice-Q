@@ -1405,6 +1405,7 @@ button.dst:hover{background:var(--hover)}
 <script src="crs-embryology.js?v=35"></script>
 <script src="crs-histology.js?v=3"></script>
 <script src="crs-genetics.js?v=4"></script>
+<script src="eth-final.js?v=1"></script>
 <script src="genetics-blueprint.js?v=1"></script>
 <script src="pbmr.js?v=1"></script>
 <script src="mocks.js?v=4"></script>
@@ -1430,7 +1431,7 @@ const COURSES = [
   {id:"fbs", name:"FBS", full:"Foundations of Basic Sciences", year:"MD1"},
   {id:"msk", name:"MSK", full:"Musculoskeletal", year:"MD1"},
   {id:"crs", name:"CRS", full:"Cardiovascular & Respiratory Systems", year:"MD1"},
-  {id:"eth", name:"Ethics", full:"Medical Ethics", count:102, year:"MD1", minor:true},
+  {id:"eth", name:"Ethics", full:"Medical Ethics", count:152, year:"MD1", minor:true},
   {id:"gen", name:"Genetics", full:"Medical Genetics", year:"MD1", minor:true},
   {id:"pbmr", name:"PBMR", full:"PBMR · Research Methods", year:"MD1", noNbme:true, minor:true},
   // MD2 modules: empty until questions are added (give sections course:"rns" / "ghs" / "ers").
@@ -1528,6 +1529,9 @@ const SECTIONS = [
   {course:"gen", name:"Genetics", all:"All Genetics", prefix:"cgn", topics:window.CRS_GEN_TOPICS, hideTopics:true, qs:window.CRS_GEN_QUESTIONS,
    // The school's practice quizzes (Quiz 8–10), grouped by lecture, then topic; plus one list per final exam blueprint topic
    extra:lecExtras(window.CRS_GEN_LECTURES||[]).concat(window.GEN_BLUEPRINT && window.genBp ? window.GEN_BLUEPRINT.map(b=>({main:true, hide:true, name:b.k+". "+b.name, key:"Final Exam Blueprint · "+b.k, f:q=>window.genBp(q)===b.k})) : [])},
+  {course:"eth", name:"Ethics Final Review", all:"All Ethics Final Review", prefix:"efr", topics:window.ETH_FIN_TOPICS, hideTopics:true, qs:window.ETH_FIN_QUESTIONS,
+   // One question per bullet of the final review sheet, grouped by the final exam blueprint lectures
+   extra:lecExtras(window.ETH_FIN_LECTURES||[])},
   {course:"pbmr", name:"PBMR", all:"All PBMR", prefix:"pbm", topics:window.PBMR_TOPICS, hideTopics:true, qs:window.PBMR_QUESTIONS,
    // Practice questions grouped by lecture (no NBME dashboard for PBMR)
    extra:lecExtras(window.PBMR_LECTURES||[])},
@@ -6199,7 +6203,7 @@ window.JJ_STATS = function(st){
 // ---- Updates: version.json says which version is live. When it's newer than this page, a card offers a refresh
 // (skips the logo intro). After a refresh to a new version, "What's new" lists every change since the last one seen.
 const JJ_VERSION = "2026-12-02b";
-const JJ_BUILD = "20261203021330";      // changes on every push, quiet ones included
+const JJ_BUILD = "20261203040400";      // changes on every push, quiet ones included
 const UPD_ICON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>';
 let updLater = "";
 async function updFetch(){ const r = await fetch("version.json?t=" + Date.now(), {cache:"no-store"}); if (!r.ok) throw new Error(r.status); return r.json(); }
