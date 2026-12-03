@@ -2535,16 +2535,17 @@ async function admLoad(u){
   if (admLoaded || admBusy || !isAdminUser(u)) return;
   admBusy = true;
   try {
-    const d = await firebase.firestore().collection("users").doc(ADMQ_OWNER).collection("private").doc("adminQs").get();
-    if (!d.exists) return;
-    const dat = d.data();
-    if (dat.s) { const D = JSON.parse(dat.s);
-      (D.sections||[]).forEach(s=>{ if (!SEC_BY_PFX[s.prefix] && COURSE_BY_ID[s.course]) addSection({course:s.course, name:s.name, all:s.all, prefix:s.prefix, topics:s.topics||[], qs:s.qs, adminOnly:true}); }); }
+    try {
+      const d = await firebase.firestore().collection("users").doc(ADMQ_OWNER).collection("private").doc("adminQs").get();
+      if (d.exists) { const dat = d.data();
+        if (dat.s) { const D = JSON.parse(dat.s);
+          (D.sections||[]).forEach(s=>{ if (!SEC_BY_PFX[s.prefix] && COURSE_BY_ID[s.course]) addSection({course:s.course, name:s.name, all:s.all, prefix:s.prefix, topics:s.topics||[], qs:s.qs, adminOnly:true}); }); } }
+    } catch(e) { console.warn("admin questions:", e && e.message || e); }
     let uk = ""; try { uk = localStorage.getItem("jj_ukey"); } catch(e) {}
     if (uk) { try { await usmleLoadEnc(uk); } catch(e) { console.warn("USMLE bank:", e && e.message || e); } }
     admLoaded = true; if (window.JJ_RESTAT) JJ_RESTAT();
-    if (String(S.cur||"").startsWith("rrv:")) renderAll(); else try { renderChaps(); } catch(e) {}
-  } catch(e) { console.warn("admin questions:", e && e.message || e); }
+    if (String(S.cur||"").startsWith("rrv:")) renderAll(); else { try { renderChaps(); } catch(e) {} if (usmleOK) { try { renderAll(); } catch(e) {} } }
+  } catch(e) { console.warn("admin load:", e && e.message || e); }
   finally { admBusy = false; }
 }
 // USMLE QBank files: encrypted question banks kept in the repo (useless without a personal key). Each file = 12-byte IV + AES-GCM(gzip(JSON {images:[...], sections:[...]})).
@@ -2561,14 +2562,28 @@ async function usmleDataKey(personal){
   }
   throw new Error("this key isn't on the list");
 }
+let usmleOK = false;
+async function usmleGet(f, key){
+  let err;
+  for (let i=0; i<4; i++) {
+    try {
+      const r = await fetch(f, {cache:"no-cache"}); if (!r.ok) throw new Error(f+" "+r.status);
+      const buf = await r.arrayBuffer();
+      const plain = await crypto.subtle.decrypt({name:"AES-GCM", iv:new Uint8Array(buf.slice(0,12))}, key, buf.slice(12));
+      return JSON.parse(await new Response(new Blob([plain]).stream().pipeThrough(new DecompressionStream("gzip"))).text());
+    } catch(e) { err = e; await new Promise(r=>setTimeout(r, 400*(i+1))); }
+  }
+  throw err;
+}
 async function usmleLoadEnc(k){
   const key = await usmleDataKey(k);
-  for (const f of USMLE_FILES) {
-    const r = await fetch(f, {cache:"no-cache"}); if (!r.ok) continue;
-    const buf = await r.arrayBuffer();
-    const plain = await crypto.subtle.decrypt({name:"AES-GCM", iv:new Uint8Array(buf.slice(0,12))}, key, buf.slice(12));
-    const D = JSON.parse(await new Response(new Blob([plain]).stream().pipeThrough(new DecompressionStream("gzip"))).text());
-    const imgs = D.images || [], fix = t => typeof t === "string" ? t.replace(/@img:(\d+)/g, (m,i)=>imgs[+i] || "") : t;
+  // all five banks download and decrypt together; each retries on its own, and a failure in one never blocks the others
+  const res = await Promise.allSettled(USMLE_FILES.map(f=>usmleGet(f, key)));
+  let ok = 0;
+  res.forEach((r,i)=>{
+    if (r.status !== "fulfilled") { console.warn("USMLE bank file failed:", USMLE_FILES[i], r.reason && r.reason.message || r.reason); return; }
+    ok++;
+    const D = r.value, imgs = D.images || [], fix = t => typeof t === "string" ? t.replace(/@img:(\d+)/g, (m,i)=>imgs[+i] || "") : t;
     (D.sections||[]).forEach(sec=>{
       if (SEC_BY_PFX[sec.prefix] || !COURSE_BY_ID[sec.course]) return;
       sec.qs.forEach(q=>{ if (q.s) q.s = fix(q.s); if (q.eimg) q.eimg = q.eimg.map(fix); if (q.chtml) q.c = q.c.map(fix); });
@@ -2576,7 +2591,9 @@ async function usmleLoadEnc(k){
       const extra = (sec.groups||[]).flatMap(([sy,ts])=>[{main:true, name:sy, key:sy, f:q=>q.sys===sy}].concat(ts.map(t=>({name:t, key:sy+" · "+t, f:q=>q.sys===sy && q.t===t}))));
       addSection({course:sec.course, name:sec.name, all:sec.all, prefix:sec.prefix, topics:sec.topics||[], qs:sec.qs, adminOnly:true, hideTopics:!!sec.groups, extra});
     });
-  }
+  });
+  if (ok) usmleOK = true;
+  if (ok < USMLE_FILES.length) throw new Error(ok+" of "+USMLE_FILES.length+" banks loaded");
 }
 (function admWatch(){
   if (!(window.firebase && firebase.apps && firebase.apps.length && firebase.auth)) { setTimeout(admWatch, 500); return; }
@@ -3849,6 +3866,7 @@ function mockCards(){
 }
 // USMLE QBank (admins only): upload a question file into the private admin Firestore doc.
 function usmleCard(){
+  if (usmleOK) return "";   // already unlocked on this device: no key box, no upload box
   setTimeout(usmleWire, 0);
   const u = thxUser(), owner = u && u.uid===ADMQ_OWNER, n = course().items.length;
   return `<div class="card dcard"><div class="dch"><h3>USMLE QBank · admins only</h3><span class="dmeta">${n ? n+" questions loaded" : "No questions yet"}</span></div>
