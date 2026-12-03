@@ -251,12 +251,22 @@
       <span class="who"><b>${esc(user.displayName || "Signed in")}</b><span>${esc(user.email || "")}</span><span class="jjsync" id="jjSyncTime">Sync on</span></span>
       ${isAdmin(user) ? `<a href="admin.html" id="jjAdminLink" title="See who uses the site">Admin</a>` : ""}<button id="jjSignOut" title="Sign out">Sign out</button>`;
     $("jjSignOut").onclick = signOut;
+    samsLink(el, user);
     if (isAdmin(user) && !window.JJ_PENDWATCH) {                       // admins see how many people are waiting for approval
       window.JJ_PENDWATCH = db.collection("users").where("approved", "==", false).onSnapshot(sn=>{
         const n = sn.docs.filter(x=>{ const v = x.data(); return v.requestedAt && !v.blocked; }).length, a = $("jjAdminLink");
         if (a) { a.textContent = n ? `Admin · ${n} request${n===1?"":"s"}` : "Admin"; a.style.borderColor = n ? "var(--acc)" : ""; a.style.fontWeight = n ? "700" : ""; a.title = n ? `${n} ${n===1?"person is":"people are"} waiting for approval` : "See who uses the site"; }
       }, ()=>{});
     }
+  }
+  // The SAMS office link shows for one account only (matched by SHA-256 fingerprint, like sams/sams.js).
+  async function samsLink(el, u){
+    if (!u || !u.email || !window.crypto || !crypto.subtle) return;
+    const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(u.email.toLowerCase()));
+    if ([...new Uint8Array(d)].map(b=>b.toString(16).padStart(2,"0")).join("") !== "c7d9153f9ae648f1a03e67afba7a14247d17f3247e86ffd802d96ef6012a724c") return;
+    const out = el.querySelector("#jjSignOut"); if (!out || el.querySelector("#jjSamsLink")) return;
+    const a = document.createElement("a"); a.href = "sams.html"; a.id = "jjSamsLink"; a.textContent = "SAMS"; a.title = "Open the SAMS office";
+    el.insertBefore(a, out);
   }
   function esc(t){ return String(t).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
 

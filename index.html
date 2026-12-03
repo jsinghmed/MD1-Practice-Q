@@ -3002,7 +3002,7 @@ function acctInfo(){ const a = $("jjAcct"); if (!a) return null; const w = a.que
 function acctMenu(btn){
   const p = $("acctPop"); if (!p) return;
   if (!p.hidden) { p.hidden = true; return; }
-  const me = acctInfo() || {name:"Signed in", email:"", av:""}, dark = document.documentElement.getAttribute("data-theme")!=="light", adm = !!$("jjAdminLink"), acc = S.timeAcc || 1;
+  const me = acctInfo() || {name:"Signed in", email:"", av:""}, dark = document.documentElement.getAttribute("data-theme")!=="light", adm = !!$("jjAdminLink"), sams = !!$("jjSamsLink"), acc = S.timeAcc || 1;
   const zi = ZOOMS.findIndex(z=>Math.abs(z[0]-zoomV)<.001);
   p.innerHTML = `<div class="aphead"><span class="apav">${me.av}</span><div><b>${esc(me.name)}</b><small>${esc(me.email)}</small></div></div>
     <button class="aprow" data-acct="settings"><span>Settings</span></button>
@@ -3012,7 +3012,7 @@ function acctMenu(btn){
     <div class="apsep"></div>
     <div class="aprow"><span>Time Accommodations<small>Extra time on timed tests and mocks</small></span><select class="apsel" data-accttime>${[1,1.25,1.5,2].map(x=>`<option value="${x}" ${x===acc?"selected":""}>${x}x</option>`).join("")}</select></div>
     <div class="apsep"></div>
-    <button class="aprow" data-acct="help"><span>Help</span></button>${adm ? `<button class="aprow" data-acct="admin"><span>${esc($("jjAdminLink").textContent)}</span></button>` : ""}
+    <button class="aprow" data-acct="help"><span>Help</span></button>${adm ? `<button class="aprow" data-acct="admin"><span>${esc($("jjAdminLink").textContent)}</span></button>` : ""}${sams ? `<button class="aprow" data-acct="sams"><span>SAMS Office</span></button>` : ""}
     <div class="apsep"></div><button class="aprow apout" data-acct="signout"><span>Log Out</span></button>`;
   const r = (btn || $("tbAvatar")).getBoundingClientRect();
   p.style.top = (r.bottom + 8) + "px"; p.style.left = "auto"; p.style.right = Math.max(12, innerWidth - r.right) + "px"; p.hidden = false;
@@ -5969,7 +5969,7 @@ document.addEventListener("click", e=>{
   { const th = t.closest("[data-acctth]"); if (th) { if ((document.documentElement.getAttribute("data-theme")==="light" ? "light" : "dark") !== th.dataset.acctth) { $("themeBtn").click(); renderTopbar(); } $("acctPop").hidden = true; acctMenu(); return; } }
   if (!t.closest("#acctPop") && $("acctPop") && !$("acctPop").hidden) $("acctPop").hidden = true;
   { const am = t.closest("[data-acct]"); if (am) { $("acctPop").hidden = true; const k = am.dataset.acct;
-      if (k==="theme") { $("themeBtn").click(); renderTopbar(); } else if (k==="signout") { const b = $("jjSignOut"); if (b) b.click(); } else if (k==="admin") { location.href = "admin.html"; } else { view = k; renderAll(); $("main").scrollTo({top:0}); } return; } }
+      if (k==="theme") { $("themeBtn").click(); renderTopbar(); } else if (k==="signout") { const b = $("jjSignOut"); if (b) b.click(); } else if (k==="admin") { location.href = "admin.html"; } else if (k==="sams") { location.href = "sams.html"; } else { view = k; renderAll(); $("main").scrollTo({top:0}); } return; } }
   if (t.closest("#tbTheme")) { $("themeBtn").click(); renderTopbar(); return; }
   if (t.closest("#themeBtn")) { setTheme(document.documentElement.getAttribute("data-theme")==="light" ? "dark" : "light"); return; }
   if (t.closest("#searchClr") || t.closest("#searchBack")) {
@@ -6798,7 +6798,7 @@ function playIntro(){
 })();
 </script>
 <script>document.write('<script src="firebase-config.js?t=' + Date.now() + '"><\/script>');</script>
-<script src="auth.js?v=47"></script>
+<script src="auth.js?v=48"></script>
 <script>
 // Fail closed: if sign-in can't load (blocked, missing or failed file), the site stays locked instead of opening.
 setTimeout(function(){
