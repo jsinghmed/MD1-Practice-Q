@@ -2571,7 +2571,7 @@ async function usmleLoadEnc(k){
     const imgs = D.images || [], fix = t => typeof t === "string" ? t.replace(/@img:(\d+)/g, (m,i)=>imgs[+i] || "") : t;
     (D.sections||[]).forEach(sec=>{
       if (SEC_BY_PFX[sec.prefix] || !COURSE_BY_ID[sec.course]) return;
-      sec.qs.forEach(q=>{ if (q.eimg) q.eimg = q.eimg.map(fix); if (q.chtml) q.c = q.c.map(fix); });
+      sec.qs.forEach(q=>{ if (q.s) q.s = fix(q.s); if (q.eimg) q.eimg = q.eimg.map(fix); if (q.chtml) q.c = q.c.map(fix); });
       // Organized by body system (broad subject), then topic under it; every question keeps its document ID (q.qid).
       const extra = (sec.groups||[]).flatMap(([sy,ts])=>[{main:true, name:sy, key:sy, f:q=>q.sys===sy}].concat(ts.map(t=>({name:t, key:sy+" · "+t, f:q=>q.sys===sy && q.t===t}))));
       addSection({course:sec.course, name:sec.name, all:sec.all, prefix:sec.prefix, topics:sec.topics||[], qs:sec.qs, adminOnly:true, hideTopics:!!sec.groups, extra});
