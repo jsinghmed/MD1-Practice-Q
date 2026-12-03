@@ -2654,7 +2654,7 @@ async function ethLoad(u){
     const d = await firebase.firestore().collection("ethics").doc("qs").get();
     if (!d.exists) { ethErr = "missing"; return; }
     const D = JSON.parse(d.data().s);
-    ethSec = {course:"eth", name:"Medical Ethics", all:"All Ethics", prefix:"eth", topics:D.topics, qs:D.qs};
+    ethSec = {course:"eth", name:"Kaplan Midterm Review", all:"All Kaplan Midterm Review", prefix:"eth", topics:D.topics, qs:D.qs};
     addSection(ethSec); ethErr = ""; if (window.JJ_RESTAT) JJ_RESTAT();
   } catch(e) { ethErr = String(e && e.message || e); }
   finally { ethBusy = false; if (S.course==="eth") renderAll(); }
@@ -4191,7 +4191,7 @@ function qxPass(q, X, skip){
 }
 function qxTree(){   // subjects -> lectures -> topics, for the current module
   return courseSecs().filter(s=>!s.nbme).map(sec=>{ const G = qbGroups(sec);
-    return {sec, lecs:G.groups.map(g=>({c:g.lec, kids:g.kids, chips:g.chips})), extra:G.head.concat(G.bottom)}; });
+    return {sec, lecs:G.groups.filter(g=>!/^(Easy|Hard) questions/.test(g.lec.name)).map(g=>({c:g.lec, kids:g.kids, chips:g.chips})), extra:G.head.concat(G.bottom).filter(c=>!/^(Easy|Hard) questions/.test(c.name))}; });
 }
 function qxPool(X, T){ // selected ids in display order (before filters); nothing ticked = the whole module
   const out = [], seen = new Set(), add = ids=>ids.forEach(id=>{ if (!seen.has(id) && byId[id]) { seen.add(id); out.push(id); } });
@@ -6492,7 +6492,7 @@ window.JJ_STATS = function(st){
 // ---- Updates: version.json says which version is live. When it's newer than this page, a card offers a refresh
 // (skips the logo intro). After a refresh to a new version, "What's new" lists every change since the last one seen.
 const JJ_VERSION = "2026-12-02b";
-const JJ_BUILD = "20261203162444";      // changes on every push, quiet ones included
+const JJ_BUILD = "20261203162630";      // changes on every push, quiet ones included
 const UPD_ICON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>';
 let updLater = "";
 async function updFetch(){ const r = await fetch("version.json?t=" + Date.now(), {cache:"no-store"}); if (!r.ok) throw new Error(r.status); return r.json(); }
