@@ -6824,13 +6824,27 @@ window.NBME_QUIZZES = [
 "Lower peak systolic pressure"
 ],
 "a": 1,
-"e": "Step 1: dobutamine is a β1 agonist, so it raises contractility (positive inotropy).\nStep 2: preload (EDV) and afterload are unchanged, so the right side of the loop stays put.\nStep 3: a stronger ventricle ejects further at the same afterload, so the end-systolic point moves left: ESV falls and the loop gets wider (↑SV, ↑EF).",
+"e": "Dobutamine is a β1 agonist, so it makes the ventricle contract more forcefully: a positive inotropic effect. The stem holds everything else still. Heart rate, end-diastolic volume and mean arterial pressure are unchanged, which means preload and afterload are the same. Only contractility has changed.\n\nOn a pressure–volume loop, each determinant moves a different part of the loop. Preload sets the bottom-right corner (end-diastolic volume). Afterload sets the pressure the ventricle must reach before the aortic valve opens. Contractility sets how far the ventricle can squeeze against that pressure, which is the top-left corner, the end-systolic point.\n\nA stronger ventricle squeezing against the same pressure ejects further, so it stops at a smaller end-systolic volume. The right side of the loop stays put while the left side moves left, so the loop gets wider. Stroke volume and ejection fraction rise, which is exactly what is wanted in a failing, dilated heart.\n\nTakeaway: More contractility at the same preload and afterload = smaller ESV, wider loop, larger stroke volume.",
 "w": [
-"EDV is unchanged; a larger EDV would mean higher preload.",
+"A larger EDV is a preload change, as with a fluid bolus. The stem says EDV stayed the same.",
 "",
-"That is the pattern of reduced contractility.",
-"A rightward shift at the same width means more preload, not inotropy.",
-"Stronger ejection raises or keeps peak pressure; it doesn't lower it."
+"A larger ESV with a smaller stroke volume is what reduced contractility or higher afterload would do, the opposite of dobutamine.",
+"Shifting the loop right at the same width means more preload with no change in contractility; dobutamine changes the width.",
+"Peak systolic pressure is tied to afterload, and the stem says mean arterial pressure was unchanged."
+],
+"xp": {
+"ask": "The stem gives a drug and then pins down heart rate, end-diastolic volume and arterial pressure. The question asks how the pressure–volume loop changes. The real skill is recognizing which determinant of stroke volume the drug changes when the other two are held constant.",
+"core": "A pressure–volume loop is a picture of one heartbeat: the ventricle fills along the bottom, squeezes with both valves closed up the right side, ejects along the top and relaxes down the left side. Its width is the stroke volume.\n\nThree things shape it. Preload is how full the ventricle is at the end of filling: the bottom-right corner. Afterload is the pressure the ventricle has to beat to open the aortic valve and keep ejecting: how high the loop goes. Contractility is how hard the muscle can squeeze at a given filling: how far left the ventricle can get before it stops, the end-systolic point.\n\nDobutamine stimulates β1 receptors and raises contractility. With filling and arterial pressure unchanged, the ventricle simply squeezes further, so it ends with less blood left behind. The loop widens toward the left, and stroke volume rises.",
+"pick": [
+"This choice describes what a fluid bolus does. It is tempting because a larger stroke volume is correct. But the larger stroke volume here comes from squeezing further, not filling more, and the stem says end-diastolic volume did not change.",
+"",
+"This is the reverse of the right answer and is what a failing ventricle or a jump in afterload looks like. It can be picked if dobutamine is mistaken for a negative inotrope. Dobutamine strengthens contraction, so the ventricle empties further.",
+"A loop shifted to the right is tempting if you think any improvement moves the loop. A rightward shift with the same width is a preload effect. Contractility changes the width by moving the left side.",
+"A lower peak pressure is tempting if you think a stronger heart works more easily. Peak systolic pressure tracks the arterial pressure the ventricle ejects into, and the stem holds mean arterial pressure steady."
+]
+},
+"fig": [
+"figs/lib/pv-loop-shifts.svg"
 ]
 },
 {
@@ -6844,13 +6858,27 @@ window.NBME_QUIZZES = [
 "4 L/min"
 ],
 "a": 3,
-"e": "Fick principle: CO = O₂ consumption ÷ (arterial O₂ − mixed venous O₂).\nThe A–V difference is 20 − 15 = 5 mL/dL = 50 mL/L.\nCO = 300 mL/min ÷ 50 mL/L = 6 L/min.",
+"e": "The Fick principle says that the oxygen the body consumes each minute must equal the oxygen the blood picks up in the lungs each minute. Every litre of blood that passes through the lungs gains a fixed amount of oxygen: the difference between arterial and mixed venous O₂ content. So if you know how much oxygen the body uses and how much each litre picks up, you can work out how many litres must flow per minute.\n\nThe A–V difference here is 20 − 15 = 5 mL O₂ per dL, which is 50 mL O₂ per litre (there are 10 dL in a litre). The body uses 300 mL O₂ per minute. Cardiac output = 300 ÷ 50 = 6 L/min.\n\nTwo details matter. Mixed venous blood must be sampled from the pulmonary artery, where blood from every part of the body has mixed. And the units must match: converting mL/dL to mL/L is the step most often missed.\n\nTakeaway: CO = O₂ consumption ÷ (arterial − mixed venous O₂ content); 300 ÷ 50 = 6 L/min.",
 "w": [
-"This divides 300 by 200 and forgets the A–V difference.",
-"This uses the content in mL/dL as if it were mL/L.",
-"This adds the two contents instead of subtracting them.",
+"1.5 L/min comes from dividing the A–V difference by the O₂ consumption or mixing up units.",
+"15 L/min comes from forgetting the dL-to-L conversion only partly; the correct difference is 50 mL/L, giving 6 L/min.",
+"8.6 L/min does not come from these numbers; it may come from dividing by the arterial content in the wrong units.",
 "",
-"This is not 300 divided by 50 mL/L."
+"4 L/min would need an A–V difference of 75 mL/L; the difference here is 50 mL/L."
+],
+"xp": {
+"ask": "The stem gives oxygen consumption and the oxygen contents of arterial and mixed venous blood, and asks for cardiac output. It is testing the Fick principle and, just as much, careful unit conversion.",
+"core": "Imagine standing at the lungs and watching blood go by. Each litre arrives with a certain amount of oxygen and leaves with more. The extra amount it picks up is the arterial minus the mixed venous oxygen content.\n\nOver a minute, the total oxygen picked up must equal the oxygen the body uses, otherwise oxygen would be piling up or running out. So: oxygen used per minute = litres per minute × oxygen picked up per litre. Rearranged: litres per minute (the cardiac output) = oxygen used ÷ oxygen picked up per litre.\n\nHere each decilitre picks up 5 mL, so each litre picks up 50 mL. The body uses 300 mL per minute, so 300 ÷ 50 = 6 litres must flow each minute.",
+"pick": [
+"1.5 L/min usually comes from dividing the wrong way round or mixing decilitres with litres. Check units: oxygen use in mL/min divided by mL/L gives L/min.",
+"15 L/min is a classic unit slip: dividing 300 by 20 (the arterial content alone) or using the A–V difference per decilitre incorrectly. The difference is 5 mL/dL, which is 50 mL/L, and 300 ÷ 50 = 6.",
+"8.6 L/min does not follow from any correct use of the numbers. It often comes from dividing by the wrong content. The Fick principle always uses the difference between arterial and venous content.",
+"",
+"4 L/min feels like a normal resting output, so it can be picked on instinct. But the numbers give 6 L/min. Trust the calculation over a remembered normal value."
+]
+},
+"fig": [
+"figs/lib/fick-principle.svg"
 ]
 },
 {
@@ -6864,13 +6892,27 @@ window.NBME_QUIZZES = [
 "Wider loop with larger ESV"
 ],
 "a": 0,
-"e": "Step 1: losing blood lowers venous return, so ventricular filling falls.\nStep 2: lower filling = lower EDV = lower preload, so the bottom-right corner of the loop moves left.\nStep 3: by the Frank–Starling law, less stretch gives a weaker beat, so stroke volume falls: the loop is narrower.",
+"e": "Losing a litre of blood quickly lowers the volume of blood returning to the heart. With less venous return, the ventricle fills less during diastole, so end-diastolic volume falls. That is a fall in preload.\n\nThe question asks what happens before any reflexes act, so contractility and arterial pressure have not yet had time to change. With less filling, the muscle fibers are less stretched at the start of the beat, and by the Frank–Starling law a less stretched ventricle contracts less forcefully and ejects less. Stroke volume falls.\n\nOn the pressure–volume loop, the bottom-right corner (end-diastolic volume) moves to the left while the end-systolic point stays about the same, so the loop becomes narrower. Over the next seconds, the baroreceptor reflex will raise heart rate, contractility and venous tone to fight back.\n\nTakeaway: Hemorrhage lowers preload: smaller EDV, smaller stroke volume, narrower loop.",
 "w": [
 "",
-"That is what more venous return would do.",
-"Less filling lowers, not raises, the pressure generated.",
-"A smaller ESV at the same EDV means more contractility.",
-"Less preload makes the loop narrower, not wider."
+"A larger EDV would need more venous return, as with a fluid bolus; blood loss does the opposite.",
+"Peak systolic pressure would not rise before reflexes act; with less volume it tends to fall.",
+"A smaller ESV at the same EDV is a contractility increase, which needs sympathetic activity; the stem says no reflexes have acted yet.",
+"A wider loop means a larger stroke volume, the opposite of what happens with less filling."
+],
+"xp": {
+"ask": "The stem describes acute blood loss and asks how the pressure–volume loop looks before any reflexes kick in. It is testing whether you can identify a pure preload change and predict its effect on stroke volume.",
+"core": "Blood returning to the heart is what fills it. Lose a litre of blood and less comes back, so the ventricle starts each beat less full. That starting fullness is preload.\n\nThe heart responds to how full it is: a fuller, more stretched ventricle beats more strongly, and a less full one beats more weakly. That is the Frank–Starling law, and it works beat by beat without any nerves. So with less filling, the ventricle ejects less.\n\nOn the loop, the filling corner moves left (less volume), the ventricle empties to about the same end point, and the loop gets narrower. The reflexes that come later, a faster heart rate and stronger contraction from sympathetic activity, are deliberately excluded by the stem.",
+"pick": [
+"",
+"A larger EDV is tempting if you mix up the direction of the change. Blood loss means less comes back to the heart, so the ventricle fills less, not more.",
+"A higher peak pressure is tempting if you think of the body's response to bleeding, which raises resistance and heart rate. But the stem says before reflexes act. On its own, a less full ventricle generates less, not more, pressure.",
+"A smaller ESV is tempting because the sympathetic reflex will soon make the heart squeeze harder. That is a contractility effect, and it comes after the moment the stem asks about.",
+"A wider loop is tempting if you remember that loops change width with stroke volume but get the direction wrong. Less filling means a smaller stroke volume and a narrower loop."
+]
+},
+"fig": [
+"figs/lib/pv-loop-shifts.svg"
 ]
 },
 {
@@ -6884,13 +6926,27 @@ window.NBME_QUIZZES = [
 "Larger ESV and smaller stroke volume"
 ],
 "a": 4,
-"e": "Step 1: phenylephrine is an α1 agonist, so it constricts arterioles and raises aortic pressure = higher afterload.\nStep 2: the aortic valve opens later at a higher pressure, and the ventricle can't shorten as far against it.\nStep 3: so ejection stops at a larger ESV. With EDV and contractility unchanged, stroke volume and EF fall.",
+"e": "Phenylephrine is an α1 agonist. It constricts arterioles, raising total peripheral resistance and aortic pressure. For the left ventricle, a higher aortic pressure is a higher afterload: it has to generate more pressure to open the aortic valve and keep ejecting against more resistance.\n\nThe stem blocks reflex changes in heart rate and contractility, so the ventricle squeezes with the same strength from the same starting volume. Against higher pressure, it spends longer in isovolumetric contraction building enough pressure to open the valve, and it cannot shorten as far before ejection stops. Ejection ends at a larger end-systolic volume.\n\nWith end-diastolic volume unchanged and end-systolic volume larger, stroke volume and ejection fraction both fall. On the pressure–volume loop, the loop becomes taller (higher pressures) and narrower (smaller stroke volume).\n\nTakeaway: Higher afterload with unchanged contractility = larger ESV, smaller stroke volume, taller and narrower loop.",
 "w": [
-"That pattern means more contractility or less afterload.",
-"Afterload doesn't change EDV in the next beats; ESV rises.",
-"EF falls because SV falls at the same EDV.",
-"It gets longer, because pressure must climb higher to open the valve.",
+"A smaller ESV and larger stroke volume describe increased contractility or lower afterload, the opposite of phenylephrine.",
+"A smaller EDV would be a preload change. Phenylephrine raises pressure, not filling, and the immediate effect is on ESV.",
+"Ejection fraction falls because stroke volume falls while EDV stays the same.",
+"Isovolumetric contraction gets longer, because the ventricle needs more time to build pressure above the higher aortic pressure.",
 ""
+],
+"xp": {
+"ask": "The stem raises aortic pressure with phenylephrine and blocks the reflexes, then asks what happens to the next few beats. It is testing how afterload alone changes ventricular emptying.",
+"core": "Afterload is the load the ventricle has to push against to get blood out, and in practice it tracks aortic pressure. Raise aortic pressure and the ventricle has to work harder for every millilitre it ejects.\n\nPicture the muscle shortening against a weight. A heavier weight means it takes longer to start lifting and it cannot lift as far. For the ventricle, that means a longer wait before the aortic valve opens, and ejection stopping while more blood is still inside.\n\nSo end-systolic volume rises. Because the ventricle started equally full, stroke volume falls by the same amount, and ejection fraction falls too. On the loop, the top goes higher and the left side moves right: a taller, narrower loop.",
+"pick": [
+"This choice is the opposite effect, what you would see with a vasodilator or an inotrope. It is tempting if phenylephrine's effect on blood pressure is read as helping the heart. Higher pressure makes ejection harder, not easier.",
+"A smaller EDV is tempting if you think of a preload change. Phenylephrine works on arterioles and raises pressure; its immediate effect on the ventricle is on how far it can empty, not how full it gets.",
+"A rising ejection fraction is tempting if you think a higher blood pressure reflects a stronger heart. The heart is not stronger; it is ejecting less against more pressure, so EF falls.",
+"A shorter isovolumetric contraction is tempting if you think higher pressure speeds things up. In fact the ventricle needs longer to raise its pressure above the higher aortic pressure, so this phase gets longer.",
+""
+]
+},
+"fig": [
+"figs/lib/pv-loop-shifts.svg"
 ]
 },
 {
@@ -6904,13 +6960,28 @@ window.NBME_QUIZZES = [
 "Phospholamban releases its brake on SERCA"
 ],
 "a": 2,
-"e": "Step 1: more venous return stretches the ventricle, so sarcomeres start the beat longer.\nStep 2: this is the Frank–Starling law, which is intrinsic and needs no nerves.\nStep 3: longer sarcomeres have better actin–myosin overlap and troponin C binds Ca²⁺ more readily, so the same Ca²⁺ gives more force.",
+"e": "Raising the legs passively shifts blood from the legs back to the heart, so the ventricle fills more and end-diastolic volume rises. Stroke volume rises with it, and the stem says sympathetic tone has not changed. So this is the Frank–Starling mechanism, the heart's built-in response to stretch, not a nervous effect.\n\nWhy does a stretched heart muscle cell contract more strongly? Two things happen when sarcomeres start a beat at a longer length. The overlap between actin and myosin filaments moves closer to the ideal range, so more cross-bridges can form. More importantly, stretching makes the myofilaments more sensitive to calcium: troponin C binds Ca²⁺ more readily and the filaments are packed closer together. The same amount of calcium released by the sarcoplasmic reticulum therefore produces more force.\n\nNone of this needs β1 receptors, extra calcium channels or a faster heart rate. That is why the Frank–Starling law works in a denervated, transplanted heart.\n\nTakeaway: Frank–Starling: stretched sarcomeres are more Ca²⁺-sensitive and have better overlap, so the same Ca²⁺ gives more force.",
 "w": [
-"That is sympathetic inotropy; sympathetic tone didn't change.",
-"That is also a sympathetic, cAMP-driven effect.",
+"β1 stimulation raising cAMP is the sympathetic mechanism; the stem says sympathetic tone did not change.",
+"Opening more L-type Ca²⁺ channels per beat happens with β1 stimulation, not with stretch alone.",
 "",
-"Heart rate doesn't change stroke volume this way.",
-"That is a PKA effect after β1 stimulation."
+"Heart rate does not explain a stronger individual beat, and the SA node rate is not the cellular mechanism of Frank–Starling.",
+"Releasing phospholamban's brake on SERCA is a PKA (sympathetic) effect that speeds relaxation, not the response to stretch."
+],
+"xp": {
+"ask": "The stem describes more filling leading to a bigger stroke volume with no change in nerve activity, and asks what happens inside the muscle cell to make the beat stronger. It is testing the cellular basis of the Frank–Starling law.",
+"core": "The Frank–Starling law says that the more the ventricle is filled, the harder it contracts. It is built into the muscle itself, so it works without any nerves or hormones.\n\nThe explanation lives in the sarcomere. When the ventricle fills more, each sarcomere starts the beat longer. At that longer length the thin and thick filaments are lined up closer to their best overlap, and, more importantly, troponin C becomes more sensitive to calcium. So when the sarcoplasmic reticulum releases its usual burst of calcium, more cross-bridges are switched on, and the cell produces more force.\n\nThat is why the answer is about calcium sensitivity, not about more calcium. The sympathetic system increases calcium; stretch makes the existing calcium more effective.",
+"pick": [
+"β1 and cAMP are tempting because they are the best-known way to make the heart beat harder. But the stem says sympathetic tone did not change. The stronger beat here comes from stretch, which works without any receptor.",
+"More L-type channels opening is tempting because more calcium entry does strengthen contraction. That is how sympathetic stimulation works. Stretch makes the same calcium more effective instead of bringing more in.",
+"",
+"A faster heart rate is tempting because heart rate is part of cardiac output. But the question is about why each beat is stronger, and the stem describes a change in filling, not rate.",
+"Phospholamban is tempting because it is another calcium-handling protein linked to contraction. But it is a PKA target that speeds relaxation and refilling of the SR, part of the sympathetic response. Stretch alone does not phosphorylate it."
+]
+},
+"fig": [
+"figs/lib/ec-coupling-cardiac.svg",
+"figs/lib/pv-loop-shifts.svg"
 ]
 },
 {
@@ -6924,13 +6995,27 @@ window.NBME_QUIZZES = [
 "Only volume work needs more O₂"
 ],
 "a": 1,
-"e": "Stroke work ≈ stroke volume × mean aortic pressure, so both changes raise external work equally.\nBut O₂ consumption tracks wall tension. Raising pressure raises tension much more than raising volume does.\nThat is why pressure work, as in hypertension or aortic stenosis, is far more costly in O₂ than volume work, as in exercise.",
+"e": "Stroke work, the external work the left ventricle does each beat, is roughly stroke volume × mean aortic pressure. So you can double it either by ejecting twice the volume at the same pressure or the same volume at twice the pressure. On paper, the two kinds of work are equal.\n\nThe heart's oxygen use does not follow external work, though. It follows wall tension, the force the muscle must generate and hold, and by the law of Laplace wall tension rises with the pressure the ventricle must develop (and with its radius). Generating a higher pressure means every fiber has to develop more tension throughout systole, which costs a lot of ATP. Ejecting a larger volume at a normal pressure raises tension much less.\n\nSo pressure work is far more expensive in oxygen than volume work. That is why hypertension and aortic stenosis strain the heart and cause angina more readily than the high-volume work of exercise.\n\nTakeaway: Pressure work costs much more O₂ than volume work because O₂ use tracks wall tension.",
 "w": [
-"Volume work is the cheaper kind.",
+"Volume work is the more efficient kind; it raises wall tension much less than pressure work.",
 "",
-"Wall tension, not just total work, sets O₂ use.",
-"Both raise O₂ use; more work needs more ATP.",
-"Both need more O₂, and pressure work needs the most."
+"The two kinds of work are equal in external work but not in O₂ cost, because O₂ use tracks wall tension.",
+"Both raise O₂ use; any increase in work needs more energy.",
+"Pressure work also needs more O₂, and in fact needs more than volume work."
+],
+"xp": {
+"ask": "The question sets up two ways of raising stroke work by the same amount, one by pressure and one by volume, and asks which costs more oxygen. It is testing whether you know what really drives myocardial oxygen use.",
+"core": "It is tempting to think that equal work means equal cost, as it would for a machine. Heart muscle is different: its oxygen use depends mostly on how much tension the muscle fibers have to develop and hold, not on how much blood moves.\n\nTo produce a higher pressure, every fiber in the wall has to pull harder and keep pulling throughout systole. That sustained tension is expensive. To eject more volume at a normal pressure, the fibers shorten further but do not need much more tension, so the extra cost is small.\n\nThat is why a heart facing high pressure, from hypertension or a narrow aortic valve, is prone to ischemia and hypertrophy, while the extra volume pumped during exercise is handled relatively efficiently.",
+"pick": [
+"Volume work costing more is tempting because moving more blood sounds like more effort. But oxygen use follows wall tension, and ejecting extra volume at normal pressure adds little tension. It is the efficient kind of work.",
+"",
+"Equal cost is tempting because the stem says the work is equal. That is true for external work, the pressure times volume product. The heart's oxygen use is set by wall tension, which rises much more with pressure.",
+"No change is tempting only if you think the heart is perfectly efficient. Any increase in work raises oxygen use; the question is which raises it more.",
+"This choice flips the answer. Volume work does need some extra oxygen, but pressure work needs much more. Picking this usually means the efficiency of volume work was remembered backward."
+]
+},
+"fig": [
+"figs/lib/pv-loop-shifts.svg"
 ]
 },
 {
@@ -6944,13 +7029,27 @@ window.NBME_QUIZZES = [
 "60%"
 ],
 "a": 3,
-"e": "Step 1: SV = CO ÷ HR = 4200 mL ÷ 70 = 60 mL.\nStep 2: EF = SV ÷ EDV = 60 ÷ 120 = 50%.\nThis is mildly reduced; normal is about 55–70%.",
+"e": "Ejection fraction is stroke volume divided by end-diastolic volume, but the stem gives cardiac output and heart rate instead of stroke volume, so there is one extra step.\n\nCardiac output is heart rate × stroke volume, so stroke volume = cardiac output ÷ heart rate. Convert the cardiac output to millilitres to keep the units the same: 4.2 L/min = 4200 mL/min. Then 4200 ÷ 70 = 60 mL per beat.\n\nNow the ejection fraction: 60 ÷ 120 = 0.5, or 50%. A normal ejection fraction is about 55–70%, so this is mildly reduced.\n\nTakeaway: SV = CO ÷ HR; EF = SV ÷ EDV; here 60 ÷ 120 = 50%.",
 "w": [
-"58% is the textbook normal, not this patient's value.",
-"35% would need an SV of 42 mL.",
-"71% would need an SV of 85 mL.",
+"58% is the textbook normal EF for an EDV of 120 mL and SV of 70 mL, not the value from these numbers.",
+"35% would need a stroke volume of 42 mL, which does not follow from 4200 ÷ 70.",
+"71% would need a stroke volume of about 85 mL.",
 "",
-"60 is the stroke volume in mL, not the EF."
+"60% treats the stroke volume of 60 mL as a percentage, skipping the division by EDV."
+],
+"xp": {
+"ask": "The stem gives cardiac output, heart rate and end-diastolic volume, and asks for the ejection fraction. It is testing whether you can chain two formulas together and keep the units straight.",
+"core": "Ejection fraction is the share of the blood in the full ventricle that is pumped out each beat. You need two numbers: how much is pumped per beat (stroke volume) and how much was there to start with (end-diastolic volume).\n\nStroke volume is not given, but you can get it from cardiac output, which is just stroke volume multiplied by heart rate. Divide 4200 mL per minute by 70 beats per minute and each beat pumps 60 mL.\n\nThen 60 out of 120 is half: an ejection fraction of 50%. That is a little below the normal range of about 55–70%.",
+"pick": [
+"58% is tempting because it is the classic normal EF taught with an EDV of 120 mL. But that assumes a stroke volume of 70 mL. Here the stroke volume works out to 60 mL.",
+"35% comes from an error in the first step. Recalculate: 4.2 L/min is 4200 mL/min, and 4200 ÷ 70 = 60 mL.",
+"71% would mean a stroke volume of about 85 mL. This usually comes from dividing 4200 by a smaller number or mis-reading the cardiac output.",
+"",
+"60% is the stroke volume read as a percentage. It is a natural slip after calculating 60 mL. The last step is to divide by the end-diastolic volume: 60 ÷ 120 = 50%."
+]
+},
+"fig": [
+"figs/lib/wiggers-diagram.svg"
 ]
 },
 {
@@ -6964,13 +7063,27 @@ window.NBME_QUIZZES = [
 "The atrial kick becomes too strong"
 ],
 "a": 0,
-"e": "Step 1: CO = SV × HR, so a faster rate should raise CO only if SV holds up.\nStep 2: diastole shortens much more than systole as heart rate rises, so filling time is cut.\nStep 3: less filling = lower EDV = lower preload, so SV falls by Frank–Starling. At 190/min, SV falls more than HR rises, so CO drops.",
+"e": "Cardiac output is stroke volume × heart rate, so you might expect a faster heart rate to raise it. That only works while stroke volume holds up, and at very high rates it does not.\n\nAs heart rate rises, the extra beats have to fit into the same minute, and nearly all the lost time comes out of diastole, because systole, the time needed to contract and eject, can only shorten a little. At 190/min each cycle lasts only about 0.3 s, leaving very little time for the ventricle to fill. End-diastolic volume falls, preload falls, and by the Frank–Starling law the ventricle ejects less. Stroke volume falls so much that the product of rate and stroke volume falls too.\n\nHer contractility is normal, so the problem is filling, not pumping. The low output explains her light-headedness and low blood pressure.\n\nTakeaway: At very fast rates, shortened diastole cuts filling and EDV, so stroke volume and cardiac output fall.",
 "w": [
 "",
-"Faster rates actually raise contractility slightly, the treppe effect.",
-"Nothing here raises aortic pressure.",
-"Contractility is normal, so ESV isn't the problem.",
-"Atrial systole is squeezed out, not strengthened."
+"The stem says contractility is normal, and in a healthy heart contractility tends to rise, not fall, with rate (the Bowditch effect).",
+"Afterload is set by arterial pressure, and her blood pressure has fallen, not risen.",
+"A larger ESV means poor emptying. The problem here is poor filling; she empties normally.",
+"The atrial kick cannot be “too strong”; at high rates the atria have less time and contribute relatively more, not less, to filling."
+],
+"xp": {
+"ask": "The stem describes a very fast heart rate, normal contractility and falling cardiac output, and asks why output dropped. It is testing the idea that filling time, not pumping strength, limits output at high heart rates.",
+"core": "Cardiac output is the amount pumped per beat times the number of beats. Speeding up the heart adds beats, but each beat can only pump what has filled the ventricle.\n\nFilling happens during diastole. When the heart rate climbs, the cycle gets shorter, and almost all the shortening comes out of diastole. At 190 per minute there is so little diastole that the ventricle cannot fill properly. A half-empty ventricle pumps out a small stroke volume.\n\nAt moderate rates the extra beats more than make up for the slightly smaller stroke volume. At very high rates, stroke volume falls faster than rate rises, and output drops. That is why patients with very fast tachycardias become light-headed and hypotensive even with a healthy heart muscle.",
+"pick": [
+"",
+"Falling contractility is tempting because her heart is failing to keep up. But the stem says contractility is normal, and a faster rate actually tends to increase contractility. The issue is how much blood is there to pump.",
+"Rising afterload is tempting if you think a fast heart must face higher pressure. Her blood pressure has fallen, so afterload is not the problem.",
+"Ejection stopping at a larger ESV is tempting if you think she is emptying poorly. A healthy ventricle with normal contractility still empties well. The ventricle simply starts the beat too empty.",
+"A too-strong atrial kick is tempting if you think the atria overwhelm the ventricles. The atrial kick becomes relatively more important at fast rates, because passive filling time is lost; it does not harm output."
+]
+},
+"fig": [
+"figs/lib/wiggers-diagram.svg"
 ]
 },
 {
@@ -6984,13 +7097,27 @@ window.NBME_QUIZZES = [
 "About 100%"
 ],
 "a": 2,
-"e": "Step 1: TPR = (MAP − RAP)/CO.\nStep 2: before, (54 − 6)/6 = 8. After, (78 − 6)/6 = 12 mmHg·min/L.\nStep 3: 12/8 = 1.5, a 50% rise from α₁-mediated arteriolar constriction.",
+"e": "Total peripheral resistance is the resistance of the whole systemic circulation. It comes from the hemodynamic version of Ohm's law: flow = pressure difference ÷ resistance, so resistance = pressure difference ÷ flow. For the systemic circulation the pressure difference is mean arterial pressure minus right atrial pressure, and the flow is cardiac output.\n\nBefore the norepinephrine: (54 − 6) ÷ 6 = 48 ÷ 6 = 8 mmHg·min/L. After: (78 − 6) ÷ 6 = 72 ÷ 6 = 12 mmHg·min/L. TPR went from 8 to 12, which is 1.5 times the starting value: a 50% rise.\n\nThat rise comes from norepinephrine acting on α1 receptors in arteriolar smooth muscle, constricting the arterioles. In septic shock the arterioles are abnormally dilated, so raising TPR is how vasopressors restore blood pressure.\n\nTakeaway: TPR = (MAP − RAP) ÷ CO; here 8 → 12 mmHg·min/L, a 50% rise.",
 "w": [
-"This forgets to subtract RAP or misreads the ratio.",
-"This is (78 − 54)/54, ignoring RAP.",
+"About 25% would mean TPR rose from 8 to 10, not to 12.",
+"About 44% comes from using MAP alone (78 ÷ 54 = 1.44) and ignoring right atrial pressure.",
 "",
-"Off by the RAP correction.",
-"That would need TPR to double."
+"About 75% would mean TPR rose from 8 to 14.",
+"About 100% would mean TPR doubled to 16; it rose to 12."
+],
+"xp": {
+"ask": "The stem gives cardiac output, mean arterial pressure before and after a vasopressor, and right atrial pressure, and asks how much total peripheral resistance changed. It is testing the circulation's version of Ohm's law and the detail of subtracting right atrial pressure.",
+"core": "Blood flow through the body works like current through a circuit: flow equals the pressure difference divided by the resistance. For the systemic circulation, the pressure difference is from the aorta (mean arterial pressure) to the right atrium, and the flow is the cardiac output.\n\nSo resistance is the pressure difference divided by cardiac output. Before: 54 minus 6 is 48, divided by 6 is 8. After: 78 minus 6 is 72, divided by 6 is 12. Going from 8 to 12 is a rise of half again: 50%.\n\nCardiac output did not change, so all the rise in blood pressure came from the arterioles constricting. That is norepinephrine's α1 effect, and it is why it is used to raise blood pressure in septic shock.",
+"pick": [
+"About 25% is tempting as a rough estimate of a modest pressure rise. But calculate it: resistance goes from 8 to 12, a rise of 4 on 8, which is 50%.",
+"About 44% comes from comparing the mean arterial pressures directly, 78 ÷ 54. That ignores the right atrial pressure, which must be subtracted before dividing. Using the true pressure differences, 48 and 72, gives exactly 50%.",
+"",
+"About 75% is too big. It may come from subtracting the wrong pressure or dividing by the wrong output. The calculation gives resistances of 8 and 12.",
+"About 100% is tempting if you assume the vasopressor doubled the resistance. The numbers show it rose from 8 to 12, which is one and a half times, not twice."
+]
+},
+"fig": [
+"figs/lib/series-parallel-resistance.svg"
 ]
 },
 {
@@ -7004,13 +7131,27 @@ window.NBME_QUIZZES = [
 "Decreases about 2.1-fold"
 ],
 "a": 3,
-"e": "Step 1: Poiseuille's law gives Q ∝ r⁴ when ΔP, η and L are fixed.\nStep 2: 1.2⁴ = 1.44 × 1.44 ≈ 2.07.\nStep 3: a 20% wider radius roughly doubles flow, which is why arterioles are such powerful flow regulators.",
+"e": "Poiseuille's law describes how flow through a tube depends on its size: flow is proportional to the pressure difference and to the fourth power of the radius, and inversely proportional to the length and the viscosity of the fluid. With pressure, viscosity and length unchanged, flow changes with radius to the fourth power.\n\nA 20% increase in radius means the new radius is 1.2 times the old one. 1.2⁴ = 1.2 × 1.2 × 1.2 × 1.2 = 1.44 × 1.44 ≈ 2.07. So flow roughly doubles.\n\nThat fourth-power relationship is why arterioles are such powerful regulators of blood flow. A small change in the tone of their smooth muscle produces a large change in resistance and flow. During exercise, metabolites such as adenosine dilate coronary arterioles slightly, and flow increases enormously.\n\nTakeaway: Flow ∝ r⁴; a 20% wider radius roughly doubles flow (1.2⁴ ≈ 2.1).",
 "w": [
-"That scales with r.",
-"That scales with r².",
-"That would need about a 41% rise in radius.",
+"1.2-fold treats flow as proportional to radius, ignoring the fourth power.",
+"1.4-fold is 1.2² and treats flow as proportional to the radius squared, which is the area, not Poiseuille's r⁴.",
+"4-fold would need the radius to rise about 41% (1.41⁴ ≈ 4).",
 "",
-"Dilation raises flow."
+"Widening a vessel increases flow; a decrease would need narrowing."
+],
+"xp": {
+"ask": "The stem widens an arteriole's radius by 20% and holds everything else constant, then asks how flow changes. It is testing Poiseuille's law and the arithmetic of a fourth power.",
+"core": "Poiseuille's law says flow through a tube depends hugely on its radius: flow rises with the radius to the fourth power. That means small changes in width have big effects.\n\nMake the radius 1.2 times bigger and flow becomes 1.2 × 1.2 × 1.2 × 1.2 times bigger. Do it in two steps: 1.2 × 1.2 = 1.44, and 1.44 × 1.44 is about 2.07. So flow roughly doubles from only a 20% widening.\n\nThat is why the body controls blood flow mainly by adjusting arteriole radius. In exercising heart muscle, a modest dilation of the coronary arterioles is enough to double or triple flow.",
+"pick": [
+"1.2-fold is tempting because the radius rose 1.2-fold and it feels natural for flow to match. But flow depends on radius to the fourth power, not the first. The fourth power turns a 20% widening into a doubling.",
+"1.4-fold is the radius squared, which is how the cross-sectional area changes. It is tempting because area seems to set how much can flow through. Poiseuille's law adds two more powers, because wider tubes also have less resistance from the wall.",
+"4-fold is tempting if you remember that small radius changes have big effects and overshoot. Calculate: 1.2 to the fourth is about 2.1. A 4-fold rise would need a radius about 41% larger.",
+"",
+"A decrease is the wrong direction. The arteriole dilated, so resistance fell and flow rose. Picking this usually means the fourth-power relationship was applied to resistance rather than flow."
+]
+},
+"fig": [
+"figs/lib/poiseuille-stenosis.svg"
 ]
 },
 {
@@ -7024,13 +7165,27 @@ window.NBME_QUIZZES = [
 "Higher velocity and turbulence"
 ],
 "a": 4,
-"e": "Step 1: flow (Q) is the same through vessels in series, what goes in must come out.\nStep 2: v = Q/A, and the area falls to one ninth, so velocity rises about ninefold.\nStep 3: high velocity plus an abrupt change in geometry raises the Reynolds number, so flow turns turbulent and a bruit is heard.",
+"e": "Blood vessels in series carry the same flow: whatever enters the narrow segment must leave it, because blood cannot pile up or disappear. So flow (volume per minute) is the same in the stenosis as just upstream.\n\nVelocity is different. Velocity = flow ÷ cross-sectional area. If the radius falls to one third, the area, which depends on radius squared, falls to one ninth. The same flow squeezing through one ninth of the area has to move about nine times faster.\n\nThat high velocity, together with the abrupt change in the vessel's shape, pushes the Reynolds number up. Above a critical value, smooth laminar flow breaks down into turbulence. Turbulent flow is noisy, which is why a bruit is heard over a stenosed artery, and it wastes energy, so more pressure is needed to drive the same flow.\n\nTakeaway: In a stenosis, flow is the same, velocity rises (v = Q ÷ A) and flow becomes turbulent.",
 "w": [
-"Smaller area at the same flow raises velocity.",
-"Area has changed, so velocity cannot stay the same.",
-"Velocity rises, not falls.",
-"In series, the flow through each segment is the same.",
+"Velocity rises, not falls, in a narrowing, and flow tends to become turbulent rather than laminar.",
+"Velocity cannot stay the same when the same flow passes through a smaller area.",
+"Turbulence comes with high velocity, not low velocity.",
+"Flow is the same in vessels in series, and velocity in the narrowing is higher.",
 ""
+],
+"xp": {
+"ask": "The stem describes a short, tight narrowing in an artery and asks how flow inside the narrowing compares with just upstream. It is testing the difference between flow and velocity, and what makes flow turbulent.",
+"core": "Flow and velocity sound alike but are different. Flow is how much blood passes per minute. Velocity is how fast the blood is moving. They are linked by the area: velocity = flow ÷ area.\n\nIn a single artery with a narrowing, the same amount of blood has to pass through every part of it each minute, so flow is the same in the wide part and the narrow part. In the narrow part the area is much smaller, so the blood must move much faster to get the same amount through. Cutting the radius to a third cuts the area to a ninth, so the blood speeds up about ninefold.\n\nFast blood forced through an abrupt narrowing does not stay in smooth layers. It swirls and becomes turbulent, and turbulence makes the noise you hear as a bruit.",
+"pick": [
+"Lower velocity is tempting if you think a narrowing slows blood down like a traffic jam. In a tube, the same flow through a smaller area must move faster, not slower.",
+"The same velocity is tempting if you mix up flow and velocity. Flow is the same, but velocity depends on area, and the area here is one ninth of normal.",
+"Turbulence is correct, but lower velocity is not. It is tempting if you know a stenosis causes turbulence but think of it as slowing flow. Turbulence comes from high velocity.",
+"Lower flow is tempting because a tight stenosis can eventually limit total blood flow to the leg. But the question compares the narrowed segment with the segment just upstream, which are in series, so their flow is equal. Velocity is what changes.",
+""
+]
+},
+"fig": [
+"figs/lib/poiseuille-stenosis.svg"
 ]
 },
 {
@@ -7044,13 +7199,27 @@ window.NBME_QUIZZES = [
 "About 105 mmHg"
 ],
 "a": 0,
-"e": "Step 1: PP ≈ SV/C.\nStep 2: for the 25-year-old, 70/2 = 35 mmHg. For the 80-year-old, 70/1 = 70 mmHg.\nStep 3: halving compliance doubles pulse pressure, which is why stiff arteries cause isolated systolic hypertension.",
+"e": "With each beat the left ventricle pushes a stroke volume into the aorta and large arteries. How much the arterial pressure rises depends on how easily those arteries stretch to take the extra volume, which is their compliance. Compliance is volume change ÷ pressure change, so the pressure rise for a given volume is volume ÷ compliance. That pressure swing is the pulse pressure: PP ≈ SV ÷ C.\n\nFor the 25-year-old: 70 ÷ 2 = 35 mmHg. For the 80-year-old: 70 ÷ 1 = 70 mmHg. Halving compliance doubles the pulse pressure.\n\nWith age, elastin in the arterial walls is replaced by collagen and the arteries stiffen. The same stroke volume now produces a much bigger rise in systolic pressure, while diastolic pressure (set mainly by peripheral resistance) changes little or even falls. The result is a wide pulse pressure and isolated systolic hypertension, the most common form of hypertension in older people.\n\nTakeaway: PP ≈ SV ÷ compliance; halving compliance doubles pulse pressure.",
 "w": [
 "",
-"This is the young patient's value.",
-"This multiplies instead of dividing.",
-"This does not follow from the numbers.",
-"This is not SV/C."
+"35 mmHg is the young person's pulse pressure, with compliance of 2 mL/mmHg.",
+"140 mmHg comes from multiplying instead of dividing (70 × 2).",
+"50 mmHg does not follow from 70 ÷ 1.",
+"105 mmHg would need a compliance of about 0.67 mL/mmHg."
+],
+"xp": {
+"ask": "The stem gives arterial compliance for a young and an old person and the same stroke volume, and asks for the old person's pulse pressure. It is testing how arterial stiffness shapes blood pressure, through one simple formula.",
+"core": "Every heartbeat pushes about 70 mL of blood into arteries that are already full. They have to stretch to make room. How much the pressure rises depends on how stretchy they are.\n\nCompliance measures stretchiness: how many millilitres the arteries can take for each mmHg of pressure rise. Young arteries take 2 mL per mmHg, so 70 mL raises pressure by 35 mmHg. Old, stiff arteries take only 1 mL per mmHg, so the same 70 mL raises pressure by 70 mmHg.\n\nThat is why older people often have a high systolic pressure with a normal or low diastolic pressure: isolated systolic hypertension from stiff arteries.",
+"pick": [
+"",
+"35 mmHg is the young person's answer, and it is tempting if you calculate for the wrong patient. The question asks about the 80-year-old, whose compliance is half, so the pulse pressure is double.",
+"140 mmHg comes from multiplying stroke volume by compliance. It is an easy slip with an unfamiliar formula. Pulse pressure is stroke volume divided by compliance: stiffer arteries (lower compliance) give a bigger pressure rise.",
+"50 mmHg is tempting as a “slightly wide” pulse pressure for an older person. But the formula gives 70 ÷ 1 = 70 mmHg exactly.",
+"105 mmHg is tempting if you expect a very stiff old artery to cause an extreme rise. With a compliance of 1 mL/mmHg, the calculation gives 70 mmHg."
+]
+},
+"fig": [
+"figs/lib/pulse-pressure-compliance.svg"
 ]
 },
 {
@@ -7064,13 +7233,27 @@ window.NBME_QUIZZES = [
 "Lower stroke volume and lower TPR"
 ],
 "a": 1,
-"e": "Step 1: PP ≈ SV/compliance, so a bigger stroke volume raises systolic pressure.\nStep 2: diastolic pressure is set mainly by TPR, and peripheral vasodilation lets blood run off faster, so diastolic pressure falls.\nStep 3: a high systolic and low diastolic pressure give a wide pulse pressure in hyperthyroidism.",
+"e": "Pulse pressure is systolic minus diastolic pressure: here 150 − 58 = 92 mmHg, which is wide. To explain it, think separately about what sets each number.\n\nSystolic pressure rises when more blood is pushed into the arteries each beat. Thyroid hormone raises heart rate, contractility and stroke volume, so each beat ejects more blood and systolic pressure climbs.\n\nDiastolic pressure is set mainly by how quickly blood runs off from the arteries into the tissues between beats, which depends on total peripheral resistance. Thyroid hormone raises metabolism and heat production, and the peripheral arterioles dilate to deliver more flow and shed heat. With lower resistance, blood drains out of the arteries faster during diastole, so diastolic pressure falls.\n\nA higher systolic and a lower diastolic pressure together give the wide pulse pressure of hyperthyroidism, along with bounding pulses and warm, moist skin.\n\nTakeaway: Wide pulse pressure in hyperthyroidism = higher stroke volume plus lower TPR.",
 "w": [
-"Both changes would narrow pulse pressure.",
+"A lower stroke volume would lower systolic pressure, and a higher TPR would raise diastolic pressure, both narrowing the pulse pressure.",
 "",
-"Higher TPR would raise diastolic pressure.",
-"Venous compliance does not set arterial pulse pressure.",
-"Lower stroke volume would lower systolic pressure."
+"Lower arterial compliance does widen pulse pressure, but higher TPR would raise diastolic pressure, and the stem says her arterioles are dilated.",
+"Venous compliance affects venous return and filling, not the arterial pulse pressure.",
+"A lower stroke volume would reduce the systolic rise; thyroid hormone raises stroke volume."
+],
+"xp": {
+"ask": "The stem describes a patient with hyperthyroidism, a blood pressure of 150/58 and dilated arterioles, and asks which pair of changes explains the wide pulse pressure. It is testing what sets systolic and diastolic pressure separately.",
+"core": "Systolic and diastolic pressure are controlled by different things, so it helps to take them one at a time.\n\nSystolic pressure is the peak after each beat. It goes up when the heart pushes more blood into the arteries per beat, or when the arteries are too stiff to absorb it. Thyroid hormone makes the heart beat harder and faster, so stroke volume rises and systolic pressure rises with it.\n\nDiastolic pressure is the low point just before the next beat. It depends on how quickly blood drains out of the arteries into the tissues. Dilated arterioles mean low resistance and fast draining, so the pressure falls further between beats.\n\nPut the two together, a higher peak and a lower trough, and the gap between them, the pulse pressure, widens.",
+"pick": [
+"This choice is the opposite of what thyroid hormone does. A smaller stroke volume and higher resistance would narrow the pulse pressure. It may be picked if hyperthyroidism's high blood pressure is assumed to come from vasoconstriction.",
+"",
+"Lower compliance is tempting because stiff arteries are a classic cause of wide pulse pressure. But that is an aging story, and higher resistance would raise diastolic pressure. The stem says her arterioles are dilated.",
+"Venous compliance is tempting if you think of compliance in general as setting pulse pressure. It is arterial compliance that matters for the pulse; venous compliance affects how blood returns to the heart.",
+"Lower stroke volume with lower resistance is tempting because the low resistance part is right. But thyroid hormone raises stroke volume, and that is what drives the high systolic pressure."
+]
+},
+"fig": [
+"figs/lib/pulse-pressure-compliance.svg"
 ]
 },
 {
@@ -7084,13 +7267,27 @@ window.NBME_QUIZZES = [
 "It rises to double"
 ],
 "a": 2,
-"e": "Step 1: before, 1/R = 1/20 + 1/20 + 1/10 = 0.2, so R = 5.\nStep 2: after, 1/R = 1/20 + 1/20 = 0.1, so R = 10.\nStep 3: Q = ΔP/R, and resistance doubled at the same pressure, so flow halves. Losing a parallel bed raises TPR.",
+"e": "When vessels are arranged in parallel, each one is an extra path for flow, so adding a path lowers the total resistance and removing one raises it. The rule is that the reciprocals add: 1/R(total) = 1/R1 + 1/R2 + 1/R3.\n\nWith all three beds: 1/20 + 1/20 + 1/10 = 0.05 + 0.05 + 0.1 = 0.2, so total resistance = 1/0.2 = 5 units. Remove organ C: 1/20 + 1/20 = 0.1, so total resistance = 10 units. Resistance has doubled.\n\nFlow = pressure difference ÷ resistance. With mean arterial pressure held constant and resistance doubled, total flow halves.\n\nThis is why removing a parallel organ bed, such as a nephrectomy or an amputation, raises total peripheral resistance, while adding one, such as the placenta in pregnancy or an arteriovenous fistula, lowers it.\n\nTakeaway: Parallel resistances combine by reciprocals; losing bed C doubles total resistance and halves flow.",
 "w": [
-"Resistance only doubled.",
-"Resistance changed, so flow must change.",
+"One quarter would need total resistance to rise fourfold; it only doubles, from 5 to 10.",
+"Flow cannot stay the same when total resistance doubles at constant pressure.",
 "",
-"Resistance did not triple.",
-"Removing a parallel path raises resistance."
+"One third would need resistance to triple; organ C carried half of the total flow, so losing it halves flow.",
+"Removing a parallel path raises resistance, so flow falls rather than rises."
+],
+"xp": {
+"ask": "The stem gives three organ beds in parallel with their resistances and removes one, holding pressure constant. It asks what happens to total flow. It is testing the rule for combining parallel resistances.",
+"core": "In parallel, blood has several routes to choose from, and each route lets some through. The more routes there are, the easier it is overall for blood to flow, so total resistance is lower than any single route.\n\nThe way to calculate it is to add the conductances, the reciprocals of resistance. Beds A and B each have a resistance of 20, so each contributes 1/20. Bed C has 10, so it contributes 1/10, as much as A and B together. Total: 0.2, so the combined resistance is 5.\n\nTake away C and only 0.1 is left, a resistance of 10. Double the resistance at the same pressure and you halve the flow. Bed C, the lowest-resistance route, was carrying half the total flow by itself.",
+"pick": [
+"One quarter is tempting if you think losing the lowest-resistance bed must be catastrophic. The calculation shows total resistance doubles, from 5 to 10, so flow halves.",
+"Unchanged flow is tempting if you think the body can reroute the blood through A and B. Those beds have fixed resistances, and with pressure held constant they carry the same flow as before. The share that went through C is simply lost.",
+"",
+"One third is tempting if you think each of the three beds carried an equal share. They did not: C has half the resistance of each of the others, so it carried half the total flow. Losing it halves the flow.",
+"Doubling the flow is the direction mix-up. Removing a route makes the circuit harder to flow through, so resistance rises and flow falls."
+]
+},
+"fig": [
+"figs/lib/series-parallel-resistance.svg"
 ]
 },
 {
@@ -7104,13 +7301,27 @@ window.NBME_QUIZZES = [
 "About 600 mmHg·min/L"
 ],
 "a": 3,
-"e": "Step 1: MAP ≈ DP + ⅓PP = 85 + 15 = 100 mmHg.\nStep 2: TPR = MAP/CO = 100/6 ≈ 17 mmHg·min/L.",
+"e": "Total peripheral resistance is the pressure difference across the systemic circulation divided by the flow through it: TPR = (MAP − RAP) ÷ CO. Right atrial pressure is near zero here, so TPR = MAP ÷ CO.\n\nFirst estimate mean arterial pressure. Because the heart spends about two thirds of each cycle in diastole, MAP sits closer to diastolic than systolic pressure: MAP ≈ diastolic + one third of the pulse pressure. Pulse pressure = 130 − 85 = 45 mmHg, and one third of that is 15, so MAP ≈ 85 + 15 = 100 mmHg.\n\nThen TPR = 100 ÷ 6 ≈ 17 mmHg·min/L.\n\nNormal TPR is about 20 mmHg·min/L at rest (100 mmHg ÷ 5 L/min), so his value is in the expected range.\n\nTakeaway: MAP ≈ DP + ⅓ PP; TPR = MAP ÷ CO ≈ 100 ÷ 6 ≈ 17 mmHg·min/L.",
 "w": [
-"This is the cardiac output.",
-"This uses diastolic pressure alone.",
-"This uses systolic pressure alone.",
+"About 6 mmHg·min/L would come from confusing cardiac output with resistance or dividing the wrong numbers.",
+"About 14 mmHg·min/L comes from using the diastolic pressure (85) as the MAP: 85 ÷ 6.",
+"About 22 mmHg·min/L comes from using the systolic pressure (130) as the MAP: 130 ÷ 6.",
 "",
-"This multiplies MAP by CO."
+"About 600 comes from multiplying MAP by cardiac output instead of dividing."
+],
+"xp": {
+"ask": "The stem gives a blood pressure reading and a cardiac output and asks for total peripheral resistance. There are two steps: estimate the mean arterial pressure correctly, then divide by cardiac output.",
+"core": "Resistance in the circulation works like resistance in a circuit: pressure difference divided by flow. For the whole body, the pressure difference is from the arteries (mean arterial pressure) to the right atrium (about zero here), and the flow is the cardiac output.\n\nThe catch is the mean arterial pressure. It is not the average of 130 and 85, because the heart spends more time in diastole than systole, so the pressure sits near the diastolic value for longer. The usual estimate is diastolic plus a third of the pulse pressure: 85 plus a third of 45, which is 100.\n\nThen 100 divided by 6 litres per minute is about 17 mmHg·min/L, close to the normal resting value of about 20.",
+"pick": [
+"About 6 is tempting if cardiac output and resistance get swapped, because 6 is the cardiac output. Resistance is pressure divided by flow, which gives about 17.",
+"About 14 is tempting if you use the diastolic pressure as the mean. Diastolic pressure is too low; you need to add a third of the pulse pressure to get about 100.",
+"About 22 comes from using the systolic pressure, 130, as the mean pressure. The mean is much closer to diastolic, about 100 here.",
+"",
+"About 600 comes from multiplying instead of dividing. Resistance is pressure divided by flow: 100 ÷ 6."
+]
+},
+"fig": [
+"figs/lib/series-parallel-resistance.svg"
 ]
 },
 {
@@ -7124,13 +7335,27 @@ window.NBME_QUIZZES = [
 "Higher viscosity lowers the Reynolds number"
 ],
 "a": 4,
-"e": "Step 1: anemia lowers viscosity and raises cardiac output, both of which raise the Reynolds number and cause a flow murmur.\nStep 2: transfusion raises hematocrit, so viscosity rises and the compensatory high output falls.\nStep 3: a lower Reynolds number means less turbulence, so the murmur softens.",
+"e": "A flow murmur in anemia is caused by turbulence, not by a valve problem. Whether flow is smooth (laminar) or turbulent is predicted by the Reynolds number, Re = density × velocity × diameter ÷ viscosity. The higher the Reynolds number, the more likely turbulence.\n\nSevere anemia raises the Reynolds number in two ways. Blood with few red cells is thinner, so viscosity falls. And the body compensates for poor oxygen delivery by raising cardiac output, so blood moves faster through the heart and great vessels. Lower viscosity and higher velocity both push Re up, producing turbulence and a soft systolic murmur.\n\nAfter transfusion, the hematocrit rises, so viscosity rises. The body no longer needs such a high output, so velocity falls back. Both lower the Reynolds number, flow becomes more laminar and the murmur fades.\n\nTakeaway: Anemia causes a flow murmur through low viscosity and high velocity; transfusion raises viscosity, lowers Re and softens it.",
 "w": [
-"Viscosity rises after transfusion.",
-"Velocity falls as output normalizes.",
-"Aortic diameter does not change.",
-"Pulse pressure does not create the murmur.",
+"Lower viscosity would raise the Reynolds number, not lower it; transfusion raises viscosity.",
+"Higher velocity would raise the Reynolds number and make the murmur louder, the opposite of what happened.",
+"The aortic diameter does not change with transfusion, and a larger diameter would increase turbulence.",
+"Compliance and pulse pressure do not explain a change in a flow murmur.",
 ""
+],
+"xp": {
+"ask": "The stem describes a soft murmur in severe anemia that fades after transfusion, and asks why. It is testing what makes blood flow turbulent and how anemia changes those factors.",
+"core": "Blood normally flows in smooth layers. It becomes turbulent, and therefore noisy, when the Reynolds number gets too high. The Reynolds number goes up when blood moves faster or the vessel is wider, and goes down when the blood is thicker (more viscous).\n\nIn severe anemia two things push toward turbulence. The blood is thin because it has few red cells, so its viscosity is low. And the heart pumps more blood per minute to make up for poor oxygen carrying, so the blood moves faster. Thin, fast blood flows turbulently through the heart and great vessels, and you hear a soft systolic murmur even though the valves are normal.\n\nTransfusion reverses both. Thicker blood and a calmer circulation lower the Reynolds number, flow becomes smooth again and the murmur fades.",
+"pick": [
+"This choice has the right outcome, a lower Reynolds number, but the wrong cause. Lower viscosity raises the Reynolds number; it is what caused the murmur in the first place. Transfusion makes the blood thicker.",
+"Higher velocity is tempting because velocity matters in the Reynolds number. But higher velocity would make flow more turbulent and the murmur louder. After transfusion the circulation slows down.",
+"A larger aortic diameter is tempting because diameter is in the Reynolds equation. But a transfusion does not change the size of the aorta, and a larger diameter would increase turbulence, not reduce it.",
+"Compliance is tempting if you link the circulation's changes to pulse pressure. A flow murmur is about turbulence, which depends on velocity, diameter and viscosity, not on compliance.",
+""
+]
+},
+"fig": [
+"figs/lib/poiseuille-stenosis.svg"
 ]
 },
 {

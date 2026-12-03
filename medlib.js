@@ -291,5 +291,146 @@ window.MEDLIB = [
 "ncp136",
 "ncp137"
 ]
+},
+{
+"id": "pv-loop",
+"subj": "Physiology",
+"sec": "Cardiac cycle & output",
+"topic": "Pressure–volume loops: preload, afterload and contractility",
+"tags": [
+"PV loop",
+"ESPVR",
+"stroke volume",
+"ejection fraction",
+"Frank–Starling",
+"dobutamine",
+"phenylephrine",
+"stroke work",
+"wall tension",
+"Laplace"
+],
+"body": "A left ventricular pressure–volume loop traces one heartbeat counter-clockwise. Filling runs along the bottom from end-systolic to end-diastolic volume. At the bottom-right corner the mitral valve closes and the ventricle squeezes with both valves shut (isovolumetric contraction, the right side). At the top-right the aortic valve opens and ejection runs leftward along the top. At the top-left the aortic valve closes and the ventricle relaxes with both valves shut (the left side), until the mitral valve opens at the bottom-left. The loop's width is the stroke volume and its area is the stroke work.\n\nEach determinant of stroke volume moves a different part. More preload (fluids, leg raise) moves the end-diastolic corner right: wider loop, larger stroke volume, end-systolic volume about the same. More afterload (phenylephrine, hypertension, aortic stenosis) makes the loop taller and moves the end-systolic point right: narrower loop, smaller stroke volume. More contractility (dobutamine, sympathetic stimulation, digoxin) moves the end-systolic point left and steepens the end-systolic pressure–volume relationship: wider loop, larger stroke volume and ejection fraction.\n\nThe Frank–Starling law works at the cell level: longer sarcomeres have better actin–myosin overlap and greater Ca²⁺ sensitivity, so the same Ca²⁺ gives more force. Myocardial O₂ use tracks wall tension (Laplace: tension rises with pressure and radius), so pressure work costs far more O₂ than volume work.",
+"figs": [
+{
+"src": "figs/lib/pv-loop-shifts.svg",
+"cap": "PV loops with more preload, more afterload and more contractility, each against the normal loop."
+}
+],
+"qs": [
+"ncp138",
+"ncp140",
+"ncp141",
+"ncp142",
+"ncp143"
+]
+},
+{
+"id": "cardiac-output-fick",
+"subj": "Physiology",
+"sec": "Cardiac cycle & output",
+"topic": "Cardiac output and the Fick principle",
+"tags": [
+"cardiac output",
+"stroke volume",
+"heart rate",
+"Fick",
+"mixed venous",
+"ejection fraction",
+"tachycardia"
+],
+"body": "Cardiac output = heart rate × stroke volume, about 5 L/min at rest. Stroke volume = end-diastolic volume − end-systolic volume; ejection fraction = stroke volume ÷ end-diastolic volume (normal about 55–70%).\n\nThe Fick principle measures cardiac output from oxygen balance: the O₂ the body consumes each minute must equal the O₂ the blood picks up in the lungs. So CO = O₂ consumption ÷ (arterial O₂ content − mixed venous O₂ content). Mixed venous blood must be sampled from the pulmonary artery, where venous blood from the whole body has mixed. Watch units: contents are often given per dL and must be converted to per L.\n\nRaising heart rate raises cardiac output only while stroke volume holds up. Because diastole shortens much more than systole, very fast rates (for example 190/min in SVT) leave too little filling time, end-diastolic volume and stroke volume fall, and cardiac output drops.",
+"figs": [
+{
+"src": "figs/lib/fick-principle.svg",
+"cap": "The Fick principle: O₂ uptake in the lungs equals O₂ use by the tissues."
+}
+],
+"qs": [
+"ncp139",
+"ncp144",
+"ncp145"
+]
+},
+{
+"id": "poiseuille-flow",
+"subj": "Physiology",
+"sec": "Hemodynamics",
+"topic": "Poiseuille's law, velocity and turbulence",
+"tags": [
+"resistance",
+"radius",
+"fourth power",
+"Reynolds number",
+"bruit",
+"flow murmur",
+"anemia",
+"stenosis",
+"continuity"
+],
+"body": "Flow through a vessel = pressure difference ÷ resistance, and Poiseuille's law gives resistance = 8 × viscosity × length ÷ (π × radius⁴). Because of the fourth power, radius dominates: half the radius gives 16 times the resistance; a 20% wider radius roughly doubles flow (1.2⁴ ≈ 2.1). That is why arterioles, with their muscular walls, control both blood pressure and the distribution of flow.\n\nFlow and velocity are different. In vessels in series, flow is the same everywhere, but velocity = flow ÷ cross-sectional area. In a stenosis that cuts the radius to a third, the area falls to a ninth and velocity rises about ninefold. Velocity is lowest in the capillaries because their total cross-sectional area is the largest.\n\nWhether flow stays laminar or turns turbulent is predicted by the Reynolds number (density × velocity × diameter ÷ viscosity). High velocity, a large diameter, low viscosity (anemia) and abrupt geometry changes raise it. Turbulence is audible: a bruit over a stenosed artery, a flow murmur in anemia, Korotkoff sounds under a blood pressure cuff.",
+"figs": [
+{
+"src": "figs/lib/poiseuille-stenosis.svg",
+"cap": "Flow rises with the fourth power of radius; through a narrowing, velocity rises and flow turns turbulent."
+}
+],
+"qs": [
+"ncp147",
+"ncp148",
+"ncp153"
+]
+},
+{
+"id": "compliance-pulse-pressure",
+"subj": "Physiology",
+"sec": "Hemodynamics",
+"topic": "Arterial compliance, pulse pressure and MAP",
+"tags": [
+"pulse pressure",
+"isolated systolic hypertension",
+"compliance",
+"mean arterial pressure",
+"hyperthyroidism",
+"aortic regurgitation"
+],
+"body": "Compliance is how much volume a vessel takes per unit rise in pressure (ΔV ÷ ΔP). Veins are very compliant and hold most of the blood volume; arteries are stiffer and act as a pressure reservoir.\n\nPulse pressure (systolic − diastolic) is roughly stroke volume ÷ arterial compliance. A bigger stroke volume or stiffer arteries widen it. Aging replaces elastin with collagen, halving compliance can double pulse pressure, and the result is isolated systolic hypertension. Diastolic pressure is set mainly by total peripheral resistance, which controls how fast blood runs off between beats.\n\nWide pulse pressure: aging arteries, aortic regurgitation, hyperthyroidism, anemia, fever (higher stroke volume, lower resistance). Narrow pulse pressure: hemorrhage, heart failure, cardiac tamponade, aortic stenosis.\n\nMean arterial pressure ≈ diastolic + one third of pulse pressure, because diastole lasts longer than systole; at very fast heart rates the estimate becomes less accurate. MAP = cardiac output × total peripheral resistance.",
+"figs": [
+{
+"src": "figs/lib/pulse-pressure-compliance.svg",
+"cap": "Same stroke volume, half the compliance, twice the pulse pressure."
+}
+],
+"qs": [
+"ncp149",
+"ncp150",
+"ncp152"
+]
+},
+{
+"id": "series-parallel",
+"subj": "Physiology",
+"sec": "Hemodynamics",
+"topic": "Series and parallel resistance; total peripheral resistance",
+"tags": [
+"TPR",
+"parallel circulation",
+"nephrectomy",
+"AV fistula",
+"portal system",
+"Ohm's law",
+"vasopressor"
+],
+"body": "For the whole systemic circulation, flow (cardiac output) = (mean arterial pressure − right atrial pressure) ÷ total peripheral resistance. Normal TPR is about 20 mmHg·min/L (100 mmHg ÷ 5 L/min).\n\nResistances in series add (R = R1 + R2 + R3), as with artery → arteriole → capillary within one organ; flow is the same through each. Resistances in parallel combine by reciprocals (1/R = 1/R1 + 1/R2 + …), so total resistance is less than any single bed and pressure is the same at each entrance. Most organs are in parallel, which lets each one regulate its own flow without affecting arterial pressure.\n\nRemoving a parallel bed (nephrectomy, amputation) raises TPR; adding one (pregnancy's placenta, an arteriovenous fistula) lowers it. Exceptions where beds lie in series: the hepatic portal system, the hypophyseal portal system and the glomerular → peritubular capillaries of the kidney. Vasopressors such as norepinephrine raise blood pressure mainly by α1 arteriolar constriction, raising TPR.",
+"figs": [
+{
+"src": "figs/lib/series-parallel-resistance.svg",
+"cap": "Series resistances add; parallel resistances combine by reciprocals."
+}
+],
+"qs": [
+"ncp146",
+"ncp151",
+"ncp152"
+]
 }
 ];
