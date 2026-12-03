@@ -107,6 +107,60 @@ def figure_refs(q):
         if isinstance(q.get(k), str): refs += re.findall(r"<img[^>]+(?:data-k|src)=[\"']([^\"']+)", q[k])
     return refs
 
+def sams_problems(browser, base):
+    """The SAMS office: locked to strangers, and every robot, label, tab and menu button does something.
+    Sign-in and GitHub are faked; the owner is simulated by faking the fingerprint, so no address is stored here."""
+    if not os.path.exists(os.path.join(ROOT, "sams", "sams.js")): return []
+    src = open(os.path.join(ROOT, "sams", "sams.js"), encoding="utf-8").read()
+    owner = re.search(r'const OWNER = "([0-9a-f]{64})"', src)
+    if not owner: return ["owner lock not found"]
+    fake = "window.firebase={initializeApp(){},auth:Object.assign(()=>({onAuthStateChanged:f=>f({email:'x@test.test'}),signOut(){}}),{GoogleAuthProvider:function(){}})};"
+    unlock = "crypto.subtle.digest=async()=>new Uint8Array('%s'.match(/../g).map(h=>parseInt(h,16))).buffer;" % owner.group(1)
+    run = {"status": "completed", "conclusion": "success", "event": "push", "name": "checks", "created_at": "2026-01-01T00:00:00Z", "updated_at": "2026-01-01T00:00:00Z", "html_url": "https://x.test", "jobs_url": "https://api.github.com/jobs"}
+    api = {"/commits": [{"sha": "a", "html_url": "https://x.test", "commit": {"message": "<img src=x onerror=window.PWNED=1>", "author": {"date": "2026-01-01T00:00:00Z"}}}],
+           "/git/trees": {"tree": [{"path": "tests", "type": "tree"}, {"path": "tests/README.md", "type": "blob", "size": 10}]},
+           "/runs": {"workflow_runs": [run]}, "/jobs": {"jobs": [{"check_run_url": "https://api.github.com/check", "steps": [{"name": "Pages load", "conclusion": "failure"}]}]},
+           "/annotations": [{"title": "SAMS new pages", "message": "pages: example failure"}]}
+    out = []
+    for owned in (False, True):
+        pg = browser.new_page(viewport={"width": 1440, "height": 900}); errors = []
+        pg.on("pageerror", lambda e: errors.append(str(e).split("\n")[0][:160]))
+        def route(r):
+            u = r.request.url
+            if "firebase-config.js" in u: return r.fulfill(body="window.JJ_FIREBASE={apiKey:'x'};", content_type="text/javascript")
+            if "firebase-app-compat" in u: return r.fulfill(body=fake, content_type="text/javascript")
+            if "firebase-auth-compat" in u: return r.fulfill(body="", content_type="text/javascript")
+            if u.startswith("https://api.github.com"):
+                for k in ("/annotations", "/jobs", "/runs", "/git/trees", "/commits"):
+                    if k in u: return r.fulfill(json=api[k], headers={"access-control-allow-origin": "*"})
+            return r.continue_() if u.startswith(base) else r.abort()
+        pg.route("**/*", route)
+        if owned: pg.add_init_script(unlock)
+        pg.goto(base + "sams.html"); pg.wait_for_timeout(1500)
+        try:
+            if not owned:
+                if pg.is_visible("#app") or pg.locator("#room").count(): out.append("opens for an account that is not the owner")
+            else:
+                state = "()=>document.getElementById('app').innerHTML.replace(/<svg[\\s\\S]*?<\\/svg>/g,'')+document.getElementById('dlg').open+document.getElementById('app').className+location.pathname"
+                targets = ['#room .bot[data-a="%d"]' % i for i in (1, 0, 2, 3, 4, 5)] + ['#room .label[data-l="%s"]' % k for k in ("ideas", "vault", "library", "kanban", "desk", "gate")]
+                targets += ['#tabs [data-tab="%s"]' % k for k in ("terminal", "report", "runs", "problems", "history")]
+                targets += ['#rail [data-nav="%s"]' % k for k in ("files", "search", "history", "report", "rules")] + ["#motion", "#searchbtn", "#sprob", ".chk"]
+                for t in targets:
+                    pg.evaluate("()=>{document.getElementById('dlg').close()}")
+                    pg.locator('#tabs [data-tab="%s"]' % ("report" if "terminal" in t else "terminal")).dispatch_event("click")   # start from a neutral tab
+                    before = pg.evaluate(state)
+                    pg.locator(t).first.dispatch_event("click"); pg.wait_for_timeout(120)
+                    if pg.evaluate(state) == before: out.append("control does nothing: " + t)
+                pg.locator('#tabs [data-tab="problems"]').dispatch_event("click")
+                if "example failure" not in pg.inner_text("#panel"): out.append("failed checks are not listed under Problems")
+                if pg.evaluate("!!window.PWNED"): out.append("text from GitHub is run as code")
+                pg.locator('#room .label[data-l="board"]').dispatch_event("click"); pg.wait_for_timeout(800)
+                if not pg.url.endswith("index.html"): out.append("Design Board does not open JJ QBank")
+        except Exception as e: out.append("could not be tested: %s" % str(e).split("\n")[0][:120])
+        out += ["script error: " + e for e in sorted(set(errors)) if not owned or "sams" in e.lower()]
+        pg.close()
+    return out
+
 def main():
     args = sys.argv[1:]; accept = "--accept" in args
     groups = [a for a in args if a in GROUPS] or GROUPS
@@ -175,6 +229,7 @@ def main():
                         for m in sorted(set(missing)):
                             if m != "favicon.ico": issue("pages", "%s missing file: %s" % (name, m))
                     except Exception as e: issue("pages", "%s did not load: %s" % (name, type(e).__name__))
+                for m in sams_problems(browser, base): issue("pages", "sams.html " + m)
             browser.close()
 
     if accept:
@@ -184,6 +239,9 @@ def main():
     for w in warns[:15]: print("known  ", w)
     if len(warns) > 15: print("known   ...and %d more" % (len(warns) - 15))
     for f in fails[:60]: print("FAIL   ", f)
+    if os.environ.get("GITHUB_ACTIONS"):    # lets the SAMS office list each problem by name
+        for kind, level, items in (("new", "error", fails[:10]), ("known", "warning", warns[:10])):
+            for m in items: print("::%s title=SAMS %s %s::%s" % (level, kind, m.split(":")[0], m.replace("%", "%25").replace("\r", " ").replace("\n", " ")))
     print("\n%s: %d new problems, %d already known" % ("FAILED" if fails else "PASSED", len(fails), len(warns)))
     return 1 if fails else 0
 

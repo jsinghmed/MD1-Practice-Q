@@ -17,6 +17,8 @@ personal emails, private student information or restricted material in it.
 - Do not spam the update card: group related changes into one normal update.
 - Lecture updates: "What's new" says only that the new slide questions were added.
 - USMLE bank additions are always quiet updates.
+- SAMS office changes are always quiet updates; don't ask.
+- Every button on the SAMS office must do something real. Never show made-up status or numbers.
 - Do the whole push yourself; do not ask the owner to upload files.
 
 ## Writing questions
