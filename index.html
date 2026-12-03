@@ -2548,7 +2548,7 @@ async function admLoad(u){
 }
 // USMLE QBank files: encrypted question banks kept in the repo (useless without the key). The key sits in the private admin
 // doc (field ukey), so only admins can read it. Each file = 12-byte IV + AES-GCM(gzip(JSON {images:[...], sections:[...]})).
-const USMLE_FILES = ["pbank-1.bin", "pbank-2.bin"];
+const USMLE_FILES = ["pbank-1.bin", "pbank-2.bin", "pbank-3.bin"];
 async function usmleLoadEnc(k){
   const b64 = String(k).replace(/-/g,"+").replace(/_/g,"/"), raw = Uint8Array.from(atob(b64 + "=".repeat((4 - b64.length % 4) % 4)), c=>c.charCodeAt(0));
   const key = await crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["decrypt"]);
