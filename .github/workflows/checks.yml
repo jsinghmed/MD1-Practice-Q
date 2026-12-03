@@ -1,0 +1,23 @@
+name: JJ QBank checks
+on:
+  push: {branches: [main]}
+  pull_request:
+  schedule: [{cron: "0 7 * * *"}]      # 3:00 AM in St. Kitts
+  workflow_dispatch:
+permissions: {contents: read}
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install playwright && python -m playwright install --with-deps chromium
+      - {name: Code syntax, run: python tests/check.py syntax}
+      - {name: Question quality, run: python tests/check.py questions, if: "!cancelled()"}
+      - {name: Saved progress, run: python tests/check.py progress, if: "!cancelled()"}
+      - {name: Figures, run: python tests/check.py figures, if: "!cancelled()"}
+      - {name: Pages load, run: python tests/check.py pages, if: "!cancelled()"}

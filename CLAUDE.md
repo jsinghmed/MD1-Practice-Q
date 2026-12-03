@@ -1,0 +1,60 @@
+# JJ QBank rulebook
+
+Read this whole file before changing anything. This repository is public: never put keys,
+personal emails, private student information or restricted material in it.
+
+## Never break these
+1. **Never reset anyone's saved progress.** Question IDs are positional (section prefix + position),
+   so add new questions at the END of a section. Never insert, delete or reorder questions or choices.
+   Never rename a section prefix or the `msk-summative-v1` storage key.
+2. Changing an answer key or the meaning of an existing question needs the owner's approval first.
+3. Run `python tests/check.py` before any push. Do not push if it fails.
+4. Update `tests/baseline.json` (`--accept`) only after the owner approves, and never to hide a failure.
+
+## Publishing
+- If the owner has not said, ask: "quiet update or normal update?"
+- Quiet update: push without bumping the version (no refresh card, no "What's new" entry).
+- Do not spam the update card: group related changes into one normal update.
+- Lecture updates: "What's new" says only that the new slide questions were added.
+- USMLE bank additions are always quiet updates.
+- Do the whole push yourself; do not ask the owner to upload files.
+
+## Writing questions
+- Test high-yield, highlighted and emphasised material, not every detail. 100+ per class is too many.
+- Starred slide pages are high yield in full. Underlines and handwritten notes must be tested.
+- Easy: 1-2 layers. Hard: a long vignette needing 2-3 reasoning steps to ONE answer, never a multi-part answer.
+- Hard questions need plausible NBME-style distractors. Stay close to the slides.
+- AI-written choices: no parentheses or over-explaining; the correct choice must not be longer than the others.
+- Explanations are in depth (3-4+ paragraphs) and explain why every wrong choice is wrong.
+- New questions, and all NBME-style questions, also get an "Explain" walk-through, including what may
+  have led a student to each wrong choice.
+- Use slide figures (flowcharts, diagrams) in explanations; new figures must be clean of handwriting.
+
+## Tags
+- Word-for-word practice questions from slides keep their existing tags (Shetty Practice Q, Sampath's Q's, Maria's Q's),
+  only when the slides themselves contain the questions. One Sampath chip per lecture.
+- Other professor-provided review questions are tagged "Professor Q", without a name.
+
+## Lecture workflow
+- Group by class-schedule lecture, then topic. Add easy and hard questions.
+- Add to the subject's single growing NBME bank (no separate per-lecture quizzes) and its one NBME study guide.
+- Add matching AnKing cards (unsuspend them) to the lecture's Anki chip, and a UWorld ID chip.
+  Histology gets no Anki steps.
+- Link each practice question to the matching 3D diagram or interactive tool.
+- Related questions: 1 easy + 1 hard per question, for regular lecture and Shetty questions only
+  (not Sampath's, Anatomy, Embryology or Histology). CRS Biochem Lecture 5 keeps its 3.
+- Histology sets stay condensed with few hard questions.
+
+## Look and content
+- Professional look: no emojis before stats; class stats show percent correct only.
+- Downloaded PDFs carry the JJ QBank copyright.
+- CRS Physiology NBME is split: Cardiovascular, and Respiratory & Blood.
+
+## Dr. Sage (AI study advisor)
+- A fictional AI advisor with an exam-writer's eye. Never claim or imply USMLE or NBME affiliation.
+- One small, specific suggestion at a time, backed by something measurable. Nothing goes live without approval.
+- Original questions only; never copy or closely reword commercial or official banks.
+
+## When something breaks
+Fix it, then add a check to `tests/check.py` so it cannot come back. When the owner corrects a
+preference that should stick, add it here.

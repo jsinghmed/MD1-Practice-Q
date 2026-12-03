@@ -1,0 +1,190 @@
+#!/usr/bin/env python3
+"""JJ QBank automatic checks. Reads the site; never changes it.
+
+  python tests/check.py                 run every check
+  python tests/check.py progress        run one group
+  python tests/check.py --accept        record today's questions as the new baseline
+                                        (only after the owner has approved the changes)
+
+Existing problems are listed in tests/baseline.json and only warn. New ones fail.
+"""
+import sys, os, re, json, glob, html, hashlib, threading, functools, subprocess, http.server, socketserver
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BASE = os.path.join(ROOT, "tests", "baseline.json")
+GROUPS = ["syntax", "questions", "progress", "figures", "pages"]
+HOOK = "const byId = Object.fromEntries(Q.map(q=>[q.id,q]));"
+CDNS = ("cdnjs.cloudflare.com", "cdn.jsdelivr.net", "unpkg.com")
+PAGES_SKIP = {"index (1).html", "index (2).html", "auth-test.html"}
+
+def norm(s):
+    s = re.sub(r"<img[^>]*>", " ", str(s))
+    return " ".join(html.unescape(re.sub(r"<[^>]+>", " ", s)).split())
+def h(*parts): return hashlib.sha1("\x1f".join(parts).encode()).hexdigest()[:12]
+
+def serve():
+    class H(http.server.SimpleHTTPRequestHandler):
+        def log_message(self, *a): pass
+    s = socketserver.ThreadingTCPServer(("127.0.0.1", 0), functools.partial(H, directory=ROOT))
+    s.daemon_threads = True
+    threading.Thread(target=s.serve_forever, daemon=True).start()
+    return "http://127.0.0.1:%d/" % s.server_address[1]
+
+def open_page(browser, base, name, hook=False):
+    """Open a page with sign-in switched off and the outside internet blocked."""
+    pg = browser.new_page(); errors, missing = [], []
+    pg.cdn_failed = False
+    def failed(r):
+        if any(c in r.url for c in CDNS): pg.cdn_failed = True
+    pg.on("pageerror", lambda e: errors.append(str(e).split("\n")[0][:160]))
+    pg.on("requestfailed", failed)
+    pg.on("response", lambda r: r.status >= 400 and missing.append(r.url.replace(base, "").split("?")[0]))
+    def route(r):
+        u = r.request.url
+        if any(c in u for c in CDNS): return r.continue_()
+        if not u.startswith(base): return r.abort()
+        if "firebase-config.js" in u: return r.fulfill(body="window.JJ_FIREBASE=null;window.JJ_ADMINS=[];", content_type="text/javascript")
+        if hook and u.split("?")[0] == base + "index.html":
+            src = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
+            if src.count(HOOK) != 1: raise SystemExit("FAIL test hook line not found in index.html; update HOOK in tests/check.py")
+            return r.fulfill(body=src.replace(HOOK, HOOK + " window.__JJ={Q,applyXP};"), content_type="text/html")
+        return r.continue_()
+    pg.route("**/*", route)
+    pg.goto(base + name.replace(" ", "%20"), wait_until="load", timeout=120000)
+    pg.wait_for_timeout(1500)
+    return pg, errors, missing
+
+def load_questions(browser, base):
+    pg, errors, _ = open_page(browser, base, "index.html", hook=True)
+    if not pg.evaluate("!!window.__JJ"):
+        raise SystemExit("FAIL the question bank did not load: %s" % errors[:3])
+    extra = sorted(os.path.basename(f) for f in glob.glob(os.path.join(ROOT, "images*.js")) + glob.glob(os.path.join(ROOT, "xp-*.js")) if "(" not in f)
+    keys = set()
+    for f in extra:     # some image files replace window.IMG, so collect names after each one
+        pg.add_script_tag(url=base + f)
+        keys.update(pg.evaluate("Object.keys(window.IMG||{})"))
+    qs = pg.evaluate("()=>{__JJ.applyXP();return __JJ.Q}")
+    pg.close()
+    return qs, keys
+
+def fingerprint(q):
+    c = [norm(x) for x in (q.get("c") or [])]
+    return [h(norm(q.get("s", ""))), h(*c), h(*sorted(c)), h(json.dumps(q.get("a")), c[q["a"]] if isinstance(q.get("a"), int) and 0 <= q["a"] < len(c) else "")]
+
+def question_problems(q):
+    out = []; c = q.get("c")
+    if not norm(q.get("s", "")) and not q.get("img"): out.append("empty stem")
+    if q.get("type") != "reveal":
+        if not isinstance(c, list) or len(c) < 2: out.append("fewer than two choices")
+        else:
+            a = q.get("a"); a = a if isinstance(a, list) else [a]
+            if not all(isinstance(x, int) and 0 <= x < len(c) for x in a): out.append("answer key points outside the choices")
+            if len({str(x).strip() for x in c}) != len(c): out.append("two identical choices")
+            if q.get("w") and len(q["w"]) != len(c): out.append("per-choice notes do not match the choices")
+    if not (q.get("e") or q.get("x") or q.get("se") or q.get("eh")): out.append("no explanation")
+    return out
+
+def new_question_problems(q):
+    """Stricter rules from CLAUDE.md, applied only to questions added after the baseline."""
+    out = []; c = [norm(x) for x in (q.get("c") or [])]
+    verbatim = any(q.get(k) for k in ("shetty", "sampath", "maria", "prof", "slideq")) or q.get("src") == "doc"
+    if q.get("type") == "reveal" or not c: return out
+    w = q.get("w") or []
+    if len(w) != len(c) or any(not norm(x or "") for i, x in enumerate(w) if i != q.get("a")): out.append("new question must explain every wrong choice")
+    if not verbatim:
+        if any("(" in x and re.search(r"\s\(", x) for x in c): out.append("parentheses in an answer choice")
+        a = q.get("a")
+        if isinstance(a, int) and 0 <= a < len(c):
+            other = max(len(x) for i, x in enumerate(c) if i != a)
+            if len(c[a]) > other * 1.25 + 8: out.append("correct choice is noticeably the longest")
+    return out
+
+def figure_refs(q):
+    refs = []
+    for k in ("img", "eimg"): refs += [x for x in (q.get(k) if isinstance(q.get(k), list) else [q.get(k)]) if isinstance(x, str)]
+    for f in q.get("fig") or []: refs.append(f if re.search(r"\.(svg|png|jpe?g|webp)$", f, re.I) else f + ".jpg")
+    for k in ("s", "e", "x", "eh", "se"):
+        if isinstance(q.get(k), str): refs += re.findall(r"<img[^>]+(?:data-k|src)=[\"']([^\"']+)", q[k])
+    return refs
+
+def main():
+    args = sys.argv[1:]; accept = "--accept" in args
+    groups = [a for a in args if a in GROUPS] or GROUPS
+    base_data = json.load(open(BASE)) if os.path.exists(BASE) else {"questions": {}, "known": {}}
+    old, known = base_data["questions"], base_data["known"]
+    found, fails, warns = {}, [], []
+
+    def issue(group, key):
+        found.setdefault(group, []).append(key)
+        (warns if key in known.get(group, []) else fails).append("%s: %s" % (group, key))
+
+    if "syntax" in groups:
+        for f in sorted(glob.glob(os.path.join(ROOT, "**", "*.js"), recursive=True)):
+            rel = os.path.relpath(f, ROOT)
+            if rel.startswith("__"): continue
+            if subprocess.run(["node", "--check", f], capture_output=True).returncode: issue("syntax", rel)
+        try: json.load(open(os.path.join(ROOT, "version.json"), encoding="utf-8"))["v"]
+        except Exception: issue("syntax", "version.json is not valid")
+
+    if set(groups) & {"questions", "progress", "figures", "pages"} or accept:
+        from playwright.sync_api import sync_playwright
+        base = serve()
+        with sync_playwright() as p:
+            browser = p.chromium.launch()
+            if set(groups) & {"questions", "progress", "figures"} or accept:
+                qs, keys = load_questions(browser, base)
+                ids = [q["id"] for q in qs]; cur = {q["id"]: fingerprint(q) for q in qs}
+                print("Loaded %d public questions" % len(qs))
+                if "questions" in groups:
+                    for i in sorted({i for i in ids if ids.count(i) > 1}) if len(ids) != len(set(ids)) else []: issue("questions", i + " duplicate ID")
+                    for q in qs:
+                        for m in question_problems(q): issue("questions", "%s %s" % (q["id"], m))
+                        if old and q["id"] not in old:
+                            for m in new_question_problems(q): issue("questions", "%s %s" % (q["id"], m))
+                if "progress" in groups and old:
+                    where = {}
+                    for i, f in cur.items(): where.setdefault((f[0], f[1]), []).append(i)
+                    edited = 0
+                    for i, f in old.items():
+                        n = cur.get(i)
+                        if n is None: issue("progress", i + " disappeared (saved answers would be lost)")
+                        elif n[:2] != f[:2]:
+                            elsewhere = [j for j in where.get((f[0], f[1]), []) if j != i]
+                            if elsewhere: issue("progress", "%s moved to %s (saved answers would point at the wrong question)" % (i, elsewhere[0]))
+                            elif n[1] != f[1] and n[2] == f[2]: issue("progress", i + " choices were reordered")
+                            elif n[3] != f[3]: issue("progress", i + " question or answer key changed; needs owner approval")
+                            else: edited += 1
+                        elif n[3] != f[3]: issue("progress", i + " answer key changed; needs owner approval")
+                    if edited: print("Note: %d questions had small wording edits" % edited)
+                if "figures" in groups:
+                    for q in qs:
+                        for r in figure_refs(q):
+                            if r.startswith(("data:", "http", "blob:")): continue
+                            k = re.sub(r"^\./", "", r).split("?")[0]
+                            if k not in keys and not os.path.exists(os.path.join(ROOT, k)): issue("figures", "%s missing figure %s" % (q["id"], k))
+            if "pages" in groups:
+                for f in sorted(glob.glob(os.path.join(ROOT, "*.html"))):
+                    name = os.path.basename(f)
+                    if name in PAGES_SKIP: continue
+                    try:
+                        pg, errors, missing = open_page(browser, base, name); offline = pg.cdn_failed; pg.close()
+                        if offline:
+                            print("Note: %s needs an outside library that could not be downloaded here; not fully checked" % name)
+                            errors = [e for e in errors if "is not defined" not in e]
+                        for e in sorted(set(errors)): issue("pages", "%s script error: %s" % (name, e))
+                        for m in sorted(set(missing)):
+                            if m != "favicon.ico": issue("pages", "%s missing file: %s" % (name, m))
+                    except Exception as e: issue("pages", "%s did not load: %s" % (name, type(e).__name__))
+            browser.close()
+
+    if accept:
+        if set(groups) != set(GROUPS): raise SystemExit("--accept must run all groups")
+        json.dump({"questions": cur, "known": found}, open(BASE, "w"), separators=(",", ":"), sort_keys=True)
+        print("Baseline saved: %d questions, %d existing issues" % (len(cur), sum(map(len, found.values())))); return 0
+    for w in warns[:15]: print("known  ", w)
+    if len(warns) > 15: print("known   ...and %d more" % (len(warns) - 15))
+    for f in fails[:60]: print("FAIL   ", f)
+    print("\n%s: %d new problems, %d already known" % ("FAILED" if fails else "PASSED", len(fails), len(warns)))
+    return 1 if fails else 0
+
+if __name__ == "__main__": sys.exit(main())
