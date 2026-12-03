@@ -1513,7 +1513,7 @@ button.dst:hover{background:var(--hover)}
 <script src="biochemistry.js?v=34"></script>
 <script src="anatomy.js?v=34"></script>
 <script src="embryology.js?v=34"></script>
-<script src="fbs-physiology.js?v=34"></script>
+<script src="fbs-physiology.js?v=35"></script>
 <script src="fbs-cellbio.js?v=34"></script>
 <script src="fbs-biochem.js?v=34"></script>
 <script src="fbs-embryology.js?v=35"></script>
@@ -1687,7 +1687,7 @@ const byId = Object.fromEntries(Q.map(q=>[q.id,q]));
 function applyXP(){ if (window.XP) Q.forEach(q=>{ const x = window.XP[q.id]; if (!x) return; if (x.x) q.x = x.x; if (x.w && q.c && x.w.length===q.c.length) q.w = x.w; }); }
 applyXP();
 // MSK and FBS expanded explanations are large, so they load in the background for the course you open.
-const XP_FILES = {msk:"xp-msk.js?v=1", fbs:"xp-fbs.js?v=2"}, xpState = {};
+const XP_FILES = {msk:"xp-msk.js?v=1", fbs:"xp-fbs.js?v=3"}, xpState = {};
 function ensureXP(co){
   const f = XP_FILES[co]; if (!f || xpState[co]) return; xpState[co] = 1;
   const sc = document.createElement("script"); sc.src = f;

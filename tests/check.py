@@ -153,6 +153,8 @@ def sams_problems(browser, base):
                     if pg.evaluate(state) == before: out.append("control does nothing: " + t)
                 pg.locator('#tabs [data-tab="problems"]').dispatch_event("click")
                 if "example failure" not in pg.inner_text("#panel"): out.append("failed checks are not listed under Problems")
+                stale = [t for l in json.load(open(BASE)).get("known", {}).values() for t in l]
+                if any(t in pg.inner_text("#panel") for t in stale): out.append("lists old baseline problems that the latest run no longer reports")
                 if pg.evaluate("!!window.PWNED"): out.append("text from GitHub is run as code")
                 pg.locator('#room .label[data-l="board"]').dispatch_event("click"); pg.wait_for_timeout(800)
                 if not pg.url.endswith("index.html"): out.append("Design Board does not open JJ QBank")

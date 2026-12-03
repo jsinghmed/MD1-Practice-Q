@@ -80,7 +80,7 @@ function collect(){
   const out = [], seen = new Set();
   const add = (group, text, isNew) => { const k = group+"|"+text; if (!seen.has(k)) { seen.add(k); out.push({group, text, isNew}); } };
   (D.notes||[]).forEach(n=>{ const m = /^SAMS (new|known) (\w+)$/.exec(n.title||""); if (m) add(m[2], n.message.replace(/^\w+: /,""), m[1]==="new"); });
-  Object.entries(D.known||{}).forEach(([g,list])=>list.forEach(t=>add(g, t, false)));
+  if (!D.notes) Object.entries(D.known||{}).forEach(([g,list])=>list.forEach(t=>add(g, t, false)));   // fallback only: a fixed problem stays in the baseline
   D.steps.forEach((c,k)=>{ if (c==="failure" && !out.some(p=>p.isNew && p.group===GROUP[k])) add(GROUP[k], "This check failed. Open the full report for details.", true); });
   D.problems = out.sort((a,b)=>b.isNew-a.isNew);
 }

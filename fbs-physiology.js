@@ -368,7 +368,7 @@ window.FBS_PHYS_QUESTIONS = [
 "Failure of ATP-dependent Na⁺ extrusion",
 "Increased activity of sodium-glucose cotransport",
 "Increased potassium influx through voltage-gated channels",
-"Failure of ATP-dependent Na⁺ extrusion",
+"Failure of ATP-dependent Ca²⁺ reuptake",
 "Increased receptor-mediated endocytosis"
 ],
 "a": 0,
@@ -377,14 +377,13 @@ window.FBS_PHYS_QUESTIONS = [
 "Correct — ATP loss stops the Na⁺/K⁺-ATPase, Na⁺ builds up inside, and water follows.",
 "SGLT activity doesn't increase in hypoxia, and it isn't the trigger for swelling.",
 "K⁺ normally leaves cells; K⁺ influx isn't the mechanism.",
-"Identical to choice A in the source document — A is the keyed answer.",
+"Ca²⁺ pumps also fail when ATP runs out, but the rising Ca²⁺ mainly drives later injury. It doesn't directly raise intracellular Na⁺ or start the swelling.",
 "Endocytosis doesn't cause ischemic cell swelling."
 ],
 "fig": [
 "fp-p055",
 "fp-p056"
 ],
-"key": "In the source PDF, choices A and D are worded identically. The key is A.",
 "src": "r1"
 },
 {
