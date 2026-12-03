@@ -1417,7 +1417,7 @@ button.dst:hover{background:var(--hover)}
 #hlmHint{position:fixed;left:50%;bottom:72px;transform:translateX(-50%);z-index:61;display:flex;gap:14px;align-items:center;background:#1e3a5f;color:#fff;border-radius:99px;padding:8px 18px;font-size:13px;box-shadow:0 6px 20px rgba(0,0,0,.25);white-space:nowrap}
 #hlmHint span{opacity:.85}
 </style>
-<link rel="stylesheet" href="pages.css?v=20">
+<link rel="stylesheet" href="pages.css?v=22">
 </head>
 <body>
 <div class="c100v" id="c100v" hidden role="dialog" aria-label="100 D&amp;GA Conceptions">
@@ -2871,21 +2871,17 @@ function renderChaps(){
   let h = `<button class="sbmod" id="sbMod" title="Switch module"><span class="sbm1"><b>${esc(cu.adminOnly ? cu.full : cu.name)}</b><small>${cu.adminOnly ? "Admin only" : "Module · "+esc(cu.year)}</small></span><span class="sbm2">${cq.length ? Math.round(cdone*100/cq.length)+"%" : ""}</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 9l4-4 4 4M8 15l4 4 4-4"/></svg></button>`
     + `<div class="nvg pnav">`
     + navRow('id="homeBtn"'+hid, NVI.home, "Dashboard", "", vw==="home")
-    + sec("QBank")
-    + kidRow('data-act="qbank"', "Questions", vw==="qbank"||vw==="quiz"||vw==="builder", "", "q")
-    + kidRow('data-act="tests"', "Previous Tests", vw==="tests"||vw==="report", courseTests().length||"", "prev")
-    + kidRow('data-act="perf"', "Performance", vw==="perf", "", "perf")
-    + kidRow('data-act="qsearch"', "Search", vw==="qsearch"||vw==="search", "", "search")
-    + kidRow('id="notesBtn"', "Notes", vw==="notes", notesN||"", "notes")
-    + (window.JJFU && allQ.length ? JJFU.side() : "")
-    + sec("Study")
+    + grp("qb", NVI.qbank, "QBank", inQB, qbO, kid('data-act="qbank"', "Questions", vw==="qbank"||vw==="quiz"||vw==="builder", "", "q")
+        + kid('data-act="tests"', "Previous Tests", vw==="tests"||vw==="report", courseTests().length||"", "prev") + kid('data-act="perf"', "Performance", vw==="perf", "", "perf")
+        + kid('data-act="qsearch"', "Search", vw==="qsearch"||vw==="search", "", "search") + kid('id="notesBtn"', "Notes", vw==="notes", notesN||"", "notes")
+        + (window.JJFU && allQ.length ? JJFU.side().replace('class="nv ', 'class="nv nvkid ') : ""))
+    + (ETH || course().noNbme ? "" : navRow('data-act="guides"'+hid, NVS(KI.nbme), "NBME Dashboard", "", vw==="guides"||vw==="guide"))
     + navRow('data-act="planner"'+hid, NVI.plan, "Study Planner", "", vw==="planner"||vw==="jjm")
+    + (TOOL_GROUPS[S.course] ? navRow('data-act="toolshub"', NVI.tools, "Study Tools", "", vw==="toolshub" || TOOL_VIEWS.has(vw)) : "")
+    + (!mocks.length ? "" : grp("as", NVI.list, "Assessments", inAS, asO,
+        mocks.map(m=>kid(`data-mockv="${esc(m.id)}"`, m.title.replace(/^.*?(Version \w+|Form \w+)$/, "Mock Exam · $1"), vw==="assess" && S.mockV===m.id, "", "form")).join("")))
     + navRow('data-act="anki"', NVI.cards, "Flashcards", (S.anki.length + S.fc.length)||"", vw==="anki")
     + navRow('data-act="notebook"'+hid, NVI.book, "My Notebook", "", vw==="notebook")
-    + (TOOL_GROUPS[S.course] ? navRow('data-act="toolshub"', NVI.tools, "Study Tools", "", vw==="toolshub" || TOOL_VIEWS.has(vw)) : "")
-    + (mocks.length || !(ETH || course().noNbme) ? sec("Exams") : "")
-    + mocks.map(m=>navRow(`data-mockv="${esc(m.id)}"`+hid, NVS(KI.form||KI.prev), m.title.replace(/^.*?(Version \w+|Form \w+)$/, "Mock Exam · $1"), "", vw==="assess" && S.mockV===m.id)).join("")
-    + (ETH || course().noNbme ? "" : navRow('data-act="guides"'+hid, NVS(KI.nbme), "NBME Dashboard", "", vw==="guides"||vw==="guide"))
     + `</div>`;
   const navRest = ``;
   if (thxAllowed && S.course==="crs") { const tO = vw==="thorax" && NO.thx!==false; h += `<div class="nvg pnav">` + grp("thx", NVI.guide, "Thorax Study Guide", vw==="thorax", tO, thxSide().replace(/^<div class="chap-h">[\s\S]*?<\/div>/, "")) + `</div>`; }
@@ -4119,15 +4115,22 @@ function renderHome(){
   const tests = courseTests();
   const fin = tests.filter(t=>t.finished).length;
   const SVG = p => `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
-  let h = `<div class="page dash dash2">
-    <div class="dstat3">
-      <div class="card dsc3"><div><small>Question Score</small><b>${done.length?acc+"%":"—"}<span>Correct</span></b></div><div class="dsi">${SVG('<path d="M4 4v16h16"/><path d="M8 16v-5M12 16V7M16 16v-4"/>')}</div></div>
-      <div class="card dsc3"><div><small>QBank Usage</small><b>${Math.round(done.length*100/all.length)}%<span>${done.length.toLocaleString()} / ${all.length.toLocaleString()} Used</span></b></div><div class="dsi">${SVG('<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M12 11v6M9 14h6"/>')}</div></div>
-      <div class="card dsc3"><div><small>Test Count</small><b>${tests.length?Math.round(fin*100/tests.length)+"%":"—"}<span>${fin} / ${tests.length} Completed</span></b></div><div class="dsi">${SVG('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h10M7 17h6"/>')}</div></div>
+  const ring = (segs, center, sub) => { const R = 52, C = 2*Math.PI*R; let off = 0;
+    return `<svg class="dxring" viewBox="0 0 128 128" aria-hidden="true"><circle cx="64" cy="64" r="${R}" class="dxtrack"/>${segs.map(([v,cls])=>{ const L = C*v; const el = v>0 ? `<circle cx="64" cy="64" r="${R}" class="${cls}" stroke-dasharray="${L} ${C-L}" stroke-dashoffset="${-off}" transform="rotate(-90 64 64)"/>` : ""; off += L; return el; }).join("")}<text x="64" y="62" class="dxrc">${center}</text><text x="64" y="82" class="dxrs">${sub}</text></svg>`; };
+  const N = all.length, ex = window.JJP && JJP.nextExam ? JJP.nextExam() : null, dd = ex ? JJP.daysTo(ex.d) : null;
+  let h = `<div class="page dash dash2 dx">
+    <div class="dxrow">
+      <div class="dxp"><div class="dxh">PERFORMANCE</div><div class="dxpb">${ring([[done.length?ok/done.length:0,"dxok"],[done.length?bad/done.length:0,"dxbad"]], done.length?acc+"%":"—", "correct")}
+        <div class="dxleg"><div><i class="ok"></i>Correct<b>${ok.toLocaleString()}</b></div><div><i class="bad"></i>Incorrect<b>${bad.toLocaleString()}</b></div><div><i class="fl"></i>Marked<b>${fl.toLocaleString()}</b></div></div></div></div>
+      <div class="dxp"><div class="dxh">QBANK USAGE</div><div class="dxpb">${ring([[N?done.length/N:0,"dxuse"]], Math.round(done.length*100/N)+"%", "used")}
+        <div class="dxleg"><div><i class="use"></i>Used<b>${done.length.toLocaleString()}</b></div><div><i class="un"></i>Unused<b>${un.toLocaleString()}</b></div><div><i class="ts"></i>Tests done<b>${fin} / ${tests.length}</b></div></div></div></div>
+      <div class="dxp dxexam" data-act="planner"><div class="dxh">NEXT EXAM</div>${ex ? `<div class="dxcount"><b>${dd===0?"Today":dd}</b>${dd===0?"":`<span>day${dd===1?"":"s"}</span>`}</div><div class="dxen">${esc(ex.x)}</div><div class="dxed">${esc(new Date(ex.d+"T12:00:00").toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"}))}</div>` : `<div class="dxen dim">No exams scheduled</div>`}</div>
     </div>`;
   if (c && c.ids.length) {
-    const p = Math.min(S.pos[c.key]||0, c.ids.length-1);
-    h += `<div class="dcont"><div><small>Pick up where you left off</small><b>${esc(c.kind==="static" ? (c.head ? c.sec : c.sec+" · "+c.name) : c.title)}</b><span>Question ${p+1} of ${c.ids.length}</span></div><button class="pbtn pri" data-go="${esc(c.key)}">Continue</button></div>`;
+    const p = Math.min(S.pos[c.key]||0, c.ids.length-1), cst = idStats(c.ids);
+    h += `<div class="dxcont"><div class="dxci"><small>CONTINUE</small><b>${esc(c.kind==="static" ? (c.head ? c.sec : c.sec+" · "+c.name) : c.title)}</b><span>Question ${p+1} of ${c.ids.length} · ${cst.done} answered</span></div>
+      <span class="dxcbar"><i style="width:${c.ids.length?Math.round(cst.done*100/c.ids.length):0}%"></i></span>
+      <button class="dxgo" data-go="${esc(c.key)}">Resume</button><button class="dxgo2" data-act="qbank">QBank</button></div>`;
   }
   if (S.course==="gen" && window.GEN_BLUEPRINT) h += genBlueprintCard();
   if (course().adminOnly) h += usmleCard();
@@ -4186,9 +4189,10 @@ function qxTree(){   // subjects -> lectures -> topics, for the current module
   return courseSecs().filter(s=>!s.nbme).map(sec=>{ const G = qbGroups(sec);
     return {sec, lecs:G.groups.map(g=>({c:g.lec, kids:g.kids, chips:g.chips})), extra:G.head.concat(G.bottom)}; });
 }
-function qxPool(X, T){ // selected ids in display order (before filters)
+function qxPool(X, T){ // selected ids in display order (before filters); nothing ticked = the whole module
   const out = [], seen = new Set(), add = ids=>ids.forEach(id=>{ if (!seen.has(id) && byId[id]) { seen.add(id); out.push(id); } });
   T.forEach(t=>t.lecs.forEach(L=>{ if (X.sel[L.c.key]) add(L.c.ids); else L.kids.forEach(k=>{ if (X.sel[k.key]) add(k.ids); }); }));
+  if (!out.length) T.forEach(t=>t.lecs.forEach(L=>add(L.c.ids)));
   return out;
 }
 function qxCnt(ids, X){ let n = 0; ids.forEach(id=>{ if (qxPass(byId[id], X)) n++; }); return n; }
@@ -4247,10 +4251,11 @@ function renderQBank(){
       <div class="qxlbl">DIFFICULTY</div><div class="qxpills">${QX_LV.map(([k,l])=>pill("lv",k,l)).join("")}</div></div>`;
   h += `</div></div>`;
   const avail = pool.filter(id=>qxPass(byId[id], X)).length, n = Math.min(avail, Math.max(1, parseInt(X.n,10)||avail));
-  h += `<div class="qxgo"><span class="qxav"><b>${avail}</b> question${avail===1?"":"s"} selected</span>
+  const none = !Object.keys(X.sel).length;
+  h += `<div class="qxgo"><span class="qxav"><b>${avail.toLocaleString()}</b> question${avail===1?"":"s"} ${none?"in "+esc(course().name)+" · tick lectures to narrow it down":"selected"}</span>
     <label class="qxnum">Number <input type="number" id="qxN" min="1" max="${Math.max(1,avail)}" step="1" placeholder="All" value="${esc(X.n)}"></label>
     <span class="qxmode">${[["tutor","Tutor"],["timed","Timed"]].map(([k,l])=>`<button class="qxpill ${X.mode===k?"on":""}" data-qxm="${k}">${cb(X.mode===k,"")}${l}</button>`).join("")}</span>
-    <button class="qxstart" data-qx="start" ${avail?"":"disabled"}>${avail ? `Start ${n} question${n===1?"":"s"}` : "Tick lectures to start"}</button></div>`;
+    <button class="qxstart" data-qx="start" ${avail?"":"disabled"}>${avail ? `Start ${n.toLocaleString()} question${n===1?"":"s"}` : "No questions match"}</button></div>`;
   showPage(h + `</div>`);
 }
 function qxStart(){
@@ -6470,7 +6475,7 @@ window.JJ_STATS = function(st){
 // ---- Updates: version.json says which version is live. When it's newer than this page, a card offers a refresh
 // (skips the logo intro). After a refresh to a new version, "What's new" lists every change since the last one seen.
 const JJ_VERSION = "2026-12-02b";
-const JJ_BUILD = "20261203155403";      // changes on every push, quiet ones included
+const JJ_BUILD = "20261203160111";      // changes on every push, quiet ones included
 const UPD_ICON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>';
 let updLater = "";
 async function updFetch(){ const r = await fetch("version.json?t=" + Date.now(), {cache:"no-store"}); if (!r.ok) throw new Error(r.status); return r.json(); }
