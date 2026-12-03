@@ -7923,17 +7923,29 @@ window.NBME_QUIZZES = [
 "Na⁺ channel inactivation at a less negative rest"
 ],
 "a": 4,
-"e": "High extracellular K⁺ makes the resting potential less negative, which inactivates fast Na⁺ channels. Phase 0 slows, conduction slows, and the QRS widens. Peaked T waves come first from faster repolarization.",
+"e": "Missing dialysis lets potassium build up in the blood. The ECG shows the classic progression of hyperkalemia: tall, narrow T waves first, then a widening QRS as the level climbs. The question asks why the QRS widens.\n\nA ventricular myocyte's resting potential is set mainly by the potassium gradient across its membrane. When extracellular K⁺ rises, the gradient shrinks, less K⁺ leaves the cell at rest and the resting potential becomes less negative, say −75 instead of −90 mV. That sounds like it would make the cell easier to fire, but fast Na⁺ channels inactivate when the membrane sits partly depolarized: their h gates close and stay closed. With fewer Na⁺ channels available, Phase 0 rises more slowly and less steeply, so each cell excites its neighbor more slowly. Slower conduction through the ventricles stretches out ventricular depolarization, and the QRS widens.\n\nThe peaked T waves come earlier for a different reason: high extracellular K⁺ increases K⁺ conductance and speeds repolarization. Severe hyperkalemia can progress to a sine-wave pattern and ventricular fibrillation, which is why it is treated urgently with IV calcium to stabilize the membrane.\n\nTakeaway: Hyperkalemia depolarizes the resting potential, inactivates Na⁺ channels, slows conduction and widens the QRS.",
 "w": [
-"High K⁺ depolarizes, not hyperpolarizes, the membrane.",
-"Hyperkalemia shortens rather than prolongs repolarization.",
-"AV conduction affects PR, not QRS width.",
-"That gives U waves, as in hypokalemia.",
+"High K⁺ makes the resting potential less negative, not hyperpolarized; hyperpolarization is what low K⁺ does.",
+"Calcium influx is not increased by hyperkalemia, and a longer plateau would lengthen the QT, not widen the QRS.",
+"AV nodal conduction affects the PR interval, not the width of the QRS.",
+"Delayed papillary muscle repolarization produces U waves, a sign of hypokalemia, not a wide QRS.",
 ""
 ],
 "fig": [
+"figs/lib/ventricular-ap-currents.svg",
 "figs/crs/ecg-twave"
+],
+"xp": {
+"ask": "The stem describes a dialysis patient with peaked T waves and a widening QRS, which points to hyperkalemia. The question asks what is happening in the heart cells to widen the QRS.",
+"core": "A cell's resting voltage depends on potassium leaking out. When there is more potassium outside the cell, less of it leaks out, so the inside does not get as negative. The resting voltage creeps up toward zero.\n\nThat matters because of the fast sodium channels. They are ready to fire only when the cell rests at a strongly negative voltage. At a partly depolarized resting voltage, many of them slip into their inactivated state and cannot open. With fewer sodium channels, the upstroke of each action potential is slower, so the electrical wave travels through the ventricles more slowly. A slower wave takes longer to finish, and on the ECG that shows up as a wider QRS.\n\nSo, counterintuitively, a cell that sits closer to threshold actually conducts worse, because its sodium channels are partly out of action.",
+"pick": [
+"Hyperpolarization is tempting because potassium is the ion behind the resting potential. But the direction is reversed: more potassium outside means a less negative resting voltage. Hyperpolarization happens with low potassium.",
+"A longer plateau is tempting if you link electrolyte problems with calcium. Hyperkalemia does not increase calcium entry, and a longer plateau would show as a longer QT, not a wider QRS.",
+"Faster AV conduction is tempting if you look for something affecting conduction. But AV conduction sets the PR interval. A wider QRS means conduction within the ventricles is slow.",
+"Papillary muscle repolarization is tempting because it explains another potassium-related wave. That is the U wave of hypokalemia, the opposite problem.",
+""
 ]
+}
 },
 {
 "t": "Lecture 9 · ECG Essentials Part 1",
@@ -7946,18 +7958,30 @@ window.NBME_QUIZZES = [
 "QT is 0.11 s and heart rate is 75/min"
 ],
 "a": 2,
-"e": "At 25 mm/s each small square = 0.04 s, so QT = 11 × 0.04 = 0.44 s, slightly prolonged for a rate of 75. Heart rate = 1500 ÷ 20 = 75/min.",
+"e": "ECG paper is a time grid. At the standard speed of 25 mm/s, each small square (1 mm) is 0.04 s and each large square (5 small squares) is 0.20 s. So converting squares to time just means multiplying.\n\nThe QT interval is 11 small squares: 11 × 0.04 = 0.44 s.\n\nHeart rate comes from the R-R interval. The R-R interval is 20 small squares, which is 20 × 0.04 = 0.80 s per beat. There are 60 s in a minute, so the rate is 60 ÷ 0.80 = 75/min. The quick shortcut gives the same answer: 1500 ÷ number of small squares = 1500 ÷ 20 = 75/min (or 300 ÷ large squares = 300 ÷ 4 = 75).\n\nA QT of 0.44 s at a heart rate of 75 is at the upper edge of normal (the lecture gives 0.25–0.43 s), so it is slightly prolonged.\n\nTakeaway: Small square = 0.04 s; QT = 11 × 0.04 = 0.44 s; rate = 1500 ÷ 20 = 75/min.",
 "w": [
-"This uses 0.02 s per square, the value at 50 mm/s.",
-"This uses large-square time for small squares.",
+"0.22 s uses 0.02 s per small square, which is the value at 50 mm/s, not at standard speed; and 150/min halves the R-R interval.",
+"2.2 s multiplies by 0.2 (a large square) instead of 0.04, and 30/min uses the wrong rate formula.",
 "",
-"1500 ÷ 20 = 75, not 150.",
-"This forgets to multiply by 0.04 s."
+"The QT is right, but 150/min would need an R-R interval of 10 small squares, not 20.",
+"0.11 s treats each small square as 0.01 s; the rate of 75 is right."
 ],
 "fig": [
+"figs/lib/ecg-rhythm-gallery.svg",
 "figs/crs/ecg-paper",
 "figs/crs/ecg-qt-rr"
+],
+"xp": {
+"ask": "The stem gives two measurements in small squares and asks you to convert them into a QT interval and a heart rate. It is testing whether you know what one small square represents at standard paper speed.",
+"core": "ECG paper moves at 25 mm per second. One small square is 1 mm, so it takes 1/25 of a second, which is 0.04 s. A large square is five small ones, so 0.20 s.\n\nTo get the QT interval, multiply its length in small squares by 0.04: eleven squares is 0.44 s.\n\nTo get the heart rate, find how long one beat lasts, the R-R interval: twenty squares is 0.80 s. Divide a minute by that: 60 ÷ 0.8 = 75 beats per minute. The shortcut 1500 divided by the number of small squares gives the same number, because there are 1500 small squares in a minute.",
+"pick": [
+"This halves both answers, which happens if you use 0.02 s per small square. That is the value when paper runs at 50 mm/s. At standard speed each small square is 0.04 s.",
+"This multiplies by 0.2, the length of a large square, instead of a small one. Eleven small squares is a little over two large squares, so 0.44 s, not 2.2 s.",
+"",
+"This gets the QT right and doubles the rate. It happens if you use 300 ÷ 2 instead of counting large squares correctly. Twenty small squares is four large squares, so 300 ÷ 4 = 75.",
+"This treats a small square as 0.01 s. At 25 mm/s each 1 mm square is 0.04 s, so eleven squares is 0.44 s."
 ]
+}
 },
 {
 "t": "Lecture 9 · ECG Essentials Part 1",
@@ -7970,18 +7994,30 @@ window.NBME_QUIZZES = [
 "Close to 0°"
 ],
 "a": 4,
-"e": "A lead is isoelectric when the vector is perpendicular to it. aVF lies at +90°, so the vector is near 0° or 180°. Lead I (0°) is strongly positive, so the vector points toward 0°.",
+"e": "The QRS axis is the average direction of ventricular depolarization in the frontal plane. You can find it from two limb leads using one rule: a lead records an upright deflection when the wave moves toward its positive pole, a downward deflection when it moves away, and an isoelectric (equally up and down) complex when the wave moves at right angles to it.\n\nStart with aVF, which looks from +90°, straight down. Its QRS is isoelectric, so the mean vector must be perpendicular to aVF, pointing either to 0° or to 180°. Then look at lead I, which looks from 0°, the patient's left. Its QRS is tall and upright, so the vector is pointing toward lead I's positive pole, at 0°, not away from it toward 180°.\n\nSo the axis is close to 0°, within the normal range (−30° to +90°).\n\nTakeaway: Isoelectric in a lead = axis perpendicular to it; positive in lead I decides between 0° and 180°.",
 "w": [
-"+90° would be tallest in aVF and isoelectric in lead I.",
-"+120° would be negative in lead I.",
-"−90° would be deeply negative in aVF.",
-"+180° would be negative in lead I.",
+"An axis near +90° would make aVF strongly positive and lead I isoelectric, the reverse of this ECG.",
+"An axis near +120° would make lead III strongly positive and lead I negative.",
+"An axis near −90° would make aVF strongly negative, not isoelectric.",
+"An axis near 180° would make lead I strongly negative; here lead I is tall and upright.",
 ""
 ],
 "fig": [
+"figs/lib/ecg-axis.svg",
 "figs/crs/ecg-einthoven",
 "figs/crs/ecg-deflection"
+],
+"xp": {
+"ask": "The stem gives the QRS appearance in two leads and asks for the direction of the mean QRS vector. It is testing the rule that links a lead's deflection to the direction of the electrical wave.",
+"core": "Each limb lead looks at the heart from a fixed angle: lead I from the left (0°), aVF from below (+90°), and so on. A wave of depolarization heading toward a lead looks like an upward spike; heading away, a downward spike; and passing across it at right angles, a little up and a little down, called isoelectric.\n\nUse the isoelectric lead first, because it tells you the vector is at right angles to it. aVF is at +90°, so the vector must lie along the 0°–180° line. Then use a positive lead to choose the end: lead I at 0° is strongly upright, so the vector points toward 0°.\n\nThe answer is an axis of about 0°, inside the normal range.",
+"pick": [
+"+90° is tempting because aVF is the lead at +90°. But an isoelectric aVF means the vector is at right angles to it, not along it. If the axis were +90°, aVF would be the tallest lead.",
+"+120° is tempting if you think of a right-shifted axis. That would make lead I negative and lead III strongly positive, which does not match a tall lead I.",
+"−90° is tempting if aVF's small complex is read as negative. Isoelectric means equal up and down, which places the vector at right angles to aVF, not pointing away from it.",
+"180° is tempting because an isoelectric aVF allows either 0° or 180°. Lead I decides it: a vector at 180° would point away from lead I and make it negative, but lead I is tall and upright.",
+""
 ]
+}
 },
 {
 "t": "Lecture 9 · ECG Essentials Part 1",
@@ -7994,18 +8030,29 @@ window.NBME_QUIZZES = [
 "The true posterior wall only"
 ],
 "a": 0,
-"e": "V1–V2 view the septum and V3–V4 the anterior wall, so ST elevation in V1–V4 means an anteroseptal STEMI.",
+"e": "ST elevation in a group of leads means acute injury in the part of the heart those leads face. So the task is to know which wall each precordial lead views.\n\nThe chest leads run across the front of the chest from right to left. V1 and V2, beside the sternum, look at the interventricular septum. V3 and V4, over the front of the heart, look at the anterior wall of the left ventricle. V5 and V6, further round toward the armpit, look at the lateral wall. The limb leads II, III and aVF look at the inferior wall, and I and aVL at the high lateral wall.\n\nST elevation in V1–V4 therefore means the septum and anterior wall are injured: an anteroseptal STEMI, usually caused by occlusion of the left anterior descending (LAD) artery, which supplies both regions.\n\nTakeaway: V1–V2 septum, V3–V4 anterior, V5–V6 lateral; ST elevation in V1–V4 = anteroseptal STEMI (LAD).",
 "w": [
 "",
-"Inferior injury shows in II, III and aVF.",
-"Lateral injury shows in I, aVL, V5 and V6.",
-"No lead group isolates the right atrium.",
-"Posterior injury shows as reciprocal changes, not ST elevation in V1–V4."
+"The inferior wall is seen by II, III and aVF, not the chest leads.",
+"The lateral wall is seen by V5–V6 and I and aVL; V1–V4 are further to the right.",
+"Standard 12-lead ECGs do not localize right atrial injury with V1–V4 ST elevation.",
+"A true posterior MI usually shows ST depression in V1–V3 (a mirror image), not ST elevation."
 ],
 "fig": [
 "figs/crs/ecg-precordial",
 "figs/crs/ecg-stemi"
+],
+"xp": {
+"ask": "The stem gives ST elevation in V1–V4 and asks which part of the heart is injured. It is testing which leads look at which wall of the heart.",
+"core": "Each ECG lead is like a camera pointed at one part of the heart. When a region is injured, the leads facing it show ST elevation.\n\nThe chest leads sweep across the front of the heart from right to left. V1 and V2 sit beside the breastbone and face the septum, the wall between the ventricles. V3 and V4 face the front (anterior) wall. V5 and V6, near the armpit, face the side (lateral) wall. The limb leads II, III and aVF look up from below at the inferior wall.\n\nST elevation from V1 to V4 covers the septum and the anterior wall together. Both are supplied by the left anterior descending artery, so this pattern usually means that artery is blocked.",
+"pick": [
+"",
+"The inferior wall is tempting because it is the other very common STEMI territory. But it is seen by the limb leads II, III and aVF, not by the chest leads.",
+"The lateral wall is tempting because the chest leads include lateral leads. Those are V5 and V6; V1 to V4 lie to their right and face the septum and front wall.",
+"The right atrium is tempting if you think V1, near the right side of the sternum, looks at the right heart. On a standard ECG, ST elevation in V1–V4 points to the septum and anterior left ventricle.",
+"The posterior wall is tempting because it lies behind V1–V3. But a posterior MI shows up as the mirror image in those leads, ST depression with tall R waves, not ST elevation."
 ]
+}
 },
 {
 "t": "Lecture 9 · ECG Essentials Part 1",
@@ -8018,17 +8065,28 @@ window.NBME_QUIZZES = [
 "Necrosis of the full ventricular wall"
 ],
 "a": 0,
-"e": "Ischemic subendocardial cells stay partly depolarized, so injury current flows between them and healthy cells. That shifts the ST segment downward during demand ischemia. Elevation suggests transmural injury.",
+"e": "During the stress test, the man's heart works harder and needs more oxygen than his narrowed coronary arteries can deliver. The innermost layer of the ventricular wall, the subendocardium, suffers first: it is furthest from the epicardial coronary arteries and is squeezed hardest during systole.\n\nIschemic myocytes cannot keep their ion pumps running normally, so they stay partly depolarized. During the ST segment, healthy myocytes are fully depolarized at their plateau, but the ischemic ones are not quite in step. That mismatch makes current flow between the injured and healthy tissue: an injury current. Depending on where the injured tissue is relative to the recording lead, it shifts the ST segment. With subendocardial ischemia, the shift seen by the overlying leads is downward: ST depression. Here it appears in V4–V6 and resolves with rest because blood supply catches up with demand.\n\nWhen injury goes through the whole wall (transmural), as in a STEMI from a total occlusion, the injury current points the other way and the leads facing it show ST elevation.\n\nTakeaway: Demand ischemia of the subendocardium produces an injury current that depresses the ST segment.",
 "w": [
 "",
-"This would peak the T wave.",
-"This would lengthen the PR interval.",
-"Atrial repolarization is hidden in the QRS, not in ST.",
-"Transmural injury gives ST elevation, and his change resolved."
+"High K⁺ causes peaked T waves and a wide QRS, not exercise-induced ST depression that resolves with rest.",
+"AV nodal conduction affects the PR interval, not the ST segment.",
+"Atrial repolarization is normally hidden in the QRS and does not cause ST depression in V4–V6 during exercise.",
+"Necrosis through the full wall thickness causes ST elevation and Q waves, not reversible ST depression."
 ],
 "fig": [
 "figs/crs/ecg-injury-current"
+],
+"xp": {
+"ask": "The stem describes ST depression during exercise that disappears with rest and asks why the ST segment drops. It is testing the idea of an injury current from ischemic heart muscle.",
+"core": "During the ST segment, every ventricular cell is normally sitting at its plateau voltage, so there is no voltage difference between regions and the ECG trace is flat.\n\nIschemic cells cannot keep up. Without enough oxygen their pumps struggle and they stay partly depolarized, out of step with the healthy cells around them. A voltage difference between injured and healthy muscle drives current between them, the injury current, and that current shifts the ST segment away from baseline.\n\nWhen only the inner layer of the wall is ischemic, as during a stress test with narrowed arteries, the leads facing that wall see the ST segment pushed down. When the whole wall thickness is injured, as in a STEMI, they see it pushed up. Here the depression goes away with rest because the oxygen shortage was only temporary.",
+"pick": [
+"",
+"High potassium is tempting because exercise can shift potassium out of cells. But hyperkalemia shows as peaked T waves and a wide QRS, and the stem's ST changes track chest pain and resolve with rest, which is ischemia.",
+"Slow AV conduction is tempting if you look for any conduction problem. It would lengthen the PR interval; the ST segment reflects ventricular events.",
+"Atrial repolarization is tempting because it can cause small ST shifts in some settings. It is usually hidden inside the QRS and does not explain chest pain with ST depression in the lateral leads that resolves with rest.",
+"Full-thickness necrosis is tempting because ST changes mean heart muscle injury. But that pattern is ST elevation and later Q waves, and it does not reverse with rest. Reversible ST depression means ischemia without death of the full wall."
 ]
+}
 },
 {
 "t": "Lecture 9 · ECG Essentials Part 1",
@@ -8041,17 +8099,29 @@ window.NBME_QUIZZES = [
 "Hypokalemia from heavy sweating"
 ],
 "a": 0,
-"e": "Vagal tone slows AV nodal conduction and lengthens the PR. Exercise withdraws vagal tone and adds sympathetic drive, so the PR shortens. This is a benign, functional first-degree pattern.",
+"e": "The PR interval measures the time from the start of atrial depolarization to the start of ventricular depolarization, and most of that time is spent crossing the AV node. A normal PR is 0.12–0.20 s, so his resting 0.22 s is a first-degree AV block pattern.\n\nThe key clue is what happens with exercise: the PR shortens to a normal 0.16 s within two minutes. Exercise withdraws vagal tone and adds sympathetic stimulation. Vagal (acetylcholine) effects on the AV node slow conduction, and sympathetic effects speed it up through L-type Ca²⁺ channels. A PR that normalizes as soon as vagal tone falls was lengthened by vagal tone, not by structural disease.\n\nEndurance athletes often have high resting vagal tone, giving them a slow resting heart rate and sometimes a long PR or even Mobitz I at night. This is benign. A block caused by fibrosis would not normalize so quickly with exercise.\n\nTakeaway: A long resting PR that normalizes with exercise in an athlete = high vagal tone at the AV node.",
 "w": [
 "",
-"Fibrosis would not reverse with exercise.",
-"An accessory pathway shortens, not lengthens, the PR.",
-"Atrial size changes the P wave, not the AV delay.",
-"Low K⁺ affects T and U waves."
+"His–Purkinje fibrosis would not normalize with two minutes of exercise; it is a fixed structural problem.",
+"An accessory pathway (Wolff–Parkinson–White) shortens the PR interval rather than lengthening it.",
+"Left atrial enlargement changes the P wave shape, not the PR interval's response to exercise.",
+"Hypokalemia causes flat T waves and U waves, not a long PR that shortens with exercise."
 ],
 "fig": [
+"figs/lib/ecg-rhythm-gallery.svg",
 "figs/crs/ecg-pr-interval"
+],
+"xp": {
+"ask": "The stem gives an athlete a long PR interval at rest that becomes normal after brief exercise, and asks what explains the resting finding. It is testing how autonomic tone affects AV conduction.",
+"core": "The PR interval is mostly the time the impulse spends crossing the AV node. The AV node is very sensitive to the autonomic nerves: the vagus slows it, and sympathetic nerves speed it up.\n\nTrained athletes have strong resting vagal tone. That gives them slow resting heart rates and can slow the AV node enough to stretch the PR interval past 0.20 s. As soon as they exercise, vagal tone falls and sympathetic tone rises, so the AV node speeds up and the PR returns to normal.\n\nThat quick normalization is the giveaway that the long PR was functional, caused by the nerves, not by damage to the conduction system. Damage does not go away in two minutes of jogging.",
+"pick": [
+"",
+"Fibrosis is tempting because it is a common cause of heart block in older people. But fibrosis is a fixed structural problem; it would not disappear after two minutes of jogging. The quick fix points to a reversible, nerve-mediated cause.",
+"An accessory pathway is tempting because it changes the PR interval. But a bypass tract lets the impulse skip the AV node, which shortens the PR, not lengthens it.",
+"Left atrial enlargement is tempting because athletes' hearts remodel. But it changes the shape and width of the P wave; it does not explain a PR that shortens with exercise.",
+"Hypokalemia is tempting because athletes sweat and lose electrolytes. But low potassium shows as flat T waves and U waves, not a lengthened PR that normalizes with exercise."
 ]
+}
 },
 {
 "t": "Lecture 9 · ECG Essentials Part 1",
@@ -8064,17 +8134,28 @@ window.NBME_QUIZZES = [
 "The R-R interval"
 ],
 "a": 3,
-"e": "The QT interval runs from QRS onset to the end of the T wave, so it covers ventricular depolarization plus repolarization. It is normally about 0.25–0.43 s, and it lengthens in ischemia and with QT-prolonging drugs.",
+"e": "Ventricular electrical systole is the whole electrical life of a ventricular beat: depolarization (the QRS) plus the plateau and repolarization that follow (the ST segment and T wave). The interval that spans all of that is the QT interval, measured from the start of the QRS to the end of the T wave.\n\nThe QT corresponds to the duration of the ventricular action potential. It is normally about 0.25–0.43 s and shortens as heart rate rises, so it is often corrected for rate. It lengthens with anything that prolongs ventricular repolarization, such as K⁺ channel blocking drugs, hypokalemia, hypocalcemia and congenital long QT syndromes, and a long QT raises the risk of torsades de pointes.\n\nThe other intervals and segments each cover only part of the cycle: the PR interval is atrial depolarization plus AV conduction, the ST segment is just the plateau, and the R-R interval is the whole cardiac cycle including diastole.\n\nTakeaway: The QT interval (QRS onset to end of T) represents total ventricular electrical systole.",
 "w": [
-"PR is AV conduction time.",
-"PQ is the period after atrial depolarization.",
-"ST is only the plateau, not depolarization plus repolarization.",
+"The PR interval covers atrial depolarization and AV conduction, before the ventricles are activated.",
+"The PQ segment is the flat stretch after the P wave, during AV nodal delay.",
+"The ST segment is only the plateau, when the ventricles are fully depolarized; it leaves out depolarization and repolarization.",
 "",
-"R-R is the whole cardiac cycle."
+"The R-R interval is the whole cardiac cycle, including diastole, not just ventricular systole."
 ],
 "fig": [
 "figs/crs/ecg-qt-rr"
+],
+"xp": {
+"ask": "The question asks which ECG measurement best represents the full electrical activity of the ventricles during one beat. It is testing what each interval and segment covers.",
+"core": "The ECG is a timeline of the heart's electricity. The P wave is the atria firing, the QRS is the ventricles firing, and the T wave is the ventricles resetting.\n\nVentricular electrical systole lasts from the moment the ventricles start to fire until they have fully reset. On the ECG that is from the start of the QRS to the end of the T wave: the QT interval. It matches the length of a ventricular action potential, about 0.3–0.4 s.\n\nThat is why drugs and conditions that lengthen the ventricular action potential show up as a long QT, and why a long QT is linked to torsades de pointes.",
+"pick": [
+"The PR interval is tempting because it is the most famous interval. But it ends where ventricular activity begins: it covers the atria and the AV node.",
+"The PQ segment is tempting because it sounds like it bridges atria and ventricles. It is only the short flat stretch during the AV delay, before the ventricles fire.",
+"The ST segment is tempting because it represents the ventricular plateau. But it is only the middle part. Ventricular systole also includes depolarization (QRS) and repolarization (T wave).",
+"",
+"The R-R interval is tempting because it covers a whole beat. But it includes diastole, when the ventricles are electrically quiet. Systole alone is the QT."
 ]
+}
 },
 {
 "t": "Lecture 9 · ECG Essentials Part 1",
@@ -8087,17 +8168,28 @@ window.NBME_QUIZZES = [
 "Absent P waves before each QRS"
 ],
 "a": 1,
-"e": "Pressure overload from aortic stenosis causes concentric LV hypertrophy. More muscle depolarizes at once, so QRS voltage increases, most visibly in the leads facing the LV (lateral leads).",
+"e": "Aortic stenosis makes the left ventricle pump against a narrowed valve, so it must generate much higher pressures. Over years the ventricle adapts to that pressure overload by adding muscle in parallel, thickening its wall: concentric hypertrophy.\n\nOn the ECG, the QRS complex reflects how much ventricular muscle depolarizes and in which direction. A thicker left ventricle means more muscle depolarizing at once, so the electrical forces heading toward the left ventricle are larger. Leads that face the left ventricle, the lateral leads (I, aVL, V5, V6), record taller R waves, and the right-sided leads V1–V2 record deeper S waves. That increase in QRS voltage is the hallmark of left ventricular hypertrophy, often with ST and T changes from strain.\n\nThe other findings are not features of pressure-overloaded LV muscle: peaked T waves point to hyperkalemia, a long PR to AV nodal delay, U waves to hypokalemia and absent P waves to atrial fibrillation or a junctional rhythm.\n\nTakeaway: LV hypertrophy from aortic stenosis = tall QRS voltage in the lateral leads.",
 "w": [
-"Peaked T waves suggest hyperkalemia.",
+"Tall, peaked T waves in all leads suggest hyperkalemia, not left ventricular hypertrophy.",
 "",
-"Hypertrophy does not slow AV conduction.",
-"U waves suggest hypokalemia.",
-"Absent P waves suggest atrial fibrillation."
+"A prolonged PR reflects slow AV nodal conduction, which is not caused by a thick ventricle.",
+"Prominent U waves are a sign of hypokalemia.",
+"Absent P waves suggest atrial fibrillation or a junctional rhythm, not LV hypertrophy."
 ],
 "fig": [
 "figs/crs/ecg-qrs"
+],
+"xp": {
+"ask": "The stem describes a thick left ventricle from long-standing aortic stenosis and asks what the ECG will show. It is testing how ventricular hypertrophy changes the QRS.",
+"core": "A narrow aortic valve forces the left ventricle to squeeze much harder to get blood out. Like any muscle trained against heavy resistance, it thickens: more muscle fibers side by side.\n\nThe QRS complex is the combined electrical signal of the ventricles depolarizing. More muscle makes a bigger signal, and because the extra muscle is in the left ventricle, the extra signal points toward the left side of the chest. The leads that look at the left ventricle, I, aVL, V5 and V6, therefore record unusually tall R waves.\n\nSo the ECG sign of a thick left ventricle is high QRS voltage in the lateral leads.",
+"pick": [
+"Peaked T waves are tempting if you think any heart muscle problem changes the T wave. Diffuse tall, peaked T waves are the classic sign of high potassium, not of a thick ventricle.",
+"",
+"A long PR is tempting if you think a sick heart conducts slowly everywhere. But the PR measures the trip through the AV node, which a thick left ventricle does not slow.",
+"U waves are tempting because they are another extra wave on the ECG. They are a sign of low potassium.",
+"Absent P waves are tempting because aortic stenosis can eventually lead to atrial fibrillation. But the question asks about the change most expected from the thick ventricle itself, which is the tall QRS."
 ]
+}
 },
 {
 "t": "Lecture 10 · ECG Part 2: Blocks & Arrhythmias",
@@ -8110,18 +8202,30 @@ window.NBME_QUIZZES = [
 "Intravenous atropine bolus"
 ],
 "a": 1,
-"e": "Atrial fibrillation causes stasis and clot formation in the atria, which can embolize as a stroke. Anticoagulation (warfarin or a DOAC) prevents this. Rate and rhythm control treat symptoms.",
+"e": "An irregularly irregular pulse with no discrete P waves is atrial fibrillation. In AF the atria quiver chaotically instead of contracting, and blood sits almost still in parts of them, especially the left atrial appendage. Stagnant blood clots, and a clot that breaks off travels to the brain and causes a stroke.\n\nSo the question is about stroke prevention, not about controlling the heart rate. Stroke risk in AF is lowered by anticoagulation, either warfarin or a direct oral anticoagulant such as apixaban. This man's hypertension and diabetes add to his risk (his CHA₂DS₂-VASc score), which makes anticoagulation clearly indicated.\n\nRate control with a β-blocker such as metoprolol, a non-dihydropyridine Ca²⁺ blocker or digoxin is important for symptoms and to protect the ventricle, but it does not prevent clots. Magnesium treats torsades, a pacemaker treats slow rhythms and atropine treats bradycardia.\n\nTakeaway: In atrial fibrillation, anticoagulation (warfarin or a DOAC) is what reduces stroke risk.",
 "w": [
-"Rate control treats symptoms but does not prevent emboli.",
+"Rate control relieves symptoms and protects the ventricle but does not prevent clots forming in the atria.",
 "",
-"Magnesium treats torsades de pointes.",
-"Pacing treats high-grade AV block.",
-"Atropine speeds AV conduction and the rate."
+"IV magnesium treats torsades de pointes, not atrial fibrillation.",
+"A pacemaker treats slow rhythms such as complete heart block; this man's rate is fast.",
+"Atropine speeds a slow heart; his rate is already 132/min, and it does not prevent stroke."
 ],
 "fig": [
+"figs/lib/ecg-rhythm-gallery.svg",
 "figs/crs/ecg-afib",
 "figs/crs/ecg-afib-filter"
+],
+"xp": {
+"ask": "The stem describes atrial fibrillation and asks which therapy most lowers stroke risk. It is testing whether you separate the two goals in AF: controlling the heart rate and preventing clots.",
+"core": "In atrial fibrillation, the atria stop contracting in an organized way and just quiver. Blood moves sluggishly, especially in a small pouch of the left atrium called the appendage, and sluggish blood clots. If a clot breaks loose, the left side of the heart pumps it straight into the arteries, and the brain is a common destination: a stroke.\n\nThe way to prevent that is to stop clots forming, with an anticoagulant such as warfarin or a newer drug like apixaban. Older patients and those with hypertension, diabetes, heart failure or a past stroke benefit most.\n\nSlowing the heart rate makes the patient feel better and protects the ventricle, but it does nothing to prevent clots. That is why AF treatment always asks two separate questions: rate or rhythm, and anticoagulation.",
+"pick": [
+"Rate control is tempting because his heart rate is 132 and he needs it slowed. That is a real part of treating AF, but the question asks about stroke prevention, and slowing the rate does not stop clots forming.",
+"",
+"Magnesium is tempting because it is a well-known treatment for an arrhythmia. It is for torsades de pointes, a ventricular rhythm with a long QT, not for atrial fibrillation.",
+"A pacemaker is tempting because it treats rhythm problems. But pacemakers treat slow rhythms, and his rhythm is fast. It would not prevent stroke.",
+"Atropine is tempting only as a general rhythm drug. It speeds up slow hearts, and his is already fast."
 ]
+}
 },
 {
 "t": "Lecture 10 · ECG Part 2: Blocks & Arrhythmias",
@@ -8134,17 +8238,29 @@ window.NBME_QUIZZES = [
 "Variable"
 ],
 "a": 0,
-"e": "In atrial flutter the AV node cannot conduct every 300/min atrial wave. 300 ÷ 150 = 2, so every other F wave conducts: 2:1 flutter.",
+"e": "Atrial flutter is a single re-entrant circuit, usually spinning around the tricuspid valve in the right atrium, that drives the atria at about 300/min. On the ECG it appears as regular sawtooth flutter (F) waves.\n\nThe AV node cannot conduct 300 impulses per minute, because its refractory period is too long. Instead it lets through a fixed fraction. To find the fraction, divide the atrial rate by the ventricular rate: 300 ÷ 150 = 2. Every second flutter wave reaches the ventricles, so this is 2:1 conduction.\n\n2:1 flutter is very common. A regular narrow-complex rhythm at exactly about 150/min should make you look closely for hidden flutter waves. With 4:1 conduction the rate would be 75, with 3:1 about 100, and variable conduction gives an irregular rhythm.\n\nTakeaway: Conduction ratio = atrial rate ÷ ventricular rate; 300 ÷ 150 = 2:1 flutter.",
 "w": [
 "",
-"1:1 conduction would give a ventricular rate of 300/min.",
-"3:1 would give 100/min.",
-"4:1 would give 75/min.",
-"A variable ratio would make the ventricular rhythm irregular."
+"1:1 conduction would make the ventricles beat at 300/min, which the AV node normally cannot sustain.",
+"3:1 conduction would give a ventricular rate of about 100/min.",
+"4:1 conduction would give a ventricular rate of about 75/min.",
+"Variable conduction gives an irregular ventricular rhythm; here the QRS complexes are regular."
 ],
 "fig": [
+"figs/lib/ecg-rhythm-gallery.svg",
 "figs/crs/ecg-flutter"
+],
+"xp": {
+"ask": "The stem gives the atrial rate (300/min, sawtooth) and the ventricular rate (150/min, regular) in atrial flutter and asks for the conduction ratio. It is a simple ratio, testing whether you understand what the AV node does in flutter.",
+"core": "In atrial flutter, the atria are being driven by a loop of electricity going round and round, about 300 times a minute. Each loop makes a flutter wave on the ECG, giving the classic sawtooth look.\n\nThe AV node acts as a gatekeeper. It needs time to recover between impulses, so it cannot pass on 300 a minute. It lets through only every second, third or fourth wave. Dividing the atrial rate by the ventricular rate tells you which: 300 divided by 150 is 2, so one in every two flutter waves gets through.\n\nThat is why a steady heart rate of about 150 is a classic clue to flutter with 2:1 block.",
+"pick": [
+"",
+"1:1 is tempting if you assume each flutter wave produces a beat. That would mean a ventricular rate of 300, which a normal AV node cannot conduct. The ventricles here beat at 150.",
+"3:1 is tempting if the ratio is guessed rather than calculated. It would give a ventricular rate of 100. Divide: 300 ÷ 150 = 2.",
+"4:1 is tempting because it is another very common flutter ratio. It would give a ventricular rate of 75.",
+"Variable conduction is tempting because flutter can conduct irregularly. But the stem says the QRS complexes are regular, which means a fixed ratio."
 ]
+}
 },
 {
 "t": "Lecture 10 · ECG Part 2: Blocks & Arrhythmias",
@@ -8157,17 +8273,29 @@ window.NBME_QUIZZES = [
 "IV magnesium sulfate"
 ],
 "a": 3,
-"e": "Regular P waves and regular QRS complexes with no relationship between them is third-degree AV block. No atrial impulse reaches the ventricles, so a slow escape rhythm drives them, and a pacemaker is needed.",
+"e": "Read the strip as a relationship between P waves and QRS complexes. The P waves march through at their own regular rate, the QRS complexes march through at a different, slower regular rate, and some P waves land on top of T waves because they occur with no regard to the ventricular rhythm. P waves and QRS complexes are completely unrelated. That is third-degree (complete) AV block: no atrial impulse is getting through to the ventricles.\n\nThe atria are still driven by the SA node. The ventricles are driven by an escape pacemaker below the block, junctional (narrow QRS, 40–60/min) or ventricular (wide QRS, 20–40/min). That slow, unreliable escape rhythm is why she has a slow pulse, and it can fail at any moment, causing syncope or death.\n\nThe treatment is a pacemaker, which reliably drives the ventricles. Atropine rarely helps, because the block is usually below the AV node; transcutaneous pacing is the bridge in an emergency.\n\nTakeaway: P waves and QRS complexes marching independently = third-degree AV block → pacemaker.",
 "w": [
-"Complete heart block is life-threatening.",
-"There is no AF or flutter.",
-"Ablation treats atrial flutter.",
+"Complete heart block with a slow ventricular rate is dangerous and is not managed by observation.",
+"Anticoagulation is for atrial fibrillation; this rhythm is complete heart block.",
+"Ablation of the cavotricuspid isthmus treats atrial flutter, not heart block.",
 "",
-"Magnesium treats torsades de pointes."
+"IV magnesium treats torsades de pointes, not complete heart block."
 ],
 "fig": [
+"figs/lib/ecg-rhythm-gallery.svg",
 "figs/crs/ecg-3rd-degree"
+],
+"xp": {
+"ask": "The stem describes P waves and QRS complexes each regular but unrelated, and asks for the next step. You need to recognize the rhythm, then know how it is treated.",
+"core": "On a normal ECG, every P wave is followed by a QRS a fixed time later, because each atrial beat is passed on to the ventricles. When the P waves and QRS complexes each keep their own steady rhythm but have nothing to do with each other, the connection between atria and ventricles is broken. That is complete heart block.\n\nThe atria keep following the SA node. The ventricles, cut off, are kept going by a backup pacemaker lower down, which is slow and can stop without warning. That is why these patients are dizzy, faint or have a very slow pulse.\n\nThe definitive fix is a pacemaker, an electrode that drives the ventricles at a reliable rate. Observation is unsafe, and drugs used for other rhythm problems do not help here.",
+"pick": [
+"Observation is tempting for first-degree block or Mobitz I, which are often benign. Complete heart block is different: the ventricles depend on an unreliable backup rhythm, so waiting is dangerous.",
+"Anticoagulation is tempting because it is the key stroke-prevention step in atrial fibrillation. This is not AF: the P waves are clear and regular.",
+"Isthmus ablation is tempting because it is a definitive procedure for a rhythm disorder. It treats atrial flutter by breaking its circuit. Complete heart block needs a pacemaker.",
+"",
+"Magnesium is tempting because it is an emergency rhythm drug. It treats torsades de pointes and does nothing for heart block."
 ]
+}
 },
 {
 "t": "Lecture 10 · ECG Part 2: Blocks & Arrhythmias",
@@ -8180,17 +8308,29 @@ window.NBME_QUIZZES = [
 "The Purkinje network"
 ],
 "a": 2,
-"e": "Progressive PR lengthening before a dropped beat is Mobitz I (Wenckebach). The block is usually within the AV node, it is usually benign, and atropine tends to improve it.",
+"e": "The strip shows the PR interval getting longer with each beat, 0.20, 0.26, 0.32 s, until a P wave is not followed by a QRS, and then the cycle starts over. That is second-degree AV block, Mobitz type I, also called Wenckebach.\n\nThe progressive lengthening tells you where the block is. AV nodal tissue has a slow-response, Ca²⁺-dependent action potential, and its recovery depends on time. When impulses arrive regularly, each one finds the node a little less recovered than the last, so it conducts a little more slowly, until one arrives when the node cannot conduct at all. After the dropped beat the node has a rest, recovers fully, and the cycle repeats. That fatigue-and-recovery pattern is characteristic of the AV node.\n\nMobitz I is usually benign, often caused by high vagal tone or drugs such as β-blockers, and it tends to improve with atropine or exercise. Mobitz II, with a constant PR and sudden drops, points to disease below the AV node in the His–Purkinje system and needs a pacemaker.\n\nTakeaway: Progressive PR lengthening then a dropped beat = Mobitz I, block in the AV node.",
 "w": [
-"His-level block gives Mobitz II with a constant PR.",
-"Bundle branch block widens the QRS without this pattern.",
+"Block in the bundle of His usually causes Mobitz II, with a constant PR before a sudden dropped beat.",
+"Bundle branch disease produces wide QRS complexes and, if both branches fail, Mobitz II or complete block, not progressive PR lengthening.",
 "",
-"SA node problems change P-wave timing.",
-"Purkinje block does not cause progressive PR lengthening."
+"SA node problems affect whether P waves appear; here every P wave is present and some fail to conduct.",
+"Purkinje disease would not cause progressive PR lengthening; it widens the QRS."
 ],
 "fig": [
+"figs/lib/ecg-rhythm-gallery.svg",
 "figs/crs/ecg-mobitz1"
+],
+"xp": {
+"ask": "The stem gives a strip with a PR interval that lengthens beat by beat until a QRS is dropped, and asks where the block is. You need to recognize Mobitz I and know which tissue it comes from.",
+"core": "The PR interval mostly measures the impulse's trip through the AV node. In Mobitz I, that trip takes a little longer each beat until one impulse does not get through at all, and then the pattern resets.\n\nThat gradual slowing is typical of the AV node. Nodal cells recover slowly after each impulse. If the next impulse arrives before they have fully recovered, it is passed on more slowly, and each beat leaves the node a little more tired, until one impulse is blocked. The dropped beat gives the node a rest, and the cycle starts again.\n\nBlocks lower down, in the His–Purkinje system, behave differently: the PR stays the same and then a beat is suddenly dropped. That is Mobitz II, which is more dangerous.",
+"pick": [
+"The bundle of His is tempting because it is just below the AV node and also causes second-degree block. But block there usually gives Mobitz II: a constant PR with a sudden drop. Progressive lengthening points to the node.",
+"The bundle branches are tempting because they are part of the conduction system. Disease there widens the QRS, and if it causes dropped beats, the PR does not lengthen first.",
+"",
+"The SA node is tempting because it starts every beat. But in this strip every P wave is present on time; the problem is that some are not passed on to the ventricles.",
+"The Purkinje network is tempting as part of the conduction system. Problems there slow ventricular activation and widen the QRS; they do not stretch the PR interval."
 ]
+}
 },
 {
 "t": "Lecture 10 · ECG Part 2: Blocks & Arrhythmias",
@@ -8203,18 +8343,30 @@ window.NBME_QUIZZES = [
 "Prolonged ventricular repolarization"
 ],
 "a": 4,
-"e": "Ondansetron and macrolides both block K⁺ currents and prolong repolarization (long QT). Prolonged repolarization allows early afterdepolarizations that trigger torsades de pointes.",
+"e": "Polymorphic ventricular tachycardia with QRS peaks that twist around the baseline is torsades de pointes. The question asks what set the stage for it.\n\nBoth of her drugs, ondansetron and azithromycin (a macrolide), block cardiac K⁺ channels, especially the rapid delayed-rectifier current that repolarizes ventricular cells in Phase 3. With less outward K⁺ current, repolarization is slowed, the action potential lasts longer and the QT interval lengthens. While a cell stays depolarized for a long time, L-type Ca²⁺ channels can reopen and produce a small depolarization during repolarization, an early afterdepolarization. If that afterdepolarization reaches threshold, it fires a premature beat, and in tissue with uneven repolarization that can start torsades.\n\nDrugs that prolong the QT are remembered as ABCDE: antiarrhythmics (class IA and III), antibiotics (macrolides, fluoroquinolones), anti-psychotics (haloperidol), antidepressants (TCAs) and antiemetics (ondansetron). Low K⁺, Mg²⁺ or Ca²⁺ add to the risk. Treatment is IV magnesium sulfate.\n\nTakeaway: QT-prolonging drugs slow ventricular repolarization, allowing early afterdepolarizations that trigger torsades.",
 "w": [
-"AV conduction does not cause torsades.",
-"Torsades needs prolonged, not shortened, repolarization.",
-"AV dissociation is third-degree block.",
-"That is atrial fibrillation.",
+"AV nodal conduction does not cause torsades, which is a ventricular rhythm arising from prolonged repolarization.",
+"Shorter action potentials shorten the QT; torsades depends on prolonged, not shortened, repolarization.",
+"Complete AV dissociation is third-degree heart block, not a twisting polymorphic VT.",
+"Chaotic atrial depolarization is atrial fibrillation, an atrial rhythm.",
 ""
 ],
 "fig": [
+"figs/lib/ecg-rhythm-gallery.svg",
 "figs/crs/ecg-torsades",
 "figs/crs/ecg-longqt-torsades"
+],
+"xp": {
+"ask": "The stem gives two common drugs and then a twisting ventricular tachycardia, and asks what change in the heart made it possible. It is testing the link between QT-prolonging drugs and torsades de pointes.",
+"core": "After each beat, ventricular cells reset by letting potassium out, which brings their voltage back down. Many common drugs, including ondansetron and macrolide antibiotics, partly block the potassium channels that do this, so the reset is slow. On the ECG, that slow reset shows as a long QT interval.\n\nWhile a cell is stuck at a high voltage for longer than normal, its calcium channels can reopen briefly and push the voltage up again before it has finished resetting. That small bump is an early afterdepolarization. If it is big enough, it fires an extra beat, and in a heart where different regions are resetting at different times, that extra beat can start a spinning, twisting ventricular rhythm: torsades de pointes.\n\nThat is why combining QT-prolonging drugs is risky, and why torsades is treated with magnesium and by stopping the drugs.",
+"pick": [
+"Faster AV conduction is tempting if you think of a fast rhythm as coming from the AV node. Torsades starts in the ventricles, from prolonged repolarization; the AV node is not involved.",
+"Shorter action potentials are tempting if you think drugs speed up the heart's electrical activity. These drugs do the opposite: they block potassium channels and lengthen the action potential.",
+"AV dissociation is tempting because the atria and ventricles are out of step during VT. But the question asks what set up the rhythm, and complete AV dissociation describes third-degree block, not a drug effect.",
+"Chaotic atrial activity is tempting because torsades looks chaotic. But that phrase describes atrial fibrillation, an atrial rhythm. Torsades is ventricular.",
+""
 ]
+}
 },
 {
 "t": "Lecture 10 · ECG Part 2: Blocks & Arrhythmias",
@@ -8227,17 +8379,28 @@ window.NBME_QUIZZES = [
 "It needs a permanent pacemaker"
 ],
 "a": 3,
-"e": "ST depression without elevation plus raised troponin is an NSTEMI, a subendocardial infarct from a partial occlusion.",
+"e": "Chest pain at rest with ST depression and a raised troponin is an acute coronary syndrome. The troponin proves heart muscle cells have died, so this is a myocardial infarction, not unstable angina. The ECG shows ST depression rather than ST elevation, so it is a non-ST-elevation MI (NSTEMI).\n\nIn an NSTEMI the culprit artery is usually partly, not completely, blocked by a plaque with clot on it. Blood still flows, but not enough. The layer that suffers is the subendocardium, the inner part of the ventricular wall, which is furthest from the epicardial coronary arteries and is squeezed hardest during systole. Necrosis is limited to that inner layer, and the ECG shows ST depression and/or T wave inversion.\n\nA STEMI is different: a complete occlusion kills the full thickness of the wall (transmural infarction) and produces ST elevation. Unstable angina has the same ECG as an NSTEMI but no troponin rise.\n\nTakeaway: ST depression + raised troponin = NSTEMI: a subendocardial infarct from a partial occlusion.",
 "w": [
-"Transmural infarction gives ST elevation.",
-"Raised troponin means necrosis.",
-"Complete occlusion typically gives a STEMI.",
+"Full-thickness (transmural) infarction is a STEMI, which shows ST elevation.",
+"A raised troponin means some myocytes have died; no necrosis would be unstable angina.",
+"Complete occlusion usually causes a STEMI with ST elevation.",
 "",
-"Pacing is for AV block, not NSTEMI."
+"A pacemaker is for heart block, not for an NSTEMI."
 ],
 "fig": [
 "figs/crs/ecg-stemi-nstemi"
+],
+"xp": {
+"ask": "The stem gives chest pain at rest, ST depression and a raised troponin, and asks which statement about the infarct is true. It is testing how the ECG and troponin separate unstable angina, NSTEMI and STEMI.",
+"core": "Acute coronary syndromes come in three types, and two tests sort them. Troponin answers “has heart muscle died?” The ST segment answers “how deep is the injury?”\n\nUnstable angina: chest pain from reduced blood flow, but no muscle death, so troponin stays normal. NSTEMI: some muscle has died, troponin rises, but only the inner layer of the wall is affected, so the ECG shows ST depression or T wave inversion. STEMI: the whole thickness of the wall is dying from a complete blockage, troponin rises and the ECG shows ST elevation.\n\nThis man has a raised troponin and ST depression, so he has an NSTEMI: an infarct confined to the subendocardium, usually from a partly blocked artery.",
+"pick": [
+"Full-thickness injury is tempting because a raised troponin sounds serious. But transmural infarction produces ST elevation. ST depression with a raised troponin means the damage is limited to the inner layer.",
+"No necrosis is tempting if you focus on the ST depression, which also occurs in unstable angina. But his troponin is raised, which means muscle cells have died.",
+"Complete occlusion is tempting because it is the classic cause of a heart attack. But it typically causes a STEMI with ST elevation. An NSTEMI usually comes from a partial blockage.",
+"",
+"A pacemaker is tempting only if you think every ECG abnormality needs a rhythm device. Pacemakers treat slow rhythms and heart block, not an infarction."
 ]
+}
 },
 {
 "t": "Lecture 10 · ECG Part 2: Blocks & Arrhythmias",
@@ -8250,17 +8413,28 @@ window.NBME_QUIZZES = [
 "30/min, a sinus bradycardia"
 ],
 "a": 1,
-"e": "HR = 1500 ÷ 5 = 300/min. Sinus rhythms rarely exceed about 200/min, so a P-like wave at 300/min should make you think of flutter waves rather than sinus P waves.",
+"e": "Heart rate on ECG paper is 1500 divided by the number of small squares between R waves (or 300 divided by large squares). Five small squares is one large square, so the rate is 1500 ÷ 5 = 300/min.\n\nA sinus rhythm almost never runs that fast. The SA node rarely drives the heart above about 200/min in adults, and sinus tachycardia is usually 100–150. So a regular rhythm at 300/min, with P-like waves in front of each complex, should make you suspect atrial flutter, whose atrial waves run at about 300/min, rather than a sinus rhythm. If those waves were conducting 1:1, the ventricles would race dangerously.\n\nThe other answers come from using the wrong formula or treating squares as different units.\n\nTakeaway: Rate = 1500 ÷ small squares; 5 small squares = 300/min, too fast for sinus.",
 "w": [
-"60/min would need 25 small squares.",
+"60/min needs 25 small squares (5 large) between R waves.",
 "",
-"100/min would need 15 small squares.",
-"150/min would need 10 small squares.",
-"30/min would need 50 small squares."
+"100/min needs 15 small squares (3 large).",
+"150/min needs 10 small squares (2 large); sinus tachycardia is usually in the 100–150 range.",
+"30/min needs 50 small squares (10 large)."
 ],
 "fig": [
 "figs/crs/ecg-paper"
+],
+"xp": {
+"ask": "The stem gives five small squares between R waves and asks for the rate and the likely rhythm. It tests the rate formula and the sense check that some rates are impossible for a sinus rhythm.",
+"core": "ECG paper runs at 25 mm per second, so there are 1500 small squares in a minute. If the R waves are five small squares apart, there are 1500 ÷ 5 = 300 of them in a minute. The same answer comes from large squares: five small squares is one large square, and 300 ÷ 1 = 300.\n\nThen sense-check it. The SA node rarely pushes the heart above about 200 beats a minute, and usual sinus tachycardia is 100–150. A regular rhythm at 300 is far too fast to be sinus. It is the classic rate of atrial flutter waves, so what looked like P waves are probably flutter waves.",
+"pick": [
+"60/min is tempting if five squares is read as five large squares (300 ÷ 5). The stem says small squares, so the R waves are only one large square apart.",
+"",
+"100/min is tempting as a borderline-fast sinus rate. It would need fifteen small squares between R waves, three times what is given.",
+"150/min is tempting because it is a common tachycardia rate and the rate of 2:1 flutter. It would need ten small squares. Five small squares gives 300.",
+"30/min comes from treating the squares as the wrong unit and dividing the wrong way. Fewer squares between beats means a faster rate, not a slower one."
 ]
+}
 },
 {
 "t": "Lecture 10 · ECG Part 2: Blocks & Arrhythmias",
@@ -8273,17 +8447,29 @@ window.NBME_QUIZZES = [
 "X-linked dominant"
 ],
 "a": 2,
-"e": "Long QT with congenital sensorineural deafness is Jervell and Lange-Nielsen syndrome, which is autosomal recessive, so unaffected carrier parents are expected.",
+"e": "A child with congenital sensorineural deafness, a long QT interval and a sibling who died suddenly has Jervell and Lange-Nielsen syndrome. The long QT comes from defective K⁺ channels (the slow delayed rectifier, KCNQ1 or KCNE1) that slow ventricular repolarization and predispose to torsades de pointes and sudden death. The same channel is needed in the inner ear to produce endolymph, which is why hearing is lost.\n\nThe family history tells you the inheritance. Both parents have normal hearing and normal ECGs, yet two children are affected. That fits autosomal recessive inheritance: each parent carries one faulty copy, and a child who inherits both faulty copies is affected, with a one-in-four chance for each child.\n\nThe other common congenital long QT syndrome, Romano–Ward, is autosomal dominant and does not cause deafness. In that case one parent would usually have a long QT.\n\nTakeaway: Long QT + congenital deafness = Jervell and Lange-Nielsen, autosomal recessive.",
 "w": [
-"Dominant long QT (Romano-Ward) spares hearing and an affected parent is expected.",
-"Neither classic long QT syndrome is X-linked.",
+"An autosomal dominant form (Romano–Ward) usually shows in a parent and does not cause deafness.",
+"X-linked recessive inheritance would not explain an affected boy and an affected sibling of either sex with unaffected parents as neatly, and the syndrome is autosomal.",
 "",
-"Mitochondrial inheritance does not fit this syndrome.",
-"Neither classic long QT syndrome is X-linked."
+"Mitochondrial inheritance passes only from the mother and does not cause this syndrome.",
+"X-linked dominant inheritance would show in an affected parent."
 ],
 "fig": [
+"figs/lib/ecg-rhythm-gallery.svg",
 "figs/crs/ecg-longqt-torsades"
+],
+"xp": {
+"ask": "The stem describes a newborn with deafness and a long QT, a sibling who died suddenly and two healthy parents, and asks how the condition is inherited. You need to recognize the syndrome and then read the family pattern.",
+"core": "Congenital long QT syndromes come from inherited faults in the ion channels that reset the ventricles after each beat. When those channels work poorly, the QT is long and dangerous rhythms such as torsades can cause fainting or sudden death.\n\nOne form also causes deafness from birth, because the same potassium channel is needed in the inner ear. That form is Jervell and Lange-Nielsen syndrome.\n\nThe parents give the inheritance away. Neither has a long QT or deafness, yet two of their children are affected. That pattern, healthy parents with affected children, is typical of autosomal recessive conditions: each parent silently carries one faulty copy, and children who inherit both copies are affected.",
+"pick": [
+"Autosomal dominant is tempting because the most common congenital long QT syndrome, Romano–Ward, is dominant. But Romano–Ward does not cause deafness, and a dominant condition would usually show in one parent. Both parents here are normal.",
+"X-linked recessive is tempting because healthy parents can have affected sons in X-linked disorders. But this syndrome is autosomal, affects both sexes equally, and is recessive.",
+"",
+"Mitochondrial inheritance is tempting for disorders that affect several organs. It passes only from the mother and does not cause this ion channel syndrome.",
+"X-linked dominant inheritance would mean an affected parent, and both parents here are normal."
 ]
+}
 },
 {
 "t": "Lecture 11 · Microcirculation, Lymphatics & Edema",

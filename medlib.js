@@ -504,5 +504,79 @@ window.MEDLIB = [
 "ncp168",
 "ncp169"
 ]
+},
+{
+"id": "ecg-rhythms",
+"subj": "Physiology",
+"sec": "ECG",
+"topic": "Rhythm strips: AV blocks, atrial fibrillation, flutter and torsades",
+"tags": [
+"first-degree AV block",
+"Mobitz I",
+"Wenckebach",
+"Mobitz II",
+"third-degree AV block",
+"atrial fibrillation",
+"atrial flutter",
+"torsades de pointes",
+"long QT",
+"Jervell and Lange-Nielsen",
+"pacemaker",
+"anticoagulation"
+],
+"body": "Read every strip in the same order: is there a P wave for every QRS, is the rhythm regular, and what is the rate (1500 ÷ small squares between R waves, or 300 ÷ large squares)?\n\nAV blocks are defined by the P–QRS relationship. First degree: PR longer than 0.20 s but constant, every P conducts; often vagal and benign. Mobitz I (Wenckebach): PR lengthens beat by beat until a P is dropped; the block is in the AV node, usually benign, and improves with atropine or exercise. Mobitz II: PR constant, then a P suddenly fails to conduct; the block is below the AV node (His–Purkinje), it can progress to complete block, and it needs a pacemaker. Third degree: P waves and QRS complexes march independently; a junctional (40–60/min, narrow) or ventricular (20–40/min, wide) escape rhythm drives the ventricles; treat with a pacemaker.\n\nAtrial fibrillation: irregularly irregular rhythm with no P waves and a chaotic baseline. The ventricular rate is set by the AV node's refractory period. Atrial stasis forms clots, so stroke prevention needs anticoagulation (warfarin or a DOAC); rate control (β-blocker, diltiazem, digoxin) treats symptoms. Atrial flutter: a re-entrant circuit around the tricuspid annulus gives sawtooth F waves at about 300/min, conducted 2:1 (rate 150), 3:1 or 4:1 (rate 75); ablation of the cavotricuspid isthmus is definitive.\n\nTorsades de pointes is polymorphic VT twisting around the baseline, set up by a long QT. QT-prolonging drugs (antiarrhythmics IA/III, macrolides, haloperidol, TCAs, ondansetron), low K⁺, Mg²⁺ or Ca²⁺ and congenital long QT (Romano–Ward, autosomal dominant; Jervell and Lange-Nielsen, autosomal recessive with deafness) slow repolarization and allow early afterdepolarizations. Treat with IV magnesium sulfate.",
+"figs": [
+{
+"src": "figs/lib/ecg-rhythm-gallery.svg",
+"cap": "Normal sinus rhythm, the AV blocks, atrial fibrillation, atrial flutter with 2:1 block and torsades de pointes on ECG paper."
+}
+],
+"qs": [
+"ncp175",
+"ncp178",
+"ncp179",
+"ncp180",
+"ncp181",
+"ncp182",
+"ncp184",
+"ncp185"
+]
+},
+{
+"id": "ecg-basics",
+"subj": "Physiology",
+"sec": "ECG",
+"topic": "ECG paper, intervals, axis and lead territories",
+"tags": [
+"small square",
+"QT interval",
+"PR interval",
+"heart rate",
+"axis",
+"hexaxial",
+"lead territories",
+"STEMI",
+"NSTEMI",
+"injury current",
+"LVH",
+"hyperkalemia"
+],
+"body": "At 25 mm/s, a small square is 0.04 s and a large square 0.20 s; 10 mm = 1 mV. Heart rate = 1500 ÷ small squares between R waves.\n\nNormal values: P wave under 0.11 s; PR 0.12–0.20 s (AV conduction, lengthened by vagal tone or AV nodal disease); QRS about 0.06–0.10 s (wide in bundle branch block or ventricular hypertrophy); QT 0.25–0.43 s (QRS onset to end of T: total ventricular electrical systole). ST segment = plateau, ventricles fully depolarized.\n\nDeflection rule: depolarization toward a lead's positive pole is upright, away is downward, perpendicular is isoelectric; repolarization is the reverse. The axis is found from limb leads: an isoelectric lead means the vector is at right angles to it, and a positive lead tells you which end. Normal axis is −30° to +90°.\n\nLead territories: V1–V2 septum, V3–V4 anterior (LAD), V5–V6 and I, aVL lateral, II, III, aVF inferior. ST elevation = transmural injury (STEMI, usually complete occlusion); ST depression or T inversion = subendocardial ischemia; with raised troponin it is an NSTEMI. The ST shift is caused by injury current between partly depolarized ischemic cells and healthy cells.\n\nElectrolytes: hyperkalemia gives peaked T waves, then a wide QRS (less negative resting potential inactivates Na⁺ channels); hypokalemia gives flat T and U waves. LV hypertrophy gives tall QRS voltage in the lateral leads.",
+"figs": [
+{
+"src": "figs/lib/ecg-axis.svg",
+"cap": "The hexaxial reference system and how to find the QRS axis from an isoelectric lead."
+}
+],
+"qs": [
+"ncp170",
+"ncp171",
+"ncp172",
+"ncp173",
+"ncp174",
+"ncp176",
+"ncp177",
+"ncp184"
+]
 }
 ];
