@@ -993,6 +993,28 @@ html.jjlock .cpick{visibility:hidden}
 .app.usmle .unav{margin:14px 0 0}
 .app.usmle .nav{margin-top:18px}
 .app.usmle .exp>.verdict,.app.usmle .exp .ttime{display:none}
+.usplit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;align-items:start}
+.usL{padding-right:28px;min-width:0}
+.usR{border-left:1px solid var(--line2);padding-left:28px;min-width:0;position:sticky;top:0;max-height:calc(100vh - 150px);overflow:auto}
+.ustab{border-bottom:1px solid var(--line2);margin:0 0 14px}
+.ustab span{display:inline-block;padding:9px 18px;border:1px solid var(--line2);border-bottom:none;border-radius:6px 6px 0 0;background:var(--card);font-weight:600;margin-bottom:-1px}
+.app.usmle .card.uwide{max-width:none}
+.usR .exp{margin-top:0}
+:root[data-theme="light"] .app.usmle .usR .exp::before{content:none}
+:root .app.usmle .usR .exp,:root[data-theme="light"] .app.usmle .usR .exp{margin-top:0;padding-top:0;border-top:none}
+.uchx{margin:16px 0 4px}
+.uchx p{margin:0 0 12px;line-height:1.6}
+.uchoices .ch{position:relative}
+.app.usmle .uchoices .ch::before{content:none}
+.uchoices .umk{flex:none;width:18px;text-align:center;font-weight:800;font-size:18px;line-height:1}
+.uchoices .umk.ok{color:var(--green)} .uchoices .umk.no{color:var(--red)}
+.uchoices .urad{flex:none;width:17px;height:17px;border-radius:50%;border:2px solid var(--muted);box-sizing:border-box}
+.uchoices .ch.sel .urad,.uchoices .ch.picked .urad{border-color:var(--blue);background:var(--blue);box-shadow:inset 0 0 0 3px var(--card)}
+.app.usmle .uchoices .ch.right .L,.app.usmle .uchoices .ch.right .tx,.app.usmle .uchoices .ch.wrong .L,.app.usmle .uchoices .ch.wrong .tx{color:var(--text)!important;font-weight:inherit}
+.app.usmle .uchoices .ch .L{font-weight:500}
+.uchoices .upct{color:var(--muted)}
+.uchoices .x.ab{margin-left:auto;text-decoration:line-through;font-size:13px;color:var(--muted);background:none;border:none;opacity:1!important}
+@media (max-width:900px){ .usplit{grid-template-columns:1fr} .usL{padding-right:0} .usR{border-left:none;border-top:1px solid var(--line2);padding:16px 0 0;position:static;max-height:none} }
 .ustrip{display:flex;max-width:720px;border:1px solid var(--line2);border-radius:6px;overflow:hidden;margin:22px 0 4px;background:var(--card)}
 .ustrip .us{flex:1;padding:11px 16px;border-left:1px solid var(--line2);display:flex;flex-direction:column;gap:2px;min-width:0}
 .ustrip .us:first-child{border-left:none}
@@ -1370,11 +1392,11 @@ button.dst:hover{background:var(--hover)}
 <script src="mocks.js?v=4"></script>
 <script src="crs-anatomy.js?v=4"></script>
 <script src="crs-biochem.js?v=15"></script>
-<script src="crs-physiology.js?v=23"></script>
-<script src="nbme.js?v=26"></script>
+<script src="crs-physiology.js?v=24"></script>
+<script src="nbme.js?v=27"></script>
 <script src="xp-crs.js?v=1"></script>
 <script src="viz-links.js?v=3"></script>
-<script src="followups/manifest.js?v=12"></script>
+<script src="followups/manifest.js?v=13"></script>
 <script src="followups.js?v=1"></script>
 <script src="schedule/md1-fall-2026.js?v=1"></script>
 <script src="schedule/md1-videos.js?v=1"></script>
@@ -1499,7 +1521,7 @@ const SECTIONS = [
   {course:"crs", name:"CRS Physiology", all:"All CRS Physiology", prefix:"cpr", topics:window.CRS_PH_TOPICS, hideTopics:true, qs:window.CRS_PH_QUESTIONS,
    // Grouped by lecture (Dr. Sampath V.; Lecture 14 onward Dr. Taala-Bayubay), then topic. Add each new lecture as one more [name, topics] row.
    extra:(()=>{ const T = window.CRS_PH_TOPICS||[];
-     return lecExtras([["Lecture 1 · Cardiac Action Potential", T.slice(0,11)], ["Lecture 2 · Pacemaker Potential: SA & AV Nodes", T.slice(11,18)], ["Lecture 3 · Effects of Cardiac Nerves", T.slice(18,25)], ["Lecture 4 · The Cardiac Cycle", T.slice(25,32).concat(T.slice(39,47))], ["Lecture 5 · Cardiac Output & Pressure-Volume Loops", T.slice(32,39)], ["Lecture 6 · Hemodynamics: Flow, Pressure & Resistance", T.slice(47,53)], ["Lecture 7 · Cardiac & Vascular Function Curves", T.slice(53,59)], ["Lecture 8 · Regulation of Blood Pressure", T.slice(59,64)], ["Lecture 9 · ECG Essentials Part 1", T.slice(64,70)], ["Lecture 10 · ECG Part 2: Blocks & Arrhythmias", T.slice(70,75)], ["Lecture 11 · Microcirculation, Lymphatics & Edema", T.slice(76,81)], ["Lecture 12 · Special Circulation", T.slice(81,86)], ["Lecture 13 · Heart Sounds & Murmurs", T.slice(86,91)], ["CVS Final Practice Quiz", T.slice(75,76)], ["Lecture 14 · Hemostasis & Blood Coagulation", T.slice(91,98)], ["Lecture 15 · Blood Groups & Transfusion", T.slice(98,104)]],
+     return lecExtras([["Lecture 1 · Cardiac Action Potential", T.slice(0,11)], ["Lecture 2 · Pacemaker Potential: SA & AV Nodes", T.slice(11,18)], ["Lecture 3 · Effects of Cardiac Nerves", T.slice(18,25)], ["Lecture 4 · The Cardiac Cycle", T.slice(25,32).concat(T.slice(39,47))], ["Lecture 5 · Cardiac Output & Pressure-Volume Loops", T.slice(32,39)], ["Lecture 6 · Hemodynamics: Flow, Pressure & Resistance", T.slice(47,53)], ["Lecture 7 · Cardiac & Vascular Function Curves", T.slice(53,59)], ["Lecture 8 · Regulation of Blood Pressure", T.slice(59,64)], ["Lecture 9 · ECG Essentials Part 1", T.slice(64,70)], ["Lecture 10 · ECG Part 2: Blocks & Arrhythmias", T.slice(70,75)], ["Lecture 11 · Microcirculation, Lymphatics & Edema", T.slice(76,81)], ["Lecture 12 · Special Circulation", T.slice(81,86)], ["Lecture 13 · Heart Sounds & Murmurs", T.slice(86,91)], ["CVS Final Practice Quiz", T.slice(75,76)], ["Lecture 14 · Hemostasis & Blood Coagulation", T.slice(91,98)], ["Lecture 15 · Blood Groups & Transfusion", T.slice(98,104)], ["Lecture 16 · Introduction to Respiratory Physiology", T.slice(104,108)]],
        [["Sampath's Q's", "Sampath", "sampath"], ["Maria's Q's", "Maria", "maria"], ["USMLE Style Q's", "USMLE", "usmle"]]); })()}
 ].concat((window.NBME_QUIZZES||[]).map(z=>({course:z.course, name:z.name, all:z.name, prefix:z.prefix, topics:[], qs:z.qs, nbme:true, subject:z.subject, note:z.note})))
  .filter(s=>s.qs && s.qs.length);
@@ -1874,6 +1896,7 @@ const ANKING = {
   "cpr|Lecture 13 · Heart Sounds & Murmurs": "nid:1471289939766,1471294035134,1471294040253,1471294044110,1471294064499,1471294075331,1471294080868,1471294084533,1471294113945,1471294272870,1471294336923,1471294355563,1471294363464,1471294366999,1471552372903,1471552388799,1471552394185,1472147180171,1472147244957,1471554803766,1471558760048,1471558768276,1471558771660,1471558916902,1472058775498,1472058782489,1472058786068,1472058817318,1472058826585,1472058834697,1520817260632,1471558774734,1471558780451,1471558786536,1471558789622,1471558794566,1472058957758,1472058981260,1471558855981,1471558860873,1471558930347,1472058871043,1472058878308,1472058882618,1472058888270,1472058891600,1472058895186,1567787169638,1578627436807,1578627140675,1471558869916,1471558880219,1471558889414,1471558932772,1472058984977,1472058992255,1472058995902,1472059003077,1471899395392,1472078835137,1497045893565,1555272249866,1556148321838,1556206626632,1558031290425,1558031293280",
   "cpr|Lecture 14 · Hemostasis & Blood Coagulation": "nid:1473982141617,1473985980516,1473985997545,1473986001040,1473986004354,1473986009866,1473986020742,1473986024573,1473986028528,1473986031590,1473986034094,1473986036899,1473986043060,1473986052600,1473986059652,1473986065214,1473986093686,1473986117229,1473986132369,1473986163852,1473986177028,1473986179822,1473986200310,1473986222009,1473986224965,1473986233534,1473986398130,1473995163159,1473995444571,1473995463276,1473995480416,1473995486704,1473995504794,1473995508259,1473995525861,1473995528007,1473995552377,1473995562419,1473995568285,1473995572360,1473995574937,1473995578050,1473995583272,1473995592393,1473995595810,1473995618552,1473995622762,1473995625622,1473995665744,1473995671286,1473995674176,1473995676873,1473995679341,1473995681855,1473995684086,1473995687424,1473995695173,1473995716769,1473995718828,1473995720927,1473995736635,1473995740705,1473995759027,1474056842486,1474059949481,1474060014668,1474060020070,1474060025715,1474060034604,1474060036899,1474060042847,1474060045108,1474340549347,1474340552038,1474340554238,1474340559882,1474340567887,1474340571288,1474340580166,1474340632913,1474340640502,1474340691384,1474340730687,1474340754145,1474426307667,1476584054368,1479267324516,1479267329028,1488765231664,1488765239779,1488765243586,1488765251203,1488765308661,1488765310513,1488765314397,1488767923559,1488767931946,1488767971727,1488768047036,1488768050748,1488768067383,1488768070741,1488768080149,1488847679422,1488847688890,1488847759567,1488847779733,1488847818071,1488855049373,1553851782503,1554111965679,1555544230072,1581790856163,1705515121724",
   "cpr|Lecture 15 · Blood Groups & Transfusion": "nid:1473995775866,1476496189878,1478995345984,1478995351309,1478995359420,1478995369644,1478995378594,1486522430052,1486522459317,1487117096735,1487121969591,1487121978005,1487207141168,1487207145930,1487207156353,1487207240713,1487208643200,1487214787212,1487214790550,1487214792960,1487214795467,1487214797652,1487214803713,1487214816560,1487214824037,1487214834517,1487214836565,1487214846354,1487214854676,1487214866583,1487214872964,1487214876521,1487214882095,1487727631557,1489966658123,1489966869972,1489966899449,1489966943274,1489966986129,1489967019558,1489967103370,1489967559537,1489971265225,1489972334508,1489972338045,1489972341669,1489972344892,1489972348185,1489972355594,1489972384117,1489972385073,1489972389668,1489972393455,1489973009376,1489973157677,1489973160970,1489973165522,1489973168578,1489976344162,1489976366312,1489976379576,1489976386839,1489976392823,1495281604488,1496034289695,1497200296622,1503536308580,1503842299844,1509211177761,1509211365441,1516060754864,1516060882936,1516060998624,1516061091978,1516061108309,1516061198725,1516061255284,1516061313616,1516061368613,1516061489817,1516061554788,1516061829690,1516061877893,1516061921946,1516062099732,1516062222140,1516062395011,1516062859864,1516062967335,1516063061822,1516063346538,1516063419308,1516063580163,1520354097521,1539463895410,1547242132992,1547242133098,1556651505578,1556759413964,1577154613420,1577239257384,1577420085200,1582332267292,1582481294716,1663783133047",
+  "cpr|Lecture 16 · Introduction to Respiratory Physiology": "nid:1463944717248,1473289435042,1473289447013,1473289454649,1473289484281,1473289531683,1473289537376,1473289556073,1473289582577,1473289590519,1473289602247,1473289611174,1473289619233,1473293337113,1473293343603,1473293369230,1473293375437,1473300352378,1473300359071,1473300789890,1473303017758,1473303030795,1473303039851,1473303051545,1473303058193,1473303061719,1473303064461,1473303068390,1473303072071,1473303075690,1473357081053,1473359656628,1473359676593,1473359694352,1473359711985,1473359718241,1473359727133,1473359737393,1473359792359,1473359800095,1473359810332,1473359817001,1473359825264,1473359831675,1473359840004,1473359907305,1473359913501,1473359922418,1473359929731,1473359937703,1473359944505,1473359947453,1473359951494,1473360178198,1473360187634,1473360223014,1473360254783,1473368278716,1473368915706,1473368925436,1473368940054,1473368992990,1473369165633,1473369177431,1473369189318,1473369196549,1473369204016,1473369240326,1473375766028,1473627804555,1473627813737,1473627940622,1473627946233,1473627951855,1473627994933,1473636186485,1473707426029,1473707428913,1473707435818,1473707444911,1473707491540,1473707500365,1473707511363,1473707526525,1473707603639,1473707606392,1473733352058,1474511953060,1474511955568,1474574725887,1474580657593,1474580751548,1474580780060,1474580819655,1474580993401,1474580999867,1474651458513,1476919680971,1486857214573,1517269370221,1520723775776,1539182192967,1571013781519",
   "ca|Lecture 1 · Introduction to Thorax & Intercostal Spaces": "nid:1474511972236,1496608604412,1496608680946,1496608819674,1496608419803,1522427952831,1522428732333,1474511953060,1474511955568,1522986512395,1524251536027,1484016863153,1473303030795,1473303017758,1521261423613,1521261423614,1484016858132,1484016867460,1506291111598,1495489589270,1506291152635,1506291250234"
 };
 // UWorld Step 1 question IDs that AnKing tags on this lecture's cards. Key matches ANKING.
@@ -1903,6 +1926,7 @@ const UWORLD = {
   "cpr|Lecture 13 · Heart Sounds & Murmurs": "33,181,232,235,236,237,238,242,243,246,315,686,939,944,1517,1557,1661,1983,2105,2106,2107,2108,6596,7238,7618,8294,14964,14966,14976,14978,14992,15196,15199,15221,16532,16596,22698,22787",
   "cpr|Lecture 14 · Hemostasis & Blood Coagulation": "346,710,714,751,823,941,1062,1077,1078,1079,1080,1082,1087,1200,1291,1296,1298,1784,1903,1923,1953,1954,2097,2132,2133,6477,6481,6515,6726,6766,11731,14741,14959,15390,16441,16442,16705,18686,18688,18727,20361,106673",
   "cpr|Lecture 15 · Blood Groups & Transfusion": "545,546,568,569,744,747,1130,1155,1613,1654,1683,6678,6685,8261,14871,14967,16141,17780,18703,18704,18707,19294,20628,20771,21083",
+  "cpr|Lecture 16 · Introduction to Respiratory Physiology": "170,399,478,479,480,482,487,491,521,550,647,661,800,1494,1519,1543,1548,1563,1650,6480,6491,6508,6628,6711,7601,7661,15155,15156,15212,18805,18809,19274,19334,19379,19614,19617,19916,19926",
   "ca|Lecture 1 · Introduction to Thorax & Intercostal Spaces": "647,648,1552,1829,11778,15158,19274"
 };
 // Mehlman HY Cardio page pointers, matched on the question stem and correct answer
@@ -1944,6 +1968,10 @@ const MEHL = [
   ["biochem", /Gaucher|Niemann|Tay-?Sachs|Fabry|Krabbe|metachromatic|Farber|Sandhoff|sphingolipidos|gangliosidos|glucocerebrosid|hexosaminidase|arylsulfatase|sphingomyelinase|galactocerebrosidase|α-galactosidase|lysosomal storage/i, 22, "Lysosomal storage diseases (pp. 22–23)"],
   ["biochem", /phospholipase C|\bIP3\b|\bPIP2\b|Gq-coupled/i, 19, "Gq: phospholipase C, IP3 & DAG"],
   ["pulm", /surfactant|lecithin|L\/S ratio|dipalmitoyl|respiratory distress syndrome/i, 36, "Neonatal RDS & the L/S ratio"],
+  ["pulm", /restrictive|obstructive pattern|FEV1\/FVC|radial traction|low compliance|stiff lungs|high compliance/i, 6, "Obstructive vs restrictive: FEV1/FVC & radial traction"],
+  ["pulm", /pneumothorax/i, 23, "Pneumothorax (pp. 23–24)"],
+  ["pulm", /albuterol|β2-agonist|beta-?2 agonist|ipratropium|tiotropium|muscarinic antagonist|antimuscarinic/i, 39, "Asthma and COPD drugs (pp. 39–40)"],
+  ["pulm", /dead space|alveolar ventilation/i, 8, "Shunt vs dead space"],
   ["arrows", /dilated cardiomyopathy|systolic dysfunction|ejection fraction|\bEF\b|end-diastolic|\bEDV\b/i, 277, "Q137 · Dilated LV: ↓EF, ↑LVEDP, ↑LVEDV (answer p. 278)"],
   ["arrows", /\bS4\b|diastolic dysfunction|stiff/i, 279, "Q138 · Stiff LV: EF unchanged, ↑LVEDP (answer p. 280)"],
   ["arrows", /propranolol|metoprolol|atenolol|β-?blocker|beta-?blocker|β1 blocker/i, 271, "Q134 · β-blocker: ↑LVEDV, ↓CO, ↑SVR (answer p. 272)"],
@@ -2188,7 +2216,7 @@ function ankingOpen(k){
   document.body.appendChild(d); d.querySelector("[data-ankcopy]").focus();
 }
 // CRS lectures are grouped into Cardiovascular and Respiratory. Every CRS lecture not listed here is cardiovascular.
-const RESP_LECS = new Set(["cpr|Lecture 14 · Hemostasis & Blood Coagulation", "cpr|Lecture 15 · Blood Groups & Transfusion", "cbr|Lecture 8 · Hemoglobin & Myoglobin", "cbr|Lecture 9 · Citric Acid Cycle", "cbr|Lecture 10 · Electron Transport Chain", "ca|Lecture 7 · Pleura, Trachea & Lungs", "ca|Lecture 8 · Diaphragm",
+const RESP_LECS = new Set(["cpr|Lecture 14 · Hemostasis & Blood Coagulation", "cpr|Lecture 15 · Blood Groups & Transfusion", "cpr|Lecture 16 · Introduction to Respiratory Physiology", "cbr|Lecture 8 · Hemoglobin & Myoglobin", "cbr|Lecture 9 · Citric Acid Cycle", "cbr|Lecture 10 · Electron Transport Chain", "ca|Lecture 7 · Pleura, Trachea & Lungs", "ca|Lecture 8 · Diaphragm",
   "ce|Lecture 7 · Formation of the Diaphragm"]);
 const BOTH_LECS = new Set(["ce|Lecture 6 · Veins, Nasal Cavity & Respiratory System", "ce|Lecture 8 · Congenital Anomalies (all lectures)"]);
 const SYS_NAME = {cvs:"Cardiovascular system", resp:"Respiratory system", both:"Cardiovascular + Respiratory"};
@@ -2250,7 +2278,7 @@ const GUIDES = {
         ["msk-biochem","MSK Biochemistry","Glycolysis, glycogen & storage diseases, GAGs, collagen & elastin",4],
         ["msk-anatomy","MSK Anatomy","Upper & lower limb: plexus, nerve injuries, compartments, joints, vessels",6],
         ["msk-embryology","MSK Embryology","Bone formation, growth plate, vertebrae, skull & sutures, limbs, skin",3]],
-  crs: [["crs-biochem","CRS Biochemistry NBME guide","High-yield, commonly tested NBME content · Lecture 1–10 · grows with each lecture",0],["crs-physiology","CRS Physiology NBME guide","High-yield, commonly tested NBME content · Lecture 1–15 · grows with each lecture",0],["crs-histology","CRS Histology NBME guide","Every slide from Lectures 1–5 and 8: smooth & cardiac muscle, arteries, capillaries & veins, blood, granulopoiesis & megakaryocytopoiesis, alveoli & pneumocytes",0],["crs-anatomy","CRS Anatomy NBME guide","Thorax, Lectures 1–11: chest wall, mediastinum, heart, pericardium, lungs, airways, diaphragm, esophagus, radiology, clinicals",0],["crs-embryology","CRS Embryology HY guide","Cardiovascular and respiratory embryology: heart tube, septation, defects, fetal circulation, arches, veins, lungs, diaphragm",0]]
+  crs: [["crs-biochem","CRS Biochemistry NBME guide","High-yield, commonly tested NBME content · Lecture 1–10 · grows with each lecture",0],["crs-physiology","CRS Physiology NBME guide","High-yield, commonly tested NBME content · Lecture 1–16 · grows with each lecture",0],["crs-histology","CRS Histology NBME guide","Every slide from Lectures 1–5 and 8: smooth & cardiac muscle, arteries, capillaries & veins, blood, granulopoiesis & megakaryocytopoiesis, alveoli & pneumocytes",0],["crs-anatomy","CRS Anatomy NBME guide","Thorax, Lectures 1–11: chest wall, mediastinum, heart, pericardium, lungs, airways, diaphragm, esophagus, radiology, clinicals",0],["crs-embryology","CRS Embryology HY guide","Cardiovascular and respiratory embryology: heart tube, septation, defects, fetal circulation, arches, veins, lungs, diaphragm",0]]
 };
 function guideCards(list){
   return `<div class="gdgrid">` + list.map(([f,nm,desc,pg])=>`<div class="gdcard"><div class="gdi">${NVI.guide}</div><div class="gdt"><b>${esc(nm)}</b><small>${esc(desc)}</small><span class="gdm">${pg?"PDF":"Read on site or download as PDF · updated each lecture"}</span></div>
@@ -2265,7 +2293,7 @@ function renderGuideView(){
     <div class="gvhead"><h2>${esc(nm)}</h2><p class="sub">${esc(desc)}</p><div class="gvleg"><span><span class="hy">Red</span> = extra high yield (classic NBME)</span><span>Black/white = core content</span><span class="mn">Italic = mnemonic</span><span class="ghlnote">Select any text to highlight it</span></div></div>`;
   if (!window.GUIDE_HTML) {
     showPage(`<div class="page gview">${top}<div class="emptybox"><p>Loading study guide…</p></div></div>`);
-    if (!guideLoading) { guideLoading = true; const sc = document.createElement("script"); sc.src = "guides.js?v=26";
+    if (!guideLoading) { guideLoading = true; const sc = document.createElement("script"); sc.src = "guides.js?v=27";
       sc.onload = ()=>{ guideLoading = false; if (view==="guide") renderGuideView(); };
       sc.onerror = ()=>{ guideLoading = false; toast("Couldn't load the study guide — check your connection"); };
       document.head.appendChild(sc); }
@@ -2287,7 +2315,7 @@ async function guidePdf(f, btn, withHl){
   const nm = info.g[1].replace(/ NBME guide$/,""), desc = info.g[2], old = btn.innerHTML;
   btn.dataset.busy = "1"; btn.innerHTML = "Preparing PDF…";
   try {
-    if (!window.GUIDE_HTML) await gpdfScript("guides.js?v=26");
+    if (!window.GUIDE_HTML) await gpdfScript("guides.js?v=27");
     for (const s of GPDF_LIBS) await gpdfScript(s);
     const yr = new Date().getFullYear(), RED = "#c00000", NAVY = "#0b2447";
     let ghtml = window.GUIDE_HTML[f] || "";
@@ -2746,7 +2774,7 @@ function newsSeen(){ try { return localStorage.getItem("jj-news-seen") === (wind
 // USMLE-style interface (exam look). S.ui = "usmle" | "normal"; a test can override with t.ui.
 // =====================================================================
 let uNotes = false; try { uNotes = localStorage.getItem("msk-unotes")==="1"; } catch(e) {}
-function uiMode(c){ c = c || chap(); const t = c && c.test; return (t && t.ui) || S.ui || "usmle"; }
+function uiMode(c){ c = c || chap(); const t = c && c.test; if (c && c.ids && c.ids.length && c.ids.every(id=>byId[id] && byId[id].course==="usmle")) return "usmle"; return (t && t.ui) || S.ui || "usmle"; }
 function usmleOn(){ return view==="quiz" && !!chap() && uiMode()==="usmle"; }
 const UICO = {
   home:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/>',
@@ -2925,6 +2953,8 @@ function renderCard(){
   const done = answered(q, s) || (tDone && !isReveal);
   const stemHTML = S.hl[q.id] || (q.html ? q.s : esc(q.s));
   const U = usmleOn();
+  // USMLE QBank: split screen after answering, choice notes go in the explanation pane, marks beside the radio
+  const UL = U && q.course==="usmle" && !isReveal, ULX = UL && done && !timed;
   // Mock exams show no source, lecture, topic or difficulty labels, like the real exam
   const mockT = !!(c.test && c.test.mock), sb = mockT ? "" : srcBadge(q);
   const fub = window.JJFU && !mockT ? JJFU.badge(q.id) : "";
@@ -2947,7 +2977,7 @@ function renderCard(){
 
   if (!isReveal) {
     const o = order(q), sel = s.sel[q.id], ans = s.ans[q.id], st = s.strike[q.id] || {};
-    h += `<div class="choices">` + o.map((oi,k)=>{
+    h += `<div class="choices${UL?" uchoices":""}">` + o.map((oi,k)=>{
       let cls = "ch", tag = "";
       if (done && !timed) {
         cls += " done";
@@ -2957,11 +2987,14 @@ function renderCard(){
       if (st[oi]) cls += " struck";
       // After submitting, show each choice's own explanation right inside the choice.
       let why = "";
-      if (done && !timed && q.w && q.w[oi]) {
+      if (done && !timed && q.w && q.w[oi] && !UL) {
         const wt = String(q.w[oi]).replace(/^\s*correct\s*(?:[.—–:-]\s*|$)/i, "").trim();
         if (wt) { why = `<span class="wi">${esc(wt.charAt(0).toUpperCase() + wt.slice(1))}</span>`; cls += " hasw"; }
       }
-      const cq = done && !timed ? classQ(q.id) : null, cp = cq ? `<span class="cpct" title="Share of the class who picked this">${Math.round((cq[2+oi]||0)*100/cq[0])}%</span>` : "";
+      const cq = done && !timed ? classQ(q.id) : null, cp = cq ? (UL ? ` <span class="upct">(${Math.round((cq[2+oi]||0)*100/cq[0])}%)</span>` : `<span class="cpct" title="Share of the class who picked this">${Math.round((cq[2+oi]||0)*100/cq[0])}%</span>`) : "";
+      if (UL) { if (ans===oi) cls += " picked";
+        const mk = ULX ? (oi===q.a ? `<span class="umk ok">✓</span>` : oi===ans ? `<span class="umk no">✗</span>` : `<span class="umk"></span>`) : `<span class="umk"></span>`;
+        return `<div class="${cls}" data-oi="${oi}">${mk}<span class="urad"></span><span class="L">${LET[k]}</span><span class="T"><span class="tx">${cTxt(q,oi)}</span>${cp}</span><button class="x ab" data-strike="${oi}" title="Cross out">ab</button></div>`; }
       return `<div class="${cls}" data-oi="${oi}"><span class="L">${LET[k]}</span><span class="T"><span class="tx">${cTxt(q,oi)}</span>${why}</span>${cp}${tag}<button class="x" data-strike="${oi}" title="Cross out">✕</button></div>`;
     }).join("") + `</div>`;
     if (timed) {
@@ -2975,7 +3008,8 @@ function renderCard(){
         <button class="nbtn primary" id="submitBtn" ${done||sel===undefined?"disabled":""}>Submit</button>
         <button class="nbtn" id="nextBtn" ${p===n-1?"disabled":""}>Next →</button></div>`;
       if (done && U) h += `<div class="nav unav"><button class="nbtn primary" id="nextBtn" ${p===n-1?"disabled":""}>Next →</button></div>` + uStrip(q, o, s);
-      if (done) h += explanation(q, o, s);
+      if (done && ULX) h = `<div class="usplit"><div class="usL">${h}</div><div class="usR"><div class="ustab"><span>Explanation</span></div>${explanation(q, o, s)}</div></div>`;
+      else if (done) h += explanation(q, o, s);
     }
   } else {
     const shown = s.ans[q.id] !== undefined;
@@ -3002,7 +3036,7 @@ function renderCard(){
       <div class="ankihelp" id="ankiHelp" hidden><b>Importing into Anki:</b> click <i>Download</i>, then in Anki choose <b>File → Import</b> and pick the downloaded .txt file. Anki reads the settings from the file automatically (card type, HTML on, deck and tags for every card, including the flashcards you wrote) — just click <b>Import</b>. Re-importing later updates cards that are already there instead of duplicating them.</div>
     </div>`;
   }
-  $("card").innerHTML = h;
+  $("card").innerHTML = h; $("card").classList.toggle("uwide", h.startsWith('<div class="usplit">'));
   fixImgs($("card"));
   { const ex = $("card").querySelector(".exp"); if (ex) { ex.dataset.gk = "x:" + q.id; ghlApply(ex); } }
   $("hl2n").checked = hlNotesOn();
@@ -3571,6 +3605,11 @@ function explanation(q, o, s){
   if (q.x) h += `<h4>Breaking it down</h4><div class="xexp">${q.x}</div>`;
   const imgs = (q.eimg||[]).concat((q.fig||[]).map(f=>`./${f}.jpg`));
   if (imgs.length) h += `<h4>${q.fig ? (q.pfx==="ce" ? "Figures from the guide" : "Figures from the slides") : "Figure"}</h4><div class="eimgs">${imgs.map(x=>`<img class="zoom" src="${x}" alt="" loading="lazy">`).join("")}</div>`;
+  // USMLE QBank: each wrong choice explained as "(Choice X)" in the explanation pane
+  if (o && q.course==="usmle" && q.w && q.w.length) {
+    const L2 = o.map((oi,k)=>[k,oi]).filter(([k,oi])=>oi!==q.a && q.w[oi] && String(q.w[oi]).trim());
+    if (L2.length) h += `<div class="uchx">` + L2.map(([k,oi])=>`<p><b>(Choice ${LET[k]})</b>&nbsp; ${esc(String(q.w[oi]).trim())}</p>`).join("") + `</div>`;
+  }
   // (choice-by-choice notes now appear inside each answer choice, above)
   if (!o && q.w && q.w.length) {
     h += `<h4>How to tell it apart</h4><ul class="why">` + q.w.map(t=>`<li class="n"><span class="k">•</span><span class="wt">${esc(t)}</span></li>`).join("") + `</ul>`;
@@ -3659,7 +3698,7 @@ function splitShow(src){
   if (k==="u") { const [url, t] = v.split("|"); frame(url, t||"Study tool"); return; }
   if (k==="g") {
     if (!window.GUIDE_HTML) { b.innerHTML = `<div class="spempty">Loading study guide…</div>`;
-      const sc = document.createElement("script"); sc.src = "guides.js?v=26"; sc.onload = ()=>{ if (splitSrc==="g:"+v) splitShow(splitSrc); }; document.head.appendChild(sc); return; }
+      const sc = document.createElement("script"); sc.src = "guides.js?v=27"; sc.onload = ()=>{ if (splitSrc==="g:"+v) splitShow(splitSrc); }; document.head.appendChild(sc); return; }
     b.innerHTML = `<article class="gvbody" data-gk="${esc(v)}">${window.GUIDE_HTML[v] || "<p>Study guide not found.</p>"}</article>`; fixImgs && fixImgs(b); ghlApply(b.querySelector(".gvbody")); b.scrollTop = 0; }
 }
 document.addEventListener("click", e=>{ const b = e.target.closest && e.target.closest("[data-split]"); if (!b) return; e.preventDefault(); $("side").classList.remove("open"); splitToggle(); });
@@ -3921,19 +3960,6 @@ function renderHome(){
   }
   if (S.course==="gen" && window.GEN_BLUEPRINT) h += genBlueprintCard();
   if (course().adminOnly) h += usmleCard();
-  // Study recommendations: weakest, least-done subjects first, weighted by how much of the module they are.
-  const secs = courseSecs(), tot = secs.reduce((x,sc)=>x+sc.items.length,0) || 1;
-  const rows = secs.map(sec=>{ const st = secStats(sec), a2 = st.done ? Math.round(st.ok*100/st.done) : null, share = sec.items.length/tot;
-    const pr = share * ((a2===null ? 0.5 : 1 - a2/100) + 0.6*(1 - st.done/st.n)); return {sec, st, a2, share, pr}; }).sort((x,y)=>y.pr-x.pr);
-  const ex = window.JJP ? JJP.nextExams(12).find(e=>e.m===S.course && /End Module|NBME/.test(e.x)) : null;
-  h += `<div class="card dcard drec"><div class="dch"><h3>Study Recommendations</h3><span class="dmeta">${ex ? "For "+esc(ex.x)+" · "+JJP.daysTo(ex.d)+" days" : "Based on your answers so far"}</span></div>
-    <table class="rec"><thead><tr><th>Subject</th><th>Your Score</th><th>Answered</th><th>Share of Module</th><th>Priority</th><th></th></tr></thead><tbody>`
-    + rows.map((r,i)=>{ const incN = r.sec.items.filter(REVIEW_BY_K.inc.f).length, cs = classSec(r.sec.prefix), avg = cs ? Math.round(cs.reduce((x,y)=>x+y,0)/cs.length) : null;
-      return `<tr><td><button class="rlink" data-qbsec="${r.sec.prefix}">${esc(r.sec.name.replace(new RegExp("^"+course().name+" "), ""))}</button>${avg!==null?`<small>Class average ${avg}%</small>`:""}</td>
-        <td><div class="rbar"><span class="prog"><i style="width:${r.a2||0}%"></i></span><b>${r.a2===null?"—":r.a2+"%"}</b></div></td>
-        <td>${r.st.done} / ${r.st.n}</td><td>${Math.round(r.share*100)}%</td><td><span class="rk rk${Math.min(i+1,4)}">${i+1}</span></td>
-        <td class="ract">${incN?`<button class="pbtn" data-rv="${r.sec.prefix}:rv:inc" title="Redo incorrect questions">Redo ${incN}</button>`:""}<button class="pbtn pri" data-go="${r.sec.prefix}:all">${r.st.done?"Practice":"Start"}</button></td></tr>`; }).join("")
-    + `</tbody></table></div>`;
   h += `<div class="dgrid2">${window.JJP ? JJP.dashPlanner() : ""}<div class="dcol">${window.JJP ? JJP.dashProgress() + JJP.dashExams() : ""}</div></div>`;
   showPage(h + `</div>`);
 }
@@ -6151,8 +6177,8 @@ window.JJ_STATS = function(st){
 // Welcome screen: shown every time the page loads.
 // ---- Updates: version.json says which version is live. When it's newer than this page, a card offers a refresh
 // (skips the logo intro). After a refresh to a new version, "What's new" lists every change since the last one seen.
-const JJ_VERSION = "2026-12-02a";
-const JJ_BUILD = "20261202225105";      // changes on every push, quiet ones included
+const JJ_VERSION = "2026-12-02b";
+const JJ_BUILD = "20261203020604";      // changes on every push, quiet ones included
 const UPD_ICON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>';
 let updLater = "";
 async function updFetch(){ const r = await fetch("version.json?t=" + Date.now(), {cache:"no-store"}); if (!r.ok) throw new Error(r.status); return r.json(); }

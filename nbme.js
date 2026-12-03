@@ -8449,6 +8449,194 @@ window.NBME_QUIZZES = [
  "fig": [
   "figs/crs/bg-processing"
  ]
+},
+{
+ "t": "Lecture 16 · Introduction to Respiratory Physiology",
+ "s": "A 34-year-old man is stabbed in the right chest. He is short of breath, and breath sounds are absent on the right. Which set of pressure changes on the injured side best explains why the right lung collapses?",
+ "c": [
+  "Intrapleural pressure rises to 0 and transpulmonary pressure falls to 0",
+  "Alveolar and intrapleural pressures both fall to −7.5",
+  "Alveolar pressure rises to +5 and transpulmonary pressure rises to +5",
+  "Intrapleural pressure falls to −10 and transpulmonary pressure rises to +10",
+  "Intrapleural pressure stays at −5 and alveolar pressure falls to −5"
+ ],
+ "a": 0,
+ "e": "Normally intrapleural pressure is about −5 cmH2O because the lungs recoil inward while the chest wall springs outward. Transpulmonary pressure (Ptp = Palv − Ppl) = 0 − (−5) = +5 cmH2O is the distending pressure that keeps the lungs open. A penetrating wound lets atmospheric air into the pleural space, so Ppl rises to 0. Ptp = 0 − 0 = 0, nothing holds the lung open, and its elastic recoil (two thirds from surface tension, one third from elastic fibers) collapses it. The chest wall on that side springs slightly outward.\n\nWhy the other choices are wrong:\n• Intrapleural pressure falls to −10 and transpulmonary pressure rises to +10: This would hold the lung more open; it is the pattern of a deep inspiration, not a pneumothorax. The open wound lets air in, so intrapleural pressure equalizes with atmosphere instead of falling.\n• Alveolar pressure rises to +5 and transpulmonary pressure rises to +5: Alveolar pressure stays near atmospheric during quiet breathing, and a rising transpulmonary pressure would expand the lung. A student who confuses Palv with Ppl may choose this.\n• Intrapleural pressure stays at −5 and alveolar pressure falls to −5: If intrapleural pressure stayed −5, the lung would remain coupled to the chest wall. Alveolar pressure of −5 with Ppl −5 also gives a Ptp of 0, but the mechanism is wrong: the wound changes pleural, not alveolar, pressure.\n• Alveolar and intrapleural pressures both fall to −7.5: Equal fall in both would describe nothing physiologic here, and a negative intrapleural pressure would keep the lung inflated rather than letting it collapse.\n\nTakeaway: Pneumothorax: Ppl rises to atmospheric, Ptp falls to 0, the lung recoils and collapses.",
+ "w": [
+  "",
+  "Equal fall in both would describe nothing physiologic here, and a negative intrapleural pressure would keep the lung inflated rather than letting it collapse.",
+  "Alveolar pressure stays near atmospheric during quiet breathing, and a rising transpulmonary pressure would expand the lung. A student who confuses Palv with Ppl may choose this.",
+  "This would hold the lung more open; it is the pattern of a deep inspiration, not a pneumothorax. The open wound lets air in, so intrapleural pressure equalizes with atmosphere instead of falling.",
+  "If intrapleural pressure stayed −5, the lung would remain coupled to the chest wall. Alveolar pressure of −5 with Ppl −5 also gives a Ptp of 0, but the mechanism is wrong: the wound changes pleural, not alveolar, pressure."
+ ],
+ "fig": [
+  "figs/crs/rph-pressures",
+  "figs/crs/rph-cycle"
+ ]
+},
+{
+ "t": "Lecture 16 · Introduction to Respiratory Physiology",
+ "s": "A 66-year-old man with a 50-pack-year smoking history has progressive dyspnea, a barrel chest and prolonged expiration. Pulmonary function tests are most likely to show which pattern?",
+ "c": [
+  "FEV1/FVC 0.88, increased TLC and high compliance",
+  "FEV1/FVC 0.52, increased TLC and high compliance",
+  "FEV1/FVC 0.80, normal TLC and normal compliance",
+  "FEV1/FVC 0.88, decreased TLC and low compliance",
+  "FEV1/FVC 0.52, decreased TLC and low compliance"
+ ],
+ "a": 1,
+ "e": "A smoker with a barrel chest and prolonged expiration has emphysema (centriacinar, from smoking). Destruction of alveolar walls removes elastic fibers, so compliance rises and recoil falls: the lungs fill easily but empty poorly. Lost radial traction lets small airways collapse during forced expiration, so FEV1 falls much more than FVC and the FEV1/FVC ratio drops below 0.70. Trapped air raises RV, FRC and TLC, giving the barrel chest.\n\nWhy the other choices are wrong:\n• FEV1/FVC 0.88, decreased TLC and low compliance: This is the restrictive pattern of pulmonary fibrosis, where stiff lungs and strong radial traction keep the ratio normal or high while all volumes fall.\n• FEV1/FVC 0.80, normal TLC and normal compliance: Normal values would not explain his barrel chest and prolonged expiration; a 50-pack-year smoker with these signs has obstruction.\n• FEV1/FVC 0.52, decreased TLC and low compliance: The low ratio is correct for obstruction, but emphysema raises TLC from air trapping and raises compliance from lost elastic tissue. Mixing the obstructive ratio with restrictive volumes is a common error.\n• FEV1/FVC 0.88, increased TLC and high compliance: High TLC and compliance fit emphysema, but the ratio would be low, not high, because airways collapse during forced expiration.\n\nTakeaway: Emphysema = obstructive: FEV1/FVC < 0.70, ↑TLC, ↑compliance.",
+ "w": [
+  "High TLC and compliance fit emphysema, but the ratio would be low, not high, because airways collapse during forced expiration.",
+  "",
+  "Normal values would not explain his barrel chest and prolonged expiration; a 50-pack-year smoker with these signs has obstruction.",
+  "This is the restrictive pattern of pulmonary fibrosis, where stiff lungs and strong radial traction keep the ratio normal or high while all volumes fall.",
+  "The low ratio is correct for obstruction, but emphysema raises TLC from air trapping and raises compliance from lost elastic tissue. Mixing the obstructive ratio with restrictive volumes is a common error."
+ ],
+ "fig": [
+  "figs/crs/rph-emphysema",
+  "figs/crs/rph-compliance"
+ ]
+},
+{
+ "t": "Lecture 16 · Introduction to Respiratory Physiology",
+ "s": "A premature infant born at 29 weeks has grunting, nasal flaring and intercostal retractions shortly after birth. Chest x-ray shows diffuse ground-glass opacities. Which physical change in the alveoli best explains his respiratory failure?",
+ "c": [
+  "Low surface tension lowering compliance of large alveoli",
+  "Increased alveolar radius lowering collapsing pressure",
+  "High surface tension collapsing small alveoli",
+  "Thickened respiratory membrane slowing CO2 diffusion",
+  "Excess elastic fibers increasing tissue recoil"
+ ],
+ "a": 2,
+ "e": "At 29 weeks, type II pneumocytes have not made enough surfactant (DPPC). Without it, surface tension at the air-liquid interface stays high. By the law of Laplace, P = 2T/r, so small alveoli with high T have a very high collapsing pressure and empty into larger ones, causing widespread atelectasis (the ground-glass x-ray). Lung compliance falls sharply, so the infant works hard to breathe (grunting, retractions). Treatment is exogenous surfactant and CPAP; antenatal steroids before delivery help prevent it.\n\nWhy the other choices are wrong:\n• Low surface tension lowering compliance of large alveoli: Low surface tension would make the lungs easier, not harder, to inflate. The problem in IRDS is too little surfactant, which leaves surface tension high.\n• Excess elastic fibers increasing tissue recoil: Elastic tissue provides only about one third of recoil and isn't increased in prematurity; the dominant problem is surface tension.\n• Increased alveolar radius lowering collapsing pressure: By Laplace's law a larger radius lowers collapsing pressure and stabilizes alveoli; it wouldn't cause collapse.\n• Thickened respiratory membrane slowing CO2 diffusion: CO2 diffuses about 20 times faster than O2, and the primary defect is alveolar collapse, not membrane thickness.\n\nTakeaway: IRDS: no surfactant → high T → high 2T/r in small alveoli → atelectasis and low compliance.",
+ "w": [
+  "Low surface tension would make the lungs easier, not harder, to inflate. The problem in IRDS is too little surfactant, which leaves surface tension high.",
+  "By Laplace's law a larger radius lowers collapsing pressure and stabilizes alveoli; it wouldn't cause collapse.",
+  "",
+  "CO2 diffuses about 20 times faster than O2, and the primary defect is alveolar collapse, not membrane thickness.",
+  "Elastic tissue provides only about one third of recoil and isn't increased in prematurity; the dominant problem is surface tension."
+ ],
+ "fig": [
+  "figs/crs/rph-surfactant"
+ ]
+},
+{
+ "t": "Lecture 16 · Introduction to Respiratory Physiology",
+ "s": "A climber at an altitude where barometric pressure is 380 mmHg breathes room air. What is the PO2 of his fully humidified tracheal air?",
+ "c": [
+  "About 80 mmHg",
+  "About 150 mmHg",
+  "About 60 mmHg",
+  "About 70 mmHg",
+  "About 100 mmHg"
+ ],
+ "a": 3,
+ "e": "Dalton's law: each gas contributes its fraction of the total pressure. Air is warmed and fully humidified in the conducting airways, and water vapor at 37°C always exerts 47 mmHg. So PIO2 = (PB − 47) × FiO2 = (380 − 47) × 0.21 = 333 × 0.21 ≈ 70 mmHg. At altitude the fixed 47 mmHg takes a bigger share of a smaller total, so PO2 falls even further than barometric pressure alone suggests, and alveolar PO2 will be lower still.\n\nWhy the other choices are wrong:\n• About 80 mmHg: 80 mmHg is 380 × 0.21 without subtracting water vapor. Water vapor pressure stays 47 mmHg at body temperature regardless of altitude, so it must be subtracted first.\n• About 150 mmHg: 150 mmHg is the sea-level value, (760 − 47) × 0.21, and ignores the lower barometric pressure.\n• About 60 mmHg: 60 mmHg roughly subtracts water vapor twice; the formula subtracts 47 mmHg only once before multiplying by 0.21.\n• About 100 mmHg: 100 mmHg is about normal alveolar PO2 at sea level, not tracheal PO2 at this altitude.\n\nTakeaway: PIO2 = (PB − 47) × 0.21; water vapor is fixed at 47 mmHg.",
+ "w": [
+  "80 mmHg is 380 × 0.21 without subtracting water vapor. Water vapor pressure stays 47 mmHg at body temperature regardless of altitude, so it must be subtracted first.",
+  "150 mmHg is the sea-level value, (760 − 47) × 0.21, and ignores the lower barometric pressure.",
+  "60 mmHg roughly subtracts water vapor twice; the formula subtracts 47 mmHg only once before multiplying by 0.21.",
+  "",
+  "100 mmHg is about normal alveolar PO2 at sea level, not tracheal PO2 at this altitude."
+ ],
+ "fig": [
+  "figs/crs/rph-dalton"
+ ]
+},
+{
+ "t": "Lecture 16 · Introduction to Respiratory Physiology",
+ "s": "A 25-year-old woman with asthma is wheezing in the emergency department. She receives an inhaled drug that blocks the receptor through which vagal acetylcholine constricts her airways. Which receptor and second-messenger pathway does this drug block?",
+ "c": [
+  "β2 receptor coupled to Gs and cAMP",
+  "Leukotriene receptor coupled to Gq",
+  "H1 receptor coupled to Gq, IP3 and Ca²⁺",
+  "M2 receptor coupled to Gi lowering cAMP",
+  "M3 receptor coupled to Gq, IP3 and Ca²⁺"
+ ],
+ "a": 4,
+ "e": "Parasympathetic fibers in the vagus release acetylcholine onto M3 receptors on bronchial smooth muscle and glands. M3 couples to Gq → phospholipase C → IP3 and DAG → Ca²⁺ release → contraction and mucus secretion. Ipratropium (short-acting) and tiotropium (long-acting) are inhaled M3 antagonists that block this pathway, used alongside albuterol in acute asthma and as maintenance in COPD.\n\nWhy the other choices are wrong:\n• β2 receptor coupled to Gs and cAMP: β2 activation relaxes airway muscle through cAMP; blocking it would worsen bronchospasm. Albuterol stimulates this receptor rather than blocking it.\n• M2 receptor coupled to Gi lowering cAMP: M2 receptors are mainly cardiac and presynaptic; bronchial smooth muscle contraction is mediated by M3.\n• H1 receptor coupled to Gq, IP3 and Ca²⁺: H1 is the histamine receptor; it shares the Gq pathway, but the drug described blocks the acetylcholine receptor.\n• Leukotriene receptor coupled to Gq: That is the target of montelukast, which blocks leukotriene D4 rather than acetylcholine.\n\nTakeaway: Ipratropium/tiotropium block M3 (Gq → IP3/Ca²⁺) bronchoconstriction.",
+ "w": [
+  "β2 activation relaxes airway muscle through cAMP; blocking it would worsen bronchospasm. Albuterol stimulates this receptor rather than blocking it.",
+  "That is the target of montelukast, which blocks leukotriene D4 rather than acetylcholine.",
+  "H1 is the histamine receptor; it shares the Gq pathway, but the drug described blocks the acetylcholine receptor.",
+  "M2 receptors are mainly cardiac and presynaptic; bronchial smooth muscle contraction is mediated by M3.",
+  ""
+ ],
+ "fig": [
+  "figs/crs/rph-innervation",
+  "figs/crs/rph-mediators"
+ ]
+},
+{
+ "t": "Lecture 16 · Introduction to Respiratory Physiology",
+ "s": "A healthy man has a tidal volume of 500 mL, an anatomical dead space of 150 mL and a respiratory rate of 12 per minute. He is placed on a ventilator that delivers the same tidal volume and rate but adds 100 mL of tubing dead space. What is his new alveolar ventilation?",
+ "c": [
+  "3.0 L/min",
+  "4.2 L/min",
+  "6.0 L/min",
+  "1.8 L/min",
+  "5.2 L/min"
+ ],
+ "a": 0,
+ "e": "Alveolar ventilation = (VT − VD) × RR. The tubing acts as extra conducting airway, so total dead space = 150 + 100 = 250 mL. VA = (500 − 250) × 12 = 3,000 mL/min = 3.0 L/min, down from 4.2 L/min. With less fresh air reaching the alveoli, PaCO2 would rise unless tidal volume is increased.\n\nWhy the other choices are wrong:\n• 4.2 L/min: 4.2 L/min is his original alveolar ventilation, (500 − 150) × 12, before the tubing was added.\n• 6.0 L/min: 6.0 L/min is minute ventilation, 500 × 12, which ignores all dead space.\n• 1.8 L/min: 1.8 L/min subtracts the tubing twice, (500 − 350) × 12, double-counting the added dead space.\n• 5.2 L/min: 5.2 L/min adds the tubing instead of subtracting it, a sign error that makes ventilation rise.\n\nTakeaway: Added tubing is dead space: VA = (VT − total VD) × RR.",
+ "w": [
+  "",
+  "4.2 L/min is his original alveolar ventilation, (500 − 150) × 12, before the tubing was added.",
+  "6.0 L/min is minute ventilation, 500 × 12, which ignores all dead space.",
+  "1.8 L/min subtracts the tubing twice, (500 − 350) × 12, double-counting the added dead space.",
+  "5.2 L/min adds the tubing instead of subtracting it, a sign error that makes ventilation rise."
+ ],
+ "fig": [
+  "figs/crs/rph-zones"
+ ]
+},
+{
+ "t": "Lecture 16 · Introduction to Respiratory Physiology",
+ "s": "Pressure-volume curves are recorded from isolated lungs of three patients. Lung X needs a 2.5 cmH2O change in transpulmonary pressure to take in 500 mL, lung Y needs 5 cmH2O, and lung Z needs 1.25 cmH2O. Which pairing of lung to condition is most likely?",
+ "c": [
+  "X normal, Y IRDS, Z normal",
+  "X normal, Y fibrosis, Z emphysema",
+  "X normal, Y emphysema, Z fibrosis",
+  "X emphysema, Y fibrosis, Z normal",
+  "X fibrosis, Y normal, Z emphysema"
+ ],
+ "a": 1,
+ "e": "Compliance = ΔV/ΔPtp. X: 500/2.5 = 200 mL/cmH2O, the normal isolated-lung value. Y: 500/5 = 100 mL/cmH2O, low compliance, stiff lungs as in fibrosis (excess collagen), giving a restrictive pattern. Z: 500/1.25 = 400 mL/cmH2O, high compliance from destroyed elastic tissue as in emphysema, giving easy inflation but poor recoil and an obstructive pattern.\n\nWhy the other choices are wrong:\n• X normal, Y emphysema, Z fibrosis: This reverses the two diseases. Emphysema needs less pressure per volume (high compliance), while fibrosis needs more (low compliance).\n• X fibrosis, Y normal, Z emphysema: Lung X has a compliance of 200 mL/cmH2O, the normal value, so it can't be fibrotic.\n• X emphysema, Y fibrosis, Z normal: Lung Z, at 400 mL/cmH2O, is far above normal and fits emphysema, not a normal lung.\n• X normal, Y IRDS, Z normal: Lung Z's compliance is double normal, which can't be normal tissue; IRDS lowers compliance like fibrosis.\n\nTakeaway: Compliance = ΔV/ΔP: normal 200, fibrosis low, emphysema high.",
+ "w": [
+  "Lung Z's compliance is double normal, which can't be normal tissue; IRDS lowers compliance like fibrosis.",
+  "",
+  "This reverses the two diseases. Emphysema needs less pressure per volume (high compliance), while fibrosis needs more (low compliance).",
+  "Lung Z, at 400 mL/cmH2O, is far above normal and fits emphysema, not a normal lung.",
+  "Lung X has a compliance of 200 mL/cmH2O, the normal value, so it can't be fibrotic."
+ ],
+ "fig": [
+  "figs/crs/rph-compliance",
+  "figs/crs/rph-pv"
+ ]
+},
+{
+ "t": "Lecture 16 · Introduction to Respiratory Physiology",
+ "s": "A 50-year-old man has a PaCO2 of 40 mmHg and a PaO2 of 100 mmHg. Using solubilities of 0.07 and 0.003 mL/100 mL/mmHg, which statement best compares the gases dissolved in his plasma?",
+ "c": [
+  "Both gases dissolve equally because their pressures are similar",
+  "Dissolved CO2 is 28 mL/dL, about ninety times the dissolved O2",
+  "Dissolved CO2 is 2.8 mL/dL, about nine times the dissolved O2",
+  "Dissolved CO2 is 0.12 mL/dL, less than the dissolved O2",
+  "Dissolved O2 is 2.8 mL/dL, about nine times the dissolved CO2"
+ ],
+ "a": 2,
+ "e": "Henry's law: dissolved gas = partial pressure × solubility. CO2: 40 × 0.07 = 2.8 mL/dL. O2: 100 × 0.003 = 0.3 mL/dL. Even at a lower partial pressure, about nine times more CO2 than O2 is dissolved, because CO2 is roughly 20 times more soluble. This is also why CO2 diffuses so easily that a small 6-mmHg gradient (46 → 40) is enough to clear it, while O2 needs a 64-mmHg gradient.\n\nWhy the other choices are wrong:\n• Dissolved CO2 is 0.12 mL/dL, less than the dissolved O2: 0.12 mL/dL applies the O2 solubility of 0.003 to CO2. CO2 is far more soluble, which is why its dissolved amount is much higher.\n• Dissolved O2 is 2.8 mL/dL, about nine times the dissolved CO2: This swaps the gases. Dissolved O2 at PO2 100 is only 0.3 mL/dL, too little to meet tissue needs, which is why hemoglobin is required.\n• Both gases dissolve equally because their pressures are similar: Henry's law depends on solubility as well as partial pressure, and the two gases differ more than 20-fold in solubility.\n• Dissolved CO2 is 28 mL/dL, about ninety times the dissolved O2: 28 mL/dL is a decimal error; 40 × 0.07 equals 2.8, not 28.\n\nTakeaway: Dissolved gas = P × solubility; CO2 is ~20× more soluble than O2.",
+ "w": [
+  "Henry's law depends on solubility as well as partial pressure, and the two gases differ more than 20-fold in solubility.",
+  "28 mL/dL is a decimal error; 40 × 0.07 equals 2.8, not 28.",
+  "",
+  "0.12 mL/dL applies the O2 solubility of 0.003 to CO2. CO2 is far more soluble, which is why its dissolved amount is much higher.",
+  "This swaps the gases. Dissolved O2 at PO2 100 is only 0.3 mL/dL, too little to meet tissue needs, which is why hemoglobin is required."
+ ],
+ "fig": [
+  "figs/crs/rph-henry"
+ ]
 }
 ]
 }
