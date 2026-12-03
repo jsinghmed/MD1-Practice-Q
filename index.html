@@ -887,17 +887,17 @@ html.jjlock .cpick{visibility:hidden}
 .xexp .hy b{color:inherit}
 /* ===== USMLE-style interface ===== */
 /* ===== Exam look (light theme): navy bars, status list, boxed choices, result bar, Explanation tab ===== */
-:root[data-theme="light"] .ubar,:root[data-theme="light"] .ufoot{background:#1c4a72;border-color:#1c4a72}
+:root[data-theme="light"] .ubar,:root[data-theme="light"] .ufoot{background:#1f4e79;border-color:#1f4e79}
 :root[data-theme="light"] .uitem{border:1px solid #fff;padding:4px 10px;align-self:stretch;justify-content:center}
 :root[data-theme="light"] .app.usmle .rail{background:#fff;border-right:1px solid #cfd6e4}
 :root[data-theme="light"] .app.usmle .rail::before{content:"Question Status";display:block;padding:8px 6px;text-align:center;font-size:12.5px;font-weight:700;line-height:1.2;color:#1c2733;white-space:normal}
 :root[data-theme="light"] .app.usmle .tile{font-size:15px}
 :root[data-theme="light"] .app.usmle .tile.ok,:root[data-theme="light"] .app.usmle .tile.bad,:root[data-theme="light"] .app.usmle .tile.pick{background:#e2e2e2!important}
-:root[data-theme="light"] .app.usmle .tile.cur{background:#1c4a72!important;color:#fff!important;font-weight:600}
+:root[data-theme="light"] .app.usmle .tile.cur{background:#1f4e79!important;color:#fff!important;font-weight:600}
 :root[data-theme="light"] .app.usmle .tile.cur::before{color:#fff}
 :root[data-theme="light"] .app.usmle .main{background:linear-gradient(#f7f8fb,#e3e5f2);background-attachment:fixed}
 :root[data-theme="light"] .app.usmle .stem{color:#1c2733;line-height:1.75}
-:root[data-theme="light"] .app.usmle .choices{display:inline-flex;min-width:380px;background:#f1f2f9;border:1px solid #1c4a72;border-bottom-width:5px;border-radius:0;padding:8px 10px}
+:root[data-theme="light"] .app.usmle .choices{display:inline-flex;min-width:380px;background:#f1f2f9;border:1px solid #1f4e79;border-bottom-width:5px;border-radius:0;padding:8px 10px}
 :root[data-theme="light"] .app.usmle .ch .x{opacity:1;font-size:0;padding:2px 8px}
 :root[data-theme="light"] .app.usmle .ch .x::after{content:"ab";font-size:14px;text-decoration:line-through;color:#333}
 :root[data-theme="light"] .app.usmle .ustrip{background:#e8e9f4;border:none;border-left:6px solid #5cb85c;border-radius:0;box-shadow:0 1px 3px rgba(0,0,0,.13);max-width:900px;margin:22px 0 26px}
@@ -993,6 +993,15 @@ html.jjlock .cpick{visibility:hidden}
 .app.usmle .unav{margin:14px 0 0}
 .app.usmle .nav{margin-top:18px}
 .app.usmle .exp>.verdict,.app.usmle .exp .ttime{display:none}
+.app.usmle .main,.app.usmle .main button,.ubar,.ufoot,.ubar button,.ufoot button{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
+:root[data-theme="light"] .app.usmle .uchoices .umk.ok{color:#5cb85c} :root[data-theme="light"] .app.usmle .uchoices .umk.no{color:#e53935}
+:root[data-theme="light"] .app.usmle .uchoices .urad{border-color:#777}
+:root[data-theme="light"] .app.usmle .uchoices .ch.sel .urad,:root[data-theme="light"] .app.usmle .uchoices .ch.picked .urad{border-color:#777;background:#9fc3f3;box-shadow:inset 0 0 0 3px #f1f2f9}
+:root[data-theme="light"] .app.usmle .uchoices .upct{color:#1c2733}
+:root[data-theme="light"] .usR{border-left-color:#d5d8e6}
+:root[data-theme="light"] .ustab span{background:#f2f3fa;border-color:#d5d8e6;color:#1c2733;font-weight:400;font-size:17px;padding:13px 28px}
+:root[data-theme="light"] .ustab{border-bottom-color:#d5d8e6}
+:root[data-theme="light"] .uchx p{color:#1c2733;line-height:1.75}
 .usplit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;align-items:start}
 .usL{padding-right:28px;min-width:0}
 .usR{border-left:1px solid var(--line2);padding-left:28px;min-width:0;position:sticky;top:0;max-height:calc(100vh - 150px);overflow:auto}
@@ -2954,7 +2963,7 @@ function renderCard(){
   const stemHTML = S.hl[q.id] || (q.html ? q.s : esc(q.s));
   const U = usmleOn();
   // USMLE QBank: split screen after answering, choice notes go in the explanation pane, marks beside the radio
-  const UL = U && q.course==="usmle" && !isReveal, ULX = UL && done && !timed;
+  const UL = U && !isReveal, ULX = UL && done && !timed;
   // Mock exams show no source, lecture, topic or difficulty labels, like the real exam
   const mockT = !!(c.test && c.test.mock), sb = mockT ? "" : srcBadge(q);
   const fub = window.JJFU && !mockT ? JJFU.badge(q.id) : "";
@@ -3601,15 +3610,17 @@ function explanation(q, o, s){
   if (q.eh) h += `<h4>Explanation</h4><div class="eh">${q.eh}</div>`;
   if (q.ref) h += `<div class="srcnote">Source: ${esc(q.ref)}</div>`;
   if (q.se) h += `<h4>${q.seLabel || "Explanation from the slides"}</h4><p class="pre">${esc(q.se)}</p>`;
-  if (q.e) h += `<h4>${q.se ? "More detail" : "Why it's correct"}</h4><p class="pre">${esc(q.e)}</p>`;
-  if (q.x) h += `<h4>Breaking it down</h4><div class="xexp">${q.x}</div>`;
-  const imgs = (q.eimg||[]).concat((q.fig||[]).map(f=>`./${f}.jpg`));
-  if (imgs.length) h += `<h4>${q.fig ? (q.pfx==="ce" ? "Figures from the guide" : "Figures from the slides") : "Figure"}</h4><div class="eimgs">${imgs.map(x=>`<img class="zoom" src="${x}" alt="" loading="lazy">`).join("")}</div>`;
-  // USMLE QBank: each wrong choice explained as "(Choice X)" in the explanation pane
-  if (o && q.course==="usmle" && q.w && q.w.length) {
+  let eTx = q.e;
+  if (eTx && o && usmleOn() && q.w && q.w.some((t,i)=>i!==q.a && t && String(t).trim())) eTx = String(eTx).replace(/\n*Why the other choices are wrong:[\s\S]*?(?=\n\s*Takeaway:|$)/i, "");
+  if (eTx) h += `<h4>${q.se ? "More detail" : "Why it's correct"}</h4><p class="pre">${esc(eTx)}</p>`;
+  // Exam interface: each wrong choice explained as "(Choice X)" in the explanation pane
+  if (o && usmleOn() && q.w && q.w.length) {
     const L2 = o.map((oi,k)=>[k,oi]).filter(([k,oi])=>oi!==q.a && q.w[oi] && String(q.w[oi]).trim());
     if (L2.length) h += `<div class="uchx">` + L2.map(([k,oi])=>`<p><b>(Choice ${LET[k]})</b>&nbsp; ${esc(String(q.w[oi]).trim())}</p>`).join("") + `</div>`;
   }
+  if (q.x) h += `<h4>Breaking it down</h4><div class="xexp">${q.x}</div>`;
+  const imgs = (q.eimg||[]).concat((q.fig||[]).map(f=>`./${f}.jpg`));
+  if (imgs.length) h += `<h4>${q.fig ? (q.pfx==="ce" ? "Figures from the guide" : "Figures from the slides") : "Figure"}</h4><div class="eimgs">${imgs.map(x=>`<img class="zoom" src="${x}" alt="" loading="lazy">`).join("")}</div>`;
   // (choice-by-choice notes now appear inside each answer choice, above)
   if (!o && q.w && q.w.length) {
     h += `<h4>How to tell it apart</h4><ul class="why">` + q.w.map(t=>`<li class="n"><span class="k">•</span><span class="wt">${esc(t)}</span></li>`).join("") + `</ul>`;
@@ -6178,7 +6189,7 @@ window.JJ_STATS = function(st){
 // ---- Updates: version.json says which version is live. When it's newer than this page, a card offers a refresh
 // (skips the logo intro). After a refresh to a new version, "What's new" lists every change since the last one seen.
 const JJ_VERSION = "2026-12-02b";
-const JJ_BUILD = "20261203020604";      // changes on every push, quiet ones included
+const JJ_BUILD = "20261203021225";      // changes on every push, quiet ones included
 const UPD_ICON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>';
 let updLater = "";
 async function updFetch(){ const r = await fetch("version.json?t=" + Date.now(), {cache:"no-store"}); if (!r.ok) throw new Error(r.status); return r.json(); }
