@@ -2539,19 +2539,29 @@ async function admLoad(u){
     const dat = d.data();
     if (dat.s) { const D = JSON.parse(dat.s);
       (D.sections||[]).forEach(s=>{ if (!SEC_BY_PFX[s.prefix] && COURSE_BY_ID[s.course]) addSection({course:s.course, name:s.name, all:s.all, prefix:s.prefix, topics:s.topics||[], qs:s.qs, adminOnly:true}); }); }
-    let uk = dat.ukey; if (!uk) { try { uk = localStorage.getItem("jj_ukey"); } catch(e) {} }
+    let uk = ""; try { uk = localStorage.getItem("jj_ukey"); } catch(e) {}
     if (uk) { try { await usmleLoadEnc(uk); } catch(e) { console.warn("USMLE bank:", e && e.message || e); } }
     admLoaded = true; if (window.JJ_RESTAT) JJ_RESTAT();
     if (String(S.cur||"").startsWith("rrv:")) renderAll(); else try { renderChaps(); } catch(e) {}
   } catch(e) { console.warn("admin questions:", e && e.message || e); }
   finally { admBusy = false; }
 }
-// USMLE QBank files: encrypted question banks kept in the repo (useless without the key). The key sits in the private admin
-// doc (field ukey), so only admins can read it. Each file = 12-byte IV + AES-GCM(gzip(JSON {images:[...], sections:[...]})).
-const USMLE_FILES = ["pbank-1.bin", "pbank-2.bin", "pbank-3.bin", "pbank-4.bin"];
+// USMLE QBank files: encrypted question banks kept in the repo (useless without a personal key). Each file = 12-byte IV + AES-GCM(gzip(JSON {images:[...], sections:[...]})).
+const USMLE_FILES = ["usb-1.bin", "usb-2.bin", "usb-3.bin", "usb-4.bin"];
+function usmleB64(k){ const b = String(k).trim().replace(/-/g,"+").replace(/_/g,"/"); return Uint8Array.from(atob(b + "=".repeat((4 - b.length % 4) % 4)), c=>c.charCodeAt(0)); }
+// Each admin has their own personal key. usb-keys.json holds the bank's data key wrapped once per admin; a personal key only
+// opens its own wrap, so access can be given or taken away per admin (take it away by re-encrypting with a new data key).
+async function usmleDataKey(personal){
+  const pk = await crypto.subtle.importKey("raw", usmleB64(personal), "AES-GCM", false, ["decrypt"]);
+  const r = await fetch("usb-keys.json", {cache:"no-cache"}); if (!r.ok) throw new Error("key list not found");
+  for (const w of (await r.json()).w || []) {
+    const buf = usmleB64(w);
+    try { return await crypto.subtle.importKey("raw", await crypto.subtle.decrypt({name:"AES-GCM", iv:buf.slice(0,12)}, pk, buf.slice(12)), "AES-GCM", false, ["decrypt"]); } catch(e) {}
+  }
+  throw new Error("this key isn't on the list");
+}
 async function usmleLoadEnc(k){
-  const b64 = String(k).replace(/-/g,"+").replace(/_/g,"/"), raw = Uint8Array.from(atob(b64 + "=".repeat((4 - b64.length % 4) % 4)), c=>c.charCodeAt(0));
-  const key = await crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["decrypt"]);
+  const key = await usmleDataKey(k);
   for (const f of USMLE_FILES) {
     const r = await fetch(f, {cache:"force-cache"}); if (!r.ok) continue;
     const buf = await r.arrayBuffer();
@@ -3842,16 +3852,14 @@ function usmleCard(){
     <p class="muted" style="margin:6px 0 10px">This bank is separate from the school modules. Only admin accounts can see it, and its questions live in the private admin folder, not in the website's public code.</p>
     ${owner ? `<label class="pbtn" style="display:inline-block;cursor:pointer">Load a USMLE question file (.json)<input type="file" id="usmleUp" accept=".json,application/json" hidden></label> <span id="usmleMsg" class="muted"></span>`
       : `<p class="muted">To add or replace questions, sign in with the account that owns the private admin folder.</p>`}
-    <div style="margin-top:12px"><div class="muted" style="margin-bottom:6px">Unlock the encrypted USMLE question banks stored with the site${owner ? " (saved for every admin)" : " (saved for every admin if the database allows it, otherwise on this device)"}:</div><input id="usmleKey" type="password" autocomplete="off" placeholder="Paste the unlock key" style="width:300px;max-width:100%;padding:7px 9px"> <button class="pbtn pri" id="usmleKeyBtn">Unlock</button> <span id="usmleKeyMsg" class="muted"></span></div></div>`;
+    <div style="margin-top:12px"><div class="muted" style="margin-bottom:6px">Unlock the encrypted USMLE question banks stored with the site (each admin has their own key, saved on this device):</div><input id="usmleKey" type="password" autocomplete="off" placeholder="Paste the unlock key" style="width:300px;max-width:100%;padding:7px 9px"> <button class="pbtn pri" id="usmleKeyBtn">Unlock</button> <span id="usmleKeyMsg" class="muted"></span></div></div>`;
 }
 function usmleWire(){
   const kb = $("usmleKeyBtn");
   if (kb) kb.onclick = async ()=>{ const v = ($("usmleKey").value||"").trim(), msg = $("usmleKeyMsg"); if (!v) return;
     try { msg.textContent = "Checking…"; await usmleLoadEnc(v);   // proves the key opens the bank before saving it
-      let shared = true;
-      try { await firebase.firestore().collection("users").doc(ADMQ_OWNER).collection("private").doc("adminQs").set({ukey:v}, {merge:true}); }
-      catch(e) { shared = false; localStorage.setItem("jj_ukey", v); }   // the database may only let the owner write: keep it on this device instead
-      msg.textContent = shared ? "Unlocked for every admin. Reloading…" : "Unlocked on this device only (the database didn't allow saving it for other admins). Reloading…"; setTimeout(()=>location.reload(), shared ? 600 : 3500);
+      localStorage.setItem("jj_ukey", v);
+      msg.textContent = "Unlocked on this device. Reloading…"; setTimeout(()=>location.reload(), 600);
     } catch(e) { msg.textContent = "That key didn't work: " + (e.message||e); } };
   const up = $("usmleUp"); if (!up) return;
   up.onchange = async ()=>{ const f = up.files[0], msg = $("usmleMsg"); if (!f) return;
