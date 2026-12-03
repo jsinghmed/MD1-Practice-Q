@@ -833,3 +833,11 @@ button.pev{width:100%;text-align:left;border-top:0;border-right:0;border-bottom:
 .qbx .qxgrid{margin-bottom:14px}
 .side .nvwrap.open{background:#173d60!important;border-left-color:#fff!important}
 :root:not([data-theme="light"]) .side .nvwrap.open{background:#0b1a2b!important}
+@media (max-width:700px){
+ .qxsum{width:100%} .qxsum>*{min-width:0;flex:1;padding:8px 8px} .qxsum b{font-size:16px} .qxsum span{font-size:11px}
+ .qxgo{gap:8px 10px;padding:10px 12px} .qxav{font-size:13px;width:100%} .qxav b{font-size:15px}
+ .qbx .qxgo .qxav{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .qxnum input{width:60px;padding:5px 6px} .qxpill{padding:6px 9px;font-size:13px}
+ .qxstart{width:100%;margin-left:0;padding:10px}
+ .dxci b{white-space:normal} .dxcont{gap:10px} .dxcont .dxgo,.dxcont .dxgo2{flex:1}
+}
