@@ -1362,5 +1362,95 @@ window.MEDLIB = [
 "ncp1146",
 "ncp1147"
 ]
+},
+{
+"id": "gas-exchange-diffusion",
+"subj": "Physiology",
+"sec": "Gas exchange",
+"topic": "Respiratory membrane, Fick's law and diffusing capacity",
+"tags": [
+"respiratory membrane",
+"Fick's law",
+"diffusion",
+"DLCO",
+"diffusing capacity",
+"perfusion-limited",
+"diffusion-limited",
+"carbon monoxide",
+"nitrous oxide",
+"transit time",
+"fibrosis",
+"emphysema",
+"pulmonary edema",
+"altitude",
+"alveolar hemorrhage",
+"solubility"
+],
+"body": "Gas crosses the respiratory membrane by simple diffusion. From air to blood the membrane is a surfactant film, the thin type I pneumocyte, a fused basement membrane and the capillary endothelium, under 0.5 µm in most places. Fick's law sets the rate: V = (A × D × ΔP) / T. Surface area falls in emphysema and after resection; thickness rises in fibrosis and interstitial edema; the gradient falls at altitude. D is proportional to solubility over the square root of molecular weight, which makes CO2 diffuse about 20 times faster than O2 even though its gradient is only about 6 mmHg. Diffusion problems therefore lower PaO2 first and leave PaCO2 normal.\n\nA gas is perfusion-limited when it equilibrates early in the capillary (N2O, and O2 at rest by about 0.25 s of a 0.75 s transit): more uptake needs more blood flow. A gas is diffusion-limited when it never equilibrates (CO, which hemoglobin binds so avidly that plasma PCO stays near zero): uptake is set by the membrane. O2 becomes diffusion-limited in fibrosis, heavy exercise and at altitude, which is why these patients desaturate with exertion.\n\nDLCO falls in emphysema (lost surface area), fibrosis and edema (thicker barrier), anemia and pulmonary vascular disease. It rises in polycythemia, alveolar hemorrhage (red cells in the alveoli bind the CO), increased pulmonary blood volume and asthma. Obstruction with a low DLCO is emphysema; obstruction with a normal or high DLCO is asthma or chronic bronchitis.",
+"figs": [
+{
+"src": "figs/lib/diffusion-curves.svg",
+"cap": "Perfusion-limited and diffusion-limited gas transfer along the pulmonary capillary."
+},
+{
+"src": "figs/crs/ge-fick.jpg",
+"cap": "Fick's law and the diseases that change each of its terms."
+}
+],
+"qs": [
+"ncr139",
+"ncr144"
+]
+},
+{
+"id": "vq-hypoxemia",
+"subj": "Physiology",
+"sec": "Gas exchange",
+"topic": "Pulmonary circulation, V/Q matching and the causes of hypoxemia",
+"tags": [
+"pulmonary circulation",
+"hypoxic pulmonary vasoconstriction",
+"West zones",
+"V/Q ratio",
+"shunt",
+"dead space",
+"A–a gradient",
+"alveolar gas equation",
+"hypoventilation",
+"altitude",
+"pulmonary embolism",
+"physiologic shunt",
+"nitric oxide",
+"cor pulmonale",
+"HAPE",
+"recruitment"
+],
+"body": "The pulmonary circulation carries the whole cardiac output at a mean pressure of about 15 mmHg, with about one tenth of systemic resistance. Rising flow recruits closed capillaries and distends open ones, so pressure barely rises. Low alveolar PO2 (below about 70 mmHg) constricts nearby arterioles: O2-sensitive K+ channels close, the cell depolarizes and L-type Ca2+ channels open. Local hypoxic vasoconstriction diverts blood to ventilated lung; global hypoxia (altitude, severe COPD) raises pulmonary resistance and leads to pulmonary hypertension and cor pulmonale, and uneven constriction at altitude causes HAPE. NO and prostacyclin dilate pulmonary vessels; endothelin and thromboxane constrict them.\n\nGravity sets the West zones. Zone 1 (PA > Pa > Pv) has no flow and appears with hemorrhage or positive-pressure ventilation. Zone 2 (Pa > PA > Pv) has flow driven by Pa − PA. Zone 3 (Pa > Pv > PA) at the base has flow driven by Pa − Pv. Ventilation and perfusion both rise toward the base, perfusion more, so V/Q falls from about 3 at the apex to about 0.6 at the base. V/Q = 0 is shunt (gas equals mixed venous blood, 40/45); V/Q = ∞ is dead space (gas equals inspired air, 150/0).\n\nThe alveolar gas equation is PAO2 = FiO2 × (Patm − 47) − PaCO2 / 0.8, about 100 mmHg on room air at sea level. The normal A–a gradient is under 10 to 15 mmHg, rising with age, and comes from physiologic shunt (bronchial and thebesian veins) and normal V/Q variation. Hypoxemia with a normal gradient is hypoventilation (high PaCO2) or low inspired PO2 (altitude). A widened gradient is V/Q mismatch or diffusion limitation, which correct with 100% O2, or shunt, which does not. In pulmonary embolism, the hypoxemia comes from low V/Q in the overperfused remaining lung, not from the dead space itself.",
+"figs": [
+{
+"src": "figs/lib/hypoxemia-flowchart.svg",
+"cap": "Working up hypoxemia with the A–a gradient and the response to 100% O2."
+},
+{
+"src": "figs/lib/vq-spectrum.svg",
+"cap": "The V/Q spectrum from shunt to dead space, with alveolar gases and causes."
+},
+{
+"src": "figs/lib/hpv-local-global.svg",
+"cap": "Hypoxic pulmonary vasoconstriction: adaptive when local, harmful when global."
+},
+{
+"src": "figs/crs/ge-west-zones.jpg",
+"cap": "West zones of the upright lung."
+}
+],
+"qs": [
+"ncr140",
+"ncr141",
+"ncr142",
+"ncr143",
+"ncr145",
+"ncr146"
+]
 }
 ];

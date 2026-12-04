@@ -55,7 +55,7 @@ personal emails, private student information or restricted material in it.
 ## Look and content
 - Professional look: no emojis before stats; class stats show percent correct only.
 - Downloaded PDFs carry the JJ QBank copyright.
-- CRS Physiology NBME is split: Cardiovascular, and Respiratory & Blood.
+- CRS Physiology NBME is split: Cardiovascular, and Respiratory (named just "Respiratory", not "Respiratory & Blood").
 
 ## Dr. Sage (AI study advisor)
 - A fictional AI advisor with an exam-writer's eye. Never claim or imply USMLE or NBME affiliation.

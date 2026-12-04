@@ -184,6 +184,15 @@ def main():
             rel = os.path.relpath(f, ROOT)
             if rel.startswith("__"): continue
             if subprocess.run(["node", "--check", f], capture_output=True).returncode: issue("syntax", rel)
+        # Mehlman page rules must not fire on ordinary wording (a bare /STEMI/ once matched "systemic")
+        idx = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
+        if "const MEHL = [" in idx:
+            blk = idx[idx.index("const MEHL = ["):]; blk = blk[:blk.index("\n];")]
+            neutral = "Compared with the systemic circulation, the pulmonary circulation has low pressure and carries the whole cardiac output."
+            for m in re.finditer(r'\["(\w+)", /(.+?)/(\w*), (\d+), "([^"]*)"\]', blk):
+                try:
+                    if re.search(m.group(2).replace("\\/", "/"), neutral, re.I): issue("syntax", "Mehlman rule fires on plain text: " + m.group(5))
+                except re.error: pass
         try: json.load(open(os.path.join(ROOT, "version.json"), encoding="utf-8"))["v"]
         except Exception: issue("syntax", "version.json is not valid")
 

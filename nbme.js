@@ -10601,8 +10601,8 @@ window.NBME_QUIZZES = [
 },
 {
 "course": "crs",
-"subject": "Respiratory & Blood Physiology",
-"name": "CRS Physiology · Respiratory & Blood NBME",
+"subject": "Respiratory Physiology",
+"name": "CRS Physiology · Respiratory NBME",
 "prefix": "ncr1",
 "note": "NBME-style questions for the blood and respiratory physiology lectures · grows each lecture",
 "qs": [
@@ -11960,6 +11960,294 @@ window.NBME_QUIZZES = [
 "4.8 L is tempting if you skip one piece. Remember the expiratory reserve volume sits between the resting level and the residual volume.",
 "",
 "6.8 L is tempting if you add one piece twice. Use each volume once: IC, ERV and RV."
+]
+}
+},
+{
+"id": "ncr139",
+"t": "Lecture 18 · Gas Exchange",
+"s": "A 26-year-old man has hemoptysis and hematuria. Anti-glomerular basement membrane antibodies are positive. His hemoglobin is 13.8 g/dL, his chest radiograph shows bilateral patchy opacities, and his DLCO is 145% of predicted. Which best explains the increased DLCO?",
+"c": [
+"Capillary recruitment from exercise",
+"Red cells in the alveoli bind the inhaled CO",
+"Loss of surface area from septal destruction",
+"Polycythemia from chronic hypoxemia",
+"A thickened alveolar-capillary membrane"
+],
+"a": 1,
+"e": "Hemoptysis, hematuria and anti-GBM antibodies make this Goodpasture syndrome (anti-GBM disease). The antibodies attack type IV collagen in both the glomerular and alveolar basement membranes, causing glomerulonephritis and alveolar hemorrhage.\n\nDLCO measures how much CO passes from alveolar gas into blood in a single held breath. CO is used because hemoglobin binds it so avidly that it is taken up as soon as it reaches hemoglobin. Normally, the only hemoglobin it meets is in the capillaries, so DLCO reflects the membrane and the capillary blood volume.\n\nIn alveolar hemorrhage, red cells sit in the alveolar spaces themselves. Their hemoglobin binds CO directly from the alveolar gas, without CO having to cross the membrane. The test reads more CO taken up and reports a falsely high DLCO. A rising DLCO in a patient with known anti-GBM disease is a clue to fresh bleeding.\n\nThe other causes of a high DLCO are polycythemia, increased pulmonary blood volume (exercise, early left heart failure, left-to-right shunts) and asthma. Emphysema, fibrosis, edema, anemia and pulmonary vascular disease lower it.\n\nTakeaway: Alveolar hemorrhage raises DLCO because hemoglobin in the alveoli binds the test CO.",
+"w": [
+"He is tested at rest; exercise recruitment does not explain a persistently high DLCO.",
+"",
+"Septal destruction is emphysema, and it lowers DLCO rather than raising it.",
+"His hemoglobin is normal, so polycythemia cannot explain the high DLCO.",
+"A thicker membrane lowers DLCO by lengthening the diffusion path."
+],
+"fig": [
+"figs/crs/ge-fick",
+"figs/lib/diffusion-curves.svg"
+],
+"xp": {
+"ask": "The stem describes hemoptysis, hematuria, anti-GBM antibodies, normal hemoglobin and a DLCO of 145%. It asks why the DLCO is high. It is testing what DLCO really measures and the causes of a high result.",
+"core": "This man has Goodpasture syndrome, which causes bleeding into both the kidneys and the lungs.\n\nThe DLCO test works because hemoglobin grabs carbon monoxide. Normally the only hemoglobin the CO can reach is inside the capillaries, after crossing the alveolar wall.\n\nWhen there is bleeding into the air sacs, red blood cells are sitting right there in the alveoli. They soak up the test CO directly, so the machine records more uptake and a high DLCO. A rising DLCO can be a sign of new bleeding.",
+"pick": [
+"Recruitment is tempting because exercise does raise DLCO. But this test was done at rest and the stem points to bleeding.",
+"",
+"This is tempting as a Fick's law variable. But losing surface area lowers DLCO, the opposite of his result.",
+"Polycythemia is tempting because it is a known cause of high DLCO. But his hemoglobin of 13.8 g/dL is normal.",
+"A thickened membrane is tempting because anti-GBM disease damages basement membranes. But thickening lowers DLCO, not raises it."
+]
+}
+},
+{
+"id": "ncr140",
+"t": "Lecture 18 · Gas Exchange",
+"s": "A 31-year-old woman reaches a research station at 4,300 m, where barometric pressure is 460 mmHg. On room air her PaO2 is 45 mmHg and her PaCO2 is 28 mmHg. Assume R = 0.8 and water vapor pressure 47 mmHg. Which best describes the cause of her hypoxemia?",
+"c": [
+"Low inspired PO2 with a normal A–a gradient",
+"V/Q mismatch from regional vasoconstriction",
+"Shunt from high-altitude pulmonary edema",
+"Diffusion limitation with a widened A–a gradient",
+"Hypoventilation with CO2 retention"
+],
+"a": 0,
+"e": "Calculate the A–a gradient in three steps, using the local barometric pressure.\n\nInspired PO2: PIO2 = 0.21 × (Patm − 47) = 0.21 × (460 − 47) = 0.21 × 413 ≈ 87 mmHg.\n\nAlveolar PO2: PAO2 = PIO2 − PaCO2 / 0.8 = 87 − 28 / 0.8 = 87 − 35 = 52 mmHg.\n\nA–a gradient: 52 − 45 = 7 mmHg, which is normal.\n\nA normal A–a gradient means the lung is transferring O2 normally; the problem is the air reaching the alveoli. With a low PaCO2, hypoventilation is excluded, so the cause is low inspired PO2. Her low PaCO2 reflects the hypoxic ventilatory drive from the peripheral chemoreceptors, which actually raises PAO2 by lowering alveolar PCO2.\n\nAt altitude the other adaptations follow: a respiratory alkalosis that the kidneys compensate by excreting bicarbonate, a rise in 2,3-BPG, erythropoietin-driven polycythemia, and generalized hypoxic vasoconstriction that raises pulmonary pressure. During exercise, O2 can become diffusion-limited because the gradient is small, but at rest her gradient is normal.\n\nTakeaway: Altitude causes hypoxemia from low inspired PO2, with a normal A–a gradient and a low PaCO2 from hyperventilation.",
+"w": [
+"",
+"V/Q mismatch widens the A–a gradient, and her gradient is normal.",
+"Edema with shunt would widen the A–a gradient; hers is normal and she has no symptoms of HAPE.",
+"Her A–a gradient is about 7 mmHg, which is normal, so the lung is not limiting diffusion at rest.",
+"Her PaCO2 of 28 shows hyperventilation, not hypoventilation."
+],
+"fig": [
+"figs/lib/hypoxemia-flowchart.svg",
+"figs/crs/ge-aa-table"
+],
+"xp": {
+"ask": "The stem gives a PaO2 of 45 and PaCO2 of 28 at 460 mmHg barometric pressure and asks for the cause of hypoxemia. It is testing the alveolar gas equation at altitude and the use of the A–a gradient.",
+"core": "First work out how much oxygen is in her alveoli. At this altitude the air pressure is only 460, so inspired PO2 is about 87. Subtract the CO2 effect, 28 divided by 0.8 is 35, and alveolar PO2 is about 52.\n\nHer arterial PO2 is 45, so the gap between alveoli and blood is only 7. That's normal. Her lungs are doing their job; there's just less oxygen in the air.\n\nHer low CO2 shows she is breathing faster in response to the low oxygen, which is the normal response at altitude.",
+"pick": [
+"",
+"Vasoconstriction is tempting because altitude does cause generalized hypoxic vasoconstriction. But that raises pulmonary pressure without widening the gradient.",
+"HAPE is tempting because it is an altitude illness. But it would widen the A–a gradient.",
+"Diffusion limitation is tempting because altitude can make O2 diffusion-limited during exercise. At rest, her normal gradient rules it out.",
+"Hypoventilation is tempting because it is the other cause with a normal A–a gradient. But hypoventilation raises PaCO2; hers is low."
+]
+}
+},
+{
+"id": "ncr141",
+"t": "Lecture 18 · Gas Exchange",
+"s": "A 58-year-old man develops sudden dyspnea 5 days after knee surgery. CT angiography shows emboli occluding the arteries to most of the right lower lobe. On room air, his PaO2 is 62 mmHg and his PaCO2 is 31 mmHg, with a widened A–a gradient. Which mechanism contributes most to his hypoxemia?",
+"c": [
+"Hypoventilation from pleuritic pain",
+"A diffusion barrier formed by the thrombus",
+"Reduced inspired PO2 from shallow breathing",
+"Dead space in the embolized lobe",
+"Low V/Q in the overperfused lung"
+],
+"a": 4,
+"e": "When emboli block the arteries to the right lower lobe, that lobe becomes dead space: ventilated but unperfused, with V/Q = ∞. Dead space wastes ventilation, but blood that no longer goes there cannot come back poorly oxygenated, so dead space alone does not explain hypoxemia.\n\nThe blood still has to go somewhere. The whole cardiac output is diverted into the remaining lung. Those regions are now overperfused relative to their ventilation, so their V/Q falls. Blood leaving low V/Q units is incompletely oxygenated, and when it mixes, PaO2 falls and the A–a gradient widens. Atelectasis from lost surfactant in the embolized region and, in some patients, shunting through a patent foramen ovale can add to it.\n\nHis low PaCO2 reflects hyperventilation driven by hypoxemia and by stimulation of lung receptors. Because CO2 elimination can be increased by breathing more, PaCO2 is usually low, even though dead space is high.\n\nTakeaway: In pulmonary embolism, hypoxemia comes mainly from low V/Q in the overperfused remaining lung, not from the dead space itself.",
+"w": [
+"His PaCO2 is low, which shows hyperventilation, and the A–a gradient is widened.",
+"The thrombus sits in an artery and does not cross the alveolar-capillary membrane.",
+"Inspired PO2 is set by the air breathed, not by the depth of breathing.",
+"Dead space wastes ventilation and raises the PaCO2–end-tidal gap but does not by itself lower PaO2.",
+""
+],
+"fig": [
+"figs/lib/vq-spectrum.svg",
+"figs/crs/ge-vq-line-zones"
+],
+"xp": {
+"ask": "The stem describes a large PE with a PaO2 of 62, a low PaCO2 and a widened A–a gradient, and asks for the main mechanism of hypoxemia. It is testing V/Q mismatch in embolism.",
+"core": "A clot blocks the blood supply to part of the lung. That part still gets air but no blood: dead space. Dead space wastes air, but it doesn't make the blood less oxygenated, because no blood goes there.\n\nThe blood that would have gone there is pushed into the rest of the lung. Now those areas get more blood than their air can handle, which is a low V/Q. Blood leaving them doesn't pick up enough oxygen, and that pulls the arterial PO2 down.\n\nHe breathes faster because of the low oxygen and the irritated lung, so his CO2 is low.",
+"pick": [
+"Hypoventilation is tempting because pain can limit breathing. But his low PaCO2 shows he is breathing more, not less.",
+"A diffusion barrier is tempting because the clot blocks something. But it blocks blood flow, not diffusion across the membrane.",
+"This is tempting if shallow breathing seems to lower the O2 going in. But inspired PO2 stays at about 150 mmHg.",
+"Dead space is tempting because the embolized lobe is ventilated but unperfused. But blood that doesn't go there can't be poorly oxygenated there.",
+""
+]
+}
+},
+{
+"id": "ncr142",
+"t": "Lecture 18 · Gas Exchange",
+"s": "A 45-year-old man is intubated for surgery. Minutes later, his SpO2 falls from 99% to 88% on 40% O2. A chest radiograph shows the tube in the right mainstem bronchus and the left lung collapsed. Over the next 15 minutes, before the tube is moved, his SpO2 rises to 93%. Which mechanism best explains the partial recovery?",
+"c": [
+"Bronchodilation from high PCO2 in the left lung",
+"A fall in cardiac output",
+"Hypoxic vasoconstriction in the collapsed lung",
+"Reexpansion of the collapsed left lung",
+"Improved diffusion across the left lung membrane"
+],
+"a": 2,
+"e": "With the tube in the right mainstem bronchus, only the right lung is ventilated. The left lung collapses, but blood still flows through it. Its V/Q is zero: a shunt. Blood leaving it is at mixed venous O2 content, so SpO2 falls.\n\nOver minutes, the low alveolar PO2 in the collapsed left lung triggers hypoxic pulmonary vasoconstriction. Low PO2 closes O2-sensitive K+ channels in the arteriolar smooth muscle, the cells depolarize, L-type Ca2+ channels open and the arterioles constrict. Blood flow is diverted from the collapsed left lung to the ventilated right lung, so the shunt fraction falls and SpO2 partly recovers.\n\nThe recovery is only partial because HPV reduces, but does not abolish, flow to the collapsed lung. Repositioning the tube is the real treatment. Drugs that blunt HPV, such as some inhaled anesthetics and vasodilators, can worsen hypoxemia in this setting.\n\nBecause the hypoxia is local, HPV barely changes total pulmonary resistance; this is the adaptive side of the reflex.\n\nTakeaway: Local hypoxic pulmonary vasoconstriction diverts blood from collapsed lung, reducing shunt and partly restoring oxygenation.",
+"w": [
+"The left lung receives no ventilation, so bronchodilation there cannot bring in O2.",
+"A fall in cardiac output would lower mixed venous PO2 and worsen, not improve, the shunt effect.",
+"",
+"The tube is still in the right mainstem, so the left lung stays collapsed and unventilated.",
+"With no ventilation, there is no O2 in the left alveoli to diffuse."
+],
+"fig": [
+"figs/lib/hpv-local-global.svg",
+"figs/crs/ge-pathophys"
+],
+"xp": {
+"ask": "The stem describes a right mainstem intubation with left lung collapse, an SpO2 drop, then partial recovery before the tube is moved. It asks why oxygenation partly recovered. It is testing hypoxic pulmonary vasoconstriction.",
+"core": "When the tube goes too far, only the right lung gets air. The left lung collapses but still gets blood, and that blood comes back without oxygen, so saturation drops.\n\nThe lung has a built-in fix. Low oxygen in the collapsed lung makes its small arteries tighten. Blood is pushed over to the right lung, where there is air, so less blood is wasted.\n\nThat's why the saturation partly recovers on its own. It doesn't fully recover until the tube is pulled back and the left lung is ventilated again.",
+"pick": [
+"Bronchodilation is tempting because high local PCO2 does dilate airways. But dilating a collapsed lung's airways adds no ventilation.",
+"Cardiac output is tempting because it changes blood flow. But lower output worsens hypoxemia when there is a shunt.",
+"",
+"Reexpansion is tempting because it would fix the problem. But nothing has changed to ventilate the left lung.",
+"Diffusion is tempting as a gas exchange step. But nothing diffuses from alveoli that contain no fresh gas."
+]
+}
+},
+{
+"id": "ncr143",
+"t": "Lecture 18 · Gas Exchange",
+"s": "A ventilated patient has the following pressures in a region of the lung at end-inspiration: pulmonary arterial 18 mmHg, alveolar 12 mmHg and pulmonary venous 6 mmHg. Which statement best describes blood flow through this region?",
+"c": [
+"Flow is driven by arterial minus venous pressure",
+"There is no flow because capillaries are collapsed",
+"Flow is driven by alveolar minus venous pressure",
+"Flow is driven by arterial minus alveolar pressure",
+"Flow depends only on venous pressure"
+],
+"a": 3,
+"e": "Order the pressures: arterial 18 > alveolar 12 > venous 6. That is West zone 2.\n\nIn zone 2, the capillary is open at its arterial end, where intravascular pressure exceeds alveolar pressure. Toward the venous end, intravascular pressure falls below alveolar pressure and the capillary is partially squeezed. The narrowing acts like a waterfall: flow depends on the height of the water above the edge, not on how far it falls afterward. So flow is driven by arterial minus alveolar pressure, here 18 − 12 = 6 mmHg, and is independent of venous pressure.\n\nIn zone 3 (arterial > venous > alveolar), the capillary is fully open and flow is driven by arterial minus venous pressure. In zone 1 (alveolar > arterial > venous), the capillary is collapsed and there is no flow.\n\nPositive-pressure ventilation and PEEP raise alveolar pressure, converting zone 3 to zone 2 and zone 2 to zone 1. Hypovolemia lowers arterial pressure and has the same effect.\n\nTakeaway: In zone 2 (Pa > PA > Pv), flow is driven by Pa − PA and is independent of venous pressure.",
+"w": [
+"That describes zone 3, where venous pressure exceeds alveolar pressure; here alveolar pressure is higher.",
+"That is zone 1, which needs alveolar pressure above arterial pressure; here arterial pressure is higher.",
+"Alveolar pressure does not drive blood flow; it compresses the capillaries from outside.",
+"",
+"Raising venous pressure would not change flow until it exceeded alveolar pressure."
+],
+"fig": [
+"figs/crs/ge-west-zones",
+"figs/crs/ge-pressures"
+],
+"xp": {
+"ask": "The stem gives arterial 18, alveolar 12 and venous 6 mmHg and asks what drives blood flow. It is testing the West zones.",
+"core": "Put the three pressures in order: arterial 18, alveolar 12, venous 6. Arterial is highest, then alveolar, then venous. That's zone 2.\n\nIn zone 2, the alveolar pressure squeezes the end of the capillary partly shut. It works like a waterfall: what matters is the height of water above the edge, not how far it drops below. So flow is set by arterial minus alveolar pressure.\n\nVenous pressure doesn't matter here until it rises above alveolar pressure.",
+"pick": [
+"Arterial minus venous is tempting because it is the usual driving pressure for flow. In zone 2, alveolar pressure replaces venous pressure.",
+"Zone 1 is tempting because alveolar pressure is high on a ventilator. But arterial pressure still exceeds it here.",
+"This is tempting because 12 − 6 is a positive number. But alveolar pressure is an outside squeeze, not a source of flow.",
+"",
+"This is tempting if you think of the veins as setting flow. In zone 2, venous pressure has no effect until it rises above alveolar pressure."
+]
+}
+},
+{
+"id": "ncr144",
+"t": "Lecture 18 · Gas Exchange",
+"s": "A healthy volunteer inhales a test gas containing trace amounts of nitrous oxide and carbon monoxide, first at rest and then during exercise that triples cardiac output. N2O uptake roughly triples, while CO uptake rises only modestly. Which best explains the difference?",
+"c": [
+"CO crosses the membrane more slowly than N2O",
+"Exercise thickens the membrane for CO only",
+"N2O is perfusion-limited and CO is diffusion-limited",
+"N2O is diffusion-limited and CO is perfusion-limited",
+"N2O binds hemoglobin and CO stays dissolved"
+],
+"a": 2,
+"e": "N2O does not bind hemoglobin. It dissolves in plasma, and its capillary partial pressure rises to equal alveolar partial pressure within the first fraction of the capillary. After that, no more can move. The only way to take up more N2O is to bring more blood through the capillaries: its uptake is perfusion-limited. Tripling cardiac output roughly triples its uptake.\n\nCO binds hemoglobin about 240 times more avidly than O2, so plasma PCO stays near zero along the whole capillary and the gradient never closes. Uptake is limited by how fast CO can cross the membrane: it is diffusion-limited. More flow does not help directly; CO uptake rises only as exercise recruits and distends capillaries, adding surface area and capillary blood volume, which is why DLCO rises modestly with exercise.\n\nO2 at rest behaves like N2O: it equilibrates by about 0.25 s, so it is perfusion-limited. In fibrosis, during heavy exercise or at altitude, O2 can become diffusion-limited, behaving more like CO.\n\nTakeaway: Perfusion-limited gases like N2O rise with blood flow; diffusion-limited gases like CO rise only with more membrane capacity.",
+"w": [
+"CO's modest rise comes from the membrane limit, not from a slower diffusion coefficient alone.",
+"Exercise does not thicken the membrane, and thickness would affect both gases.",
+"",
+"This reverses the two gases: N2O equilibrates early and CO never does.",
+"N2O does not bind hemoglobin; CO binds it about 240 times more avidly than O2."
+],
+"fig": [
+"figs/lib/diffusion-curves.svg",
+"figs/crs/ge-perf-diff"
+],
+"xp": {
+"ask": "The stem says N2O uptake triples with tripled cardiac output while CO uptake rises only modestly, and asks why. It is testing perfusion-limited versus diffusion-limited gas transfer.",
+"core": "N2O doesn't stick to hemoglobin. It fills up the plasma quickly, and once the blood matches the alveoli, no more can move. So the only way to get more N2O in is to send more blood past. Triple the blood flow, triple the uptake.\n\nCO sticks tightly to hemoglobin, so the blood never fills up with it. The limit is how fast it can cross the wall. More blood flow doesn't change that much; only opening more capillaries during exercise helps a little.\n\nOxygen at rest behaves like N2O, but in diseased lungs it can start behaving like CO.",
+"pick": [
+"This is tempting as an explanation, but it misses the point: N2O equilibrates early, so only extra flow can carry more of it.",
+"This is tempting as a reason for a smaller rise in CO. But membrane thickness doesn't change with exercise.",
+"",
+"This is tempting because both terms are on the slide. But N2O is the classic perfusion-limited gas and CO the classic diffusion-limited gas.",
+"This is tempting if you mix up which gas binds hemoglobin. It is CO, not N2O, that hemoglobin traps."
+]
+}
+},
+{
+"id": "ncr145",
+"t": "Lecture 18 · Gas Exchange",
+"s": "In a healthy 22-year-old breathing room air at sea level, alveolar PO2 is 104 mmHg and arterial PO2 is 97 mmHg. Which best explains why arterial PO2 is slightly lower than alveolar PO2?",
+"c": [
+"CO2 displaces O2 from the alveolar gas",
+"Dead space in the conducting airways",
+"An atrial septal defect is present in all adults",
+"Bronchial and thebesian veins drain to the left heart",
+"O2 does not fully equilibrate during capillary transit"
+],
+"a": 3,
+"e": "A healthy person has a small A–a gradient of about 5 to 10 mmHg. Two things cause it.\n\nThe first is a physiologic shunt. Some venous blood drains into the left side of the heart without passing through ventilated alveoli. Bronchial veins carrying blood from the airway walls drain partly into the pulmonary veins, and thebesian veins drain part of the coronary venous blood directly into the left ventricle. That deoxygenated blood mixes with fully oxygenated pulmonary venous blood, slightly lowering arterial PO2.\n\nThe second is normal regional V/Q variation. The bases have low V/Q and contribute blood with a slightly lower PO2; the apices have high V/Q, but because hemoglobin is already nearly saturated, they cannot make up the difference.\n\nThe gradient rises with age as V/Q matching becomes less even. A gradient well above normal for age means a problem in the lung itself: V/Q mismatch, diffusion limitation or shunt.\n\nTakeaway: The normal small A–a gradient comes from physiologic shunt (bronchial and thebesian veins) and normal V/Q variation.",
+"w": [
+"The effect of CO2 on alveolar PO2 is already part of the 104 mmHg value; it does not explain the alveolar-arterial gap.",
+"Anatomic dead space does not exchange gas but does not add deoxygenated blood to the arterial side.",
+"A normal adult heart has no right-to-left atrial communication.",
+"",
+"At rest, O2 equilibrates within about 0.25 s of the 0.75 s transit, so equilibration is complete."
+],
+"fig": [
+"figs/crs/ge-physiologic-shunt",
+"figs/crs/ge-aa-table"
+],
+"xp": {
+"ask": "The stem gives a healthy person's alveolar PO2 of 104 and arterial PO2 of 97 and asks why they differ. It is testing physiologic shunt and the normal A–a gradient.",
+"core": "Even in a healthy person, arterial oxygen is a little lower than alveolar oxygen. That small gap is normal.\n\nSome blood never passes through the air sacs. Veins from the airway walls and from the heart muscle itself empty straight into the left side of the heart. That unoxygenated blood mixes in and lowers the arterial PO2 slightly.\n\nUneven air and blood flow across the lung adds a little more. A big gap, though, means something is wrong in the lungs.",
+"pick": [
+"This is tempting because PaCO2 does lower PAO2 in the alveolar gas equation. But that is already counted in the alveolar value.",
+"Dead space is tempting as normal wasted ventilation. But it lowers neither the O2 content of blood nor PaO2.",
+"This is tempting because a shunt does lower PaO2. But the normal gap comes from venous drainage, not a septal defect.",
+"",
+"Incomplete equilibration is tempting because diffusion takes time. But in a healthy lung at rest, O2 fully equilibrates."
+]
+}
+},
+{
+"id": "ncr146",
+"t": "Lecture 18 · Gas Exchange",
+"s": "A 28-year-old climber ascends rapidly to 4,500 m. On day 2 he has dyspnea at rest, a cough with frothy sputum and crackles. Echocardiography shows normal left ventricular function and a pulmonary artery systolic pressure of 60 mmHg. Which mechanism best explains his condition?",
+"c": [
+"Uneven hypoxic vasoconstriction overloading capillaries",
+"Hypoventilation from the hypoxic ventilatory response",
+"Low plasma oncotic pressure from urinary protein loss",
+"Increased surfactant production at altitude",
+"Left ventricular failure raising pulmonary venous pressure"
+],
+"a": 0,
+"e": "This is high-altitude pulmonary edema (HAPE): dyspnea at rest, cough with frothy sputum and crackles within days of a rapid ascent, with normal left ventricular function and high pulmonary pressure.\n\nAt altitude the hypoxia is global, so hypoxic pulmonary vasoconstriction occurs throughout the lung and pulmonary artery pressure rises. In people prone to HAPE, the vasoconstriction is exaggerated and uneven. Some regions constrict strongly while others constrict little. The whole cardiac output is forced through the less-constricted vessels at high pressure.\n\nThose overperfused capillaries are exposed to high pressure. Their hydrostatic pressure exceeds the forces holding fluid in, and some capillary walls are damaged (stress failure), so fluid and protein leak into the interstitium and alveoli. This is noncardiogenic, high-permeability edema.\n\nTreatment is descent and supplemental O2, which relieve the vasoconstriction. Nifedipine, a calcium channel blocker, lowers pulmonary pressure by blocking the L-type Ca2+ channels that carry out HPV.\n\nTakeaway: HAPE comes from exaggerated, uneven hypoxic vasoconstriction that overperfuses some capillaries until they leak.",
+"w": [
+"",
+"The hypoxic ventilatory response causes hyperventilation, not hypoventilation.",
+"Nothing suggests protein loss, and low oncotic pressure would not cause severe pulmonary hypertension.",
+"Surfactant lowers surface tension and helps keep alveoli dry; more of it would not cause edema.",
+"His echocardiogram shows normal left ventricular function, so this is not cardiogenic edema."
+],
+"fig": [
+"figs/lib/hpv-local-global.svg",
+"figs/crs/ge-pathophys"
+],
+"xp": {
+"ask": "The stem describes a climber with dyspnea, frothy sputum and crackles, a normal left ventricle and high pulmonary pressure. It asks for the mechanism. It is testing high-altitude pulmonary edema and hypoxic vasoconstriction.",
+"core": "At high altitude, the low oxygen makes the small lung arteries tighten everywhere. In some people, this tightening is very strong and uneven: some areas clamp down hard while others stay open.\n\nAll the blood then gets squeezed through the open areas at high pressure. Those capillaries can't handle it and start to leak fluid into the air sacs. That's the frothy sputum and crackles.\n\nHis heart is fine, so this isn't heart failure. Going down to lower altitude, oxygen and nifedipine all lower the pressure in the lung arteries.",
+"pick": [
+"",
+"Hypoventilation is tempting as a breathing problem at altitude. But low O2 makes people breathe more, not less.",
+"Low oncotic pressure is tempting as a Starling cause of edema. But it does not fit a sudden altitude illness with high pulmonary pressure.",
+"Surfactant is tempting because it is linked to alveolar fluid balance. But it protects against edema.",
+"Left heart failure is tempting because it is the usual cause of pulmonary edema. But his left ventricle is normal."
 ]
 }
 }

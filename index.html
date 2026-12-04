@@ -1530,12 +1530,12 @@ button.dst:hover{background:var(--hover)}
 <script src="mocks.js?v=4"></script>
 <script src="crs-anatomy.js?v=4"></script>
 <script src="crs-biochem.js?v=15"></script>
-<script src="crs-physiology.js?v=26"></script>
-<script src="nbme.js?v=41"></script>
-<script src="medlib.js?v=13"></script>
+<script src="crs-physiology.js?v=27"></script>
+<script src="nbme.js?v=42"></script>
+<script src="medlib.js?v=14"></script>
 <script src="xp-crs.js?v=1"></script>
 <script src="viz-links.js?v=3"></script>
-<script src="followups/manifest.js?v=14"></script>
+<script src="followups/manifest.js?v=15"></script>
 <script src="followups.js?v=1"></script>
 <script src="schedule/md1-fall-2026.js?v=1"></script>
 <script src="schedule/md1-videos.js?v=2"></script>
@@ -1663,8 +1663,8 @@ const SECTIONS = [
   {course:"crs", name:"CRS Physiology", all:"All CRS Physiology", prefix:"cpr", topics:window.CRS_PH_TOPICS, hideTopics:true, qs:window.CRS_PH_QUESTIONS,
    // Grouped by lecture (Dr. Sampath V.; Lecture 14 onward Dr. Taala-Bayubay), then topic. Add each new lecture as one more [name, topics] row.
    extra:(()=>{ const T = window.CRS_PH_TOPICS||[];
-     return lecExtras([["Lecture 1 · Cardiac Action Potential", T.slice(0,11).concat(T.slice(113,114))], ["Lecture 2 · Pacemaker Potential: SA & AV Nodes", T.slice(11,18)], ["Lecture 3 · Effects of Cardiac Nerves", T.slice(18,25).concat(T.slice(114,115))], ["Lecture 4 · The Cardiac Cycle", T.slice(25,32).concat(T.slice(39,47)).concat(T.slice(115,116))], ["Lecture 5 · Cardiac Output & Pressure-Volume Loops", T.slice(32,39).concat(T.slice(116,117))], ["Lecture 6 · Hemodynamics: Flow, Pressure & Resistance", T.slice(47,53).concat(T.slice(117,118))], ["Lecture 7 · Cardiac & Vascular Function Curves", T.slice(53,59).concat(T.slice(118,119))], ["Lecture 8 · Regulation of Blood Pressure", T.slice(59,64).concat(T.slice(119,120))], ["Lecture 9 · ECG Essentials Part 1", T.slice(64,70).concat(T.slice(120,121))], ["Lecture 10 · ECG Part 2: Blocks & Arrhythmias", T.slice(70,75).concat(T.slice(121,122))], ["Lecture 11 · Microcirculation, Lymphatics & Edema", T.slice(76,81).concat(T.slice(122,123))], ["Lecture 12 · Special Circulation", T.slice(81,86).concat(T.slice(123,124))], ["Lecture 13 · Heart Sounds & Murmurs", T.slice(86,91).concat(T.slice(124,125))], ["CVS Final Practice Quiz", T.slice(75,76)], ["Lecture 14 · Hemostasis & Blood Coagulation", T.slice(91,98)], ["Lecture 15 · Blood Groups & Transfusion", T.slice(98,104)], ["Lecture 16 · Introduction to Respiratory Physiology", T.slice(104,108)], ["Lecture 17 · Lung Volumes and Capacities", T.slice(108,113)]],
-       [["Sampath's Q's", "Sampath", "sampath"], ["Maria's Q's", "Maria", "maria"], ["USMLE Style Q's", "USMLE", "usmle"]]); })()}
+     return lecExtras([["Lecture 1 · Cardiac Action Potential", T.slice(0,11).concat(T.slice(113,114))], ["Lecture 2 · Pacemaker Potential: SA & AV Nodes", T.slice(11,18)], ["Lecture 3 · Effects of Cardiac Nerves", T.slice(18,25).concat(T.slice(114,115))], ["Lecture 4 · The Cardiac Cycle", T.slice(25,32).concat(T.slice(39,47)).concat(T.slice(115,116))], ["Lecture 5 · Cardiac Output & Pressure-Volume Loops", T.slice(32,39).concat(T.slice(116,117))], ["Lecture 6 · Hemodynamics: Flow, Pressure & Resistance", T.slice(47,53).concat(T.slice(117,118))], ["Lecture 7 · Cardiac & Vascular Function Curves", T.slice(53,59).concat(T.slice(118,119))], ["Lecture 8 · Regulation of Blood Pressure", T.slice(59,64).concat(T.slice(119,120))], ["Lecture 9 · ECG Essentials Part 1", T.slice(64,70).concat(T.slice(120,121))], ["Lecture 10 · ECG Part 2: Blocks & Arrhythmias", T.slice(70,75).concat(T.slice(121,122))], ["Lecture 11 · Microcirculation, Lymphatics & Edema", T.slice(76,81).concat(T.slice(122,123))], ["Lecture 12 · Special Circulation", T.slice(81,86).concat(T.slice(123,124))], ["Lecture 13 · Heart Sounds & Murmurs", T.slice(86,91).concat(T.slice(124,125))], ["CVS Final Practice Quiz", T.slice(75,76)], ["Lecture 14 · Hemostasis & Blood Coagulation", T.slice(91,98)], ["Lecture 15 · Blood Groups & Transfusion", T.slice(98,104)], ["Lecture 16 · Introduction to Respiratory Physiology", T.slice(104,108).concat(T.slice(130,131))], ["Lecture 17 · Lung Volumes and Capacities", T.slice(108,113).concat(T.slice(131,132))], ["Lecture 18 · Gas Exchange", T.slice(125,130).concat(T.slice(132,133))]],
+       [["Sampath's Q's", "Sampath", "sampath"], ["Maria's Q's", "Maria", "maria"], ["Professor Q's", "Professor", "prof"], ["USMLE Style Q's", "USMLE", "usmle"]]); })()}
 ].concat((window.NBME_QUIZZES||[]).map(z=>({course:z.course, name:z.name, all:z.name, prefix:z.prefix, topics:[], qs:z.qs, nbme:true, subject:z.subject, note:z.note})))
  .filter(s=>s.qs && s.qs.length);
 
@@ -2051,6 +2051,7 @@ const ANKING = {
   "cpr|Lecture 15 · Blood Groups & Transfusion": "nid:1473995775866,1476496189878,1478995345984,1478995351309,1478995359420,1478995369644,1478995378594,1486522430052,1486522459317,1487117096735,1487121969591,1487121978005,1487207141168,1487207145930,1487207156353,1487207240713,1487208643200,1487214787212,1487214790550,1487214792960,1487214795467,1487214797652,1487214803713,1487214816560,1487214824037,1487214834517,1487214836565,1487214846354,1487214854676,1487214866583,1487214872964,1487214876521,1487214882095,1487727631557,1489966658123,1489966869972,1489966899449,1489966943274,1489966986129,1489967019558,1489967103370,1489967559537,1489971265225,1489972334508,1489972338045,1489972341669,1489972344892,1489972348185,1489972355594,1489972384117,1489972385073,1489972389668,1489972393455,1489973009376,1489973157677,1489973160970,1489973165522,1489973168578,1489976344162,1489976366312,1489976379576,1489976386839,1489976392823,1495281604488,1496034289695,1497200296622,1503536308580,1503842299844,1509211177761,1509211365441,1516060754864,1516060882936,1516060998624,1516061091978,1516061108309,1516061198725,1516061255284,1516061313616,1516061368613,1516061489817,1516061554788,1516061829690,1516061877893,1516061921946,1516062099732,1516062222140,1516062395011,1516062859864,1516062967335,1516063061822,1516063346538,1516063419308,1516063580163,1520354097521,1539463895410,1547242132992,1547242133098,1556651505578,1556759413964,1577154613420,1577239257384,1577420085200,1582332267292,1582481294716,1663783133047",
   "cpr|Lecture 16 · Introduction to Respiratory Physiology": "nid:1463944717248,1473289435042,1473289447013,1473289454649,1473289484281,1473289531683,1473289537376,1473289556073,1473289582577,1473289590519,1473289602247,1473289611174,1473289619233,1473293337113,1473293343603,1473293369230,1473293375437,1473300352378,1473300359071,1473300789890,1473303017758,1473303030795,1473303039851,1473303051545,1473303058193,1473303061719,1473303064461,1473303068390,1473303072071,1473303075690,1473357081053,1473359656628,1473359676593,1473359694352,1473359711985,1473359718241,1473359727133,1473359737393,1473359792359,1473359800095,1473359810332,1473359817001,1473359825264,1473359831675,1473359840004,1473359907305,1473359913501,1473359922418,1473359929731,1473359937703,1473359944505,1473359947453,1473359951494,1473360178198,1473360187634,1473360223014,1473360254783,1473368278716,1473368915706,1473368925436,1473368940054,1473368992990,1473369165633,1473369177431,1473369189318,1473369196549,1473369204016,1473369240326,1473375766028,1473627804555,1473627813737,1473627940622,1473627946233,1473627951855,1473627994933,1473636186485,1473707426029,1473707428913,1473707435818,1473707444911,1473707491540,1473707500365,1473707511363,1473707526525,1473707603639,1473707606392,1473733352058,1474511953060,1474511955568,1474574725887,1474580657593,1474580751548,1474580780060,1474580819655,1474580993401,1474580999867,1474651458513,1476919680971,1486857214573,1517269370221,1520723775776,1539182192967,1571013781519",
   "cpr|Lecture 17 · Lung Volumes and Capacities": "nid:1473289611174,1473289822632,1473293220506,1473293242577,1473293251581,1473293260136,1473293268513,1473293272040,1473293278261,1473293285727,1473293294683,1473293303131,1473293310827,1473293316303,1473293322063,1473293330615,1473293337113,1473293343603,1473293369230,1473293375437,1473293379509,1473293387558,1473293394920,1473300352378,1473300359071,1473300367115,1473300408446,1473300428992,1473300709116,1473300713413,1473300789890,1473303017758,1473303030795,1473359711985,1473359718241,1473359727133,1473359792359,1473359810332,1473359825264,1473359831675,1473359840004,1473359913501,1473359922418,1473359929731,1473359947453,1473359951494,1473360117031,1473360134995,1473360178198,1473360187634,1473360223014,1473627804555,1473627813737,1473627818097,1473627940622,1473627946233,1473627951855,1473627988643,1473627994933,1473636186485,1473638382739,1473638386511,1473638408068,1473707426029,1474503628397,1474503640158,1474574725887,1474580751548,1495885649400,1537631653103,1550662682692,1568239131715,1571013781519",
+  "cpr|Lecture 18 · Gas Exchange": "nid:1470850235693,1470850238495,1471541670022,1471548066974,1471914931976,1473289786175,1473289801695,1473293347301,1473293387558,1473300442300,1473300454880,1473300651450,1473300687105,1473300694950,1473360172920,1473368934391,1473368940054,1473368992990,1473369003612,1473369013245,1473369023362,1473369029753,1473369083915,1473369124027,1473369137331,1473369142474,1473369146920,1473369165633,1473369177431,1473369189318,1473369196549,1473369204016,1473369219302,1473369227483,1473369240326,1473369278925,1473369288604,1473369295710,1473369299476,1473369303496,1473369308294,1473369312966,1473369317123,1473369331388,1473385124486,1473385132024,1473451548444,1473456816180,1473456823056,1473456833834,1473456846940,1473456875333,1473456888262,1473456895792,1473456902368,1473456910717,1473456920567,1473456927662,1473456935083,1473456958647,1473456964441,1473456980055,1473456999177,1473457013179,1473457019242,1473457024978,1473457030849,1473457042626,1473457056485,1473457064016,1473457082593,1473457089774,1473457103123,1473457111077,1473457119672,1473457123360,1473457135988,1473466702995,1473466705886,1473466708783,1473466729435,1473466732375,1473466739900,1473466750305,1473466753404,1473466761107,1473466790168,1473466796836,1473466799950,1473466803191,1473466810863,1473466822938,1473466827229,1473466830217,1473466832973,1473548962473,1473628217375,1473707219852,1473707263928,1473707340741,1473707412227,1474426259158,1474426261606,1474503570416,1474503577858,1524146926242,1524149644141,1534612881526,1536696017301,1536697248608,1557329115228,1581876990197",
   "ca|Lecture 1 · Introduction to Thorax & Intercostal Spaces": "nid:1474511972236,1496608604412,1496608680946,1496608819674,1496608419803,1522427952831,1522428732333,1474511953060,1474511955568,1522986512395,1524251536027,1484016863153,1473303030795,1473303017758,1521261423613,1521261423614,1484016858132,1484016867460,1506291111598,1495489589270,1506291152635,1506291250234"
 };
 // UWorld Step 1 question IDs that AnKing tags on this lecture's cards. Key matches ANKING.
@@ -2082,6 +2083,7 @@ const UWORLD = {
   "cpr|Lecture 15 · Blood Groups & Transfusion": "545,546,568,569,744,747,1130,1155,1613,1654,1683,6678,6685,8261,14871,14967,16141,17780,18703,18704,18707,19294,20628,20771,21083",
   "cpr|Lecture 16 · Introduction to Respiratory Physiology": "170,399,478,479,480,482,487,491,521,550,647,661,800,1494,1519,1543,1548,1563,1650,6480,6491,6508,6628,6711,7601,7661,15155,15156,15212,18805,18809,19274,19334,19379,19614,19617,19916,19926",
   "cpr|Lecture 17 · Lung Volumes and Capacities": "399,479,487,488,491,521,522,661,666,800,1519,1521,1543,1563,1650,6628,6709,6711,7601,7648,7661,15126,15155,15212,15233,18805,19274,19334,19379,19614,19617,19916,19926",
+  "cpr|Lecture 18 · Gas Exchange": "196,476,485,528,1522,1526,1528,1541,1542,1579,1582,1584,1587,1653,1980,1981,1985,6578,6691,6791,6792,7660,11774,12024,12184,15106,15554,19062,19075,19570,19571,19625,19820,19919,20910,21124,105670",
   "ca|Lecture 1 · Introduction to Thorax & Intercostal Spaces": "647,648,1552,1829,11778,15158,19274"
 };
 // Mehlman HY Cardio page pointers, matched on the question stem and correct answer
@@ -2103,7 +2105,7 @@ const MEHL = [
   ["cardio", /ivabradine/i, 63, "Ivabradine"],
   ["cardio", /atrial fibrillation|atrial flutter|sawtooth/i, 17, "Atrial fibrillation & flutter"],
   ["cardio", /unstable angina|NSTEMI|subendocardial infarct/i, 29, "Stable, unstable & Prinzmetal angina: ST changes"],
-  ["cardio", /STEMI|troponin|cardiac enzymes/i, 30, "MI: ECG first, then troponin & CK-MB"],
+  ["cardio", /\bN?STEMI\b|troponin|cardiac enzymes/i, 30, "MI: ECG first, then troponin & CK-MB"],
   ["cardio", /\bS3\b|\bS4\b/, 11, "S3 vs S4"],
   ["cardio", /split(ting)?\b.*S2|\bA2\b|\bP2\b/i, 49, "Splitting of S2 (pp. 49–50)"],
   ["cardio", /Valsalva|squat|handgrip/i, 50, "Maneuvers that change preload"],
@@ -2161,7 +2163,11 @@ const MEHL = [
   ["cardio", /patent ductus|ductus arteriosus|indomethacin|machine-like/i, 10, "PDA: continuous machinery murmur & indomethacin"],
   ["cardio", /left[- ]sided heart failure|right[- ]sided heart failure|left ventricular failure|orthopnea|pulmonary edema|cor pulmonale/i, 3, "Left vs right heart failure & cor pulmonale"],
   ["cardio", /edema|nephrotic|lymphat|filaria|oncotic/i, 4, "Causes of edema: cardiac, hepatic, renal, lymphatic"],
-  ["pulm", /hypoxic (pulmonary )?vasoconstriction|hypoxia causes vasoconstriction|alveolar (oxygen|PO₂)|not ventilated|cor pulmonale|pulmonary hypertension/i, 17, "COPD: hypoxic vasoconstriction & cor pulmonale"]
+  ["pulm", /hypoxic (pulmonary )?vasoconstriction|hypoxia causes vasoconstriction|alveolar (oxygen|PO₂)|not ventilated|cor pulmonale|pulmonary hypertension/i, 17, "COPD: hypoxic vasoconstriction & cor pulmonale"],
+  ["pulm", /A–a gradient|A-a gradient|alveolar gas equation|alveolar PO2|hypoventilation/i, 8, "A–a gradient: lung problem vs hypoventilation"],
+  ["pulm", /DLCO|diffusing capacity/i, 5, "DLCO: low in lung disease, high in asthma"],
+  ["pulm", /true shunt|shunt fraction|intrapulmonary shunt|physiologic shunt|100% O2|V\/Q/i, 7, "Shunt vs dead space and V/Q (pp. 7–8)"],
+  ["pulm", /pulmonary embol|segmental pulmonary artery/i, 21, "Pulmonary embolism"]
 ];
 function mehlFor(q){
   const t = q.s + " " + (q.c && q.c[q.a] || ""), out = [], seen = {};
@@ -2371,7 +2377,7 @@ function ankingOpen(k){
   document.body.appendChild(d); d.querySelector("[data-ankcopy]").focus();
 }
 // CRS lectures are grouped into Cardiovascular and Respiratory. Every CRS lecture not listed here is cardiovascular.
-const RESP_LECS = new Set(["cpr|Lecture 14 · Hemostasis & Blood Coagulation", "cpr|Lecture 15 · Blood Groups & Transfusion", "cpr|Lecture 16 · Introduction to Respiratory Physiology", "cpr|Lecture 17 · Lung Volumes and Capacities", "cbr|Lecture 8 · Hemoglobin & Myoglobin", "cbr|Lecture 9 · Citric Acid Cycle", "cbr|Lecture 10 · Electron Transport Chain", "ca|Lecture 7 · Pleura, Trachea & Lungs", "ca|Lecture 8 · Diaphragm",
+const RESP_LECS = new Set(["cpr|Lecture 14 · Hemostasis & Blood Coagulation", "cpr|Lecture 15 · Blood Groups & Transfusion", "cpr|Lecture 16 · Introduction to Respiratory Physiology", "cpr|Lecture 17 · Lung Volumes and Capacities", "cpr|Lecture 18 · Gas Exchange", "cbr|Lecture 8 · Hemoglobin & Myoglobin", "cbr|Lecture 9 · Citric Acid Cycle", "cbr|Lecture 10 · Electron Transport Chain", "ca|Lecture 7 · Pleura, Trachea & Lungs", "ca|Lecture 8 · Diaphragm",
   "ce|Lecture 7 · Formation of the Diaphragm"]);
 const BOTH_LECS = new Set(["ce|Lecture 6 · Veins, Nasal Cavity & Respiratory System", "ce|Lecture 8 · Congenital Anomalies (all lectures)"]);
 const SYS_NAME = {cvs:"Cardiovascular system", resp:"Respiratory system", both:"Cardiovascular + Respiratory"};
@@ -2433,7 +2439,7 @@ const GUIDES = {
         ["msk-biochem","MSK Biochemistry","Glycolysis, glycogen & storage diseases, GAGs, collagen & elastin",4],
         ["msk-anatomy","MSK Anatomy","Upper & lower limb: plexus, nerve injuries, compartments, joints, vessels",6],
         ["msk-embryology","MSK Embryology","Bone formation, growth plate, vertebrae, skull & sutures, limbs, skin",3]],
-  crs: [["crs-biochem","CRS Biochemistry NBME guide","High-yield, commonly tested NBME content · Lecture 1–10 · grows with each lecture",0],["crs-physiology","CRS Cardiovascular Physiology NBME guide","High-yield, commonly tested NBME content · Lectures 1–13: cardiac AP, cycle, hemodynamics, BP control, ECG, microcirculation, heart sounds",0],["crs-physiology-resp","CRS Respiratory & Blood Physiology NBME guide","High-yield, commonly tested NBME content · Lectures 14–17: hemostasis, blood groups, respiratory physiology · grows with each lecture",0],["crs-histology","CRS Histology NBME guide","Every slide from Lectures 1–5 and 8: smooth & cardiac muscle, arteries, capillaries & veins, blood, granulopoiesis & megakaryocytopoiesis, alveoli & pneumocytes",0],["crs-anatomy","CRS Anatomy NBME guide","Thorax, Lectures 1–11: chest wall, mediastinum, heart, pericardium, lungs, airways, diaphragm, esophagus, radiology, clinicals",0],["crs-embryology","CRS Embryology HY guide","Cardiovascular and respiratory embryology: heart tube, septation, defects, fetal circulation, arches, veins, lungs, diaphragm",0]]
+  crs: [["crs-biochem","CRS Biochemistry NBME guide","High-yield, commonly tested NBME content · Lecture 1–10 · grows with each lecture",0],["crs-physiology","CRS Cardiovascular Physiology NBME guide","High-yield, commonly tested NBME content · Lectures 1–13: cardiac AP, cycle, hemodynamics, BP control, ECG, microcirculation, heart sounds",0],["crs-physiology-resp","CRS Respiratory Physiology NBME guide","High-yield, commonly tested NBME content · Lectures 14–18: hemostasis, blood groups, respiratory mechanics, lung volumes, gas exchange · grows with each lecture",0],["crs-histology","CRS Histology NBME guide","Every slide from Lectures 1–5 and 8: smooth & cardiac muscle, arteries, capillaries & veins, blood, granulopoiesis & megakaryocytopoiesis, alveoli & pneumocytes",0],["crs-anatomy","CRS Anatomy NBME guide","Thorax, Lectures 1–11: chest wall, mediastinum, heart, pericardium, lungs, airways, diaphragm, esophagus, radiology, clinicals",0],["crs-embryology","CRS Embryology HY guide","Cardiovascular and respiratory embryology: heart tube, septation, defects, fetal circulation, arches, veins, lungs, diaphragm",0]]
 };
 function guideCards(list){
   return `<div class="gdgrid">` + list.map(([f,nm,desc,pg])=>`<div class="gdcard"><div class="gdi">${NVI.guide}</div><div class="gdt"><b>${esc(nm)}</b><small>${esc(desc)}</small><span class="gdm">${pg?"PDF":"Read on site or download as PDF · updated each lecture"}</span></div>
@@ -2448,7 +2454,7 @@ function renderGuideView(){
     <div class="gvhead"><h2>${esc(nm)}</h2><p class="sub">${esc(desc)}</p><div class="gvleg"><span><span class="hy">Red</span> = extra high yield (classic NBME)</span><span>Black/white = core content</span><span class="mn">Italic = mnemonic</span><span class="ghlnote">Select any text to highlight it</span></div></div>`;
   if (!window.GUIDE_HTML) {
     showPage(`<div class="page gview">${top}<div class="emptybox"><p>Loading study guide…</p></div></div>`);
-    if (!guideLoading) { guideLoading = true; const sc = document.createElement("script"); sc.src = "guides.js?v=30";
+    if (!guideLoading) { guideLoading = true; const sc = document.createElement("script"); sc.src = "guides.js?v=31";
       sc.onload = ()=>{ guideLoading = false; if (view==="guide") renderGuideView(); };
       sc.onerror = ()=>{ guideLoading = false; toast("Couldn't load the study guide — check your connection"); };
       document.head.appendChild(sc); }
@@ -2470,7 +2476,7 @@ async function guidePdf(f, btn, withHl){
   const nm = info.g[1].replace(/ NBME guide$/,""), desc = info.g[2], old = btn.innerHTML;
   btn.dataset.busy = "1"; btn.innerHTML = "Preparing PDF…";
   try {
-    if (!window.GUIDE_HTML) await gpdfScript("guides.js?v=30");
+    if (!window.GUIDE_HTML) await gpdfScript("guides.js?v=31");
     for (const s of GPDF_LIBS) await gpdfScript(s);
     const yr = new Date().getFullYear(), RED = "#c00000", NAVY = "#0b2447";
     let ghtml = window.GUIDE_HTML[f] || "";
@@ -3809,6 +3815,14 @@ function vizFor(q){
   if (q.pfx==="ce" && (q.t==="Fetal Circulation & Birth" || q.t==="Arterial Arches & Arteries")) { const R = q.t==="Arterial Arches & Arteries" ? EMB_ARCH_RULES : EMB_FETAL_RULES, qt = [q.s, q.q].filter(Boolean).join(" ");
     const hit = R.find(r=>r[0].test(qt)) || R.find(r=>r[0].test(text)) || R[R.length-1]; const tab = q.t==="Arterial Arches & Arteries" ? "Aortic arches" : "Fetal circulation";
     const t = VIZ_TOOLS.heartemb; return {tool:"heartemb", hash:"stage="+hit[1], label:tab+" · "+hit[2], icon:t.icon, name:t.name, page:t.page}; }
+  if ((q.pfx==="cpr" && (window.CRS_PH_TOPICS||[]).slice(125,133).includes(q.t)) || q.t==="Lecture 18 · Gas Exchange") {   // gas exchange: Starling tool for pulmonary edema, spirometry tool for DLCO and lung disease, else no tool
+    const tx = [q.s, q.c && q.c[q.a]].filter(Boolean).join(" ");
+    if (/(has|with|develops) (acute |interstitial )?pulmonary edema|interstitial edema|left heart failure|decompensated heart failure/i.test(tx)) { const t = VIZ_TOOLS.starling; return {tool:"starling", hash:"s=hf", label:"Edema from high capillary blood pressure", icon:t.icon, name:t.name, page:t.page}; }
+    const G = [[/emphysema|septal destruct|alpha.?1/i, "emph", "Emphysema: obstruction with a low DLCO"], [/fibrosis|asbestosis|sarcoid|interstitial lung/i, "ipf", "Restrictive pattern with low DLCO"],
+      [/asthma|albuterol/i, "asthma", "Asthma: reversible obstruction, normal DLCO"], [/chronic bronchitis|mucus plug/i, "bronch", "Chronic bronchitis on spirometry"],
+      [/FEV1|FVC|spirometr|barrel|residual volume|total lung capacity|functional residual|DLCO|diffusing capacity/i, "normal", "Spirometry, lung volumes and DLCO"]];
+    const hit = G.find(r=>r[0].test(tx)), t = VIZ_TOOLS.spiro;
+    return hit ? {tool:"spiro", hash:"p="+hit[1], label:hit[2], icon:t.icon, name:t.name, page:t.page} : null; }
   if (/^(cpr|ncp)/.test(q.pfx||q.id||"")) {   // capillary Starling-force questions open the 3D Starling forces tool, at the matching edema cause
     const qt = [q.s, q.c && q.c[q.a]].filter(Boolean).join(" ");
     if ((STARLING_TOPICS.includes(q.t) && /filtrat|reabsor|oncotic|hydrostatic|edema|albumin|lymph|starling|swell|effusion|ascites/i.test(qt)) || (/CVS Final/.test(q.t||"") && /starling law of the capillary|oncotic|capillary hydrostatic|kwashiorkor/i.test(qt))) {
@@ -3995,7 +4009,7 @@ function splitShow(src){
   if (k==="u") { const [url, t] = v.split("|"); frame(url, t||"Study tool"); return; }
   if (k==="g") {
     if (!window.GUIDE_HTML) { b.innerHTML = `<div class="spempty">Loading study guide…</div>`;
-      const sc = document.createElement("script"); sc.src = "guides.js?v=30"; sc.onload = ()=>{ if (splitSrc==="g:"+v) splitShow(splitSrc); }; document.head.appendChild(sc); return; }
+      const sc = document.createElement("script"); sc.src = "guides.js?v=31"; sc.onload = ()=>{ if (splitSrc==="g:"+v) splitShow(splitSrc); }; document.head.appendChild(sc); return; }
     b.innerHTML = `<article class="gvbody" data-gk="${esc(v)}">${window.GUIDE_HTML[v] || "<p>Study guide not found.</p>"}</article>`; fixImgs && fixImgs(b); ghlApply(b.querySelector(".gvbody")); b.scrollTop = 0; }
 }
 document.addEventListener("click", e=>{ const b = e.target.closest && e.target.closest("[data-split]"); if (!b) return; e.preventDefault(); $("side").classList.remove("open"); splitToggle(); });
@@ -6620,8 +6634,8 @@ window.JJ_STATS = function(st){
 // Welcome screen: shown every time the page loads.
 // ---- Updates: version.json says which version is live. When it's newer than this page, a card offers a refresh
 // (skips the logo intro). After a refresh to a new version, "What's new" lists every change since the last one seen.
-const JJ_VERSION = "2026-12-03a";
-const JJ_BUILD = "20261204192755";      // changes on every push, quiet ones included
+const JJ_VERSION = "2026-12-04a";
+const JJ_BUILD = "20261204194413";      // changes on every push, quiet ones included
 const UPD_ICON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>';
 let updLater = "";
 async function updFetch(){ const r = await fetch("version.json?t=" + Date.now(), {cache:"no-store"}); if (!r.ok) throw new Error(r.status); return r.json(); }

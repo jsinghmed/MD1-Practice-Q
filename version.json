@@ -1,6 +1,22 @@
 {
- "v": "2026-12-03a",
+ "v": "2026-12-04a",
  "notes": [
+  {
+   "v": "2026-12-04a",
+   "date": "Dec 4, 2026",
+   "groups": [
+    {
+     "h": "New questions",
+     "items": [
+      {
+       "tag": "new",
+       "title": "CRS Physiology · Lecture 18 · Gas Exchange",
+       "text": "New slide questions added."
+      }
+     ]
+    }
+   ]
+  },
   {
    "v": "2026-12-03a",
    "date": "Dec 3, 2026",
