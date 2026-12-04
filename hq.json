@@ -7,15 +7,25 @@
    "name": "JJ QBank",
    "job": "Lecture questions and the main site",
    "color": "#2563eb",
-   "status": "",
-   "todo": [],
-   "waiting": [],
-   "done": [],
+   "status": "Medical Library pilot is live for admins: Subject, topic, then one article. Carbohydrate and energy metabolism is written.",
+   "todo": [
+    "Add USMLE bank figures to the carbohydrate article (needs the USMLE chat)",
+    "Write the other Medical Library topics in batches",
+    "Second Opinion review of the remaining CRS questions, when asked"
+   ],
+   "waiting": [
+    "Review the carbohydrate pilot article",
+    "Approve removing the earlier short TCA and electron transport notes"
+   ],
+   "done": [
+    "2026-12-04: Medical Library new layout and carbohydrate pilot article"
+   ],
    "decisions": [
     "Never reset saved progress: new questions go at the end of a section.",
     "Lecture updates: What's new says only that the new slide questions were added.",
     "Explanations are in depth and explain why every wrong choice is wrong.",
-    "Professor-provided review questions are tagged Professor Q, without a name."
+    "Professor-provided review questions are tagged Professor Q, without a name.",
+    "Medical Library: subject, then topic, then one long article with figures, clinical applications, summary and high-yield takeaways."
    ]
   },
   {
