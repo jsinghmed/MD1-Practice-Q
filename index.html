@@ -1118,15 +1118,24 @@ html.jjlock .cpick{visibility:hidden}
 .mlbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:4px 0 14px}
 .mltabs{display:flex;gap:6px;flex-wrap:wrap}.mltab{border:1px solid var(--line2);background:var(--card);color:var(--text);border-radius:999px;padding:6px 13px;font:inherit;font-size:13px;cursor:pointer}.mltab b{color:var(--muted);font-weight:600;margin-left:3px}.mltab.on{background:#1f4e79;border-color:#1f4e79;color:#fff}.mltab.on b{color:#cfe0f0}
 .mlq{flex:1;min-width:220px;border:1px solid var(--line2);background:var(--card);color:var(--text);border-radius:8px;padding:8px 12px;font:inherit}
-.mlgrid{display:grid;grid-template-columns:280px 1fr;gap:16px;align-items:start}
-.mllist{border:1px solid var(--line);border-radius:10px;background:var(--card);max-height:72vh;overflow:auto}
-.mlgrp{border-bottom:1px solid var(--line)}.mlgrp>summary{cursor:pointer;list-style:none;padding:10px 12px;font-weight:700;font-size:13px;color:#1f4e79;background:var(--hover);display:flex;justify-content:space-between}.mlgrp>summary::-webkit-details-marker{display:none}.mlgrp>summary span{color:var(--muted);font-weight:600}.mlgrp .mlitem{padding-left:20px}
+.mlgrid{display:grid;grid-template-columns:270px minmax(0,1fr);gap:16px;align-items:start}
+.mllist{border:1px solid var(--line);border-radius:10px;background:var(--card);max-height:calc(100vh - 92px);overflow:auto;position:sticky;top:76px}
 .mlitem{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;color:var(--text);padding:10px 12px;font:inherit;cursor:pointer}.mlitem small{display:block;color:var(--muted);font-size:12px;margin-top:2px}.mlitem.on{background:var(--hover);box-shadow:inset 3px 0 0 #1f4e79}
-.mldoc{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:18px 22px}.mldoc h3{margin:2px 0 10px;font-size:22px}.mldoc p{line-height:1.65;margin:0 0 12px}
+.mlsubs{border-bottom:1px solid var(--line);padding:4px 0}.mlsubs button{display:block;width:100%;text-align:left;border:0;background:none;color:var(--text);font:inherit;font-size:13px;padding:5px 12px 5px 24px;cursor:pointer}.mlsubs button:hover,.mlitem:hover{background:var(--hover)}
+.mlletter{padding:5px 12px;font-weight:800;font-size:12px;color:#1f4e79;background:var(--hover);border-bottom:1px solid var(--line)}
+.mldoc{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:20px 26px;min-width:0}.mldoc h3{margin:2px 0 10px;font-size:26px}.mldoc p{line-height:1.65;margin:0 0 12px;max-width:80ch}.mldoc li{line-height:1.6;margin:0 0 4px;max-width:78ch}.mldoc ul{margin:0 0 12px;padding-left:20px}
 .mlkick{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#1f4e79;font-weight:700}
-.mlfigs{display:grid;gap:14px;margin:14px 0}.mlfigs figure{margin:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}.mlfigs img{display:block;width:100%;height:auto;cursor:zoom-in}.mlfigs figcaption{font-size:13px;color:#445;padding:8px 12px;border-top:1px solid #e3e8ee;background:#f7f9fb}
-.mlqs{margin-top:10px}.mlqs h4{margin:0 0 8px}.mlqs .dpill{margin:0 6px 6px 0}
-@media (max-width:900px){.mlgrid{grid-template-columns:1fr}.mllist{max-height:40vh}}
+.mllead{font-size:16px}.mlnote{font-size:13px}
+.mltoc{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:16px 0;scroll-margin-top:76px}.mltoc h4{margin:0 0 8px;font-size:14px}.mltoc div{columns:2 250px;column-gap:18px}.mltoc button{display:flex;gap:8px;width:100%;break-inside:avoid;text-align:left;border:0;background:none;color:#1f4e79;font:inherit;font-size:14px;padding:4px 0;cursor:pointer}.mltoc button:hover{text-decoration:underline}.mltoc em,.mlh em{font-style:normal;color:var(--muted);min-width:20px}
+.mlsec{border-top:1px solid var(--line);padding-top:18px;margin-top:22px;scroll-margin-top:76px}.mlh{display:flex;gap:10px;margin:0 0 12px;font-size:20px;color:#1f4e79}.mldoc h5{margin:16px 0 8px;font-size:15px}
+.mltw{overflow-x:auto;margin:0 0 14px}.mltw table{border-collapse:collapse;width:100%;font-size:13.5px;line-height:1.45}.mltw th,.mltw td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}.mltw th{background:var(--hover);font-weight:700}.mltw table.dense{font-size:12.5px}.mltw table.dense th,.mltw table.dense td{padding:6px 6px}
+.mlfigs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:14px;margin:14px 0;align-items:start}.mlfigs figure{margin:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}.mlfigs figure.wide{grid-column:1/-1;max-width:900px}.mlfigs img{display:block;width:100%;height:auto;max-height:560px;object-fit:contain;cursor:zoom-in}.mlfigs figure.wide img{max-height:none}.mlfigs figcaption{font-size:13px;color:#445;padding:8px 12px;border-top:1px solid #e3e8ee;background:#f7f9fb}
+.mlclin{border:1px solid var(--line);border-left:4px solid #b03a2e;border-radius:8px;padding:10px 14px;margin:0 0 12px}.mlclin span{display:block;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:#b03a2e;font-weight:700}.mlclin b{display:block;margin:2px 0 4px}.mlclin p{margin:0}
+.mlqs{margin:6px 0}.mlqs summary,.mlold>summary{cursor:pointer;font-weight:600;font-size:14px;color:#1f4e79}.mlqs summary b,.mlold>summary b{color:var(--muted)}.mlqs>div{margin-top:8px}.mlqs .dpill{margin:0 6px 6px 0}
+.mltop{border:0;background:none;color:var(--muted);font:inherit;font-size:12px;padding:4px 0;cursor:pointer;display:block;margin-left:auto}
+.mlhy ol{padding-left:22px;margin:0}.mlhy li{margin:0 0 7px}
+.mlold{border-top:1px solid var(--line);margin-top:22px;padding-top:14px}
+@media (max-width:900px){.mltw table.cols4{min-width:520px}.mltw table.dense{min-width:640px}.mlgrid{grid-template-columns:minmax(0,1fr)}.mllist{max-height:40vh;position:static}.mldoc{padding:14px}.mldoc h3{font-size:22px}}
 .xpwrap{margin:4px 0 14px}
 .xpbtn{display:inline-flex;align-items:center;gap:7px;border:1.5px solid #1f4e79;background:transparent;color:#1f4e79;border-radius:8px;padding:7px 13px;font:inherit;font-weight:600;font-size:14px;cursor:pointer}
 .xpbtn:hover,.xpbtn.on{background:#1f4e79;color:#fff}
@@ -1136,7 +1145,7 @@ html.jjlock .cpick{visibility:hidden}
 .xps p{margin:0 0 8px;line-height:1.6}
 .xpme{background:rgba(192,57,43,.05);margin:0 -16px;padding:10px 16px}.xpme h5{color:#b03a2e}
 .xptrap{display:flex;gap:8px}.xptrap>b{flex:none;color:#1f4e79}
-:root:not([data-theme="light"]) .mlgrp>summary,:root:not([data-theme="light"]) .mlkick{color:#9cc4ea}:root:not([data-theme="light"]) .xpbtn{border-color:#7fb0dd;color:#9cc4ea}:root:not([data-theme="light"]) .xpbtn:hover,:root:not([data-theme="light"]) .xpbtn.on{background:#2b5d8c;color:#fff}:root:not([data-theme="light"]) .xps h5,:root:not([data-theme="light"]) .xptrap>b{color:#9cc4ea}
+:root:not([data-theme="light"]) .mlletter,:root:not([data-theme="light"]) .mlkick,:root:not([data-theme="light"]) .mlh,:root:not([data-theme="light"]) .mltoc button,:root:not([data-theme="light"]) .mlqs summary,:root:not([data-theme="light"]) .mlold>summary{color:#9cc4ea}:root:not([data-theme="light"]) .mlclin span{color:#f1948a}:root:not([data-theme="light"]) .mlkick{color:#9cc4ea}:root:not([data-theme="light"]) .xpbtn{border-color:#7fb0dd;color:#9cc4ea}:root:not([data-theme="light"]) .xpbtn:hover,:root:not([data-theme="light"]) .xpbtn.on{background:#2b5d8c;color:#fff}:root:not([data-theme="light"]) .xps h5,:root:not([data-theme="light"]) .xptrap>b{color:#9cc4ea}
 .uchx{margin:16px 0 4px}
 .uchx p{margin:0 0 12px;line-height:1.6}
 .uchoices .ch{position:relative}
@@ -1534,6 +1543,7 @@ button.dst:hover{background:var(--hover)}
 <script src="crs-physiology.js?v=28"></script>
 <script src="nbme.js?v=43"></script>
 <script src="medlib.js?v=14"></script>
+<script src="medlib-topics.js?v=1"></script>
 <script src="xp-crs.js?v=1"></script>
 <script src="viz-links.js?v=3"></script>
 <script src="followups/manifest.js?v=15"></script>
@@ -2596,7 +2606,7 @@ function usmleImgWait(bank){ return USMLE_IMGS[bank] ? Promise.resolve(USMLE_IMG
 async function uslLoad(){
   if (USL_STATE || !USMLE_DKEY) return; USL_STATE = 1;
   try { const r = await fetch("usl.bin", {cache:"no-cache"}); if (!r.ok) throw new Error("usl.bin "+r.status);
-    USL = (await usmleDecode(await r.arrayBuffer(), USMLE_DKEY)).entries || []; USL_STATE = 2; if (view==="medlib") renderMedLib();
+    USL = (await usmleDecode(await r.arrayBuffer(), USMLE_DKEY)).entries || []; USL_STATE = 2; if (view==="medlib") { const y = $("main").scrollTop; renderMedLib(); $("main").scrollTo({top:y}); }
   } catch(e) { USL_STATE = 0; console.warn("Medical Library (USMLE):", e && e.message || e); }
 }
 function uslMark(src){ return new Promise(res=>{ const im = new Image(); im.onload = ()=>{
@@ -2627,36 +2637,93 @@ function usmChip(ak){ const c = USC_CH[ak]; if (!c || !usmleOK) return ""; const
   return `<button class="lchip uw usm ${on?"on":""} ${all?"usmdone":""}" data-key="${esc(c.key)}" title="${all ? `All ${n} USMLE Bank questions done` : d ? `${d} of ${n} USMLE Bank questions done` : "USMLE Bank questions on this lecture's topics (admins only)"}"><b>${all ? `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>${n}` : d ? `${d}/${n}` : n}</b><span>USMLE</span></button>`; }
 function mlAdmin(){ try { return isAdminUser(firebase.auth().currentUser); } catch(e) { return false; } }
 const ML = {subj:"", id:"", q:""};
+// Layout: Subject -> Topic -> one long article. medlib-topics.js holds the full articles; a topic without one groups the shorter write-ups of its sections.
+function mlTopics(){
+  const L = (window.MEDLIB || []).concat(USL), taken = new Set(), out = [];
+  const asPart = t=>({id:t.id, title:t.topic, tags:t.tags||[], body:t.body||"", figs:t.figs||[], clin:[], qs:t.qs||[]});
+  (window.MEDTOPICS || []).forEach(d=>{
+    const mine = L.filter(t=>!taken.has(t.id) && t.subj===d.subj && (d.secs||[]).includes(t.sec)); mine.forEach(t=>taken.add(t.id));
+    const old = mine.filter(t=>(d.replaced||[]).includes(t.id)), rest = mine.filter(t=>!old.includes(t));
+    const parts = (d.parts||[]).concat(rest.map(asPart));
+    if (parts.length) out.push({id:d.id, subj:d.subj, topic:d.topic, full:!!d.parts, overview:d.overview||"", overviewFig:d.overviewFig, parts, summary:d.summary, hy:d.hy||[], old:old.map(asPart)});
+  });
+  L.filter(t=>!taken.has(t.id)).forEach(t=>{ const name = t.sec || "General", id = "sec-" + (t.subj+"-"+name).toLowerCase().replace(/[^a-z0-9]+/g,"-");
+    let x = out.find(o=>o.id===id); if (!x) out.push(x = {id, subj:t.subj, topic:name, full:false, overview:"", parts:[], hy:[], old:[]}); x.parts.push(asPart(t)); });
+  return out.sort((a,b)=>(b.full-a.full) || a.topic.localeCompare(b.topic));
+}
+function mlInline(x){ return esc(x).replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>"); }
+// tiny markup for article text: "### " heading, "- " list, "|" table (first row is the header), blank line between paragraphs
+function mlText(src){
+  let h = "", para = [], list = [], rows = [];
+  const flush = ()=>{
+    if (para.length) h += `<p>${mlInline(para.join(" "))}</p>`;
+    if (list.length) h += `<ul>${list.map(x=>`<li>${mlInline(x)}</li>`).join("")}</ul>`;
+    if (rows.length) h += mlTable(rows[0], rows.slice(1));
+    para = []; list = []; rows = []; };
+  String(src||"").split("\n").forEach(raw=>{ const l = raw.trim();
+    if (!l) return flush();
+    if (l.startsWith("### ")) { flush(); h += `<h5>${mlInline(l.slice(4))}</h5>`; return; }
+    if (l.startsWith("- ")) { if (para.length || rows.length) flush(); list.push(l.slice(2)); return; }
+    if (l.startsWith("|")) { if (para.length || list.length) flush(); rows.push(l.replace(/^\||\|$/g,"").split("|").map(c=>c.trim())); return; }
+    if (list.length || rows.length) flush(); para.push(l); });
+  flush(); return h;
+}
+function mlTable(head, rows){ return `<div class="mltw"><table class="${head.length>=6?"dense":head.length>=4?"cols4":""}"><thead><tr>${head.map(c=>`<th>${mlInline(c)}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${mlInline(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`; }
+function mlFig(f){ const cap = esc(f.cap||"");
+  return f.src ? `<figure${/\.svg$/.test(f.src)?' class="wide"':""}><img class="zoom" src="./${esc(f.src)}" alt="${cap}" loading="lazy"><figcaption>${cap}</figcaption></figure>`
+    : `<figure><img class="zoom" data-usl="${f.b}:${f.n}" src="${USMLE_PH}" alt="${cap}" style="min-height:140px;background:#eef1f5"><figcaption>${cap}</figcaption></figure>`; }
+function mlBody(p){
+  let h = mlText(p.body);
+  if ((p.figs||[]).length) h += `<div class="mlfigs">${p.figs.map(mlFig).join("")}</div>`;
+  h += (p.clin||[]).map(c=>`<div class="mlclin"><span>Clinical application</span><b>${esc(c.h)}</b><p>${mlInline(c.x)}</p></div>`).join("");
+  const qs = (p.qs||[]).filter(id=>byId[id]);
+  if (qs.length) h += `<details class="mlqs"><summary>Practice questions <b>${qs.length}</b></summary><div>${qs.map(id=>`<button class="dpill" data-mlq="${esc(id)}">${esc(byId[id].sec||"")} · Q${byId[id].num||""}</button>`).join("")}</div></details>`;
+  return h;
+}
+function mlArticle(t){
+  const head = `<article class="mldoc"><div class="mlkick">${esc(t.subj)}</div><h3>${esc(t.topic)}</h3>`;
+  let h = head + (t.overview ? `<p class="mllead">${mlInline(t.overview)}</p>` : "");
+  if (!t.full) h += `<p class="muted mlnote">This topic gathers the shorter write-ups on file. The full article has not been written yet.</p>`;
+  if (t.overviewFig) h += `<div class="mlfigs">${mlFig(t.overviewFig)}</div>`;
+  const extra = (t.summary ? `<button data-mljump="mlsum">Summary table</button>` : "") + (t.hy.length ? `<button data-mljump="mlhy">High-yield takeaways</button>` : "");
+  h += `<nav class="mltoc" id="mltoc"><h4>In this topic</h4><div>${t.parts.map((p,i)=>`<button data-mljump="mlp-${esc(p.id)}"><em>${i+1}</em>${esc(p.title)}</button>`).join("")}${extra}</div></nav>`;
+  h += t.parts.map((p,i)=>`<section class="mlsec" id="mlp-${esc(p.id)}"><h4 class="mlh"><em>${i+1}</em>${esc(p.title)}</h4>${mlBody(p)}<button class="mltop" data-mljump="mltoc">Back to contents</button></section>`).join("");
+  if (t.summary) h += `<section class="mlsec" id="mlsum"><h4 class="mlh">Summary table</h4>${mlTable(t.summary.head, t.summary.rows)}<button class="mltop" data-mljump="mltoc">Back to contents</button></section>`;
+  if (t.hy.length) h += `<section class="mlsec mlhy" id="mlhy"><h4 class="mlh">High-yield takeaways</h4><ol>${t.hy.map(x=>`<li>${mlInline(x)}</li>`).join("")}</ol><button class="mltop" data-mljump="mltoc">Back to contents</button></section>`;
+  if (t.old.length) h += `<details class="mlold"><summary>Earlier short notes <b>${t.old.length}</b></summary>${t.old.map(p=>`<section class="mlsec"><h4 class="mlh">${esc(p.title)}</h4>${mlBody(p)}</section>`).join("")}</details>`;
+  return h + `</article>`;
+}
+function mlJump(id){ const el = document.getElementById(id); if (el) el.scrollIntoView({block:"start"}); }
 function renderMedLib(){
   if (!mlAdmin()) { showPage(`<div class="page dash"><div class="emptybox"><p>The Medical Library isn't available yet.</p></div></div>`); return; }
   if (usmleOK && !USL_STATE) uslLoad();
-  const L = (window.MEDLIB || []).concat(USL), subs = [...new Set(L.map(t=>t.subj))].sort();
-  if (ML.subj!=="__idx" && (!ML.subj || !subs.includes(ML.subj))) ML.subj = "__idx";
-  const q = ML.q.trim().toLowerCase();
-  const list = L.filter(t=> q ? (t.topic+" "+t.subj+" "+(t.tags||[]).join(" ")+" "+t.body).toLowerCase().includes(q) : (ML.subj==="__idx" || t.subj===ML.subj)).sort((a,b)=>a.topic.localeCompare(b.topic));
-  if (!list.some(t=>t.id===ML.id)) ML.id = list[0] ? list[0].id : "";
-  const cur = L.find(t=>t.id===ML.id), nFig = L.reduce((n,t)=>n+(t.figs||[]).length,0);
-  let h = `<div class="page dash mlib"><div class="dtop"><div><h2>Medical Library</h2><p class="sub">A reference library of topic explanations and figures · browse the A–Z index or by subject · ${L.length} topics · ${nFig} figures · visible to admins only</p></div></div>`;
-  h += `<div class="mlbar"><div class="mltabs"><button class="mltab${!q&&ML.subj==="__idx"?" on":""}" data-mlsub="__idx">A–Z Index <b>${L.length}</b></button>${subs.map(x=>`<button class="mltab${!q&&x===ML.subj?" on":""}" data-mlsub="${esc(x)}">${esc(x)} <b>${L.filter(t=>t.subj===x).length}</b></button>`).join("")}</div><input id="mlq" class="mlq" placeholder="Search topics, e.g. atherosclerosis" value="${esc(ML.q)}" autocomplete="off"></div>`;
-  // topics are grouped by section inside each subject (e.g. Physiology › Cardiac electrophysiology)
-  const groups = {}; list.forEach(t=>{ const g = q ? t.subj+" › "+(t.sec||"General") : (ML.subj==="__idx" ? ((t.topic||"#").trim()[0]||"#").toUpperCase() : (t.sec||"General")); (groups[g] = groups[g] || []).push(t); });
-  const curSec = cur0 => cur0 ? (q ? cur0.subj+" › "+(cur0.sec||"General") : (ML.subj==="__idx" ? ((cur0.topic||"#").trim()[0]||"#").toUpperCase() : (cur0.sec||"General"))) : "";
-  const openG = curSec(L.find(t=>t.id===ML.id));
-  const item = t=>`<button class="mlitem${t.id===ML.id?" on":""}" data-mlid="${esc(t.id)}"><b>${esc(t.topic)}</b>${(ML.subj==="__idx"&&!q)?`<small>${esc(t.subj)}</small>`:(t.figs||[]).length?`<small>${t.figs.length} figure${t.figs.length>1?"s":""}</small>`:""}</button>`;
-  h += `<div class="mlgrid"><div class="mllist">${list.length ? Object.keys(groups).sort().map(g=>`<details class="mlgrp"${(g===openG||q)?" open":""}><summary>${esc(g)} <span>${groups[g].length}</span></summary>${groups[g].map(item).join("")}</details>`).join("") : `<p class="muted" style="padding:12px">No topics match.</p>`}</div>`;
-  if (cur) {
-    h += `<article class="mldoc"><div class="mlkick">${esc(cur.subj)}${cur.sec?" › "+esc(cur.sec):""}</div><h3>${esc(cur.topic)}</h3>` + String(cur.body||"").split(/\n{2,}/).map(p=>`<p>${esc(p.trim())}</p>`).join("");
-    if ((cur.figs||[]).length) h += `<div class="mlfigs">` + cur.figs.map(f=>f.src ? `<figure><img class="zoom" src="./${esc(f.src)}" alt="${esc(f.cap||"")}" loading="lazy"><figcaption>${esc(f.cap||"")}</figcaption></figure>` : `<figure><img class="zoom" data-usl="${f.b}:${f.n}" src="${USMLE_PH}" alt="${esc(f.cap||"")}" style="min-height:140px;background:#eef1f5"><figcaption>${esc(f.cap||"")}</figcaption></figure>`).join("") + `</div>`;
-    const qs = (cur.qs||[]).filter(id=>byId[id]);
-    if (qs.length) h += `<div class="mlqs"><h4>Practice questions on this topic</h4>${qs.map(id=>`<button class="dpill" data-mlq="${esc(id)}">${esc(byId[id].sec||"")} · Q${byId[id].num||""}</button>`).join("")}</div>`;
-    h += `</article>`;
-  } else h += `<article class="mldoc"><p class="muted">Nothing here yet.</p></article>`;
+  const T = mlTopics(), subs = [...new Set(T.map(t=>t.subj))].sort();
+  if (ML.subj!=="__idx" && (!ML.subj || !subs.includes(ML.subj))) ML.subj = subs[0] || "__idx";
+  const q = ML.q.trim().toLowerCase(), all = T.flatMap(t=>t.parts.map(p=>({t,p})));
+  const inSub = T.filter(t=>ML.subj==="__idx" || t.subj===ML.subj);
+  if (!T.some(t=>t.id===ML.id && (ML.subj==="__idx" || t.subj===ML.subj))) ML.id = inSub[0] ? inSub[0].id : "";
+  const cur = T.find(t=>t.id===ML.id), nFig = new Set(all.flatMap(x=>(x.p.figs||[]).map(f=>f.src||f.b+":"+f.n))).size;
+  let h = `<div class="page dash mlib"><div class="dtop"><div><h2>Medical Library</h2><p class="sub">Subject, then topic, then one article covering its subtopics · ${T.length} topics · ${all.length} subtopics · ${nFig} figures · visible to admins only</p></div></div>`;
+  h += `<div class="mlbar"><div class="mltabs">${subs.map(x=>`<button class="mltab${!q&&x===ML.subj?" on":""}" data-mlsub="${esc(x)}">${esc(x)} <b>${T.filter(t=>t.subj===x).length}</b></button>`).join("")}<button class="mltab${!q&&ML.subj==="__idx"?" on":""}" data-mlsub="__idx">A–Z Index <b>${all.length}</b></button></div><input id="mlq" class="mlq" placeholder="Search any subtopic, e.g. McArdle or cyanide" value="${esc(ML.q)}" autocomplete="off"></div>`;
+  const partItem = x=>`<button class="mlitem" data-mlpart="${esc(x.t.id)}|${esc(x.p.id)}"><b>${esc(x.p.title)}</b><small>${esc(x.t.subj)} › ${esc(x.t.topic)}</small></button>`;
+  let side;
+  if (q) {
+    const words = q.split(/\s+/), hit = all.map(x=>{ const head = (x.p.title+" "+(x.p.tags||[]).join(" ")).toLowerCase(), full = head+" "+x.t.topic.toLowerCase()+" "+x.t.subj.toLowerCase()+" "+(x.p.body+" "+(x.p.clin||[]).map(c=>c.h+" "+c.x).join(" ")).toLowerCase();
+      return {x, score: head.includes(q) ? 0 : full.includes(q) ? 1 : words.every(w=>full.includes(w)) ? 2 : 9}; }).filter(r=>r.score<9).sort((a,b)=>a.score-b.score);
+    side = hit.length ? hit.map(r=>partItem(r.x)).join("") : `<p class="muted" style="padding:12px">Nothing matches.</p>`;
+  } else if (ML.subj==="__idx") {
+    let last = ""; side = all.slice().sort((a,b)=>a.p.title.localeCompare(b.p.title)).map(x=>{ const l = (x.p.title.trim()[0]||"#").toUpperCase(), head = l!==last ? `<div class="mlletter">${esc(l)}</div>` : ""; last = l; return head + partItem(x); }).join("");
+  } else side = inSub.map(t=>`<button class="mlitem mltopic${t.id===ML.id?" on":""}" data-mltopic="${esc(t.id)}"><b>${esc(t.topic)}</b><small>${t.parts.length} subtopic${t.parts.length>1?"s":""}${t.full?" · full article":""}</small></button>`
+      + (t.id===ML.id ? `<div class="mlsubs">${t.parts.map(p=>`<button data-mljump="mlp-${esc(p.id)}">${esc(p.title)}</button>`).join("")}</div>` : "")).join("");
+  h += `<div class="mlgrid"><div class="mllist">${side}</div>${cur ? mlArticle(cur) : `<article class="mldoc"><p class="muted">Nothing here yet.</p></article>`}`;
   showPage(h + `</div></div>`); setTimeout(uslStamp, 0);
 }
 document.addEventListener("click", e=>{
   if (view!=="medlib") return; const g = s=>e.target.closest && e.target.closest(s); let b;
-  if ((b = g("[data-mlsub]"))) { ML.subj = b.dataset.mlsub; ML.q = ""; ML.id = ""; renderMedLib(); return; }
-  if ((b = g("[data-mlid]"))) { ML.id = b.dataset.mlid; renderMedLib(); const d = document.querySelector(".mldoc"); if (d && window.innerWidth < 900) d.scrollIntoView(); return; }
+  if ((b = g("[data-mlsub]"))) { ML.subj = b.dataset.mlsub; ML.q = ""; ML.id = ""; renderMedLib(); $("main").scrollTo({top:0}); return; }
+  if ((b = g("[data-mltopic]"))) { ML.id = b.dataset.mltopic; renderMedLib(); const d = document.querySelector(".mldoc"); if (d && window.innerWidth <= 900) d.scrollIntoView(); else $("main").scrollTo({top:0}); return; }
+  if ((b = g("[data-mlpart]"))) { const [t,p] = b.dataset.mlpart.split("|"), y = document.querySelector(".mllist").scrollTop; ML.id = t; if (ML.subj!=="__idx") ML.subj = mlTopics().find(x=>x.id===t).subj; renderMedLib(); document.querySelector(".mllist").scrollTop = y; mlJump("mlp-"+p); return; }
+  if ((b = g("[data-mljump]"))) { mlJump(b.dataset.mljump); return; }
   if ((b = g("[data-mlq]"))) { openInSection(b.dataset.mlq); return; }
 });
 document.addEventListener("input", e=>{ if (e.target.id!=="mlq") return; const pos = e.target.selectionStart; ML.q = e.target.value; renderMedLib(); const i = $("mlq"); if (i) { i.focus(); i.setSelectionRange(pos,pos); } });

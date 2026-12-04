@@ -13,7 +13,7 @@ import os, re, sys, json, time, glob, urllib.request, urllib.error
 HOOKS = {
     "index.html": ("const byId = Object.fromEntries(Q.map(q=>[q.id,q]));",
                    " window.__JJ={Q,applyXP,byId,unlock(){ethSec=ethSec||{course:'eth'}},get viz(){return vizFor},get open(){return openInSection},get chapters(){return STATIC_BY_KEY},"
-                   "library(id){mlAdmin=function(){return true};view='medlib';ML.subj='__idx';ML.q='';ML.id=id||'';renderMedLib()}};"),
+                   "library(id){mlAdmin=function(){return true};view='medlib';const t=mlTopics().find(t=>t.id===id);ML.subj=t?t.subj:'';ML.q='';ML.id=id||'';renderMedLib()},libTopics(){return mlTopics()},libEntries(){return (window.MEDLIB||[]).map(e=>e.id)}};"),
     "pages.js": ("  function lectureFor(e){", "  window.__JJP={lectureFor,LINK_FIX};\n"),
 }
 BATCH = 400
@@ -143,25 +143,32 @@ def check_3d(browser, base, ROOT, issue, note):
 
 def check_library(browser, base, ROOT, issue):
     errors = []; pg = open_site(browser, base, ROOT, errors)
-    topics = pg.evaluate("(window.MEDLIB||[]).map(t=>({id:t.id,topic:t.topic,body:!!String(t.body||'').trim(),qs:t.qs||[],figs:(t.figs||[]).map(f=>f.src).filter(Boolean)}))")
-    ids = set(pg.evaluate("__JJ.Q.map(q=>q.id)")); seen = set()
+    topics = pg.evaluate("""__JJ.libTopics().map(t=>{const all=t.parts.concat(t.old),figs=all.flatMap(p=>p.figs||[]).concat(t.overviewFig?[t.overviewFig]:[]);
+      return {id:t.id,topic:t.topic,ids:all.map(p=>p.id),empty:all.filter(p=>!String(p.body||'').trim()).map(p=>p.id),qs:all.flatMap(p=>p.qs||[]),figs:figs.map(f=>f.src).filter(Boolean)}})""")
+    ids = set(pg.evaluate("__JJ.Q.map(q=>q.id)")); seen = set(); placed = []
     for t in topics:
         name = "library topic %s" % t["id"]
         if t["id"] in seen: issue(name + " appears twice")
-        seen.add(t["id"])
-        if not t["body"]: issue(name + " has no text")
-        for q in t["qs"]:
+        seen.add(t["id"]); placed += t["ids"]
+        if len(set(t["ids"])) != len(t["ids"]): issue(name + " repeats a subtopic id")
+        for p in t["empty"]: issue("%s subtopic %s has no text" % (name, p))
+        for q in sorted(set(t["qs"])):
             if q not in ids: issue("%s links to question %s, which does not exist" % (name, q))
-        for f in t["figs"]:
+        for f in sorted(set(t["figs"])):
             if not os.path.exists(os.path.join(ROOT, f)): issue("%s is missing figure %s" % (name, f))
         res = pg.evaluate("""(id)=>{__JJ.library(id);const m=document.querySelector('#main');const h=m.querySelector('.mldoc h3');
-          const b=[...m.querySelectorAll('[data-mlq]')];const r={title:h&&h.textContent,buttons:b.length,wrong:[]};
-          for(const q of b.map(x=>x.dataset.mlq)){__JJ.library(id);const x=m.querySelector('[data-mlq="'+q+'"]');x.click();
+          const b=[...m.querySelectorAll('.mldoc [data-mlq]')].map(x=>x.dataset.mlq);
+          const dead=[...m.querySelectorAll('[data-mljump]')].map(x=>x.dataset.mljump).filter(j=>!document.getElementById(j));
+          const r={title:h&&h.textContent,buttons:b,dead,wrong:[]};
+          for(const q of new Set(b)){__JJ.library(id);const x=m.querySelector('.mldoc [data-mlq="'+q+'"]');x.click();
             const d=document.createElement('div');d.innerHTML=__JJ.byId[q].s||__JJ.byId[q].q||'';const want=d.textContent.replace(/\\s+/g,'').slice(0,30);
             if(!m.textContent.replace(/\\s+/g,'').includes(want)) r.wrong.push(q)}return r}""", t["id"])
         if res["title"] != t["topic"]: issue(name + " does not open")
-        if res["buttons"] != len([q for q in t["qs"] if q in ids]): issue(name + " is missing question buttons")
+        if sorted(res["buttons"]) != sorted(q for q in t["qs"] if q in ids): issue(name + " is missing question buttons")
+        for j in res["dead"]: issue("%s contents link %s goes nowhere" % (name, j))
         for q in res["wrong"]: issue("%s button for %s opens a different question" % (name, q))
+    for e in pg.evaluate("__JJ.libEntries()"):
+        if placed.count(e) != 1: issue("library write-up %s is shown %d times, expected once" % (e, placed.count(e)))
     for e in sorted(set(errors))[:5]: issue("Medical Library script error: " + e)
     pg.close()
 
