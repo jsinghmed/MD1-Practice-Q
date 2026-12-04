@@ -631,7 +631,7 @@ function updateFlow(t,clock){
  else if(t>=9.8&&t<12&&st.flow){path=FO_PATH;}
  flowG.visible=!!path;if(!path)return;
  const fadeIn=t>=9.8?R(t,9.8,9.9):R(t,5.1,5.3)*(1-R(t,7.8,8.0));
- for(let i=0;i<NP;i++){const s=((clock*0.12+i/NP)%1);const p=path.getPointAt(s);parts[i].position.copy(p);
+ for(let i=0;i<NP;i++){const s=((clock*0.12+i/NP)%1+1)%1;const p=path.getPointAt(s);parts[i].position.copy(p);
   if(path===curveB){const off=0.12*Math.sin(i*2.3);parts[i].position.x+=off;parts[i].position.z+=0.12*Math.cos(i*1.7);}
   parts[i].material.opacity=0.9*fadeIn*Math.min(1,Math.min(s,1-s)*8);parts[i].material.color.setHex(path===curveB?(s<0.3?0x9fb6ff:s<0.6?0xffb3b3:0xffd9a0):(s<0.5?0xb5c6ff:0xffc2c2));}
 }
@@ -838,7 +838,7 @@ window.addEventListener("resize",resize);
 function bg(){scene.background=new THREE.Color(css("--scene")||"#0c1214");}
 window.addEventListener("message",e=>{if(e.data==="jj-theme")setTimeout(bg,30);});window.addEventListener("storage",()=>setTimeout(bg,30));
 let last=performance.now(),clock=0;const SPEED=1/7;   // one stage every ~7 s
-function frame(now){requestAnimationFrame(frame);const dt=Math.min(0.05,(now-last)/1000);last=now;clock+=dt;
+function frame(now){requestAnimationFrame(frame);const dt=Math.max(0,Math.min(0.05,(now-last)/1000));last=now;clock+=dt;
  if(st.play){let t=st.t+dt*SPEED*(REDUCE?3:1);if(st.stopAt!=null&&t>=st.stopAt){t=st.stopAt;st.play=false;updPlay();}if(t>=TMAX){t=TMAX;st.play=false;updPlay();}setT(t);}
  const t=st.t;
  const beat=st.beat&&t>=4.4&&!REDUCE?Math.pow(Math.max(0,Math.sin(clock*Math.PI*2*1.1)),6):0;

@@ -17,6 +17,8 @@ HOOKS = {
     "pages.js": ("  function lectureFor(e){", "  window.__JJP={lectureFor,LINK_FIX};\n"),
 }
 BATCH = 400
+# a browser may stamp the first animation frame earlier than the script's own clock; do that every time
+EARLY_FRAME = "(()=>{const r=window.requestAnimationFrame.bind(window);let first=true;window.requestAnimationFrame=f=>r(t=>{const n=first?performance.now()-60:t;first=false;f(n)})})()"
 # links that name the view a tool already opens on
 OPENS_ON = {"lipoproteins-3d.html": "p=chylo", "rib-cage-3d.html": "view=Oblique"}
 CDNS = ("cdnjs.cloudflare.com", "cdn.jsdelivr.net", "unpkg.com")
@@ -113,6 +115,7 @@ def check_3d(browser, base, ROOT, issue, note):
         if k in ids: issue("3D link for %s names a tool that does not exist" % k)
     def load(target):
         errs = []; p = new_page(browser, base, ROOT, errs)
+        p.add_init_script(EARLY_FRAME)
         try:
             page, _, h = target.partition("#")
             p.goto(base + page + "?v=7" + ("#" + h if h else ""), timeout=60000); p.wait_for_timeout(900)
