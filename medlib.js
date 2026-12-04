@@ -383,6 +383,92 @@ window.MEDLIB = [
 ]
 },
 {
+"id": "citric-acid-cycle",
+"subj": "Biochemistry",
+"sec": "Energy metabolism",
+"topic": "Pyruvate dehydrogenase and the citric acid cycle",
+"tags": [
+"pyruvate dehydrogenase",
+"thiamine",
+"lipoic acid",
+"PDH kinase",
+"PDH phosphatase",
+"lactate pyruvate ratio",
+"citric acid cycle",
+"isocitrate dehydrogenase",
+"aconitase",
+"fluoroacetate",
+"arsenite",
+"anaplerotic",
+"pyruvate carboxylase",
+"biotin",
+"malate-aspartate shuttle",
+"glycerol 3-phosphate shuttle"
+],
+"body": "The PDH complex converts pyruvate to acetyl CoA and needs five cofactors: thiamine pyrophosphate, lipoic acid, coenzyme A, FAD and NAD⁺. PDH deficiency gives lactic acidosis with a normal lactate-to-pyruvate ratio, worse after carbohydrate; a ketogenic diet bypasses the block. PDH kinase (activated by high ATP, NADH and acetyl CoA) phosphorylates and inactivates the complex; PDH phosphatase (insulin, Ca²⁺) activates it. Arsenite binds the two thiol groups of lipoic acid, inhibiting both PDH and α-ketoglutarate dehydrogenase.\n\nOne turn of the cycle from one acetyl CoA yields 2 CO₂, 3 NADH, 1 FADH₂ and 1 GTP, about 10 ATP. Isocitrate dehydrogenase is rate-limiting: activated by ADP and Ca²⁺, inhibited by ATP and NADH. Succinate dehydrogenase is also complex II of the respiratory chain. Fluoroacetate is converted to fluorocitrate, which inhibits aconitase so citrate accumulates; malonate inhibits succinate dehydrogenase.\n\nAnaplerosis: pyruvate carboxylase (biotin, activated by acetyl CoA) replaces oxaloacetate withdrawn for gluconeogenesis. Cytosolic NADH enters by the malate-aspartate shuttle (complex I, about 2.5 ATP) or the glycerol 3-phosphate shuttle (FAD, bypasses complex I, about 1.5 ATP).",
+"figs": [
+{
+"src": "figs/lib/tca-wheel.svg",
+"cap": "The citric acid cycle with the yield of each step, the rate-limiting enzyme and the classic inhibitors."
+}
+],
+"qs": [
+"ncb182",
+"ncb183",
+"ncb184",
+"ncb185",
+"ncb186",
+"ncb187",
+"ncb188",
+"ncb189"
+]
+},
+{
+"id": "electron-transport",
+"subj": "Biochemistry",
+"sec": "Energy metabolism",
+"topic": "Electron transport, oxidative phosphorylation and its inhibitors",
+"tags": [
+"complex I",
+"complex II",
+"complex III",
+"complex IV",
+"coenzyme Q",
+"cytochrome c",
+"cytochrome c oxidase",
+"carbon monoxide",
+"cyanide",
+"rotenone",
+"antimycin A",
+"oligomycin",
+"uncoupler",
+"2,4-dinitrophenol",
+"UCP-1",
+"brown fat",
+"atractyloside",
+"redox potential",
+"Leigh syndrome",
+"statin myopathy"
+],
+"body": "Electrons pass down the chain in order of increasing reduction potential (NAD⁺/NADH −0.32 V to ½O₂/H₂O +0.82 V), releasing free energy (ΔG°′ = −nFΔE₀′) that pumps protons at complexes I, III and IV. Coenzyme Q is the mobile carrier from complexes I and II to complex III; cytochrome c carries electrons from III to IV. Statins lower mevalonate and therefore farnesyl-PP, reducing coenzyme Q synthesis, one proposed cause of statin myopathy.\n\nInhibitors: rotenone and amytal (complex I), malonate and carboxin (complex II), antimycin A (complex III), cyanide, carbon monoxide, azide and hydrogen sulfide (complex IV), oligomycin (F₀ of ATP synthase), atractyloside (ADP/ATP translocase). Carbon monoxide also binds hemoglobin, so PO₂ is normal while lactate rises.\n\nUncouplers (2,4-dinitrophenol, aspirin in overdose, UCP-1 in brown fat) carry protons across the inner membrane: oxygen consumption rises, ATP synthesis falls and the energy appears as heat. On an oxygen electrode, an uncoupler restores oxygen use after oligomycin but not after a chain inhibitor. Leigh syndrome results from defects in oxidative phosphorylation (often mitochondrial DNA, maternally inherited, heteroplasmic), with raised lactate and symmetric basal ganglia and brainstem lesions.",
+"figs": [
+{
+"src": "figs/lib/etc-oxygraph.svg",
+"cap": "Oxygen electrode traces separating chain inhibitors, ATP synthase inhibitors and uncouplers."
+}
+],
+"qs": [
+"ncb190",
+"ncb191",
+"ncb192",
+"ncb193",
+"ncb194",
+"ncb195",
+"ncb196",
+"ncb197"
+]
+},
+{
 "id": "ec-coupling-cardiac",
 "subj": "Physiology",
 "sec": "Cardiac muscle & contraction",

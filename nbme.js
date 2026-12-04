@@ -6266,17 +6266,29 @@ window.NBME_QUIZZES = [
 "Pyruvate carboxylase"
 ],
 "a": 2,
-"e": "Step 1: Raised lactate and pyruvate with a normal ratio point to a block in pyruvate oxidation rather than a redox problem.\nStep 2: The five cofactors TPP, lipoic acid, CoA, FAD and NAD⁺ are those of the PDH complex.\nStep 3: Pyruvate cannot become acetyl CoA, so it accumulates and is converted to lactate, and episodes worsen with carbohydrate.\n\nTakeaway: PDH needs TPP, lipoic acid, CoA, FAD and NAD⁺; its deficiency causes congenital lactic acidosis.",
+"e": "An infant with hypotonia, poor feeding and rapid breathing from a lactic acidosis that worsens after feeds has a block in pyruvate oxidation. The cofactor list identifies the enzyme.\n\nThe pyruvate dehydrogenase (PDH) complex converts pyruvate to acetyl CoA in the mitochondria and needs five cofactors: thiamine pyrophosphate (B1), lipoic acid, coenzyme A (B5), FAD (B2) and NAD⁺ (B3). When PDH is deficient, pyruvate cannot enter the citric acid cycle, so it accumulates and is converted to lactate. A normal lactate-to-pyruvate ratio (under about 20) points to a problem with pyruvate handling rather than the respiratory chain, which would raise NADH and the ratio. Carbohydrate-rich feeds make it worse by producing more pyruvate.\n\nTreatment uses a ketogenic diet, since ketone bodies enter as acetyl CoA and bypass PDH, along with a thiamine trial.\n\nTakeaway: PDH deficiency: high lactate and pyruvate with a normal L/P ratio, worse with carbohydrate.",
 "w": [
-"G6Pase deficiency causes hypoglycemia with hepatomegaly; it uses none of these cofactors.",
-"Pyruvate kinase deficiency causes hemolytic anemia.",
+"Glucose-6-phosphatase deficiency causes lactic acidosis with hypoglycemia, and the enzyme has no such cofactors.",
+"Pyruvate kinase deficiency causes hemolytic anemia and needs none of these cofactors.",
 "",
-"LDH deficiency would lower lactate.",
-"Pyruvate carboxylase uses biotin, not these five cofactors."
+"Lactate dehydrogenase uses only NAD⁺, and its loss would lower rather than raise lactate.",
+"Pyruvate carboxylase needs biotin, not this set of cofactors."
 ],
 "fig": [
+"figs/lib/tca-wheel.svg",
 "figs/crs/tca-pdh-complex"
+],
+"xp": {
+"ask": "The stem describes an infant with lactic acidosis worse after feeds, high lactate and pyruvate with a normal ratio, and an enzyme needing TPP, lipoate, CoA, FAD and NAD⁺. It is testing the PDH complex.",
+"core": "Glucose is broken down to pyruvate. To enter the citric acid cycle, pyruvate must be converted to acetyl CoA by the pyruvate dehydrogenase complex, which needs five helpers: thiamine, lipoic acid, coenzyme A, FAD and NAD⁺.\n\nIf PDH does not work, pyruvate piles up and is converted to lactate, making the blood acidic. Feeding carbohydrate makes more pyruvate, so symptoms worsen after meals.\n\nA normal lactate-to-pyruvate ratio shows the trouble is in handling pyruvate itself rather than further down the chain.",
+"pick": [
+"Glucose-6-phosphatase is tempting because its deficiency also causes lactic acidosis. But it uses none of these cofactors, and it causes low blood sugar.",
+"Pyruvate kinase is tempting because it makes pyruvate. Its deficiency causes hemolysis, not this picture.",
+"",
+"Lactate dehydrogenase is tempting because it converts pyruvate to lactate. It needs only NAD⁺.",
+"Pyruvate carboxylase is tempting as another pyruvate enzyme. Its cofactor is biotin."
 ]
+}
 },
 {
 "t": "Lecture 9 · Citric Acid Cycle",
@@ -6289,17 +6301,29 @@ window.NBME_QUIZZES = [
 "The carboxyl group of biotin"
 ],
 "a": 3,
-"e": "Step 1: Arsenite, the trivalent form of arsenic, forms a stable complex with the two thiol (–SH) groups of reduced lipoic acid.\nStep 2: Lipoic acid is the cofactor of the transacetylase (E2) of PDH and of α-ketoglutarate dehydrogenase.\nStep 3: Both complexes stop, so pyruvate accumulates as lactate and the TCA cycle slows.\n\nTakeaway: Arsenite inactivates lipoic acid → blocks PDH and α-KGDH.",
+"e": "Lipoic acid is a cofactor with two thiol (sulfhydryl) groups that cycle between oxidized and reduced forms. It is attached to the E2 subunit of two α-keto acid dehydrogenase complexes in energy metabolism: pyruvate dehydrogenase and α-ketoglutarate dehydrogenase (and also branched-chain α-keto acid dehydrogenase).\n\nArsenite has a high affinity for pairs of thiol groups. It binds both thiols of reduced lipoic acid in a stable ring, so lipoate can no longer carry acyl groups between the subunits, and both complexes stop working.\n\nWith PDH out of action, pyruvate accumulates and is converted to lactate, giving the metabolic acidosis with raised lactate. With α-ketoglutarate dehydrogenase out of action, the citric acid cycle stalls and ATP production falls. The garlic-like breath comes from methylated arsenic compounds.\n\nTakeaway: Arsenite binds the thiol groups of lipoic acid, inhibiting PDH and α-ketoglutarate dehydrogenase.",
 "w": [
-"FAD is not bound by arsenite.",
-"NAD⁺ is not bound by arsenite.",
-"TPP is not the target of arsenite.",
+"The isoalloxazine ring of FAD is not the site involved.",
+"The adenine ring of NAD⁺ is not the site involved.",
+"Thiamine pyrophosphate is a separate cofactor of the same complexes and is not the site involved.",
 "",
-"Biotin is not part of PDH or α-KGDH."
+"Biotin is the cofactor of carboxylases, not of these dehydrogenase complexes."
 ],
 "fig": [
+"figs/lib/tca-wheel.svg",
 "figs/crs/tca-pdh-complex"
+],
+"xp": {
+"ask": "The stem describes arsenic exposure with a lactic acidosis and asks which chemical group arsenite binds to inactivate two energy metabolism complexes. It is testing lipoic acid.",
+"core": "Two key complexes in energy production, pyruvate dehydrogenase and α-ketoglutarate dehydrogenase, use a cofactor called lipoic acid. Lipoic acid has two sulfur-containing groups that grab the piece being processed and hand it along.\n\nArsenite attaches to both of those groups at once and holds them in a ring, so lipoic acid can no longer do its job. Both complexes stop.\n\nWith PDH stopped, pyruvate becomes lactate, so the blood turns acidic. With the other complex stopped, the citric acid cycle stalls and the body runs short of ATP.",
+"pick": [
+"FAD is tempting because it is also a cofactor of these complexes. It is not where arsenite binds.",
+"NAD⁺ is tempting for the same reason. It is not the site either.",
+"Thiamine pyrophosphate is tempting as the first cofactor of PDH. The relevant target here is lipoate.",
+"",
+"Biotin is tempting as a well-known cofactor. It belongs to carboxylases, not these complexes."
 ]
+}
 },
 {
 "t": "Lecture 9 · Citric Acid Cycle",
@@ -6312,17 +6336,29 @@ window.NBME_QUIZZES = [
 "Conversion to pyruvate carboxylase"
 ],
 "a": 0,
-"e": "Step 1: High ATP, NADH and acetyl CoA signal a high energy charge and abundant biosynthetic intermediates.\nStep 2: These products stimulate PDH kinase, which phosphorylates and inactivates the complex. Acetyl CoA and NADH also directly inhibit E2 and E3.\nStep 3: PDH is switched off, conserving pyruvate.\n\nTakeaway: High energy charge → PDH kinase → PDH phosphorylated and inactive.",
+"e": "The PDH complex is regulated mainly by covalent modification. PDH kinase phosphorylates the E1 subunit and inactivates it; PDH phosphatase removes the phosphate and activates it.\n\nIn a well-fed cell with high ATP/ADP, NADH/NAD⁺ and acetyl CoA/CoA, there is plenty of energy and fuel. All three ratios activate PDH kinase, which phosphorylates PDH and switches it off, so pyruvate is not oxidized unnecessarily. Acetyl CoA and NADH also inhibit the complex directly as end products. Pyruvate is then available for other uses, such as carboxylation to oxaloacetate.\n\nIn the opposite state, high ADP, pyruvate and Ca²⁺ inhibit the kinase, and insulin activates the phosphatase, switching PDH on.\n\nTakeaway: High ATP, NADH and acetyl CoA activate PDH kinase, which phosphorylates and inactivates PDH.",
 "w": [
 "",
-"Acetyl CoA inhibits, not activates, PDH.",
-"NADH inhibits E3.",
-"Dephosphorylation occurs with low energy charge, insulin or Ca²⁺.",
-"PDH is not converted into another enzyme."
+"Acetyl CoA inhibits PDH, both as an end product and by activating its kinase.",
+"High NADH inhibits PDH rather than increasing its activity.",
+"PDH phosphatase acts when energy is low, or under insulin and Ca²⁺.",
+"PDH cannot be converted into another enzyme."
 ],
 "fig": [
+"figs/lib/tca-wheel.svg",
 "figs/crs/tca-pdh-regulation"
+],
+"xp": {
+"ask": "The stem describes a well-fed liver cell with high ATP/ADP, NADH/NAD⁺ and acetyl CoA/CoA, and asks what happens to the PDH complex. It is testing PDH regulation.",
+"core": "PDH is switched on and off with phosphate groups. A kinase adds a phosphate and turns it off; a phosphatase removes it and turns it on.\n\nWhen the cell already has plenty of energy, high ATP, NADH and acetyl CoA, there is no reason to burn more pyruvate. Those signals switch on the kinase, which turns PDH off.\n\nWhen energy runs low, ADP rises, the kinase is inhibited and the phosphatase turns PDH back on.",
+"pick": [
+"",
+"Activation by acetyl CoA is tempting because acetyl CoA activates pyruvate carboxylase. For PDH it does the opposite.",
+"Increased activity with NADH is tempting if you think more NADH means more work. NADH is an end product and inhibits PDH.",
+"Dephosphorylation is tempting as a regulatory change. But it switches PDH on, which happens when energy is low.",
+"Conversion to pyruvate carboxylase is tempting because both act on pyruvate. They are separate enzymes."
 ]
+}
 },
 {
 "t": "Lecture 9 · Citric Acid Cycle",
@@ -6335,17 +6371,29 @@ window.NBME_QUIZZES = [
 "2 CO₂, 2 NADH, 2 FADH₂, 1 GTP"
 ],
 "a": 2,
-"e": "Step 1: Two decarboxylations, by isocitrate dehydrogenase and α-KGDH, release 2 CO₂.\nStep 2: NADH comes from IDH, α-KGDH and malate dehydrogenase (3 NADH); succinate dehydrogenase makes 1 FADH₂.\nStep 3: Succinate thiokinase makes 1 GTP. At 3, 2 and 1 ATP each, that is 12 ATP per acetyl CoA on the slide.\n\nTakeaway: Per turn: 2 CO₂, 3 NADH, 1 FADH₂, 1 GTP = 12 ATP.",
+"e": "Follow one acetyl CoA (two carbons) around the cycle.\n\nIt joins oxaloacetate to form citrate. Isocitrate dehydrogenase makes NADH and releases one CO₂. α-Ketoglutarate dehydrogenase makes a second NADH and releases the second CO₂. Succinyl CoA synthetase makes one GTP by substrate-level phosphorylation. Succinate dehydrogenase makes FADH₂. Malate dehydrogenase makes the third NADH and regenerates oxaloacetate.\n\nTotal per acetyl CoA: 2 CO₂, 3 NADH, 1 FADH₂, 1 GTP. Using 2.5 ATP per NADH and 1.5 per FADH₂, that is 7.5 + 1.5 + 1 = about 10 ATP.\n\nTakeaway: One turn of the citric acid cycle yields 2 CO₂, 3 NADH, 1 FADH₂ and 1 GTP (about 10 ATP).",
 "w": [
-"Three CO₂ and four NADH include the PDH step.",
-"Only one high-energy phosphate, GTP, is made directly.",
+"Three CO₂ and four NADH describe pyruvate oxidation plus the cycle, not the cycle alone.",
+"The cycle makes one GTP by substrate-level phosphorylation, not two ATP.",
 "",
-"There are two decarboxylations, not one.",
-"There are three NADH and one FADH₂."
+"Two carbons enter, so two CO₂ leave, not one.",
+"The cycle makes three NADH and one FADH₂, not two of each."
 ],
 "fig": [
+"figs/lib/tca-wheel.svg",
 "figs/crs/tca-energy"
+],
+"xp": {
+"ask": "The question asks the products of one turn of the citric acid cycle from one acetyl CoA. It is testing the cycle's yields.",
+"core": "Acetyl CoA brings two carbons into the cycle, and the cycle releases two CO₂, ending back at oxaloacetate where it started.\n\nAlong the way, three steps make NADH, one makes FADH₂, and one makes GTP directly.\n\nSo the count is 2 CO₂, 3 NADH, 1 FADH₂ and 1 GTP, which works out to about 10 ATP.",
+"pick": [
+"Three CO₂ and four NADH is tempting if you include the pyruvate dehydrogenase step. The question starts from acetyl CoA.",
+"Two ATP is tempting if you count energy loosely. The cycle makes one GTP directly.",
+"",
+"One CO₂ is tempting if you lose count. Two carbons go in, so two come out.",
+"Two NADH and two FADH₂ is tempting as a tidy guess. It is three and one."
 ]
+}
 },
 {
 "t": "Lecture 9 · Citric Acid Cycle",
@@ -6358,17 +6406,29 @@ window.NBME_QUIZZES = [
 "Succinate dehydrogenase"
 ],
 "a": 1,
-"e": "Step 1: Fluoroacetate forms fluoroacetyl CoA.\nStep 2: Citrate synthase condenses it with oxaloacetate to make fluorocitrate.\nStep 3: Fluorocitrate potently inhibits aconitase, so citrate builds up and the cycle stops.\n\nTakeaway: Fluoroacetate → fluorocitrate → aconitase blocked → citrate accumulates.",
+"e": "Fluoroacetate is harmless until the cell converts it into something harmful, a process called lethal synthesis.\n\nFluoroacetate is activated to fluoroacetyl CoA. Citrate synthase accepts it in place of acetyl CoA and condenses it with oxaloacetate, forming fluorocitrate. Fluorocitrate inhibits aconitase, the enzyme that converts citrate to isocitrate through the intermediate cis-aconitate.\n\nThe cycle stops at that step, so citrate accumulates in the mitochondria and spills into the tissues. With the citric acid cycle blocked, ATP production fails in the organs that depend on it most, the heart and brain.\n\nTakeaway: Fluoroacetate becomes fluorocitrate, which inhibits aconitase, so citrate accumulates.",
 "w": [
-"α-KGDH is blocked by arsenite.",
+"α-Ketoglutarate dehydrogenase is the target of arsenite, not fluorocitrate.",
 "",
-"Citrate synthase forms fluorocitrate; it is not the blocked enzyme.",
-"MDH is not the target.",
-"Succinate dehydrogenase is blocked by malonate."
+"Citrate synthase still works; it is the enzyme that forms the fluorocitrate.",
+"Malate dehydrogenase is not affected.",
+"Succinate dehydrogenase is inhibited by malonate, which resembles succinate."
 ],
 "fig": [
+"figs/lib/tca-wheel.svg",
 "figs/crs/tca-inhibitors"
+],
+"xp": {
+"ask": "The stem describes a child who ate a fluoroacetate pesticide, with a citric acid cycle intermediate accumulating, and asks which enzyme is inhibited. It is testing lethal synthesis.",
+"core": "Fluoroacetate looks enough like acetate that the cell treats it the same way. Citrate synthase joins it to oxaloacetate, producing fluorocitrate instead of citrate.\n\nFluorocitrate jams the next enzyme, aconitase, which normally converts citrate to isocitrate. The cycle stops there, and citrate builds up.\n\nWithout a working citric acid cycle, the heart and brain quickly run out of energy.",
+"pick": [
+"α-Ketoglutarate dehydrogenase is tempting as a commonly inhibited cycle enzyme. Its classic inhibitor is arsenite.",
+"",
+"Citrate synthase is tempting because it handles the fluorinated compound. But it works; it is what creates the inhibitor.",
+"Malate dehydrogenase is tempting as another cycle enzyme. It is unaffected.",
+"Succinate dehydrogenase is tempting as the classic example of competitive inhibition, but its inhibitor is malonate."
 ]
+}
 },
 {
 "t": "Lecture 9 · Citric Acid Cycle",
@@ -6381,17 +6441,29 @@ window.NBME_QUIZZES = [
 "Citrate synthase"
 ],
 "a": 1,
-"e": "Step 1: The cycle rate is matched to the cell's need for ATP.\nStep 2: Isocitrate dehydrogenase is the rate-limiting step: ADP and Ca²⁺ stimulate it; ATP and NADH inhibit it.\nStep 3: Citrate synthase is inhibited by citrate, NADH and succinyl CoA; α-KGDH by succinyl CoA, NADH and high energy charge.\n\nTakeaway: IDH is the rate-limiting enzyme of the TCA cycle.",
+"e": "The citric acid cycle is regulated at three dehydrogenase steps, and isocitrate dehydrogenase is the rate-limiting one.\n\nIsocitrate dehydrogenase oxidatively decarboxylates isocitrate to α-ketoglutarate, producing NADH and CO₂. It responds directly to the cell's energy state. ADP activates it, signaling that energy is needed, and Ca²⁺ activates it, signaling muscle contraction and demand. ATP and NADH inhibit it, signaling that energy is plentiful.\n\nWhen isocitrate dehydrogenase slows in the fed state, citrate accumulates and is exported to the cytosol, where it supplies acetyl CoA for fatty acid synthesis and activates acetyl CoA carboxylase.\n\nTakeaway: Isocitrate dehydrogenase is rate-limiting: activated by ADP and Ca²⁺, inhibited by ATP and NADH.",
 "w": [
-"SDH is not a primary control point.",
+"Succinate dehydrogenase is complex II of the respiratory chain and is not the main regulated step.",
 "",
-"α-KGDH is inhibited by its products and energy charge.",
-"Fumarase is not a control point.",
-"Citrate synthase is inhibited by citrate, NADH and succinyl CoA."
+"α-Ketoglutarate dehydrogenase is also regulated but is not the rate-limiting step.",
+"Fumarase is not a regulated step.",
+"Citrate synthase is inhibited by citrate and ATP but is not rate-limiting."
 ],
 "fig": [
+"figs/lib/tca-wheel.svg",
 "figs/crs/tca-regulation"
+],
+"xp": {
+"ask": "The question asks which cycle enzyme is rate-limiting, stimulated by ADP and Ca²⁺ and inhibited by ATP and NADH. It is testing regulation of the cycle.",
+"core": "The citric acid cycle speeds up when the cell needs energy and slows when it has plenty. The main control point is isocitrate dehydrogenase.\n\nADP means energy is needed, so it switches the enzyme on. Calcium, released when muscle contracts, does the same. ATP and NADH mean energy is plentiful, so they switch it off.\n\nWhen the enzyme slows, citrate builds up and leaves the mitochondria, where it provides material for making fat.",
+"pick": [
+"Succinate dehydrogenase is tempting because it is unusual, sitting in the inner membrane. It is not the control point.",
+"",
+"α-Ketoglutarate dehydrogenase is tempting because similar signals regulate it. It is not the rate-limiting step.",
+"Fumarase is tempting as another cycle enzyme. It is not regulated this way.",
+"Citrate synthase is tempting as the first step of the cycle. It is regulated, but not rate-limiting."
 ]
+}
 },
 {
 "t": "Lecture 9 · Citric Acid Cycle",
@@ -6404,17 +6476,29 @@ window.NBME_QUIZZES = [
 "Citrate lyase"
 ],
 "a": 0,
-"e": "Step 1: TCA intermediates removed for biosynthesis must be replenished, or the cycle slows.\nStep 2: The most important anaplerotic reaction is pyruvate carboxylase: pyruvate + CO₂ + ATP + H₂O → oxaloacetate + ADP + Pi.\nStep 3: Other feeders: glutamate → α-KG, aspartate → OAA, isoleucine, methionine, valine and odd-chain FAs → succinyl CoA.\n\nTakeaway: Pyruvate carboxylase is the main anaplerotic reaction.",
+"e": "The citric acid cycle regenerates oxaloacetate with each turn. But during prolonged fasting the liver withdraws oxaloacetate to make glucose, so the cycle would run down unless it is replenished. Reactions that refill cycle intermediates are called anaplerotic.\n\nThe most important is pyruvate carboxylase. It adds CO₂ to pyruvate to make oxaloacetate inside the mitochondria, using biotin as its cofactor and ATP for energy. It is activated by acetyl CoA, which signals that more oxaloacetate is needed to condense with the acetyl CoA arriving from fatty acid oxidation. Pyruvate carboxylase is also the first step of gluconeogenesis from pyruvate.\n\nTakeaway: Pyruvate carboxylase (biotin, activated by acetyl CoA) is the main anaplerotic reaction replacing oxaloacetate.",
 "w": [
 "",
-"PEPCK removes oxaloacetate for gluconeogenesis.",
-"PDH makes acetyl CoA, which does not replenish intermediates.",
-"Malic enzyme is not the main anaplerotic reaction on the slide.",
-"Citrate lyase works in the cytosol for fatty acid synthesis."
+"PEPCK uses oxaloacetate to make PEP, so it removes rather than replaces it, and it needs no biotin.",
+"PDH supplies acetyl CoA, which needs oxaloacetate to condense with rather than replacing it.",
+"Malic enzyme converts malate to pyruvate and NADPH in the cytosol.",
+"Citrate lyase removes citrate from the cycle for fatty acid synthesis."
 ],
 "fig": [
+"figs/lib/tca-wheel.svg",
 "figs/crs/tca-anaplerotic"
+],
+"xp": {
+"ask": "The stem describes the fasting liver withdrawing oxaloacetate for gluconeogenesis and asks which biotin-dependent enzyme replaces it. It is testing anaplerosis.",
+"core": "The citric acid cycle uses oxaloacetate and makes it again each turn. But in fasting, the liver takes some away to build glucose, so it has to be topped back up.\n\nPyruvate carboxylase does that. It adds a CO₂ to pyruvate to make oxaloacetate, using biotin as its helper. Acetyl CoA switches it on, which makes sense: plenty of acetyl CoA means the cycle needs more oxaloacetate to pair with it.\n\nReactions that refill the cycle this way are called anaplerotic.",
+"pick": [
+"",
+"PEPCK is tempting because it is a gluconeogenesis enzyme acting on oxaloacetate. But it consumes oxaloacetate rather than making it.",
+"PDH is tempting because it feeds the cycle. It supplies acetyl CoA, which needs oxaloacetate as a partner.",
+"Malic enzyme is tempting because it involves a cycle intermediate. It works in the cytosol and makes pyruvate and NADPH.",
+"Citrate lyase is tempting as a cycle-related enzyme. It takes citrate out of the cycle."
 ]
+}
 },
 {
 "t": "Lecture 9 · Citric Acid Cycle",
@@ -6427,17 +6511,29 @@ window.NBME_QUIZZES = [
 "One fewer ATP"
 ],
 "a": 4,
-"e": "Step 1: NADH cannot cross the inner mitochondrial membrane.\nStep 2: The glycerophosphate shuttle passes the electrons to FAD → FADH₂, yielding 2 ATP per NADH.\nStep 3: The malate-aspartate shuttle regenerates mitochondrial NADH, yielding 3 ATP. The difference is 1 ATP per cytosolic NADH.\n\nTakeaway: Glycerophosphate shuttle = 2 ATP; malate-aspartate = 3 ATP.",
+"e": "NADH made in the cytosol during glycolysis cannot cross the inner mitochondrial membrane, so its electrons are carried in by a shuttle.\n\nThe malate-aspartate shuttle (liver, heart, kidney) transfers the electrons to mitochondrial NAD⁺, forming NADH that enters the chain at complex I. That yields about 2.5 ATP per cytosolic NADH.\n\nThe glycerol 3-phosphate shuttle (brain and skeletal muscle) works differently. Cytosolic glycerol 3-phosphate dehydrogenase uses NADH to reduce DHAP to glycerol 3-phosphate. The mitochondrial form of the enzyme, on the outer face of the inner membrane, passes those electrons to FAD, forming FADH₂, which delivers them to coenzyme Q and bypasses complex I. Skipping complex I means fewer protons pumped, so only about 1.5 ATP.\n\n2.5 − 1.5 = one ATP fewer per cytosolic NADH.\n\nTakeaway: The glycerol 3-phosphate shuttle (1.5 ATP) yields one ATP fewer than the malate-aspartate shuttle (2.5 ATP).",
 "w": [
-"The difference is 1 ATP, not 2.",
-"Three fewer would mean no ATP at all.",
-"The glycerophosphate shuttle yields less, not more.",
-"The shuttles differ in yield.",
+"Two fewer would mean the shuttle yields only 0.5 ATP.",
+"Three fewer would mean no ATP at all from that NADH.",
+"The FAD-linked shuttle yields fewer, not more, ATP.",
+"The two shuttles differ because one enters at complex I and the other bypasses it.",
 ""
 ],
 "fig": [
+"figs/crs/tca-mas-shuttle",
 "figs/crs/tca-gp-shuttle"
+],
+"xp": {
+"ask": "The question asks how many fewer ATP each cytosolic NADH yields with the glycerol 3-phosphate shuttle than with the malate-aspartate shuttle. It is testing the NADH shuttles.",
+"core": "NADH made outside the mitochondria cannot get in, so its electrons are ferried across.\n\nThe malate-aspartate shuttle hands them to mitochondrial NADH, which enters the chain at complex I and yields about 2.5 ATP.\n\nThe glycerol phosphate shuttle hands them to FAD instead. FADH₂ enters further along the chain, skipping complex I, so fewer protons are pumped and only about 1.5 ATP is made. That is one fewer.",
+"pick": [
+"Two fewer is tempting if you use older textbook values of 3 and 2. With the slide values of 2.5 and 1.5, the gap is one.",
+"Three fewer is tempting if you assume FADH₂ makes nothing. It still yields about 1.5.",
+"One more is tempting if you swap the shuttles. The FAD route gives fewer.",
+"No difference is tempting if you think electrons are electrons. Where they enter the chain decides how many protons are pumped.",
+""
 ]
+}
 },
 {
 "t": "Lecture 10 · Electron Transport Chain",
@@ -6450,18 +6546,29 @@ window.NBME_QUIZZES = [
 "Succinate dehydrogenase"
 ],
 "a": 0,
-"e": "Step 1: A running generator in a closed space produces carbon monoxide.\nStep 2: CO binds hemoglobin, lowering O₂ delivery while arterial PO₂ stays normal because PO₂ measures dissolved O₂.\nStep 3: CO also inhibits Complex IV, cytochrome c oxidase. All upstream carriers stay reduced, no protons are pumped and ATP synthesis stops. NADH builds up and is reoxidized by LDH, causing lactic acidosis.\n\nTakeaway: CO and cyanide inhibit Complex IV, cytochrome c oxidase, the terminal complex that cannot be bypassed.",
+"e": "A child found unresponsive beside a running engine in a closed garage has carbon monoxide poisoning. Pink skin and a normal arterial PO₂ both fit, because PO₂ measures oxygen dissolved in plasma, which is unaffected, while carboxyhemoglobin gives the skin a flushed appearance.\n\nCarbon monoxide harms the body in two ways. It binds hemoglobin far more tightly than oxygen, lowering oxygen-carrying capacity and shifting the remaining curve left so the oxygen that is carried is held more tightly. It also binds cytochrome c oxidase (complex IV), the final complex of the electron transport chain, at the site where oxygen is normally reduced to water. Cells can no longer use the oxygen that does arrive, so they switch to anaerobic glycolysis and lactate rises sharply.\n\nCyanide, azide and hydrogen sulfide block the same complex. Treatment is 100% oxygen, or hyperbaric oxygen in severe cases.\n\nTakeaway: Carbon monoxide binds both hemoglobin and cytochrome c oxidase (complex IV), causing tissue hypoxia with lactic acidosis.",
 "w": [
 "",
-"The bc₁ complex is Complex III, blocked by antimycin A.",
-"NADH dehydrogenase is Complex I, blocked by rotenone and amytal.",
-"The F₀ domain is blocked by oligomycin, not CO.",
-"Succinate dehydrogenase is Complex II, blocked by carboxin and TTFA."
+"Complex III (cytochrome bc₁) is the target of antimycin A.",
+"Complex I (NADH dehydrogenase) is the target of rotenone and amytal.",
+"The F₀ domain of ATP synthase is the target of oligomycin.",
+"Complex II (succinate dehydrogenase) is the target of malonate and carboxin."
 ],
 "fig": [
 "figs/crs/etc-inhibitors",
 "figs/crs/etc-chain"
+],
+"xp": {
+"ask": "The stem describes a child found near a running engine in a garage, pink, with a normal PO₂ and high lactate, and asks which mitochondrial enzyme the toxin also binds. It is testing where carbon monoxide acts in the electron transport chain.",
+"core": "An engine running in a closed space fills the air with carbon monoxide. It sticks to hemoglobin much more strongly than oxygen, so less oxygen is carried. The arterial PO₂ still looks normal because it only measures oxygen dissolved in the plasma.\n\nCarbon monoxide also reaches the mitochondria and occupies the oxygen site on complex IV, the last step of the electron transport chain. Even the oxygen that does arrive cannot be used.\n\nCells then make energy without oxygen, and lactic acid builds up.",
+"pick": [
+"",
+"Complex III is tempting as another part of the chain. Its classic inhibitor is antimycin A.",
+"Complex I is tempting as the start of the chain. Its classic inhibitors are rotenone and amytal.",
+"ATP synthase is tempting because energy production fails. Its classic inhibitor is oligomycin.",
+"Complex II is tempting as the remaining complex. Its inhibitors are malonate and carboxin."
 ]
+}
 },
 {
 "t": "Lecture 10 · Electron Transport Chain",
@@ -6474,17 +6581,29 @@ window.NBME_QUIZZES = [
 "High O₂ use, low ATP synthesis, high heat"
 ],
 "a": 4,
-"e": "Step 1: Unregulated fat burners often contain 2,4-dinitrophenol, a lipophilic proton carrier.\nStep 2: DNP lets protons re-enter the matrix without passing through ATP synthase, uncoupling electron transport from ATP synthesis.\nStep 3: The ETC runs at full speed trying to restore the gradient, so O₂ use rises, but little ATP is made and the energy is released as heat, causing hyperthermia.\n\nTakeaway: Uncoupler pattern = ↑ O₂ consumption, ↓ ATP, ↑ heat.",
+"e": "Some unregulated weight-loss products contain 2,4-dinitrophenol, a mitochondrial uncoupler, which explains this dangerous picture of fever, sweating and tachycardia.\n\nNormally the electron transport chain pumps protons out of the matrix to build a gradient, and ATP synthase lets them flow back in, capturing that energy as ATP. The two processes are coupled: the gradient itself limits how fast electrons can flow.\n\nAn uncoupler is a lipid-soluble weak acid that ferries protons back across the inner membrane, bypassing ATP synthase. The gradient collapses, so little ATP is made. With nothing holding it back, the electron transport chain runs at maximum speed, so oxygen consumption rises sharply. The energy released by electron flow appears as heat instead of being stored in ATP, which is why body temperature climbs so dangerously.\n\nTakeaway: Uncouplers give high oxygen consumption, low ATP synthesis and excess heat.",
 "w": [
-"O₂ use rises rather than falls with an uncoupler.",
-"Low O₂ use with low ATP is the pattern of an ETC inhibitor such as cyanide.",
-"O₂ use rises sharply, and heat production is high.",
-"ATP synthesis falls, not rises, with an uncoupler.",
+"Low oxygen use with high ATP synthesis does not fit any uncoupler.",
+"Low oxygen use with low ATP and low heat describes a chain inhibitor instead.",
+"Oxygen use rises with an uncoupler rather than staying normal, and heat rises.",
+"High ATP synthesis with low heat is the opposite of uncoupling.",
 ""
 ],
 "fig": [
+"figs/lib/etc-oxygraph.svg",
 "figs/crs/etc-mitchell"
+],
+"xp": {
+"ask": "The stem describes a man with a temperature of 41 °C, sweating and tachycardia after taking an unregulated supplement, and asks what his muscle would show. It is testing uncouplers of oxidative phosphorylation.",
+"core": "Mitochondria make ATP in two linked steps. The electron transport chain uses oxygen and pumps protons out, building up pressure across the membrane. ATP synthase lets the protons back in and uses that flow to make ATP.\n\nAn uncoupler opens a leak for protons, so they return without passing through ATP synthase. The pressure drains away and little ATP is made.\n\nThe electron transport chain keeps running flat out, consuming lots of oxygen, but its energy simply turns into heat. That is why his temperature is so high.",
+"pick": [
+"Low oxygen use with high ATP is tempting as a picture of efficient mitochondria. It is the opposite of uncoupling.",
+"Low everything describes a blocked chain. An uncoupler speeds oxygen use up.",
+"Normal oxygen use is tempting if you think only ATP production is affected. The chain actually runs faster.",
+"High ATP with low heat is tempting if you imagine a supplement making muscle more efficient. Uncouplers waste energy as heat.",
+""
 ]
+}
 },
 {
 "t": "Lecture 10 · Electron Transport Chain",
@@ -6497,18 +6616,30 @@ window.NBME_QUIZZES = [
 "Carboxin"
 ],
 "a": 1,
-"e": "Step 1: Both ATP synthesis and O₂ use stopped, so either an ETC inhibitor or an ATP synthase inhibitor was added.\nStep 2: An uncoupler restores O₂ use only if the electron transport chain itself is still intact. Here DNP restored O₂ use, so the electron carriers are not blocked.\nStep 3: The block was therefore at ATP synthase. Oligomycin closes the F₀ proton channel; once DNP gives protons another way back, electron transport resumes but ATP still cannot be made.\n\nTakeaway: Oligomycin stops ATP synthesis and O₂ use, and an uncoupler restores O₂ use but not ATP.",
+"e": "Isolated mitochondria given malate, ADP and phosphate consume oxygen and make ATP. The added compound stopped both, and the response to 2,4-dinitrophenol tells you what kind of block it was.\n\nIf the electron transport chain itself were blocked (rotenone at complex I, antimycin A at complex III, cyanide at complex IV), electrons could not reach oxygen at all. An uncoupler only dissipates the proton gradient, so oxygen consumption would stay at zero.\n\nIf ATP synthase is blocked, oxygen use stops for a different reason: the protons pumped out cannot return, the gradient becomes so steep that further pumping stalls, and electron flow halts. Adding DNP lets protons leak back across, relieving the gradient. The chain restarts and oxygen consumption returns, but ATP synthase is still blocked, so no ATP is made.\n\nThat is exactly the pattern described, so the first compound was oligomycin, which binds the F₀ proton channel of ATP synthase.\n\nTakeaway: If DNP restores oxygen consumption but not ATP synthesis, the block was at ATP synthase.",
 "w": [
-"Antimycin A blocks Complex III, so DNP could not restore O₂ use.",
+"Antimycin A blocks complex III, and DNP could not restore oxygen consumption.",
 "",
-"Cyanide blocks Complex IV, so no uncoupler could restore O₂ use.",
-"Rotenone blocks Complex I, so DNP could not restore O₂ use with malate.",
-"Carboxin blocks Complex II, which malate-derived NADH does not use."
+"Cyanide blocks complex IV, and DNP could not restore oxygen consumption.",
+"Rotenone blocks complex I, so with malate as the substrate oxygen use could not resume.",
+"Carboxin blocks complex II, which malate-driven respiration does not depend on."
 ],
 "fig": [
+"figs/lib/etc-oxygraph.svg",
 "figs/crs/etc-inhibitors",
 "figs/crs/etc-mitchell"
+],
+"xp": {
+"ask": "The stem describes mitochondria in which a compound stops both ATP synthesis and oxygen use, after which DNP restores oxygen use but not ATP synthesis. It is testing how to distinguish chain inhibitors from ATP synthase inhibitors.",
+"core": "There are two ways to stop mitochondria using oxygen. You can block the electron transport chain, so electrons never reach oxygen. Or you can block ATP synthase, so protons pile up outside until pumping can no longer continue.\n\nDNP tells them apart. It lets protons leak back in. If the chain itself is blocked, that changes nothing and oxygen use stays at zero. If only ATP synthase was blocked, releasing the pressure lets the chain restart, so oxygen use returns, but ATP still cannot be made.\n\nThat is what happened here, so the first compound blocked ATP synthase: oligomycin.",
+"pick": [
+"Antimycin A is tempting because it also stops oxygen use. But it blocks complex III, and DNP cannot bypass that.",
+"",
+"Cyanide is tempting as the best-known respiratory inhibitor. It blocks complex IV, which DNP cannot work around.",
+"Rotenone is tempting because malate feeds complex I. Blocking complex I would keep oxygen use at zero here.",
+"Carboxin is tempting as another inhibitor. It blocks complex II, which is not the route malate uses."
 ]
+}
 },
 {
 "t": "Lecture 10 · Electron Transport Chain",
@@ -6521,17 +6652,28 @@ window.NBME_QUIZZES = [
 "Transfer from Complex IV to molecular oxygen"
 ],
 "a": 2,
-"e": "Step 1: Statins inhibit HMG-CoA reductase, the rate-limiting step of the mevalonate pathway.\nStep 2: Coenzyme Q is built from isoprenoid units made by this pathway, so statins lower CoQ levels.\nStep 3: CoQ is the lipid-soluble mobile carrier that takes electrons from Complexes I and II to Complex III. Less CoQ means less ATP in muscle, causing myopathy and sometimes lactic acidosis.\n\nTakeaway: Statins ↓ CoQ, the carrier from Complexes I and II to III → myopathy.",
+"e": "Statins inhibit HMG CoA reductase, lowering mevalonate. Mevalonate leads to farnesyl pyrophosphate, which supplies the isoprenoid tail of ubiquinone (coenzyme Q10). That tail anchors coenzyme Q in the inner mitochondrial membrane, where it diffuses freely.\n\nCoenzyme Q is the mobile carrier that collects electrons from complex I (from NADH) and from complex II (from succinate via FADH₂), along with other flavoproteins such as the one in fatty acid oxidation, and delivers them to complex III. With less coenzyme Q in muscle mitochondria, that transfer slows, so electron flow and ATP production may fall and muscles ache and tire. This is one proposed explanation for statin-associated muscle symptoms.\n\nThe other steps use different carriers: FMN within complex I, FAD within complex II, cytochrome c between complexes III and IV, and complex IV's own heme and copper centers for the final step to oxygen.\n\nTakeaway: Coenzyme Q carries electrons from complexes I and II to complex III, and statins reduce its synthesis.",
 "w": [
-"Succinate to FAD happens inside Complex II and does not use CoQ.",
-"NADH to FMN happens inside Complex I and does not use CoQ.",
+"Transfer from succinate to FAD happens within complex II and does not involve coenzyme Q.",
+"Transfer from NADH to FMN happens within complex I and does not involve coenzyme Q.",
 "",
-"Cytochrome c carries electrons from III to IV and is a heme protein, not an isoprenoid.",
-"Transfer to O₂ happens inside Complex IV."
+"Transfer from complex III to complex IV uses cytochrome c.",
+"Transfer from complex IV to oxygen uses that complex's heme and copper centers."
 ],
 "fig": [
 "figs/crs/etc-chain"
+],
+"xp": {
+"ask": "The stem describes muscle pain on a high-dose statin, explained partly by less of an electron carrier that shares precursors with cholesterol. It asks which step of electron transport is affected, testing coenzyme Q.",
+"core": "Statins block the step that makes mevalonate. Mevalonate is used for cholesterol, but also for the tail of coenzyme Q10.\n\nCoenzyme Q is the shuttle inside the inner mitochondrial membrane. It picks up electrons from complex I and complex II and carries them to complex III. It is the only carrier that serves both entry points.\n\nWith less coenzyme Q, muscle mitochondria make ATP less efficiently, which may explain the aching and fatigue.",
+"pick": [
+"Succinate to FAD is tempting because complex II feeds coenzyme Q. But that first transfer happens inside complex II itself.",
+"NADH to FMN is tempting for the same reason at complex I. That transfer is internal to the complex.",
+"",
+"Complex III to IV is tempting because it is also a mobile carrier step. That carrier is cytochrome c, a protein, not coenzyme Q.",
+"Complex IV to oxygen is tempting as the final step. It uses the complex's own metal centers."
 ]
+}
 },
 {
 "t": "Lecture 10 · Electron Transport Chain",
@@ -6544,17 +6686,28 @@ window.NBME_QUIZZES = [
 "Tay-Sachs disease"
 ],
 "a": 1,
-"e": "Step 1: Infant onset, neurological regression and elevated lactate suggest a disorder of mitochondrial energy production.\nStep 2: Symmetric lesions in the basal ganglia, brainstem, thalamus and cerebellum are typical of Leigh syndrome, subacute necrotizing encephalomyelopathy.\nStep 3: It is caused by mutations, in nuclear or mitochondrial DNA, affecting the PDH complex, ETC or ATP synthase.\n\nTakeaway: Leigh syndrome = defective mitochondrial ATP production in infancy → lactic acidosis and symmetric basal ganglia and brainstem lesions.",
+"e": "Developmental regression, hypotonia, ptosis and irregular breathing in an infant, with a raised CSF lactate and symmetric lesions of the basal ganglia and brainstem on MRI, is Leigh syndrome (subacute necrotizing encephalomyelopathy).\n\nLeigh syndrome is caused by defects in oxidative phosphorylation. Mutations can be in nuclear DNA or in mitochondrial DNA, and they affect complexes of the electron transport chain, ATP synthase (as here, in the MT-ATP6 gene) or the PDH complex. Mitochondrial DNA is inherited only from the mother, and the proportion of mutated mitochondria varies between tissues, a feature called heteroplasmy, which is why severity varies.\n\nThe brain regions with the highest energy demand are damaged first, giving the characteristic symmetric basal ganglia and brainstem lesions, with brainstem involvement explaining the irregular breathing and eye signs. Failure of oxidative phosphorylation forces anaerobic glycolysis, raising lactate in blood and CSF.\n\nTakeaway: Leigh syndrome: oxidative phosphorylation defect, raised lactate, symmetric basal ganglia and brainstem lesions.",
 "w": [
-"Von Gierke disease causes fasting hypoglycemia and hepatomegaly.",
+"Von Gierke disease is a glycogen storage disorder with hypoglycemia and hepatomegaly.",
 "",
-"OTC deficiency causes hyperammonemia rather than lactic acidosis.",
-"PKU causes intellectual disability from high phenylalanine, without these lesions.",
-"Tay-Sachs is a lysosomal storage disease with a cherry-red spot, not lactic acidosis."
+"Ornithine transcarbamylase deficiency causes hyperammonemia with orotic aciduria, not these MRI findings.",
+"Phenylketonuria causes intellectual disability with a musty odor and is detected on newborn screening.",
+"Tay-Sachs disease causes a cherry-red macula and hyperacusis, without raised lactate."
 ],
 "fig": [
 "figs/crs/etc-overview"
+],
+"xp": {
+"ask": "The stem describes an infant with developmental regression, brainstem signs, raised CSF lactate, symmetric basal ganglia lesions and a mitochondrial ATP synthase mutation. It asks for the diagnosis, testing Leigh syndrome.",
+"core": "Some genes for the mitochondria's energy machinery sit in mitochondrial DNA, which is passed down only from the mother. A mutation there can cripple ATP production.\n\nThe brain is the hungriest organ, and the parts that work hardest, the basal ganglia and brainstem, are damaged first. That gives the symmetric lesions on MRI, along with loss of skills, low muscle tone, droopy eyelids and abnormal breathing.\n\nBecause cells cannot make ATP with oxygen, they fall back on glycolysis, so lactate rises in the blood and spinal fluid. This picture is Leigh syndrome.",
+"pick": [
+"Von Gierke disease is tempting because it also raises lactate. But it causes low blood sugar and a big liver, not brain lesions.",
+"",
+"OTC deficiency is tempting as another inherited infant illness. It causes high ammonia, and the MRI findings do not fit.",
+"Phenylketonuria is tempting as a classic metabolic disease. It is picked up on newborn screening and does not raise lactate.",
+"Tay-Sachs is tempting because it also causes regression in infancy. It has a cherry-red macula and no lactate rise."
 ]
+}
 },
 {
 "t": "Lecture 10 · Electron Transport Chain",
@@ -6567,18 +6720,29 @@ window.NBME_QUIZZES = [
 "Each step moves to a more negative E₀, absorbing free energy"
 ],
 "a": 3,
-"e": "Step 1: A pair with a negative E₀ tends to lose electrons; a pair with a positive E₀ tends to accept them.\nStep 2: The respiratory chain complexes are arranged in order of increasingly positive redox potential, from NADH at −0.32 V to O₂ at +0.82 V.\nStep 3: Electron transfer down this gradient is highly exergonic, and the free energy released is used to pump protons.\n\nTakeaway: Electrons flow from negative to positive E₀; the ETC is arranged by increasingly positive redox potential.",
+"e": "Electrons move spontaneously from a carrier that holds them loosely to one that holds them tightly. Standard reduction potential (E₀′) measures that tendency: the more positive the value, the greater the affinity for electrons.\n\nThe chain is arranged in order of increasing E₀′: NAD⁺/NADH at −0.32 V, FMN at −0.22 V, coenzyme Q, the cytochromes (cytochrome c at +0.22 V) and finally oxygen at +0.82 V. At every step, electrons move to a more positive potential, which is energetically downhill.\n\nThe free energy released is given by ΔG°′ = −nFΔE₀′. The total drop from NADH to oxygen is about 1.14 V, releasing roughly 220 kJ/mol, more than enough to pump protons at complexes I, III and IV and build the gradient that drives ATP synthase.\n\nTakeaway: Electrons flow from NADH to oxygen because each step has a more positive E₀′, releasing free energy.",
 "w": [
-"O₂ is the final acceptor and does not donate electrons.",
-"Proton pumping is driven by electron flow, not the other way round.",
-"Complex V makes ATP; it does not hydrolyze it to drive electrons.",
+"Oxygen is the final acceptor and does not donate electrons back.",
+"Proton pumping is a consequence of electron flow, not its cause.",
+"ATP hydrolysis does not drive electron flow; electron flow drives ATP synthesis.",
 "",
-"Moving to a more negative E₀ would require energy input."
+"Moving to a more negative potential would absorb energy, and the values show the opposite."
 ],
 "fig": [
 "figs/crs/etc-redox",
 "figs/crs/etc-chain"
+],
+"xp": {
+"ask": "The stem gives reduction potentials for four carriers and asks why electrons flow spontaneously from NADH to oxygen. It is testing redox potential and free energy.",
+"core": "Some molecules hold electrons more tightly than others. Reduction potential is the measure: the more positive the number, the more strongly that molecule pulls electrons in.\n\nThe electron transport chain is arranged from the weakest grip to the strongest. NADH holds electrons loosely, at −0.32. Oxygen holds them very tightly, at +0.82. Each carrier in between pulls a little harder than the one before.\n\nSo electrons roll downhill from one carrier to the next, releasing energy at each step. That energy is used to pump protons.",
+"pick": [
+"Oxygen donating electrons back is tempting as a way to keep the chain going. Oxygen is the end of the line; it accepts and forms water.",
+"Protons pumped first is tempting because pumping and electron flow happen together. But electron flow drives the pumping, not the other way round.",
+"ATP pushing electrons is tempting because ATP synthase is part of the system. ATP is the product, not the driver.",
+"",
+"More negative potential is the direction reversed. Going more negative would require energy rather than releasing it."
 ]
+}
 },
 {
 "t": "Lecture 10 · Electron Transport Chain",
@@ -6591,17 +6755,29 @@ window.NBME_QUIZZES = [
 "No proton gradient because the ETC is absent"
 ],
 "a": 0,
-"e": "Step 1: Interscapular brown adipose tissue in newborns contains uncoupling protein 1, thermogenin, in the inner mitochondrial membrane.\nStep 2: UCP-1 lets protons flow back into the matrix without passing through ATP synthase.\nStep 3: Electron transport and O₂ use continue, but much less ATP is made for each O₂ used, so the P:O ratio is low and the energy is released as heat. This is non-shivering thermogenesis.\n\nTakeaway: Brown fat UCP-1 uncouples → more O₂ per ATP → heat.",
+"e": "Newborns cannot shiver effectively, so they generate heat chemically in brown adipose tissue, which is concentrated between the shoulder blades, around the neck and around the kidneys. Brown fat cells are packed with mitochondria, which give the tissue its color.\n\nTheir inner mitochondrial membranes contain uncoupling protein 1 (UCP-1, thermogenin), a proton channel. When noradrenaline stimulates these cells, lipolysis releases fatty acids that activate UCP-1. Protons then flow back into the matrix through UCP-1 instead of through ATP synthase.\n\nThe proton gradient is therefore dissipated as heat rather than captured as ATP. Because the gradient no longer builds up to restrain it, the electron transport chain runs quickly and oxygen consumption is high, while ATP production per oxygen consumed is low. In other words, more oxygen is used per ATP made than in liver mitochondria.\n\nTakeaway: UCP-1 in brown fat uncouples respiration from ATP synthesis, producing heat with a high oxygen cost per ATP.",
 "w": [
 "",
-"Uncoupling lowers the P:O ratio.",
-"Uncoupling makes ATP synthesis less efficient, not more.",
-"Thermogenin is a proton channel and does not inhibit Complex IV.",
-"Brown fat mitochondria have an active ETC and gradient."
+"A higher P:O ratio means more ATP per oxygen, the opposite of uncoupling.",
+"Fewer oxygen molecules per ATP describes more efficient coupling, not UCP-1.",
+"Thermogenin is a proton channel; it does not inhibit complex IV.",
+"Brown fat mitochondria have a full electron transport chain and do build a gradient; UCP-1 dissipates it."
 ],
 "fig": [
+"figs/lib/etc-oxygraph.svg",
 "figs/crs/etc-mitchell"
+],
+"xp": {
+"ask": "The stem describes a newborn keeping warm without shivering and asks how her brown fat mitochondria differ from liver mitochondria. It is testing non-shivering thermogenesis.",
+"core": "Newborns cannot shiver well, so they make heat another way, using brown fat between the shoulder blades.\n\nBrown fat mitochondria contain a protein called UCP-1, or thermogenin, which lets protons leak back into the matrix without passing through ATP synthase. The energy that would have been stored as ATP escapes as heat.\n\nBecause the proton pressure never builds up, the chain keeps running fast and uses plenty of oxygen while producing little ATP. So brown fat uses more oxygen for each ATP it makes.",
+"pick": [
+"",
+"A higher P:O ratio is tempting because it sounds like better performance. Uncoupling lowers ATP per oxygen, not raises it.",
+"Fewer oxygen per ATP is tempting if you read UCP-1 as making the cell efficient. It does the opposite.",
+"Inhibited complex IV is tempting because thermogenin sounds like an inhibitor. It is a proton channel, and the chain actually speeds up.",
+"No proton gradient at all is tempting because the gradient is dissipated. The chain still pumps protons; they just leak back through UCP-1."
 ]
+}
 },
 {
 "t": "Lecture 10 · Electron Transport Chain",
@@ -6614,17 +6790,29 @@ window.NBME_QUIZZES = [
 "Valinomycin"
 ],
 "a": 2,
-"e": "Step 1: The ATP–ADP translocase in the inner mitochondrial membrane exchanges matrix ATP for cytosolic ADP.\nStep 2: Atractyloside inhibits the translocase. ADP cannot enter, so ATP synthase runs out of substrate.\nStep 3: Through respiratory control, electron transport and O₂ use then slow down too.\n\nTakeaway: Atractyloside inhibits the ATP–ADP translocase.",
+"e": "ATP synthase sits in the inner mitochondrial membrane and makes ATP in the matrix, but ATP is used throughout the cell, and ADP and phosphate must be brought back in. The adenine nucleotide translocase (ANT, the ADP/ATP carrier) exchanges matrix ATP for cytosolic ADP, one for one. A separate phosphate carrier brings in Pi with a proton.\n\nAtractyloside, from a Mediterranean thistle, binds the adenine nucleotide translocase and blocks this exchange. ADP cannot reach the matrix, so ATP synthase has no substrate, the proton gradient is not discharged, and electron flow and oxygen consumption fall. The trace looks much like that produced by an ATP synthase inhibitor, even though the enzyme itself is untouched.\n\nThe others act elsewhere: antimycin A on complex III, 2,4-dinitrophenol as an uncoupler, oligomycin on the F₀ channel of ATP synthase, and valinomycin as a K⁺ ionophore.\n\nTakeaway: Atractyloside blocks the ADP/ATP translocase, starving ATP synthase of ADP.",
 "w": [
-"Antimycin A blocks Complex III.",
-"DNP is an uncoupler; it does not block ATP and ADP exchange.",
+"Antimycin A blocks electron transfer at complex III.",
+"2,4-Dinitrophenol carries protons across the membrane as an uncoupler.",
 "",
-"Oligomycin blocks the F₀ proton channel of ATP synthase.",
-"Valinomycin is an ionophore that uncouples oxidative phosphorylation."
+"Oligomycin blocks the F₀ proton channel of ATP synthase itself, not nucleotide transport.",
+"Valinomycin carries K⁺ across the membrane and dissipates the electrical gradient."
 ],
 "fig": [
+"figs/lib/etc-oxygraph.svg",
 "figs/crs/etc-mitchell"
+],
+"xp": {
+"ask": "The question asks which compound blocks ADP entry into, and ATP exit from, the mitochondrial matrix. It is testing the adenine nucleotide translocase.",
+"core": "ATP is made inside the mitochondrial matrix but used all over the cell, so there is a carrier that swaps finished ATP going out for fresh ADP coming in. It is called the adenine nucleotide translocase.\n\nAtractyloside blocks that carrier. ADP can no longer get in, so ATP synthase has nothing to work with. The protons stay outside, the gradient stays steep, and the electron transport chain slows down.\n\nThe result looks like blocking ATP synthase, even though the enzyme itself is fine.",
+"pick": [
+"Antimycin A is tempting as a well-known inhibitor. It blocks electron transfer at complex III.",
+"2,4-Dinitrophenol is tempting because it also affects the membrane. It carries protons across, acting as an uncoupler.",
+"",
+"Oligomycin is tempting because its effect looks similar. It blocks the proton channel of ATP synthase, not the nucleotide carrier.",
+"Valinomycin is tempting as another membrane-active compound. It carries potassium, not adenine nucleotides."
 ]
+}
 }
 ]
 },
