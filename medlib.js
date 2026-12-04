@@ -155,6 +155,187 @@ window.MEDLIB = [
 ]
 },
 {
+"id": "complex-lipids",
+"subj": "Biochemistry",
+"sec": "Lipid metabolism",
+"topic": "Phospholipids, sphingolipids and the lysosomal storage diseases",
+"tags": [
+"DPPC",
+"surfactant",
+"L/S ratio",
+"PIP2",
+"phospholipase C",
+"IP3",
+"DAG",
+"phospholipase A2",
+"GPI anchor",
+"PNH",
+"CD55",
+"CD59",
+"Tay-Sachs",
+"Gaucher",
+"Fabry",
+"Krabbe",
+"psychosine",
+"Niemann-Pick",
+"metachromatic leukodystrophy",
+"cherry-red spot"
+],
+"body": "Glycerophospholipids have fatty acids at sn-1 and sn-2 and a head group at sn-3. Dipalmitoylphosphatidylcholine (DPPC) is the main surfactant lipid from type II pneumocytes; an L/S ratio of 2 or more signals lung maturity. PIP₂ is split by phospholipase C (Gq receptors such as α1) into IP₃ (Ca²⁺ release) and DAG (protein kinase C). Phospholipase A₂ (snake venom, inflammation) releases arachidonic acid from sn-2 and leaves detergent-like lysophospholipid. Phosphatidylinositol also forms the GPI anchor; in PNH a PIGA mutation removes GPI-anchored CD55 and CD59, so complement lyses red cells and drives thrombosis.\n\nSphingolipids are degraded stepwise in lysosomes; a missing enzyme stores the molecule before it. Tay-Sachs: hexosaminidase A, GM2, cherry-red spot without organomegaly. Niemann-Pick: sphingomyelinase, foam cells with zebra bodies, hepatosplenomegaly, cherry-red spot in type A. Gaucher: glucocerebrosidase, crumpled-paper macrophages, splenomegaly, bone crises, enzyme replacement. Fabry: α-galactosidase A, Gb3, X-linked, painful neuropathy, angiokeratomas, hypohidrosis, renal failure. Krabbe: galactocerebrosidase, psychosine kills oligodendrocytes, globoid cells. Metachromatic leukodystrophy: arylsulfatase A, sulfatide. All are autosomal recessive except Fabry (and Hunter).",
+"figs": [
+{
+"src": "figs/lib/sphingolipidoses.svg",
+"cap": "Sphingolipid breakdown in the lysosome, with the enzyme and storage disease at each step."
+}
+],
+"qs": [
+"ncb142",
+"ncb143",
+"ncb144",
+"ncb145",
+"ncb146",
+"ncb147",
+"ncb148",
+"ncb149",
+"ncb150"
+]
+},
+{
+"id": "eicosanoids",
+"subj": "Biochemistry",
+"sec": "Lipid metabolism",
+"topic": "Eicosanoids and the drugs that act on them",
+"tags": [
+"arachidonic acid",
+"linoleic acid",
+"phospholipase A2",
+"lipocortin",
+"corticosteroids",
+"COX-1",
+"COX-2",
+"PGH2 synthase",
+"peroxidase",
+"aspirin",
+"NSAIDs",
+"celecoxib",
+"thromboxane A2",
+"prostacyclin",
+"5-lipoxygenase",
+"leukotrienes",
+"zileuton",
+"montelukast",
+"aspirin-exacerbated respiratory disease"
+],
+"body": "Arachidonic acid (from dietary linoleate) is released from membrane sn-2 by phospholipase A₂; corticosteroids block this via lipocortin, so they lower prostaglandins and leukotrienes together. All cells except mature red cells make eicosanoids.\n\nCyclic pathway: PGH₂ synthase has cyclooxygenase activity (arachidonate + 2 O₂ → PGG₂) and peroxidase activity (PGG₂ → PGH₂ using GSH). PGH₂ becomes TXA₂ in platelets (COX-1; aggregation, vasoconstriction), PGI₂ in endothelium (largely COX-2; anti-aggregation, vasodilation) and PGE₂/PGF₂α. Aspirin irreversibly acetylates COX; anucleate platelets cannot replace it, so the effect lasts their 7–10 day life. Selective COX-2 inhibitors spare the stomach but lower PGI₂ while sparing TXA₂, raising thrombotic risk.\n\nLinear pathway: 5-lipoxygenase makes 5-HPETE and LTA₄, then LTB₄ (neutrophil chemotaxis) and LTC₄, LTD₄, LTE₄ (bronchoconstriction, SRS-A). Zileuton blocks 5-LOX; montelukast and zafirlukast block the CysLT receptor. NSAIDs shunt arachidonate to 5-LOX, causing wheeze in aspirin-exacerbated respiratory disease (asthma with nasal polyps).",
+"figs": [
+{
+"src": "figs/lib/eicosanoid-cascade.svg",
+"cap": "The arachidonic acid cascade with the site of action of steroids, NSAIDs, zileuton and leukotriene receptor blockers."
+}
+],
+"qs": [
+"ncb151",
+"ncb152",
+"ncb153",
+"ncb154",
+"ncb155",
+"ncb156",
+"ncb157",
+"ncb158"
+]
+},
+{
+"id": "lipoproteins",
+"subj": "Biochemistry",
+"sec": "Lipid metabolism",
+"topic": "Lipoprotein transport and its disorders",
+"tags": [
+"chylomicron",
+"VLDL",
+"IDL",
+"LDL",
+"HDL",
+"apo B-48",
+"apo B-100",
+"apo C-II",
+"apo E",
+"apo A-I",
+"LPL",
+"LDL receptor",
+"SREBP",
+"statin",
+"CETP",
+"LCAT",
+"ABCA1",
+"Tangier",
+"fish-eye disease",
+"abetalipoproteinemia",
+"MTP",
+"vitamin E",
+"type I",
+"type III",
+"atherosclerosis",
+"foam cell"
+],
+"body": "Exogenous route: the intestine packages dietary fat in chylomicrons (apo B-48); apo C-II activates capillary lipoprotein lipase; remnants are cleared by the liver via apo E. Endogenous route: the liver secretes VLDL (apo B-100), which LPL converts to IDL and LDL; LDL is taken up by the LDL receptor. Reverse transport: ABCA1 loads cholesterol onto apo A-I to form HDL, LCAT esterifies it, CETP swaps HDL esters for VLDL/LDL triglyceride, and the liver takes up HDL esters (SR-B1).\n\nType I (LPL or apo C-II): creamy chylomicron layer over clear plasma, pancreatitis, eruptive xanthomas, no added atherosclerosis. Type IIa (LDL receptor or apo B-100): high LDL, tendon xanthomas. Type III (apo E2/E2): remnants, cholesterol and TAG both high, palmar xanthomas. Type IV: VLDL overproduction. Abetalipoproteinemia (MTP): no apo B lipoproteins, steatorrhea, acanthocytes; give vitamin E. Tangier (ABCA1): HDL near zero, orange tonsils, neuropathy. LCAT deficiency: corneal clouding, anemia and renal disease; fish-eye disease is partial, without renal disease. CETP inhibitors raise HDL ester and lower LDL.\n\nStatins lower hepatocyte cholesterol, activating SREBP-2 and raising LDL receptors. Atherosclerosis begins as the fatty streak: macrophages take up oxidized LDL through unregulated scavenger receptors and become foam cells.",
+"figs": [
+{
+"src": "figs/lib/lipoprotein-map.svg",
+"cap": "Lipoprotein transport drawn as three transit lines, with each disorder marked where it breaks the route."
+}
+],
+"qs": [
+"ncb159",
+"ncb160",
+"ncb161",
+"ncb162",
+"ncb163",
+"ncb164",
+"ncb165",
+"ncb166"
+]
+},
+{
+"id": "cholesterol-synthesis",
+"subj": "Biochemistry",
+"sec": "Lipid metabolism",
+"topic": "Cholesterol synthesis and its regulation",
+"tags": [
+"HMG CoA reductase",
+"mevalonate",
+"IPP",
+"farnesyl-PP",
+"squalene",
+"lanosterol",
+"7-dehydrocholesterol",
+"Smith-Lemli-Opitz",
+"DHCR7",
+"SREBP-2",
+"SCAP",
+"Insig",
+"AMPK",
+"insulin",
+"statins",
+"ubiquinone",
+"CoQ10",
+"myopathy"
+],
+"body": "Acetyl CoA → HMG CoA → (HMG CoA reductase, rate-limiting, NADPH) mevalonate → IPP → farnesyl-PP → squalene → lanosterol → 7-dehydrocholesterol → (DHCR7) cholesterol. Farnesyl-PP also supplies ubiquinone (CoQ10), dolichol and protein prenyl groups. Mitochondrial HMG CoA instead goes to ketone bodies via HMG CoA lyase, so blocking the reductase does not stop ketogenesis.\n\nRegulation of HMG CoA reductase: low ER cholesterol lets SCAP carry SREBP-2 to the Golgi for cleavage, so transcription of the reductase and LDL receptor rises; high sterols make Insig retain SREBP and promote ubiquitination and degradation of the reductase; AMPK and glucagon phosphorylate and inactivate it, and insulin dephosphorylates and activates it and increases its synthesis.\n\nSmith-Lemli-Opitz: DHCR7 deficiency, high 7-DHC, low cholesterol, 2–3 toe syndactyly, ptosis, hypotonia. Statins lower mevalonate; less farnesyl-PP means less ubiquinone, a proposed cause of statin myopathy.",
+"figs": [
+{
+"src": "figs/lib/cholesterol-feedback.svg",
+"cap": "The SREBP-2 sensing loop and the three controls on HMG CoA reductase."
+}
+],
+"qs": [
+"ncb167",
+"ncb168",
+"ncb169",
+"ncb170",
+"ncb171"
+]
+},
+{
 "id": "ec-coupling-cardiac",
 "subj": "Physiology",
 "sec": "Cardiac muscle & contraction",

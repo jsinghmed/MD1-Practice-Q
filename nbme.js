@@ -4885,13 +4885,27 @@ window.NBME_QUIZZES = [
 "Platelet-activating factor"
 ],
 "a": 0,
-"e": "• Preterm birth plus ground-glass lungs is neonatal respiratory distress syndrome.\n• Dipalmitoylphosphatidylcholine (DPPC, lecithin) is the main surfactant phospholipid; it lowers alveolar surface tension and prevents collapse.\n• Fetal maturity is judged by an L/S ratio above 2.",
+"e": "Grunting and retractions within an hour of birth in a 32-week infant, with a ground-glass chest x-ray, is neonatal respiratory distress syndrome. The lungs have not yet made enough surfactant, which normally appears in adequate amounts around 34–35 weeks.\n\nSurfactant is a mixture of phospholipids and proteins secreted by type II pneumocytes. Its main active component is dipalmitoylphosphatidylcholine (DPPC), a lecithin with two saturated palmitate chains. Those straight chains pack tightly at the air–water interface and sharply lower surface tension, especially as alveoli shrink during expiration. Without enough DPPC, surface tension stays high, small alveoli collapse at the end of each breath (diffuse atelectasis, the ground-glass pattern), compliance falls and the infant works hard to breathe.\n\nFetal lung maturity is assessed by the lecithin/sphingomyelin ratio in amniotic fluid; a ratio of 2 or more suggests mature lungs. Maternal corticosteroids before preterm delivery speed up surfactant production.\n\nTakeaway: Dipalmitoylphosphatidylcholine is the main surfactant lipid; its deficiency causes neonatal RDS.",
 "w": [
 "",
-"PIP2 is a signaling lipid cleaved by phospholipase C.",
+"PIP₂ is a signaling phospholipid split by phospholipase C; it is not the surfactant component.",
 "Sphingomyelin is the reference lipid in the L/S ratio, not the active surfactant.",
-"Cardiolipin is in the inner mitochondrial membrane.",
-"PAF mediates anaphylaxis."
+"Cardiolipin is found in the inner mitochondrial membrane, not surfactant.",
+"Platelet-activating factor is an inflammatory ether lipid, not a surfactant."
+],
+"xp": {
+"ask": "The stem describes a 32-week infant with respiratory distress and a ground-glass x-ray, and asks which molecule made by type II pneumocytes is lacking. It is testing the chemistry of surfactant.",
+"core": "Each alveolus is lined by a thin film of water, and the pull of that water tends to collapse it. Surfactant breaks that pull.\n\nSurfactant is made by type II pneumocytes, and its main ingredient is a phospholipid called dipalmitoylphosphatidylcholine, or DPPC. It has two straight, saturated fatty acid tails that pack tightly at the surface and lower surface tension, especially as the alveolus gets small.\n\nBabies make enough DPPC from about 34 weeks. Born at 32 weeks, this infant does not have enough, so his alveoli collapse each time he breathes out. Doctors judge lung maturity before birth by comparing lecithin with sphingomyelin in amniotic fluid.",
+"pick": [
+"",
+"PIP₂ is tempting as a well-known membrane phospholipid. But it is a signaling lipid, not part of surfactant.",
+"Sphingomyelin is tempting because it appears in the L/S ratio. It serves as the comparison lipid; lecithin is the surfactant.",
+"Cardiolipin is tempting as another specialized phospholipid. It belongs in mitochondrial membranes.",
+"Platelet-activating factor is tempting because it is a phospholipid found in the lung. It is an inflammatory mediator, not surfactant."
+]
+},
+"fig": [
+"figs/crs/rph-surfactant"
 ]
 },
 {
@@ -4905,14 +4919,25 @@ window.NBME_QUIZZES = [
 "Heme ring by δ-ALA synthase in erythroblasts"
 ],
 "a": 1,
-"e": "• Paroxysmal nocturnal hemoglobinuria: acquired PIGA mutation in hematopoietic stem cells.\n• No GPI anchor → CD55 (decay-accelerating factor) and CD59 are lost from RBCs, WBCs and platelets.\n• Complement lyses the cells → intravascular hemolysis, dark morning urine and venous thrombosis.",
+"e": "Dark morning urine, fatigue and an unusual site of venous thrombosis (Budd-Chiari, the hepatic veins) suggest paroxysmal nocturnal hemoglobinuria (PNH). Flow cytometry showing red cells lacking CD55 and CD59 confirms it.\n\nCD55 (decay-accelerating factor) and CD59 (MAC-inhibitory protein, protectin) protect cells from complement. Both are attached to the outer surface of the membrane by a glycosylphosphatidylinositol (GPI) anchor, a glycolipid built on phosphatidylinositol. In PNH, an acquired mutation in the PIGA gene in a hematopoietic stem cell prevents synthesis of the GPI anchor. Every cell descended from that clone, red cells, white cells and platelets, lacks all GPI-anchored proteins.\n\nWithout CD55 and CD59, complement attacks the red cells and lyses them inside the vessels, releasing hemoglobin into the urine. Complement-activated platelets drive thrombosis. Eculizumab, a C5 inhibitor, blocks the attack.\n\nTakeaway: PNH = PIGA mutation → no GPI anchor → no CD55/CD59 → complement-mediated intravascular hemolysis and thrombosis.",
 "w": [
-"Spectrin and ankyrin defects cause hereditary spherocytosis.",
+"Spectrin–ankyrin defects cause hereditary spherocytosis, with normal CD55 and CD59.",
 "",
-"Band 3 defects also cause spherocytosis, not complement lysis.",
-"Redox defects cause oxidant hemolysis like G6PD deficiency.",
-"Heme synthesis defects cause sideroblastic anemia or porphyria."
+"Band 3 defects also cause spherocytosis, not loss of GPI-anchored proteins.",
+"Glutathione and NADPH problems (G6PD deficiency) cause oxidative hemolysis, not CD55/CD59 loss.",
+"Heme synthesis defects cause sideroblastic anemia, not complement-mediated hemolysis."
+],
+"xp": {
+"ask": "The stem describes dark morning urine, a hepatic vein thrombosis and red cells missing CD55 and CD59, and asks which structure's synthesis is defective. It is testing PNH and the GPI anchor.",
+"core": "Your red cells carry proteins on their surface that protect them from complement, the immune system's hole-punching proteins. Two of the most important are CD55 and CD59.\n\nThese proteins are attached to the cell by a special lipid anchor called the GPI anchor. In PNH, a stem cell in the bone marrow picks up a mutation that stops it from making that anchor. All the blood cells that come from that stem cell are missing CD55 and CD59.\n\nWithout protection, complement bursts the red cells inside the blood vessels, so hemoglobin spills into the urine. Complement also activates platelets, causing clots in unusual places like the liver veins.",
+"pick": [
+"Spectrin and ankyrin are tempting because they are red cell membrane proteins. Their defects cause spherocytosis, not loss of CD55 and CD59.",
+"",
+"Band 3 is tempting for the same reason. It is a membrane transport protein, and its defects also cause spherocytosis.",
+"The glutathione system is tempting because it protects red cells. But that is protection against oxidants, as in G6PD deficiency, not against complement.",
+"Heme synthesis is tempting because it relates to red cells and hemoglobin. Its defects cause anemia, not complement attack."
 ]
+}
 },
 {
 "t": "Lecture 4 · Complex Lipid Metabolism",
@@ -4925,13 +4950,27 @@ window.NBME_QUIZZES = [
 "Sphingomyelin"
 ],
 "a": 3,
-"e": "• α1 receptors couple to Gq → phospholipase C.\n• PLC cleaves PIP2 into IP3, which releases Ca²⁺ from the ER, and DAG, which activates protein kinase C.\n• PI and PIP2 are also the membrane reservoir of arachidonic acid.",
+"e": "α1-Adrenergic receptors are coupled to Gq. When an agonist binds, Gq activates phospholipase C (PLC-β), which acts on a minor membrane phospholipid: phosphatidylinositol 4,5-bisphosphate (PIP₂).\n\nPLC splits PIP₂ into two second messengers. Inositol 1,4,5-trisphosphate (IP₃) is water-soluble and diffuses to the endoplasmic (sarcoplasmic) reticulum, where it opens IP₃ receptor channels and releases Ca²⁺. Diacylglycerol (DAG) stays in the membrane and, with Ca²⁺, activates protein kinase C. In vascular smooth muscle, the Ca²⁺ rise triggers contraction, which is why α1 agonists cause vasoconstriction.\n\nSo as IP₃ rises, PIP₂ falls. The other phospholipids listed are structural and are not cleaved by PLC in this pathway.\n\nTakeaway: Gq → phospholipase C → PIP₂ split into IP₃ (Ca²⁺ release) and DAG (protein kinase C).",
 "w": [
-"Lecithin is cut by PLA2, not by PLC in this pathway.",
-"Phosphatidylserine signals apoptosis when flipped to the outer leaflet.",
-"PE is not the PLC substrate that yields IP3.",
+"Phosphatidylcholine is the most abundant membrane phospholipid but is not the PLC substrate that yields IP₃.",
+"Phosphatidylserine sits on the inner leaflet and flips out in apoptosis; it is not cleaved here.",
+"Phosphatidylethanolamine is a structural phospholipid, not the IP₃ source.",
 "",
-"Sphingomyelin is cut by sphingomyelinase to ceramide."
+"Sphingomyelin is cleaved by sphingomyelinase to ceramide, not to IP₃."
+],
+"xp": {
+"ask": "The stem describes α1 stimulation of smooth muscle causing one membrane phospholipid to fall while IP₃ rises, and asks which phospholipid. It is testing the Gq–phospholipase C pathway.",
+"core": "α1 receptors use a G protein called Gq. Gq switches on phospholipase C, an enzyme that cuts a particular membrane lipid, PIP₂.\n\nCutting PIP₂ makes two messengers. IP₃ floats into the cell and releases calcium from internal stores. DAG stays in the membrane and switches on protein kinase C. In blood vessel muscle, the calcium makes the muscle contract.\n\nSo when IP₃ goes up, the lipid it was cut from, PIP₂, goes down.",
+"pick": [
+"Phosphatidylcholine is tempting because it is the most common membrane phospholipid. But it is not the one phospholipase C cuts to make IP₃.",
+"Phosphatidylserine is tempting as another membrane phospholipid. It has no role in making IP₃.",
+"Phosphatidylethanolamine is tempting for the same reason. It is a structural lipid only.",
+"",
+"Sphingomyelin is tempting because it is also broken down to signal. Its product is ceramide, not IP₃."
+]
+},
+"fig": [
+"figs/lib/eicosanoid-cascade.svg"
 ]
 },
 {
@@ -4945,13 +4984,27 @@ window.NBME_QUIZZES = [
 "Ceramide"
 ],
 "a": 1,
-"e": "• Snake venom is rich in phospholipase A2, which cleaves the fatty acid at carbon 2.\n• C2 often carries arachidonic acid, the precursor of prostaglandins and leukotrienes.\n• The other product, lysophospholipid such as lysolecithin, is detergent-like and lyses RBCs.",
+"e": "Pit viper venom is rich in phospholipase A₂ (PLA₂). This enzyme cleaves the ester bond at carbon 2 (sn-2) of membrane glycerophospholipids, releasing the fatty acid at that position and leaving a lysophospholipid.\n\nThe sn-2 position of membrane phospholipids is often occupied by arachidonic acid (20:4). Releasing it is the rate-limiting step for making eicosanoids: arachidonic acid is converted by cyclooxygenase to prostaglandins and thromboxane, and by lipoxygenase to leukotrienes, driving inflammation, pain and swelling.\n\nThe other product, a lysophospholipid such as lysolecithin, acts like a detergent and disrupts cell membranes, contributing to the hemolysis and local tissue destruction.\n\nTakeaway: Phospholipase A₂ releases arachidonic acid from sn-2, feeding eicosanoid synthesis; lysolecithin damages membranes.",
 "w": [
-"IP3 comes from PIP2 by phospholipase C.",
+"IP₃ is produced by phospholipase C from PIP₂, not by phospholipase A₂.",
 "",
-"Phosphocholine is released by sphingomyelinase or phospholipase C, not PLA2.",
-"DAG comes from phospholipase C.",
-"Ceramide comes from sphingomyelinase."
+"Phosphocholine is released from the head group by phospholipase C or D, not A₂.",
+"Diacylglycerol is a phospholipase C product, not a phospholipase A₂ product.",
+"Ceramide comes from sphingomyelin by sphingomyelinase."
+],
+"xp": {
+"ask": "The stem describes snake venom with an enzyme that cleaves phospholipids at the sn-2 position, and asks which product feeds inflammatory mediator synthesis. It is testing phospholipase A₂.",
+"core": "Membrane phospholipids have two fatty acid tails, one at carbon 1 and one at carbon 2. Phospholipase A₂ cuts off the tail at carbon 2.\n\nThat second-position tail is often arachidonic acid, the raw material for prostaglandins, thromboxanes and leukotrienes. Releasing it fuels inflammation, pain and swelling.\n\nWhat is left behind, a phospholipid with one tail, acts like soap and breaks open cell membranes. Together these explain the tissue damage and hemolysis after a snakebite.",
+"pick": [
+"IP₃ is tempting because it is a famous phospholipid-derived messenger. It comes from phospholipase C acting on PIP₂.",
+"",
+"Phosphocholine is tempting because it is part of a phospholipid. It is the head group, released by a different phospholipase.",
+"Diacylglycerol is tempting for the same reason. It is a phospholipase C product.",
+"Ceramide is tempting as a lipid signal. It comes from sphingomyelin, not glycerophospholipids."
+]
+},
+"fig": [
+"figs/lib/eicosanoid-cascade.svg"
 ]
 },
 {
@@ -4965,13 +5018,27 @@ window.NBME_QUIZZES = [
 "Globotriaosylceramide"
 ],
 "a": 2,
-"e": "• Cherry-red spot without hepatosplenomegaly = Tay-Sachs disease.\n• Hexosaminidase A deficiency, from an α-subunit mutation on chromosome 15, causes GM2 ganglioside to accumulate in CNS and retinal neurons.\n• Autosomal recessive, with a carrier rate of 1 in 30 in Ashkenazi Jews.",
+"e": "An exaggerated startle to noise (hyperacusis), loss of motor milestones and cherry-red maculae in a 5-month-old of Ashkenazi descent is classic Tay-Sachs disease. The soft abdomen with no organomegaly is an important negative: it separates Tay-Sachs from Niemann-Pick type A, which also has a cherry-red spot but enlarges the liver and spleen.\n\nTay-Sachs is caused by deficiency of hexosaminidase A (an α-subunit mutation). This lysosomal enzyme removes N-acetylgalactosamine from GM2 ganglioside to make GM3. Without it, GM2 ganglioside accumulates in neuronal lysosomes, seen as \"onion-skin\" lysosomes on electron microscopy. Neurons swell and die, causing progressive neurodegeneration. The cherry-red spot appears because ganglion cells around the fovea become pale with stored lipid, while the fovea, which has no ganglion cells, keeps its red color.\n\nTakeaway: Cherry-red spot, no organomegaly, Ashkenazi infant = Tay-Sachs: hexosaminidase A deficiency, GM2 ganglioside storage.",
 "w": [
-"Sphingomyelin storage, in Niemann-Pick, comes with hepatosplenomegaly.",
-"Glucocerebroside storage, in Gaucher, causes hepatosplenomegaly and bone disease.",
+"Sphingomyelin accumulates in Niemann-Pick disease, which causes hepatosplenomegaly.",
+"Glucocerebroside accumulates in Gaucher disease, which causes hepatosplenomegaly and bone disease.",
 "",
-"Sulfatides accumulate in metachromatic leukodystrophy.",
-"This accumulates in Fabry disease."
+"Sulfatide accumulates in metachromatic leukodystrophy, which causes demyelination without a cherry-red spot.",
+"Globotriaosylceramide accumulates in Fabry disease, which presents later with pain and renal disease."
+],
+"xp": {
+"ask": "The stem describes an Ashkenazi infant with exaggerated startle, hypotonia, cherry-red maculae and no organ enlargement, and asks what accumulates in his neurons. It is testing Tay-Sachs disease.",
+"core": "Lysosomes break down complex lipids one piece at a time, each step done by a different enzyme. If one enzyme is missing, the lipid just before that step piles up.\n\nIn Tay-Sachs, the missing enzyme is hexosaminidase A, which breaks down GM2 ganglioside. GM2 builds up in nerve cells, which swell and die. Babies lose milestones, become floppy and are startled easily by noise.\n\nThe cherry-red spot appears because the nerve cells around the center of the retina turn pale with lipid, making the normal red center stand out. Unlike Niemann-Pick, Tay-Sachs does not enlarge the liver or spleen.",
+"pick": [
+"Sphingomyelin is tempting because Niemann-Pick also causes a cherry-red spot. But Niemann-Pick enlarges the liver and spleen, which this baby does not have.",
+"Glucocerebroside is tempting as the most common lysosomal storage lipid. Gaucher disease mainly affects the spleen, liver and bones.",
+"",
+"Sulfatide is tempting because it causes neurologic decline. Metachromatic leukodystrophy damages white matter and does not cause a cherry-red spot.",
+"Globotriaosylceramide is tempting as another sphingolipid. Fabry disease appears later, with pain and kidney problems."
+]
+},
+"fig": [
+"figs/lib/sphingolipidoses.svg"
 ]
 },
 {
@@ -4985,13 +5052,27 @@ window.NBME_QUIZZES = [
 "Arylsulfatase A"
 ],
 "a": 3,
-"e": "• Gaucher disease is the most common lysosomal storage disorder and is autosomal recessive.\n• Deficient glucocerebrosidase (β-glucosidase) lets glucocerebroside build up in macrophages of the spleen, liver and marrow: Gaucher cells, hepatosplenomegaly, cytopenias and bone disease.\n• Treated with recombinant enzyme replacement.",
+"e": "Bone pain with a fracture, a massively enlarged spleen and low platelets in a young adult, with marrow macrophages that look like crumpled tissue paper, is Gaucher disease type 1, the most common lysosomal storage disease.\n\nGaucher disease is caused by deficiency of glucocerebrosidase (β-glucosidase), which removes glucose from glucocerebroside, leaving ceramide. Glucocerebroside comes mainly from the turnover of old blood cell membranes, so it accumulates in the macrophages of the spleen, liver and bone marrow. These swollen \"Gaucher cells\" have a fibrillary, crumpled-paper cytoplasm. They enlarge the spleen (which traps platelets, causing thrombocytopenia), crowd the marrow, and weaken bone, causing pain, avascular necrosis and fractures. Type 1 spares the brain.\n\nBecause the problem is in macrophages, which take up enzyme from the blood, it can be treated by infusing recombinant glucocerebrosidase (imiglucerase), modified to target macrophage mannose receptors.\n\nTakeaway: Gaucher disease: glucocerebrosidase deficiency, crumpled-paper macrophages, hepatosplenomegaly and bone disease; treat with enzyme replacement.",
 "w": [
-"Sphingomyelinase deficiency is Niemann-Pick, with foam cells.",
-"α-Galactosidase A deficiency is Fabry disease.",
-"Hexosaminidase A deficiency is Tay-Sachs.",
+"Sphingomyelinase deficiency is Niemann-Pick, with foamy (not crumpled-paper) macrophages.",
+"α-Galactosidase A deficiency is Fabry disease, with pain and renal disease, not massive splenomegaly.",
+"Hexosaminidase A deficiency is Tay-Sachs, a neurologic disease of infancy.",
 "",
-"Arylsulfatase A deficiency is metachromatic leukodystrophy."
+"Arylsulfatase A deficiency is metachromatic leukodystrophy, a demyelinating disease."
+],
+"xp": {
+"ask": "The stem describes an adult with bone pain, a fracture, a huge spleen, low platelets and marrow macrophages that look like crumpled tissue paper, and asks which enzyme to infuse. It is testing Gaucher disease.",
+"core": "When old blood cells are broken down, their membrane lipids are digested in macrophages. One of those lipids is glucocerebroside, which needs the enzyme glucocerebrosidase to be broken down.\n\nIn Gaucher disease that enzyme is missing, so the lipid piles up inside macrophages in the spleen, liver and bone marrow. The swollen cells look like crumpled tissue paper. The spleen gets huge and traps platelets, and the packed bone marrow weakens bone, causing pain and fractures.\n\nBecause macrophages can take up enzyme from the blood, giving the missing enzyme by infusion works well.",
+"pick": [
+"Sphingomyelinase is tempting because Niemann-Pick also causes a big spleen. But its macrophages look foamy, not like crumpled paper.",
+"α-Galactosidase A is tempting as another enzyme given as replacement therapy. It treats Fabry disease, which causes pain and kidney failure.",
+"Hexosaminidase A is tempting as a famous lysosomal enzyme. Its deficiency is Tay-Sachs, a brain disease of infants.",
+"",
+"Arylsulfatase A is tempting as another lysosomal enzyme. Its deficiency damages white matter in the brain."
+]
+},
+"fig": [
+"figs/lib/sphingolipidoses.svg"
 ]
 },
 {
@@ -5005,13 +5086,27 @@ window.NBME_QUIZZES = [
 "X-linked recessive, α-galactosidase A"
 ],
 "a": 4,
-"e": "• Fabry disease is the only X-linked recessive sphingolipidosis; the affected maternal uncle fits.\n• α-Galactosidase A deficiency causes globotriaosylceramide to accumulate.\n• Features: painful extremities, angiokeratomas, hypohidrosis, renal failure and cardiac hypertrophy.",
+"e": "Burning pain in the hands and feet (small-fiber neuropathy), decreased sweating, dark-red papules on the lower trunk (angiokeratomas) and proteinuria in a young man are classic Fabry disease.\n\nFabry disease is caused by deficiency of α-galactosidase A, which removes the terminal galactose from globotriaosylceramide (Gb3). Gb3 accumulates in the endothelium, kidney, heart and small nerve fibers, causing painful neuropathy, angiokeratomas, hypohidrosis, progressive kidney failure, cardiomyopathy and strokes.\n\nThe family history gives the inheritance. His mother is healthy, but her brother needed dialysis at 45. A disease passed from an unaffected mother to her son, with an affected maternal uncle, is X-linked recessive. Fabry and Hunter syndrome are the only X-linked lysosomal storage diseases; all the others are autosomal recessive. Enzyme replacement therapy is available.\n\nTakeaway: Fabry disease: X-linked α-galactosidase A deficiency, painful neuropathy, angiokeratomas, hypohidrosis and kidney failure.",
 "w": [
-"β-galactosidase deficiency causes GM1 gangliosidosis or Krabbe disease.",
-"Glucocerebrosidase deficiency is Gaucher disease.",
-"Iduronate-2-sulfatase deficiency is Hunter syndrome, a mucopolysaccharidosis.",
-"Fabry is X-linked, not autosomal dominant.",
+"β-Galactosidase deficiency is GM1 gangliosidosis, a neurologic disease of infancy.",
+"Glucocerebrosidase deficiency is Gaucher disease, with splenomegaly and bone disease.",
+"Iduronate sulfatase deficiency is Hunter syndrome, X-linked but a mucopolysaccharidosis with coarse features.",
+"Fabry disease is not autosomal dominant; the affected maternal uncle fits X-linked inheritance.",
 ""
+],
+"xp": {
+"ask": "The stem describes a young man with burning pain in his hands and feet, reduced sweating, red skin papules and proteinuria, whose maternal uncle needed dialysis. It asks for the inheritance pattern and the deficient enzyme, testing Fabry disease.",
+"core": "Fabry disease is a storage disease where a lipid called globotriaosylceramide piles up because the enzyme α-galactosidase A is missing.\n\nThe lipid builds up in small blood vessels, nerves, the kidneys and the heart. That causes burning pain in the hands and feet, small dark-red skin bumps, reduced sweating, and eventually kidney failure.\n\nThe family tree tells you the inheritance. A healthy mother has an affected brother and an affected son. That is the X-linked pattern: the mother carries the gene and passes it to her sons.",
+"pick": [
+"β-Galactosidase is tempting because the name is close. Its deficiency causes GM1 gangliosidosis, a brain disease of babies.",
+"Glucocerebrosidase is tempting as the most common storage disease enzyme. Gaucher disease affects the spleen and bones.",
+"Iduronate sulfatase is tempting because Hunter syndrome is also X-linked. But it is a sugar storage disease with coarse facial features, not this picture.",
+"Autosomal dominant is tempting because the enzyme is right. But a healthy mother with an affected brother and son points to X-linked.",
+""
+]
+},
+"fig": [
+"figs/lib/sphingolipidoses.svg"
 ]
 },
 {
@@ -5025,13 +5120,27 @@ window.NBME_QUIZZES = [
 "GM1 ganglioside"
 ],
 "a": 0,
-"e": "• Krabbe disease: galactocerebrosidase deficiency.\n• Galactocerebroside and psychosine accumulate, and psychosine is toxic to oligodendrocytes → CNS demyelination.\n• Multinucleated globoid cells in the CNS are pathognomonic.",
+"e": "Extreme irritability, stiffness and loss of head control in a young infant, with diffuse white matter loss on MRI and multinucleated macrophages (globoid cells) on biopsy, is Krabbe disease (globoid cell leukodystrophy).\n\nKrabbe disease is caused by deficiency of galactocerebrosidase (galactosylceramidase). Galactocerebroside is a major lipid of myelin. Without the enzyme, it cannot be broken down, and macrophages engulf it, fusing into multinucleated globoid cells.\n\nBut the damage to oligodendrocytes comes mainly from a related molecule: psychosine (galactosylsphingosine), the deacylated form of galactocerebroside, which the same enzyme normally degrades. Psychosine is highly toxic to oligodendrocytes and Schwann cells. As they die, myelin is lost in the brain and peripheral nerves, causing rapid neurologic decline.\n\nTakeaway: Krabbe disease: galactocerebrosidase deficiency; psychosine kills oligodendrocytes; globoid cells on biopsy.",
 "w": [
 "",
-"Sulfatide builds up in metachromatic leukodystrophy.",
-"Ceramide builds up in Farber disease, with joint deformities and nodules.",
-"Sphingomyelin builds up in Niemann-Pick.",
-"GM1 builds up in GM1 gangliosidosis."
+"Sulfatide accumulates in metachromatic leukodystrophy, which lacks globoid cells.",
+"Ceramide is a downstream product and does not accumulate in Krabbe disease.",
+"Sphingomyelin accumulates in Niemann-Pick disease.",
+"GM1 ganglioside accumulates in GM1 gangliosidosis, not Krabbe disease."
+],
+"xp": {
+"ask": "The stem describes an infant with irritability, stiffness, white matter loss and multinucleated macrophages on brain biopsy, and asks which toxic lipid kills the myelin-forming cells. It is testing Krabbe disease.",
+"core": "Myelin is rich in a lipid called galactocerebroside. Krabbe disease is a lack of the enzyme that breaks it down.\n\nThe buildup is seen as large macrophages with many nuclei, called globoid cells. But what actually kills the myelin-making cells is a closely related molecule, psychosine. The same enzyme normally clears psychosine, and without it psychosine poisons oligodendrocytes.\n\nAs those cells die, myelin is lost throughout the brain, and the baby becomes irritable, stiff and loses skills quickly.",
+"pick": [
+"",
+"Sulfatide is tempting because it also builds up in a white matter disease, metachromatic leukodystrophy. That disease does not have globoid cells.",
+"Ceramide is tempting as a sphingolipid in this pathway. It is downstream of the block and does not pile up.",
+"Sphingomyelin is tempting as a myelin lipid. It accumulates in Niemann-Pick disease.",
+"GM1 ganglioside is tempting as another storage lipid in infants. It belongs to GM1 gangliosidosis."
+]
+},
+"fig": [
+"figs/lib/sphingolipidoses.svg"
 ]
 },
 {
@@ -5045,13 +5154,27 @@ window.NBME_QUIZZES = [
 "Ceramide → sphingosine + fatty acid"
 ],
 "a": 1,
-"e": "• Foamy macrophages with zebra or lamellar bodies, hepatosplenomegaly and neurodegeneration = Niemann-Pick disease.\n• Sphingomyelinase normally removes phosphocholine from sphingomyelin, leaving ceramide.\n• Type A is infantile with CNS involvement; type B has no CNS involvement.",
+"e": "Hepatosplenomegaly, failure to thrive and loss of motor skills in a young child, with marrow macrophages full of small uniform clear vacuoles (foam cells) and concentric lamellar (\"zebra\") bodies on electron microscopy, points to Niemann-Pick disease.\n\nTypes A and B are caused by deficiency of acid sphingomyelinase. This lysosomal enzyme removes the phosphocholine head group from sphingomyelin, leaving ceramide. Sphingomyelin is abundant in cell membranes and myelin, so when it cannot be broken down it accumulates in macrophages of the liver, spleen and marrow (foam cells) and in neurons. Type A, in infancy, has severe neurodegeneration and often a cherry-red spot; type B spares the brain.\n\nTakeaway: Niemann-Pick: sphingomyelinase deficiency, foam cells with zebra bodies, hepatosplenomegaly and neurodegeneration.",
 "w": [
-"Glucocerebrosidase is defective in Gaucher.",
+"Glucocerebroside breakdown is defective in Gaucher disease, with crumpled-paper cells.",
 "",
-"Hexosaminidase A is defective in Tay-Sachs.",
-"Arylsulfatase A is defective in metachromatic leukodystrophy.",
-"Ceramidase is defective in Farber disease."
+"GM2 breakdown is defective in Tay-Sachs, which spares the liver and spleen.",
+"Sulfatide breakdown is defective in metachromatic leukodystrophy.",
+"Ceramide breakdown (acid ceramidase) is defective in Farber disease, with joint and skin nodules."
+],
+"xp": {
+"ask": "The stem describes a child with liver and spleen enlargement, loss of motor skills and foamy macrophages with lamellar bodies, and asks which reaction is defective. It is testing Niemann-Pick disease.",
+"core": "Sphingomyelin is a common lipid in cell membranes and myelin. In lysosomes, the enzyme sphingomyelinase breaks it down by removing its phosphocholine head, leaving ceramide.\n\nIn Niemann-Pick disease this enzyme is missing. Sphingomyelin builds up in macrophages, which become foamy, enlarging the liver and spleen. It also builds up in nerve cells, causing loss of skills. Under the electron microscope, the stored lipid forms layered, zebra-like bodies.",
+"pick": [
+"Glucocerebroside breakdown is tempting because Gaucher disease also enlarges the spleen. But Gaucher cells look like crumpled paper, not foamy.",
+"",
+"GM2 breakdown is tempting because Tay-Sachs is a neurodegenerative storage disease. But it spares the liver and spleen.",
+"Sulfatide breakdown is tempting as another lysosomal step. That defect is a white matter disease without organ enlargement.",
+"Ceramide breakdown is tempting because ceramide is in the pathway. Its defect is Farber disease, with joint and skin nodules."
+]
+},
+"fig": [
+"figs/lib/sphingolipidoses.svg"
 ]
 },
 {
@@ -5065,13 +5188,27 @@ window.NBME_QUIZZES = [
 "More substrate for 5-lipoxygenase"
 ],
 "a": 4,
-"e": "Step 1: ibuprofen blocks both COX isoforms.\nStep 2: with COX blocked, more arachidonic acid is available to the linear, 5-lipoxygenase pathway.\nStep 3: more LTC₄, LTD₄ and LTE₄ cause bronchoconstriction, giving aspirin- or NSAID-exacerbated respiratory disease.",
+"e": "Wheezing, nasal congestion and flushing within an hour of an NSAID in a child with asthma and nasal polyps is NSAID- (aspirin-) exacerbated respiratory disease.\n\nArachidonic acid released from membranes can go down two main pathways. Cyclooxygenase (COX-1 and COX-2) makes prostaglandins and thromboxane. 5-Lipoxygenase makes leukotrienes. Ibuprofen blocks both COX enzymes. Arachidonic acid that would have gone to prostaglandins is now available to 5-lipoxygenase, so more leukotrienes are made, especially the cysteinyl leukotrienes LTC₄, LTD₄ and LTE₄. These are potent bronchoconstrictors that also increase mucus and vascular permeability.\n\nThe loss of protective PGE₂, which normally restrains leukotriene production and mast cell activation, adds to the shift. Leukotriene receptor antagonists or 5-lipoxygenase inhibitors can help.\n\nTakeaway: NSAIDs block COX, shunting arachidonic acid to 5-lipoxygenase and raising bronchoconstricting leukotrienes.",
 "w": [
-"Blocking COX shifts more arachidonate toward 5-lipoxygenase.",
-"NSAIDs do not inhibit PLA2.",
-"That would prevent bronchospasm.",
-"With COX blocked, thromboxane falls.",
+"Less substrate for 5-lipoxygenase would reduce leukotrienes and relieve asthma.",
+"NSAIDs do not inhibit phospholipase A₂; corticosteroids do.",
+"Blocking the leukotriene receptor would prevent, not cause, bronchospasm.",
+"NSAIDs reduce thromboxane by blocking COX; they do not increase thromboxane synthase.",
 ""
+],
+"xp": {
+"ask": "The stem describes a child with asthma and nasal polyps who wheezes after ibuprofen, and asks which shift in arachidonic acid metabolism explains it. It is testing NSAID-exacerbated respiratory disease.",
+"core": "Arachidonic acid can be turned into two families of molecules. The COX enzymes make prostaglandins. The 5-lipoxygenase enzyme makes leukotrienes, which tighten the airways.\n\nIbuprofen blocks the COX enzymes. The arachidonic acid that would have become prostaglandins has nowhere to go but the leukotriene pathway. More leukotrienes are made, and the airways clamp down.\n\nPeople with asthma and nasal polyps are especially sensitive to this shift.",
+"pick": [
+"Less leukotriene substrate is tempting because it sounds like the drug's effect on inflammation. In fact blocking COX gives the leukotriene pathway more substrate.",
+"Phospholipase A₂ inhibition is tempting because it is upstream of both pathways. That is how steroids work, not NSAIDs.",
+"Receptor blockade is tempting as a leukotriene-related answer. But that is what montelukast does, and it would prevent wheezing.",
+"More thromboxane is tempting as another COX product. NSAIDs lower thromboxane by blocking COX.",
+""
+]
+},
+"fig": [
+"figs/lib/eicosanoid-cascade.svg"
 ]
 },
 {
@@ -5085,13 +5222,27 @@ window.NBME_QUIZZES = [
 "Aspirin blocks platelet thromboxane receptors"
 ],
 "a": 0,
-"e": "Step 1: aspirin acetylates a serine in COX-1, an irreversible block.\nStep 2: platelets have no nucleus, so they cannot make new enzyme, and their TXA₂ stays low for their lifespan of about 8–10 days.\nStep 3: function returns only as new platelets are released from the marrow.",
+"e": "Aspirin acetylates a serine residue in the active site of cyclooxygenase-1 (and COX-2), permanently blocking the channel where arachidonic acid enters. Unlike other NSAIDs, which bind reversibly, aspirin's effect lasts as long as that enzyme molecule exists.\n\nPlatelets have no nucleus, so they cannot make new COX-1 protein. Each platelet exposed to aspirin is unable to make thromboxane A₂ for the rest of its life, about 7–10 days. Thromboxane A₂ normally amplifies platelet activation and recruits more platelets, so those platelets aggregate poorly.\n\nAspirin itself is cleared from plasma within hours. Platelet function returns only as the marrow releases new, unexposed platelets, about 10% per day. Two days after stopping, most of his platelets are still the acetylated ones. That is why aspirin is usually stopped 5–7 days before major surgery.\n\nTakeaway: Aspirin irreversibly acetylates platelet COX-1; anucleate platelets cannot replace it, so the effect lasts their lifespan.",
 "w": [
 "",
-"Aspirin is cleared from plasma within hours.",
-"Megakaryocytes are not damaged and keep making new platelets.",
-"Aspirin lowers prostacyclin too, but endothelium recovers fast.",
-"Aspirin acts on COX, not on the receptor."
+"Aspirin has a plasma half-life of minutes to hours; it is not still at full levels.",
+"Low-dose aspirin does not damage megakaryocytes; new platelets function normally.",
+"Aspirin reduces, not raises, prostacyclin, and that would not persist for weeks.",
+"Aspirin blocks thromboxane synthesis, not the thromboxane receptor."
+],
+"xp": {
+"ask": "The stem describes a man who stopped low-dose aspirin two days ago but still has poor platelet aggregation, and asks why. It is testing aspirin's irreversible action on platelets.",
+"core": "Aspirin works differently from other pain relievers. It permanently attaches a chemical group to the COX-1 enzyme, disabling it for good.\n\nMost cells simply make new enzyme. Platelets cannot, because they have no nucleus. So any platelet that met aspirin cannot make thromboxane, the signal that helps platelets clump, for the rest of its 7 to 10 day life.\n\nThe aspirin itself is gone from the blood within hours. His platelet function returns only as new platelets replace the old ones, about a tenth each day.",
+"pick": [
+"",
+"Aspirin still in the plasma is tempting as the simplest explanation. But aspirin is cleared within hours.",
+"Damaged megakaryocytes is tempting because it would explain a long effect. But the new platelets they make work normally.",
+"Raised prostacyclin is tempting because prostacyclin inhibits platelets. Aspirin actually reduces it slightly.",
+"Thromboxane receptor blockade is tempting because thromboxane is involved. Aspirin blocks its production, not its receptor."
+]
+},
+"fig": [
+"figs/lib/eicosanoid-cascade.svg"
 ]
 },
 {
@@ -5105,13 +5256,27 @@ window.NBME_QUIZZES = [
 "Thromboxane rises and prostacyclin falls"
 ],
 "a": 1,
-"e": "Step 1: corticosteroids induce lipocortin, which inhibits phospholipase A2.\nStep 2: PLA2 releases arachidonic acid from C-2 of membrane phospholipids, upstream of both pathways.\nStep 3: with less arachidonate, both the COX and lipoxygenase products fall.",
+"e": "Corticosteroids like prednisone suppress inflammation partly by inducing lipocortin (annexin A1), a protein that inhibits phospholipase A₂.\n\nPhospholipase A₂ releases arachidonic acid from the sn-2 position of membrane phospholipids. That release is the first, rate-limiting step for all eicosanoid synthesis. Arachidonic acid then goes either to cyclooxygenase, making prostaglandins and thromboxanes, or to 5-lipoxygenase, making leukotrienes.\n\nBecause steroids act upstream of the branch point, they reduce the supply of arachidonic acid to both pathways, so prostaglandins and leukotrienes both fall. Steroids also reduce the expression of COX-2 and inflammatory cytokines. NSAIDs, by contrast, act only on cyclooxygenase, so they lower prostaglandins but not leukotrienes.\n\nTakeaway: Corticosteroids inhibit phospholipase A₂ (via lipocortin), lowering both prostaglandins and leukotrienes.",
 "w": [
-"The block is upstream of both pathways.",
+"Lowering only prostaglandins describes NSAIDs, which act on COX.",
 "",
-"Leukotrienes also need arachidonate.",
-"This pattern fits NSAIDs, not steroids.",
-"Steroids lower both prostanoids."
+"Lowering only leukotrienes describes 5-lipoxygenase inhibitors like zileuton.",
+"Prostaglandins falling with leukotrienes rising describes the NSAID shunt, not steroids.",
+"Steroids lower both thromboxane and prostacyclin rather than shifting their balance."
+],
+"xp": {
+"ask": "The stem describes a woman starting high-dose prednisone and asks which eicosanoid changes to expect. It is testing where corticosteroids act in the arachidonic acid cascade.",
+"core": "All eicosanoids start from arachidonic acid, which is cut out of membrane phospholipids by phospholipase A₂. From there, it splits into two pathways: prostaglandins and leukotrienes.\n\nSteroids make cells produce lipocortin, which blocks phospholipase A₂. That cuts off arachidonic acid at the source, so both pathways run short.\n\nSo both prostaglandins and leukotrienes fall. NSAIDs act further down, only on the prostaglandin branch.",
+"pick": [
+"Only prostaglandins is tempting because that is what NSAIDs do. Steroids act higher up, before the branch point.",
+"",
+"Only leukotrienes is tempting if you think steroids treat asthma mainly through leukotrienes. Steroids reduce both.",
+"Prostaglandins down, leukotrienes up is the NSAID shunt. Steroids reduce the supply to both pathways.",
+"Thromboxane up and prostacyclin down is tempting as a classic imbalance. It describes COX-2 inhibitors, not steroids."
+]
+},
+"fig": [
+"figs/lib/eicosanoid-cascade.svg"
 ]
 },
 {
@@ -5125,13 +5290,27 @@ window.NBME_QUIZZES = [
 "5-Lipoxygenase"
 ],
 "a": 2,
-"e": "Step 1: PGH₂ synthase has two activities.\nStep 2: the cyclooxygenase activity adds 2 O₂ to arachidonate to make PGG₂, which worked here.\nStep 3: the peroxidase activity then reduces PGG₂ to PGH₂ using 2 GSH, so that is the step that failed.",
+"e": "Prostaglandin H₂ synthase (the enzyme commonly called COX) is a single protein with two separate activities, performed in sequence.\n\nThe cyclooxygenase activity adds two molecules of O₂ to arachidonic acid, forming the cyclic endoperoxide PGG₂. That step clearly worked, because PGG₂ was produced.\n\nThe peroxidase activity then reduces the 15-hydroperoxy group of PGG₂ to a hydroxyl, forming PGH₂, using two molecules of reduced glutathione (GSH) as the electron donor. Because PGH₂ was not formed even though glutathione and PGG₂ were present, the peroxidase activity must be defective.\n\nPGH₂ is the common precursor for the specific prostanoids: thromboxane synthase makes TXA₂ in platelets, prostacyclin synthase makes PGI₂ in endothelium, and other synthases make PGE₂ and PGF₂α.\n\nTakeaway: PGH₂ synthase: cyclooxygenase makes PGG₂, then peroxidase (with GSH) makes PGH₂.",
 "w": [
-"Cyclooxygenase activity worked, since PGG₂ formed.",
-"This acts on PGH₂, later in the pathway.",
+"Cyclooxygenase activity worked, since PGG₂ was made.",
+"Thromboxane synthase acts after PGH₂, so its loss would not stop PGH₂ formation.",
 "",
-"PLA2 is not needed when arachidonate is added directly.",
-"This is the leukotriene branch."
+"Phospholipase A₂ releases arachidonic acid, which was supplied directly here.",
+"5-Lipoxygenase is in the leukotriene pathway, not prostaglandin synthesis."
+],
+"xp": {
+"ask": "The stem describes an experiment where PGG₂ is made but not PGH₂, and asks which activity of prostaglandin H₂ synthase is defective. It is testing the two activities of COX.",
+"core": "The enzyme people call COX actually does two jobs in a row. First, its cyclooxygenase part adds oxygen to arachidonic acid, making PGG₂. Second, its peroxidase part converts PGG₂ into PGH₂, using glutathione.\n\nIn this experiment PGG₂ appeared, so the first job worked. PGH₂ did not appear, so the second job failed.\n\nThat means the peroxidase part is broken.",
+"pick": [
+"Cyclooxygenase is tempting because it is the name everyone knows. But it made PGG₂ successfully.",
+"Thromboxane synthase is tempting as a downstream enzyme. It acts after PGH₂ is formed.",
+"",
+"Phospholipase A₂ is tempting because it starts the pathway. Here arachidonic acid was added directly.",
+"5-Lipoxygenase is tempting as another arachidonic acid enzyme. It makes leukotrienes, not PGH₂."
+]
+},
+"fig": [
+"figs/lib/eicosanoid-cascade.svg"
 ]
 },
 {
@@ -5145,13 +5324,27 @@ window.NBME_QUIZZES = [
 "More phospholipase A2 activity"
 ],
 "a": 3,
-"e": "Step 1: platelets use COX-1 to make TXA₂, which promotes aggregation, and celecoxib spares COX-1.\nStep 2: much endothelial PGI₂, which inhibits aggregation, comes from COX-2, which celecoxib blocks.\nStep 3: less prostacyclin with intact thromboxane tips the balance toward thrombosis.",
+"e": "Thromboxane A₂ and prostacyclin (PGI₂) have opposite effects on clotting. TXA₂, made by platelets, promotes aggregation and vasoconstriction. PGI₂, made by endothelium, inhibits aggregation and dilates vessels. Normally the two are balanced.\n\nPlatelets make TXA₂ using COX-1 only. Much of the endothelial PGI₂, especially under shear stress, is made by COX-2.\n\nCelecoxib selectively inhibits COX-2. That protects the stomach (gastric mucosal prostaglandins come largely from COX-1), which is why it was chosen for this patient with a bleeding ulcer. But it lowers endothelial prostacyclin while leaving platelet thromboxane untouched. The balance tips toward aggregation and vasoconstriction, raising the risk of myocardial infarction and stroke, which led to the withdrawal of rofecoxib.\n\nTakeaway: COX-2 inhibitors lower PGI₂ but spare platelet TXA₂, tipping the balance toward thrombosis.",
 "w": [
-"The opposite imbalance would protect against clots.",
-"Coxibs do not raise coronary leukotrienes.",
-"Gastric PGE₂ explains ulcers, not MI.",
+"Celecoxib spares, not lowers, platelet TXA₂, which comes from COX-1.",
+"Leukotrienes are not the main explanation for COX-2 inhibitor thrombotic risk.",
+"Less gastric PGE₂ would affect the stomach, not coronary thrombosis, and COX-2 inhibitors spare it.",
 "",
-"Coxibs do not activate PLA2."
+"COX-2 inhibitors do not increase phospholipase A₂ activity."
+],
+"xp": {
+"ask": "The stem describes a woman on celecoxib who has a heart attack two years later, and asks which imbalance raises thrombotic risk. It is testing COX-1 and COX-2 products.",
+"core": "Two prostaglandins balance each other at the vessel wall. Thromboxane, made by platelets, makes them clump and narrows vessels. Prostacyclin, made by the vessel lining, stops clumping and widens vessels.\n\nPlatelets make thromboxane with COX-1. The vessel lining makes much of its prostacyclin with COX-2.\n\nCelecoxib blocks only COX-2. It protects the stomach, but it lowers prostacyclin while leaving platelet thromboxane untouched. The balance tips toward clotting, raising the risk of heart attack.",
+"pick": [
+"Less thromboxane is tempting because it would reduce clotting. But that is what aspirin does; celecoxib spares platelet COX-1.",
+"More leukotrienes is tempting because blocking COX can shunt substrate. That is not the main explanation for the clotting risk.",
+"Less gastric PGE₂ is tempting as a known prostaglandin effect. But COX-2 inhibitors spare the stomach, and this concerns the heart.",
+"",
+"More phospholipase A₂ is tempting as an upstream change. Celecoxib does not affect it."
+]
+},
+"fig": [
+"figs/lib/eicosanoid-cascade.svg"
 ]
 },
 {
@@ -5165,13 +5358,27 @@ window.NBME_QUIZZES = [
 "Actions of LTC₄, LTD₄, LTE₄"
 ],
 "a": 4,
-"e": "Step 1: montelukast and zafirlukast are leukotriene receptor antagonists.\nStep 2: they block the receptor for the peptidoleukotrienes LTC₄, LTD₄ and LTE₄, the slow-reacting substance of anaphylaxis.\nStep 3: leukotriene synthesis itself continues, so earlier steps are unaffected.",
+"e": "Montelukast and zafirlukast are leukotriene receptor antagonists. They block the cysteinyl leukotriene receptor (CysLT1) on airway smooth muscle and inflammatory cells.\n\nThat receptor is activated by the cysteinyl leukotrienes LTC₄, LTD₄ and LTE₄, which together make up the slow-reacting substance of anaphylaxis. Their actions are bronchoconstriction, increased vascular permeability and mucus secretion. Blocking the receptor prevents those effects.\n\nThe drugs do not block synthesis. 5-Lipoxygenase still makes 5-HPETE and LTA₄, and LTB₄, which acts on a different receptor to attract neutrophils, is unaffected. Zileuton is the drug that blocks 5-lipoxygenase itself.\n\nTakeaway: Montelukast and zafirlukast block the receptor for LTC₄, LTD₄ and LTE₄; synthesis continues.",
 "w": [
-"Receptor blockers do not stop synthesis.",
-"LTA₄ is still made.",
-"PLA2 is upstream and unaffected.",
-"Thromboxane comes from the COX branch.",
+"5-HPETE is still formed; blocking it would need a 5-lipoxygenase inhibitor like zileuton.",
+"LTA₄ is still formed; the drug acts at the receptor, not on synthesis.",
+"Arachidonic acid release by phospholipase A₂ is unaffected; steroids block that step.",
+"Thromboxane A₂ is a COX product, unrelated to leukotriene receptors.",
 ""
+],
+"xp": {
+"ask": "The stem describes a drug that blocks leukotriene binding to airway smooth muscle receptors, and asks which leukotriene effects it blocks. It is testing leukotriene receptor antagonists.",
+"core": "Leukotrienes are made from arachidonic acid by 5-lipoxygenase. Three of them, LTC₄, LTD₄ and LTE₄, act on a receptor in the airways that tightens the muscle, makes vessels leaky and increases mucus.\n\nMontelukast and zafirlukast sit on that receptor and block it. The leukotrienes are still made, but they cannot act.\n\nSo the effects of LTC₄, LTD₄ and LTE₄ are blocked. Zileuton is the drug that stops leukotrienes from being made at all.",
+"pick": [
+"5-HPETE formation is tempting as an early leukotriene step. Blocking it needs zileuton, not a receptor blocker.",
+"LTA₄ formation is tempting for the same reason. Receptor blockers leave synthesis untouched.",
+"Arachidonic acid release is tempting as the start of the pathway. That is blocked by steroids.",
+"Thromboxane A₂ is tempting as another eicosanoid. It comes from the COX pathway.",
+""
+]
+},
+"fig": [
+"figs/lib/eicosanoid-cascade.svg"
 ]
 },
 {
@@ -5185,13 +5392,27 @@ window.NBME_QUIZZES = [
 "Circulating basophils"
 ],
 "a": 0,
-"e": "Step 1: all mammalian cells except erythrocytes synthesize eicosanoids.\nStep 2: platelets make TXA₂ using COX-1, and leukocytes make leukotrienes and, when activated, COX-2 products.",
+"e": "Almost every cell in the body can make eicosanoids, because almost every cell has phospholipase A₂ and at least one of the downstream enzymes (cyclooxygenase or lipoxygenase), and the endoplasmic reticulum where much of this machinery sits.\n\nMature red blood cells are the exception. They lose their nucleus, mitochondria, ribosomes and endoplasmic reticulum as they mature, keeping only what they need to carry oxygen and run glycolysis. They do not have the cyclooxygenase and lipoxygenase enzymes, so they make no prostaglandins, thromboxanes or leukotrienes.\n\nPlatelets, despite having no nucleus, retain COX-1 and thromboxane synthase from their megakaryocyte and make TXA₂. Neutrophils, monocytes and basophils make leukotrienes and, when activated, prostaglandins.\n\nTakeaway: All mammalian cells except mature red cells make eicosanoids.",
 "w": [
 "",
-"Platelets make TXA₂.",
-"Neutrophils make leukotrienes.",
-"Monocytes make prostaglandins through COX-2.",
-"Basophils make leukotrienes."
+"Platelets make thromboxane A₂ with COX-1.",
+"Neutrophils make LTB₄ and other leukotrienes.",
+"Monocytes make prostaglandins and leukotrienes, especially when activated.",
+"Basophils make leukotrienes and prostaglandin D₂."
+],
+"xp": {
+"ask": "The question asks which blood cell makes no prostaglandins, thromboxanes or leukotrienes. It is testing which cells can synthesize eicosanoids.",
+"core": "Eicosanoids are made by nearly every cell in the body. The cell needs to release arachidonic acid and convert it with COX or lipoxygenase enzymes.\n\nMature red blood cells are stripped down for oxygen delivery. They lose their nucleus, mitochondria and most internal machinery, including the enzymes for making eicosanoids.\n\nPlatelets also lack a nucleus, but they keep COX-1 and make thromboxane. White blood cells make leukotrienes and prostaglandins.",
+"pick": [
+"",
+"Platelets are tempting because they have no nucleus, like red cells. But they keep COX-1 and make thromboxane.",
+"Neutrophils are tempting as cells you might not associate with prostaglandins. They actively make leukotrienes.",
+"Monocytes are tempting for the same reason. They make both prostaglandins and leukotrienes.",
+"Basophils are tempting as a rare cell type. They make leukotrienes and prostaglandins in allergic reactions."
+]
+},
+"fig": [
+"figs/lib/eicosanoid-cascade.svg"
 ]
 },
 {
@@ -5205,13 +5426,27 @@ window.NBME_QUIZZES = [
 "Phosphatidylcholine"
 ],
 "a": 1,
-"e": "Step 1: linoleic acid is the immediate dietary precursor of arachidonic acid.\nStep 2: arachidonic acid is the source of the principal eicosanoids in humans.\nStep 3: EPA comes from α-linolenic acid, a separate essential fatty acid, so it is not limited here.",
+"e": "Arachidonic acid (20:4, ω-6), the main precursor of human eicosanoids, is not made from scratch. It is made from dietary linoleic acid (18:2, ω-6) by elongation and desaturation: linoleate → γ-linolenate → dihomo-γ-linolenate → arachidonate.\n\nLinoleic acid itself is essential, because humans cannot place double bonds beyond carbon 9. Without it in the diet for many months, cells run short of arachidonic acid and therefore of the prostaglandins, thromboxanes and leukotrienes made from it. Skin barrier lipids also suffer, causing scaly dermatitis.\n\nEicosapentaenoic acid (EPA, ω-3) comes from the other essential fatty acid, α-linolenic acid, so it is not limited by a lack of linoleate. Palmitate and phosphatidylcholine are made by the body.\n\nTakeaway: Arachidonic acid is made from dietary linoleic acid; without linoleate, arachidonate and its eicosanoids fall.",
 "w": [
-"EPA comes from α-linolenic acid.",
+"EPA comes from α-linolenic acid, a separate ω-3 essential fatty acid.",
 "",
-"α-Linolenic acid is a separate essential fatty acid from the diet.",
-"Palmitate is made from glucose.",
-"Phosphatidylcholine can still be made."
+"α-Linolenic acid is itself an essential dietary fatty acid, not made from linoleate.",
+"Palmitic acid is made by fatty acid synthase and is not an eicosanoid precursor.",
+"Phosphatidylcholine is made by the body and is not specifically limited by linoleate."
+],
+"xp": {
+"ask": "The question asks which eicosanoid precursor a man cannot make on a diet lacking linoleic acid for months. It is testing where arachidonic acid comes from.",
+"core": "Most prostaglandins, thromboxanes and leukotrienes are made from arachidonic acid. The body does not make arachidonic acid from scratch; it builds it by lengthening linoleic acid from the diet.\n\nLinoleic acid is essential: we cannot make it ourselves. So without linoleic acid in the diet, the body cannot make arachidonic acid, and eicosanoid production falls.\n\nOmega-3 fats like EPA come from a different essential fat, α-linolenic acid, so they are not affected.",
+"pick": [
+"EPA is tempting because it is also an eicosanoid precursor. But it comes from α-linolenic acid, an omega-3 fat, not linoleic acid.",
+"",
+"α-Linolenic acid is tempting because it sounds similar. It is a separate essential fat obtained from food, not made from linoleic acid.",
+"Palmitic acid is tempting as a common fatty acid. The body makes it and it is not an eicosanoid precursor.",
+"Phosphatidylcholine is tempting as the phospholipid that stores arachidonate. The body makes it regardless."
+]
+},
+"fig": [
+"figs/lib/eicosanoid-cascade.svg"
 ]
 },
 {
@@ -5225,18 +5460,30 @@ window.NBME_QUIZZES = [
 "Acanthocytes on the blood smear"
 ],
 "a": 1,
-"e": "Step 1: a creamy top layer over clear plasma means excess chylomicrons, with normal VLDL.\nStep 2: with eruptive xanthomas, hepatosplenomegaly and pancreatitis-like pain, this is type I, LPL or apo C-II deficiency.\nStep 3: chylomicrons are too large to enter the arterial wall, so atherosclerosis risk is not increased.",
+"e": "Recurrent abdominal pain (pancreatitis), eruptive xanthomas on the buttocks and hepatosplenomegaly in a child, with plasma that forms a creamy layer on top of a clear layer after refrigeration, is type I hyperlipoproteinemia (familial chylomicronemia).\n\nThe refrigerator test identifies the particle. Chylomicrons are large and light, so they float to the top as a cream layer. The clear layer underneath means VLDL is not raised (VLDL would make the lower layer turbid). Chylomicrons accumulate because lipoprotein lipase, or its activator apo C-II, is deficient, so dietary triglyceride in chylomicrons cannot be broken down in the capillaries. Triglycerides can exceed 1,000 mg/dL, causing pancreatitis.\n\nChylomicrons are too large to enter the artery wall, and LDL is not raised, so type I hyperchylomicronemia does not add to the risk of atherosclerosis. Treatment is a very low-fat diet, often with medium-chain triglycerides.\n\nTakeaway: Type I (LPL or apo C-II deficiency): creamy chylomicron layer, pancreatitis, eruptive xanthomas, no added atherosclerosis risk.",
 "w": [
-"Tendon xanthomas suggest familial hypercholesterolemia.",
+"Tendon xanthomas come from high LDL in familial hypercholesterolemia (type IIa).",
 "",
-"LDL is not raised in type I.",
-"Orange tonsils suggest Tangier disease.",
-"Acanthocytes suggest abetalipoproteinemia."
+"Very high LDL is type IIa; LDL is low or normal in type I.",
+"Orange tonsils come from cholesterol ester storage in Tangier disease.",
+"Acanthocytes are seen in abetalipoproteinemia, where triglycerides are very low."
 ],
 "fig": [
+"figs/lib/lipoprotein-map.svg",
 "figs/crs/lp-type1",
 "figs/crs/lp-chylo"
+],
+"xp": {
+"ask": "The stem describes a child with abdominal pain, eruptive xanthomas, an enlarged liver and spleen, and plasma with a creamy top layer over clear plasma. It asks which additional finding fits, testing type I hyperlipoproteinemia.",
+"core": "Leave blood in the fridge overnight and the lipoproteins sort themselves by size. Chylomicrons, the big fat carriers from the gut, float to the top as cream. Clear plasma below means the other lipoproteins are not raised.\n\nChylomicrons build up when lipoprotein lipase, or its activator apo C-II, is missing. Without it, the fat in chylomicrons cannot be unloaded, so triglyceride levels soar. That causes pancreatitis (the abdominal pain), yellow skin bumps and a big liver and spleen.\n\nChylomicrons are too big to get into artery walls, and LDL is not high. So this disorder does not raise the risk of atherosclerosis.",
+"pick": [
+"Tendon xanthomas are tempting because she has xanthomas. But hers are eruptive, from triglycerides; tendon xanthomas come from very high LDL.",
+"",
+"High LDL is tempting because lipids are high. But the problem is chylomicrons, and LDL is normal or low.",
+"Orange tonsils are tempting as another lipid storage sign. They belong to Tangier disease.",
+"Acanthocytes are tempting as a lipid disorder blood finding. They come from abetalipoproteinemia, where fat levels are very low."
 ]
+}
 },
 {
 "t": "Lecture 6 · Lipoprotein Metabolism",
@@ -5249,17 +5496,29 @@ window.NBME_QUIZZES = [
 "Chylomicrons with intact apo C-II"
 ],
 "a": 0,
-"e": "Step 1: palmar and tuberous xanthomas with raised cholesterol and TAG suggest type III, dysbetalipoproteinemia.\nStep 2: apo E2 binds hepatic receptors poorly.\nStep 3: chylomicron and VLDL remnants cannot be cleared, so they accumulate.",
+"e": "Both cholesterol (340 mg/dL) and triglycerides (390 mg/dL) are high, in roughly equal amounts, and the patient has palmar xanthomas (yellow creases in the palms) and tuberoeruptive xanthomas over the elbows. With an apo E2/E2 genotype, this is type III hyperlipoproteinemia (familial dysbetalipoproteinemia).\n\nApo E is the ligand the liver uses to clear remnant particles: chylomicron remnants (through the LDL receptor–related protein) and IDL (VLDL remnants, through the LDL receptor). The E2 isoform binds these receptors poorly. In people homozygous for E2, especially when another factor such as obesity, diabetes or hypothyroidism adds to the load, remnants are not cleared and accumulate. Because remnants carry both cholesterol and triglyceride, both rise together.\n\nPalmar xanthomas are characteristic, and the remnants are highly atherogenic, raising the risk of coronary and peripheral vascular disease.\n\nTakeaway: Type III (apo E2/E2): chylomicron and VLDL remnants accumulate, cholesterol and TAG both high, palmar xanthomas.",
 "w": [
 "",
-"HDL is not the defect.",
-"Remnants, not LDL, accumulate.",
-"Lipoprotein X is seen in LCAT deficiency.",
-"Intact chylomicrons are cleared normally by LPL."
+"Nascent HDL is not elevated; apo E2 affects remnant clearance.",
+"Small dense LDL alone would not raise triglycerides this much or cause palmar xanthomas.",
+"Lipoprotein X appears in cholestasis, not apo E2 homozygosity.",
+"Chylomicrons with intact apo C-II would be cleared by LPL; the defect is in remnant uptake."
 ],
 "fig": [
+"figs/lib/lipoprotein-map.svg",
 "figs/crs/lp-type3"
+],
+"xp": {
+"ask": "The stem describes a man with high cholesterol and triglycerides, palmar creases and elbow nodules, with apo E2/E2, and asks which particle is most elevated. It is testing type III hyperlipoproteinemia.",
+"core": "After lipoprotein lipase unloads fat from chylomicrons and VLDL, what is left are smaller remnant particles. The liver removes them by recognizing a protein on their surface, apo E.\n\nThe E2 version of apo E fits the liver's receptors poorly. People with two copies of E2 cannot clear remnants well, so remnants build up. Remnants carry both cholesterol and triglyceride, so both are raised.\n\nThe classic sign is yellow streaks in the palm creases. These remnants also clog arteries.",
+"pick": [
+"",
+"Nascent HDL is tempting because it is another lipoprotein. Apo E2 does not affect HDL formation.",
+"Small dense LDL is tempting because it is atherogenic. But it would not explain high triglycerides and palmar xanthomas.",
+"Lipoprotein X is tempting as an unusual particle. It appears when bile flow is blocked.",
+"Chylomicrons with apo C-II is tempting because chylomicrons carry triglyceride. With apo C-II intact, LPL works; the problem is clearing the remnants."
 ]
+}
 },
 {
 "t": "Lecture 6 · Lipoprotein Metabolism",
@@ -5272,17 +5531,29 @@ window.NBME_QUIZZES = [
 "LCAT activation esterifies LDL"
 ],
 "a": 1,
-"e": "Step 1: statins block HMG-CoA reductase, lowering cholesterol in the hepatocyte.\nStep 2: low cholesterol activates SREBP.\nStep 3: SREBP increases LDL receptor synthesis, so more LDL is cleared from blood.",
+"e": "Statins inhibit HMG CoA reductase, the rate-limiting enzyme of cholesterol synthesis, so hepatocytes make less cholesterol. That alone would only modestly lower plasma LDL. The bigger effect comes from how the cell responds.\n\nCholesterol in the ER membrane is sensed by SCAP. When ER cholesterol is high, SCAP binds Insig and holds the transcription factor SREBP-2 in the ER. When the statin lowers ER cholesterol, SCAP releases from Insig and escorts SREBP-2 to the Golgi, where two proteases cleave it. The released fragment enters the nucleus and switches on genes with sterol regulatory elements, including the LDL receptor.\n\nMore LDL receptors appear on the hepatocyte surface and pull more LDL out of the blood, which is why statins lower plasma LDL so effectively. This needs at least some working LDL receptor genes, so statins work in heterozygous familial hypercholesterolemia.\n\nTakeaway: Statins lower liver cholesterol → SREBP-2 activated → more LDL receptors → plasma LDL falls.",
 "w": [
-"Low cholesterol activates SREBP.",
+"SREBP is activated, not inhibited, when cell cholesterol falls.",
 "",
-"ACAT is not the statin mechanism.",
-"Statins do not inhibit CETP.",
-"LCAT acts on HDL."
+"ACAT stores excess cholesterol as esters; its activity falls when cholesterol is low.",
+"CETP inhibition is a separate drug class and is not how statins lower LDL.",
+"LCAT esterifies cholesterol on HDL, not LDL, and is not the statin mechanism."
 ],
 "fig": [
+"figs/lib/cholesterol-feedback.svg",
 "figs/crs/lp-ldl-uptake"
+],
+"xp": {
+"ask": "The stem describes a woman with familial hypercholesterolemia whose LDL falls 40% on a statin, and asks how lower liver cholesterol reduces plasma LDL. It is testing the SREBP response.",
+"core": "Statins block the liver's cholesterol factory. The liver now has less cholesterol inside its cells.\n\nThe cells sense that shortage and switch on a gene control protein called SREBP-2. It moves to the nucleus and turns on the gene for the LDL receptor.\n\nMore LDL receptors on the liver surface grab more LDL from the blood. That is the main reason blood LDL falls.",
+"pick": [
+"SREBP inhibition is tempting if you think statins block everything. But low cholesterol activates SREBP.",
+"",
+"ACAT activation is tempting because it handles cholesterol. But with less cholesterol, the cell stores less, not more.",
+"CETP inhibition is tempting as another lipid drug mechanism. It is a different drug class.",
+"LCAT activation is tempting as a cholesterol enzyme. It works on HDL and is not how statins act."
 ]
+}
 },
 {
 "t": "Lecture 6 · Lipoprotein Metabolism",
@@ -5295,19 +5566,31 @@ window.NBME_QUIZZES = [
 "Fibroblasts depositing calcium"
 ],
 "a": 3,
-"e": "Step 1: LDL enters the intima and is oxidized.\nStep 2: monocytes become macrophages and take up oxidized LDL through scavenger receptors, becoming foam cells.\nStep 3: foam cells form the fatty streak, the earliest lesion. Smooth muscle, collagen, calcium and rupture with thrombosis come later.",
+"e": "An acute MI from thrombus on a ruptured plaque is the end of a process that started decades earlier with the fatty streak.\n\nWhen LDL levels are high, LDL particles enter the intima of the artery wall and become trapped in the matrix. There they are oxidized. Oxidized LDL activates the endothelium, which expresses adhesion molecules (VCAM-1) and attracts monocytes. Monocytes enter the intima and become macrophages, which take up oxidized LDL through scavenger receptors (such as CD36 and SR-A). Unlike the LDL receptor, scavenger receptors are not down-regulated when the cell is full of cholesterol, so macrophages keep taking it in until they become lipid-laden foam cells. Collections of foam cells form the fatty streak, the earliest visible lesion.\n\nLater, smooth muscle cells migrate in and make collagen to form a fibrous cap, and calcification follows. Rupture of a thin cap exposes the core and triggers platelet thrombosis.\n\nTakeaway: The earliest atherosclerotic lesion is the fatty streak: macrophage foam cells full of oxidized LDL.",
 "w": [
-"Platelets act after rupture.",
-"Smooth muscle cells build the later plaque.",
-"Neutrophils are not the early cell.",
+"Platelets on exposed collagen cause the thrombus at plaque rupture, the final event.",
+"Smooth muscle cells form the fibrous cap later in plaque development.",
+"Neutrophils are not the main cell of early atherosclerosis.",
 "",
-"Calcification is late."
+"Calcification is a late feature of advanced plaques."
 ],
 "fig": [
+"figs/lib/lipoprotein-map.svg",
 "figs/crs/lp-oxldl",
 "figs/crs/lp-athero-1",
 "figs/crs/lp-athero-2"
+],
+"xp": {
+"ask": "The stem describes an MI from a ruptured plaque and asks which cell type formed the earliest lesion years before. It is testing how atherosclerosis begins.",
+"core": "Atherosclerosis starts with LDL. When there is too much LDL, it leaks into the wall of the artery and gets stuck. There it is oxidized, which makes it look like something harmful.\n\nImmune cells called monocytes are drawn into the wall, become macrophages and eat the oxidized LDL. They keep eating because their scavenger receptors do not shut off, and they become swollen foam cells. Clusters of foam cells are the fatty streak, the very first lesion.\n\nOver years, smooth muscle cells build a fibrous cap over the fat. When that cap ruptures, platelets form a clot, causing a heart attack.",
+"pick": [
+"Platelets are tempting because they formed the clot. But that is the final event, not the first lesion.",
+"Smooth muscle cells are tempting because they are a major part of plaques. They arrive later to build the cap.",
+"Neutrophils are tempting as inflammatory cells. They are not the main players in early plaque.",
+"",
+"Calcification is tempting as a plaque feature. It happens late."
 ]
+}
 },
 {
 "t": "Lecture 6 · Lipoprotein Metabolism",
@@ -5320,18 +5603,30 @@ window.NBME_QUIZZES = [
 "Assembly of apo B lipoproteins"
 ],
 "a": 0,
-"e": "Step 1: orange tonsils, neuropathy, splenomegaly and near-absent HDL indicate Tangier disease.\nStep 2: ABCA1 normally moves free cholesterol from cells to apo A-I to form HDL.\nStep 3: without it, HDL cannot form and cholesterol builds up in reticuloendothelial and peripheral tissues.",
+"e": "Large orange-yellow tonsils, an enlarged spleen, peripheral neuropathy and an HDL of almost zero are the features of Tangier disease.\n\nHDL forms when lipid-poor apo A-I, made by the liver and intestine, picks up cholesterol and phospholipid from cells. That first transfer is done by the transporter ABCA1 on the cell membrane, which pumps cholesterol out to apo A-I. In Tangier disease, ABCA1 is defective. Apo A-I cannot be loaded, so it is quickly cleared by the kidney and HDL hardly forms.\n\nCells also cannot export cholesterol, so cholesteryl esters accumulate in macrophages of the tonsils (giving them their orange color), spleen, liver, lymph nodes and Schwann cells, causing neuropathy.\n\nTakeaway: Tangier disease: ABCA1 defect blocks cholesterol efflux to apo A-I, HDL near zero, orange tonsils and neuropathy.",
 "w": [
 "",
-"LCAT deficiency causes corneal and kidney disease.",
-"LPL deficiency causes type I.",
-"That causes familial hypercholesterolemia.",
-"That causes abetalipoproteinemia."
+"Esterification on HDL by LCAT is defective in LCAT deficiency, not Tangier disease.",
+"Chylomicron TAG hydrolysis is the LPL step, defective in type I.",
+"LDL receptor defects cause familial hypercholesterolemia, with high LDL.",
+"Apo B lipoprotein assembly fails in abetalipoproteinemia."
 ],
 "fig": [
+"figs/lib/lipoprotein-map.svg",
 "figs/crs/lp-tangier",
 "figs/crs/lp-hdl"
+],
+"xp": {
+"ask": "The stem describes a teenager with orange tonsils, an enlarged spleen, numb feet and an HDL of 3 mg/dL, and asks which process is defective. It is testing Tangier disease.",
+"core": "HDL starts as an empty protein, apo A-I. It fills up by collecting cholesterol from cells. Cells hand over that cholesterol through a membrane pump called ABCA1.\n\nIn Tangier disease, ABCA1 does not work. Apo A-I cannot pick up cholesterol, so HDL barely forms. The empty apo A-I is cleared quickly.\n\nThe cells that cannot export cholesterol become stuffed with it, especially macrophages in the tonsils and spleen. The stored cholesterol turns the tonsils orange, and buildup in nerves causes numbness.",
+"pick": [
+"",
+"LCAT esterification is tempting because it is also an HDL step. Its deficiency causes corneal clouding and kidney disease.",
+"Chylomicron hydrolysis is tempting as a lipid processing step. That is lipoprotein lipase, defective in type I.",
+"LDL receptor uptake is tempting as a famous lipid defect. It causes high LDL, not low HDL.",
+"Apo B assembly is tempting because it causes low lipids. That is abetalipoproteinemia, with low LDL and triglycerides."
 ]
+}
 },
 {
 "t": "Lecture 6 · Lipoprotein Metabolism",
@@ -5344,18 +5639,29 @@ window.NBME_QUIZZES = [
 "Fish-eye disease"
 ],
 "a": 4,
-"e": "Step 1: corneal opacity, low HDL and less esterified cholesterol point to a defect in LCAT.\nStep 2: normal kidney function argues against complete LCAT deficiency.\nStep 3: partial LCAT loss, fish-eye disease, affects mainly the cornea and progresses slowly.",
+"e": "LCAT (lecithin–cholesterol acyltransferase), activated by apo A-I, esterifies free cholesterol on HDL by transferring a fatty acid from lecithin. The cholesteryl esters move into the HDL core, letting HDL mature and keep collecting cholesterol. When LCAT fails, HDL stays small and low, and the fraction of plasma cholesterol that is esterified falls.\n\nThere are two forms. In complete (familial) LCAT deficiency, the enzyme does not work on any lipoprotein. Patients develop corneal clouding, hemolytic anemia and, importantly, progressive kidney disease with proteinuria.\n\nIn fish-eye disease (partial LCAT deficiency), LCAT fails to act on HDL but still works on apo B lipoproteins. Patients get dense corneal opacities, giving the \"fish-eye\" appearance, and very low HDL, but no kidney disease or anemia.\n\nThis woman has corneal clouding, low HDL and reduced esterified cholesterol, with normal urinalysis and creatinine: fish-eye disease.\n\nTakeaway: Corneal clouding + low HDL + low esterified cholesterol with normal kidneys = fish-eye disease (partial LCAT deficiency).",
 "w": [
-"Complete deficiency causes progressive kidney disease.",
-"Tangier gives orange tonsils and neuropathy.",
-"Abetalipoproteinemia gives steatorrhea and ataxia.",
-"FH gives very high LDL.",
+"Complete LCAT deficiency also causes kidney disease, which she does not have.",
+"Tangier disease causes orange tonsils and neuropathy, and esterification is not the primary defect.",
+"Abetalipoproteinemia causes fat malabsorption and acanthocytes.",
+"Familial hypercholesterolemia causes high LDL and tendon xanthomas, not corneal clouding with low HDL.",
 ""
 ],
 "fig": [
 "figs/crs/lp-fisheye",
 "figs/crs/lp-type4-lcat"
+],
+"xp": {
+"ask": "The stem describes a woman with corneal clouding, very low HDL and less esterified cholesterol, with normal kidney tests, and asks for the diagnosis. It is testing the two forms of LCAT deficiency.",
+"core": "HDL collects free cholesterol from tissues. An enzyme called LCAT then attaches a fatty acid to that cholesterol, turning it into an ester that tucks into HDL's core. That lets HDL grow and keep collecting.\n\nWhen LCAT fails, HDL stays low and less cholesterol is esterified. Cholesterol deposits in the cornea, clouding it.\n\nThere are two versions. Complete LCAT deficiency also damages the kidneys. Fish-eye disease is partial: only HDL's LCAT activity is lost, and the kidneys are spared. Her normal kidney tests point to fish-eye disease.",
+"pick": [
+"Complete LCAT deficiency is tempting because it causes the same corneal and HDL findings. But it also damages the kidneys, and hers are normal.",
+"Tangier disease is tempting because it also has very low HDL. Its signs are orange tonsils and neuropathy.",
+"Abetalipoproteinemia is tempting as a lipid disorder with eye problems. It causes fat malabsorption and spiky red cells.",
+"Familial hypercholesterolemia is tempting as a common lipid disorder. It raises LDL and causes tendon xanthomas.",
+""
 ]
+}
 },
 {
 "t": "Lecture 6 · Lipoprotein Metabolism",
@@ -5368,17 +5674,29 @@ window.NBME_QUIZZES = [
 "Folic acid"
 ],
 "a": 2,
-"e": "Step 1: steatorrhea, acanthocytes and absent apo B point to abetalipoproteinemia, an MTTP defect.\nStep 2: without chylomicrons, fat-soluble vitamins A, D, E and K are malabsorbed.\nStep 3: vitamin E deficiency causes spinocerebellar ataxia and retinal degeneration, so high-dose vitamin E is key.",
+"e": "Failure to thrive with pale, bulky, foul-smelling stools (steatorrhea), acanthocytes on the smear, a plasma triglyceride of 8 mg/dL and no detectable apo B is abetalipoproteinemia.\n\nThe defect is in microsomal triglyceride transfer protein (MTP), which loads lipid onto apo B as lipoproteins are assembled. Without it, the intestine cannot make chylomicrons (apo B-48) and the liver cannot make VLDL (apo B-100), so LDL is also absent. Dietary fat stays trapped in enterocytes, causing malabsorption, and red cell membranes have abnormal lipid content, causing acanthocytes.\n\nFat-soluble vitamins are absorbed in chylomicrons, so all of them are deficient. Vitamin E is the most important to replace, at high doses. Without it, children develop progressive spinocerebellar degeneration, peripheral neuropathy and retinitis pigmentosa, because vitamin E protects neuronal membranes from oxidation. Vitamin A and K are replaced too.\n\nTakeaway: Abetalipoproteinemia (MTP defect): no apo B lipoproteins, steatorrhea, acanthocytes; high-dose vitamin E prevents neurodegeneration.",
 "w": [
-"B12 is water soluble and absorbed in the ileum.",
-"Vitamin C is water soluble.",
+"B12 is water-soluble and absorbed in the ileum without chylomicrons.",
+"Vitamin C is water-soluble and not affected by chylomicron failure.",
 "",
-"Thiamine is water soluble.",
-"Folate is water soluble."
+"Thiamine is water-soluble and does not depend on lipoproteins.",
+"Folic acid is water-soluble and absorbed independently of fat."
 ],
 "fig": [
+"figs/lib/lipoprotein-map.svg",
 "figs/crs/lp-abeta"
+],
+"xp": {
+"ask": "The stem describes a toddler with fatty stools, spiky red cells, extremely low triglycerides and no apo B, and asks which vitamin supplement most prevents neurologic decline. It is testing abetalipoproteinemia.",
+"core": "Fat from food is packed into chylomicrons in the gut, and the liver packs fat into VLDL. Both need a protein called apo B and a loading enzyme, MTP.\n\nIn abetalipoproteinemia, MTP is missing. No chylomicrons and no VLDL can be made. Fat stays stuck in the gut lining, causing fatty stools, and blood fat levels are almost zero. The red cells develop spiky edges.\n\nThe fat-soluble vitamins ride in chylomicrons, so they are not absorbed. Lack of vitamin E is the most dangerous, because vitamin E protects nerve membranes. Without it, the child gradually loses coordination and sensation.",
+"pick": [
+"B12 is tempting because it is a vitamin linked to nerve damage. But it is water-soluble and absorbed without chylomicrons.",
+"Vitamin C is tempting as a common supplement. It is water-soluble and absorbed normally.",
+"",
+"Thiamine is tempting because its deficiency causes neurologic problems. But it is water-soluble.",
+"Folic acid is tempting as a common supplement. It is water-soluble and not affected."
 ]
+}
 },
 {
 "t": "Lecture 6 · Lipoprotein Metabolism",
@@ -5391,17 +5709,29 @@ window.NBME_QUIZZES = [
 "LDL cholesterol rises"
 ],
 "a": 2,
-"e": "Step 1: CETP moves cholesteryl esters from HDL to VLDL and TAG from VLDL to HDL.\nStep 2: blocking CETP stops this exchange.\nStep 3: cholesteryl esters stay in HDL, so HDL cholesterol rises, and less ester reaches VLDL and LDL.",
+"e": "Cholesteryl ester transfer protein (CETP) moves cholesteryl esters from HDL to apo B lipoproteins (VLDL, IDL and LDL) and, in exchange, moves triglyceride from those particles into HDL. This is one route by which cholesterol collected by HDL reaches the liver indirectly.\n\nA CETP inhibitor stops that exchange. Cholesteryl esters made by LCAT on HDL stay in HDL instead of moving to VLDL and LDL. So HDL cholesteryl ester and HDL cholesterol rise, and HDL particles become larger. At the same time, less triglyceride enters HDL, and the apo B lipoproteins receive less cholesteryl ester, so LDL cholesterol tends to fall.\n\nClinical trials showed that CETP inhibitors raise HDL markedly, but most did not reduce cardiovascular events, an example of why HDL levels alone are not the target.\n\nTakeaway: CETP inhibition keeps cholesteryl ester in HDL, raising HDL cholesterol and lowering LDL cholesterol.",
 "w": [
-"Opposite.",
-"VLDL gets less ester.",
+"HDL cholesteryl ester rises, not falls, because it is no longer transferred out.",
+"VLDL receives less, not more, cholesteryl ester when CETP is blocked.",
 "",
-"HDL gets less TAG.",
-"Less ester reaches the LDL pathway."
+"HDL triglyceride falls, because CETP normally moves triglyceride into HDL.",
+"LDL cholesterol tends to fall, not rise, with CETP inhibition."
 ],
 "fig": [
+"figs/lib/lipoprotein-map.svg",
 "figs/crs/lp-cetp"
+],
+"xp": {
+"ask": "The question asks how plasma lipoproteins change when cholesteryl ester transfer protein is inhibited. It is testing what CETP normally does.",
+"core": "HDL collects cholesterol, turns it into cholesteryl ester and stores it in its core. CETP is a shuttle that trades: it takes cholesteryl ester out of HDL and gives it to VLDL and LDL, and gives HDL triglyceride in return.\n\nBlock CETP and that trade stops. The cholesteryl ester stays in HDL, so HDL cholesterol goes up. VLDL and LDL get less cholesterol, so LDL cholesterol tends to fall. HDL also gets less triglyceride.",
+"pick": [
+"HDL ester falling is tempting if you mix up the direction. CETP normally removes ester from HDL; blocking it keeps the ester in.",
+"More VLDL ester is tempting if you think the ester goes somewhere else. Blocking the shuttle means VLDL gets less.",
+"",
+"More HDL triglyceride is tempting because CETP moves triglyceride. But it moves triglyceride into HDL, so blocking it lowers HDL triglyceride.",
+"LDL rising is tempting as an expected side effect. LDL cholesterol actually tends to fall."
 ]
+}
 },
 {
 "t": "Lecture 7 · Cholesterol Biosynthesis",
@@ -5414,17 +5744,29 @@ window.NBME_QUIZZES = [
 "More nuclear SREBP and LDL receptors"
 ],
 "a": 4,
-"e": "Step 1: without lipoproteins, the cells get no LDL cholesterol, so their sterol level falls.\nStep 2: low sterol releases SREBP–SCAP from Insig. The complex moves to the Golgi, where SREBP is cleaved.\nStep 3: soluble SREBP enters the nucleus, binds the SRE and switches on the HMG-CoA reductase and LDL receptor genes.",
+"e": "Lipoprotein-free medium removes the cells' outside source of cholesterol, which normally arrives as LDL. Without it, cholesterol in the ER membrane falls.\n\nCells sense ER cholesterol through SCAP. When cholesterol is high, SCAP binds Insig and keeps SREBP-2 anchored in the ER. When cholesterol falls, SCAP lets go of Insig and carries SREBP-2 to the Golgi, where site-1 and site-2 proteases cut it. The freed N-terminal domain moves to the nucleus and binds sterol regulatory elements, increasing transcription of HMG CoA reductase, the LDL receptor and other cholesterol-synthesis enzymes.\n\nAt the same time, low sterol levels mean Insig no longer promotes ubiquitination of HMG CoA reductase, so the enzyme is degraded more slowly. The net result is more cholesterol synthesis and more LDL receptors to capture any LDL that becomes available.\n\nTakeaway: Low cell cholesterol → SREBP-2 to the nucleus → more HMG CoA reductase and LDL receptors.",
 "w": [
-"mRNA rises when sterol is low.",
-"Insig retention happens when sterol is high.",
-"Low sterol slows the enzyme's breakdown.",
-"Phosphorylation is driven by AMPK and glucagon, not by low sterol.",
+"HMG CoA reductase mRNA rises, not falls, when cholesterol is low.",
+"SREBP is held in the ER by Insig when cholesterol is high, the opposite situation.",
+"Reductase ubiquitination slows, not speeds, when sterols are low.",
+"Phosphorylation by AMPK depends on energy status, not lipoprotein supply.",
 ""
 ],
 "fig": [
+"figs/lib/cholesterol-feedback.svg",
 "figs/crs/ch-regulation"
+],
+"xp": {
+"ask": "The stem describes liver cells grown without lipoproteins for a day and asks how they differ from cells grown in serum. It is testing the cell's response to low cholesterol.",
+"core": "Cells normally get much of their cholesterol from LDL in the blood. Grow them without any lipoproteins and their cholesterol falls.\n\nThe cells sense the shortage. A protein called SREBP-2, normally held in the ER, is released and sent to the nucleus. There it switches on the genes for HMG CoA reductase, to make more cholesterol, and for the LDL receptor, to grab more from outside.\n\nLow cholesterol also slows the breakdown of HMG CoA reductase. So the cells make more cholesterol and more receptors.",
+"pick": [
+"Less reductase mRNA is tempting if you think the cell slows everything without supplies. In fact low cholesterol raises it.",
+"SREBP held in the ER is tempting because it describes Insig's role. That happens when cholesterol is high.",
+"Faster ubiquitination is tempting because it is a known control. It speeds up when sterols are high, not low.",
+"Phosphorylation is tempting as a way to switch off the enzyme. It responds to energy and hormones, not lipoprotein supply.",
+""
 ]
+}
 },
 {
 "t": "Lecture 7 · Cholesterol Biosynthesis",
@@ -5437,17 +5779,29 @@ window.NBME_QUIZZES = [
 "Isopentenyl pyrophosphate"
 ],
 "a": 0,
-"e": "Step 1: the drug acts like a statin, blocking HMG-CoA reductase in the cytosol and ER.\nStep 2: everything after mevalonate (IPP, geranyl-PP, farnesyl-PP, squalene, lanosterol, cholesterol) falls.\nStep 3: HMG-CoA made in the mitochondria by HMG-CoA synthase goes to HMG-CoA lyase and ketone bodies. That route does not use the reductase.",
+"e": "HMG CoA is a branch point used in two different compartments.\n\nIn the cytosol (and ER), HMG CoA reductase converts HMG CoA to mevalonate, the committed step of cholesterol synthesis. Everything downstream depends on it: isopentenyl pyrophosphate (IPP), farnesyl pyrophosphate, squalene, lanosterol and cholesterol. Blocking the reductase stops all of these.\n\nIn liver mitochondria, a separate pool of HMG CoA is made by mitochondrial HMG CoA synthase and cleaved by HMG CoA lyase into acetoacetate, the first ketone body. That pathway never uses HMG CoA reductase. So labeled acetyl CoA can still flow into ketone bodies normally, even though cholesterol synthesis is blocked.\n\nTakeaway: HMG CoA reductase blockade stops cholesterol synthesis but not ketogenesis, which uses HMG CoA lyase.",
 "w": [
 "",
-"Farnesyl-PP is downstream.",
-"Lanosterol is downstream.",
-"Squalene is downstream of mevalonate.",
-"IPP is made from mevalonate."
+"Farnesyl-PP is downstream of mevalonate, so it cannot form.",
+"Lanosterol is downstream of mevalonate, so it cannot form.",
+"Squalene is made from IPP, which needs mevalonate.",
+"IPP is made from mevalonate, so it cannot form."
 ],
 "fig": [
+"figs/lib/cholesterol-feedback.svg",
 "figs/crs/ch-pathway"
+],
+"xp": {
+"ask": "The question asks which labeled product still forms when the conversion of HMG CoA to mevalonate is blocked. It is testing the branch point at HMG CoA.",
+"core": "HMG CoA is used in two different pathways. In the cytosol, HMG CoA reductase turns it into mevalonate, the first committed step to cholesterol. Everything after that, IPP, farnesyl-PP, squalene and lanosterol, depends on mevalonate.\n\nIn liver mitochondria, HMG CoA is split by a different enzyme, HMG CoA lyase, to make acetoacetate, a ketone body. That route never uses HMG CoA reductase.\n\nSo blocking the reductase stops cholesterol and all its intermediates, but ketone bodies are still made.",
+"pick": [
+"",
+"Farnesyl-PP is tempting as a familiar intermediate. It comes after mevalonate, so it is blocked.",
+"Lanosterol is tempting as the first sterol. It is far downstream of the block.",
+"Squalene is tempting as an important intermediate. It is made from IPP, which needs mevalonate.",
+"IPP is tempting because it is the five-carbon building block. It is made from mevalonate, so it is blocked too."
 ]
+}
 },
 {
 "t": "Lecture 7 · Cholesterol Biosynthesis",
@@ -5460,17 +5814,29 @@ window.NBME_QUIZZES = [
 "Lanosterol synthase"
 ],
 "a": 0,
-"e": "Step 1: low cholesterol with a buildup of its immediate precursor, 7-dehydrocholesterol, means the very last step is blocked.\nStep 2: that step is 7-dehydrocholesterol 7-reductase, the enzyme missing in Smith-Lemli-Opitz syndrome.\nStep 3: cholesterol is needed for development (and for Hedgehog signaling), so the children have malformations such as 2–3 toe syndactyly.",
+"e": "Syndactyly of the second and third toes, ptosis, hypotonia and developmental problems, with low cholesterol and high 7-dehydrocholesterol (7-DHC), is Smith-Lemli-Opitz syndrome.\n\nThe last step of cholesterol synthesis (the Kandutsch-Russell pathway) is reduction of the C7–C8 double bond in 7-dehydrocholesterol by 7-dehydrocholesterol 7-reductase (DHCR7), using NADPH. When this enzyme is deficient, 7-DHC accumulates and cholesterol falls. Cholesterol is essential during development, both for membranes and for Sonic hedgehog signaling, which needs cholesterol attached to function. That explains the multiple malformations: limb anomalies, genital and cardiac defects, microcephaly and intellectual disability.\n\nDiagnosis rests on finding high 7-DHC. Treatment includes cholesterol supplementation.\n\nTakeaway: Smith-Lemli-Opitz: DHCR7 deficiency, high 7-dehydrocholesterol, low cholesterol, 2–3 toe syndactyly.",
 "w": [
 "",
-"Squalene synthase is upstream, and 7-DHC would not build up.",
-"HMG-CoA reductase deficiency would not raise 7-DHC.",
-"7α-hydroxylase makes bile acids from cholesterol.",
-"A block there would not raise 7-DHC."
+"Squalene synthase acts much earlier; its block would not raise 7-DHC.",
+"HMG CoA reductase is the first committed step; its block lowers all intermediates.",
+"Cholesterol 7α-hydroxylase makes bile acids from cholesterol; its loss raises cholesterol.",
+"Lanosterol synthase acts before 7-DHC; its loss would not raise 7-DHC."
 ],
 "fig": [
+"figs/lib/cholesterol-feedback.svg",
 "figs/crs/ch-pathway"
+],
+"xp": {
+"ask": "The stem describes a child with toe syndactyly, ptosis and low tone, with low cholesterol and high 7-dehydrocholesterol, and asks which enzyme is deficient. It is testing Smith-Lemli-Opitz syndrome.",
+"core": "The last step in making cholesterol removes one double bond from 7-dehydrocholesterol. An enzyme called 7-DHC reductase does that.\n\nIf it is missing, 7-dehydrocholesterol piles up and cholesterol stays low. Cholesterol is crucial during development, partly because important growth signals need it to work.\n\nSo children with this deficiency are born with malformations: webbed second and third toes, droopy eyelids, low muscle tone and other problems. This is Smith-Lemli-Opitz syndrome.",
+"pick": [
+"",
+"Squalene synthase is tempting as a cholesterol synthesis enzyme. It works much earlier, so its loss would not raise 7-DHC.",
+"HMG CoA reductase is tempting as the famous control point. Blocking it lowers all the later intermediates, including 7-DHC.",
+"Cholesterol 7α-hydroxylase is tempting because the names look alike. It turns cholesterol into bile acids.",
+"Lanosterol synthase is tempting as another late step. It acts before 7-DHC is made."
 ]
+}
 },
 {
 "t": "Lecture 7 · Cholesterol Biosynthesis",
@@ -5483,17 +5849,29 @@ window.NBME_QUIZZES = [
 "It is unaffected by any hormone"
 ],
 "a": 0,
-"e": "Step 1: insulin activates phosphoprotein phosphatase, which removes the phosphate from HMG-CoA reductase. The dephosphorylated enzyme is active.\nStep 2: insulin also increases expression of the reductase gene.\nStep 3: glucagon and AMPK do the opposite (phosphorylation, inactivation, less gene expression).",
+"e": "After a carbohydrate meal, insulin rises and favors building and storing: fatty acids, triglycerides and cholesterol.\n\nHMG CoA reductase is controlled by phosphorylation. AMP-activated protein kinase (AMPK), active when energy is low, phosphorylates and inactivates it; glucagon promotes this. Insulin activates a protein phosphatase that removes the phosphate, so the enzyme becomes active. Insulin also increases expression of the HMG CoA reductase gene.\n\nSo in the fed state the enzyme is dephosphorylated, active and present in larger amounts, and the liver makes more cholesterol.\n\nTakeaway: Insulin dephosphorylates and activates HMG CoA reductase and increases its synthesis; glucagon and AMPK do the opposite.",
 "w": [
 "",
-"AMPK acts when energy is low, not after a meal.",
-"Insig-driven breakdown follows high sterol, not insulin.",
-"Glucagon lowers expression of the gene.",
-"Insulin and glucagon both regulate the enzyme."
+"AMPK phosphorylation happens when energy is low, not after a meal.",
+"Insig-driven degradation is triggered by high sterols, not by insulin.",
+"Glucagon inhibits, not induces, HMG CoA reductase.",
+"The enzyme is regulated by insulin and glucagon."
 ],
 "fig": [
+"figs/lib/cholesterol-feedback.svg",
 "figs/crs/ch-regulation"
+],
+"xp": {
+"ask": "The stem describes a man after a carbohydrate meal with rising insulin, and asks what happens to liver HMG CoA reductase. It is testing hormonal control of cholesterol synthesis.",
+"core": "HMG CoA reductase, the cholesterol pathway's control enzyme, is switched on and off by phosphate groups. With a phosphate attached it is off; without one it is on.\n\nAfter a meal, insulin is high. Insulin removes the phosphate, switching the enzyme on, and also tells the cell to make more of it.\n\nDuring fasting, glucagon and the energy sensor AMPK add the phosphate back, switching it off.",
+"pick": [
+"",
+"AMPK phosphorylation is tempting as a known control. But it happens when energy is low, during fasting or exercise.",
+"Insig-driven breakdown is tempting as another control. It happens when cholesterol is high, not because of insulin.",
+"Glucagon is tempting as a hormone that changes gene expression. It switches the enzyme off.",
+"No hormonal control is tempting if you think only cholesterol regulates it. Insulin and glucagon both act on it."
 ]
+}
 },
 {
 "t": "Lecture 7 · Cholesterol Biosynthesis",
@@ -5506,17 +5884,29 @@ window.NBME_QUIZZES = [
 "Higher plasma HDL levels"
 ],
 "a": 1,
-"e": "Step 1: statins block the pathway at mevalonate, so every product made after it falls, not only cholesterol.\nStep 2: farnesyl pyrophosphate is the branch point for ubiquinone (coenzyme Q), dolichol, heme a and prenylated proteins.\nStep 3: less ubiquinone for the muscle electron transport chain is one proposed reason for statin myopathy.",
+"e": "Statins inhibit HMG CoA reductase, reducing mevalonate. Mevalonate is the starting point not only for cholesterol but for all isoprenoids made from isopentenyl pyrophosphate and farnesyl pyrophosphate.\n\nFarnesyl-PP is a branch point. It goes on to squalene and cholesterol, but it also supplies the isoprenoid side chain of ubiquinone (coenzyme Q10), the electron carrier between complexes I/II and III in the electron transport chain, as well as dolichol and the prenyl groups that anchor some proteins to membranes.\n\nWith less farnesyl-PP, muscle cells make less ubiquinone. Mitochondrial energy production in muscle may suffer, which is one proposed reason for statin-associated muscle pain and, rarely, rhabdomyolysis. The risk is higher with high doses and with drugs that raise statin levels.\n\nTakeaway: Statins lower farnesyl-PP, reducing ubiquinone (CoQ10) synthesis, a proposed cause of statin myopathy.",
 "w": [
-"Statins do not mainly raise bile acid production.",
+"Bile acid production does not cause muscle pain; statins do not raise it.",
 "",
-"2,3-BPG is made in red cell glycolysis, not from mevalonate.",
-"Statins lower cell sterol, which releases SREBP.",
-"A small HDL rise does not cause muscle pain."
+"2,3-BPG in red cells is made in glycolysis and is not affected by statins.",
+"Insig holds SREBP in the ER when cholesterol is high; statins do the opposite.",
+"Higher HDL is a mild, beneficial effect, not a cause of muscle pain."
 ],
 "fig": [
+"figs/lib/cholesterol-feedback.svg",
 "figs/crs/ch-pathway"
+],
+"xp": {
+"ask": "The stem describes a patient on atorvastatin and asks which other effect of blocking HMG CoA reductase could explain muscle pain. It is testing what else the mevalonate pathway makes.",
+"core": "Statins block the step that makes mevalonate. Mevalonate does not only lead to cholesterol. It also makes farnesyl-PP, a building block used for several other molecules.\n\nOne of those is ubiquinone, also called coenzyme Q10. It carries electrons in the mitochondria and helps make ATP. With less of it, muscle cells may make energy less efficiently.\n\nThat is one leading explanation for statin-related muscle aches.",
+"pick": [
+"More bile acids is tempting because cholesterol is used for bile. But statins do not raise bile acid production, and it would not cause muscle pain.",
+"",
+"Lower 2,3-BPG is tempting as an energy-related molecule. It is made in red cell glycolysis, not from mevalonate.",
+"SREBP held by Insig is tempting as a statin-related mechanism. Statins release SREBP, they do not trap it.",
+"Higher HDL is tempting as a statin effect. It is mild and does not cause muscle pain."
 ]
+}
 },
 {
 "t": "Lecture 8 · Hemoglobin & Myoglobin",
