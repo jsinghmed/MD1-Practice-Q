@@ -433,6 +433,7 @@
     const hm = +b.m || 0, CHIPS = [[15, "15m"], [30, "30m"], [45, "45m"], [60, "1h"], [90, "1h 30m"]];
     const w = document.createElement("div"); w.className = "pmodal"; w.innerHTML = `<div class="pmbox jxbox" role="dialog" aria-modal="true" aria-label="${ed ? "Edit block" : "Add a block"}">
       <h3>${ed ? "Edit block" : "Add a block"}</h3>
+      ${ed ? "" : `<div class="jxf jxquick">Quick add<div class="jxchips"><button type="button" class="pchip" data-quick="new">${ic("plus", 12)}Anki New</button><button type="button" class="pchip" data-quick="rev">${ic("plus", 12)}Anki Review</button></div><div class="jxor"><span>or write your own</span></div></div>`}
       <label class="jxf">What<input id="jpbX" maxlength="120" placeholder="e.g. JJ QBank Embryo, Go over notes, Gym" value="${esc(b.x)}"></label>
       <div class="prow2"><label class="jxf">Date<input id="jpbD" type="date" value="${esc(b.d)}"></label><label class="jxf">Class <i>optional</i><span class="jxcdot" id="jxCdot"></span><select id="jpbC"><option value="">None</option>${SUBJ_PICK.map(([k, n]) => `<option value="${k}" ${b.c === k ? "selected" : ""}>${n}</option>`).join("")}</select></label></div>
       <div class="jxf">Questions <i>optional</i><div class="jxqpick"><label>Subject<select id="jpbQs"><option value="">None</option>${qsSubjects(b.qs && chapOf(b.qs.k) && chapOf(b.qs.k).pfx)}</select></label><label id="jxQlL">Lecture or topic<select id="jpbQk"></select></label></div>
@@ -480,6 +481,9 @@
       const old = b.qs || {}; const same = old.k === k && old.a === a && old.b === z && old.mode === mode; return {k, a, b:z, mode, tids:same ? (old.tids || {}) : {}, auto:same ? (old.auto || {}) : {}}; };
     w.addEventListener("click", ev => {
       const T = ev.target;
+      const qk = T.closest("[data-quick]"); if (qk) { const nw = qk.dataset.quick === "new";
+        $("jpbX").value = nw ? "Anki: new cards" : "Anki: reviews due"; $("jpbX").dataset.auto = "";
+        w.querySelectorAll("[data-quick]").forEach(x => x.classList.toggle("on", x === qk)); $("jpbN").focus(); $("jpbN").select(); return; }
       const cb = T.closest(".jxcol"); if (cb) { col = cb.dataset.col; w.querySelectorAll(".jxcol").forEach(x => x.classList.toggle("on", x === cb)); return; }
       const ln = T.closest("[data-len]"); if (ln) { const v = +ln.dataset.len; $("jpbH").value = Math.floor(v / 60); $("jpbMi").value = v % 60; return; }
       const pg = T.closest("[data-pg]"); if (pg) { $("jpbP").value = pg.dataset.pg; return; }
