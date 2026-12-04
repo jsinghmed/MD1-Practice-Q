@@ -86,7 +86,9 @@ dialog::backdrop{background:rgba(15,23,42,.35)}
 #hq{position:fixed;top:0;right:0;bottom:30px;left:72px;z-index:5;background:#f1f2f6;overflow:auto;padding:14px 16px 24px 24px}
 #hq header{display:flex;align-items:center;gap:12px;margin-bottom:12px}
 #hq header h1{font-size:19px;margin:0}#hq header span{color:#6b7280;font-size:12px}#hq header .btns{margin:0 0 0 auto}
-.desks{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin-bottom:10px}
+.hqtop{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:10px;margin-bottom:10px;align-items:start}
+.scene{padding:0;overflow:hidden;background:#e9ebf0}#hqroom{display:block;width:100%;height:auto}
+.office.sel{fill:rgba(37,99,235,.08);stroke:#3b82f6}
 .desk{padding:14px;display:flex;flex-direction:column;gap:6px;border-top:5px solid}
 .desk h2{font-size:15px;margin:0}.desk .job{color:#6b7280;font-size:12px}
 .badge{align-self:flex-start;font-size:11px;font-weight:700;border-radius:999px;padding:2px 9px}
@@ -99,7 +101,7 @@ dialog::backdrop{background:rgba(15,23,42,.35)}
 .lane b{display:block;font-size:12px;margin-bottom:4px}
 .tk{border-radius:8px;padding:7px 9px;margin-bottom:6px;font-size:12px;border-left:4px solid}
 .tk small{display:block;color:#4b5563;font-size:10.5px}
-@media (max-width:980px){#hq{left:0;top:0;bottom:0;z-index:8}.hqrow{grid-template-columns:1fr}}
+@media (max-width:980px){#hq{left:0;top:0;bottom:0;z-index:8}.hqrow,.hqtop{grid-template-columns:1fr}}
 /* motion */
 .bot,.label,.hot{cursor:pointer}
 .hot{fill:transparent;stroke:transparent;stroke-width:5;stroke-linejoin:round}
@@ -167,5 +169,6 @@ dialog::backdrop{background:rgba(15,23,42,.35)}
 <div id="toast" role="status" hidden></div>
 <script>document.write('<script src="firebase-config.js?t=' + Date.now() + '"><\/script>');</script>
 <script src="sams/room.js?v=4"></script>
-<script src="sams/sams.js?v=6"></script>
+<script src="sams/3d/hq-layout.js?v=1"></script>
+<script src="sams/sams.js?v=7"></script>
 </body></html>

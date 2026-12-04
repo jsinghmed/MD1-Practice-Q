@@ -261,10 +261,10 @@ function deskCommits(d){
 }
 function deskWaiting(d){ return (d.waiting||[]).concat(d.id==="sams" && waiting().length ? [waiting().length + " Second Opinion finding" + (waiting().length>1?"s":"") + " waiting for approval"] : []); }
 function deskBadge(d){
-  if (deskWaiting(d).length) return ["Needs you", "#fef3c7", "#713f12"];
-  if ((d.todo||[]).length) return ["In progress", "#dbeafe", "#1e3a8a"];
-  if ((d.done||[]).length || d.status) return ["Up to date", "#dcfce7", "#14532d"];
-  return ["No notes yet", "#e5e7eb", "#374151"];
+  if (deskWaiting(d).length) return ["Needs you", "#fef3c7", "#713f12", COLOR.warn];
+  if ((d.todo||[]).length) return ["In progress", "#dbeafe", "#1e3a8a", "#2563eb"];
+  if ((d.done||[]).length || d.status) return ["Up to date", "#dcfce7", "#14532d", COLOR.ok];
+  return ["No notes yet", "#e5e7eb", "#374151", COLOR.off];
 }
 const checkIn = d => `For my JJ QBank Project HQ, summarise this chat ("${d.name}") in short plain lines under these headings:\nSTATUS (one line)\nTO-DO (open tasks)\nWAITING FOR ME (decisions only I can make)\nDONE RECENTLY\nDECISIONS AND RULES (what we agreed that should stick)\nLeave out names, emails, keys, passwords and student information.`;
 const startText = d => d.repo
@@ -310,16 +310,48 @@ function updateLog(){
   if (!out.length) return [el("div",{className:"logline"}, H.commits ? "No updates found." : "Couldn't read the updates.")];
   return out.slice(0,18).map(u=>row(u.kind==="Normal" ? COLOR.ok : COLOR.off, u.text, u.kind + " update · " + DAY(u.t), u.url && link("Open ↗", u.url)));
 }
+// the headquarters floor: a 3D picture (sams/render_hq.py) with live labels and status lights drawn on top
+let hqSel = 0;
+function svg(tag, attrs, ...kids){ const e = document.createElementNS("http://www.w3.org/2000/svg", tag); Object.entries(attrs||{}).forEach(([k,v])=>e.setAttribute(k, v)); kids.forEach(k=>e.append(k)); return e; }
+function scene(){
+  const L = window.HQ_LAYOUT, desks = H.data.desks||[];
+  if (!L) return el("div",{className:"logline", style:"padding:14px"}, "The office picture couldn't be loaded.");
+  const small = innerWidth < 700, f = small ? 1.6 : 1, room = svg("svg", {id:"hqroom", viewBox:`0 0 ${L.w} ${L.h}`, role:"group", "aria-label":"Project HQ office floor", "font-family":"Inter,system-ui,sans-serif"});
+  room.append(svg("defs",{}, svg("filter",{id:"hqlift", x:"-30%", y:"-30%", width:"160%", height:"170%"}, svg("feDropShadow",{dx:0, dy:6, stdDeviation:9, "flood-color":"#0f172a", "flood-opacity":".18"}))),
+    svg("image", {href:"sams/3d/hq.webp?v=1", x:0, y:0, width:L.w, height:L.h}));
+  const act = (node, fn, name) => { node.setAttribute("tabindex", "0"); node.setAttribute("role", "button"); node.setAttribute("aria-label", name); node.addEventListener("click", fn);
+    node.addEventListener("keydown", e=>{ if (e.key==="Enter"||e.key===" ") { e.preventDefault(); fn(); } }); return node; };
+  const label = (x, y, color, title, sub, fn, cls) => {
+    const w = Math.max(title.length*17, small ? 0 : sub.length*13) + 76, h = small ? 58 : 88;
+    x = Math.max(6, Math.min(x - w*f/2, L.w - w*f - 6)); y = Math.max(6, Math.min(y - h*f, L.h - h*f - 6));
+    return act(svg("g", {class:"label " + (cls||""), transform:`translate(${x},${y}) scale(${f})`},
+      svg("rect", {width:w, height:h, rx:14, fill:"#fff", "fill-opacity":".97", filter:"url(#hqlift)"}), svg("circle", {cx:28, cy:small?29:31, r:9, fill:color}),
+      svg("text", {x:50, y:small?39:40, "font-size":29, "font-weight":700, fill:"#111827"}, title), small ? "" : svg("text", {x:50, y:70, "font-size":23, fill:"#4b5563"}, sub)), fn, title + ": " + sub);
+  };
+  desks.forEach((d,i)=>{
+    const o = L.offices[d.id]; if (!o) return;
+    const b = deskBadge(d), pick = ()=>{ hqSel = i; paintHQ(); };
+    room.append(act(svg("polygon", {class:"hot office" + (i===hqSel ? " sel" : ""), "data-d":i, points:o.hot}), pick, d.name));
+    room.append(svg("circle", {cx:o.head[0], cy:o.head[1]+14, r:13*f, fill:b[3], stroke:"#fff", "stroke-width":4*f}));
+    room.append(label(o.label[0], o.label[1] - 12, d.color, d.name, b[0], pick, "olabel"));
+  });
+  const all = k => desks.reduce((n,d)=>n + (k==="waiting" ? deskWaiting(d) : d[k]||[]).length, 0), sp = L.spots;
+  const latest = (H.commits||[])[0];
+  room.append(label(sp.board.label[0]+40, sp.board.label[1]+250, "#ea8a1a", "Task Board", `${all("todo")} to do · ${all("waiting")} waiting`, ()=>$("hqtasks").scrollIntoView({behavior:"smooth", block:"center"})));
+  room.append(label(sp.updates.label[0], sp.updates.label[1], COLOR.ok, "Update Log", latest ? "Latest " + DAY(latest.t) : "Updates", ()=>$("hqlog").scrollIntoView({behavior:"smooth", block:"center"})));
+  room.append(label(sp.table.label[0], sp.table.label[1]+70, "#111827", "Boardroom", "Copy a meeting prompt", ()=>copy("JJ QBank HQ meeting: read CLAUDE.md and hq.json, then give me one short status line per project desk, everything waiting for me, and the 3 most useful next steps. Don't change anything.")));
+  return room;
+}
 function paintHQ(){
   const box = $("hq"), d = H.data;
   const head = el("header",{}, el("h1",{},"Project HQ"), el("span",{}, d ? "Notes updated " + (d.updated||"—") + (H.errors.length ? " · some data couldn't be read" : "") : "Loading…"),
     el("div",{className:"btns"}, button("Refresh", ()=>hq(true)), button("Open hq.json", ()=>openFile({path:"hq.json", size:1})), button("Close", closeHQ)));
   if (!d) return box.replaceChildren(head, el("p",{}, H.errors.length ? "Couldn't read hq.json." : "Loading…"));
   box.replaceChildren(head,
-    el("div",{className:"desks"}, ...(d.desks||[]).map(desk)),
+    el("div",{className:"hqtop"}, el("div",{className:"card scene"}, scene()), (d.desks||[])[hqSel] ? desk(d.desks[hqSel]) : el("div",{})),
     el("div",{className:"hqrow"},
-      el("section",{className:"card"}, el("h2",{},"Task board"), el("div",{className:"lanes"}, lane("To do","todo","#eff6ff"), lane("Waiting for you","waiting","#fffbeb"), lane("Done","done","#f0fdf4"))),
-      el("section",{className:"card"}, el("h2",{},"Update log"), ...updateLog())));
+      el("section",{className:"card", id:"hqtasks"}, el("h2",{},"Task board"), el("div",{className:"lanes"}, lane("To do","todo","#eff6ff"), lane("Waiting for you","waiting","#fffbeb"), lane("Done","done","#f0fdf4"))),
+      el("section",{className:"card", id:"hqlog"}, el("h2",{},"Update log"), ...updateLog())));
 }
 async function hq(fresh){
   $("hq").hidden = false; document.querySelectorAll("#rail button").forEach(b=>b.classList.toggle("on", b.dataset.nav==="projects" || (b.dataset.nav==="files" && !$("app").classList.contains("nofiles"))));

@@ -164,7 +164,11 @@ def sams_problems(browser, base):
                 pg.evaluate("()=>{document.getElementById('dlg').close()}")
                 pg.locator('#rail [data-nav="projects"]').dispatch_event("click"); pg.wait_for_timeout(600)
                 desks = json.load(open(os.path.join(ROOT, "hq.json")))["desks"]
-                if pg.locator("#hq .desk").count() != len(desks): out.append("Project HQ does not show one desk per project in hq.json")
+                if pg.locator("#hqroom .office").count() != len(desks): out.append("Project HQ does not show one office per project in hq.json")
+                for i, d in enumerate(desks):
+                    pg.locator('#hqroom .office[data-d="%d"]' % i).dispatch_event("click"); pg.wait_for_timeout(100)
+                    if d["name"] not in pg.inner_text("#hq .desk h2"): out.append("clicking the %s office does not open its report" % d["name"])
+                if not pg.evaluate("async()=>(await fetch('sams/3d/hq.webp')).ok"): out.append("office picture is missing: sams/3d/hq.webp")
                 for b in ("Details", "Copy chat check-in", "Copy session start"):
                     before = pg.evaluate(state); pg.locator("#hq .desk button", has_text=b).first.dispatch_event("click"); pg.wait_for_timeout(150)
                     if pg.evaluate(state) == before and not pg.is_visible("#toast"): out.append("Project HQ button does nothing: " + b)
