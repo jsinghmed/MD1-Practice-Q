@@ -336,6 +336,53 @@ window.MEDLIB = [
 ]
 },
 {
+"id": "hemoglobin-myoglobin",
+"subj": "Biochemistry",
+"sec": "Proteins & hemoglobin",
+"topic": "Hemoglobin, myoglobin, oxygen binding and hemoglobinopathies",
+"tags": [
+"myoglobin",
+"P50",
+"cooperativity",
+"T form",
+"R form",
+"2,3-BPG",
+"altitude",
+"Bohr effect",
+"His-146",
+"HbF",
+"hemoglobin switching",
+"methemoglobin",
+"methylene blue",
+"sickle cell",
+"β6 valine",
+"functional asplenia",
+"α-thalassemia",
+"HbH",
+"β-thalassemia",
+"HbA2"
+],
+"body": "Myoglobin has one heme and a hyperbolic curve (P₅₀ about 1 mmHg); hemoglobin has four cooperating subunits and a sigmoid curve (HbA P₅₀ about 26 mmHg). 2,3-BPG binds the β-chain cavity of the T form, lowering affinity; it rises at altitude, shifting the curve right and improving unloading. In the Bohr effect, H⁺ binds mainly His-146 of β, stabilizing the T form. HbF (α₂γ₂) binds 2,3-BPG poorly, is left-shifted, and is the main hemoglobin at birth.\n\nMethemoglobin (Fe³⁺) cannot carry oxygen: chocolate-brown blood and cyanosis unresponsive to oxygen, from nitrites (well water), dapsone or benzocaine; methylene blue restores Fe²⁺ (not in G6PD deficiency).\n\nSickle cell: β6 Glu → Val creates a hydrophobic patch that binds a pocket exposed only on deoxy-Hb, so HbS polymerizes at low oxygen, dehydration and acidosis; repeated splenic infarction causes functional asplenia and infections with encapsulated bacteria. α-Thalassemia: 3 genes deleted gives HbH (β₄, high affinity, no cooperativity, precipitates); 4 deleted gives Hb Barts (γ₄) and hydrops. β-Thalassemia major: spare α chains precipitate and pair with δ and γ, raising HbA₂ and HbF.",
+"figs": [
+{
+"src": "figs/lib/o2-curves.svg",
+"cap": "Oxygen binding curves for myoglobin, HbF and HbA, with the factors that shift the curve."
+}
+],
+"qs": [
+"ncb172",
+"ncb173",
+"ncb174",
+"ncb175",
+"ncb176",
+"ncb177",
+"ncb178",
+"ncb179",
+"ncb180",
+"ncb181"
+]
+},
+{
 "id": "ec-coupling-cardiac",
 "subj": "Physiology",
 "sec": "Cardiac muscle & contraction",

@@ -5919,17 +5919,29 @@ window.NBME_QUIZZES = [
 "Sickle hemoglobin"
 ],
 "a": 3,
-"e": "Step 1: a hyperbolic curve means no cooperativity, so the protein has a single heme.\nStep 2: myoglobin is a single chain with one heme, binds one O₂, and has a P₅₀ of about 1 mm Hg.\nStep 3: all tetrameric hemoglobins give sigmoid curves (HbA P₅₀ about 26 mm Hg).",
+"e": "The shape and position of an oxygen binding curve identify the protein.\n\nA hyperbolic curve means each oxygen binds independently, with no cooperativity. That is the behavior of a protein with a single heme and a single binding site: myoglobin. A sigmoid curve, by contrast, comes from cooperative binding in a four-subunit protein, where binding at one heme makes the others bind more easily.\n\nThe P₅₀ (the PO₂ at which the protein is half saturated) measures affinity: the lower it is, the tighter oxygen binds. Myoglobin's P₅₀ is about 1 mmHg, so it stays almost fully saturated at the PO₂ in muscle and releases oxygen only when muscle PO₂ falls very low, as in intense exercise. That suits its job as an oxygen store. Hemoglobin A has a P₅₀ of about 26 mmHg, letting it load in the lungs and unload in tissues.\n\nTakeaway: Hyperbolic curve, P₅₀ about 1 mmHg = myoglobin (one subunit, no cooperativity).",
 "w": [
-"HbA is sigmoid with a P₅₀ of about 26.",
-"HbF is sigmoid, shifted left of HbA.",
-"Stripped Hb is shifted left but still cooperative.",
+"HbA has a sigmoid curve with a P₅₀ of about 26 mmHg.",
+"HbF is left-shifted but still sigmoid, with a P₅₀ near 19 mmHg.",
+"Stripped Hb has high affinity but keeps cooperativity, so its curve stays sigmoid.",
 "",
-"HbS is a tetramer with a sigmoid curve."
+"Sickle hemoglobin has normal or reduced affinity and a sigmoid curve."
 ],
 "fig": [
+"figs/lib/o2-curves.svg",
 "figs/crs/hb-mb-hb-curves"
+],
+"xp": {
+"ask": "The question describes a protein with a hyperbolic oxygen curve and a P₅₀ of 1 mmHg, and asks which protein it is. It is testing the difference between myoglobin and hemoglobin.",
+"core": "An oxygen curve shows how full of oxygen a protein is at different oxygen pressures. Its shape tells you how the protein binds.\n\nHemoglobin has four subunits that help each other: once one binds oxygen, the others bind more easily. That teamwork produces an S-shaped curve. Myoglobin has only one subunit, so there is no teamwork and the curve is a simple bend.\n\nThe P₅₀ is the oxygen pressure at which the protein is half full. A P₅₀ of 1 means it grabs oxygen extremely tightly, which fits myoglobin's job of storing oxygen in muscle.",
+"pick": [
+"HbA is tempting as the reference hemoglobin. Its curve is S-shaped with a P₅₀ around 26.",
+"HbF is tempting because it binds oxygen more tightly than HbA. But it is still S-shaped, with a P₅₀ around 19.",
+"Hemoglobin without 2,3-BPG is tempting because it binds oxygen tightly. But it still has four cooperating subunits.",
+"",
+"Sickle hemoglobin is tempting as an abnormal hemoglobin. Its curve is still S-shaped."
 ]
+}
 },
 {
 "t": "Lecture 8 · Hemoglobin & Myoglobin",
@@ -5942,17 +5954,29 @@ window.NBME_QUIZZES = [
 "Lower intracellular H⁺"
 ],
 "a": 3,
-"e": "Step 1: chronic hypoxia raises red cell 2,3-BPG.\nStep 2: 2,3-BPG binds the central pocket between the β chains of deoxy-Hb and stabilizes the T form.\nStep 3: the curve shifts right (higher P₅₀), so more O₂ is released in the tissues.",
+"e": "At high altitude, PO₂ is low, so less oxygen is loaded in the lungs. Within hours to days, red cells respond by making more 2,3-bisphosphoglycerate (2,3-BPG) from a side branch of glycolysis.\n\n2,3-BPG binds in the central cavity between the two β chains of deoxyhemoglobin. That cavity is wide only in the T (tense, deoxy) form, so 2,3-BPG stabilizes the T form and lowers hemoglobin's oxygen affinity. The curve shifts right and P₅₀ rises.\n\nAt first glance that seems unhelpful, but at altitude the loading curve in the lungs is still near its plateau, so loading falls only slightly, while unloading in the tissues improves considerably. The net effect is more oxygen delivered to tissues. Over weeks, erythropoietin also raises red cell mass.\n\nTakeaway: Altitude raises 2,3-BPG, which stabilizes the T form, shifts the curve right and improves oxygen unloading.",
 "w": [
-"Lower 2,3-BPG would increase affinity and reduce unloading.",
-"2,3-BPG stabilizes T, not R.",
-"Adults do not switch to HbF at altitude.",
+"2,3-BPG rises, not falls, at altitude.",
+"2,3-BPG stabilizes the T form, not the R form.",
+"Adults do not switch back to HbF at altitude.",
 "",
-"Lower H⁺ would shift the curve left."
+"Altitude causes a respiratory alkalosis, but lower H⁺ would shift the curve left and worsen unloading."
 ],
 "fig": [
+"figs/lib/o2-curves.svg",
 "figs/crs/hb-bpg-curve"
+],
+"xp": {
+"ask": "The stem describes a climber after three weeks at 5,000 m and asks which red cell change improves oxygen delivery. It is testing 2,3-BPG.",
+"core": "At high altitude, there is less oxygen in the air. Red cells respond by making more of a molecule called 2,3-BPG.\n\n2,3-BPG fits into a pocket in hemoglobin that only exists in its oxygen-free shape, the T form. By holding hemoglobin in that shape, it makes hemoglobin let go of oxygen more easily.\n\nThat might seem odd, but in the lungs hemoglobin still fills up almost completely, while in the tissues it now releases more oxygen. Overall, the tissues get more.",
+"pick": [
+"Lower 2,3-BPG is tempting if you think the body should hold oxygen tighter when it is scarce. In fact 2,3-BPG rises to improve unloading.",
+"This gets the level right but the shape wrong. 2,3-BPG binds and stabilizes the T form.",
+"More HbF is tempting because HbF works well in low oxygen. Adults do not switch back to making it.",
+"",
+"Lower H⁺ is tempting because climbers breathe fast and become alkalotic. But that shifts the curve left, the opposite effect."
 ]
+}
 },
 {
 "t": "Lecture 8 · Hemoglobin & Myoglobin",
@@ -5965,17 +5989,29 @@ window.NBME_QUIZZES = [
 "Cys-93 of the α chain"
 ],
 "a": 1,
-"e": "Step 1: in the tissues, CO₂ forms carbonic acid, which releases H⁺.\nStep 2: H⁺ binds His-146 of the β chain and the N-terminal amino groups.\nStep 3: the protonated groups form ionic bonds that stabilize the T form, so O₂ is released.",
+"e": "The Bohr effect is the drop in hemoglobin's oxygen affinity when pH falls or CO₂ rises. Metabolically active tissues produce H⁺ and CO₂, so hemoglobin unloads more oxygen exactly where it is needed.\n\nThe mechanism is protonation of specific amino acids that are more basic in the deoxy (T) form. As summarized on the binding-site slide, the main H⁺ site is the C-terminal histidine of the β chain, His-146. When protonated, it forms a salt bridge with aspartate-94 of the same β chain, stabilizing the T form and favoring oxygen release. The N-terminal amino groups of the α chains also contribute.\n\nOther residues have different roles: the proximal histidine (F8) binds the heme iron, the distal histidine (E7) stabilizes bound O₂, β6 is the site of the sickle mutation, and the β-chain cysteine (Cys-93 of β) is the site of S-nitrosylation.\n\nTakeaway: H⁺ binds mainly at His-146 of the β chain in the Bohr effect, stabilizing the T form.",
 "w": [
-"The proximal histidine binds the heme iron.",
+"The proximal histidine F8 binds the heme iron, not H⁺.",
 "",
-"β6 is the site mutated in HbS and HbC.",
-"The distal histidine stabilizes bound O₂.",
-"This is not the Bohr site named on the slide."
+"Glu-6 of β is the site of the sickle cell mutation.",
+"The distal histidine E7 stabilizes bound O₂ and limits CO binding.",
+"Cys-93 is on the β chain and binds NO, not H⁺."
 ],
 "fig": [
+"figs/lib/o2-curves.svg",
 "figs/crs/hb-bohr"
+],
+"xp": {
+"ask": "The question asks which hemoglobin residue is the main site that binds H⁺ in the Bohr effect. It is testing the structural basis of the Bohr effect.",
+"core": "When tissues work hard, they make acid. Hemoglobin responds by letting go of oxygen more easily. That is the Bohr effect.\n\nIt works because a few amino acids on hemoglobin pick up a hydrogen ion when the surroundings are acidic. The main one is the last histidine on each β chain, His-146. When it picks up H⁺, it forms a bond that locks hemoglobin into its oxygen-releasing T shape.\n\nOther famous residues have different jobs: one histidine holds the iron, another steadies the oxygen, and β6 is where the sickle mutation is.",
+"pick": [
+"The proximal histidine is tempting because it is the most famous histidine in hemoglobin. It holds the heme iron.",
+"",
+"β6 is tempting as a famous residue on the β chain. It is where the sickle mutation occurs.",
+"The distal histidine is tempting because it sits near the oxygen. It stabilizes bound O₂.",
+"Cys-93 is tempting as a reactive residue. It carries nitric oxide, not H⁺."
 ]
+}
 },
 {
 "t": "Lecture 8 · Hemoglobin & Myoglobin",
@@ -5988,17 +6024,29 @@ window.NBME_QUIZZES = [
 "Benzocaine and dapsone"
 ],
 "a": 1,
-"e": "Step 1: house fires release CO (from combustion) and hydrogen cyanide (from burning plastics and acrylic fibers).\nStep 2: CO binds heme Fe²⁺ about 200 to 250 times more tightly than O₂, shifts the curve left, and inhibits complex IV. Pulse oximetry misreads carboxyhemoglobin as oxyhemoglobin.\nStep 3: cyanide inhibits complex IV directly, so the cells cannot use O₂ and make lactate.",
+"e": "A firefighter after a house fire who is confused with a lactic acidosis, despite a pulse oximetry reading of 98%, has impaired oxygen delivery or use that the oximeter cannot see. Smoke from burning buildings contains two key toxins.\n\nCarbon monoxide comes from incomplete combustion. It binds hemoglobin about 240 times more tightly than oxygen, forming carboxyhemoglobin, and shifts the remaining curve to the left, so less oxygen reaches tissues. Standard pulse oximetry reads carboxyhemoglobin as oxyhemoglobin, giving a falsely normal saturation. CO also inhibits cytochrome c oxidase.\n\nHydrogen cyanide is released when plastics, wool and synthetic materials burn. Cyanide binds the ferric iron of cytochrome c oxidase (complex IV), blocking cellular use of oxygen. Cells switch to anaerobic glycolysis and lactate rises.\n\nTreatment is 100% oxygen (or hyperbaric oxygen) for CO, and hydroxocobalamin for cyanide.\n\nTakeaway: Smoke inhalation: carbon monoxide and cyanide; falsely normal pulse oximetry with lactic acidosis.",
 "w": [
-"Nitrates and sulfa drugs cause methemoglobinemia.",
+"Nitrates and sulfa drugs cause methemoglobinemia, not typical smoke poisoning.",
 "",
-"Lead and arsenic are not typical fire toxins.",
-"These are ingested toxic alcohols.",
-"These drugs cause methemoglobinemia."
+"Lead and arsenic are not combustion gases in house fires.",
+"Methanol and ethylene glycol are ingested alcohols, not smoke toxins.",
+"Benzocaine and dapsone cause methemoglobinemia, unrelated to fires."
 ],
 "fig": [
+"figs/crs/etc-inhibitors",
 "figs/crs/hb-co"
+],
+"xp": {
+"ask": "The stem describes a confused firefighter with lactic acidosis but a normal pulse oximetry reading, and asks which two toxins to suspect. It is testing smoke inhalation poisoning.",
+"core": "House fire smoke contains two dangerous gases. Carbon monoxide comes from things burning without enough air. Cyanide comes from burning plastics and synthetic fabrics.\n\nCarbon monoxide sticks to hemoglobin far more tightly than oxygen, so less oxygen is carried. Standard pulse oximeters cannot tell carbon monoxide from oxygen, so they show a falsely normal reading.\n\nCyanide blocks the last step of the electron transport chain, so cells cannot use oxygen even when it arrives. They switch to making energy without oxygen, producing lactic acid.",
+"pick": [
+"Nitrates and sulfa drugs are tempting because they also impair oxygen delivery. They cause methemoglobinemia, usually from drugs or well water.",
+"",
+"Lead and arsenic are tempting as toxins that cause metabolic problems. They are not combustion gases in a house fire.",
+"Methanol and ethylene glycol are tempting because they cause acidosis. They are swallowed, not inhaled from smoke.",
+"Benzocaine and dapsone are tempting as causes of cyanosis. They cause methemoglobinemia, not fire poisoning."
 ]
+}
 },
 {
 "t": "Lecture 8 · Hemoglobin & Myoglobin",
@@ -6011,17 +6059,28 @@ window.NBME_QUIZZES = [
 "Methylene blue"
 ],
 "a": 4,
-"e": "Step 1: nitrates in well water oxidize heme Fe²⁺ to Fe³⁺, making methemoglobin, which cannot bind O₂.\nStep 2: methylene blue, using NADPH from the G6PD pathway, reduces Fe³⁺ back to Fe²⁺.\nStep 3: G6PD-deficient patients do not respond well because they lack the NADPH.",
+"e": "Cyanosis that does not improve with oxygen, with chocolate-brown blood, is methemoglobinemia. Infants given formula made with well water are at risk because the water can contain nitrates, which gut bacteria convert to nitrites that oxidize hemoglobin. Infants are especially vulnerable because they have lower levels of the enzyme that reverses it.\n\nIn methemoglobin, the heme iron has been oxidized from ferrous (Fe²⁺) to ferric (Fe³⁺). Ferric iron cannot bind oxygen, and it shifts the remaining hemes to the left, so oxygen delivery falls.\n\nMethylene blue restores the iron. It is reduced by NADPH–methemoglobin reductase to leukomethylene blue, which then reduces Fe³⁺ back to Fe²⁺. Because it depends on NADPH, it does not work in G6PD deficiency and can cause hemolysis there. Vitamin C is a slower alternative.\n\nTakeaway: Methemoglobinemia (Fe³⁺ heme, chocolate blood, oxygen-resistant cyanosis): methylene blue reduces iron back to Fe²⁺.",
 "w": [
-"Hyperbaric O₂ treats CO poisoning.",
-"Amyl nitrite makes methemoglobin.",
-"Thiosulfate treats cyanide.",
+"Hyperbaric oxygen treats carbon monoxide poisoning, not oxidized iron.",
+"Amyl nitrite induces methemoglobinemia deliberately to treat cyanide poisoning.",
+"Sodium thiosulfate treats cyanide poisoning by forming thiocyanate.",
 "Hydroxyurea raises HbF in sickle cell disease.",
 ""
 ],
 "fig": [
 "figs/crs/hb-methb"
+],
+"xp": {
+"ask": "The stem describes an infant with oxygen-resistant cyanosis and chocolate-brown blood after formula made with well water, and asks which treatment restores the heme iron. It is testing methemoglobinemia.",
+"core": "Hemoglobin's iron must be in its ferrous (Fe²⁺) form to carry oxygen. Nitrates in well water become nitrites in the gut, and nitrites oxidize the iron to ferric (Fe³⁺). This is methemoglobin.\n\nMethemoglobin cannot carry oxygen, so the baby turns blue, and extra oxygen does not help. The blood looks chocolate-brown.\n\nMethylene blue fixes it. Inside red cells, it is converted into a form that hands electrons back to the iron, returning it to Fe²⁺.",
+"pick": [
+"Hyperbaric oxygen is tempting because it treats another hemoglobin poisoning. It works for carbon monoxide, not oxidized iron.",
+"Amyl nitrite is tempting because it relates to methemoglobin. But it causes methemoglobin, used as a cyanide antidote.",
+"Thiosulfate is tempting as another antidote. It treats cyanide poisoning.",
+"Hydroxyurea is tempting as a hemoglobin-related drug. It raises fetal hemoglobin in sickle cell disease.",
+""
 ]
+}
 },
 {
 "t": "Lecture 8 · Hemoglobin & Myoglobin",
@@ -6034,18 +6093,29 @@ window.NBME_QUIZZES = [
 "β₄"
 ],
 "a": 0,
-"e": "Step 1: HbF (α₂γ₂) is made from about 10 to 12 weeks of gestation and is about 60% of hemoglobin late in fetal life.\nStep 2: it is the main hemoglobin at birth. HbA (α₂β₂) gradually replaces it over the first 6 months.\nStep 3: α genes are on chromosome 16, and γ and β genes on chromosome 11.",
+"e": "Hemoglobin changes with development. The α-globin genes (on chromosome 16) are switched on early and stay on for life. The β-like genes (on chromosome 11) are switched on in order: ε in the embryo, then γ in the fetus, then β (and a little δ) after birth.\n\nFetal hemoglobin, HbF, is α₂γ₂. It is the main hemoglobin from about 10 weeks of gestation until birth, and at birth it still makes up about 60–80% of the total. The switch from γ to β production begins near term, and HbF falls to less than 1% by the end of the first year.\n\nHbF binds 2,3-BPG poorly because the γ chain lacks a key positive residue in the BPG pocket, so it has a higher oxygen affinity than maternal HbA, helping oxygen transfer across the placenta.\n\nTakeaway: A newborn's main hemoglobin is HbF, α₂γ₂.",
 "w": [
 "",
-"HbA becomes dominant after the first months of life.",
-"HbA₂ is a minor adult hemoglobin.",
-"Gower 1 is an early embryonic hemoglobin.",
-"β₄ is HbH, seen in α-thalassemia."
+"α₂β₂ is adult HbA, which becomes dominant only after several months.",
+"α₂δ₂ is HbA₂, a minor adult hemoglobin.",
+"ζ₂ε₂ is an embryonic hemoglobin (Gower 1), gone well before birth.",
+"β₄ is HbH, an abnormal tetramer in α-thalassemia."
 ],
 "fig": [
 "figs/crs/hb-genes-switch",
 "figs/crs/hb-types"
+],
+"xp": {
+"ask": "The question asks the chain composition of the main hemoglobin in a healthy newborn. It is testing hemoglobin switching.",
+"core": "Hemoglobin is made of two α chains and two other chains, and which other chain is used changes as we develop.\n\nIn the embryo, early chains like ε are used. During fetal life, γ chains take over, giving fetal hemoglobin, HbF, which is α₂γ₂. After birth, the body gradually switches from γ to β chains, giving adult hemoglobin, HbA, α₂β₂.\n\nAt birth that switch has only just started, so HbF is still the main hemoglobin. By about one year, HbA has taken over.",
+"pick": [
+"",
+"α₂β₂ is tempting because it is the main adult hemoglobin. At birth, the switch to β chains has only just begun.",
+"α₂δ₂ is tempting as another normal hemoglobin. It is HbA₂, a small fraction in adults.",
+"ζ₂ε₂ is tempting as another early hemoglobin. It belongs to the embryo, long before birth.",
+"β₄ is tempting as a hemoglobin made of four chains. It is HbH, seen in α-thalassemia."
 ]
+}
 },
 {
 "t": "Lecture 8 · Hemoglobin & Myoglobin",
@@ -6058,17 +6128,29 @@ window.NBME_QUIZZES = [
 "2,3-BPG cross-links HbS tetramers"
 ],
 "a": 2,
-"e": "Step 1: in HbS, valine (hydrophobic) replaces glutamate (charged) at β6.\nStep 2: in the deoxy (T) form, a hydrophobic patch formed by Ala 70, Phe 85 and Leu 88 is exposed on the β chain.\nStep 3: the β6 valine of one tetramer fits into the patch of another, so deoxy-HbS polymerizes into long fibers.",
+"e": "Sickle hemoglobin (HbS) results from a single point mutation: glutamate at position 6 of the β chain is replaced by valine. Glutamate is charged and hydrophilic; valine is nonpolar and hydrophobic. This creates a sticky hydrophobic patch on the surface of the β chain.\n\nIn oxygenated HbS (R form), that valine has nowhere to bind. But when HbS releases oxygen and shifts to the deoxy (T) conformation, a complementary hydrophobic pocket is exposed on the β chain of neighboring hemoglobin (formed by phenylalanine-85 and leucine-88). The valine of one tetramer fits into that pocket on the next. Tetramers line up into long polymers that bundle into fibers, distorting the red cell into a sickle shape.\n\nThat is why sickling is triggered by low oxygen, and also by dehydration (higher HbS concentration) and acidosis (which favors the T form). HbF interferes with polymerization, which is the basis for hydroxyurea therapy.\n\nTakeaway: HbS β6 valine binds a hydrophobic pocket exposed only on deoxy-Hb, causing polymerization.",
 "w": [
-"Valine is on the protein surface, not at the heme.",
-"O₂ does not form disulfides.",
+"Valine at β6 does not bind the heme iron; the proximal histidine does.",
+"Oxygen does not form disulfide bonds between chains.",
 "",
-"The tetramer stays intact.",
-"2,3-BPG does not cross-link HbS."
+"Deoxy-HbS keeps its α chains; the tetramer stays intact.",
+"2,3-BPG binds within a tetramer and does not cross-link tetramers."
 ],
 "fig": [
+"figs/crs/hb-sickle-cycle",
 "figs/crs/hb-sickle-path"
+],
+"xp": {
+"ask": "The question asks why deoxygenated sickle hemoglobin polymerizes while oxygenated HbS does not. It is testing the molecular basis of sickling.",
+"core": "In sickle hemoglobin, one amino acid on the β chain is changed: a charged glutamate becomes an oily valine. That leaves a sticky patch on the outside of the molecule.\n\nThe sticky patch needs a matching pocket to stick to. That pocket only appears when hemoglobin gives up oxygen and changes to its deoxy shape. Then the valine of one hemoglobin slots into the pocket of the next, and they chain together into long fibers that bend the red cell into a sickle.\n\nThat is why sickling happens when oxygen is low.",
+"pick": [
+"Binding the heme iron is tempting because the mutation is in hemoglobin. But valine at β6 is on the surface, far from the heme.",
+"Disulfide bonds are tempting as a way proteins stick together. Oxygen does not create them.",
+"",
+"Losing α chains is tempting as an explanation for instability. The tetramer stays intact.",
+"2,3-BPG cross-linking is tempting because it binds deoxy-Hb. But it sits inside one tetramer and does not link them together."
 ]
+}
 },
 {
 "t": "Lecture 8 · Hemoglobin & Myoglobin",
@@ -6081,13 +6163,27 @@ window.NBME_QUIZZES = [
 "Iron overload from transfusions"
 ],
 "a": 3,
-"e": "Step 1: repeated sickling infarcts the spleen, which shrinks to a fibrotic remnant (autosplenectomy) by about age 5.\nStep 2: without a spleen, encapsulated organisms such as S. pneumoniae are not cleared, and Howell-Jolly bodies appear on the smear.\nStep 3: that is why HbSS and HbSβ⁰ patients take penicillin twice daily and are vaccinated.",
+"e": "Repeated pneumococcal infections in a child with sickle cell anemia come from loss of splenic function.\n\nIn the spleen, blood moves slowly through narrow cords where oxygen is low and pH is acidic, perfect conditions for HbS to polymerize. Sickled cells get stuck, block the small vessels and cause repeated infarcts. By early childhood, the spleen is functionally useless, and over years it shrinks to a fibrotic remnant (autosplenectomy). Howell-Jolly bodies appear in the blood smear as a sign.\n\nThe spleen is the main defense against encapsulated bacteria. Its macrophages clear bacteria coated with antibody and complement, and its marginal zone B cells make IgM against polysaccharide capsules. Without it, children are highly susceptible to Streptococcus pneumoniae, Haemophilus influenzae, Neisseria meningitidis and Salmonella (osteomyelitis). That is why they receive daily penicillin prophylaxis until age 5 and pneumococcal vaccination.\n\nTakeaway: Repeated splenic infarction causes functional asplenia in sickle cell disease, raising the risk of encapsulated bacterial infections.",
 "w": [
-"Low HbF worsens sickling, not immunity directly.",
-"Sickle cell disease is not antibody-mediated.",
-"Hydroxyurea can lower WBC counts, but this is not the classic reason.",
+"Low HbF worsens sickling but does not directly cause pneumococcal infections.",
+"Sickle cell disease is not an autoimmune hemolytic anemia.",
+"Hydroxyurea can cause neutropenia, but it does not explain pneumococcal susceptibility specifically.",
 "",
-"Iron overload does not specifically cause pneumococcal infections."
+"Iron overload can raise risk of some infections, but asplenia explains encapsulated organisms."
+],
+"xp": {
+"ask": "The stem describes a child with sickle cell anemia who has had several pneumococcal infections, and asks why. It is testing functional asplenia.",
+"core": "The spleen filters the blood slowly through tight spaces where oxygen is low. Those conditions make sickle cells sickle, so they jam the spleen's small vessels again and again. Each blockage damages tissue, and by early childhood the spleen hardly works.\n\nThe spleen is the body's main defense against bacteria with sugary capsules, such as pneumococcus. It removes them from the blood and makes antibodies against their capsules.\n\nWithout a working spleen, these children get dangerous pneumococcal infections, which is why they take daily penicillin and get vaccinated.",
+"pick": [
+"Low HbF is tempting because HbF protects against sickling. But the infection risk comes from the damaged spleen.",
+"Autoantibodies are tempting because some anemias are immune. Sickle cell disease is not autoimmune.",
+"Hydroxyurea neutropenia is tempting as a treatment side effect. It does not explain the specific link with encapsulated bacteria.",
+"",
+"Iron overload is tempting because these children get transfusions. The key reason is loss of the spleen."
+]
+},
+"fig": [
+"figs/crs/hb-sickle-path"
 ]
 },
 {
@@ -6101,17 +6197,29 @@ window.NBME_QUIZZES = [
 "β₄, with low O₂ affinity"
 ],
 "a": 2,
-"e": "Step 1: with only one working α gene, α chains are scarce and the excess β chains form β₄ tetramers, HbH.\nStep 2: like Hb Bart's (γ₄), HbH shows no heme-heme interaction. Its curve is almost hyperbolic, with very high O₂ affinity, so it does not deliver O₂.\nStep 3: HbH also precipitates in older cells, causing hemolytic anemia and splenomegaly.",
+"e": "There are four α-globin genes (two on each chromosome 16). The severity of α-thalassemia depends on how many are deleted: one, silent carrier; two, α-thalassemia trait; three, HbH disease; four, hydrops fetalis with Hb Barts (γ₄).\n\nWith three genes deleted, α chains are scarce. Excess β chains (and γ chains in the newborn) have no α partners and pair with each other, forming β₄ tetramers, HbH.\n\nHbH is harmful for two reasons. Functionally, it has no cooperativity and very high oxygen affinity, so it binds oxygen but hardly releases it in tissues. Structurally, it is unstable: as red cells age, β₄ oxidizes and precipitates, forming inclusions visible with supravital stains (golf-ball appearance). These damage the membrane, and the spleen removes the cells, causing a chronic hemolytic anemia.\n\nTakeaway: HbH disease (3 α genes deleted): β₄ tetramers with high affinity, no cooperativity, and precipitation causing hemolysis.",
 "w": [
-"γ₄ is Hb Bart's, mainly in the fetus.",
-"α₄ forms in β-thalassemia.",
+"γ₄ is Hb Barts, seen with four deleted genes, not HbH.",
+"α₄ cannot form because α chains are deficient; free α chains precipitate in β-thalassemia.",
 "",
-"α₂δ₂ is normal HbA₂.",
-"HbH has high, not low, affinity."
+"α₂δ₂ is HbA₂, a normal minor hemoglobin.",
+"β₄ has high, not low, oxygen affinity."
 ],
 "fig": [
+"figs/lib/o2-curves.svg",
 "figs/crs/hb-alpha-thal"
+],
+"xp": {
+"ask": "The stem describes a newborn with anemia and HbH inclusions, with three of four α genes deleted, and asks what HbH is and why it is harmful. It is testing α-thalassemia.",
+"core": "Normally α chains pair with β chains. If three of the four α genes are missing, there are too few α chains, so extra β chains are left over.\n\nThe extra β chains group into fours, making HbH. HbH grabs oxygen tightly and does not let go, because its four chains do not cooperate. So it carries oxygen poorly to tissues.\n\nHbH is also unstable. It clumps inside red cells as they age, damaging them, and the spleen destroys them. That causes ongoing anemia.",
+"pick": [
+"γ₄ is tempting because newborns make γ chains. Those tetramers are Hb Barts, seen when all four α genes are missing.",
+"α₄ is tempting as an abnormal tetramer. But α chains are in short supply here; it is the β chains that are extra.",
+"",
+"α₂δ₂ is tempting as a hemoglobin with an unusual chain. It is normal HbA₂.",
+"β₄ with low affinity gets the tetramer right but the affinity wrong. HbH binds oxygen too tightly."
 ]
+}
 },
 {
 "t": "Lecture 8 · Hemoglobin & Myoglobin",
@@ -6124,17 +6232,28 @@ window.NBME_QUIZZES = [
 "Iron overload induces γ-globin"
 ],
 "a": 2,
-"e": "Step 1: little or no β chain is made, so α chains are in excess.\nStep 2: the δ and γ genes are intact, so α chains pair with δ (HbA₂, α₂δ₂) and γ (HbF, α₂γ₂).\nStep 3: cells with more HbF survive better, so HbF rises further. Raised HbA₂ and HbF are diagnostic of β-thalassemia.",
+"e": "In β-thalassemia major, both β-globin genes are severely defective, so little or no β chain is made. α chain production is normal, leaving a large excess of free α chains.\n\nFree α chains cannot form tetramers on their own; they precipitate in red cell precursors and cause ineffective erythropoiesis and hemolysis. But some of the spare α chains find other partners from the β-like gene cluster. They pair with δ chains, raising HbA₂ (α₂δ₂), and with γ chains, raising HbF (α₂γ₂). The intense anemia also stimulates the marrow and favors continued γ-chain production.\n\nRaised HbA₂ and HbF on electrophoresis, with little or no HbA, is the diagnostic pattern.\n\nTakeaway: In β-thalassemia, spare α chains pair with δ and γ, raising HbA₂ and HbF.",
 "w": [
-"α chains are normal here. δ and γ cannot replace them.",
-"Globin chains are not converted into one another.",
+"δ and γ chains do not replace α chains; they replace β chains as α partners.",
+"β-globin is not converted into δ-globin; they are separate genes.",
 "",
-"HbF is made by erythroid precursors in the marrow.",
+"HbF is made by erythroid precursors in the marrow, not only the spleen.",
 "Iron overload does not induce γ-globin."
 ],
 "fig": [
 "figs/crs/hb-beta-thal"
+],
+"xp": {
+"ask": "The question asks why HbA₂ and HbF rise in β-thalassemia major. It is testing how α chains find other partners.",
+"core": "Hemoglobin needs two α chains and two other chains. Normally most of the partners are β chains.\n\nIn β-thalassemia major, almost no β chains are made, but α chains are made as usual. The spare α chains look for other partners. They pair with δ chains, making more HbA₂, and with γ chains, making more fetal hemoglobin.\n\nThat is why electrophoresis shows high HbA₂ and HbF with little HbA.",
+"pick": [
+"Replacing α chains is tempting if you mix up which chain is missing. It is β that is lacking, so δ and γ take β's place.",
+"Converting β to δ is tempting as a compensation idea. They are separate genes; one cannot become the other.",
+"",
+"Spleen-only HbF is tempting because the spleen enlarges in thalassemia. HbF is made in the bone marrow.",
+"Iron overload is tempting because it happens in thalassemia. It does not switch on γ-globin."
 ]
+}
 },
 {
 "t": "Lecture 9 · Citric Acid Cycle",
