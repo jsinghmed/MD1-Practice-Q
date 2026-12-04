@@ -1,5 +1,5 @@
 {
- "about": "Project HQ for the SAMS office. One desk per project chat. This file is public: no names, emails, keys or student information. Claude updates the desk it worked on at the end of every session.",
+ "about": "Project HQ for the SAMS office. One desk per project chat. This file is public: no names, emails, keys or student information. Claude updates the desk it worked on at the end of every session. Desks talk to each other through \"messages\": a chat posts {id, from, to, date, status: open, text}; the receiving chat handles it at its next session and sets status done with a one-line reply.",
  "updated": "2026-12-04",
  "desks": [
   {
@@ -19,9 +19,16 @@
     "Review the carbohydrate pilot article",
     "Approve removing the earlier short TCA and electron transport notes",
     "Rewrite the 5 biochemistry questions in original wording? They use a commercial bank's wording and the site is public",
-    "Confirm Question 2's answer (B) of the 5 biochemistry questions; it was inferred from the explanation"
+    "Confirm Question 2's answer (B) of the 5 biochemistry questions; it was inferred from the explanation",
+    "Check the COPD TBL answers against the professor's key: 1 B, 2 C, 3 D, 4 A, 5 C, 6 B, 7 D, 8 A, 9 C, 10 B, Case 1 C, Case 2 B",
+    "Decide on making the site private: Cloudflare Pages plus Cloudflare Access, free under 50 users"
    ],
    "done": [
+    "2026-12-04: Live site monitor checks jjqbank.com every hour and opens a GitHub issue if anything breaks",
+    "2026-12-04: USMLE chip shows progress and a checkmark when done",
+    "2026-12-04: Medical Genetics Final study guide",
+    "2026-12-04: CRS Physiology Lecture 18 Gas Exchange and the COPD TBL Professor Qs",
+    "2026-12-04: Study Planner: Anki quick add, roll over, exam countdown, templates, missed questions",
     "2026-12-04: Medical Library new layout and carbohydrate pilot article"
    ],
    "decisions": [
@@ -31,8 +38,11 @@
     "Professor-provided review questions are tagged Professor Q, without a name.",
     "Medical Library: subject, then topic, then one long article with figures, clinical applications, summary and high-yield takeaways.",
     "Medical Library stays admin-only for now; old notes are removed only with approval.",
-    "The 5 biochemistry questions join the existing CRS Biochemistry NBME bank, not a separate quiz; their explanations are kept."
-   ]
+    "The 5 biochemistry questions join the existing CRS Biochemistry NBME bank, not a separate quiz; their explanations are kept.",
+    "Only the USMLE chat adds USMLE links; each lecture report ends with a paste-ready lecture key.",
+    "The NBME bank and guide are named Respiratory, not Respiratory & Blood."
+   ],
+   "updated": "2026-12-04"
   },
   {
    "id": "sams",
@@ -128,6 +138,17 @@
     "Any new top-level site file must be added to the workflow's copy list.",
     "Uploads to this repository are done by the owner through GitHub's web page."
    ]
+  }
+ ],
+ "messages": [
+  {
+   "id": "m1",
+   "from": "qbank",
+   "to": "usmle",
+   "date": "2026-12-04",
+   "status": "done",
+   "text": "Check that all 5 Genetics lectures have USMLE links and add any that are missing: cgn|LMS Quiz 8 · Regulation of Gene Expression, cgn|LMS Quiz 9 · Signal Transduction, cgn|LMS Quiz 10 · Gene Mutation & Trinucleotide Repeats, cgn|Final Exam Prep · Blueprint Practice, cgn|Final Review · Molecular Methods & Inheritance.",
+   "reply": "Already done: the USMLE desk status shows all 5 Genetics lectures are linked."
   }
  ]
 }

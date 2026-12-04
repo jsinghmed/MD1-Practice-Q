@@ -260,8 +260,14 @@ function deskCommits(d){
   return H.commits.filter(c=>!Object.values(MATCH).some(re=>re.test(c.msg)));
 }
 function deskWaiting(d){ return (d.waiting||[]).concat(d.id==="sams" && waiting().length ? [waiting().length + " Second Opinion finding" + (waiting().length>1?"s":"") + " waiting for approval"] : []); }
+// messages between desks: one chat posts a request in hq.json "messages", the other handles it at its next session
+const MSGS = () => (H.data && H.data.messages) || [];
+const deskName = id => ((H.data && H.data.desks || []).find(d=>d.id===id) || {name:id}).name;
+const inbox = d => MSGS().filter(m=>m.to===d.id && m.status!=="done");
+const msgLine = m => `${deskName(m.from)} → ${deskName(m.to)}: ${m.text}`;
 function deskBadge(d){
   if (deskWaiting(d).length) return ["Needs you", "#fef3c7", "#713f12", COLOR.warn];
+  if (inbox(d).length) return ["Has messages", "#ede9fe", "#4c1d95", "#7c3aed"];
   if ((d.todo||[]).length) return ["In progress", "#dbeafe", "#1e3a8a", "#2563eb"];
   if ((d.done||[]).length || d.status) return ["Up to date", "#dcfce7", "#14532d", COLOR.ok];
   return ["No notes yet", "#e5e7eb", "#374151", COLOR.off];
@@ -270,6 +276,7 @@ const checkIn = d => `For my JJ QBank Project HQ, summarise this chat ("${d.name
 const startText = d => d.repo
   ? `Work on ${d.name} (repository ${d.repo}). Read hq.json in jsinghmed/MD1-Practice-Q for this desk first, tell me where things stand and what's next. At the end, update the "${d.id}" desk in hq.json there.`
   : `Work on the ${d.name} desk of JJ QBank. Read CLAUDE.md and the "${d.id}" desk in hq.json first, tell me where things stand and what's next. At the end, update that desk in hq.json.`;
+const startWithInbox = d => startText(d) + ` First handle every open message addressed to "${d.id}" in the hq.json messages list, mark each done with a one-line reply, and post a message to another desk instead of asking me to relay anything.`;
 function list(title, items, max){
   if (!items || !items.length) return null;
   const more = max && items.length > max ? items.length - max : 0;
@@ -278,7 +285,8 @@ function list(title, items, max){
 function deskDetails(d){
   const c = deskCommits(d) || [];
   modal(d.name, ...[el("p",{}, d.job), d.status && el("p",{}, el("b",{},"Status: "), d.status),
-    list("To do", d.todo), list("Waiting for you", deskWaiting(d)), list("Done recently", d.done), list("Decisions and rules", d.decisions),
+    list("Messages for this desk", inbox(d).map(msgLine)), list("To do", d.todo), list("Waiting for you", deskWaiting(d)), list("Done recently", d.done), list("Decisions and rules", d.decisions),
+    list("Recent replies", MSGS().filter(m=>(m.to===d.id||m.from===d.id) && m.status==="done").slice(-5).reverse().map(m=>msgLine(m) + (m.reply ? " — " + m.reply : "")), 5),
     c.length ? [el("h3",{},"RECENT ACTIVITY"), ...c.slice(0,10).map(x=>row(d.color, x.msg, DAY(x.t), link("Open ↗", x.url)))] : null,
     !(d.todo||[]).length && !(d.done||[]).length && !d.status ? el("p",{style:"color:#6b7280"}, "No notes from this chat yet. Use “Copy chat check-in”, paste it into that chat, then give its answer to Claude to fill this desk.") : null].flat().filter(Boolean));
 }
@@ -289,11 +297,11 @@ function desk(d){
     el("h2",{style:"color:"+d.color}, d.name), el("div",{className:"job"}, d.job),
     el("div",{}, c===null ? "Couldn't read recent activity." : last ? `Last activity ${DAY(last.t)}: ${last.msg}` : "No activity found in the recent history."),
     d.status && el("div",{}, el("b",{},"Status: "), d.status),
-    list("To do", d.todo, 3), list("Waiting for you", deskWaiting(d), 3), list("Decisions", d.decisions, 3),
+    list("Messages for this desk", inbox(d).map(msgLine), 3), list("To do", d.todo, 3), list("Waiting for you", deskWaiting(d), 3), list("Decisions", d.decisions, 3),
     el("div",{className:"btns"},
       button("Details", ()=>deskDetails(d), "btn primary"),
       button("Copy chat check-in", ()=>copy(checkIn(d), "Copied. Paste it into the " + d.name + " chat.")),
-      button("Copy session start", ()=>copy(startText(d))),
+      button("Copy session start", ()=>copy(startWithInbox(d))),
       d.repo && link("Repository ↗", "https://github.com/" + d.repo)));
 }
 function lane(title, key, bg){
@@ -301,6 +309,13 @@ function lane(title, key, bg){
   (H.data.desks||[]).forEach(d=>(key==="waiting" ? deskWaiting(d) : d[key]||[]).forEach(t=>items.push([d, t])));
   return el("div",{className:"lane"}, el("b",{}, title + " (" + items.length + ")"),
     ...(items.length ? items.map(([d,t])=>el("div",{className:"tk", style:`background:${bg};border-left-color:${d.color}`}, t, el("small",{}, d.name))) : [el("div",{className:"tk", style:"background:#f8fafc;border-left-color:#e5e7eb;color:#6b7280"}, "Nothing here yet.")]));
+}
+function msgLane(){
+  const open = MSGS().filter(m=>m.status!=="done"), done = MSGS().filter(m=>m.status==="done").slice(-3).reverse();
+  const card = (m, bg) => el("div",{className:"tk", style:`background:${bg};border-left-color:${((H.data.desks||[]).find(d=>d.id===m.from)||{}).color||"#7c3aed"}`},
+    m.text, el("small",{}, deskName(m.from) + " → " + deskName(m.to) + (m.date ? " · " + DAY(m.date.length===10 ? m.date + "T12:00" : m.date) : "") + (m.status==="done" ? " · done" + (m.reply ? ": " + m.reply : "") : " · open")));
+  return el("div",{className:"lane"}, el("b",{}, "Between desks (" + open.length + " open)"),
+    ...(open.length || done.length ? [...open.map(m=>card(m, "#f5f3ff")), ...done.map(m=>card(m, "#f8fafc"))] : [el("div",{className:"tk", style:"background:#f8fafc;border-left-color:#e5e7eb;color:#6b7280"}, "No messages yet.")]));
 }
 function updateLog(){
   const out = [];
@@ -337,7 +352,7 @@ function scene(){
   });
   const all = k => desks.reduce((n,d)=>n + (k==="waiting" ? deskWaiting(d) : d[k]||[]).length, 0), sp = L.spots;
   const latest = (H.commits||[])[0];
-  room.append(label(sp.board.label[0]+40, sp.board.label[1]+250, "#ea8a1a", "Task Board", `${all("todo")} to do · ${all("waiting")} waiting`, ()=>$("hqtasks").scrollIntoView({behavior:"smooth", block:"center"})));
+  room.append(label(sp.board.label[0]+40, sp.board.label[1]+250, "#ea8a1a", "Task Board", `${all("todo")} to do · ${MSGS().filter(m=>m.status!=="done").length} messages · ${all("waiting")} waiting`, ()=>$("hqtasks").scrollIntoView({behavior:"smooth", block:"center"})));
   room.append(label(sp.updates.label[0], sp.updates.label[1], COLOR.ok, "Update Log", latest ? "Latest " + DAY(latest.t) : "Updates", ()=>$("hqlog").scrollIntoView({behavior:"smooth", block:"center"})));
   room.append(label(sp.table.label[0], sp.table.label[1]+70, "#111827", "Boardroom", "Copy a meeting prompt", ()=>copy("JJ QBank HQ meeting: read CLAUDE.md and hq.json, then give me one short status line per project desk, everything waiting for me, and the 3 most useful next steps. Don't change anything.")));
   return room;
@@ -350,7 +365,7 @@ function paintHQ(){
   box.replaceChildren(head,
     el("div",{className:"hqtop"}, el("div",{className:"card scene"}, scene()), (d.desks||[])[hqSel] ? desk(d.desks[hqSel]) : el("div",{})),
     el("div",{className:"hqrow"},
-      el("section",{className:"card", id:"hqtasks"}, el("h2",{},"Task board"), el("div",{className:"lanes"}, lane("To do","todo","#eff6ff"), lane("Waiting for you","waiting","#fffbeb"), lane("Done","done","#f0fdf4"))),
+      el("section",{className:"card", id:"hqtasks"}, el("h2",{},"Task board"), el("div",{className:"lanes"}, lane("To do","todo","#eff6ff"), msgLane(), lane("Waiting for you","waiting","#fffbeb"), lane("Done","done","#f0fdf4"))),
       el("section",{className:"card", id:"hqlog"}, el("h2",{},"Update log"), ...updateLog())));
 }
 async function hq(fresh){

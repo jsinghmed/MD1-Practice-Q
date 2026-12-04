@@ -53,8 +53,8 @@ personal emails, private student information or restricted material in it.
 - Histology sets stay condensed with few hard questions.
 - USMLE bank access: only the USMLE chat and the SAMS chat may hold the unlock key and edit `usc.bin` and the USMLE
   bank files (owner approved, Dec 2026). The owner gives the key in that chat; never write it into the repository.
-  Other sessions never edit them. After every lecture push, end the report with a ready-to-paste line for the USMLE
-  chat naming the exact lecture key (`"<prefix>|<lecture name>"`).
+  Other sessions never edit them. After every lecture push, post a message to the `usmle` desk in `hq.json` naming the
+  exact lecture key (`"<prefix>|<lecture name>"`) instead of asking the owner to relay it.
 
 ## Look and content
 - Professional look: no emojis before stats; class stats show percent correct only.
@@ -77,6 +77,12 @@ preference that should stick, add it here.
   (decisions only the owner can make), `done` (keep the last 10) and `decisions` (rules that should stick), and set `updated`.
 - When the owner pastes a chat check-in, put it into that desk. Keep lines short and plain.
 - The file is public: no names, emails, keys or student information. Changes to it are quiet updates.
+- **Desks talk to each other, not through the owner.** When work needs another chat (for example USMLE links for a new
+  lecture), add a message to `messages` in `hq.json`: `{"id": "m<next>", "from": "<your desk>", "to": "<their desk>",
+  "date": "YYYY-MM-DD", "status": "open", "text": "..."}` and push it quietly. Never ask the owner to copy or relay it.
+- At the start of every session, handle every open message addressed to your desk, then set `status` to `"done"` and
+  add a one-line `reply`. If it needs the owner's decision, move it to your desk's `waiting` and say so in the reply.
+- Messages are public too: no keys, passwords, names or student information. Never send the USMLE key this way.
 
 ## SAMS routine
 The scheduled Claude run that checks the site follows `tests/ROUTINE.md`.

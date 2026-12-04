@@ -169,6 +169,8 @@ def sams_problems(browser, base):
                     pg.locator('#hqroom .office[data-d="%d"]' % i).dispatch_event("click"); pg.wait_for_timeout(100)
                     if d["name"] not in pg.inner_text("#hq .desk h2"): out.append("clicking the %s office does not open its report" % d["name"])
                 if not pg.evaluate("async()=>(await fetch('sams/3d/hq.webp')).ok"): out.append("office picture is missing: sams/3d/hq.webp")
+                msgs = json.load(open(os.path.join(ROOT, "hq.json"))).get("messages", [])
+                if msgs and "Between desks (%d open)" % sum(m.get("status") != "done" for m in msgs) not in pg.inner_text("#hqtasks"): out.append("Project HQ does not show the messages between desks")
                 for b in ("Details", "Copy chat check-in", "Copy session start"):
                     before = pg.evaluate(state); pg.locator("#hq .desk button", has_text=b).first.dispatch_event("click"); pg.wait_for_timeout(150)
                     if pg.evaluate(state) == before and not pg.is_visible("#toast"): out.append("Project HQ button does nothing: " + b)

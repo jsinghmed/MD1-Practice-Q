@@ -3,7 +3,10 @@
 A scheduled Claude run. Read `CLAUDE.md` first. Keep usage low: run no more than this.
 
 1. **Last results.** Read the latest "JJ QBank checks" run on GitHub (steps and annotations). GitHub already runs
-   every check after each push and nightly, so do not repeat the full set unless you change something.
+   every check after each push and nightly, so do not repeat the full set unless you change something. Also read any open `live-site` issue from the hourly live monitor and fix what it reports.
+1b. **Desk messages.** Read `messages` in `hq.json`. Handle open messages addressed to `sams`, and any other open
+   message this run can do within the rulebook; mark each done with a one-line reply. Leave messages that need the
+   USMLE key or the owner's decision open, and list them in the final message.
 2. **Fix what the rulebook allows** without asking: code errors, broken pages, broken links, layout faults and
    missing figures. Add a check for anything the tester missed. Run the affected group, then the full set once,
    and push quietly. If a fix cannot pass the checks, do not push it.
