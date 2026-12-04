@@ -4937,7 +4937,10 @@ window.NBME_QUIZZES = [
 "The glutathione system is tempting because it protects red cells. But that is protection against oxidants, as in G6PD deficiency, not against complement.",
 "Heme synthesis is tempting because it relates to red cells and hemoglobin. Its defects cause anemia, not complement attack."
 ]
-}
+},
+"fig": [
+"figs/lib/sphingolipidoses.svg"
+]
 },
 {
 "t": "Lecture 4 · Complex Lipid Metabolism",
