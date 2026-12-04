@@ -5633,7 +5633,7 @@ window.NBME_QUIZZES = [
 },
 {
 "t": "Lecture 6 · Lipoprotein Metabolism",
-"s": "A 50-year-old woman has gradually worsening vision. Slit-lamp examination shows diffuse corneal clouding. Her HDL is very low, and the proportion of her plasma cholesterol that is esterified is reduced. Her urinalysis and creatinine are normal. Which diagnosis is most likely?",
+"s": "A 50-year-old woman has gradually worsening vision. Slit-lamp examination shows diffuse corneal clouding. Her HDL is very low and the cholesterol on her HDL is poorly esterified, but the esterified proportion of her total plasma cholesterol is near normal. Her urinalysis and creatinine are normal. Which diagnosis is most likely?",
 "c": [
 "Complete LCAT deficiency",
 "Tangier disease",
@@ -5642,9 +5642,9 @@ window.NBME_QUIZZES = [
 "Fish-eye disease"
 ],
 "a": 4,
-"e": "LCAT (lecithin–cholesterol acyltransferase), activated by apo A-I, esterifies free cholesterol on HDL by transferring a fatty acid from lecithin. The cholesteryl esters move into the HDL core, letting HDL mature and keep collecting cholesterol. When LCAT fails, HDL stays small and low, and the fraction of plasma cholesterol that is esterified falls.\n\nThere are two forms. In complete (familial) LCAT deficiency, the enzyme does not work on any lipoprotein. Patients develop corneal clouding, hemolytic anemia and, importantly, progressive kidney disease with proteinuria.\n\nIn fish-eye disease (partial LCAT deficiency), LCAT fails to act on HDL but still works on apo B lipoproteins. Patients get dense corneal opacities, giving the \"fish-eye\" appearance, and very low HDL, but no kidney disease or anemia.\n\nThis woman has corneal clouding, low HDL and reduced esterified cholesterol, with normal urinalysis and creatinine: fish-eye disease.\n\nTakeaway: Corneal clouding + low HDL + low esterified cholesterol with normal kidneys = fish-eye disease (partial LCAT deficiency).",
+"e": "LCAT (lecithin–cholesterol acyltransferase), activated by apo A-I, esterifies free cholesterol on HDL by transferring a fatty acid from lecithin. The cholesteryl esters move into the HDL core, letting HDL mature and keep collecting cholesterol. When LCAT fails on HDL, HDL stays small and low.\n\nThere are two forms. In complete (familial) LCAT deficiency, the enzyme does not work on any lipoprotein. The esterified fraction of total plasma cholesterol falls sharply, and patients develop corneal clouding, hemolytic anemia and, importantly, progressive kidney disease with proteinuria.\n\nIn fish-eye disease (partial LCAT deficiency), LCAT fails to act on HDL but still works on apo B lipoproteins. Because that activity continues, the esterified fraction of total plasma cholesterol stays near normal. Patients get dense corneal opacities, giving the \"fish-eye\" appearance, and very low HDL, but usually no kidney disease or anemia.\n\nThis woman has corneal clouding, very low HDL with poorly esterified HDL cholesterol, a near-normal total esterified fraction and normal kidney tests: fish-eye disease.\n\nTakeaway: Corneal clouding + very low HDL + near-normal total esterified cholesterol with normal kidneys = fish-eye disease (partial LCAT deficiency).",
 "w": [
-"Complete LCAT deficiency also causes kidney disease, which she does not have.",
+"Complete LCAT deficiency would sharply lower the esterified fraction of total plasma cholesterol and typically damages the kidneys. She has neither.",
 "Tangier disease causes orange tonsils and neuropathy, and esterification is not the primary defect.",
 "Abetalipoproteinemia causes fat malabsorption and acanthocytes.",
 "Familial hypercholesterolemia causes high LDL and tendon xanthomas, not corneal clouding with low HDL.",
@@ -5655,10 +5655,10 @@ window.NBME_QUIZZES = [
 "figs/crs/lp-type4-lcat"
 ],
 "xp": {
-"ask": "The stem describes a woman with corneal clouding, very low HDL and less esterified cholesterol, with normal kidney tests, and asks for the diagnosis. It is testing the two forms of LCAT deficiency.",
-"core": "HDL collects free cholesterol from tissues. An enzyme called LCAT then attaches a fatty acid to that cholesterol, turning it into an ester that tucks into HDL's core. That lets HDL grow and keep collecting.\n\nWhen LCAT fails, HDL stays low and less cholesterol is esterified. Cholesterol deposits in the cornea, clouding it.\n\nThere are two versions. Complete LCAT deficiency also damages the kidneys. Fish-eye disease is partial: only HDL's LCAT activity is lost, and the kidneys are spared. Her normal kidney tests point to fish-eye disease.",
+"ask": "The stem describes a woman with corneal clouding, very low HDL with poorly esterified HDL cholesterol, a near-normal total esterified fraction and normal kidney tests, and asks for the diagnosis. It is testing the two forms of LCAT deficiency.",
+"core": "HDL collects free cholesterol from tissues. An enzyme called LCAT then attaches a fatty acid to that cholesterol, turning it into an ester that tucks into HDL's core. That lets HDL grow and keep collecting.\n\nWhen LCAT fails on HDL, HDL cholesterol is poorly esterified and HDL stays low. Cholesterol deposits in the cornea, clouding it.\n\nThere are two versions. Complete LCAT deficiency also damages the kidneys. Fish-eye disease is partial: only HDL's LCAT activity is lost, so the total esterified fraction stays near normal and the kidneys are usually spared. Her near-normal total fraction and normal kidney tests point to fish-eye disease.",
 "pick": [
-"Complete LCAT deficiency is tempting because it causes the same corneal and HDL findings. But it also damages the kidneys, and hers are normal.",
+"Complete LCAT deficiency is tempting because it causes the same corneal and HDL findings. But it sharply lowers the total esterified fraction and damages the kidneys, and she has neither.",
 "Tangier disease is tempting because it also has very low HDL. Its signs are orange tonsils and neuropathy.",
 "Abetalipoproteinemia is tempting as a lipid disorder with eye problems. It causes fat malabsorption and spiky red cells.",
 "Familial hypercholesterolemia is tempting as a common lipid disorder. It raises LDL and causes tendon xanthomas.",

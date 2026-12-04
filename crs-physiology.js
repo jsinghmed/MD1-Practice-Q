@@ -13890,11 +13890,11 @@ window.CRS_PH_QUESTIONS = [
   "Nitric oxide released from the surrounding intact endothelium"
  ],
  "a": 0,
- "e": "Step 1: Vascular spasm comes from a triad: local myogenic spasm, local autacoid factors (endothelin, platelet TXA2) and nervous pain reflexes.\nStep 2: Direct mechanical damage to vascular smooth muscle triggers an immediate local myogenic contraction.\nStep 3: The slides note this myogenic spasm is most powerful in smaller vessels.\n\nTakeaway: Vascular spasm = myogenic + autacoid (endothelin, TXA2) + nervous reflexes; myogenic contraction dominates in small vessels.",
+ "e": "Step 1: Vascular spasm comes from a triad: local myogenic spasm, local autacoid factors (endothelin, platelet TXA2) and nervous pain reflexes.\nStep 2: Direct mechanical damage to vascular smooth muscle triggers an immediate local myogenic contraction.\nStep 3: The slides note this myogenic spasm is most powerful in smaller vessels.\nStep 4: Be aware that the textbook adds a point: Guyton credits platelets, through thromboxane A2, with much of the constriction in smaller vessels. This question asks what the lecture says, so the answer is the myogenic spasm.\n\nTakeaway: Vascular spasm = myogenic + autacoid (endothelin, TXA2) + nervous reflexes. The lecture names myogenic spasm as most powerful in small vessels; Guyton also stresses platelet TXA2 there.",
  "w": [
   "",
   "Endothelin is one of the local autacoid factors. It adds to the spasm but is not the mechanism singled out as strongest in small vessels.",
-  "Platelet TXA2 is the other autacoid factor. It needs platelets to adhere first, so it is not the immediate, dominant response in small vessels.",
+  "Platelet TXA2 is the other autacoid factor, and Guyton credits it with much of the constriction in small vessels. The lecture slide, though, names local myogenic spasm as most powerful there.",
   "Nervous reflexes cause regional sympathetic constriction, but they act through a spinal arc and matter more for larger vessels.",
   "Nitric oxide is a vasodilator that keeps normal vessels open. It opposes spasm rather than causing it."
  ],
