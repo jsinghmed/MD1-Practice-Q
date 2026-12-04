@@ -51,8 +51,10 @@ personal emails, private student information or restricted material in it.
 - Related questions: 1 easy + 1 hard per question, for regular lecture and Shetty questions only
   (not Sampath's, Anatomy, Embryology or Histology). CRS Biochem Lecture 5 keeps its 3.
 - Histology sets stay condensed with few hard questions.
-- USMLE QBank links: only the USMLE chat holds the `usc.bin` key. After every lecture push, end the report with a
-  ready-to-paste line for that chat naming the exact lecture key (`"<prefix>|<lecture name>"`); never edit `usc.bin` here.
+- USMLE bank access: only the USMLE chat and the SAMS chat may hold the unlock key and edit `usc.bin` and the USMLE
+  bank files (owner approved, Dec 2026). The owner gives the key in that chat; never write it into the repository.
+  Other sessions never edit them. After every lecture push, end the report with a ready-to-paste line for the USMLE
+  chat naming the exact lecture key (`"<prefix>|<lecture name>"`).
 
 ## Look and content
 - Professional look: no emojis before stats; class stats show percent correct only.

@@ -43,9 +43,7 @@
    "todo": [
     "Second Opinion: review the remaining CRS questions (356 of 1,910 done)"
    ],
-   "waiting": [
-    "Decide whether this chat gets USMLE bank access (now only the USMLE chat has it)"
-   ],
+   "waiting": [],
    "done": [
     "Wrote the site rulebook, automated checks and the scheduled check-up routine",
     "Built the owner-only SAMS office with a 3D room and moving robots",
@@ -61,7 +59,8 @@
     "Fix code errors, broken pages and links, layout faults and missing figures without asking.",
     "Ask first about answer keys, question meaning, medical content and deletions.",
     "Dr. Sage is fictional: one small, measurable suggestion at a time, nothing live without approval.",
-    "Claude only for now; Gemini is on hold."
+    "Claude only for now; Gemini is on hold.",
+    "The SAMS chat has USMLE bank access, like the USMLE chat; the key is never stored in the repository."
    ]
   },
   {
@@ -91,7 +90,7 @@
    ],
    "decisions": [
     "USMLE bank, library and link changes are always quiet updates.",
-    "Only the USMLE chat holds the usc.bin key; other sessions never edit usc.bin.",
+    "Only the USMLE chat and the SAMS chat hold the usc.bin key; other sessions never edit usc.bin.",
     "After every lecture push, the USMLE chat gets the lecture key line to paste.",
     "Keep existing question text as written.",
     "The library is a reference (overview, figures, index), not quiz material: no answer choices, question IDs or vignette wording.",
