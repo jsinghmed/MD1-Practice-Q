@@ -11,11 +11,15 @@
    "todo": [
     "Add USMLE bank figures to the carbohydrate article (needs the USMLE chat)",
     "Write the other Medical Library topics in batches",
-    "Second Opinion review of the remaining CRS questions, when asked"
+    "Add the 5 biochemistry questions to the end of the CRS Biochemistry NBME bank (from the Sehajleen chat)",
+    "Apply the new question interface to that whole bank",
+    "Link each of the 5 questions to its matching 3D tool"
    ],
    "waiting": [
     "Review the carbohydrate pilot article",
-    "Approve removing the earlier short TCA and electron transport notes"
+    "Approve removing the earlier short TCA and electron transport notes",
+    "Rewrite the 5 biochemistry questions in original wording? They use a commercial bank's wording and the site is public",
+    "Confirm Question 2's answer (B) of the 5 biochemistry questions; it was inferred from the explanation"
    ],
    "done": [
     "2026-12-04: Medical Library new layout and carbohydrate pilot article"
@@ -25,7 +29,9 @@
     "Lecture updates: What's new says only that the new slide questions were added.",
     "Explanations are in depth and explain why every wrong choice is wrong.",
     "Professor-provided review questions are tagged Professor Q, without a name.",
-    "Medical Library: subject, then topic, then one long article with figures, clinical applications, summary and high-yield takeaways."
+    "Medical Library: subject, then topic, then one long article with figures, clinical applications, summary and high-yield takeaways.",
+    "Medical Library stays admin-only for now; old notes are removed only with approval.",
+    "The 5 biochemistry questions join the existing CRS Biochemistry NBME bank, not a separate quiz; their explanations are kept."
    ]
   },
   {
@@ -33,14 +39,29 @@
    "name": "SAMS site",
    "job": "Owner-only office that watches the site",
    "color": "#7c3aed",
-   "status": "",
-   "todo": [],
-   "waiting": [],
-   "done": [],
+   "status": "SAMS office is running with automated checks and the scheduled check-up.",
+   "todo": [
+    "Second Opinion: review the remaining CRS questions (356 of 1,910 done)"
+   ],
+   "waiting": [
+    "Decide whether this chat gets USMLE bank access (now only the USMLE chat has it)"
+   ],
+   "done": [
+    "Wrote the site rulebook, automated checks and the scheduled check-up routine",
+    "Built the owner-only SAMS office with a 3D room and moving robots",
+    "Added a student-style tester: questions, 3D links, library and planner",
+    "Ran the first Second Opinion review and pushed the approved fixes",
+    "Added Project HQ with an office per project"
+   ],
    "decisions": [
     "SAMS changes are always quiet updates.",
     "Every button does something real; never show made-up status or numbers.",
-    "The scheduled check-up follows tests/ROUTINE.md."
+    "The scheduled check-up follows tests/ROUTINE.md.",
+    "Run the full checks before any push; never push if they fail.",
+    "Fix code errors, broken pages and links, layout faults and missing figures without asking.",
+    "Ask first about answer keys, question meaning, medical content and deletions.",
+    "Dr. Sage is fictional: one small, measurable suggestion at a time, nothing live without approval.",
+    "Claude only for now; Gemini is on hold."
    ]
   },
   {
@@ -48,14 +69,34 @@
    "name": "USMLE questions",
    "job": "USMLE-style bank inside JJ QBank (admin only)",
    "color": "#0f766e",
-   "status": "",
-   "todo": [],
-   "waiting": [],
-   "done": [],
+   "status": "Admin-only USMLE Bank, Medical Library and lecture links are live: 48 of 49 CRS lectures, the 5 Genetics lectures and CRS Physiology Lecture 18 are linked.",
+   "todo": [
+    "Add each new CRS lecture to the USMLE link list (the lecture chat sends the exact lecture key)",
+    "Write library overviews for Pathophysiology (176 topics), then Anatomy (195 topics)",
+    "Fix the one library entry that still has quiz-style wording",
+    "Optional: link MSK and other courses, or link at question level instead of lecture level"
+   ],
+   "waiting": [
+    "Pick the module-switcher redesign (recommended: two-column menu with progress and a search box)",
+    "Supply images for missing exhibits: Pathophysiology 033, 327, 404 and 211 (audio); Immunology 024 and 037",
+    "Decide whether to send full, uncropped figures to replace the cropped ones",
+    "Decide what comes next: question-level links or other courses"
+   ],
+   "done": [
+    "USMLE chip on CRS lectures opens the matched questions as a quiz (837 links across 514 questions; Heart Tubes has no match)",
+    "USMLE chip on the 5 Genetics lectures",
+    "Added Gas Exchange (40 questions)",
+    "Library overviews done for Physiology, Biochemistry, Immunology, Genetics, Embryology and Histology",
+    "A-Z Index added to the library; answer choices and quiz-style content removed from it"
+   ],
    "decisions": [
-    "USMLE bank additions are always quiet updates.",
+    "USMLE bank, library and link changes are always quiet updates.",
     "Only the USMLE chat holds the usc.bin key; other sessions never edit usc.bin.",
-    "After every lecture push, the USMLE chat gets the lecture key line to paste."
+    "After every lecture push, the USMLE chat gets the lecture key line to paste.",
+    "Keep existing question text as written.",
+    "The library is a reference (overview, figures, index), not quiz material: no answer choices, question IDs or vignette wording.",
+    "USMLE links are admin-only, stored encrypted, and matched by general topic, not difficulty.",
+    "Another chat edits the same repository: pull first, keep edits small and separate."
    ]
   },
   {
@@ -64,11 +105,30 @@
    "job": "Separate repository: search across the Mehlman PDFs",
    "color": "#ea8a1a",
    "repo": "jsinghmed/Sehajleen-Step",
-   "status": "",
-   "todo": [],
-   "waiting": [],
-   "done": [],
-   "decisions": []
+   "status": "The Mehlman PDF search site is live. Phrase search, in-page highlighting and the speed-ups are built and tested; which app.js version is live is unconfirmed.",
+   "todo": [
+    "Compress any new PDF over 25 MB before upload",
+    "Delete the stray PDFs uploaded to the repository's top level",
+    "Run text recognition on any scanned PDF without selectable text, if one comes up"
+   ],
+   "waiting": [
+    "Upload the latest app.js so the plain-text preview is gone (last answer: leave it as is)"
+   ],
+   "done": [
+    "Phrase-only multi-word search, with abbreviations still matching",
+    "In-page highlighting with next/previous match arrows, zoom and page navigation",
+    "Faster PDF loading: preloading, partial downloads and parallel drawing; plain-text preview removed",
+    "Compressed 5 new PDFs (28-53 MB down to 2-4 MB) with identical text",
+    "Built a clickable preview of a new question interface with 5 biochemistry questions, handed to the JJ QBank chat"
+   ],
+   "decisions": [
+    "Multi-word searches match only as a phrase; if nothing matches, fall back to separate words and say so.",
+    "Search and highlighting only work on PDFs with selectable text.",
+    "Big PDFs are compressed for upload with their text kept identical.",
+    "New PDFs go in the pdfs folder; the index rebuilds automatically.",
+    "Any new top-level site file must be added to the workflow's copy list.",
+    "Uploads to this repository are done by the owner through GitHub's web page."
+   ]
   }
  ]
 }
