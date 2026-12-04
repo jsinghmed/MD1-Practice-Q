@@ -125,6 +125,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .lchip.ank b{color:var(--accent,#4fb8b0)}
 a.lchip{text-decoration:none;color:inherit}
 .lchip.copied{border-color:#2b8a3e;background:rgba(43,138,62,.08)}.lchip.copied span{color:#2b8a3e}
+.lchip.usmdone{border-color:#2b8a3e;background:rgba(43,138,62,.08)}.lchip.usmdone b,.lchip.usmdone span{color:#2b8a3e}.lchip.usmdone b{display:inline-flex;align-items:center;gap:2px}
 .ank-done{margin:10px 0 0;font-size:13px;color:#2b8a3e}.linkbtn{background:none;border:0;padding:0;color:var(--muted,#9aa4b2);text-decoration:underline;cursor:pointer;font:inherit}
 .ank-ov{position:fixed;inset:0;z-index:9000;background:rgba(6,10,16,.6);display:grid;place-items:center;padding:16px}
 .akc{border:1px solid var(--line,#262d36);border-radius:10px;padding:12px 14px;margin:12px 0}.akc-h{font-weight:600;font-size:14.5px}.akc-ok{color:#2b8a3e}
@@ -2019,7 +2020,7 @@ function chapBtn(c){
   return `<button class="chap ${S.cur===c.key&&view==="quiz"?"on":""} ${c.head?"all":""} ${c.sub?"sub":""}" data-key="${esc(c.key)}"><span>${esc(c.name)}</span><span class="n">${c.ids.length}</span></button>`;
 }
 // CRS sidebar: each lecture is one row that opens to show its topics; Easy/Hard etc. sit at the bottom.
-const DIFF_RE = /^(Easy questions|Hard questions|Sampath's Q's|Maria's Q's|Shetty Practice Q's)/;
+const DIFF_RE = /^(Easy questions|Hard questions|Sampath's Q's|Maria's Q's|Professor Q's|Shetty Practice Q's)/;
 let LEC_OPEN = {}; try { LEC_OPEN = JSON.parse(localStorage.getItem("jj-lec-open")||"{}"); } catch(e) {}
 // AnKing Step deck notes matched to each lecture. Students paste the search into Anki's Browse window.
 // Key: section prefix + "|" + lecture name (exactly as in lecExtras).
@@ -2399,7 +2400,7 @@ function lecTree(sec){
     if (c.head) head.push(c);
     else if (!c.sub && (DIFF_RE.test(c.name) || c.name==="USMLE Style Q's")) bottom.push(c);
     else if (!c.sub) groups.push({lec:c, kids:[], chips:[]});
-    else if (groups.length) { if (/^(Sampath's Q's|Maria's Q's|Shetty Practice Q's) · /.test(c.name)) return; // professor sets fold into the lecture's one Sampath/Shetty tile
+    else if (groups.length) { if (/^(Sampath's Q's|Maria's Q's|Professor Q's|Shetty Practice Q's) · /.test(c.name)) return; // professor sets fold into the lecture's one Sampath/Shetty tile
       (DIFF_RE.test(c.name) ? groups[groups.length-1].chips : groups[groups.length-1].kids).push(c); }
     else head.push(c);
   });
@@ -2416,7 +2417,7 @@ function lecTree(sec){
       h += g.kids.map(chapBtn).join("");
       const ak = sec.prefix+"|"+g.lec.name, akN = ANKING[ak] ? ANKING[ak].replace(/^nid:/,"").split(",").length : 0, uwN = UWORLD[ak] ? UWORLD[ak].split(",").length : 0;
       // Tile grid: Easy · Hard · Incorrect on top, then Sampath/Shetty · AnKing · UWorld
-      const tile = c=>`<button class="lchip ${S.cur===c.key&&view==="quiz"?"on":""}" data-key="${esc(c.key)}" title="${esc(c.name)}"><b>${c.ids.length}</b><span><i class="d ${c.name[0]}"></i>${esc(c.name.replace(/ questions$/,"").replace(/^Sampath's Q's$/,"Sampath").replace(/^Maria's Q's$/,"Maria").replace(/^Shetty Practice Q's$/,"Shetty"))}</span></button>`;
+      const tile = c=>`<button class="lchip ${S.cur===c.key&&view==="quiz"?"on":""}" data-key="${esc(c.key)}" title="${esc(c.name)}"><b>${c.ids.length}</b><span><i class="d ${c.name[0]}"></i>${esc(c.name.replace(/ questions$/,"").replace(/^Sampath's Q's$/,"Sampath").replace(/^Maria's Q's$/,"Maria").replace(/^Professor Q's$/,"Professor").replace(/^Shetty Practice Q's$/,"Shetty"))}</span></button>`;
       const diff = g.chips.filter(c=>/^(Easy|Hard) questions/.test(c.name)), prof = g.chips.filter(c=>!diff.includes(c));
       const lk = "lrv|"+g.lec.key, incN = g.lec.ids.filter(id=>byId[id] && status(byId[id],S)==="bad").length;
       h += `<div class="lec-chips">` + diff.map(tile).join("")
@@ -2622,7 +2623,8 @@ async function uscLoad(){
   } catch(e) { USC_STATE = 0; console.warn("USMLE lecture links:", e && e.message || e); }
 }
 function usmChip(ak){ const c = USC_CH[ak]; if (!c || !usmleOK) return ""; const on = S.cur===c.key && view==="quiz";
-  return `<button class="lchip uw usm ${on?"on":""}" data-key="${esc(c.key)}" title="USMLE Bank questions on this lecture's topics (admins only)"><b>${c.ids.length}</b><span>USMLE</span></button>`; }
+  const n = c.ids.length, d = c.ids.filter(id=>byId[id] && answered(byId[id])).length, all = d===n;   // checked off once every USMLE question on the lecture is answered
+  return `<button class="lchip uw usm ${on?"on":""} ${all?"usmdone":""}" data-key="${esc(c.key)}" title="${all ? `All ${n} USMLE Bank questions done` : d ? `${d} of ${n} USMLE Bank questions done` : "USMLE Bank questions on this lecture's topics (admins only)"}"><b>${all ? `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>${n}` : d ? `${d}/${n}` : n}</b><span>USMLE</span></button>`; }
 function mlAdmin(){ try { return isAdminUser(firebase.auth().currentUser); } catch(e) { return false; } }
 const ML = {subj:"", id:"", q:""};
 function renderMedLib(){
@@ -4297,7 +4299,7 @@ function qbGroups(sec){
     if (!lecMode) { groups.push({lec:c, kids:[], chips:[]}); return; }
     if (!c.sub && (DIFF_RE.test(c.name) || c.name==="USMLE Style Q's")) bottom.push(c);
     else if (!c.sub) groups.push({lec:c, kids:[], chips:[]});
-    else if (groups.length) { if (/^(Sampath's Q's|Maria's Q's|Shetty Practice Q's) · /.test(c.name)) return;
+    else if (groups.length) { if (/^(Sampath's Q's|Maria's Q's|Professor Q's|Shetty Practice Q's) · /.test(c.name)) return;
       (DIFF_RE.test(c.name) ? groups[groups.length-1].chips : groups[groups.length-1].kids).push(c); }
     else head.push(c);
   });
@@ -4374,7 +4376,7 @@ function renderQBank(){
         h += `<div class="qxrow qxlec">${cb(X.sel[c.key], `data-qxl="${esc(c.key)}"`, !X.sel[c.key] && kOn)}
           <div class="qxlm"><button class="qxname" ${L.kids.length?`data-qxo="${esc(c.key)}"`:`data-qxl="${esc(c.key)}"`}><span>${esc(c.name)}</span></button>
             <div class="qxmeta">${qbBar(st)}<span>${st.done}/${st.n}${a2!==null?` · ${a2}%`:""}</span>${L.kids.length?`<button class="qxtl" data-qxo="${esc(c.key)}">${kOpen?"Hide":L.kids.length+""} topic${L.kids.length>1?"s":""}</button>`:""}
-              ${prof.map(x=>`<button class="qxchip" data-key="${esc(x.key)}">${esc(x.name.replace(/^Sampath's Q's$/,"Sampath").replace(/^Maria's Q's$/,"Professor Qs").replace(/^Shetty Practice Q's$/,"Shetty"))} ${x.ids.length}</button>`).join("")}
+              ${prof.map(x=>`<button class="qxchip" data-key="${esc(x.key)}">${esc(x.name.replace(/^Sampath's Q's$/,"Sampath").replace(/^Maria's Q's$/,"Professor Qs").replace(/^Professor Q's$/,"Professor").replace(/^Shetty Practice Q's$/,"Shetty"))} ${x.ids.length}</button>`).join("")}
               ${akN ? akChip(ak, akN) : ""}${usmChip(ak)}${uwN ? `<button class="lchip uw ${copiedOn("uworld",ak)?"copied":""}" data-uworld="${esc(ak)}" title="UWorld Step 1 question IDs for this lecture"><b>${uwN}</b><span>${copiedOn("uworld",ak)?"✓ ":""}UWorld</span></button>` : ""}${deckChip(ak)}</div></div>
           <span class="qxn">${qxCnt(c.ids, X)}</span>
           <button class="qxgo1 qbgo" data-key="${esc(c.key)}">${!st.done?"Start":st.done<st.n?"Resume":"Review"}</button></div>`;
@@ -4484,7 +4486,7 @@ function renderQBankOld(){
     const ak = sec.prefix+"|"+c.name, akN = ANKING[ak] ? ANKING[ak].replace(/^nid:/,"").split(",").length : 0, uwN = UWORLD[ak] ? UWORLD[ak].split(",").length : 0;
     const diff = g.chips.filter(x=>/^(Easy|Hard) questions/.test(x.name)), prof = g.chips.filter(x=>!diff.includes(x));
     const incN = c.ids.filter(id=>byId[id] && status(byId[id],S)==="bad").length;
-    const chip = x=>`<button class="qbc ${/^Easy/.test(x.name)?"e":/^Hard/.test(x.name)?"h":"p"}" data-key="${esc(x.key)}">${esc(x.name.replace(/ questions$/,"").replace(/^Sampath's Q's$/,"Sampath").replace(/^Maria's Q's$/,"Maria").replace(/^Shetty Practice Q's$/,"Shetty"))} <b>${x.ids.length}</b></button>`;
+    const chip = x=>`<button class="qbc ${/^Easy/.test(x.name)?"e":/^Hard/.test(x.name)?"h":"p"}" data-key="${esc(x.key)}">${esc(x.name.replace(/ questions$/,"").replace(/^Sampath's Q's$/,"Sampath").replace(/^Maria's Q's$/,"Maria").replace(/^Professor Q's$/,"Professor").replace(/^Shetty Practice Q's$/,"Shetty"))} <b>${x.ids.length}</b></button>`;
     h += `<div class="qbrow ${t.done===t.n&&t.n?"done":""}">
       <div class="qbmain"><button class="qbname" data-key="${esc(c.key)}"><b>${esc(c.name)}</b></button>
         <div class="qbsub"><span>${c.ids.length} questions</span>${qbBar(t)}<span>${t.done}/${t.n}${a2!==null?` · ${a2}%`:""}</span>${g.kids.length?`<button class="lnk sm" data-qbt="${esc(c.key)}">${open?"Hide":"Show"} ${g.kids.length} topic${g.kids.length>1?"s":""}</button>`:""}</div>
@@ -6636,7 +6638,7 @@ window.JJ_STATS = function(st){
 // ---- Updates: version.json says which version is live. When it's newer than this page, a card offers a refresh
 // (skips the logo intro). After a refresh to a new version, "What's new" lists every change since the last one seen.
 const JJ_VERSION = "2026-12-04b";
-const JJ_BUILD = "20261204200915";      // changes on every push, quiet ones included
+const JJ_BUILD = "20261204205027";      // changes on every push, quiet ones included
 const UPD_ICON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>';
 let updLater = "";
 async function updFetch(){ const r = await fetch("version.json?t=" + Date.now(), {cache:"no-store"}); if (!r.ok) throw new Error(r.status); return r.json(); }
