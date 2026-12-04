@@ -84,7 +84,7 @@
 
   // ---------- planner state ----------
   const DEF = {type:"", cls:false, lec:true, usmle:true, hours:4, iv:[1,3,7,14], anki:true, pre:false, ramp:10, rest:"none", v:"week",
-    subj:{phys:1,bio:1,anat:1,emb:1,his:1,cb:1,gen:1,eth:1,pbmr:1,icm:0,tbl:0}, done:{}, blocks:[], weak:[], hist:[], vd:{}, ord:{}, akf:[]};
+    subj:{phys:1,bio:1,anat:1,emb:1,his:1,cb:1,gen:1,eth:1,pbmr:1,icm:0,tbl:0}, done:{}, blocks:[], weak:[], hist:[], vd:{}, ord:{}, akf:[], mb:true, miss:{}, tpl:[], roll:""};
   function P(){
     const S = A.S; S.plan ??= {};
     for (const k in DEF) if (S.plan[k] === undefined) S.plan[k] = JSON.parse(JSON.stringify(DEF[k]));
@@ -160,7 +160,7 @@
     return out;
   }
   function baseTasks(d){
-    const p = P(), ck = d + "|" + JSON.stringify([p.iv, p.anki, p.pre, p.ramp, p.rest, p.subj, p.blocks]);
+    const p = P(), ck = d + "|" + JSON.stringify([p.iv, p.anki, p.pre, p.ramp, p.rest, p.subj, p.blocks, p.mb, missVer, p.weak.length]);
     if (taskCache[ck]) return taskCache[ck];
     const T = [], rest = isRest(d), lecs = dayEv(d).filter(studied), flex = p.type === "flex";
     if (p.anki && !flex) T.push({id:d + "|anki", type:"anki", title:"Anki reviews, spread through the day", sub:"Your own cards and AnKing, in small chunks between classes", mins:45});
@@ -199,25 +199,33 @@
       if (left > span || rest && !BIG.test(e.x)) return;
       T.push({id:d + "|X|" + e.d + "|" + e.x, type:"ramp", title:"Prep: " + e.x, sub:(left === 1 ? "Tomorrow" : "In " + left + " days") + " · " + RAMP_NOTE(e), mins:BIG.test(e.x) ? 120 : 45, act:RAMP_ACT(e)});
     });
+    // missed questions and weak points come back a few days later
+    if (p.mb) {
+      const L = missFor(addD(d, -MISS_GAP));
+      const W = (p.weak || []).filter(w => [3, 7].some(n => iso(new Date(w.at)) === addD(d, -n)));
+      if (L.length || W.length) T.push({id:d + "|W", type:"weak", title:"Missed questions and weak points", sub:[L.length ? L.reduce((a, x) => a + x.n, 0) + " missed " + MISS_GAP + " days ago" : "", W.length ? W.length + " weak point" + (W.length > 1 ? "s" : "") : ""].filter(Boolean).join(" · "),
+        mins:Math.min(60, Math.max(10, L.reduce((a, x) => a + x.n, 0) * 2 + W.length * 10)),
+        steps:L.map(x => [x.subj + ": " + x.nm + " · redo " + x.n + " missed" + (x.left ? (x.left < x.n ? " (" + x.left + " left)" : "") : " (all fixed)"), 2 * x.n, x.key, 0, 1, !x.left]).concat(W.map(w => ["Weak point: " + w.x, 10]))});
+    }
     // your own blocks
     p.blocks.forEach(b => { if (b.d === d || (b.rep && b.d <= d && parse(b.d).getDay() === parse(d).getDay()))
       T.push({id:"B|" + b.id + "|" + d, type:"me", k:b.c || "", title:b.x, sub:[b.c && SUBJ_N[b.c], b.t ? t12(b.t) : (b.rep ? "Every " + DOW[parse(b.d).getDay()] : "All day"), b.pg ? b.pg + " page" + (b.pg == 1 ? "" : "s") : "", b.n ? b.n + " Anki card" + (b.n == 1 ? "" : "s") : ""].filter(Boolean).join(" · "),
         mins:b.m || 0, mine:b.id, col:b.col || ((b.c || qsSubj(b.qs)) ? SC[b.c || qsSubj(b.qs)] : ""), links:blinks(b), note:b.note || "", qs:b.qs || null, day:d, pg:b.pg || 0, tm:b.t || "", rep:!!b.rep, vid:b.vid || ""}); });
     return (taskCache[ck] = T);
   }
-  const isDone = t => t.steps ? t.steps.every((_, i) => P().done[t.id + ":" + i]) : !!P().done[t.id];
-  const stepsDone = t => t.steps ? t.steps.filter((_, i) => P().done[t.id + ":" + i]).length : 0;
+  const isDone = t => t.steps ? t.steps.every((s, i) => P().done[t.id + ":" + i] || s[5]) : !!P().done[t.id];
+  const stepsDone = t => t.steps ? t.steps.filter((s, i) => P().done[t.id + ":" + i] || s[5]).length : 0;
   J.tasksFor = tasksFor;
 
   // ---------- rendering pieces ----------
-  const TY = {anki:["Anki","t-anki"], lec:["Lecture","t-lec"], usmle:["USMLE Qs","t-usmle"], rev:["Review","t-rev"], ramp:["Exam prep","t-ramp"], pre:["Pre-read","t-pre"], me:["My block","t-me"]};
+  const TY = {anki:["Anki","t-anki"], lec:["Lecture","t-lec"], usmle:["USMLE Qs","t-usmle"], rev:["Review","t-rev"], ramp:["Exam prep","t-ramp"], pre:["Pre-read","t-pre"], me:["My block","t-me"], weak:["Weak points","t-weak"]};
   function taskRow(t, opts){
     opts = opts || {};
     const done = isDone(t), ty = TY[t.type];
     const act = t.act ? `<button class="pbtn" data-jpact='${esc(JSON.stringify(t.act))}'>${t.act.label || (t.act.chap ? (t.type === "rev" ? "Start review" : "Questions") : "Open")}</button>` : "";
     let steps = "";
-    if (t.steps && opts.steps !== false) steps = `<div class="psteps">` + t.steps.map((s, i) => { const on = !!P().done[t.id + ":" + i];
-      return `<div class="pstepw"><button class="pstep ${on ? "on" : ""}" data-jpstep="${esc(t.id)}" data-i="${i}"><span class="pchk sm">${on ? ic("check", 11) : ""}</span>${esc(s[0])}</button><span class="plinks">${s[2] ? linkBtns(s[2], {q:true}) : ""}</span></div>`; }).join("") + `</div>`;
+    if (t.steps && opts.steps !== false) steps = `<div class="psteps">` + t.steps.map((s, i) => { const on = !!P().done[t.id + ":" + i] || !!s[5];
+      return `<div class="pstepw"><button class="pstep ${on ? "on" : ""}" data-jpstep="${esc(t.id)}" data-i="${i}"><span class="pchk sm">${on ? ic("check", 11) : ""}</span>${esc(s[0])}</button><span class="plinks">${s[4] && s[2] ? `<button class="lnk sm" data-jxmiss="${esc(s[2])}">Redo missed</button>` : s[2] ? linkBtns(s[2], {q:true}) : ""}</span></div>`; }).join("") + `</div>`;
     const own = t.mine && !opts.noDel, drag = opts.drag ? ` draggable="true" data-jxdrag="${esc(t.id)}"` : "";
     const sel = opts.sel && t.mine && !t.rep ? `<button class="jxsel ${selIds.has(t.mine) ? "on" : ""}" data-jxsel="${esc(t.mine)}" aria-label="Select">${selIds.has(t.mine) ? ic("check", 11) : ""}</button>` : "";
     return `<div class="ptask ${done ? "done" : ""} ${t.type} ${t.col ? "hasc" : ""}"${t.col ? ` style="--tc:${esc(t.col)}"` : ""}${drag}>${sel}
@@ -258,6 +266,7 @@
     if (tab) ptab = tab; else if (A.view !== lastView) ptab = "plan";
     lastView = "planner";
     const p = P(); cur = cur || today();
+    if (ptab === "plan") scanMisses();
     if (ptab === "method") { A.showPage(`<div class="page jpage jp-plan">${ptabs()}${methodHTML()}</div>`); return; }
     if (ptab === "videos") { A.showPage(`<div class="page jpage jp-plan">${ptabs()}${videosHTML()}</div>`); return; }
     if (ptab === "weak") { A.showPage(`<div class="page jpage jp-plan">${ptabs()}${weakHTML()}</div>`); const wi = $("jxWeakX"); if (wi) wi.onkeydown = e => { if (e.key === "Enter") document.querySelector("[data-jxweakadd]").click(); }; return; }
@@ -272,8 +281,8 @@
     A.showPage(`<div class="page jpage jp-plan">${ptabs()}
       <div class="phead"><div><h2>Study Planner</h2><p class="sub">Built from the class schedule and the JJ Method. Tick things off as you go.</p></div>
         <div class="pnav"><button class="pbtn ${p.cls ? "on" : ""}" data-jptog="cls" aria-pressed="${!!p.cls}">${ic("cal", 15)}${p.cls ? "Hide classes" : "Show classes"}</button><div class="seg">${["day","week","month"].map(k => `<button class="${v === k ? "on" : ""}" data-jpv="${k}">${k[0].toUpperCase() + k.slice(1)}</button>`).join("")}</div>
-          <button class="ibtn" data-jpgo="-1" title="Previous">${ic("back", 16)}</button><button class="pbtn" data-jpgo="0">Today</button><button class="ibtn" data-jpgo="1" title="Next">${ic("chev", 16)}</button><b class="ptitle">${title}</b></div></div>
-      ${after}
+          <button class="ibtn" data-jpgo="-1" title="Previous">${ic("back", 16)}</button><button class="pbtn" data-jpgo="0">Today</button><button class="ibtn" data-jpgo="1" title="Next">${ic("chev", 16)}</button><b class="ptitle">${title}</b><button class="pbtn" data-jxtpls>${ic("layers", 15)}Templates</button></div></div>
+      ${after}${v === "month" ? "" : rollBanner() + examStrip()}
       <div class="pgrid ${v === "day" ? "" : "wide"}"><div class="pmain">${body}${subjLegend()}</div><div class="pside">${sidePanel()}</div></div></div>`);
   };
   function load(d){ const T = tasksFor(d); return {T, m:T.reduce((a, t) => a + (t.mins || 0), 0), dn:T.filter(isDone).length}; }
@@ -283,7 +292,7 @@
       const day = addD(m, i), L = load(day), over = L.m > P().hours * 60 + 60;
       return `<div class="pday ${day === td ? "today" : ""} ${isRest(day) ? "rest" : ""}" data-wday="${day}"><button class="pdh" data-jpday="${day}"><span>${DOW[parse(day).getDay()]}</span><b>${parse(day).getDate()}</b></button>
         <div class="pevs">${dayEv(day).filter(e => P().cls || e.k === "exam").map(e => { const lt = L.T.find(t => t.type === "lec" && t.id === day + "|L|" + e.t + "|" + e.c); return evBlock(e, lt); }).join("")}</div>
-        <div class="pwt">${doneLast(ordered(day, L.T.filter(t => t.type !== "lec" || !P().cls || t.moved))).map(t => `<div role="button" tabindex="0"${t.mine && t.rep ? "" : ` draggable="true" data-jxwd="${esc(t.mine ? "B|" + t.mine : t.id)}"`} class="pwtask ${t.type} ${isDone(t) ? "done" : ""} ${t.col ? "hasc" : ""}"${t.col ? ` style="--tc:${esc(t.col)}"` : ""} data-jxpop="${esc(t.id)}" title="${esc(t.title + (t.sub ? " · " + t.sub : ""))}">${wchk(t)}<span>${t.qs ? `<button class="pwplay" data-jxqs="${esc(t.mine)}|${t.day}" title="Go to these questions" aria-label="Go to these questions">${ic("play", 9)}</button>` : ""}${esc(t.type === "rev" ? "Review " + (t.steps.length) + " · " + t.title.split(" · ").pop() : t.type === "anki" ? "Anki" : t.type === "usmle" ? "USMLE Qs" : t.type === "lec" ? t.title + " · " + stepsDone(t) + "/" + t.steps.length : t.title.replace(/^Prep: /, "Prep · "))}${t.tm || t.mins ? `<small class="pwm">${t.tm ? `<em>${t12(t.tm)}</em>` : ""}${t.mins ? ic("clock", 10) + mins(t.mins).replace(" min", "m").replace(" h", "h") : ""}</small>` : ""}</span></div>`).join("")}</div>
+        <div class="pwt">${doneLast(ordered(day, L.T.filter(t => t.type !== "lec" || !P().cls || t.moved))).map(t => `<div role="button" tabindex="0"${t.mine && t.rep ? "" : ` draggable="true" data-jxwd="${esc(t.mine ? "B|" + t.mine : t.id)}"`} class="pwtask ${t.type} ${isDone(t) ? "done" : ""} ${t.col ? "hasc" : ""}"${t.col ? ` style="--tc:${esc(t.col)}"` : ""} data-jxpop="${esc(t.id)}" title="${esc(t.title + (t.sub ? " · " + t.sub : ""))}">${wchk(t)}<span>${t.qs ? `<button class="pwplay" data-jxqs="${esc(t.mine)}|${t.day}" title="Go to these questions" aria-label="Go to these questions">${ic("play", 9)}</button>` : ""}${esc(t.type === "rev" ? "Review " + (t.steps.length) + " · " + t.title.split(" · ").pop() : t.type === "anki" ? "Anki" : t.type === "usmle" ? "USMLE Qs" : t.type === "weak" ? "Missed Qs · " + stepsDone(t) + "/" + t.steps.length : t.type === "lec" ? t.title + " · " + stepsDone(t) + "/" + t.steps.length : t.title.replace(/^Prep: /, "Prep · "))}${t.tm || t.mins ? `<small class="pwm">${t.tm ? `<em>${t12(t.tm)}</em>` : ""}${t.mins ? ic("clock", 10) + mins(t.mins).replace(" min", "m").replace(" h", "h") : ""}</small>` : ""}</span></div>`).join("")}</div>
         <div class="pdf ${over ? "over" : ""}">${L.T.length ? `${L.dn}/${L.T.length} done · ${mins(L.m)}` : (isRest(day) ? "Rest day" : "")}</div>
         <button class="padd" data-jpadd="${day}">${ic("plus", 13)} Add</button></div>`;
     }).join("") + `</div><div class="plegend"><span><i class="t-lec"></i>Lecture work</span><span><i class="t-rev"></i>Spaced review</span><span><i class="t-anki"></i>Anki</span><span><i class="t-usmle"></i>USMLE Qs</span><span><i class="t-ramp"></i>Exam prep</span><span><i class="t-me"></i>Your blocks</span><em class="jxdraghint">Drag a task onto another task to reorder it, or onto another day to move it</em></div>`;
@@ -324,7 +333,8 @@
         <div class="pset"><div>Skim slides the night before<small>Adds a pre-read for the next day's lectures</small></div><button class="tog ${p.pre ? "on" : ""}" data-jptog="pre" aria-pressed="${p.pre}"></button></div>
         <div class="pset"><div>Exam ramp-up<small>Days of prep before a module exam or NBME</small></div>${seg("ramp", [[7, "7d"], [10, "10d"], [14, "14d"]])}</div>
         <div class="pset"><div>Rest day<small>Only Anki and your own blocks</small></div>${seg("rest", [["none", "None"], ["sat", "Sat"], ["sun", "Sun"]])}</div>
-        `}<div class="pset col"><div>Subjects in your plan</div><div class="psubj">${SUBJ_PICK.map(([k, n]) => `<button class="pchip ${p.subj[k] ? "on" : ""}" data-jpsubj="${k}">${n}</button>`).join("")}</div></div>
+        `}<div class="pset"><div>Bring back missed questions<small>Questions you miss, and your weak points, come back ${MISS_GAP} days later</small></div><button class="tog ${p.mb ? "on" : ""}" data-jptog="mb" aria-pressed="${p.mb}"></button></div>
+        <div class="pset col"><div>Subjects in your plan</div><div class="psubj">${SUBJ_PICK.map(([k, n]) => `<button class="pchip ${p.subj[k] ? "on" : ""}" data-jpsubj="${k}">${n}</button>`).join("")}</div></div>
         <button class="lnk" data-jpreset>Reset to the JJ Method defaults</button></div>`;
   }
 
@@ -433,7 +443,7 @@
     const hm = +b.m || 0, CHIPS = [[15, "15m"], [30, "30m"], [45, "45m"], [60, "1h"], [90, "1h 30m"]];
     const w = document.createElement("div"); w.className = "pmodal"; w.innerHTML = `<div class="pmbox jxbox" role="dialog" aria-modal="true" aria-label="${ed ? "Edit block" : "Add a block"}">
       <h3>${ed ? "Edit block" : "Add a block"}</h3>
-      ${ed ? "" : `<div class="jxf jxquick">Quick add<div class="jxchips"><button type="button" class="pchip" data-quick="new">${ic("plus", 12)}Anki New</button><button type="button" class="pchip" data-quick="rev">${ic("plus", 12)}Anki Review</button></div><div class="jxor"><span>or write your own</span></div></div>`}
+      ${ed ? "" : `<div class="jxf jxquick">Quick add<div class="jxchips"><button type="button" class="pchip" data-quick="new">${ic("plus", 12)}Anki New</button><button type="button" class="pchip" data-quick="rev">${ic("plus", 12)}Anki Review</button></div><span class="jxhelp" id="jxQst"></span><div class="jxor"><span>or write your own</span></div></div>`}
       <label class="jxf">What<input id="jpbX" maxlength="120" placeholder="e.g. JJ QBank Embryo, Go over notes, Gym" value="${esc(b.x)}"></label>
       <div class="prow2"><label class="jxf">Date<input id="jpbD" type="date" value="${esc(b.d)}"></label><label class="jxf">Class <i>optional</i><span class="jxcdot" id="jxCdot"></span><select id="jpbC"><option value="">None</option>${SUBJ_PICK.map(([k, n]) => `<option value="${k}" ${b.c === k ? "selected" : ""}>${n}</option>`).join("")}</select></label></div>
       <div class="jxf">Questions <i>optional</i><div class="jxqpick"><label>Subject<select id="jpbQs"><option value="">None</option>${qsSubjects(b.qs && chapOf(b.qs.k) && chapOf(b.qs.k).pfx)}</select></label><label id="jxQlL">Lecture or topic<select id="jpbQk"></select></label></div>
@@ -483,7 +493,12 @@
       const T = ev.target;
       const qk = T.closest("[data-quick]"); if (qk) { const nw = qk.dataset.quick === "new";
         $("jpbX").value = nw ? "Anki: new cards" : "Anki: reviews due"; $("jpbX").dataset.auto = "";
-        w.querySelectorAll("[data-quick]").forEach(x => x.classList.toggle("on", x === qk)); $("jpbN").focus(); $("jpbN").select(); return; }
+        w.querySelectorAll("[data-quick]").forEach(x => x.classList.toggle("on", x === qk)); $("jpbN").focus(); $("jpbN").select();
+        const st = $("jxQst"); st.textContent = "Getting today's count from Anki…"; st.className = "jxhelp";
+        akToday().then(c => { if (!w.isConnected) return; const n = nw ? c.nw : c.rv; $("jpbN").value = n;
+          st.textContent = (nw ? n + " new cards" : n + " reviews due") + " in Anki today" + ($("jpbD").value !== today() ? " (counts are for today)" : ""); st.className = "jxhelp ok"; })
+          .catch(() => { if (!w.isConnected) return; st.textContent = "Open Anki on this computer to fill the count in automatically, or type it in."; st.className = "jxhelp"; });
+        return; }
       const cb = T.closest(".jxcol"); if (cb) { col = cb.dataset.col; w.querySelectorAll(".jxcol").forEach(x => x.classList.toggle("on", x === cb)); return; }
       const ln = T.closest("[data-len]"); if (ln) { const v = +ln.dataset.len; $("jpbH").value = Math.floor(v / 60); $("jpbMi").value = v % 60; return; }
       const pg = T.closest("[data-pg]"); if (pg) { $("jpbP").value = pg.dataset.pg; return; }
@@ -628,6 +643,104 @@
         ${L.sl ? `<div class="jvslides"><b>Only on the slides:</b> ${esc(L.sl)}</div>` : ""}</div>`;
     }).join("");
     return h;
+  }
+
+  // ---------- missed questions: remember the day each miss was first seen ----------
+  const MISS_GAP = 3;
+  let missVer = 0, qLec = null;
+  function lecOfQ(){
+    if (qLec) return qLec; qLec = {};
+    A.chapters().filter(c => /:x:Lecture \d/.test(c.key) && !c.sub && !c.head && !/·.*·/.test(c.key.split(":x:")[1] || "")).forEach(c => c.ids.forEach(id => { if (!qLec[id]) qLec[id] = c; }));
+    return qLec;
+  }
+  function scanMisses(){
+    if (!A.wrong) return; const p = P(), m = p.miss, Q = lecOfQ(), td = today(); let ch = 0;
+    // m[id] = day first missed while still wrong, "+day" once it has been answered right since
+    for (const id in Q) { const bad = A.wrong(id), v = m[id];
+      if (bad && (!v || v[0] === "+")) { m[id] = td; ch = 1; } else if (!bad && v && v[0] !== "+") { m[id] = "+" + v; ch = 1; } }
+    if (ch) { missVer++; for (const k in taskCache) delete taskCache[k]; A.save(); }
+  }
+  // lectures with questions first missed on day d that are still wrong
+  function missFor(d){
+    const m = P().miss, Q = lecOfQ(), g = {};
+    for (const id in m) { if (m[id] !== d && m[id] !== "+" + d) continue; const c = Q[id]; if (!c) continue; const x = (g[c.key] ??= {key:c.key, nm:c.name.replace(/^Lecture \d+ · /, ""), subj:SUBJ_N[secSubj(c.sec)] || c.sec, n:0, left:0}); x.n++; if (m[id][0] !== "+") x.left++; }
+    return Object.values(g).sort((a, b) => b.n - a.n).slice(0, 6);
+  }
+
+  // ---------- unfinished tasks from the last few days ----------
+  const ROLL_SKIP = new Set(["anki", "pre", "ramp"]);
+  function rollList(){
+    const p = P(), td = today(), out = [];
+    for (let i = 3; i >= 1; i--) { const d = addD(td, -i); if (p.roll && d <= p.roll) continue; if (d < p.since) continue;
+      tasksFor(d).forEach(t => { if (ROLL_SKIP.has(t.type) || t.rep || isDone(t)) return; if (t.type === "weak" || t.type === "lec" && !p.lec) return; out.push(t); }); }
+    return out;
+  }
+  function rollBanner(){
+    if (cur !== today() && (P().v || "week") === "day") return "";
+    const L = rollList(); if (!L.length) return "";
+    return `<div class="card pcard jxroll">${ic("clock", 16)}<div><b>${L.length} unfinished task${L.length > 1 ? "s" : ""} from the last few days</b><small>${esc(L.slice(0, 3).map(t => t.title).join(" · "))}${L.length > 3 ? " and " + (L.length - 3) + " more" : ""}</small></div>
+      <button class="pbtn pri" data-jxroll>Move to today</button><button class="pbtn" data-jxrollno>Leave them</button></div>`;
+  }
+  function doRoll(){
+    const p = P(), td = today(), L = rollList();
+    L.forEach(t => { if (t.mine) { const b = p.blocks.find(x => x.id === t.mine); if (b) b.d = td; } else (p.mv ??= {})[t.id] = td; });
+    p.roll = addD(td, -1); return L.length;
+  }
+
+  // ---------- exam countdown at the top of My Plan ----------
+  function examStrip(){
+    const p = P(), ex = J.nextExams(3); if (!ex.length) return "";
+    return `<div class="jxexs">${ex.map(e => { const n = diff(today(), e.d), span = BIG.test(e.x) ? p.ramp : Math.min(3, p.ramp);
+      let tot = 0, dn = 0;
+      if (p.type !== "flex") for (let k = span; k >= 1; k--) { const d = addD(e.d, -k); if (d < p.since) continue; const t = tasksFor(d).find(x => x.id === d + "|X|" + e.d + "|" + e.x); if (t) { tot++; if (isDone(t)) dn++; } }
+      return `<div class="card jxex ${n <= 4 ? "soon" : ""}"><div class="jxexn"><b>${n}</b><small>${n === 1 ? "day" : "days"}</small></div><div class="jxext"><b title="${esc(e.x)}">${esc(e.x)}</b><small>${nice(e.d)}</small>
+        ${tot ? `<div class="jxexp"><span><i style="width:${Math.round(dn * 100 / tot)}%"></i></span><em>Prep ${dn}/${tot} days done</em></div>` : n > span && p.type !== "flex" ? `<em class="jxexw">Prep starts ${nice(addD(e.d, -span))}</em>` : ""}</div></div>`; }).join("")}</div>`;
+  }
+
+  // ---------- day templates ----------
+  const TPL_KEYS = ["x", "t", "m", "c", "n", "pg", "note", "col", "rem", "links"];
+  function tplDialog(){
+    const p = P(), w = document.createElement("div"); w.className = "pmodal";
+    const draw = () => { const src = $("jxTplSrc") ? $("jxTplSrc").value : cur, own = p.blocks.filter(b => b.d === src && !b.rep);
+      w.innerHTML = `<div class="pmbox jxbox" role="dialog" aria-modal="true" aria-label="Day templates"><h3>Day templates</h3>
+      <p class="jxhelp">Save the blocks you added on a day, then drop the same day onto any date in one tap.</p>
+      ${p.tpl.length ? p.tpl.map(t => `<div class="jxtpl"><div><b>${esc(t.name)}</b><small>${esc(t.b.map(b => b.x).join(" · "))}</small></div><input type="date" value="${esc(cur)}" data-tpld="${esc(t.id)}"><button class="pbtn pri sm" data-tplgo="${esc(t.id)}">Add to day</button><button class="pdel" data-tplrm="${esc(t.id)}" title="Delete template">${ic("trash", 15)}</button></div>`).join("") : `<div class="pempty">No templates yet.</div>`}
+      <div class="jxf">Save a day as a template<div class="jxtplnew"><input type="date" id="jxTplSrc" value="${esc(src)}"><input id="jxTplN" maxlength="40" placeholder="Name, e.g. Lecture day"><button class="pbtn" data-tplsave ${own.length ? "" : "disabled"}>Save</button></div>
+        <span class="jxhelp">${own.length ? own.length + " block" + (own.length > 1 ? "s" : "") + " on " + nice(src) + ": " + esc(own.map(b => b.x).join(", ")) : "No blocks you added on " + nice(src) + ". Weekly repeating blocks are left out."}</span></div>
+      <div class="pmfoot jxfoot"><span class="jxsp"></span><button class="pbtn" data-jpcancel>Close</button></div></div>`;
+      $("jxTplSrc").onchange = draw; };
+    document.body.appendChild(w); draw();
+    w.addEventListener("click", ev => { const T = ev.target;
+      if (T === w || T.closest("[data-jpcancel]")) { w.remove(); return; }
+      const sv = T.closest("[data-tplsave]"); if (sv) { const src = $("jxTplSrc").value, own = p.blocks.filter(b => b.d === src && !b.rep); if (!own.length) return;
+        const name = $("jxTplN").value.trim() || nice(src);
+        p.tpl.push({id:Date.now().toString(36), name, b:own.map(b => { const o = {}; TPL_KEYS.forEach(k => { if (b[k] !== undefined) o[k] = JSON.parse(JSON.stringify(b[k])); }); return o; })});
+        A.save(); draw(); A.toast("Template saved"); return; }
+      const go = T.closest("[data-tplgo]"); if (go) { const t = p.tpl.find(x => x.id === go.dataset.tplgo), d = w.querySelector(`[data-tpld="${go.dataset.tplgo}"]`).value; if (!t || !d) return;
+        t.b.forEach((b, i) => p.blocks.push(Object.assign(JSON.parse(JSON.stringify(b)), {id:Date.now().toString(36) + i + Math.random().toString(36).slice(2, 5), d, rep:0, qs:null, vid:""})));
+        w.remove(); flush(); A.toast(t.b.length + " block" + (t.b.length > 1 ? "s" : "") + " added to " + nice(d)); return; }
+      const rm = T.closest("[data-tplrm]"); if (rm) { if (rm.dataset.armed !== "1") { rm.dataset.armed = "1"; rm.classList.add("armed"); rm.title = "Tap again to delete"; return; }
+        p.tpl = p.tpl.filter(x => x.id !== rm.dataset.tplrm); A.save(); draw(); return; }
+    });
+    w.addEventListener("keydown", ev => { if (ev.key === "Escape") w.remove(); });
+  }
+
+  // clicks for the countdown, roll-over and templates
+  document.addEventListener("click", ev => {
+    if (!A) return; const t = ev.target.closest("[data-jxroll],[data-jxrollno],[data-jxtpls],[data-jxmiss]"); if (!t) return;
+    const p = P();
+    if (t.dataset.jxroll !== undefined) { const n = doRoll(); flush(); A.toast("Moved " + n + " task" + (n > 1 ? "s" : "") + " to today"); return; }
+    if (t.dataset.jxrollno !== undefined) { p.roll = addD(today(), -1); A.save(); J.page(); return; }
+    if (t.dataset.jxtpls !== undefined) { tplDialog(); return; }
+    if (t.dataset.jxmiss) { A.openMissed(t.dataset.jxmiss); return; }
+  });
+
+  // today's new and review counts across your top-level decks
+  async function akToday(){
+    await akReady(); const names = (await akCall("deckNames")).filter(n => !n.includes("::"));
+    const st = await akCall("getDeckStats", {decks:names}); let nw = 0, rv = 0;
+    Object.values(st).forEach(x => { nw += x.new_count || 0; rv += (x.review_count || 0) + (x.learn_count || 0); });
+    return {nw, rv};
   }
 
   // ---------- AnkiConnect (Anki desktop on this computer) ----------

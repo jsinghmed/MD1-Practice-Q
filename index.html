@@ -1441,7 +1441,7 @@ button.dst:hover{background:var(--hover)}
 #hlmHint{position:fixed;left:50%;bottom:72px;transform:translateX(-50%);z-index:61;display:flex;gap:14px;align-items:center;background:#1e3a5f;color:#fff;border-radius:99px;padding:8px 18px;font-size:13px;box-shadow:0 6px 20px rgba(0,0,0,.25);white-space:nowrap}
 #hlmHint span{opacity:.85}
 </style>
-<link rel="stylesheet" href="pages.css?v=25">
+<link rel="stylesheet" href="pages.css?v=26">
 </head>
 <body>
 <div class="c100v" id="c100v" hidden role="dialog" aria-label="100 D&amp;GA Conceptions">
@@ -1539,7 +1539,7 @@ button.dst:hover{background:var(--hover)}
 <script src="followups.js?v=1"></script>
 <script src="schedule/md1-fall-2026.js?v=1"></script>
 <script src="schedule/md1-videos.js?v=2"></script>
-<script src="pages.js?v=19"></script>
+<script src="pages.js?v=20"></script>
 <script>
 (function(){
 // =====================================================================
@@ -1604,7 +1604,7 @@ const SECTIONS = [
   {course:"fbs", name:"FBS Biochemistry", all:"All FBS Biochemistry", prefix:"fb", topics:window.FBS_BC_TOPICS, qs:window.FBS_BC_QUESTIONS,
    extra:[{name:"Shetty Practice Q's (from the slides)", f:q=>q.shetty}, {name:"New NBME-style Q's", f:q=>q.src==="fbn"}]},
   {course:"fbs", name:"FBS Embryology", all:"All FBS Embryology", prefix:"fe", topics:window.FBS_EMB_TOPICS, qs:window.FBS_EMB_QUESTIONS,
-   extra:[{name:"Exam Points (red + exam questions)", f:q=>q.xp}]},
+   extra:[{name:"Exam Points (red + exam questions)", f:q=>q.xp===true}]},
   {course:"fbs", name:"Anki Deck Practice Q's", all:"All Anki Deck Q's", prefix:"fa", topics:window.FBS_ANKI_TOPICS, qs:window.FBS_ANKI_QUESTIONS},
   {course:"crs", name:"CRS Embryology", all:"All CRS Embryology", prefix:"ce", topics:window.CRS_EMB_TOPICS, hideTopics:true, qs:window.CRS_EMB_QUESTIONS,
    // Grouped by the CRS102 class schedule (Dr. Venkatesh's embryology lectures, in order)
@@ -1780,7 +1780,11 @@ if (window.JJP) JJP.bind({ get S(){ return S; }, get view(){ return view; }, esc
     if (L.course && L.course !== S.course) { if (view !== "quiz") quizCourse = S.course; S.curBy[S.course] = S.cur; S.course = L.course; }
     openChapter("rng|"+k+"|"+a+"|"+b); return true; },
   rangeIds:(k,a,b)=>{ const L = STATIC_BY_KEY[k]; return L ? L.ids.slice(Math.max(0,a-1), b).filter(id=>byId[id]) : []; },
-  answered:id=>!!byId[id] && answered(byId[id], S),
+  answered:id=>!!byId[id] && answered(byId[id], S), wrong:id=>!!byId[id] && status(byId[id], S)==="bad",
+  openMissed:k=>{ const L = STATIC_BY_KEY[k], ids = L ? L.ids.filter(id=>byId[id] && status(byId[id],S)==="bad") : [];
+    if (!ids.length) { toast("No incorrect questions left in this lecture"); return; }
+    if (L.course && L.course !== S.course) { if (view !== "quiz") quizCourse = S.course; S.curBy[S.course] = S.cur; S.course = L.course; }
+    S.snap["lrv|"+k] = ids; openChapter("lrv|"+k, 0); },
   startTest:(ids,o)=>startTest(ids.filter(id=>byId[id]),o), openTest:id=>{ const t = S.tests.find(x=>x.id===id); if (!t) return false; if (t.finished) { view = "report"; reportTest = t.id; renderAll(); } else openChapter("test:"+t.id); return true; } });
 let view = "home";          // home | quiz | builder | notes | search | report
 let quizFrom = null;        // the page you were on before opening questions, so Exit takes you back there
@@ -3209,7 +3213,7 @@ function renderStats(){
   $("stats").innerHTML = `<b>${done.length}</b> / ${qs.length} answered · <span class="g">${ok} correct</span> · <span class="r">${bad} incorrect</span> · ${pct}%${note}`;
 }
 function srcBadge(q){
-  return (q.xp?' <span class="badge xp">Exam Point</span>':"")+(q.shetty?' <span class="badge shetty">Shetty Practice Q</span>':"")+(q.sampath?' <span class="badge sampath">Sampath\'s Q\'s</span>':"")+(q.maria?' <span class="badge maria">Maria\'s Q\'s</span>':"")+(q.usmle?' <span class="badge usmle">USMLE style</span>':"")+(q.prof?' <span class="badge shetty">Professor Q</span>':"")+(q.slideq?' <span class="badge">Slide practice Q</span>':"")+(q.lq?' <span class="badge">LMS Quiz '+q.lq+'</span>':"")+(q.sdiff?' <span class="badge sd'+q.sdiff.replace(/[^A-Za-z]/g,"")+'">'+q.sdiff+'</span>':"")+(q.src==="lec" && !q.sampath && !q.maria && !q.shetty && !q.usmle?' <span class="badge">Lecture slides</span>':"")+(q.src==="guide"?' <span class="badge">Study guide</span>':"")+(q.lv?' <span class="badge lv'+q.lv[0]+'">'+q.lv+'</span>':"")+(q.src==="new"?' <span class="badge">Blueprint practice</span>':"")+(q.src==="rev"?' <span class="badge">Review slides</span>':"")+
+  return (q.xp===true?' <span class="badge xp">Exam Point</span>':"")+(q.shetty?' <span class="badge shetty">Shetty Practice Q</span>':"")+(q.sampath?' <span class="badge sampath">Sampath\'s Q\'s</span>':"")+(q.maria?' <span class="badge maria">Maria\'s Q\'s</span>':"")+(q.usmle?' <span class="badge usmle">USMLE style</span>':"")+(q.prof?' <span class="badge shetty">Professor Q</span>':"")+(q.slideq?' <span class="badge">Slide practice Q</span>':"")+(q.lq?' <span class="badge">LMS Quiz '+q.lq+'</span>':"")+(q.sdiff?' <span class="badge sd'+q.sdiff.replace(/[^A-Za-z]/g,"")+'">'+q.sdiff+'</span>':"")+(q.src==="lec" && !q.sampath && !q.maria && !q.shetty && !q.usmle?' <span class="badge">Lecture slides</span>':"")+(q.src==="guide"?' <span class="badge">Study guide</span>':"")+(q.lv?' <span class="badge lv'+q.lv[0]+'">'+q.lv+'</span>':"")+(q.src==="new"?' <span class="badge">Blueprint practice</span>':"")+(q.src==="rev"?' <span class="badge">Review slides</span>':"")+
     (q.src==="rev3"?' <span class="badge">MSK Review 3</span>':"")+(q.src==="rev4"?' <span class="badge">MSK Review 4</span>':"");
 }
 function renderCard(){
@@ -3888,7 +3892,7 @@ function explanation(q, o, s){
     h += `<div class="verdict ${m==="bad"?"r":"g"}">Answer: ${esc(q.ans)}</div>`;
   }
   // "Explain my answer": a deeper walk-through, tailored to the choice this student picked
-  if (o && q.xp && s.ans[q.id] !== undefined) h += xpBlock(q, o, s.ans[q.id]);
+  if (o && q.xp && typeof q.xp === "object" && s.ans[q.id] !== undefined) h += xpBlock(q, o, s.ans[q.id]);
   if (q.eh) h += `<h4>Explanation</h4><div class="eh">${q.eh}</div>`;
   if (q.ref) h += `<div class="srcnote">Source: ${esc(q.ref)}</div>`;
   if (q.se) h += `<h4>${q.seLabel || "Explanation from the slides"}</h4><p class="pre">${esc(q.se)}</p>`;
@@ -6617,7 +6621,7 @@ window.JJ_STATS = function(st){
 // ---- Updates: version.json says which version is live. When it's newer than this page, a card offers a refresh
 // (skips the logo intro). After a refresh to a new version, "What's new" lists every change since the last one seen.
 const JJ_VERSION = "2026-12-03a";
-const JJ_BUILD = "20261204190019";      // changes on every push, quiet ones included
+const JJ_BUILD = "20261204192755";      // changes on every push, quiet ones included
 const UPD_ICON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>';
 let updLater = "";
 async function updFetch(){ const r = await fetch("version.json?t=" + Date.now(), {cache:"no-store"}); if (!r.ok) throw new Error(r.status); return r.json(); }
