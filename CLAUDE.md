@@ -11,6 +11,11 @@ personal emails, private student information or restricted material in it.
 3. Run `python tests/check.py` before any push. Do not push if it fails.
 4. Update `tests/baseline.json` (`--accept`) only after the owner approves, and never to hide a failure.
 
+## Fixing without asking (owner approved, Dec 2026)
+- Fix straight away and push quietly: code errors, broken pages, broken links, layout faults and missing figures.
+- Always ask first: answer keys, the meaning of a question, medical content, and any deletion.
+- While working, run only the check group you need; run the full set once before pushing.
+
 ## Publishing
 - If the owner has not said, ask: "quiet update or normal update?"
 - Quiet update: push without bumping the version (no refresh card, no "What's new" entry).
@@ -60,3 +65,6 @@ personal emails, private student information or restricted material in it.
 ## When something breaks
 Fix it, then add a check to `tests/check.py` so it cannot come back. When the owner corrects a
 preference that should stick, add it here.
+
+## SAMS routine
+The scheduled Claude run that checks the site follows `tests/ROUTINE.md`.

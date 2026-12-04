@@ -10,28 +10,40 @@ a{color:#1d4ed8}
 :focus-visible{outline:2px solid #2563eb;outline-offset:2px}
 #gate{display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;min-height:100vh;text-align:center;padding:24px}
 #gate button{font-weight:600;font-size:15px;padding:12px 20px;border-radius:10px;border:1px solid #94a3b8;background:#fff}
-#app{display:grid;height:100vh;min-height:620px;grid-template-columns:72px 236px minmax(0,1fr);grid-template-rows:minmax(0,1fr) 244px 30px}
+#app{display:grid;height:100vh;min-height:640px;grid-template-columns:72px 250px minmax(0,1fr);grid-template-rows:62px minmax(0,1fr) 244px 30px}
 #app.nofiles{grid-template-columns:72px 0 minmax(0,1fr)}
+#brand{grid-column:1/3;grid-row:1;display:flex;align-items:center;gap:14px;padding:6px 14px 0;overflow:hidden;white-space:nowrap}
+#brand svg{width:46px;height:30px;flex:none}#brand b{display:block;font-size:21px;letter-spacing:.32em;line-height:1.15}#brand span{font-size:11px;color:#374151}
+#app.nofiles #brand div{display:none}#app.nofiles #brand{grid-column:1;padding-left:20px}
 #app.nofiles #files{display:none}
 .card{background:#fff;border:1px solid #e8eaf0;border-radius:12px}
-#rail{grid-column:1;grid-row:1/3;display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 0;margin:8px 0 8px 8px;background:#fff;border-radius:12px}
+#rail{grid-column:1;grid-row:2/4;display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 0;margin:8px 0 8px 8px;background:#fff;border-radius:12px}
 #rail button{width:56px;border:0;background:none;border-radius:10px;padding:9px 0 6px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;color:#374151}
 #rail button:hover,#rail button.on{background:#e8effd;color:#1d4ed8}
 #rail svg,.ic svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-#rail .me{margin-top:auto;font-weight:700;font-size:11px;text-align:center;color:#111827}
-#files{grid-column:2;grid-row:1/3;margin:8px;overflow:auto;padding:12px 8px}
-#files h1{font-size:11px;margin:0 6px 2px;letter-spacing:.04em}
-#files .brand{margin:0 6px 12px;color:#4b5563;font-size:11px}
-.node{display:flex;align-items:center;gap:6px;width:100%;border:0;background:none;text-align:left;border-radius:6px;padding:3px 6px;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#rail .me{margin-top:auto;font-weight:700;font-size:11px;text-align:center;color:#111827;display:flex;flex-direction:column;align-items:center;gap:4px}
+#rail .me svg{width:40px;height:40px;stroke:none}
+#online{display:flex;align-items:center;gap:5px;font-weight:600;font-size:10px;border:1px solid #eef0f4;border-radius:8px;padding:3px 6px;margin-top:4px}#online .dot{width:7px;height:7px}
+#files{grid-column:2;grid-row:2/4;margin:8px;overflow:auto;padding:12px 8px}
+#files header{display:flex;justify-content:space-between;align-items:center;margin:0 6px 12px}
+#files h1{font-size:11.5px;margin:0;letter-spacing:.05em}
+#more{border:0;background:none;font-weight:800;letter-spacing:.1em;padding:0 4px}
+.node{display:flex;align-items:center;gap:7px;width:100%;border:0;background:none;text-align:left;border-radius:6px;padding:4px 6px;font-size:12.5px;white-space:nowrap;overflow:hidden}
 .node:hover{background:#eef2ff}
-.node .tw{width:10px;flex:none;color:#6b7280}
-#center{grid-column:3;grid-row:1;position:relative;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 292px;gap:8px;padding:8px 8px 0 0}
+.node .tw{width:9px;flex:none;color:#374151;font-size:11px;text-align:center}
+.node .nm{overflow:hidden;text-overflow:ellipsis}
+.node svg{width:15px;height:15px;flex:none;fill:none;stroke:#374151;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.node .line{width:14px;height:2px;background:#d1d5db;flex:none}
+.node .dot{width:11px;height:11px}
+.node .bd{margin-left:auto;font-weight:700;font-size:11px;padding-left:6px}
+.node.head{font-weight:700;font-size:11px;letter-spacing:.04em;margin-top:4px}
+#center{grid-column:3;grid-row:1/3;position:relative;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 292px;gap:8px;padding:8px 8px 0 0}
 #stagebox{position:relative;min-height:0;min-width:0;display:flex;flex-direction:column}
 #searchbtn{align-self:center;width:min(380px,92%);display:flex;align-items:center;gap:10px;background:#fff;border:0;border-radius:10px;padding:9px 12px;box-shadow:0 3px 14px rgba(15,23,42,.09);color:#6b7280;z-index:2}
 #searchbtn kbd{margin-left:auto;background:#f1f2f5;border-radius:5px;padding:1px 7px;font:11px inherit}
 #roombox{flex:1;min-height:0}
 #room{width:100%;height:100%;display:block}
-#motion{position:absolute;left:8px;bottom:8px;background:#fff;border:1px solid #e5e7eb;border-radius:9px;padding:6px 11px;font-size:12px;font-weight:600}
+#motion{position:absolute;right:8px;bottom:8px;background:#fff;border:1px solid #e5e7eb;border-radius:9px;padding:6px 11px;font-size:12px;font-weight:600}
 #side{display:flex;flex-direction:column;gap:8px;min-height:0;overflow:auto}
 .tools{display:flex;justify-content:flex-end;gap:4px}
 .tools a,.tools button{width:34px;height:30px;display:grid;place-items:center;border:0;background:#fff;border-radius:8px;color:#374151}
@@ -44,7 +56,7 @@ a{color:#1d4ed8}
 .btn{display:inline-block;border:1px solid #d1d5db;background:#fff;border-radius:8px;padding:6px 11px;font-size:12px;font-weight:600;text-decoration:none;color:#111827}
 .btn.primary{background:#1d4ed8;border-color:#1d4ed8;color:#fff}
 .btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-#bottom{grid-column:3;grid-row:2;margin:8px 8px 8px 0;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1.1fr) 230px;min-height:0;overflow:hidden}
+#bottom{grid-column:3;grid-row:3;margin:8px 8px 8px 0;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1.1fr) 230px;min-height:0;overflow:hidden}
 .col{min-height:0;display:flex;flex-direction:column;border-left:1px solid #eef0f4;padding:10px 14px;overflow:auto}
 .col.first{border-left:0;padding:0;overflow:hidden}
 #tabs{display:flex;gap:4px;padding:6px 10px 0;border-bottom:1px solid #eef0f4;overflow-x:auto}
@@ -61,7 +73,7 @@ a{color:#1d4ed8}
 #arep p{margin:0 0 6px}
 dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:5px 10px;font-size:12px}
 dt{color:#4b5563}dd{margin:0;text-align:right;font-weight:600}
-#status{grid-column:1/4;grid-row:3;display:flex;gap:18px;align-items:center;padding:0 16px;background:#fff;border-top:1px solid #e8eaf0;font-size:11.5px;color:#374151;white-space:nowrap;overflow:hidden}
+#status{grid-column:1/4;grid-row:4;display:flex;gap:18px;align-items:center;padding:0 16px;background:#fff;border-top:1px solid #e8eaf0;font-size:11.5px;color:#374151;white-space:nowrap;overflow:hidden}
 #status button{border:0;background:none;padding:0}
 #status .right{margin-left:auto;display:flex;gap:7px;align-items:center}
 dialog{border:0;border-radius:14px;padding:0;width:min(640px,94vw);max-height:80vh;box-shadow:0 24px 70px rgba(15,23,42,.3)}
@@ -73,52 +85,46 @@ dialog::backdrop{background:rgba(15,23,42,.35)}
 #toast{position:fixed;left:50%;bottom:44px;transform:translateX(-50%);background:#111827;color:#fff;border-radius:9px;padding:8px 14px;z-index:9}
 /* motion */
 .bot,.label,.hot{cursor:pointer}
-.label:hover rect,.label:focus-visible rect{stroke:#2563eb;stroke-width:2}
-.hot:hover{filter:brightness(1.07)}
-.bot:focus{outline:none}
+.hot{fill:transparent;stroke:transparent;stroke-width:5;stroke-linejoin:round}
+.hot:hover{fill:rgba(37,99,235,.07);stroke:#60a5fa}
+.label:hover rect,.label:focus-visible rect{stroke:#2563eb;stroke-width:4}
+.label:focus,.bot:focus{outline:none}
 .nametag{opacity:0;pointer-events:none;transition:opacity .15s}
 .bot:hover .nametag,.bot:focus-visible .nametag,.bot.sel .nametag{opacity:1}
-.bot.sel .body{filter:drop-shadow(0 0 5px #2563eb)}
-@keyframes stroll{0%,100%{transform:translate(0,0)}25%{transform:translate(-42px,18px)}50%{transform:translate(-8px,34px)}75%{transform:translate(30px,12px)}}
-@keyframes patrol{0%,100%{transform:translate(0,0)}35%{transform:translate(-18px,-4px)}70%{transform:translate(14px,8px)}}
-@keyframes guard{0%,100%{transform:translate(0,0)}50%{transform:translate(-52px,24px)}}
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.5px)}}
-@keyframes wave{0%,100%{transform:rotate(0)}50%{transform:rotate(-16deg)}}
-@keyframes tap{0%,100%{transform:rotate(0)}50%{transform:rotate(9deg)}}
-@keyframes step{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
-@keyframes swing{0%,100%{transform:rotate(13deg)}50%{transform:rotate(-13deg)}}
-@keyframes blink{0%,94%,100%{opacity:1}97%{opacity:.1}}
-@keyframes flick{0%,100%{opacity:1}50%{opacity:.35}}
-@keyframes spin{0%,70%{transform:rotate(0)}85%,100%{transform:rotate(60deg)}}
-.stroll{animation:stroll 14s ease-in-out infinite}.patrol{animation:patrol 9s ease-in-out infinite}.d1{animation-delay:-3s}
-.guard{animation:guard 11s ease-in-out infinite}.draw{animation:patrol 6s ease-in-out infinite}
-.bot .head{animation:bob 2.2s ease-in-out infinite}
-.wave{animation:wave 1.2s ease-in-out infinite}.tapL{animation:tap .45s ease-in-out infinite}.tapR{animation:tap .45s ease-in-out -.22s infinite}
-.stroll .leg1,.guard .leg1{animation:step .55s ease-in-out infinite}.stroll .leg2,.guard .leg2{animation:step .55s ease-in-out -.27s infinite}
-.swingL{animation:swing 1.1s ease-in-out infinite}.swingR{animation:swing 1.1s ease-in-out -.55s infinite}
-.eye{animation:blink 4s infinite}.code{animation:flick 2.4s ease-in-out infinite}.wheel{animation:spin 8s ease-in-out infinite}.arrow{animation:flick 1.5s infinite}
+.bot.sel .body,.bot:focus-visible .body{filter:drop-shadow(0 0 12px #3b82f6)}
+@keyframes stroll{0%,100%{transform:translate(0,0)}25%{transform:translate(-90px,34px)}50%{transform:translate(-30px,74px)}75%{transform:translate(48px,30px)}}
+@keyframes patrol{0%,100%{transform:translate(0,0)}35%{transform:translate(-78px,-6px)}70%{transform:translate(-20px,30px)}}
+@keyframes guard{0%,100%{transform:translate(0,0)}50%{transform:translate(-130px,22px)}}
+@keyframes idle{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes sit{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@keyframes hop{0%,100%{translate:0 0}50%{translate:0 -5px}}
+.stroll{animation:stroll 15s ease-in-out infinite}.patrol{animation:patrol 11s ease-in-out infinite}.guard{animation:guard 12s ease-in-out infinite}
+.idle{animation:idle 2.6s ease-in-out infinite}.sit{animation:sit .9s ease-in-out infinite}
+.stroll .body,.patrol .body,.guard .body{animation:hop .6s ease-in-out infinite}
 .paused *{animation-play-state:paused !important}
 @media (prefers-reduced-motion: reduce){#room *{animation:none !important}}
 @media (max-width:980px){
   #app{display:flex;flex-direction:column;height:auto;min-height:100vh}
+  #brand{order:-1;padding:10px 14px 0}#app.nofiles #brand div{display:block}
   #rail{order:0;flex-direction:row;justify-content:space-around;margin:8px;padding:4px}#rail .me{display:none}
-  #center{order:1;display:flex;flex-direction:column;padding:0 8px}#roombox{aspect-ratio:73/56;flex:none}
-  #side{overflow:visible}#motion{position:static;align-self:flex-start;margin:4px 0 8px}#bottom{order:2;display:flex;flex-direction:column;margin:8px}.col{border-left:0;border-top:1px solid #eef0f4}.col.first{height:260px}
+  #center{order:1;display:flex;flex-direction:column;padding:0 8px}#roombox{aspect-ratio:4/3;flex:none}
+  #side{overflow:visible}#motion{position:static;align-self:flex-end;margin:4px 0 8px}#bottom{order:2;display:flex;flex-direction:column;margin:8px}.col{border-left:0;border-top:1px solid #eef0f4}.col.first{height:260px}
   #files{order:3;margin:0 8px 8px;max-height:320px}#app.nofiles #files{display:none}
   #status{order:4;padding:8px 12px;gap:12px;overflow-x:auto}
 }
 </style></head><body>
 <div id="gate"><h2 style="margin:0">SAMS · JJ QBank</h2><div id="gmsg">Checking sign-in…</div><button id="si" hidden>Sign in with Google</button><a href="index.html">Back to JJ QBank</a></div>
 <div id="app" hidden>
+  <div id="brand"><svg viewBox="0 0 46 30" aria-hidden="true"><rect x="2.5" y="2.5" width="41" height="25" rx="12.5" fill="none" stroke="#1d4ed8" stroke-width="5"/><circle cx="16" cy="15" r="4.2" fill="#1d4ed8"/><circle cx="30" cy="15" r="4.2" fill="#1d4ed8"/></svg><div><b>SAMS</b><span>Spatial Agentic Management System</span></div></div>
   <nav id="rail" aria-label="Sections">
     <button data-nav="files" class="on"><svg viewBox="0 0 24 24"><path d="M3 6h6l2 2h10v11H3z"/></svg>Explorer</button>
     <button data-nav="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="M15 15l5 5"/></svg>Search</button>
     <button data-nav="history"><svg viewBox="0 0 24 24"><path d="M12 7v5l3 2M4 12a8 8 0 1 0 2.5-5.8M4 4v4h4"/></svg>History</button>
     <button data-nav="report"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM9 12h7M9 16h7"/></svg>Report</button>
     <button data-nav="rules"><svg viewBox="0 0 24 24"><path d="M5 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H5zM19 4h-4a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h4z"/></svg>Rulebook</button>
-    <div class="me">SAMS</div>
+    <div class="me"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="7" width="34" height="28" rx="13" fill="#1f2937"/><rect x="8" y="13" width="24" height="15" rx="7.5" fill="#05070a"/><circle cx="15" cy="20.5" r="3" fill="#7dd3fc"/><circle cx="25" cy="20.5" r="3" fill="#7dd3fc"/><rect x="18" y="2" width="4" height="6" rx="2" fill="#1f2937"/></svg>SAMS<div id="online"><span class="dot"></span><span id="onl">Loading</span></div></div>
   </nav>
-  <aside id="files" class="card"><h1>S A M S</h1><div class="brand">Spatial Agentic Management System</div><div id="tree">Loading files…</div></aside>
+  <aside id="files" class="card"><header><h1>EXPLORER</h1><button id="more" title="Collapse all" aria-label="Collapse all folders">•••</button></header><div id="tree">Loading files…</div></aside>
   <main id="center">
     <div id="stagebox"><button id="searchbtn">⌕ <span>Type a command or search…</span><kbd>⌘ K</kbd></button><div id="roombox"></div><button id="motion">❚❚ Pause motion</button></div>
     <div id="side">
@@ -134,13 +140,13 @@ dialog::backdrop{background:rgba(15,23,42,.35)}
   <section id="bottom" class="card">
     <div class="col first"><div id="tabs" role="tablist"><button data-tab="terminal" class="on">TERMINAL</button><button data-tab="report">DAILY REPORT</button><button data-tab="runs">EVENT LOG</button><button data-tab="problems">PROBLEMS<span class="count" id="pcount">0</span></button><button data-tab="history">UPDATES</button></div><div id="panel"></div></div>
     <div class="col"><strong id="aname"></strong><div id="ajob"></div><div id="arep"></div></div>
-    <div class="col"><h2>Site Facts</h2><dl><dt>Site version</dt><dd id="ver">…</dd><dt>index.html size</dt><dd id="sz">…</dd><dt>Rulebook</dt><dd id="rb">…</dd><dt>Updates today</dt><dd id="today">…</dd><dt>Gemini review</dt><dd>Not set up</dd><dt>Dr. Sage</dt><dd>Not on duty</dd></dl></div>
+    <div class="col"><h2>Site Facts</h2><dl><dt>Site version</dt><dd id="ver">…</dd><dt>index.html size</dt><dd id="sz">…</dd><dt>Rulebook</dt><dd id="rb">…</dd><dt>Updates today</dt><dd id="today">…</dd><dt>Second Opinion</dt><dd id="so">…</dd><dt>Dr. Sage</dt><dd id="sg">…</dd></dl></div>
   </section>
   <footer id="status"><span>⑂ main</span><button id="sprob">No results yet</button><span id="sync">Not loaded</span><span class="right"><span class="dot" style="background:#16a34a"></span>SAMS: Private</span></footer>
 </div>
 <dialog id="dlg"><div id="dhead"><strong id="dtitle"></strong><button class="btn" id="dclose">Close</button></div><div id="dbody"></div></dialog>
 <div id="toast" role="status" hidden></div>
 <script>document.write('<script src="firebase-config.js?t=' + Date.now() + '"><\/script>');</script>
-<script src="sams/room.js?v=3"></script>
-<script src="sams/sams.js?v=4"></script>
+<script src="sams/room.js?v=4"></script>
+<script src="sams/sams.js?v=5"></script>
 </body></html>

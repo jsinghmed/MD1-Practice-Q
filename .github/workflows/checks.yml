@@ -8,7 +8,7 @@ permissions: {contents: read}
 jobs:
   checks:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -21,3 +21,4 @@ jobs:
       - {name: Saved progress, run: python tests/check.py progress, if: "!cancelled()"}
       - {name: Figures, run: python tests/check.py figures, if: "!cancelled()"}
       - {name: Pages load, run: python tests/check.py pages, if: "!cancelled()"}
+      - {name: Student walkthrough, run: python tests/check.py student, if: "!cancelled()"}

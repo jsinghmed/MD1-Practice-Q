@@ -897,7 +897,7 @@ html.jjlock .cpick{visibility:hidden}
 :root[data-theme="light"] .app.usmle .tile.cur::before{color:#fff}
 :root[data-theme="light"] .app.usmle .main{background:linear-gradient(#f7f8fb,#e3e5f2);background-attachment:fixed}
 :root[data-theme="light"] .app.usmle .stem{color:#1c2733;line-height:1.75}
-:root[data-theme="light"] .app.usmle .choices{display:inline-flex;min-width:380px;background:#f1f2f9;border:1px solid #1f4e79;border-bottom-width:5px;border-radius:0;padding:8px 10px}
+:root[data-theme="light"] .app.usmle .choices{display:inline-flex;min-width:min(380px,100%);background:#f1f2f9;border:1px solid #1f4e79;border-bottom-width:5px;border-radius:0;padding:8px 10px}
 :root[data-theme="light"] .app.usmle .ch .x{opacity:1;font-size:0;padding:2px 8px}
 :root[data-theme="light"] .app.usmle .ch .x::after{content:"ab";font-size:14px;text-decoration:line-through;color:#333}
 :root[data-theme="light"] .app.usmle .ustrip{background:#e8e9f4;border:none;border-left:6px solid #5cb85c;border-radius:0;box-shadow:0 1px 3px rgba(0,0,0,.13);max-width:900px;margin:22px 0 26px}
@@ -1139,6 +1139,7 @@ html.jjlock .cpick{visibility:hidden}
 .uchx{margin:16px 0 4px}
 .uchx p{margin:0 0 12px;line-height:1.6}
 .uchoices .ch{position:relative}
+@media (max-width:600px){.app.usmle .choices.uchoices{max-width:100%;box-sizing:border-box}.uchoices .ch{min-width:0}.uchoices .ch .tx{min-width:0;overflow-wrap:anywhere}}
 .app.usmle .uchoices .ch::before{content:none}
 .uchoices .umk{flex:none;width:18px;text-align:center;font-weight:800;font-size:18px;line-height:1}
 .uchoices .umk.ok{color:var(--green)} .uchoices .umk.no{color:var(--red)}
@@ -1980,7 +1981,10 @@ function openChapter(key, at){
 }
 function openInSection(id){
   const q = byId[id]; if (!q) return;
-  const key = q.pfx+":all"; openChapter(key, STATIC_BY_KEY[key].ids.indexOf(id));
+  const key = q.pfx+":all", c = STATIC_BY_KEY[key];
+  // a question from another course (library and search links) has to switch course, or a different question shows
+  if (c.course && c.course !== S.course) { if (view !== "quiz") quizCourse = S.course; S.curBy[S.course] = S.cur; S.course = c.course; }
+  openChapter(key, c.ids.indexOf(id));
 }
 
 // =====================================================================

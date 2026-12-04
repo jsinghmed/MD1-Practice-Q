@@ -12,7 +12,7 @@ import sys, os, re, json, glob, html, hashlib, threading, functools, subprocess,
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = os.path.join(ROOT, "tests", "baseline.json")
-GROUPS = ["syntax", "questions", "progress", "figures", "pages"]
+GROUPS = ["syntax", "questions", "progress", "figures", "pages", "student"]
 HOOK = "const byId = Object.fromEntries(Q.map(q=>[q.id,q]));"
 CDNS = ("cdnjs.cloudflare.com", "cdn.jsdelivr.net", "unpkg.com")
 PAGES_SKIP = {"index (1).html", "index (2).html", "auth-test.html"}
@@ -25,7 +25,9 @@ def h(*parts): return hashlib.sha1("\x1f".join(parts).encode()).hexdigest()[:12]
 def serve():
     class H(http.server.SimpleHTTPRequestHandler):
         def log_message(self, *a): pass
-    s = socketserver.ThreadingTCPServer(("127.0.0.1", 0), functools.partial(H, directory=ROOT))
+    class Quiet(socketserver.ThreadingTCPServer):
+        def handle_error(self, *a): pass        # a closed tab mid-download is not a problem
+    s = Quiet(("127.0.0.1", 0), functools.partial(H, directory=ROOT))
     s.daemon_threads = True
     threading.Thread(target=s.serve_forever, daemon=True).start()
     return "http://127.0.0.1:%d/" % s.server_address[1]
@@ -142,7 +144,8 @@ def sams_problems(browser, base):
                 if pg.is_visible("#app") or pg.locator("#room").count(): out.append("opens for an account that is not the owner")
             else:
                 state = "()=>document.getElementById('app').innerHTML.replace(/<svg[\\s\\S]*?<\\/svg>/g,'')+document.getElementById('dlg').open+document.getElementById('app').className+location.pathname"
-                targets = ['#room .bot[data-a="%d"]' % i for i in (1, 0, 2, 3, 4, 5)] + ['#room .label[data-l="%s"]' % k for k in ("ideas", "vault", "library", "kanban", "desk", "gate")]
+                targets = ['#room .bot[data-a="%d"]' % i for i in (1, 0, 2, 3, 4, 5)] + ['#room .label[data-l="%s"]' % k for k in ("ideas", "vault", "library", "kanban", "desk", "gate", "sage")]
+                targets += ["#room [data-h=vault]", "#more", '#tree [data-id="TIMELINE"]', '#tree [data-id="OUTLINE"]']
                 targets += ['#tabs [data-tab="%s"]' % k for k in ("terminal", "report", "runs", "problems", "history")]
                 targets += ['#rail [data-nav="%s"]' % k for k in ("files", "search", "history", "report", "rules")] + ["#motion", "#searchbtn", "#sprob", ".chk"]
                 for t in targets:
@@ -156,6 +159,8 @@ def sams_problems(browser, base):
                 stale = [t for l in json.load(open(BASE)).get("known", {}).values() for t in l]
                 if any(t in pg.inner_text("#panel") for t in stale): out.append("lists old baseline problems that the latest run no longer reports")
                 if pg.evaluate("!!window.PWNED"): out.append("text from GitHub is run as code")
+                gone = pg.evaluate("async()=>{const u=[...document.querySelectorAll('#room image')].map(i=>i.getAttribute('href'));const r=await Promise.all(u.map(x=>fetch(x)));return u.filter((x,i)=>!r[i].ok)}")
+                out += ["office picture is missing: " + g for g in gone]
                 pg.locator('#room .label[data-l="board"]').dispatch_event("click"); pg.wait_for_timeout(800)
                 if not pg.url.endswith("index.html"): out.append("Design Board does not open JJ QBank")
         except Exception as e: out.append("could not be tested: %s" % str(e).split("\n")[0][:120])
@@ -182,7 +187,7 @@ def main():
         try: json.load(open(os.path.join(ROOT, "version.json"), encoding="utf-8"))["v"]
         except Exception: issue("syntax", "version.json is not valid")
 
-    if set(groups) & {"questions", "progress", "figures", "pages"} or accept:
+    if set(groups) & {"questions", "progress", "figures", "pages", "student"} or accept:
         from playwright.sync_api import sync_playwright
         base = serve()
         with sync_playwright() as p:
@@ -232,6 +237,9 @@ def main():
                             if m != "favicon.ico": issue("pages", "%s missing file: %s" % (name, m))
                     except Exception as e: issue("pages", "%s did not load: %s" % (name, type(e).__name__))
                 for m in sams_problems(browser, base): issue("pages", "sams.html " + m)
+            if "student" in groups:
+                import student
+                student.run(browser, base, ROOT, issue)
             browser.close()
 
     if accept:

@@ -4,17 +4,17 @@
 const $ = id => document.getElementById(id);
 const REPO = "https://api.github.com/repos/jsinghmed/MD1-Practice-Q";
 const WEB = "https://github.com/jsinghmed/MD1-Practice-Q";
-const STEPS = ["Code syntax","Question quality","Saved progress","Figures","Pages load"];
-const GROUP = ["syntax","questions","progress","figures","pages"];
+const STEPS = ["Code syntax","Question quality","Saved progress","Figures","Pages load","Student walkthrough"];
+const GROUP = ["syntax","questions","progress","figures","pages","student"];
 const COLOR = {ok:"#16a34a", bad:"#dc2626", warn:"#d97706", off:"#9ca3af"};
 const A = [
- {n:"Builder", j:"Watches updates", c:"#2563eb"},
- {n:"Bug Catcher", j:"Checks that every page loads", c:"#16a34a", s:[4]},
- {n:"Mechanic", j:"Watches code and page size", c:"#ea8a1a", s:[0]},
- {n:"Second Opinion", j:"Gemini reviewer", c:"#7c3aed", off:true},
- {n:"Guard", j:"Protects saved progress", c:"#dc2626", s:[2]},
- {n:"Librarian", j:"Question quality and figures", c:"#d49b00", s:[1,3]},
- {n:"Dr. Sage", j:"AI study advisor (fictional; no USMLE or NBME affiliation)", c:"#0f766e", off:true}
+ {n:"Builder", f:"blue-agent", j:"Watches updates", c:"#2563eb"},
+ {n:"Bug Catcher", f:"green-agent", j:"Uses the site like a student", c:"#16a34a", s:[4,5]},
+ {n:"Mechanic", f:"orange-agent", j:"Watches code and page size", c:"#ea8a1a", s:[0]},
+ {n:"Second Opinion", f:"purple-agent", j:"Claude medical reviewer", c:"#7c3aed", review:true},
+ {n:"Guard", f:"red-agent", j:"Protects saved progress", c:"#dc2626", s:[2]},
+ {n:"Librarian", f:"yellow-agent", j:"Question quality and figures", c:"#d49b00", s:[1,3]},
+ {n:"Dr. Sage", j:"AI study advisor (fictional; no USMLE or NBME affiliation)", c:"#0f766e", sage:true}
 ];
 const D = {steps:STEPS.map(()=>null), problems:[], commits:null, runs:null, tree:null, run:null, running:false, errors:[]};
 const LOG = [];
@@ -70,9 +70,11 @@ async function load(fresh){
     D.steps = STEPS.map(n=>{ const s = job.steps.find(x=>x.name===n); return s ? s.conclusion : null; });
     D.notes = await get(job.check_run_url+"/annotations?per_page=100", fresh).catch(()=>null);
   })().catch(e=>fail("Check results", e));
-  await Promise.all([...local, commits, tree, runs]);
+  const review = fetch("tests/review.json", {cache:"no-store"}).then(r=>r.ok ? r.json() : null).then(v=>{ D.review = v; }).catch(()=>{ D.review = null; });
+  await Promise.all([...local, review, commits, tree, runs]);
   collect(); paint();
   $("sync").textContent = D.errors.length ? "Some data couldn't be read" : "Updated " + new Date().toLocaleTimeString();
+  $("onl").textContent = D.errors.length ? "Partly read" : "Online"; document.querySelector("#online .dot").style.background = D.errors.length ? COLOR.warn : COLOR.ok;
   STEPS.forEach((n,k)=>log(n + ": " + stepText(k)));
 }
 // problems = new failures reported by the last run, plus known ones listed in the baseline
@@ -87,8 +89,11 @@ function collect(){
 const stepText = k => D.steps[k]==="success" ? "Passed" : D.steps[k]==="failure" ? "Failed" : D.steps[k] ? "Did not run" : "No result yet";
 const stepColor = k => D.steps[k]==="success" ? COLOR.ok : D.steps[k]==="failure" ? COLOR.bad : COLOR.off;
 const since = h => (D.commits||[]).filter(c=>Date.now()-new Date(c.t) < h*36e5);
+const reviewed = () => D.review && D.review.last ? D.review : null;
+const waiting = () => ((reviewed()||{}).findings||[]).filter(f=>!f.fixed);
 function agentColor(a){
-  if (a.off) return COLOR.off;
+  if (a.review) return !reviewed() ? COLOR.off : waiting().length ? COLOR.warn : COLOR.ok;
+  if (a.sage) return reviewed() && D.review.suggestion ? COLOR.ok : COLOR.off;
   if (!a.s) return D.commits ? COLOR.ok : COLOR.off;
   if (a.s.some(k=>D.steps[k]==="failure")) return COLOR.bad;
   if (a.s.some(k=>D.steps[k]!=="success")) return COLOR.off;
@@ -105,6 +110,8 @@ function paint(){
   $("sprob").textContent = D.run ? `⊘ ${nn} new  △ ${D.problems.length-nn} known` : "No results yet";
   $("today").textContent = D.commits ? since(24).length + (since(24).length===30 ? "+" : "") : "Unavailable";
   document.querySelectorAll(".bot").forEach(b=>b.querySelector(".state").setAttribute("fill", agentColor(A[+b.dataset.a])));
+  $("so").textContent = reviewed() ? `${(D.review.reviewed||0).toLocaleString()} questions reviewed` : "No review yet";
+  $("sg").textContent = reviewed() && D.review.suggestion ? "Suggestion waiting" : "No suggestion yet";
   drawTree(); draw(); show(cur);
 }
 let only = null;
@@ -155,42 +162,84 @@ function show(i){
     if (i===4) line(D.total ? D.total.toLocaleString() + " questions are tracked, so a moved or deleted one gets caught." : "");
     btns.push(button("Show problems", ()=>openProblems(a.s.length===1 ? GROUP[a.s[0]] : null)));
     if (mine.length) btns.push(button("Copy fix request", ()=>copy(mine.map(fixText).join("\n"))));
-  } else if (i===3) {
-    line("Not on duty yet. The Gemini review needs a Gemini API key saved as an encrypted GitHub secret.");
-    btns.push(button("How to set it up", geminiHelp));
+  } else if (a.review) {
+    const r = reviewed(), w = waiting();
+    if (!r) line("No medical review has been recorded yet.");
+    else {
+      line(`${(r.reviewed||0).toLocaleString()} questions reviewed. Last review: ${r.last}.`);
+      line(w.length ? `${w.length} waiting for your approval. First: ${w[0].id} ${w[0].text}` : "Nothing is waiting for your approval.");
+      if (w.length) btns.push(button("Show all", ()=>modal("Waiting for your approval", w.map(f=>row(COLOR.warn, f.id+" "+f.text, "Medical review")))), button("Copy approval request", ()=>copy("Second Opinion findings I want to go through, one at a time, before anything changes:\n"+w.map(f=>f.id+": "+f.text).join("\n"))));
+    }
+    btns.push(button("Ask Claude to review now", ()=>copy("Run the SAMS routine now: read tests/ROUTINE.md in JJ QBank and follow it.")));
   } else {
-    line("Not on duty yet. Daily suggestions arrive once the nightly review is set up.");
-    btns.push(button("How to set it up", geminiHelp), button("Ask Claude for a suggestion", ()=>copy("Act as Dr. Sage from my JJ QBank rulebook. Read CLAUDE.md, look at the site, and give me one small, specific, measurable improvement. Don't change anything until I approve.")));
+    const tip = reviewed() && D.review.suggestion;
+    line(tip ? tip : "No suggestion yet.");
+    if (tip) btns.push(button("Copy approval", ()=>copy("I approve this Dr. Sage suggestion for JJ QBank. Read CLAUDE.md first: " + tip)));
+    btns.push(button("Ask Claude for a suggestion", ()=>copy("Act as Dr. Sage from my JJ QBank rulebook. Read CLAUDE.md, look at the site, and give me one small, specific, measurable improvement. Don't change anything until I approve.")));
   }
   $("arep").replaceChildren(...out.filter(p=>p.textContent), el("div",{className:"btns"},btns));
   document.querySelectorAll(".bot").forEach(b=>b.classList.toggle("sel", +b.dataset.a===i));
 }
-function geminiHelp(){
-  modal("Setting up the Gemini review",
-    el("p",{},"This step isn't built yet. When you're ready:"),
-    el("ol",{}, el("li",{},"Create an API key in Google AI Studio."), el("li",{},"On GitHub, add it as a repository secret named GEMINI_API_KEY."), el("li",{},"Tell Claude it's saved, and the review gets built.")),
-    el("p",{},"Never paste the key into a chat or a site file."),
-    el("div",{className:"btns"}, link("Open GitHub secrets ↗", WEB+"/settings/secrets/actions"), link("Open Google AI Studio ↗", "https://aistudio.google.com/apikey")));
+// ---------- explorer ----------
+const OPEN = new Set(["ws","ws/agents","ws/databases","ws/vault","ws/vault/raw","ws/vault/vaults","ws/vault/JJQBANK","ws/checks","ws/docs"]);
+const ICON = {folder:"M3 6h6l2 2h10v11H3z", file:"M6 3h8l4 4v14H6zM9 11h6M9 15h6"};
+function icon(k){ const n = "http://www.w3.org/2000/svg", v = document.createElementNS(n,"svg"), p = document.createElementNS(n,"path"); v.setAttribute("viewBox","0 0 24 24"); p.setAttribute("d", ICON[k]); v.append(p); return v; }
+const fileURL = p => WEB + "/blob/main/" + p.split("/").map(encodeURIComponent).join("/");
+function agentBadge(a){
+  const c = agentColor(a);
+  if (c===COLOR.off) return ["–", c, "No result yet"];
+  if (a.s) { const n = D.problems.filter(p=>a.s.some(k=>GROUP[k]===p.group)).length; if (n) return [String(n), c, n+" listed"]; }
+  if (a.review && waiting().length) return [String(waiting().length), c, "waiting for approval"];
+  return c===COLOR.bad ? ["!", c, "Failing"] : ["✓", c, "All clear"];
 }
-
-// ---------- files ----------
-const OPEN = new Set();
+function model(){
+  const files = D.tree || [], byPath = Object.fromEntries(files.map(f=>[f.path,f]));
+  const leaf = (path, name, badge) => byPath[path] && {name:name||path.split("/").pop(), icon:"file", title:path, badge, run:()=>openFile(byPath[path])};
+  const folder = (name, kids, extra) => Object.assign({name, icon:"folder", kids:kids.filter(Boolean)}, extra);
+  const matching = re => files.filter(f=>f.type==="blob" && re.test(f.path)).map(f=>leaf(f.path, f.path));
+  const dir = p => folder(p, matching(new RegExp("^"+p+"/")));
+  const real = (function build(prefix){ return files.filter(f=>f.path.startsWith(prefix) && !f.path.slice(prefix.length).includes("/")).sort((a,b)=>(a.type!=="tree")-(b.type!=="tree") || a.path.localeCompare(b.path))
+    .map(f=>f.type==="tree" ? folder(f.path.slice(prefix.length), [], {lazy:()=>build(f.path+"/")}) : leaf(f.path)); });
+  const ok = x => x ? ["✓", COLOR.ok, "Read"] : ["–", COLOR.off, "Not read"];
+  const checkRows = STEPS.map((n,k)=>({name:n, icon:"file", badge:[D.steps[k]==="success"?"✓":D.steps[k]==="failure"?"!":"–", stepColor(k), stepText(k)], run:()=>openProblems(GROUP[k])}));
+  return [
+    folder("SAMS-WORKSPACE", [
+      folder("agents", A.slice(0,6).map((a,i)=>({name:a.f, dot:a.c, title:a.n+": "+a.j, badge:agentBadge(a), run:()=>show(i)}))),
+      folder("workflows", [{name:"Run checks ↗", icon:"file", run:()=>window.open(WEB+"/actions/workflows/checks.yml","_blank","noopener")}, ...checkRows]),
+      folder("databases", [leaf("tests/baseline.json", "baseline.json", ok(D.total)), leaf("version.json", "version.json", ok(D.version)), leaf("tests/review.json", "review.json", ok(reviewed()))]),
+      folder("vault", [
+        folder("raw", [dir("tests"), dir("followups"), dir("figs")]),
+        folder("vaults", [folder("questions", matching(/^(fbs|crs|msk)-[a-z]+\.js$|^(anatomy|biochemistry|embryology|histology-review|physiology)\.js$/)), folder("guides", matching(/^guide-.*\.pdf$/)), folder("3D tools", matching(/(-3d|cardiac-ap|cardiac-cycle|gfr|function-curves|spirometry|starling|murmurs|brachial-plexus|limb-movements)[^/]*\.html$/))]),
+        folder("JJQBANK", [leaf("index.html", "frontend"), leaf("auth.js", "sign-in"), leaf("README.md", "Welcome")])
+      ]),
+      folder("checks", [leaf("tests/check.py"), leaf("tests/student.py"), leaf(".github/workflows/checks.yml", "checks.yml")]),
+      folder("docs", [leaf("CLAUDE.md"), leaf("README.md"), leaf("sams.html"), leaf("admin.html")]),
+      folder("all files", real(""))
+    ], {id:"ws", head:true}),
+    folder("OUTLINE", A.map((a,i)=>({name:a.n, dot:a.c, run:()=>show(i)})), {head:true}),
+    folder("TIMELINE", (D.commits||[]).slice(0,12).map(c=>({name:c.msg, icon:"file", title:(c.t?when(c.t)+" · ":"")+c.msg, run:()=>window.open(c.url,"_blank","noopener")})), {head:true})
+  ];
+}
 function drawTree(){
   if (!D.tree) return;
-  const kids = dir => D.tree.filter(f=>f.path.startsWith(dir) && !f.path.slice(dir.length).includes("/")).sort((a,b)=>(a.type!=="tree")-(b.type!=="tree") || a.path.localeCompare(b.path));
   const out = [];
-  (function walk(dir, depth){
-    kids(dir).forEach(f=>{
-      const folder = f.type==="tree", name = f.path.slice(dir.length), open = OPEN.has(f.path);
-      const b = button([], ()=>{ if (folder) { open ? OPEN.delete(f.path) : OPEN.add(f.path); drawTree(); } else openFile(f); }, "node");
-      b.style.paddingLeft = (6 + depth*14) + "px"; b.title = f.path;
-      b.append(el("span",{className:"tw"}, folder ? (open?"⌄":"›") : "·"), name); out.push(b);
-      if (folder && open) walk(f.path + "/", depth+1);
+  (function walk(list, parent, depth){
+    list.forEach(n=>{
+      const id = n.id || (parent ? parent+"/"+n.name : n.name), isDir = !!n.kids, open = OPEN.has(id);
+      const b = button([], ()=>{ if (isDir) { open ? OPEN.delete(id) : OPEN.add(id); drawTree(); } else n.run(); }, "node" + (n.head?" head":""));
+      b.style.paddingLeft = (4 + Math.max(0, depth)*12) + "px"; b.title = n.title || n.name; b.dataset.id = id;
+      if (isDir) b.setAttribute("aria-expanded", open);
+      b.append(el("span",{className:"tw"}, isDir ? (open?"⌄":"›") : ""));
+      if (n.dot) b.append(el("span",{className:"line"}), el("span",{className:"dot", style:"background:"+n.dot}));
+      else if (!n.head) b.append(icon(n.icon));
+      b.append(el("span",{className:"nm"}, n.name));
+      if (n.badge) b.append(el("span",{className:"bd", style:"color:"+n.badge[1], title:n.badge[2]}, n.badge[0]));
+      out.push(b);
+      if (isDir && open) walk(n.lazy ? n.lazy() : n.kids, id, depth+1);
     });
-  })("", 0);
+  })(model(), "", 0);
   $("tree").replaceChildren(...out);
 }
-const fileURL = p => WEB + "/blob/main/" + p.split("/").map(encodeURIComponent).join("/");
 async function openFile(f){
   const gh = el("div",{className:"btns"}, link("Open on GitHub ↗", fileURL(f.path)));
   if (!/\.(md|json|yml|py|js|css|txt|html)$/i.test(f.path) || f.size > 150000) return modal(f.path, el("p",{}, (f.size ? Math.round(f.size/1024) + " KB. " : "") + "Too large or not a text file to preview here."), gh);
@@ -228,8 +277,8 @@ function search(){
 }
 function motion(){ const p = $("app").classList.toggle("paused"); $("motion").textContent = p ? "▶ Play motion" : "❚❚ Pause motion"; }
 const PLACE = {
-  ideas: ()=>show(6), vault: ()=>{ show(4); openProblems("progress"); }, board: ()=>location.href="index.html", library: rulebook,
-  kanban: ()=>setTab("history"), desk: ()=>setTab("report"),
+  ideas: ()=>{ show(6); modal("Whiteboard", el("p",{}, reviewed() && D.review.suggestion ? "Dr. Sage suggests: " + D.review.suggestion : "No suggestion is on the board yet.")); }, vault: ()=>{ show(4); openProblems("progress"); }, board: ()=>location.href="index.html", library: rulebook,
+  kanban: ()=>setTab("history"), desk: ()=>setTab("report"), sage: ()=>show(6),
   gate: ()=>modal("Security Gate", el("p",{},"This office opens for one Google account. You're signed in as " + who + "."), el("p",{},"The repository is public, so the sign-in hides this screen but isn't a vault: don't store anything confidential here."), el("div",{className:"btns"}, link("Admin page ↗","admin.html")))
 };
 function open_(email){
@@ -238,6 +287,8 @@ function open_(email){
   const act = (node, fn) => { node.addEventListener("click", fn); node.addEventListener("keydown", e=>{ if (e.key==="Enter"||e.key===" ") { e.preventDefault(); fn(); } }); };
   document.querySelectorAll("#room .bot").forEach(b=>act(b, ()=>show(+b.dataset.a)));
   document.querySelectorAll("#room [data-l]").forEach(b=>act(b, ()=>PLACE[b.dataset.l]()));
+  document.querySelectorAll("#room [data-h]").forEach(b=>b.addEventListener("click", ()=>PLACE[b.dataset.h]()));
+  $("more").onclick = ()=>{ OPEN.clear(); OPEN.add("ws"); drawTree(); };
   document.querySelectorAll("#tabs button").forEach(b=>b.onclick = ()=>setTab(b.dataset.tab));
   document.querySelectorAll("#rail button").forEach(b=>b.onclick = ()=>{ const k = b.dataset.nav;
     if (k==="files") { const off = $("app").classList.toggle("nofiles"); b.classList.toggle("on", !off); if (!off && innerWidth<=980) $("files").scrollIntoView(); }
