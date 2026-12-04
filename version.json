@@ -1,6 +1,52 @@
 {
- "v": "2026-12-04a",
+ "v": "2026-12-04b",
  "notes": [
+  {
+   "v": "2026-12-04b",
+   "date": "Dec 4, 2026",
+   "groups": [
+    {
+     "h": "Study guides",
+     "items": [
+      {
+       "tag": "new",
+       "title": "Medical Genetics Final study guide",
+       "text": "All 9 blueprint topics in one guide, with the points from her final review and the LMS quizzes. Find it under Genetics, NBME, Study Guides."
+      }
+     ]
+    },
+    {
+     "h": "Study Planner",
+     "items": [
+      {
+       "tag": "new",
+       "title": "Anki quick add",
+       "text": "Add a block for today's new cards or reviews in one tap; the card counts fill in from Anki on their own."
+      },
+      {
+       "tag": "new",
+       "title": "Roll over unfinished tasks",
+       "text": "Tasks you didn't finish in the last few days can be moved to today with one click."
+      },
+      {
+       "tag": "new",
+       "title": "Exam countdown",
+       "text": "Your next exams and how far along your review is now sit at the top of My Plan."
+      },
+      {
+       "tag": "new",
+       "title": "Day templates",
+       "text": "Save a day's blocks as a template and apply it to any other day."
+      },
+      {
+       "tag": "new",
+       "title": "Missed questions come back",
+       "text": "Questions you got wrong come back on your plan a few days later, along with your weak points. Turn it off with Bring back missed questions."
+      }
+     ]
+    }
+   ]
+  },
   {
    "v": "2026-12-04a",
    "date": "Dec 4, 2026",
