@@ -147,7 +147,7 @@ def sams_problems(browser, base):
                 targets = ['#room .bot[data-a="%d"]' % i for i in (1, 0, 2, 3, 4, 5)] + ['#room .label[data-l="%s"]' % k for k in ("ideas", "vault", "library", "kanban", "desk", "gate", "sage")]
                 targets += ["#room [data-h=vault]", "#more", '#tree [data-id="TIMELINE"]', '#tree [data-id="OUTLINE"]']
                 targets += ['#tabs [data-tab="%s"]' % k for k in ("terminal", "report", "runs", "problems", "history")]
-                targets += ['#rail [data-nav="%s"]' % k for k in ("files", "search", "history", "report", "rules")] + ["#motion", "#searchbtn", "#sprob", ".chk"]
+                targets += ['#rail [data-nav="%s"]' % k for k in ("files", "search", "history", "report", "rules", "projects")] + ["#motion", "#searchbtn", "#sprob", ".chk"]
                 for t in targets:
                     pg.evaluate("()=>{document.getElementById('dlg').close()}")
                     pg.locator('#tabs [data-tab="%s"]' % ("report" if "terminal" in t else "terminal")).dispatch_event("click")   # start from a neutral tab
@@ -161,6 +161,16 @@ def sams_problems(browser, base):
                 if pg.evaluate("!!window.PWNED"): out.append("text from GitHub is run as code")
                 gone = pg.evaluate("async()=>{const u=[...document.querySelectorAll('#room image')].map(i=>i.getAttribute('href'));const r=await Promise.all(u.map(x=>fetch(x)));return u.filter((x,i)=>!r[i].ok)}")
                 out += ["office picture is missing: " + g for g in gone]
+                pg.evaluate("()=>{document.getElementById('dlg').close()}")
+                pg.locator('#rail [data-nav="projects"]').dispatch_event("click"); pg.wait_for_timeout(600)
+                desks = json.load(open(os.path.join(ROOT, "hq.json")))["desks"]
+                if pg.locator("#hq .desk").count() != len(desks): out.append("Project HQ does not show one desk per project in hq.json")
+                for b in ("Details", "Copy chat check-in", "Copy session start"):
+                    before = pg.evaluate(state); pg.locator("#hq .desk button", has_text=b).first.dispatch_event("click"); pg.wait_for_timeout(150)
+                    if pg.evaluate(state) == before and not pg.is_visible("#toast"): out.append("Project HQ button does nothing: " + b)
+                    pg.evaluate("()=>{document.getElementById('dlg').close();document.getElementById('toast').hidden=true}")
+                pg.locator("#hq button", has_text="Close").first.dispatch_event("click")
+                if pg.is_visible("#hq"): out.append("Project HQ does not close")
                 pg.locator('#room .label[data-l="board"]').dispatch_event("click"); pg.wait_for_timeout(800)
                 if not pg.url.endswith("index.html"): out.append("Design Board does not open JJ QBank")
         except Exception as e: out.append("could not be tested: %s" % str(e).split("\n")[0][:120])

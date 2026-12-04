@@ -34,8 +34,8 @@ const when = t => new Date(t).toLocaleString([], {month:"short", day:"numeric", 
 const first = m => String(m).split("\n")[0];
 function log(m){ LOG.push(new Date().toLocaleTimeString() + "  " + m); if (tab==="terminal") draw(); }
 let toastT; function toast(m){ $("toast").textContent = m; $("toast").hidden = false; clearTimeout(toastT); toastT = setTimeout(()=>$("toast").hidden = true, 2600); }
-function copy(text){
-  const done = ()=>toast("Copied. Paste it to Claude."), show = ()=>modal("Copy this and paste it to Claude", el("pre", {}, text));
+function copy(text, msg){
+  const done = ()=>toast(msg || "Copied. Paste it to Claude."), show = ()=>modal("Copy this and paste it to Claude", el("pre", {}, text));
   if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, show); else show();
 }
 const fixText = p => `Fix this JJ QBank problem found by SAMS: [${STEPS[GROUP.indexOf(p.group)]||p.group}] ${p.text}. Read CLAUDE.md first, keep everyone's saved progress, and ask me before changing any answer key.`;
@@ -249,12 +249,99 @@ async function openFile(f){
 }
 const rulebook = () => openFile({path:"CLAUDE.md", size:1});
 
+// ---------- project HQ: one desk per project chat, from hq.json plus real GitHub activity ----------
+const H = {data:null, commits:null, ext:{}, notes:null, errors:[]};
+const MATCH = {sams:/\bSAMS\b/i, usmle:/USMLE/i};
+const DAY = t => t ? new Date(t).toLocaleDateString([], {month:"short", day:"numeric"}) : "";
+function deskCommits(d){
+  if (d.repo) return H.ext[d.id] || null;
+  if (!H.commits) return null;
+  if (MATCH[d.id]) return H.commits.filter(c=>MATCH[d.id].test(c.msg));
+  return H.commits.filter(c=>!Object.values(MATCH).some(re=>re.test(c.msg)));
+}
+function deskWaiting(d){ return (d.waiting||[]).concat(d.id==="sams" && waiting().length ? [waiting().length + " Second Opinion finding" + (waiting().length>1?"s":"") + " waiting for approval"] : []); }
+function deskBadge(d){
+  if (deskWaiting(d).length) return ["Needs you", "#fef3c7", "#713f12"];
+  if ((d.todo||[]).length) return ["In progress", "#dbeafe", "#1e3a8a"];
+  if ((d.done||[]).length || d.status) return ["Up to date", "#dcfce7", "#14532d"];
+  return ["No notes yet", "#e5e7eb", "#374151"];
+}
+const checkIn = d => `For my JJ QBank Project HQ, summarise this chat ("${d.name}") in short plain lines under these headings:\nSTATUS (one line)\nTO-DO (open tasks)\nWAITING FOR ME (decisions only I can make)\nDONE RECENTLY\nDECISIONS AND RULES (what we agreed that should stick)\nLeave out names, emails, keys, passwords and student information.`;
+const startText = d => d.repo
+  ? `Work on ${d.name} (repository ${d.repo}). Read hq.json in jsinghmed/MD1-Practice-Q for this desk first, tell me where things stand and what's next. At the end, update the "${d.id}" desk in hq.json there.`
+  : `Work on the ${d.name} desk of JJ QBank. Read CLAUDE.md and the "${d.id}" desk in hq.json first, tell me where things stand and what's next. At the end, update that desk in hq.json.`;
+function list(title, items, max){
+  if (!items || !items.length) return null;
+  const more = max && items.length > max ? items.length - max : 0;
+  return [el("h3",{}, title.toUpperCase() + " (" + items.length + ")"), el("ul",{}, ...items.slice(0, max||items.length).map(t=>el("li",{},t)), more ? el("li",{style:"list-style:none;color:#6b7280"}, "+" + more + " more") : null)];
+}
+function deskDetails(d){
+  const c = deskCommits(d) || [];
+  modal(d.name, ...[el("p",{}, d.job), d.status && el("p",{}, el("b",{},"Status: "), d.status),
+    list("To do", d.todo), list("Waiting for you", deskWaiting(d)), list("Done recently", d.done), list("Decisions and rules", d.decisions),
+    c.length ? [el("h3",{},"RECENT ACTIVITY"), ...c.slice(0,10).map(x=>row(d.color, x.msg, DAY(x.t), link("Open ↗", x.url)))] : null,
+    !(d.todo||[]).length && !(d.done||[]).length && !d.status ? el("p",{style:"color:#6b7280"}, "No notes from this chat yet. Use “Copy chat check-in”, paste it into that chat, then give its answer to Claude to fill this desk.") : null].flat().filter(Boolean));
+}
+function desk(d){
+  const c = deskCommits(d), b = deskBadge(d), last = c && c[0];
+  return el("article",{className:"card desk", style:"border-top-color:"+d.color},
+    el("span",{className:"badge", style:`background:${b[1]};color:${b[2]}`}, b[0]),
+    el("h2",{style:"color:"+d.color}, d.name), el("div",{className:"job"}, d.job),
+    el("div",{}, c===null ? "Couldn't read recent activity." : last ? `Last activity ${DAY(last.t)}: ${last.msg}` : "No activity found in the recent history."),
+    d.status && el("div",{}, el("b",{},"Status: "), d.status),
+    list("To do", d.todo, 3), list("Waiting for you", deskWaiting(d), 3), list("Decisions", d.decisions, 3),
+    el("div",{className:"btns"},
+      button("Details", ()=>deskDetails(d), "btn primary"),
+      button("Copy chat check-in", ()=>copy(checkIn(d), "Copied. Paste it into the " + d.name + " chat.")),
+      button("Copy session start", ()=>copy(startText(d))),
+      d.repo && link("Repository ↗", "https://github.com/" + d.repo)));
+}
+function lane(title, key, bg){
+  const items = [];
+  (H.data.desks||[]).forEach(d=>(key==="waiting" ? deskWaiting(d) : d[key]||[]).forEach(t=>items.push([d, t])));
+  return el("div",{className:"lane"}, el("b",{}, title + " (" + items.length + ")"),
+    ...(items.length ? items.map(([d,t])=>el("div",{className:"tk", style:`background:${bg};border-left-color:${d.color}`}, t, el("small",{}, d.name))) : [el("div",{className:"tk", style:"background:#f8fafc;border-left-color:#e5e7eb;color:#6b7280"}, "Nothing here yet.")]));
+}
+function updateLog(){
+  const out = [];
+  (H.notes||[]).forEach(n=>out.push({t:new Date(n.date), kind:"Normal", text:"Version " + n.v + ": " + (n.groups||[]).flatMap(g=>(g.items||[]).map(i=>i.title)).join("; ")}));
+  (H.commits||[]).filter(c=>/quiet update/i.test(c.msg)).forEach(c=>out.push({t:new Date(c.t), kind:"Quiet", text:c.msg.replace(/\s*\((?:([^()]*?),\s*)?quiet update\)/i, (m,a)=>a ? " (" + a + ")" : "").replace(/[;,]?\s*quiet update\s*$/i,""), url:c.url}));
+  out.sort((a,b)=>b.t-a.t);
+  if (!out.length) return [el("div",{className:"logline"}, H.commits ? "No updates found." : "Couldn't read the updates.")];
+  return out.slice(0,18).map(u=>row(u.kind==="Normal" ? COLOR.ok : COLOR.off, u.text, u.kind + " update · " + DAY(u.t), u.url && link("Open ↗", u.url)));
+}
+function paintHQ(){
+  const box = $("hq"), d = H.data;
+  const head = el("header",{}, el("h1",{},"Project HQ"), el("span",{}, d ? "Notes updated " + (d.updated||"—") + (H.errors.length ? " · some data couldn't be read" : "") : "Loading…"),
+    el("div",{className:"btns"}, button("Refresh", ()=>hq(true)), button("Open hq.json", ()=>openFile({path:"hq.json", size:1})), button("Close", closeHQ)));
+  if (!d) return box.replaceChildren(head, el("p",{}, H.errors.length ? "Couldn't read hq.json." : "Loading…"));
+  box.replaceChildren(head,
+    el("div",{className:"desks"}, ...(d.desks||[]).map(desk)),
+    el("div",{className:"hqrow"},
+      el("section",{className:"card"}, el("h2",{},"Task board"), el("div",{className:"lanes"}, lane("To do","todo","#eff6ff"), lane("Waiting for you","waiting","#fffbeb"), lane("Done","done","#f0fdf4"))),
+      el("section",{className:"card"}, el("h2",{},"Update log"), ...updateLog())));
+}
+async function hq(fresh){
+  $("hq").hidden = false; document.querySelectorAll("#rail button").forEach(b=>b.classList.toggle("on", b.dataset.nav==="projects" || (b.dataset.nav==="files" && !$("app").classList.contains("nofiles"))));
+  H.errors = []; paintHQ();
+  const miss = (what, e) => { H.errors.push(what); log("Project HQ, " + what + ": " + (e && e.message || "unavailable")); };
+  const shape = c => c.map(x=>({msg:first(x.commit.message), t:x.commit.author && x.commit.author.date, url:x.html_url}));
+  await Promise.all([
+    fetch("hq.json", {cache:"no-store"}).then(r=>{ if (!r.ok) throw new Error(r.status); return r.json(); }).then(v=>H.data = v).catch(e=>miss("hq.json", e)),
+    fetch("version.json", {cache:"no-store"}).then(r=>r.json()).then(v=>H.notes = v.notes||[]).catch(e=>miss("version.json", e)),
+    get(REPO+"/commits?per_page=100", fresh).then(c=>H.commits = shape(c)).catch(e=>{ H.commits = null; miss("updates", e); })
+  ]);
+  await Promise.all(((H.data||{}).desks||[]).filter(d=>d.repo).map(d=>get("https://api.github.com/repos/"+d.repo+"/commits?per_page=10", fresh).then(c=>H.ext[d.id] = shape(c)).catch(e=>{ H.ext[d.id] = null; miss(d.name, e); })));
+  if (!$("hq").hidden) paintHQ();
+}
+function closeHQ(){ $("hq").hidden = true; document.querySelector('#rail [data-nav="projects"]').classList.remove("on"); }
+
 // ---------- search and commands ----------
 function commands(){
   return [
     ["Refresh results", ()=>load(true)], ["Daily report", ()=>setTab("report")], ["Show problems", ()=>openProblems()], ["Show recent updates", ()=>setTab("history")],
     ["Show check history", ()=>setTab("runs")], ["Open the rulebook", rulebook], ["Run checks on GitHub", ()=>window.open(WEB+"/actions/workflows/checks.yml","_blank","noopener")],
-    ["Pause or play motion", motion], ["Open JJ QBank", ()=>location.href="index.html"], ["Open the admin page", ()=>location.href="admin.html"],
+    ["Open Project HQ", ()=>hq(false)], ["Pause or play motion", motion], ["Open JJ QBank", ()=>location.href="index.html"], ["Open the admin page", ()=>location.href="admin.html"],
     ...A.map((a,i)=>["Ask " + a.n, ()=>show(i)])
   ];
 }
@@ -291,11 +378,13 @@ function open_(email){
   $("more").onclick = ()=>{ OPEN.clear(); OPEN.add("ws"); drawTree(); };
   document.querySelectorAll("#tabs button").forEach(b=>b.onclick = ()=>setTab(b.dataset.tab));
   document.querySelectorAll("#rail button").forEach(b=>b.onclick = ()=>{ const k = b.dataset.nav;
+    if (k==="files"||k==="history"||k==="report") closeHQ();
     if (k==="files") { const off = $("app").classList.toggle("nofiles"); b.classList.toggle("on", !off); if (!off && innerWidth<=980) $("files").scrollIntoView(); }
-    if (k==="search") search(); if (k==="history") setTab("history"); if (k==="report") setTab("report"); if (k==="rules") rulebook(); });
+    if (k==="search") search(); if (k==="history") setTab("history"); if (k==="report") setTab("report"); if (k==="rules") rulebook(); if (k==="projects") hq(false); });
   $("motion").onclick = motion; $("searchbtn").onclick = search; $("sprob").onclick = ()=>openProblems();
   $("refresh").onclick = ()=>{ load(true); toast("Refreshing…"); };
   $("dclose").onclick = ()=>$("dlg").close();
+  addEventListener("keydown", e=>{ if (e.key==="Escape" && !$("hq").hidden && !$("dlg").open) closeHQ(); });
   addEventListener("keydown", e=>{ if ((e.metaKey||e.ctrlKey) && e.key.toLowerCase()==="k") { e.preventDefault(); search(); } });
   if (innerWidth<=980) { $("app").classList.add("nofiles"); document.querySelector('[data-nav="files"]').classList.remove("on"); }
   paint(); load(false);

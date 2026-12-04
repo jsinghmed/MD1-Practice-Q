@@ -1,0 +1,64 @@
+{
+ "about": "Project HQ for the SAMS office. One desk per project chat. This file is public: no names, emails, keys or student information. Claude updates the desk it worked on at the end of every session.",
+ "updated": "2026-12-04",
+ "desks": [
+  {
+   "id": "qbank",
+   "name": "JJ QBank",
+   "job": "Lecture questions and the main site",
+   "color": "#2563eb",
+   "status": "",
+   "todo": [],
+   "waiting": [],
+   "done": [],
+   "decisions": [
+    "Never reset saved progress: new questions go at the end of a section.",
+    "Lecture updates: What's new says only that the new slide questions were added.",
+    "Explanations are in depth and explain why every wrong choice is wrong.",
+    "Professor-provided review questions are tagged Professor Q, without a name."
+   ]
+  },
+  {
+   "id": "sams",
+   "name": "SAMS site",
+   "job": "Owner-only office that watches the site",
+   "color": "#7c3aed",
+   "status": "",
+   "todo": [],
+   "waiting": [],
+   "done": [],
+   "decisions": [
+    "SAMS changes are always quiet updates.",
+    "Every button does something real; never show made-up status or numbers.",
+    "The scheduled check-up follows tests/ROUTINE.md."
+   ]
+  },
+  {
+   "id": "usmle",
+   "name": "USMLE questions",
+   "job": "USMLE-style bank inside JJ QBank (admin only)",
+   "color": "#0f766e",
+   "status": "",
+   "todo": [],
+   "waiting": [],
+   "done": [],
+   "decisions": [
+    "USMLE bank additions are always quiet updates.",
+    "Only the USMLE chat holds the usc.bin key; other sessions never edit usc.bin.",
+    "After every lecture push, the USMLE chat gets the lecture key line to paste."
+   ]
+  },
+  {
+   "id": "sehajleen",
+   "name": "Sehajleen Step",
+   "job": "Separate repository: search across the Mehlman PDFs",
+   "color": "#ea8a1a",
+   "repo": "jsinghmed/Sehajleen-Step",
+   "status": "",
+   "todo": [],
+   "waiting": [],
+   "done": [],
+   "decisions": []
+  }
+ ]
+}

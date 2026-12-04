@@ -68,5 +68,13 @@ personal emails, private student information or restricted material in it.
 Fix it, then add a check to `tests/check.py` so it cannot come back. When the owner corrects a
 preference that should stick, add it here.
 
+## Project HQ (`hq.json`)
+- SAMS has a Projects view with one desk per project chat: JJ QBank, SAMS site, USMLE questions, Sehajleen Step
+  (separate repository `jsinghmed/Sehajleen-Step`; its desk lives here).
+- At the start of a session, read the desk you are working on. At the end, update it: `status`, `todo`, `waiting`
+  (decisions only the owner can make), `done` (keep the last 10) and `decisions` (rules that should stick), and set `updated`.
+- When the owner pastes a chat check-in, put it into that desk. Keep lines short and plain.
+- The file is public: no names, emails, keys or student information. Changes to it are quiet updates.
+
 ## SAMS routine
 The scheduled Claude run that checks the site follows `tests/ROUTINE.md`.
