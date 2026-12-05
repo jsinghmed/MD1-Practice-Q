@@ -3964,6 +3964,7 @@ function explanation(q, o, s){
     else { const right = a === q.a; h += `<div class="verdict ${right?"g":"r"}">${right?"Correct.":"Incorrect."} The answer is ${letter}. ${cTxt(q,q.a)}</div>`; }
     const cq = classQ(q.id);
     if (cq) h += `<div class="classline"><b>${Math.round(cq[1]*100/cq[0])}%</b> of the class got this right</div>`;
+    if (q.pct != null) h += `<div class="classline"><b>${q.pct}%</b> answered this correctly in the question set</div>`;
     const ch = (s.chgq||{})[q.id], tt = S.qtime[q.id];
     if (ch || tt) {
       let line = "";
