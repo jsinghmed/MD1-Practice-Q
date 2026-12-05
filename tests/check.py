@@ -184,6 +184,46 @@ def sams_problems(browser, base):
         pg.close()
     return out
 
+def usmle_image_problems(browser, base):
+    """USMLE bank pictures must reach the questions the site shows (they once stayed blank because only the
+    originals were filled in, not the copies addSection makes). Uses a made-up key and a one-question test bank."""
+    try: from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+    except ImportError: print("Note: python cryptography not installed; USMLE picture check skipped"); return []
+    import base64, gzip, struct, zlib
+    b64 = lambda b: base64.urlsafe_b64encode(b).decode().rstrip("=")
+    dk, pk = os.urandom(32), os.urandom(32)
+    def enc(key, data): iv = os.urandom(12); return iv + AESGCM(key).encrypt(iv, data, None)
+    def chunk(t, d): return struct.pack(">I", len(d)) + t + d + struct.pack(">I", zlib.crc32(t + d) & 0xffffffff)
+    png = b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", 1, 1, 8, 2, 0, 0, 0)) + chunk(b"IDAT", zlib.compress(b"\x00\xff\x00\x00")) + chunk(b"IEND", b"")
+    img = "data:image/png;base64," + base64.b64encode(png).decode()
+    files = {"usb-keys.json": json.dumps({"w": [b64(enc(pk, dk))]}).encode()}
+    for i in range(8):
+        sec = {"course": "usmle", "name": "Picture test %d" % i, "all": "All", "prefix": "zzt%d" % i, "topics": ["T"],
+               "qs": [{"t": "T", "s": 'Stem <img src="@img:0">', "c": ["one", "two"], "a": 0, "e": "why", "w": ["", "no"], "eimg": ["@img:0"]}]}
+        files["usb-%d.bin" % (i + 1)] = enc(dk, gzip.compress(json.dumps({"sections": [sec]}).encode()))
+        files["usi-%d.bin" % (i + 1)] = enc(dk, gzip.compress(json.dumps({"images": [img]}).encode()))
+    pg = browser.new_page()
+    def route(r):
+        u = r.request.url; name = u.split("?")[0].rsplit("/", 1)[-1]
+        if not u.startswith(base): return r.abort()
+        if name in files: return r.fulfill(body=files[name])
+        if "firebase-config.js" in u: return r.fulfill(body="window.JJ_FIREBASE=null;window.JJ_ADMINS=[];", content_type="text/javascript")
+        if u.split("?")[0] == base + "index.html":
+            src = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
+            return r.fulfill(body=src.replace(HOOK, HOOK + " window.__JJU={Q,usmleLoadEnc};"), content_type="text/html")
+        return r.continue_()
+    pg.route("**/*", route)
+    try:
+        pg.goto(base + "index.html", wait_until="load", timeout=120000)
+        err = pg.evaluate("k=>__JJU.usmleLoadEnc(k).then(()=>'',e=>String(e))", b64(pk))
+        if err: return ["USMLE test bank did not load: " + err[:120]]
+        pg.wait_for_function("()=>__JJU.Q.filter(q=>q.pfx&&q.pfx.startsWith('zzt')).every(q=>!q.s.includes('#b'))", timeout=20000)
+        return []
+    except Exception:
+        bad = pg.evaluate("()=>__JJU.Q.filter(q=>q.pfx&&q.pfx.startsWith('zzt')&&(q.s+(q.eimg||[]).join()).includes('#b')).length")
+        return ["USMLE bank pictures do not reach the shown questions (%s of 8 test banks still blank)" % bad]
+    finally: pg.close()
+
 def main():
     args = sys.argv[1:]; accept = "--accept" in args
     groups = [a for a in args if a in GROUPS] or GROUPS
@@ -248,6 +288,7 @@ def main():
                             if r.startswith(("data:", "http", "blob:")): continue
                             k = re.sub(r"^\./", "", r).split("?")[0]
                             if k not in keys and not os.path.exists(os.path.join(ROOT, k)): issue("figures", "%s missing figure %s" % (q["id"], k))
+                    for m in usmle_image_problems(browser, base): issue("figures", m)
             if "pages" in groups:
                 for f in sorted(glob.glob(os.path.join(ROOT, "*.html"))):
                     name = os.path.basename(f)

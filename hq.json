@@ -96,6 +96,7 @@
     "Decide what comes next: question-level links or other courses"
    ],
    "done": [
+    "2026-12-05: Fixed USMLE bank pictures not showing (they filled in hidden copies); added a check so it cannot come back",
     "USMLE chip on CRS lectures opens the matched questions as a quiz (837 links across 514 questions; Heart Tubes has no match)",
     "USMLE chip on the 5 Genetics lectures",
     "Added Gas Exchange (40 questions)",
@@ -110,7 +111,8 @@
     "The library is a reference (overview, figures, index), not quiz material: no answer choices, question IDs or vignette wording.",
     "USMLE links are admin-only, stored encrypted, and matched by general topic, not difficulty.",
     "Another chat edits the same repository: pull first, keep edits small and separate."
-   ]
+   ],
+   "updated": "2026-12-05"
   },
   {
    "id": "sehajleen",

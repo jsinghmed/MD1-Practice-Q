@@ -2929,7 +2929,8 @@ async function usmleImgs(key, bank, secs){   // pictures load in the background;
     for (let i=0; i<3 && !buf; i++) { try { const r = await fetch(USMLE_IMG_FILES[bank], {cache:"no-cache"}); if (r.ok) buf = await r.arrayBuffer(); } catch(e) {} if (!buf) await new Promise(r=>setTimeout(r, 600*(i+1))); }
     if (!buf) return;
     const imgs = (await usmleDecode(buf, key)).images || []; USMLE_IMGS[bank] = imgs; (USMLE_IMGR[bank]||[]).forEach(f=>f(imgs)); const re = new RegExp(USMLE_PH.replace(/[+/=]/g, "\\$&") + "#b"+bank+":(\\d+)", "g"), fx = s => typeof s === "string" ? s.replace(re, (m,i)=>imgs[+i] || m) : s;
-    secs.forEach(sec=>sec.qs.forEach(q=>{ if (q.s) q.s = fx(q.s); if (q.eimg) q.eimg = q.eimg.map(fx); if (q.chtml) q.c = q.c.map(fx); }));
+    // addSection shows copies of the questions, so fill in the copies (sec.items) as well as the originals
+    secs.forEach(sec=>{ const shown = (SEC_BY_PFX[sec.prefix]||{}).items || []; sec.qs.concat(shown).forEach(q=>{ if (q.s) q.s = fx(q.s); if (q.eimg) q.eimg = q.eimg.map(fx); if (q.chtml) q.c = q.c.map(fx); }); });
     const pre = USMLE_PH + "#b" + bank + ":";
     document.querySelectorAll('img[src^="'+pre+'"]').forEach(im=>{ const n = +im.getAttribute("src").slice(pre.length); if (imgs[n]) im.src = imgs[n]; });
   } catch(e) { console.warn("USMLE images:", e && e.message || e); }
