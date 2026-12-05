@@ -7,12 +7,16 @@
     {
      "t": "2026-12-05T17:46:51Z",
      "text": "Applying the connector patch"
+    },
+    {
+     "t": "2026-12-05T17:47:01Z",
+     "text": "Connector tests passed; running the site checks"
     }
    ],
    "robot": "Builder",
    "state": "working",
-   "step": "Applying the connector patch",
-   "t": "2026-12-05T17:46:51Z"
+   "step": "Connector tests passed; running the site checks",
+   "t": "2026-12-05T17:47:01Z"
   },
   "sams": {
    "task": "Scheduled site check-up",
@@ -229,7 +233,15 @@
    "state": "working",
    "task": "Add the Study Planner connector (off until deployed)",
    "text": "Applying the connector patch"
+  },
+  {
+   "t": "2026-12-05T17:47:01Z",
+   "desk": "qbank",
+   "robot": "Builder",
+   "state": "working",
+   "task": "Add the Study Planner connector (off until deployed)",
+   "text": "Connector tests passed; running the site checks"
   }
  ],
- "updated": "2026-12-05T17:46:51Z"
+ "updated": "2026-12-05T17:47:01Z"
 }
