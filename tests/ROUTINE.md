@@ -1,6 +1,7 @@
 # SAMS routine
 
 A scheduled Claude run. Read `CLAUDE.md` first. Keep usage low: run no more than this.
+Post each step live with `python tests/live_status.py --desk sams ...` (see CLAUDE.md, "Live status in SAMS"), and `--done` at the end.
 
 1. **Last results.** Read the latest "JJ QBank checks" run on GitHub (steps and annotations). GitHub already runs
    every check after each push and nightly, so do not repeat the full set unless you change something. Also read any open `live-site` issue from the hourly live monitor and fix what it reports.

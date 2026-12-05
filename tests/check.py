@@ -147,7 +147,7 @@ def sams_problems(browser, base):
                 targets = ['#room .bot[data-a="%d"]' % i for i in (1, 0, 2, 3, 4, 5)] + ['#room .label[data-l="%s"]' % k for k in ("ideas", "vault", "library", "kanban", "desk", "gate", "sage")]
                 targets += ["#room [data-h=vault]", "#more", '#tree [data-id="TIMELINE"]', '#tree [data-id="OUTLINE"]']
                 targets += ['#tabs [data-tab="%s"]' % k for k in ("terminal", "report", "runs", "problems", "history")]
-                targets += ['#rail [data-nav="%s"]' % k for k in ("files", "search", "history", "report", "rules", "projects")] + ["#motion", "#searchbtn", "#sprob", ".chk"]
+                targets += ['#rail [data-nav="%s"]' % k for k in ("files", "search", "history", "report", "rules", "projects")] + ["#motion", "#searchbtn", "#sprob", ".chk", "#livebar"]
                 for t in targets:
                     pg.evaluate("()=>{document.getElementById('dlg').close()}")
                     pg.locator('#tabs [data-tab="%s"]' % ("report" if "terminal" in t else "terminal")).dispatch_event("click")   # start from a neutral tab

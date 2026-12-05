@@ -100,6 +100,69 @@ function agentColor(a){
   return D.problems.some(p=>a.s.some(k=>GROUP[k]===p.group)) ? COLOR.warn : COLOR.ok;
 }
 
+// ---------- live: what Claude sessions are doing right now (tests/live_status.py writes live.json on the "live" branch) ----------
+// Polled with conditional requests: an unchanged answer (304) does not use up GitHub's hourly limit.
+const LIVE = {data:null, seen:"", head:"", err:false};
+const FRESH = 30*60*1000;                       // a step older than 30 minutes is shown as "last seen", not "working"
+const liveNow = () => Object.entries((LIVE.data && LIVE.data.work) || {}).filter(([k,w])=>w.state==="working" && Date.now()-new Date(w.t) < FRESH);
+const ago = t => { const m = Math.max(0, Math.round((Date.now()-new Date(t))/60000)); return m < 1 ? "just now" : m < 60 ? m + " min ago" : when(t); };
+async function poll(url, raw){
+  const r = await fetch(url, {cache:"no-cache", headers: raw ? {Accept:"application/vnd.github.raw+json"} : {}});
+  if (!r.ok) throw new Error(r.status); return raw ? r.text() : r.json();
+}
+async function livePoll(){
+  if (document.hidden || $("app").hidden) return;
+  try {
+    const v = JSON.parse(await poll(REPO + "/contents/live.json?ref=live", true)); LIVE.err = false;
+    if (JSON.stringify(v) !== JSON.stringify(LIVE.data)) {
+      const fresh = (v.feed||[]).filter(f=>f.t > LIVE.seen);
+      if (LIVE.seen) fresh.forEach(f=>log(`[${f.robot}] ${f.text}`));
+      LIVE.seen = (v.feed||[]).reduce((m,f)=>f.t > m ? f.t : m, LIVE.seen);
+      LIVE.data = v; paintLive(); if (!$("hq").hidden && H.data) paintHQ();
+    }
+  } catch(e) { if (!LIVE.err) { LIVE.err = true; paintLive(); } }
+}
+async function headPoll(){
+  if (document.hidden || $("app").hidden) return;
+  try {
+    const c = (await poll(REPO + "/commits?per_page=1"))[0]; if (!c) return;
+    if (LIVE.head && c.sha !== LIVE.head) { log("New update landed: " + first(c.commit.message)); toast("New update landed"); load(true); if (!$("hq").hidden) hq(true); }
+    LIVE.head = c.sha;
+    if (D.running) { D.runs = (await poll(REPO + "/actions/workflows/checks.yml/runs?branch=main&per_page=3")).workflow_runs;
+      if (D.runs[0] && D.runs[0].status === "completed") { D.running = false; load(true); } }
+  } catch(e) {}
+}
+function paintLive(){
+  const now = liveNow(), bar = $("livebar"); if (!bar) return;
+  const busy = new Map(now.map(([k,w])=>[w.robot, w.step || w.task]));
+  if (D.running) busy.set("Bug Catcher", busy.get("Bug Catcher") || "Running the site checks on GitHub");
+  document.querySelectorAll("#room .bot").forEach(b=>{
+    const name = A[+b.dataset.a].n, step = busy.get(name); b.classList.toggle("busy", !!step);
+    b.querySelectorAll(".bubble").forEach(x=>x.remove());
+    if (!step) return;
+    const tag = b.querySelector(".nametag"), m = /translate\(([-\d.]+),([-\d.]+)\)/.exec(tag.getAttribute("transform")||""); if (!m) return;
+    const t = step.length > 46 ? step.slice(0,45) + "…" : step, w = t.length*15.5 + 44;
+    const g = document.createElementNS("http://www.w3.org/2000/svg","g"); g.setAttribute("class","bubble"); g.setAttribute("transform", `translate(${m[1]},${+m[2]-58})`);
+    const r = document.createElementNS("http://www.w3.org/2000/svg","rect"); Object.entries({x:-w/2, y:-40, width:w, height:50, rx:14, fill:"#fff", stroke:A[+b.dataset.a].c, "stroke-width":3}).forEach(([k,v])=>r.setAttribute(k,v));
+    const x = document.createElementNS("http://www.w3.org/2000/svg","text"); Object.entries({y:-7, "text-anchor":"middle", "font-size":27, "font-weight":600, fill:"#111827"}).forEach(([k,v])=>x.setAttribute(k,v)); x.textContent = t;
+    g.append(r, x); b.firstElementChild.append(g);
+  });
+  const feed = (LIVE.data && LIVE.data.feed) || [], last = feed[feed.length-1];
+  bar.replaceChildren(el("span",{className:"ldot" + (busy.size ? " on" : "")}), el("b",{}, busy.size ? "LIVE" : "Live"),
+    el("span",{}, LIVE.err && !LIVE.data ? "No live activity posted yet"
+      : busy.size ? [...busy].map(([r,t])=>r + ": " + t).join(" · ")
+      : last ? "All robots idle · last: " + last.robot + ", " + last.text + " (" + ago(last.t) + ")" : "All robots idle"));
+}
+function liveFeed(){
+  const feed = ((LIVE.data && LIVE.data.feed) || []).slice().reverse();
+  modal("Live activity", el("p",{}, "What Claude sessions post as they work. It updates on its own every few seconds."),
+    ...(liveNow().map(([k,w])=>row(COLOR.warn, `${w.robot} is working: ${w.task || w.step}`, deskLabel(k) + " · " + ago(w.t)))),
+    ...(feed.length ? feed.slice(0,40).map(f=>row(f.state==="working" ? "#2563eb" : f.state==="done" ? COLOR.ok : COLOR.off, `${f.robot}: ${f.text}`, (f.task ? f.task + " · " : "") + deskLabel(f.desk) + " · " + ago(f.t))) : [el("p",{}, "Nothing posted yet.")]));
+}
+const deskLabel = k => ({qbank:"JJ QBank", sams:"SAMS site", usmle:"USMLE questions", sehajleen:"Sehajleen Step"})[k] || k;
+setInterval(livePoll, 10000); setInterval(headPoll, 30000);
+document.addEventListener("visibilitychange", ()=>{ if (!document.hidden) { livePoll(); headPoll(); } });
+
 // ---------- screen ----------
 function paint(){
   $("chklist").replaceChildren(...STEPS.map((n,k)=>button([], ()=>openProblems(GROUP[k]), "chk")).map((b,k)=>{ b.append(el("span",{className:"dot",style:"background:"+stepColor(k)}), el("span",{},STEPS[k]), el("span",{},stepText(k))); return b; }));
@@ -112,7 +175,7 @@ function paint(){
   document.querySelectorAll(".bot").forEach(b=>b.querySelector(".state").setAttribute("fill", agentColor(A[+b.dataset.a])));
   $("so").textContent = reviewed() ? `${(D.review.reviewed||0).toLocaleString()} questions reviewed` : "No review yet";
   $("sg").textContent = reviewed() && D.review.suggestion ? "Suggestion waiting" : "No suggestion yet";
-  drawTree(); draw(); show(cur);
+  drawTree(); draw(); show(cur); paintLive();
 }
 let only = null;
 function setTab(t, group=null){ tab = t; only = group; document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on", b.dataset.tab===t)); draw(); }
@@ -266,6 +329,7 @@ const deskName = id => ((H.data && H.data.desks || []).find(d=>d.id===id) || {na
 const inbox = d => MSGS().filter(m=>m.to===d.id && m.status!=="done");
 const msgLine = m => `${deskName(m.from)} → ${deskName(m.to)}: ${m.text}`;
 function deskBadge(d){
+  if (liveNow().some(([k])=>k===d.id)) return ["Working now", "#dbeafe", "#1e3a8a", "#2563eb"];
   if (deskWaiting(d).length) return ["Needs you", "#fef3c7", "#713f12", COLOR.warn];
   if (inbox(d).length) return ["Has messages", "#ede9fe", "#4c1d95", "#7c3aed"];
   if ((d.todo||[]).length) return ["In progress", "#dbeafe", "#1e3a8a", "#2563eb"];
@@ -297,6 +361,7 @@ function desk(d){
     el("h2",{style:"color:"+d.color}, d.name), el("div",{className:"job"}, d.job),
     el("div",{}, c===null ? "Couldn't read recent activity." : last ? `Last activity ${DAY(last.t)}: ${last.msg}` : "No activity found in the recent history."),
     d.status && el("div",{}, el("b",{},"Status: "), d.status),
+    ...liveNow().filter(([k])=>k===d.id).map(([k,w])=>el("div",{className:"livenow"}, el("span",{className:"ldot on"}), el("b",{}, "Working now: "), (w.task ? w.task + " · " : "") + (w.step||""))),
     list("Messages for this desk", inbox(d).map(msgLine), 3), list("To do", d.todo, 3), list("Waiting for you", deskWaiting(d), 3), list("Decisions", d.decisions, 3),
     el("div",{className:"btns"},
       button("Details", ()=>deskDetails(d), "btn primary"),
@@ -418,6 +483,7 @@ const PLACE = {
 function open_(email){
   who = email; $("gate").hidden = true; $("app").hidden = false;
   $("roombox").innerHTML = window.SAMS_ROOM();
+  if (!$("livebar")) { const lb = button([], liveFeed); lb.id = "livebar"; lb.title = "Live activity"; $("stagebox").insertBefore(lb, $("roombox")); }
   const act = (node, fn) => { node.addEventListener("click", fn); node.addEventListener("keydown", e=>{ if (e.key==="Enter"||e.key===" ") { e.preventDefault(); fn(); } }); };
   document.querySelectorAll("#room .bot").forEach(b=>act(b, ()=>show(+b.dataset.a)));
   document.querySelectorAll("#room [data-l]").forEach(b=>act(b, ()=>PLACE[b.dataset.l]()));
@@ -434,7 +500,7 @@ function open_(email){
   addEventListener("keydown", e=>{ if (e.key==="Escape" && !$("hq").hidden && !$("dlg").open) closeHQ(); });
   addEventListener("keydown", e=>{ if ((e.metaKey||e.ctrlKey) && e.key.toLowerCase()==="k") { e.preventDefault(); search(); } });
   if (innerWidth<=980) { $("app").classList.add("nofiles"); document.querySelector('[data-nav="files"]').classList.remove("on"); }
-  paint(); load(false);
+  paint(); load(false).then(()=>{ LIVE.head = (D.commits && D.commits[0] && D.commits[0].sha) || ""; paintLive(); }); livePoll();
 }
 // Google sign-in. The office opens for one account only (stored as a SHA-256 fingerprint, not the address).
 const OWNER = "c7d9153f9ae648f1a03e67afba7a14247d17f3247e86ffd802d96ef6012a724c";

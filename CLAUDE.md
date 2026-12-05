@@ -84,5 +84,14 @@ preference that should stick, add it here.
   add a one-line `reply`. If it needs the owner's decision, move it to your desk's `waiting` and say so in the reply.
 - Messages are public too: no keys, passwords, names or student information. Never send the USMLE key this way.
 
+## Live status in SAMS
+- While working on JJ QBank, post each main step so the SAMS office shows it live (it reads `live.json` on the
+  separate `live` branch every few seconds; nothing on `main` changes):
+  `python tests/live_status.py --desk <desk> --robot <robot> --task "<task>" "<first step>"`, then
+  `python tests/live_status.py --desk <desk> "<next step>"` for each main step, and `--done "<result>"` when finished.
+- Robots: Builder (new content, lectures), Bug Catcher (testing), Mechanic (code fixes), Second Opinion (medical review),
+  Guard (saved progress), Librarian (questions, figures, USMLE bank). One post per main step, not per command.
+- Plain public text only: no names, emails, keys or student information. If posting fails, carry on with the work.
+
 ## SAMS routine
 The scheduled Claude run that checks the site follows `tests/ROUTINE.md`.
