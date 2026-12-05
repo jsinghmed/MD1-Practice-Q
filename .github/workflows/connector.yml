@@ -1,0 +1,53 @@
+name: Deploy planner connector
+# Deploys connector/ to the owner's Cloudflare account and turns on the "Connect Claude" button.
+# Needs one repository secret: CLOUDFLARE_API_TOKEN ("Edit Cloudflare Workers" template).
+on:
+  push:
+    branches: [main]
+    paths: ["connector/**", "claude-ops.js", ".github/workflows/connector.yml"]
+  workflow_dispatch:
+permissions: {contents: write}
+concurrency: {group: connector, cancel-in-progress: false}
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - name: Waiting for the Cloudflare token
+        if: env.CLOUDFLARE_API_TOKEN == ''
+        run: echo "::notice::Add the CLOUDFLARE_API_TOKEN repository secret, then run this workflow again."
+      - name: Test
+        if: env.CLOUDFLARE_API_TOKEN != ''
+        run: node connector/test.mjs
+      - name: Deploy
+        if: env.CLOUDFLARE_API_TOKEN != ''
+        working-directory: connector
+        run: |
+          npx --yes wrangler@4 deploy 2>&1 | tee deploy.txt
+          # the signing key is made once and kept; changing it would sign everyone out
+          if ! npx --yes wrangler@4 secret list 2>/dev/null | grep -q TOKEN_KEY; then
+            openssl rand -hex 32 | npx --yes wrangler@4 secret put TOKEN_KEY
+          fi
+          grep -oE 'https://[a-z0-9.-]+\.workers\.dev' deploy.txt | head -1 > url.txt
+          test -s url.txt
+      - name: Turn on the button
+        if: env.CLOUDFLARE_API_TOKEN != ''
+        run: |
+          URL=$(cat connector/url.txt)
+          echo "Connector: $URL" >> "$GITHUB_STEP_SUMMARY"
+          if ! grep -q "\"$URL\"" claude-planner-url.js; then
+            sed -i -E "s#window.JJ_CLAUDE_URL = \"[^\"]*\";#window.JJ_CLAUDE_URL = \"$URL\";#" claude-planner-url.js
+            V=$(grep -oE 'claude-planner-url.js\?v=[0-9]+' index.html | grep -oE '[0-9]+$'); N=$((V+1))
+            sed -i "s#claude-planner-url.js?v=$V#claude-planner-url.js?v=$N#" index.html
+            sed -i -E "s#const JJ_BUILD = \"[0-9]+\"#const JJ_BUILD = \"$(date -u +%Y%m%d%H%M%S)\"#" index.html
+            git config user.name "JJ QBank deploy"; git config user.email "deploy@jjqbank.invalid"
+            git add claude-planner-url.js index.html
+            git commit -m "Turn on Connect Claude: connector is live at $URL"
+            git pull --rebase && git push
+          fi
