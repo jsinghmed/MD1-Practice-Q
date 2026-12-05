@@ -52,21 +52,17 @@
    "t": "2026-12-05T08:52:23Z"
   },
   "usmle": {
-   "task": "Rename the two USMLE boxes",
+   "task": "Mehlman chip on lectures from the NBME Biochemistry set",
    "steps": [
     {
-     "t": "2026-12-05T15:50:21Z",
-     "text": "Renaming to UWorld and Mehlman"
-    },
-    {
-     "t": "2026-12-05T15:50:50Z",
-     "text": "USMLE module boxes renamed UWorld and Mehlman"
+     "t": "2026-12-05T15:57:46Z",
+     "text": "Matching the 566 NBME Biochemistry questions to lectures"
     }
    ],
-   "robot": "Builder",
-   "state": "done",
-   "step": "USMLE module boxes renamed UWorld and Mehlman",
-   "t": "2026-12-05T15:50:50Z"
+   "robot": "Librarian",
+   "state": "working",
+   "step": "Matching the 566 NBME Biochemistry questions to lectures",
+   "t": "2026-12-05T15:57:46Z"
   }
  },
  "feed": [
@@ -197,7 +193,15 @@
    "state": "done",
    "task": "Rename the two USMLE boxes",
    "text": "USMLE module boxes renamed UWorld and Mehlman"
+  },
+  {
+   "t": "2026-12-05T15:57:46Z",
+   "desk": "usmle",
+   "robot": "Librarian",
+   "state": "working",
+   "task": "Mehlman chip on lectures from the NBME Biochemistry set",
+   "text": "Matching the 566 NBME Biochemistry questions to lectures"
   }
  ],
- "updated": "2026-12-05T15:50:50Z"
+ "updated": "2026-12-05T15:57:46Z"
 }
