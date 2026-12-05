@@ -1864,7 +1864,7 @@ function courseQ(){ const f = usmF(); return f ? course().items.filter(q=>usmIn(
 function courseSecs(){ const f = usmF(); return f ? course().sections.filter(x=>usmIn(x.prefix, f)) : course().sections; }
 function usmSetsHTML(){
   const all = course().items.filter(q=>q.type!=="reveal");
-  const defs = [["usmle","USMLE style","USMLE Step 1 style questions, by subject"],["nbme","NBME style","NBME style questions"]];
+  const defs = [["usmle","UWorld","USMLE Step 1 questions, by subject"],["nbme","Mehlman","NBME style questions"]];
   return `<div class="usmsets" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:14px 0">` + defs.map(([k,n,d])=>{
     const st = idStats(all.filter(q=>usmIn(q.pfx,k)).map(q=>q.id));
     return `<button class="card dcard usmbox" data-usmset="${k}" style="text-align:left;cursor:pointer;padding:22px"><div class="dch"><h3 style="font-size:20px">${n}</h3></div><p class="muted" style="margin:4px 0 12px">${d}</p><b style="font-size:26px">${st.n.toLocaleString()}</b> <span class="muted">questions</span><div class="muted" style="margin-top:6px">${st.done.toLocaleString()} answered${st.done ? " · "+Math.round(st.ok*100/st.done)+"% correct" : ""}</div></button>`; }).join("") + `</div>`;
@@ -4397,7 +4397,7 @@ function genBlueprintCard(){
     <table class="rec"><thead><tr><th>Blueprint topic</th><th>Questions</th><th>Answered</th><th>Your accuracy</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 const _renderQBank0 = renderQBank;
-renderQBank = function(){ _renderQBank0(); if (S.course==="usmle" && S.usmSet) { const pg = document.querySelector("#main .page"); if (pg) pg.insertAdjacentHTML("afterbegin", `<div style="margin:0 0 10px"><button class="pbtn" data-usmset="">&larr; USMLE style and NBME style</button> <b style="margin-left:8px">${S.usmSet==="nbme"?"NBME style":"USMLE style"}</b></div>`); } };
+renderQBank = function(){ _renderQBank0(); if (S.course==="usmle" && S.usmSet) { const pg = document.querySelector("#main .page"); if (pg) pg.insertAdjacentHTML("afterbegin", `<div style="margin:0 0 10px"><button class="pbtn" data-usmset="">&larr; UWorld and Mehlman</button> <b style="margin-left:8px">${S.usmSet==="nbme"?"Mehlman":"UWorld"}</b></div>`); } };
 function idStats(ids){ let done = 0, ok = 0, bad = 0; ids.forEach(id=>{ const q = byId[id]; if (!q || !answered(q,S)) return; done++; if (status(q,S)==="ok") ok++; else bad++; }); return {n:ids.length, done, ok, bad}; }
 function qbBar(st){ return `<span class="qbbar"><i class="ok" style="width:${st.n?st.ok*100/st.n:0}%"></i><i class="bad" style="width:${st.n?st.bad*100/st.n:0}%"></i></span>`; }
 // ---------- QBank: one page to pick subjects, lectures, topics and filters, then start (USMLE-style) ----------
