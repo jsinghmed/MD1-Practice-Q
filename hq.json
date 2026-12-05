@@ -53,8 +53,12 @@
    "color": "#7c3aed",
    "status": "SAMS office is running with automated checks and the scheduled check-up.",
    "todo": [],
-   "waiting": [],
+   "waiting": [
+    "Approve or skip the Dr. Sage suggestion: balance choice lengths in up to 10 CVS Final Practice Quiz questions"
+   ],
+   "updated": "2026-12-05",
    "done": [
+    "2026-12-05: Scheduled check-up: checks and live monitor healthy; one Dr. Sage suggestion posted",
     "2026-12-05: Second Opinion reviewed 80 more CRS Physiology questions (circulations, heart sounds, murmurs, study guide); 1 finding",
     "2026-12-05: Second Opinion reviewed 40 Gas Exchange questions (Lecture 18 and its NBME); no problems found",
     "2026-12-04: Scheduled 40-question medical review turned off",
