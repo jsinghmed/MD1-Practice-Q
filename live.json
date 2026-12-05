@@ -52,25 +52,17 @@
    "t": "2026-12-05T08:52:23Z"
   },
   "usmle": {
-   "task": "USMLE module: two boxes (USMLE style, NBME style)",
+   "task": "Rename the two USMLE boxes",
    "steps": [
     {
-     "t": "2026-12-05T15:23:45Z",
-     "text": "Reading how the USMLE module is laid out"
-    },
-    {
-     "t": "2026-12-05T15:24:39Z",
-     "text": "Testing the USMLE style / NBME style boxes"
-    },
-    {
-     "t": "2026-12-05T15:38:17Z",
-     "text": "USMLE module now opens to USMLE style and NBME style boxes"
+     "t": "2026-12-05T15:50:21Z",
+     "text": "Renaming to UWorld and Mehlman"
     }
    ],
    "robot": "Builder",
-   "state": "done",
-   "step": "USMLE module now opens to USMLE style and NBME style boxes",
-   "t": "2026-12-05T15:38:17Z"
+   "state": "working",
+   "step": "Renaming to UWorld and Mehlman",
+   "t": "2026-12-05T15:50:21Z"
   }
  },
  "feed": [
@@ -185,7 +177,15 @@
    "state": "done",
    "task": "USMLE module: two boxes (USMLE style, NBME style)",
    "text": "USMLE module now opens to USMLE style and NBME style boxes"
+  },
+  {
+   "t": "2026-12-05T15:50:21Z",
+   "desk": "usmle",
+   "robot": "Builder",
+   "state": "working",
+   "task": "Rename the two USMLE boxes",
+   "text": "Renaming to UWorld and Mehlman"
   }
  ],
- "updated": "2026-12-05T15:38:17Z"
+ "updated": "2026-12-05T15:50:21Z"
 }
