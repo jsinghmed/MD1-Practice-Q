@@ -2,33 +2,17 @@
  "about": "Live status for the SAMS office, written by tests/live_status.py. Public: no names, emails or keys.",
  "work": {
   "qbank": {
-   "task": "Make SAMS show live work",
+   "task": "Add the Study Planner connector (off until deployed)",
    "steps": [
     {
-     "t": "2026-12-05T00:12:21Z",
-     "text": "Setting up the live status feed"
-    },
-    {
-     "t": "2026-12-05T00:12:24Z",
-     "text": "Writing the live view in the SAMS office"
-    },
-    {
-     "t": "2026-12-05T00:13:52Z",
-     "text": "Testing the live view and running the site checks"
-    },
-    {
-     "t": "2026-12-05T00:24:40Z",
-     "text": "Checks passed, pushing the live view to SAMS"
-    },
-    {
-     "t": "2026-12-05T00:24:46Z",
-     "text": "Live view is on the SAMS site"
+     "t": "2026-12-05T17:46:51Z",
+     "text": "Applying the connector patch"
     }
    ],
    "robot": "Builder",
-   "state": "done",
-   "step": "Live view is on the SAMS site",
-   "t": "2026-12-05T00:24:46Z"
+   "state": "working",
+   "step": "Applying the connector patch",
+   "t": "2026-12-05T17:46:51Z"
   },
   "sams": {
    "task": "Scheduled site check-up",
@@ -237,7 +221,15 @@
    "state": "done",
    "task": "Rename chips: USMLE to UWorld, UWorld to UWorld ID",
    "text": "Chips renamed: UWorld and UWorld ID"
+  },
+  {
+   "t": "2026-12-05T17:46:51Z",
+   "desk": "qbank",
+   "robot": "Builder",
+   "state": "working",
+   "task": "Add the Study Planner connector (off until deployed)",
+   "text": "Applying the connector patch"
   }
  ],
- "updated": "2026-12-05T16:09:02Z"
+ "updated": "2026-12-05T17:46:51Z"
 }
