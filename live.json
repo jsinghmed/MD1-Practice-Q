@@ -52,25 +52,17 @@
    "t": "2026-12-05T08:52:23Z"
   },
   "usmle": {
-   "task": "Redo NBME Biochemistry figures from new document",
+   "task": "USMLE module: two boxes (USMLE style, NBME style)",
    "steps": [
     {
-     "t": "2026-12-05T15:06:25Z",
-     "text": "Reading the new document"
-    },
-    {
-     "t": "2026-12-05T15:09:54Z",
-     "text": "Writing the corrected NBME Biochemistry bank"
-    },
-    {
-     "t": "2026-12-05T15:21:03Z",
-     "text": "NBME Biochemistry figures moved to the right places"
+     "t": "2026-12-05T15:23:45Z",
+     "text": "Reading how the USMLE module is laid out"
     }
    ],
-   "robot": "Librarian",
-   "state": "done",
-   "step": "NBME Biochemistry figures moved to the right places",
-   "t": "2026-12-05T15:21:03Z"
+   "robot": "Builder",
+   "state": "working",
+   "step": "Reading how the USMLE module is laid out",
+   "t": "2026-12-05T15:23:45Z"
   }
  },
  "feed": [
@@ -161,7 +153,15 @@
    "state": "done",
    "task": "Redo NBME Biochemistry figures from new document",
    "text": "NBME Biochemistry figures moved to the right places"
+  },
+  {
+   "t": "2026-12-05T15:23:45Z",
+   "desk": "usmle",
+   "robot": "Builder",
+   "state": "working",
+   "task": "USMLE module: two boxes (USMLE style, NBME style)",
+   "text": "Reading how the USMLE module is laid out"
   }
  ],
- "updated": "2026-12-05T15:21:03Z"
+ "updated": "2026-12-05T15:23:45Z"
 }
