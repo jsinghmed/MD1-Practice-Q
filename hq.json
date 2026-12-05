@@ -1,6 +1,6 @@
 {
  "about": "Project HQ for the SAMS office. One desk per project chat. This file is public: no names, emails, keys or student information. Claude updates the desk it worked on at the end of every session. Desks talk to each other through \"messages\": a chat posts {id, from, to, date, status: open, text}; the receiving chat handles it at its next session and sets status done with a one-line reply.",
- "updated": "2026-12-04",
+ "updated": "2026-12-05",
  "desks": [
   {
    "id": "qbank",
@@ -53,6 +53,7 @@
    "todo": [],
    "waiting": [],
    "done": [
+    "2026-12-05: Second Opinion reviewed 40 Gas Exchange questions (Lecture 18 and its NBME); no problems found",
     "2026-12-04: Scheduled 40-question medical review turned off",
     "Wrote the site rulebook, automated checks and the scheduled check-up routine",
     "Built the owner-only SAMS office with a 3D room and moving robots",
