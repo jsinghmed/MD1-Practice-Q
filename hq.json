@@ -24,6 +24,8 @@
     "Decide on making the site private: Cloudflare Pages plus Cloudflare Access, free under 50 users"
    ],
    "done": [
+    "2026-12-05: Every mock exam now uses an exam-software style screen (number strip with scrollbar, flag, cross-out eye, Previous/Next); NBME and QBank timed tests keep the USMLE screen",
+    "2026-12-05: New Ethics Final Mock: 50 original questions weighted to the final blueprint, kept out of the QBank so the mock stays unseen",
     "2026-12-04: SAMS shows live work: robots light up with what each session is doing, and new updates load on their own",
     "2026-12-04: Live site monitor checks jjqbank.com every hour and opens a GitHub issue if anything breaks",
     "2026-12-04: USMLE chip shows progress and a checkmark when done",
@@ -42,9 +44,10 @@
     "The 5 biochemistry questions join the existing CRS Biochemistry NBME bank, not a separate quiz; their explanations are kept.",
     "Only the USMLE chat adds USMLE links; each lecture report ends with a paste-ready lecture key.",
     "The NBME bank and guide are named Respiratory, not Respiratory & Blood.",
-    "Every session posts its main steps live with tests/live_status.py so SAMS shows the work as it happens."
+    "Every session posts its main steps live with tests/live_status.py so SAMS shows the work as it happens.",
+    "All mock exams use the exam-software style screen with no layout switch; NBME dashboard and QBank timed tests keep the USMLE screen."
    ],
-   "updated": "2026-12-04"
+   "updated": "2026-12-05"
   },
   {
    "id": "sams",

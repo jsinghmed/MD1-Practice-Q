@@ -1450,7 +1450,7 @@ button.dst:hover{background:var(--hover)}
 #hlmBox{position:fixed;inset:0;pointer-events:none;z-index:60}#hlmBox i{position:fixed;border:2px dashed #2563eb;border-radius:5px;background:rgba(37,99,235,.06)}
 #hlmHint{position:fixed;left:50%;bottom:72px;transform:translateX(-50%);z-index:61;display:flex;gap:14px;align-items:center;background:#1e3a5f;color:#fff;border-radius:99px;padding:8px 18px;font-size:13px;box-shadow:0 6px 20px rgba(0,0,0,.25);white-space:nowrap}
 #hlmHint span{opacity:.85}
-/* ---- Mock exam interface (Genetics & Ethics mocks) ---- */
+/* ---- Mock exam interface (every mock exam) ---- */
 html.exm-on, html.exm-on body{overflow:hidden}
 .exm{position:fixed;inset:0;z-index:9000;display:flex;flex-direction:column;background:#fcfcfb;color:#1d1d1f;font-family:Arial,"Helvetica Neue",Helvetica,sans-serif;color-scheme:light}
 .exm[hidden]{display:none}
@@ -1462,8 +1462,10 @@ html.exm-on, html.exm-on body{overflow:hidden}
 .exfilter span{font-size:20px;line-height:1;font-weight:700;margin-top:-3px}
 .exfilter.on{color:#1b4f86;font-weight:700}
 .exsc{background:none;border:0;color:#3a3d42;padding:14px 0 10px;width:100%;display:flex;justify-content:center}
-.exnav{flex:1;overflow-y:auto;scrollbar-width:thin;display:flex;flex-direction:column;align-items:center;gap:17px;padding:8px 0 8px;width:100%;border-right:6px solid transparent}
-.exnav::-webkit-scrollbar{width:6px}.exnav::-webkit-scrollbar-thumb{background:#c4c7cc;border-radius:3px}
+.exnav{flex:1;overflow-y:scroll;display:flex;flex-direction:column;align-items:center;gap:17px;padding:8px 0 8px;width:100%}
+.exnav::-webkit-scrollbar,.exmain::-webkit-scrollbar{width:8px}.exnav::-webkit-scrollbar-button,.exmain::-webkit-scrollbar-button{display:none;height:0}.exnav::-webkit-scrollbar-track,.exmain::-webkit-scrollbar-track{background:transparent}
+.exnav::-webkit-scrollbar-thumb,.exmain::-webkit-scrollbar-thumb{background:#a9adb3;border-radius:4px;min-height:40px}.exnav::-webkit-scrollbar-thumb:hover,.exmain::-webkit-scrollbar-thumb:hover{background:#8d9197}
+@supports not selector(::-webkit-scrollbar){.exnav,.exmain{scrollbar-width:thin;scrollbar-color:#a9adb3 transparent}}
 .exn{position:relative;flex:none;width:55px;height:55px;border-radius:50%;border:0;background:transparent;color:#2b2e33;font-size:14px;display:flex;align-items:center;justify-content:center}
 .exn.ans{background:#1f4f86;color:#fff;box-shadow:0 1px 3px rgba(0,0,0,.35)}
 .exn.cur{background:#fff;color:#1f4f86;border:3px solid #1f4f86}
@@ -1603,10 +1605,11 @@ html.exm-on, html.exm-on body{overflow:hidden}
 <script src="crs-histology.js?v=3"></script>
 <script src="crs-genetics.js?v=4"></script>
 <script src="eth-final.js?v=2"></script>
+<script src="eth-mock.js?v=1"></script>
 <script src="pomo.js?v=3"></script>
 <script src="genetics-blueprint.js?v=1"></script>
 <script src="pbmr.js?v=1"></script>
-<script src="mocks.js?v=4"></script>
+<script src="mocks.js?v=5"></script>
 <script src="crs-anatomy.js?v=4"></script>
 <script src="crs-biochem.js?v=15"></script>
 <script src="crs-physiology.js?v=28"></script>
@@ -1729,6 +1732,8 @@ const SECTIONS = [
   {course:"gen", name:"Genetics", all:"All Genetics", prefix:"cgn", topics:window.CRS_GEN_TOPICS, hideTopics:true, qs:window.CRS_GEN_QUESTIONS,
    // The school's practice quizzes (Quiz 8–10), grouped by lecture, then topic; plus one list per final exam blueprint topic
    extra:lecExtras(window.CRS_GEN_LECTURES||[]).concat(window.GEN_BLUEPRINT && window.genBp ? window.GEN_BLUEPRINT.map(b=>({main:true, hide:true, name:b.k+". "+b.name, key:"Final Exam Blueprint · "+b.k, f:q=>window.genBp(q)===b.k})) : [])},
+  // Ethics Final Mock: questions for the mock exam only (see mocks.js); mockOnly keeps them out of the QBank, builder and search.
+  {course:"eth", name:"Ethics Final Mock", all:"Ethics Final Mock", prefix:"efm", topics:window.ETH_FIN_TOPICS||[], hideTopics:true, qs:window.ETH_MOCK_QUESTIONS, mockOnly:true},
   {course:"eth", name:"Ethics Final Review", all:"All Ethics Final Review", prefix:"efr", topics:window.ETH_FIN_TOPICS, hideTopics:true, qs:window.ETH_FIN_QUESTIONS,
    // One question per bullet of the final review sheet, grouped by the final exam blueprint lectures
    extra:lecExtras(window.ETH_FIN_LECTURES||[])},
@@ -1751,15 +1756,16 @@ const SECTIONS = [
 const Q = [], STATIC = [];
 SECTIONS.forEach(sec=>{
   const co = sec.course;
-  const qs = sec.qs.map((q,i)=>Object.assign({id:sec.prefix+(i+1), sec:sec.name, pfx:sec.prefix, num:i+1, course:co}, sec.nbme?{nbme:true}:{}, q));
+  const qs = sec.qs.map((q,i)=>Object.assign({id:sec.prefix+(i+1), sec:sec.name, pfx:sec.prefix, num:i+1, course:co}, sec.nbme?{nbme:true}:{}, sec.mockOnly?{mockq:true}:{}, q));
   sec.items = qs; Q.push(...qs);
+  if (sec.mockOnly) return;   // mock-exam-only questions: kept out of the QBank lists, counts and test builder
   STATIC.push({key:sec.prefix+":all", name:sec.all, sec:sec.name, pfx:sec.prefix, course:co, head:true, ids:qs.map(q=>q.id), kind:"static", nbme:!!sec.nbme});
   if (!sec.hideTopics) sec.topics.forEach(t=>{ const ids=qs.filter(q=>q.t===t).map(q=>q.id); if(ids.length) STATIC.push({key:sec.prefix+":t:"+t, name:t, sec:sec.name, pfx:sec.prefix, course:co, ids, kind:"static"}); });
   (sec.extra||[]).forEach(x=>{ const ids=qs.filter(x.f).map(q=>q.id); if(ids.length) STATIC.push({key:sec.prefix+":x:"+(x.key||x.name), name:x.name, sec:sec.name, pfx:sec.prefix, course:co, ids, sub:!x.main, hide:!!x.hide, kind:"static"}); });
 });
 const COURSE_BY_ID = Object.fromEntries(COURSES.map(c=>[c.id,c]));
 // NBME-style quizzes live in their own bank (NBME dashboard): kept out of the course sections, counts, review lists and test builder.
-COURSES.forEach(c=>{ c.sections = SECTIONS.filter(s=>s.course===c.id && !s.nbme); c.items = Q.filter(q=>q.course===c.id && !q.nbme); c.nbme = SECTIONS.filter(s=>s.course===c.id && s.nbme); });
+COURSES.forEach(c=>{ c.sections = SECTIONS.filter(s=>s.course===c.id && !s.nbme && !s.mockOnly); c.items = Q.filter(q=>q.course===c.id && !q.nbme && !q.mockq); c.nbme = SECTIONS.filter(s=>s.course===c.id && s.nbme); });
 const NBME_SECS = SECTIONS.filter(s=>s.nbme);
 const STATIC_BY_KEY = Object.fromEntries(STATIC.map(c=>[c.key,c]));
 const SEC_BY_PFX = Object.fromEntries(SECTIONS.map(s=>[s.prefix,s]));
@@ -3217,7 +3223,7 @@ function newsSeen(){ try { return localStorage.getItem("jj-news-seen") === (wind
 // USMLE-style interface (exam look). S.ui = "usmle" | "normal"; a test can override with t.ui.
 // =====================================================================
 let uNotes = false; try { uNotes = localStorage.getItem("msk-unotes")==="1"; } catch(e) {}
-function uiMode(c){ c = c || chap(); const t = c && c.test; if (c && c.ids && c.ids.length && c.ids.every(id=>byId[id] && byId[id].course==="usmle")) return "usmle"; const u = (t && t.ui) || S.ui || "usmle"; return u==="exam" ? "usmle" : u; }
+function uiMode(c){ c = c || chap(); const t = c && c.test; if (c && c.ids && c.ids.length && c.ids.every(id=>byId[id] && byId[id].course==="usmle")) return "usmle"; if (t && t.mock) return "usmle"; const u = (t && t.ui) || S.ui || "usmle"; return u==="exam" ? "usmle" : u; }
 function usmleOn(){ return view==="quiz" && !!chap() && uiMode()==="usmle"; }
 const UICO = {
   home:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/>',
@@ -3285,7 +3291,7 @@ function renderUBar(){
   h += `<span class="pomoSlot uslot"></span>`;
   h += textMenu();
   h += `<button class="ubtn" id="uTheme" title="Switch light / dark">${uico(light?"moon":"sun")}<span class="lb">${light?"Dark":"Light"}</span></button>`;
-  if (!(t && t.ui==="exam")) h += `<button class="ubtn" id="uSwitch" title="Switch to the normal JJ QBank layout">${uico("view")}<span class="lb">Normal view</span></button>`;
+  if (!(t && t.mock)) h += `<button class="ubtn" id="uSwitch" title="Switch to the normal JJ QBank layout">${uico("view")}<span class="lb">Normal view</span></button>`;
   h += `</div>`;
   $("ubar").innerHTML = h;
 
@@ -3312,11 +3318,11 @@ function renderUBar(){
 setInterval(()=>{ const el = $("uctime"); if (!el || !usmleOn()) return; const c = chap(); el.textContent = fmtTime(c.ids.reduce((a,id)=>a+(S.qtime[id]||0), 0)); }, 1000);
 window.addEventListener("resize", ()=>{ if (usmleOn()) uFixPad(); });
 // =====================================================================
-// Mock exam interface (Genetics & Ethics mocks): plain exam-software look, no other layouts offered.
+// Mock exam interface (every mock exam): plain exam-software look, no other layouts offered.
 // Only while the timed mock is running; after it ends the normal review and score report take over.
 // =====================================================================
 let exmFilter = "all", exmPanel = null;
-function exmOn(){ if (view!=="quiz") return false; const c = chap(), t = c && c.test; return !!(t && t.mock && t.ui==="exam" && timedActive()); }
+function exmOn(){ if (view!=="quiz") return false; const c = chap(), t = c && c.test; return !!(t && t.mock && timedActive()); }
 const EXI = {
   eye:'<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 5C6.5 5 2.7 8.6 1 12c1.7 3.4 5.5 7 11 7s9.3-3.6 11-7c-1.7-3.4-5.5-7-11-7zm0 11.5a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9zm0-2.3a2.2 2.2 0 1 0 0-4.4 2.2 2.2 0 0 0 0 4.4z"/></svg>',
   eyeOff:'<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 5C6.5 5 2.7 8.6 1 12c1.7 3.4 5.5 7 11 7s9.3-3.6 11-7c-1.7-3.4-5.5-7-11-7zm0 11.5a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9zm0-2.3a2.2 2.2 0 1 0 0-4.4 2.2 2.2 0 0 0 0 4.4z"/><path d="M3 3l18 18" stroke="#eff1f4" stroke-width="5.5" stroke-linecap="round"/><path d="M3 3l18 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
@@ -4456,7 +4462,7 @@ function homeGoogleBox(){
   return `<div class="hgoogle"><input id="homeGoogleIn" type="search" autocomplete="off" placeholder="Search Google… (opens in a new tab)"><button class="btn" id="homeGoogleGo">Google</button></div>`;
 }
 function homeSearchBox(){
-  return `<div class="hsearch"><span class="ic">⌕</span><input id="homeSearchIn" type="search" autocomplete="off" placeholder="Search all ${Q.length} questions across FBS, MSK and CRS…"></div>`;
+  return `<div class="hsearch"><span class="ic">⌕</span><input id="homeSearchIn" type="search" autocomplete="off" placeholder="Search all ${SEARCH_IDX.length} questions across FBS, MSK and CRS…"></div>`;
 }
 function mockCards(){
   return (window.JJ_MOCKS||[]).filter(m=>m.course===S.course).map(m=>{
@@ -4824,7 +4830,7 @@ function bCourses(){
 }
 function builderPool(poolK){
   const pf = POOLS.find(p=>p.k===(poolK||B.pool)).f, cs = bCourses();
-  return Q.filter(q=>cs.includes(q.course) && q.type!=="reveal" && B.secs[q.pfx] && B.tops[q.pfx+"|"+q.t] && pf(q) && bSysOk(q));
+  return Q.filter(q=>!q.mockq && cs.includes(q.course) && q.type!=="reveal" && B.secs[q.pfx] && B.tops[q.pfx+"|"+q.t] && pf(q) && bSysOk(q));
 }
 function bSysOk(q){ return q.course!=="crs" || !B.sys || B.sys==="all" || qSys(q)===B.sys; }
 function renderBuilder(){
@@ -5008,7 +5014,7 @@ const searchEntry = q=>({q, fields:[
   ["question", plainS(q.s)], ["choices", (q.c||[]).map(plainS).join(" · ")], ["answer", q.ans||""],
   ["explanation", [plainS(q.eh), q.se, q.e].filter(Boolean).join(" ")]
 ]});
-const SEARCH_IDX = Q.map(searchEntry);
+const SEARCH_IDX = Q.filter(q=>!q.mockq).map(searchEntry);
 function searchQs(terms, scope){
   const ts = terms.map(t=>t.toLowerCase()), res = [];
   SEARCH_IDX.forEach(x=>{
@@ -6204,7 +6210,7 @@ document.addEventListener("click", e=>{
   const os = t.closest("[data-opensec]");
   if (os) { S.openSec = os.dataset.opensec; save(); renderChaps(); $("side").classList.add("open"); const el = document.querySelector(".sec.open"); if (el) el.scrollIntoView({block:"start", behavior:"smooth"}); return; }
   if (t.closest("#moreTests")) { showAllTests = !showAllTests; renderChaps(); return; }
-  const mk = t.closest("[data-mock]"); if (mk) { const m = (window.JJ_MOCKS||[]).find(x=>x.id===mk.dataset.mock); if (m) startTest(m.ids.filter(id=>byId[id]), {name:m.title, mode:"timed", per:m.per, scr:true, ui:(m.course==="gen"||m.course==="eth") ? "exam" : "usmle", mock:m.id}); return; }
+  const mk = t.closest("[data-mock]"); if (mk) { const m = (window.JJ_MOCKS||[]).find(x=>x.id===mk.dataset.mock); if (m) startTest(m.ids.filter(id=>byId[id]), {name:m.title, mode:"timed", per:m.per, scr:true, ui:"exam", mock:m.id}); return; }
   const mr = t.closest("[data-mockrep]"); if (mr) { view = "report"; reportTest = +mr.dataset.mockrep; renderAll(); return; }
   if (t.closest("[data-fxcheat]")) {        // CRS Anatomy quick high-yield cheat sheet
     const w = document.createElement("div"); w.className = "fxov";
@@ -6882,6 +6888,7 @@ window.JJ_STATS = function(st){
   st = st || S; const s = {ans: st.ans || {}};
   const courses = {}, sections = [];
   SECTIONS.forEach(sec=>{
+    if (sec.mockOnly) return;
     const qs = sec.items, done = qs.filter(q=>answered(q,s)), ok = done.filter(q=>status(q,s)==="ok").length;
     sections.push({course:sec.course, name:(sec.nbme?"NBME · ":"")+sec.name, total:qs.length, answered:done.length, correct:ok});
     if (sec.nbme) return;
@@ -6897,7 +6904,7 @@ window.JJ_STATS = function(st){
 // ---- Updates: version.json says which version is live. When it's newer than this page, a card offers a refresh
 // (skips the logo intro). After a refresh to a new version, "What's new" lists every change since the last one seen.
 const JJ_VERSION = "2026-12-04b";
-const JJ_BUILD = "20261205002443";      // changes on every push, quiet ones included
+const JJ_BUILD = "20261205161750";      // changes on every push, quiet ones included
 const UPD_ICON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>';
 let updLater = "";
 async function updFetch(){ const r = await fetch("version.json?t=" + Date.now(), {cache:"no-store"}); if (!r.ok) throw new Error(r.status); return r.json(); }
