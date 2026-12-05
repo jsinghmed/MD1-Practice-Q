@@ -16,6 +16,7 @@ personal emails, private student information or restricted material in it.
 - Always ask first: answer keys, the meaning of a question, medical content, and any deletion.
 - While working, run only the check group you need; run the full set once before pushing.
 - Changes that only touch `hq.json` (and this file) skip the full test suite: push straight away as a quiet update.
+- Small changes (labels, names, layout of a page) skip the full suite: run only the one quick group that covers what changed, push, and let GitHub run the full set after the push. Anything touching questions, answer keys, choices, question IDs or saved progress still gets the full suite before the push.
 
 ## Publishing
 - If the owner has not said, ask: "quiet update or normal update?"
