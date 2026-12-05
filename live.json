@@ -52,25 +52,17 @@
    "t": "2026-12-05T08:52:23Z"
   },
   "usmle": {
-   "task": "Mehlman chip on lectures from the NBME Biochemistry set",
+   "task": "Rename chips: USMLE to UWorld, UWorld to UWorld ID",
    "steps": [
     {
-     "t": "2026-12-05T15:57:46Z",
-     "text": "Matching the 566 NBME Biochemistry questions to lectures"
-    },
-    {
-     "t": "2026-12-05T15:58:41Z",
-     "text": "Adding the Mehlman chip to the lectures"
-    },
-    {
-     "t": "2026-12-05T16:00:33Z",
-     "text": "Mehlman chip on 9 CRS Biochemistry lectures (76 questions)"
+     "t": "2026-12-05T16:08:44Z",
+     "text": "Renaming the chips"
     }
    ],
-   "robot": "Librarian",
-   "state": "done",
-   "step": "Mehlman chip on 9 CRS Biochemistry lectures (76 questions)",
-   "t": "2026-12-05T16:00:33Z"
+   "robot": "Builder",
+   "state": "working",
+   "step": "Renaming the chips",
+   "t": "2026-12-05T16:08:44Z"
   }
  },
  "feed": [
@@ -225,7 +217,15 @@
    "state": "done",
    "task": "Mehlman chip on lectures from the NBME Biochemistry set",
    "text": "Mehlman chip on 9 CRS Biochemistry lectures (76 questions)"
+  },
+  {
+   "t": "2026-12-05T16:08:44Z",
+   "desk": "usmle",
+   "robot": "Builder",
+   "state": "working",
+   "task": "Rename chips: USMLE to UWorld, UWorld to UWorld ID",
+   "text": "Renaming the chips"
   }
  ],
- "updated": "2026-12-05T16:00:33Z"
+ "updated": "2026-12-05T16:08:44Z"
 }
