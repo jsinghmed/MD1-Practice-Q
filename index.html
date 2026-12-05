@@ -1857,8 +1857,18 @@ const REVIEW = [
 // "In 100 Concepts" is no longer listed, but old saved links to it still open.
 const REVIEW_BY_K = Object.fromEntries(REVIEW.concat([{k:"c100", label:"In 100 Concepts", icon:"", f:q=>!!q.c100}]).map(r=>[r.k,r]));
 function course(){ return COURSE_BY_ID[S.course]; }
-function courseQ(){ return course().items; }
-function courseSecs(){ return course().sections; }
+// USMLE module: two sets, "USMLE style" and "NBME style" (prefix usnb). S.usmSet picks one; empty = the two boxes.
+function usmF(){ return S.course==="usmle" ? S.usmSet : null; }
+function usmIn(pfx, k){ return (pfx==="usnb") === (k==="nbme"); }
+function courseQ(){ const f = usmF(); return f ? course().items.filter(q=>usmIn(q.pfx, f)) : course().items; }
+function courseSecs(){ const f = usmF(); return f ? course().sections.filter(x=>usmIn(x.prefix, f)) : course().sections; }
+function usmSetsHTML(){
+  const all = course().items.filter(q=>q.type!=="reveal");
+  const defs = [["usmle","USMLE style","USMLE Step 1 style questions, by subject"],["nbme","NBME style","NBME style questions"]];
+  return `<div class="usmsets" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:14px 0">` + defs.map(([k,n,d])=>{
+    const st = idStats(all.filter(q=>usmIn(q.pfx,k)).map(q=>q.id));
+    return `<button class="card dcard usmbox" data-usmset="${k}" style="text-align:left;cursor:pointer;padding:22px"><div class="dch"><h3 style="font-size:20px">${n}</h3></div><p class="muted" style="margin:4px 0 12px">${d}</p><b style="font-size:26px">${st.n.toLocaleString()}</b> <span class="muted">questions</span><div class="muted" style="margin-top:6px">${st.done.toLocaleString()} answered${st.done ? " · "+Math.round(st.ok*100/st.done)+"% correct" : ""}</div></button>`; }).join("") + `</div>`;
+}
 function testCourses(t){ return t.courses && t.courses.length ? t.courses : [t.course||"msk"]; }
 function isMixed(t){ return !!t && testCourses(t).length > 1; }
 function courseTests(){ return S.tests.filter(t=>!t.nbme && testCourses(t).includes(S.course)); }
@@ -4318,6 +4328,7 @@ function usmleWire(){
     } catch(e) { if (msg) msg.textContent = "Upload failed: " + (e.message||e); } };
 }
 function renderHome(){
+  if (S.course==="usmle" && S.usmSet) S.usmSet = null;
   const all = courseQ(), done = all.filter(q=>answered(q,S)), ok = done.filter(q=>status(q,S)==="ok").length;
   if (!all.length) {
     if (course().adminOnly) { showPage(`<div class="page"><div class="hero"><div><h2>${esc(course().full)}</h2><p class="sub">Admins only</p></div></div>${usmleCard()}</div>`); return; }
@@ -4351,6 +4362,7 @@ function renderHome(){
   }
   if (S.course==="gen" && window.GEN_BLUEPRINT) h += genBlueprintCard();
   if (course().adminOnly) h += usmleCard();
+  if (S.course==="usmle" && usmleOK) h += usmSetsHTML();
   h += `<div class="dgrid2">${window.JJP ? JJP.dashPlanner() : ""}<div class="dcol">${window.JJP ? JJP.dashProgress() + JJP.dashExams() : ""}</div></div>`;
   showPage(h + `</div>`);
 }
@@ -4384,6 +4396,8 @@ function genBlueprintCard(){
   return `<div class="card dcard drec"><div class="dch"><h3>Final exam blueprint</h3><span class="dmeta">60–70 questions on 9 topics · tap a topic to see its objectives</span></div>
     <table class="rec"><thead><tr><th>Blueprint topic</th><th>Questions</th><th>Answered</th><th>Your accuracy</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
+const _renderQBank0 = renderQBank;
+renderQBank = function(){ _renderQBank0(); if (S.course==="usmle" && S.usmSet) { const pg = document.querySelector("#main .page"); if (pg) pg.insertAdjacentHTML("afterbegin", `<div style="margin:0 0 10px"><button class="pbtn" data-usmset="">&larr; USMLE style and NBME style</button> <b style="margin-left:8px">${S.usmSet==="nbme"?"NBME style":"USMLE style"}</b></div>`); } };
 function idStats(ids){ let done = 0, ok = 0, bad = 0; ids.forEach(id=>{ const q = byId[id]; if (!q || !answered(q,S)) return; done++; if (status(q,S)==="ok") ok++; else bad++; }); return {n:ids.length, done, ok, bad}; }
 function qbBar(st){ return `<span class="qbbar"><i class="ok" style="width:${st.n?st.ok*100/st.n:0}%"></i><i class="bad" style="width:${st.n?st.bad*100/st.n:0}%"></i></span>`; }
 // ---------- QBank: one page to pick subjects, lectures, topics and filters, then start (USMLE-style) ----------
@@ -4414,6 +4428,7 @@ function qxPool(X, T){ // selected ids in display order (before filters); nothin
 }
 function qxCnt(ids, X){ let n = 0; ids.forEach(id=>{ if (qxPass(byId[id], X)) n++; }); return n; }
 function renderQBank(){
+  if (S.course==="usmle" && usmleOK && !S.usmSet) { showPage(`<div class="page dash2 qbp"><div class="hero"><div><h2>USMLE QBank</h2><p class="sub">Pick a question set</p></div></div>${usmSetsHTML()}</div>`); return; }
   const secs = courseSecs();
   if (!secs.length) { showPage(`<div class="page dash2 qbp"><div class="card dcard pempty big">No ${esc(course().name)} questions yet.</div></div>`); return; }
   const X = qxState(), T = qxTree(), allQ = courseQ().filter(q=>q.type!=="reveal");
@@ -6065,6 +6080,7 @@ document.addEventListener("click", e=>{
       const fm = (window.JJ_MOCKS||[]).find(m=>m.course===S.course); if (k==="as" && fm) S.mockV = fm.id;
       const home = {qb:"qbank", as:"assess", thx:"thorax", nb:"guides"}[k];
       if (op && home && view!==home) { view = home; $("side").classList.remove("open"); renderAll(); $("main").scrollTo({top:0}); } else renderChaps(); return; } }
+  { const us = t.closest("[data-usmset]"); if (us) { S.usmSet = us.dataset.usmset || null; save(); view = "qbank"; renderAll(); $("main").scrollTo({top:0}); return; } }
   { const qs = t.closest("[data-qbsec]"); if (qs) { S.qbSec = qs.dataset.qbsec; S.openSec = qs.dataset.qbsec; save(); if (view!=="qbank") { view = "qbank"; renderAll(); $("main").scrollTo({top:0}); } else renderQBank(); return; } }
   { const qt = t.closest("[data-qbt]"); if (qt) { QB_OPEN[qt.dataset.qbt] = !QB_OPEN[qt.dataset.qbt]; renderQBank(); return; } }
   if (t.closest("#qbToggle")) { if (["quiz","builder","report","search"].includes(view)) { S.qbOpen = true; } else S.qbOpen = !qbOpen(); save(); renderChaps(); return; }

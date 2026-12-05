@@ -224,6 +224,51 @@ def usmle_image_problems(browser, base):
         return ["USMLE bank pictures do not reach the shown questions (%s of 9 test banks still blank)" % bad]
     finally: pg.close()
 
+def usmle_sets_problems(browser, base):
+    """USMLE module has two boxes (USMLE style, NBME style); each opens only its own questions. Uses a made-up key and test banks."""
+    try: from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+    except ImportError: return []
+    import base64, gzip
+    b64 = lambda b: base64.urlsafe_b64encode(b).decode().rstrip("=")
+    dk, pk = os.urandom(32), os.urandom(32)
+    def enc(key, data): iv = os.urandom(12); return iv + AESGCM(key).encrypt(iv, data, None)
+    files = {"usb-keys.json": json.dumps({"w": [b64(enc(pk, dk))]}).encode()}
+    for i in range(9):
+        pre = "usnb" if i == 8 else "zzs%d" % i
+        sec = {"course": "usmle", "name": "Set test %d" % i, "all": "All", "prefix": pre, "topics": ["T"], "qs": [{"t": "T", "s": "Stem", "c": ["one", "two"], "a": 0, "e": "why", "w": ["", "no"]}]}
+        files["usb-%d.bin" % (i + 1)] = enc(dk, gzip.compress(json.dumps({"sections": [sec]}).encode()))
+        files["usi-%d.bin" % (i + 1)] = enc(dk, gzip.compress(json.dumps({"images": []}).encode()))
+    pg = browser.new_page()
+    def route(r):
+        u = r.request.url; name = u.split("?")[0].rsplit("/", 1)[-1]
+        if not u.startswith(base): return r.abort()
+        if name in files: return r.fulfill(body=files[name])
+        if "firebase-config.js" in u: return r.fulfill(body="window.JJ_FIREBASE=null;window.JJ_ADMINS=[];", content_type="text/javascript")
+        if u.split("?")[0] == base + "index.html":
+            src = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
+            return r.fulfill(body=src.replace(HOOK, HOOK + " window.__J3=()=>({S,usmleLoadEnc,courseSecs,courseQ,renderAll,idStats,setView:v=>{view=v}});"), content_type="text/html")
+        return r.continue_()
+    pg.route("**/*", route)
+    try:
+        pg.goto(base + "index.html", wait_until="load", timeout=120000)
+        err = pg.evaluate("k=>__J3().usmleLoadEnc(k).then(()=>'',e=>String(e))", b64(pk))
+        if err: return ["USMLE set test bank did not load: " + err[:120]]
+        r = pg.evaluate("""()=>{ const {S,courseSecs,courseQ,renderAll,setView} = __J3(), o = {}; S.course = "usmle"; S.usmSet = null; setView("home"); renderAll();
+          o.boxes = document.querySelectorAll("#main [data-usmset]").length;
+          setView("qbank"); renderAll(); o.pick = document.querySelectorAll("#main [data-usmset]").length;
+          S.usmSet = "nbme"; renderAll(); o.nb = courseSecs().map(x=>x.prefix).join(); o.nbq = courseQ().length; o.back = !!document.querySelector('#main [data-usmset=""]');
+          S.usmSet = "usmle"; renderAll(); o.us = courseSecs().length; o.usq = courseQ().length; o.usnb = courseSecs().some(x=>x.prefix==="usnb");
+          setView("home"); renderAll(); o.reset = S.usmSet; o.all = courseQ().length; return o; }""")
+        bad = []
+        if r["boxes"] != 2: bad.append("the USMLE dashboard does not show the two boxes")
+        if r["pick"] != 2: bad.append("the USMLE QBank page does not start with the two boxes")
+        if r["nb"] != "usnb" or r["nbq"] != 1 or not r["back"]: bad.append("the NBME style box does not open only the NBME questions")
+        if r["us"] != 8 or r["usq"] != 8 or r["usnb"]: bad.append("the USMLE style box does not open only the USMLE questions")
+        if r["reset"] is not None or r["all"] != 9: bad.append("the USMLE dashboard does not go back to both sets")
+        return bad
+    except Exception as e: return ["USMLE set boxes could not be tested: " + str(e)[:120]]
+    finally: pg.close()
+
 def main():
     args = sys.argv[1:]; accept = "--accept" in args
     groups = [a for a in args if a in GROUPS] or GROUPS
@@ -289,6 +334,7 @@ def main():
                             k = re.sub(r"^\./", "", r).split("?")[0]
                             if k not in keys and not os.path.exists(os.path.join(ROOT, k)): issue("figures", "%s missing figure %s" % (q["id"], k))
                     for m in usmle_image_problems(browser, base): issue("figures", m)
+                    for m in usmle_sets_problems(browser, base): issue("figures", m)
             if "pages" in groups:
                 for f in sorted(glob.glob(os.path.join(ROOT, "*.html"))):
                     name = os.path.basename(f)
