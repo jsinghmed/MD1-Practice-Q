@@ -89,6 +89,7 @@
    "status": "Admin-only USMLE Bank, Medical Library and lecture links are live: 48 of 49 CRS lectures, the 5 Genetics lectures and CRS Physiology Lecture 18 are linked.",
    "todo": [
     "Add each new CRS lecture to the USMLE link list (the lecture chat sends the exact lecture key)",
+    "Make the NBME Biochemistry percent-correct live, starting from the percentages in the document",
     "Write library overviews for Pathophysiology (176 topics), then Anatomy (195 topics)",
     "Fix the one library entry that still has quiz-style wording",
     "Optional: link MSK and other courses, or link at question level instead of lecture level"
@@ -100,6 +101,7 @@
     "Decide what comes next: question-level links or other courses"
    ],
    "done": [
+    "2026-12-05: Added the NBME Biochemistry set (566 questions) as its own section in the USMLE module, separate from USMLE links; percentages show after answering",
     "2026-12-05: Fixed USMLE bank pictures not showing (they filled in hidden copies); added a check so it cannot come back",
     "USMLE chip on CRS lectures opens the matched questions as a quiz (837 links across 514 questions; Heart Tubes has no match)",
     "USMLE chip on the 5 Genetics lectures",
