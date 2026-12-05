@@ -50,6 +50,19 @@
    "state": "done",
    "step": "Site healthy; all checks passed; one suggestion waiting for approval",
    "t": "2026-12-05T08:52:23Z"
+  },
+  "usmle": {
+   "task": "Redo NBME Biochemistry figures from new document",
+   "steps": [
+    {
+     "t": "2026-12-05T15:06:25Z",
+     "text": "Reading the new document"
+    }
+   ],
+   "robot": "Librarian",
+   "state": "working",
+   "step": "Reading the new document",
+   "t": "2026-12-05T15:06:25Z"
   }
  },
  "feed": [
@@ -116,7 +129,15 @@
    "state": "done",
    "task": "Scheduled site check-up",
    "text": "Site healthy; all checks passed; one suggestion waiting for approval"
+  },
+  {
+   "t": "2026-12-05T15:06:25Z",
+   "desk": "usmle",
+   "robot": "Librarian",
+   "state": "working",
+   "task": "Redo NBME Biochemistry figures from new document",
+   "text": "Reading the new document"
   }
  ],
- "updated": "2026-12-05T08:52:23Z"
+ "updated": "2026-12-05T15:06:25Z"
 }
