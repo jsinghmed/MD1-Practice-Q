@@ -1768,6 +1768,8 @@ const COURSE_BY_ID = Object.fromEntries(COURSES.map(c=>[c.id,c]));
 COURSES.forEach(c=>{ c.sections = SECTIONS.filter(s=>s.course===c.id && !s.nbme && !s.mockOnly); c.items = Q.filter(q=>q.course===c.id && !q.nbme && !q.mockq); c.nbme = SECTIONS.filter(s=>s.course===c.id && s.nbme); });
 const NBME_SECS = SECTIONS.filter(s=>s.nbme);
 const STATIC_BY_KEY = Object.fromEntries(STATIC.map(c=>[c.key,c]));
+// Mock-only sections get a chapter that can be opened directly (links, review) but is never listed anywhere.
+SECTIONS.filter(s=>s.mockOnly).forEach(s=>{ STATIC_BY_KEY[s.prefix+":all"] = {key:s.prefix+":all", name:s.all, sec:s.name, pfx:s.prefix, course:s.course, head:true, hide:true, mockq:true, ids:s.items.map(q=>q.id), kind:"static"}; });
 const SEC_BY_PFX = Object.fromEntries(SECTIONS.map(s=>[s.prefix,s]));
 const byId = Object.fromEntries(Q.map(q=>[q.id,q]));
 // Expanded explanations (xp-*.js): q.x = full explanation HTML, q.w = longer per-choice notes.
