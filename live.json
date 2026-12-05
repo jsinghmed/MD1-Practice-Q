@@ -1,0 +1,29 @@
+{
+ "about": "Live status for the SAMS office, written by tests/live_status.py. Public: no names, emails or keys.",
+ "work": {
+  "qbank": {
+   "task": "Make SAMS show live work",
+   "steps": [
+    {
+     "t": "2026-12-05T00:12:21Z",
+     "text": "Setting up the live status feed"
+    }
+   ],
+   "robot": "Builder",
+   "state": "working",
+   "step": "Setting up the live status feed",
+   "t": "2026-12-05T00:12:21Z"
+  }
+ },
+ "feed": [
+  {
+   "t": "2026-12-05T00:12:21Z",
+   "desk": "qbank",
+   "robot": "Builder",
+   "state": "working",
+   "task": "Make SAMS show live work",
+   "text": "Setting up the live status feed"
+  }
+ ],
+ "updated": "2026-12-05T00:12:21Z"
+}
