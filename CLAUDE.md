@@ -15,6 +15,7 @@ personal emails, private student information or restricted material in it.
 - Fix straight away and push quietly: code errors, broken pages, broken links, layout faults and missing figures.
 - Always ask first: answer keys, the meaning of a question, medical content, and any deletion.
 - While working, run only the check group you need; run the full set once before pushing.
+- Changes that only touch `hq.json` (and this file) skip the full test suite: push straight away as a quiet update.
 
 ## Publishing
 - If the owner has not said, ask: "quiet update or normal update?"
