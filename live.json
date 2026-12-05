@@ -61,12 +61,16 @@
     {
      "t": "2026-12-05T15:09:54Z",
      "text": "Writing the corrected NBME Biochemistry bank"
+    },
+    {
+     "t": "2026-12-05T15:21:03Z",
+     "text": "NBME Biochemistry figures moved to the right places"
     }
    ],
    "robot": "Librarian",
-   "state": "working",
-   "step": "Writing the corrected NBME Biochemistry bank",
-   "t": "2026-12-05T15:09:54Z"
+   "state": "done",
+   "step": "NBME Biochemistry figures moved to the right places",
+   "t": "2026-12-05T15:21:03Z"
   }
  },
  "feed": [
@@ -149,7 +153,15 @@
    "state": "working",
    "task": "Redo NBME Biochemistry figures from new document",
    "text": "Writing the corrected NBME Biochemistry bank"
+  },
+  {
+   "t": "2026-12-05T15:21:03Z",
+   "desk": "usmle",
+   "robot": "Librarian",
+   "state": "done",
+   "task": "Redo NBME Biochemistry figures from new document",
+   "text": "NBME Biochemistry figures moved to the right places"
   }
  ],
- "updated": "2026-12-05T15:09:54Z"
+ "updated": "2026-12-05T15:21:03Z"
 }
