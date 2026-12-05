@@ -197,7 +197,7 @@ def usmle_image_problems(browser, base):
     png = b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", 1, 1, 8, 2, 0, 0, 0)) + chunk(b"IDAT", zlib.compress(b"\x00\xff\x00\x00")) + chunk(b"IEND", b"")
     img = "data:image/png;base64," + base64.b64encode(png).decode()
     files = {"usb-keys.json": json.dumps({"w": [b64(enc(pk, dk))]}).encode()}
-    for i in range(8):
+    for i in range(9):
         sec = {"course": "usmle", "name": "Picture test %d" % i, "all": "All", "prefix": "zzt%d" % i, "topics": ["T"],
                "qs": [{"t": "T", "s": 'Stem <img src="@img:0">', "c": ["one", "two"], "a": 0, "e": "why", "w": ["", "no"], "eimg": ["@img:0"]}]}
         files["usb-%d.bin" % (i + 1)] = enc(dk, gzip.compress(json.dumps({"sections": [sec]}).encode()))
@@ -221,7 +221,7 @@ def usmle_image_problems(browser, base):
         return []
     except Exception:
         bad = pg.evaluate("()=>__JJU.Q.filter(q=>q.pfx&&q.pfx.startsWith('zzt')&&(q.s+(q.eimg||[]).join()).includes('#b')).length")
-        return ["USMLE bank pictures do not reach the shown questions (%s of 8 test banks still blank)" % bad]
+        return ["USMLE bank pictures do not reach the shown questions (%s of 9 test banks still blank)" % bad]
     finally: pg.close()
 
 def main():
