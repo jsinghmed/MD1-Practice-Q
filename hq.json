@@ -50,11 +50,10 @@
    "job": "Owner-only office that watches the site",
    "color": "#7c3aed",
    "status": "SAMS office is running with automated checks and the scheduled check-up.",
-   "todo": [
-    "Second Opinion: review the remaining CRS questions (356 of 1,910 done)"
-   ],
+   "todo": [],
    "waiting": [],
    "done": [
+    "2026-12-04: Scheduled 40-question medical review turned off",
     "Wrote the site rulebook, automated checks and the scheduled check-up routine",
     "Built the owner-only SAMS office with a 3D room and moving robots",
     "Added a student-style tester: questions, 3D links, library and planner",
@@ -70,7 +69,8 @@
     "Ask first about answer keys, question meaning, medical content and deletions.",
     "Dr. Sage is fictional: one small, measurable suggestion at a time, nothing live without approval.",
     "Claude only for now; Gemini is on hold.",
-    "The SAMS chat has USMLE bank access, like the USMLE chat; the key is never stored in the repository."
+    "The SAMS chat has USMLE bank access, like the USMLE chat; the key is never stored in the repository.",
+    "The scheduled Second Opinion medical review is off; run it only when the owner asks."
    ]
   },
   {
