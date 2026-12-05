@@ -11,12 +11,16 @@
     {
      "t": "2026-12-05T17:47:01Z",
      "text": "Connector tests passed; running the site checks"
+    },
+    {
+     "t": "2026-12-05T17:54:37Z",
+     "text": "Connector added, switched off until deployed"
     }
    ],
    "robot": "Builder",
-   "state": "working",
-   "step": "Connector tests passed; running the site checks",
-   "t": "2026-12-05T17:47:01Z"
+   "state": "done",
+   "step": "Connector added, switched off until deployed",
+   "t": "2026-12-05T17:54:37Z"
   },
   "sams": {
    "task": "Scheduled site check-up",
@@ -241,7 +245,15 @@
    "state": "working",
    "task": "Add the Study Planner connector (off until deployed)",
    "text": "Connector tests passed; running the site checks"
+  },
+  {
+   "t": "2026-12-05T17:54:37Z",
+   "desk": "qbank",
+   "robot": "Builder",
+   "state": "done",
+   "task": "Add the Study Planner connector (off until deployed)",
+   "text": "Connector added, switched off until deployed"
   }
  ],
- "updated": "2026-12-05T17:47:01Z"
+ "updated": "2026-12-05T17:54:37Z"
 }
