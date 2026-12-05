@@ -1450,6 +1450,75 @@ button.dst:hover{background:var(--hover)}
 #hlmBox{position:fixed;inset:0;pointer-events:none;z-index:60}#hlmBox i{position:fixed;border:2px dashed #2563eb;border-radius:5px;background:rgba(37,99,235,.06)}
 #hlmHint{position:fixed;left:50%;bottom:72px;transform:translateX(-50%);z-index:61;display:flex;gap:14px;align-items:center;background:#1e3a5f;color:#fff;border-radius:99px;padding:8px 18px;font-size:13px;box-shadow:0 6px 20px rgba(0,0,0,.25);white-space:nowrap}
 #hlmHint span{opacity:.85}
+/* ---- Mock exam interface (Genetics & Ethics mocks) ---- */
+html.exm-on, html.exm-on body{overflow:hidden}
+.exm{position:fixed;inset:0;z-index:9000;display:flex;flex-direction:column;background:#fcfcfb;color:#1d1d1f;font-family:Arial,"Helvetica Neue",Helvetica,sans-serif;color-scheme:light}
+.exm[hidden]{display:none}
+.exm button{font-family:inherit;cursor:pointer}
+.exbody{flex:1;display:flex;min-height:0}
+.exrail{width:84px;flex:none;background:#eff0f2;display:flex;flex-direction:column;align-items:center;padding:10px 0 6px;position:relative}
+.exfwrap{position:relative;align-self:stretch;padding-left:7px}
+.exfilter{background:none;border:0;color:#3a3d42;font-size:15px;letter-spacing:.3px;padding:6px 0;display:flex;align-items:center;gap:4px}
+.exfilter span{font-size:20px;line-height:1;font-weight:700;margin-top:-3px}
+.exfilter.on{color:#1b4f86;font-weight:700}
+.exsc{background:none;border:0;color:#3a3d42;padding:14px 0 10px;width:100%;display:flex;justify-content:center}
+.exnav{flex:1;overflow-y:auto;scrollbar-width:thin;display:flex;flex-direction:column;align-items:center;gap:17px;padding:8px 0 8px;width:100%;border-right:6px solid transparent}
+.exnav::-webkit-scrollbar{width:6px}.exnav::-webkit-scrollbar-thumb{background:#c4c7cc;border-radius:3px}
+.exn{position:relative;flex:none;width:55px;height:55px;border-radius:50%;border:0;background:transparent;color:#2b2e33;font-size:14px;display:flex;align-items:center;justify-content:center}
+.exn.ans{background:#1f4f86;color:#fff;box-shadow:0 1px 3px rgba(0,0,0,.35)}
+.exn.cur{background:#fff;color:#1f4f86;border:3px solid #1f4f86}
+.exn i{position:absolute;top:2px;right:2px;width:17px;height:17px;border-radius:50%;background:#d9822b;color:#fff;display:flex;align-items:center;justify-content:center}
+.exnone{font-size:12px;color:#777;padding-top:10px}
+.exmain{flex:1;min-width:0;overflow-y:auto;padding:16px 26px 30px 26px;position:relative}
+.exhead{position:relative;display:flex;align-items:center;gap:16px;margin-bottom:28px}
+.exqn{background:none;border:0;padding:0;display:flex;align-items:center;gap:12px;color:#55595f;font-size:16px;letter-spacing:1.1px;font-weight:500}
+.exchev{color:#2b2e33;display:flex}
+.exflag{background:#fff;border:2px solid #1f4f86;color:#1f4f86;border-radius:20px;padding:5px 15px;font-size:13px;font-weight:600;letter-spacing:.4px}
+.exflag.on{background:#1f4f86;color:#fff}
+.exstem{font-size:17px;line-height:1.6;color:#1d1d1f;max-width:1800px;margin:0 0 40px 4px}
+.exstem img{max-width:100%}
+.exImg{display:block;max-width:min(100%,720px);margin:-20px 0 34px 4px;border:1px solid #ddd}
+.exalab{font-size:15px;color:#1d1d1f;margin:0 0 16px 0}
+.exch{display:flex;flex-direction:column;gap:18px}
+.exc{display:flex;align-items:center;gap:0;min-height:56px;padding:8px 20px 8px 24px;background:#eff1f4;border:2px solid #8b9097;border-radius:30px;cursor:pointer;font-size:17px;color:#1d1d1f;user-select:none}
+.exc:hover{background:#e7eaee}
+.exc.sel{background:#d5e3f3;border-color:#1f4f86;box-shadow:inset 0 0 0 1px #1f4f86}
+.exL{font-weight:700;width:30px;flex:none}
+.exT{flex:1;min-width:0;line-height:1.4}
+.exc.str .exT,.exc.str .exL{color:#9a9ea5;text-decoration:line-through}
+.exeye{background:none;border:0;color:#111;padding:4px 6px;margin-left:14px;display:flex;border-radius:6px;flex:none}
+.exeye:hover{background:rgba(0,0,0,.06)}
+.exmore{position:absolute;top:12px;right:30px;z-index:3}
+.exdots{background:#eceef1;border:0;border-radius:16px;width:46px;height:24px;display:flex;align-items:center;justify-content:center;gap:4px}
+.exdots i{width:7px;height:7px;border-radius:50%;background:#6b6f75}
+.expop{position:absolute;z-index:5;background:#fff;border:1px solid #cfd3d8;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.16);padding:6px;display:flex;flex-direction:column;min-width:200px}
+.exmpop{right:0;top:32px}
+.exfpop{left:7px;top:34px}
+.exqpop{left:0;top:34px;max-height:60vh;overflow-y:auto;min-width:240px}
+.exmt{font-size:13px;color:#55595f;padding:8px 10px 10px;border-bottom:1px solid #e4e6e9;margin-bottom:4px;display:flex;justify-content:space-between;gap:16px}
+.exmt b{color:#1d1d1f}
+.exmi,.exfi,.exqi{background:none;border:0;text-align:left;padding:9px 10px;border-radius:6px;font-size:14px;color:#1d1d1f}
+.exmi:hover,.exfi:hover,.exqi:hover{background:#eef2f7}
+.exmi.strong{color:#1f4f86;font-weight:700}
+.exfi.on{color:#1f4f86;font-weight:700}
+.exqi{display:flex;justify-content:space-between;gap:14px}.exqi span{color:#6b6f75;font-size:12.5px}.exqi.cur{background:#e3ecf6}
+.expause{max-width:520px;margin:12vh auto;text-align:center}
+.expause h3{font-size:22px;margin:0 0 8px}.expause p{color:#55595f;margin:0 0 22px}
+.exfoot{flex:none;height:68px;background:#d6e5f1;display:flex;align-items:center;justify-content:space-between;padding:0 18px 0 29px}
+.exfl{display:flex;align-items:baseline;gap:15px;font-size:12px;color:#2b2e33}
+.exfl b{letter-spacing:.2px}
+.exfl span{color:#55595f;letter-spacing:.2px}
+.exfl span.low{color:#b3261e;font-weight:700}
+.exfr{display:flex;gap:14px}
+.exbtn{min-width:141px;height:44px;border-radius:22px;border:2px solid #1f4f86;background:#fff;color:#1f4f86;font-size:18px;padding:0 22px}
+.exbtn.solid{background:#1f4f86;color:#fff}
+.exbtn:disabled{opacity:.45;cursor:default}
+@media (max-width:700px){
+  .exrail{width:60px}.exn{width:42px;height:42px}.exnav{gap:12px}
+  .exmain{padding:14px 14px 24px}.exmore{right:12px}
+  .exstem,.exc{font-size:16px}.exc{padding:8px 12px 8px 16px}
+  .exfoot{padding:0 10px;height:62px}.exfl{flex-direction:column;gap:2px}.exbtn{min-width:96px;font-size:16px;height:40px}
+}
 </style>
 <link rel="stylesheet" href="pages.css?v=26">
 </head>
@@ -3148,7 +3217,7 @@ function newsSeen(){ try { return localStorage.getItem("jj-news-seen") === (wind
 // USMLE-style interface (exam look). S.ui = "usmle" | "normal"; a test can override with t.ui.
 // =====================================================================
 let uNotes = false; try { uNotes = localStorage.getItem("msk-unotes")==="1"; } catch(e) {}
-function uiMode(c){ c = c || chap(); const t = c && c.test; if (c && c.ids && c.ids.length && c.ids.every(id=>byId[id] && byId[id].course==="usmle")) return "usmle"; return (t && t.ui) || S.ui || "usmle"; }
+function uiMode(c){ c = c || chap(); const t = c && c.test; if (c && c.ids && c.ids.length && c.ids.every(id=>byId[id] && byId[id].course==="usmle")) return "usmle"; const u = (t && t.ui) || S.ui || "usmle"; return u==="exam" ? "usmle" : u; }
 function usmleOn(){ return view==="quiz" && !!chap() && uiMode()==="usmle"; }
 const UICO = {
   home:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/>',
@@ -3216,7 +3285,7 @@ function renderUBar(){
   h += `<span class="pomoSlot uslot"></span>`;
   h += textMenu();
   h += `<button class="ubtn" id="uTheme" title="Switch light / dark">${uico(light?"moon":"sun")}<span class="lb">${light?"Dark":"Light"}</span></button>`;
-  h += `<button class="ubtn" id="uSwitch" title="Switch to the normal JJ QBank layout">${uico("view")}<span class="lb">Normal view</span></button>`;
+  if (!(t && t.ui==="exam")) h += `<button class="ubtn" id="uSwitch" title="Switch to the normal JJ QBank layout">${uico("view")}<span class="lb">Normal view</span></button>`;
   h += `</div>`;
   $("ubar").innerHTML = h;
 
@@ -3242,6 +3311,102 @@ function renderUBar(){
 }
 setInterval(()=>{ const el = $("uctime"); if (!el || !usmleOn()) return; const c = chap(); el.textContent = fmtTime(c.ids.reduce((a,id)=>a+(S.qtime[id]||0), 0)); }, 1000);
 window.addEventListener("resize", ()=>{ if (usmleOn()) uFixPad(); });
+// =====================================================================
+// Mock exam interface (Genetics & Ethics mocks): plain exam-software look, no other layouts offered.
+// Only while the timed mock is running; after it ends the normal review and score report take over.
+// =====================================================================
+let exmFilter = "all", exmPanel = null;
+function exmOn(){ if (view!=="quiz") return false; const c = chap(), t = c && c.test; return !!(t && t.mock && t.ui==="exam" && timedActive()); }
+const EXI = {
+  eye:'<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 5C6.5 5 2.7 8.6 1 12c1.7 3.4 5.5 7 11 7s9.3-3.6 11-7c-1.7-3.4-5.5-7-11-7zm0 11.5a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9zm0-2.3a2.2 2.2 0 1 0 0-4.4 2.2 2.2 0 0 0 0 4.4z"/></svg>',
+  eyeOff:'<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 5C6.5 5 2.7 8.6 1 12c1.7 3.4 5.5 7 11 7s9.3-3.6 11-7c-1.7-3.4-5.5-7-11-7zm0 11.5a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9zm0-2.3a2.2 2.2 0 1 0 0-4.4 2.2 2.2 0 0 0 0 4.4z"/><path d="M3 3l18 18" stroke="#eff1f4" stroke-width="5.5" stroke-linecap="round"/><path d="M3 3l18 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
+  chev:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>',
+  up:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>',
+  down:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>',
+  flag:'<svg width="10" height="10" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 2h2v20H5zM8 3h11l-3 5 3 5H8z"/></svg>'
+};
+function exmList(c, s){
+  return c.ids.map((id,i)=>i).filter(i=>{ const id = c.ids[i], a = s.sel[id]!==undefined;
+    return exmFilter==="all" || (exmFilter==="ans" && a) || (exmFilter==="un" && !a) || (exmFilter==="flag" && S.flag[id]); });
+}
+function renderExam(){
+  let ov = $("exm");
+  if (!exmOn()) { if (ov) { ov.hidden = true; document.documentElement.classList.remove("exm-on"); } return; }
+  if (!ov) { ov = document.createElement("div"); ov.id = "exm"; ov.className = "exm"; document.body.appendChild(ov); ov.addEventListener("click", exmClick); }
+  ov.hidden = false; document.documentElement.classList.add("exm-on");
+  const c = chap(), t = c.test, n = c.ids.length, p = pos(), q = curQ(), s = store(), off = c.off||0;
+  const nav = exmList(c, s).map(i=>{ const id = c.ids[i], a = s.sel[id]!==undefined;
+    return `<button class="exn ${i===p?"cur":a?"ans":""} ${S.flag[id]?"fl":""}" data-exi="${i}" aria-label="Question ${off+i+1}${a?", answered":""}${S.flag[id]?", flagged":""}">${off+i+1}${S.flag[id]?`<i>${EXI.flag}</i>`:""}</button>`; }).join("")
+    || `<div class="exnone">None</div>`;
+  const FL = [["all","All questions"],["ans","Answered"],["un","Unanswered"],["flag","Flagged"]];
+  let main = "";
+  if (paused) {
+    main = `<div class="expause"><h3>Exam paused</h3><p>The timer is stopped and the question is hidden.</p><button class="exbtn solid" data-exa="resume">Resume</button></div>`;
+  } else if (q) {
+    const o = order(q), sel = s.sel[q.id], st = s.strike[q.id] || {}, f = !!S.flag[q.id];
+    const stem = q.html ? q.s : esc(q.s);
+    main = `<div class="exhead"><button class="exqn" data-exa="qlist" aria-haspopup="true">Question ${off+p+1} <span class="exchev">${EXI.chev}</span></button>
+        <button class="exflag ${f?"on":""}" data-exa="flag" aria-pressed="${f}">${f?"FLAGGED":"FLAG QUESTION"}</button>
+        ${exmPanel==="qlist" ? `<div class="expop exqpop">${c.ids.map((id,i)=>`<button class="exqi ${i===p?"cur":""}" data-exi="${i}"><b>Question ${off+i+1}</b><span>${s.sel[id]!==undefined?"Answered":"Not answered"}${S.flag[id]?" · Flagged":""}</span></button>`).join("")}</div>` : ""}</div>
+      <div class="exstem">${stem}</div>
+      ${q.img ? `<img class="exImg" src="${q.img}" alt="Image for question ${off+p+1}">` : ""}
+      <div class="exalab">Answers: A - ${LET[o.length-1]}</div>
+      <div class="exch">${o.map((oi,k)=>`<div class="exc ${sel===oi?"sel":""} ${st[oi]?"str":""}" data-exo="${oi}" role="button" tabindex="0"><span class="exL">${LET[k]}</span><span class="exT">${cTxt(q,oi)}</span><button class="exeye" data-exs="${oi}" title="${st[oi]?"Show this choice again":"Cross out this choice"}" aria-label="${st[oi]?"Show choice":"Cross out choice"} ${LET[k]}">${st[oi]?EXI.eyeOff:EXI.eye}</button></div>`).join("")}</div>`;
+  }
+  ov.innerHTML = `<div class="exbody">
+    <aside class="exrail">
+      <div class="exfwrap"><button class="exfilter ${exmFilter!=="all"?"on":""}" data-exa="filter">FILTER <span>›</span></button>
+        ${exmPanel==="filter" ? `<div class="expop exfpop">${FL.map(([k,l])=>`<button class="exfi ${exmFilter===k?"on":""}" data-exf="${k}">${l}</button>`).join("")}</div>` : ""}</div>
+      <button class="exsc" data-exa="up" aria-label="Scroll up">${EXI.up}</button>
+      <div class="exnav" id="exNav">${nav}</div>
+      <button class="exsc" data-exa="down" aria-label="Scroll down">${EXI.down}</button>
+    </aside>
+    <main class="exmain" id="exMain">
+      <div class="exmore"><button class="exdots" data-exa="more" aria-label="Exam options"><i></i><i></i><i></i></button>
+        ${exmPanel==="more" ? `<div class="expop exmpop">
+          <div class="exmt">Time remaining <b id="exTimer2">${fmtTime(t.remaining)}</b></div>
+          <button class="exmi" data-exa="pause">${paused?"Resume exam":"Pause exam"}</button>
+          <button class="exmi" data-exa="exit">Exit exam for now</button>
+          <button class="exmi strong" data-exa="submit">Submit exam</button></div>` : ""}</div>
+      ${main}
+    </main></div>
+    <footer class="exfoot"><div class="exfl"><b>${off+p+1} OF ${off+n} QUESTIONS</b><span id="exTimer" class="${t.remaining<=300?"low":""}">TIME REMAINING ${fmtTime(t.remaining)}</span></div>
+      <div class="exfr"><button class="exbtn" data-exa="prev" ${p===0||paused?"disabled":""}>Previous</button>${p===n-1 ? `<button class="exbtn solid" data-exa="submit">Submit</button>` : `<button class="exbtn solid" data-exa="next" ${paused?"disabled":""}>Next</button>`}</div></footer>`;
+  if (!paused) fixImgs(ov);
+  const cur = ov.querySelector(".exn.cur"); if (cur) cur.scrollIntoView({block:"nearest"});
+}
+function exmClick(e){
+  e.stopPropagation();
+  const T = e.target, c = chap(); if (!exmOn()) return;
+  const s = store(), q = curQ();
+  const st = T.closest("[data-exs]");
+  if (st) { const oi = +st.dataset.exs; (s.strike[q.id] ??= {}); s.strike[q.id][oi] = !s.strike[q.id][oi]; if (s.strike[q.id][oi] && s.sel[q.id]===oi) delete s.sel[q.id]; save(); renderCard(); return; }
+  const ch = T.closest("[data-exo]"); if (ch) { const oi = +ch.dataset.exo; if (s.strike[q.id] && s.strike[q.id][oi]) s.strike[q.id][oi] = false; exmPanel = null; pick(oi); return; }
+  const ni = T.closest("[data-exi]"); if (ni) { exmPanel = null; go(+ni.dataset.exi); return; }
+  const fi = T.closest("[data-exf]"); if (fi) { exmFilter = fi.dataset.exf; exmPanel = null; renderExam(); return; }
+  const a = T.closest("[data-exa]"), k = a && a.dataset.exa;
+  if (!k) { if (exmPanel) { exmPanel = null; renderExam(); } return; }
+  if (k==="filter" || k==="more" || k==="qlist") { exmPanel = exmPanel===k ? null : k; renderExam(); return; }
+  exmPanel = null;
+  if (k==="up" || k==="down") { const nv = $("exNav"); if (nv) nv.scrollBy({top: (k==="up"?-1:1)*nv.clientHeight*0.8, behavior:"smooth"}); renderExam(); return; }
+  if (k==="prev") return go(pos()-1);
+  if (k==="next") return go(pos()+1);
+  if (k==="flag") { S.flag[q.id] = !S.flag[q.id]; if (!S.flag[q.id]) delete S.flag[q.id]; save(); renderChaps(); renderRail(); renderCard(); return; }
+  if (k==="pause" || k==="resume") { paused = !paused; renderTools(); renderCard(); toast(paused?"Paused":"Resumed"); return; }
+  if (k==="submit") { endBlock(); renderExam(); return; }
+  if (k==="exit") {   // leave for now: the timer stops, come back to it from My tests
+    const f = quizFrom; openMenu = null; let y = 0;
+    if (f && f.view && !["quiz","report","search"].includes(f.view)) { view = f.view; y = f.y || 0;
+      if (f.course && f.course !== S.course && COURSE_BY_ID[f.course]) { S.curBy[S.course] = S.cur; S.course = f.course; S.cur = S.curBy[f.course] || S.cur; } }
+    else view = "tests";
+    save(); renderAll(); $("main").scrollTo({top:y}); window.scrollTo({top:y}); return; }
+}
+setInterval(()=>{ if (!exmOn()) return; const t = chap().test, el = $("exTimer"), el2 = $("exTimer2");
+  if (el) { el.textContent = "TIME REMAINING " + fmtTime(t.remaining); el.classList.toggle("low", t.remaining<=300); }
+  if (el2) el2.textContent = fmtTime(t.remaining); }, 1000);
+document.addEventListener("keydown", e=>{ if (e.key==="Escape" && exmPanel && exmOn()) { exmPanel = null; renderExam(); } });
+// keep the mock exam screen in step with every question redraw
+{ const rc0 = renderCard; renderCard = function(){ rc0.apply(this, arguments); renderExam(); }; }
 
 function renderRail(){
   const c = chap(), p = pos(), s = store(), timed = timedActive();
@@ -5732,6 +5897,7 @@ function renderAll(){
   else if (view==="bj") renderBJ();
   else if (view==="report") { const t = S.tests.find(x=>x.id===reportTest); if (t) renderReport(t); else { view="quiz"; renderAll(); } }
   renderTopbar();
+  renderExam();
 }
 // Top bar over every page: page title, What's New and the next exam. Hidden on the question screen.
 const VIEW_TITLES = {home:"Dashboard", qbank:"QBank", assess:"Assessments", tests:"Previous Tests", perf:"Performance", qsearch:"Search", notebook:"My Notebook", medlib:"Medical Library", planner:"Study Planner", toolshub:"Study Tools", jjm:"JJ Method", news:"What's New", settings:"Settings", help:"Help",
@@ -6038,7 +6204,7 @@ document.addEventListener("click", e=>{
   const os = t.closest("[data-opensec]");
   if (os) { S.openSec = os.dataset.opensec; save(); renderChaps(); $("side").classList.add("open"); const el = document.querySelector(".sec.open"); if (el) el.scrollIntoView({block:"start", behavior:"smooth"}); return; }
   if (t.closest("#moreTests")) { showAllTests = !showAllTests; renderChaps(); return; }
-  const mk = t.closest("[data-mock]"); if (mk) { const m = (window.JJ_MOCKS||[]).find(x=>x.id===mk.dataset.mock); if (m) startTest(m.ids.filter(id=>byId[id]), {name:m.title, mode:"timed", per:m.per, scr:true, ui:"usmle", mock:m.id}); return; }
+  const mk = t.closest("[data-mock]"); if (mk) { const m = (window.JJ_MOCKS||[]).find(x=>x.id===mk.dataset.mock); if (m) startTest(m.ids.filter(id=>byId[id]), {name:m.title, mode:"timed", per:m.per, scr:true, ui:(m.course==="gen"||m.course==="eth") ? "exam" : "usmle", mock:m.id}); return; }
   const mr = t.closest("[data-mockrep]"); if (mr) { view = "report"; reportTest = +mr.dataset.mockrep; renderAll(); return; }
   if (t.closest("[data-fxcheat]")) {        // CRS Anatomy quick high-yield cheat sheet
     const w = document.createElement("div"); w.className = "fxov";
