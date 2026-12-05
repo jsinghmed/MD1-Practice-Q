@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<title>Connect Claude · JJ QBank</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#1b3550;color:#e8eef5;font:15px/1.55 system-ui,sans-serif;padding:20px}
+main{max-width:420px;background:#152a40;border:1px solid #2c4a6b;border-radius:14px;padding:26px}h1{font-size:20px;margin:0 0 10px}
+button{font:600 15px/1 inherit;border:0;border-radius:9px;padding:12px 18px;cursor:pointer;background:#2b9a91;color:#fff;margin:6px 8px 0 0}
+button.alt{background:transparent;color:#7fd3cb;border:1px solid #2c4a6b}#msg{color:#ffd9a8;min-height:20px}</style></head>
+<body><main><h1>Connect Claude to your Study Planner</h1>
+<p>The Claude account that started this request will be able to <b>read, add, change, check off and delete</b> tasks in your JJ QBank Study Planner. It will not change your question progress.</p>
+<p><b>Only continue if you just added this connector in your own Claude.</b> If someone sent you this link, close the page.</p>
+<p id="who"></p><div id="act"></div><p id="msg">Loading…</p></main>
+<script src="firebase-config.js"></script>
+<script src="claude-planner-url.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script>
+(function(){
+  const $ = i => document.getElementById(i), say = t => $("msg").textContent = t || "";
+  const req = new URLSearchParams(location.search).get("req"), server = String(window.JJ_CLAUDE_URL || "").replace(/\/+$/, "");
+  if (window.top !== window) return say("This page can't be shown inside another site.");
+  if (!req || !server) return say("Start from Claude: add the connector, then press Connect.");
+  const app = firebase.initializeApp(window.JJ_FIREBASE, "claude-connect");   // its own sign-in, so the site's session is untouched
+  const auth = app.auth();
+  function button(label, fn, alt){ const b = document.createElement("button"); b.textContent = label; if (alt) b.className = "alt"; b.onclick = fn; $("act").appendChild(b); return b; }
+  const signIn = () => { const p = new firebase.auth.GoogleAuthProvider(); p.setCustomParameters({prompt:"select_account"}); auth.signInWithPopup(p).catch(e => say("Couldn't sign in: " + (e.code || e.message))); };
+  auth.onAuthStateChanged(u => {
+    $("act").textContent = ""; say("");
+    if (!u) { $("who").textContent = ""; button("Sign in with Google", signIn); return; }
+    $("who").textContent = "Signed in as " + u.email;
+    const ok = button("Allow", async () => {
+      ok.disabled = true; say("Connecting…");
+      try {
+        const r = await fetch(server + "/approve", {method:"POST", headers:{"content-type":"application/json"},
+          body:JSON.stringify({req, refreshToken:u.refreshToken, tz:Intl.DateTimeFormat().resolvedOptions().timeZone})});
+        const j = await r.json(); if (!r.ok) throw new Error(j.error || "Couldn't connect.");
+        location.replace(j.redirect);
+      } catch(e) { say(e.message); ok.disabled = false; }
+    });
+    button("Use another account", () => auth.signOut(), true);
+  });
+})();
+</script></body></html>

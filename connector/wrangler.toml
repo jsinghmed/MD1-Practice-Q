@@ -1,0 +1,9 @@
+name = "jjqbank-planner"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+
+[vars]
+SITE = "https://jjqbank.com"
+FIREBASE_PROJECT = "jj-qbank"
+FIREBASE_API_KEY = "AIzaSyBUduwenifg0dAT3CbbJ_tQhqtDS9Hnwng"   # the site's public web key (see firebase-config.js)
+# TOKEN_KEY is a secret: set it with `npx wrangler secret put TOKEN_KEY`. Never write it here.

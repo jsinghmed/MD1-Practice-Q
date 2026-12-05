@@ -281,7 +281,7 @@
     A.showPage(`<div class="page jpage jp-plan">${ptabs()}
       <div class="phead"><div><h2>Study Planner</h2><p class="sub">Built from the class schedule and the JJ Method. Tick things off as you go.</p></div>
         <div class="pnav"><button class="pbtn ${p.cls ? "on" : ""}" data-jptog="cls" aria-pressed="${!!p.cls}">${ic("cal", 15)}${p.cls ? "Hide classes" : "Show classes"}</button><div class="seg">${["day","week","month"].map(k => `<button class="${v === k ? "on" : ""}" data-jpv="${k}">${k[0].toUpperCase() + k.slice(1)}</button>`).join("")}</div>
-          <button class="ibtn" data-jpgo="-1" title="Previous">${ic("back", 16)}</button><button class="pbtn" data-jpgo="0">Today</button><button class="ibtn" data-jpgo="1" title="Next">${ic("chev", 16)}</button><b class="ptitle">${title}</b><button class="pbtn" data-jxtpls>${ic("layers", 15)}Templates</button></div></div>
+          <button class="ibtn" data-jpgo="-1" title="Previous">${ic("back", 16)}</button><button class="pbtn" data-jpgo="0">Today</button><button class="ibtn" data-jpgo="1" title="Next">${ic("chev", 16)}</button><b class="ptitle">${title}</b><button class="pbtn" data-jxtpls>${ic("layers", 15)}Templates</button>${window.JJ_CLAUDE_URL ? `<button class="pbtn" data-cc-open>${ic("link", 15)}Connect Claude</button>` : ""}</div></div>
       ${after}${v === "month" ? "" : rollBanner() + examStrip()}
       <div class="pgrid ${v === "day" ? "" : "wide"}"><div class="pmain">${body}${subjLegend()}</div><div class="pside">${sidePanel()}</div></div></div>`);
   };
@@ -823,6 +823,10 @@
       akDo(ds.jxak, ds.k, t); return; }
   });
   function flush(){ setTimeout(refreshPop, 0); for (const k in taskCache) delete taskCache[k]; A.save(); A.rerender(); }
+
+  // changes sent by the person's own Claude (see claude-planner.js)
+  J.claudeApply = ops => { if (!A) return; if (window.JJOps.apply(P(), ops)) { flush(); A.toast("Planner updated from your Claude"); } };
+  J.claudeNote = m => { if (A) A.toast(m); };
 
   // ---------- clicks ----------
   document.addEventListener("click", ev => {
