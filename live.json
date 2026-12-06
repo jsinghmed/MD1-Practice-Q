@@ -15,12 +15,16 @@
     {
      "t": "2026-12-06T20:48:58Z",
      "text": "Adding the plan picker and billing button to the site"
+    },
+    {
+     "t": "2026-12-06T20:49:32Z",
+     "text": "Subscriptions built and tested, off until Stripe is connected; waiting for the go-ahead"
     }
    ],
    "robot": "Builder",
-   "state": "working",
-   "step": "Adding the plan picker and billing button to the site",
-   "t": "2026-12-06T20:48:58Z"
+   "state": "done",
+   "step": "Subscriptions built and tested, off until Stripe is connected; waiting for the go-ahead",
+   "t": "2026-12-06T20:49:32Z"
   },
   "sams": {
    "task": "SAMS routine",
@@ -433,7 +437,15 @@
    "state": "working",
    "task": "Stripe subscriptions: $15/month net, semester plan",
    "text": "Adding the plan picker and billing button to the site"
+  },
+  {
+   "t": "2026-12-06T20:49:32Z",
+   "desk": "qbank",
+   "robot": "Builder",
+   "state": "done",
+   "task": "Stripe subscriptions: $15/month net, semester plan",
+   "text": "Subscriptions built and tested, off until Stripe is connected; waiting for the go-ahead"
   }
  ],
- "updated": "2026-12-06T20:48:58Z"
+ "updated": "2026-12-06T20:49:32Z"
 }
