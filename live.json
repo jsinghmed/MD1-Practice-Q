@@ -2,25 +2,17 @@
  "about": "Live status for the SAMS office, written by tests/live_status.py. Public: no names, emails or keys.",
  "work": {
   "qbank": {
-   "task": "Pomodoro music: keep playing with admin open, resume where it left off",
+   "task": "Genetics shows only 1 question for a student",
    "steps": [
     {
-     "t": "2026-12-06T04:22:45Z",
-     "text": "Changing the music player"
-    },
-    {
-     "t": "2026-12-06T04:22:53Z",
-     "text": "Running the quick syntax check"
-    },
-    {
-     "t": "2026-12-06T04:23:06Z",
-     "text": "Pomodoro music change is live"
+     "t": "2026-12-06T19:53:52Z",
+     "text": "Looking at how the Genetics module loads"
     }
    ],
-   "robot": "Mechanic",
-   "state": "done",
-   "step": "Pomodoro music change is live",
-   "t": "2026-12-06T04:23:06Z"
+   "robot": "Bug Catcher",
+   "state": "working",
+   "step": "Looking at how the Genetics module loads",
+   "t": "2026-12-06T19:53:52Z"
   },
   "sams": {
    "task": "SAMS routine",
@@ -289,7 +281,15 @@
    "state": "done",
    "task": "SAMS routine",
    "text": "Routine checked: last checks and live monitor green, no open messages, nothing to fix"
+  },
+  {
+   "t": "2026-12-06T19:53:52Z",
+   "desk": "qbank",
+   "robot": "Bug Catcher",
+   "state": "working",
+   "task": "Genetics shows only 1 question for a student",
+   "text": "Looking at how the Genetics module loads"
   }
  ],
- "updated": "2026-12-06T08:53:33Z"
+ "updated": "2026-12-06T19:53:52Z"
 }
