@@ -34,7 +34,19 @@
   .jjacct .who span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .jjacct a,.jjacct button{background:none;border:1px solid var(--line2);color:var(--text);border-radius:7px;padding:4px 8px;font:inherit;font-size:12px;cursor:pointer;text-decoration:none;white-space:nowrap}
   .jjacct a:hover,.jjacct button:hover{border-color:var(--blue)}
-  .jjsync{font-size:11px;color:var(--dim)}`;
+  .jjsync{font-size:11px;color:var(--dim)}
+  .jjform{display:flex;flex-direction:column;gap:10px;width:min(340px,86vw);text-align:left}
+  .jjform label{font-size:13px;color:#a9c0d3;display:flex;flex-direction:column;gap:5px}
+  .jjform input{font:15px/1.3 inherit;font-family:inherit;padding:11px 12px;border-radius:9px;border:1px solid #2c4a6b;background:#10243a;color:#fff;outline:none}
+  .jjform input:focus{border-color:#7fd3cb}
+  .jjform input[readonly]{opacity:.75}
+  .jjsubmit{margin-top:4px;background:#2b9a91;color:#fff;border:0;border-radius:10px;padding:12px;font:600 15px/1 inherit;font-family:inherit;cursor:pointer}
+  .jjsubmit:disabled{opacity:.6;cursor:default}
+  .jjrow{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .jjor{display:flex;align-items:center;gap:10px;color:#87a2b8;font-size:12px;width:min(340px,86vw);margin:4px 0}.jjor::before,.jjor::after{content:"";flex:1;height:1px;background:#2c4a6b}
+  .jjgbtn.sm{padding:9px 16px;font-size:14px}
+  .jjrow2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.jjrow2 label{min-width:0}.jjrow2 input{width:100%;min-width:0;box-sizing:border-box}
+  .jjpriv{margin:2px 0 0!important;font-size:12px!important;color:#87a2b8!important;line-height:1.45!important;text-align:left}`;
   const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 
   const logo = window.JJ_LOGO || (document.querySelector("#splash img") || {}).src || "";
@@ -43,17 +55,94 @@
   gate.innerHTML = `${logo ? `<img src="${logo}" alt="JJ QBank">` : `<h2>JJ QBank</h2>`}
     <div id="jjGateBody"></div>
     <div class="jjgstatus" id="jjGateStatus">Checking sign-in…</div>
-    <p class="jjgnote">Signing in with Google saves your answers, flags, notes and highlights to your account so they sync across your devices.</p>`;
+    <p class="jjgnote">Signing in saves your answers, flags, notes and highlights to your account so they sync across your devices.</p>`;
   document.body.appendChild(gate);
   // Keep keyboard shortcuts from reaching the app behind the sign-in screen.
   document.addEventListener("keydown", e=>{ if (!gate.hidden && !gate.contains(e.target) && !(e.target.closest && e.target.closest("#splash"))) { e.stopPropagation(); } }, true);
 
   function gateStatus(msg, err){ const s = $("jjGateStatus"); s.textContent = msg || ""; s.classList.toggle("err", !!err); }
+  // Email + password is the main sign-in. Google stays below it so existing accounts can get in and set a password.
+  const GSVG = `<svg width="20" height="20" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.8 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.8c4.3-4 6.9-9.9 6.9-17.2z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.8-6.1C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.8-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.8c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.8 6.1C6.6 42.6 14.6 48 24 48z"/></svg>`;
+  const AUTH_ERR = {"auth/invalid-credential":"Wrong email or password.", "auth/wrong-password":"Wrong email or password.", "auth/user-not-found":"No account with that email. Create one below.",
+    "auth/invalid-email":"That email address doesn't look right.", "auth/email-already-in-use":"That email already has an account. Sign in instead, or reset the password.",
+    "auth/weak-password":"Use at least 8 characters.", "auth/too-many-requests":"Too many tries. Wait a few minutes, or reset your password.",
+    "auth/operation-not-allowed":"Email sign-in isn't switched on yet. Use Google for now.", "auth/network-request-failed":"No connection. Check your internet and try again."};
+  const authMsg = e => AUTH_ERR[e && e.code] || ("Couldn't sign in: " + ((e && (e.message || e.code)) || e));
   function gateSignIn(){
-    $("jjGateBody").innerHTML = `<h2 style="margin-bottom:14px">Sign in to continue</h2>
-      <button class="jjgbtn" id="jjGoogle"><svg width="20" height="20" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.8 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.8c4.3-4 6.9-9.9 6.9-17.2z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.8-6.1C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.8-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.8c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.8 6.1C6.6 42.6 14.6 48 24 48z"/></svg>Sign in with Google</button>`;
+    $("jjGateBody").innerHTML = `<h2 style="margin-bottom:14px">Sign in to JJ QBank</h2>
+      <form class="jjform" id="jjLogin" autocomplete="on">
+        <label>Email<input type="email" name="email" id="jjEmail" autocomplete="username" required></label>
+        <label>Password<input type="password" name="password" id="jjPass" autocomplete="current-password" required></label>
+        <button class="jjsubmit" type="submit" id="jjLoginBtn">Sign in</button>
+        <div class="jjrow"><button type="button" class="jjglink" id="jjForgot">Forgot password?</button><button type="button" class="jjglink" id="jjNew">Create an account</button></div>
+      </form>
+      <div class="jjor">or</div>
+      <button class="jjgbtn sm" id="jjGoogle">${GSVG}Continue with Google</button>`;
     gateStatus("");
     $("jjGoogle").onclick = signIn;
+    $("jjNew").onclick = gateSignUp;
+    $("jjForgot").onclick = async ()=>{
+      const em = $("jjEmail").value.trim(); if (!em) { gateStatus("Type your email above first, then press Forgot password.", true); $("jjEmail").focus(); return; }
+      try { await auth.sendPasswordResetEmail(em); gateStatus("If that email has an account, a reset link is on its way."); } catch(e) { gateStatus(authMsg(e), true); }
+    };
+    $("jjLogin").onsubmit = async ev=>{
+      ev.preventDefault(); const b = $("jjLoginBtn"); b.disabled = true; gateStatus("Signing in…");
+      try { await auth.signInWithEmailAndPassword($("jjEmail").value.trim(), $("jjPass").value); }
+      catch(e) { gateStatus(authMsg(e), true); b.disabled = false; }
+    };
+    setTimeout(()=>{ const e = $("jjEmail"); if (e && !e.value) e.focus(); }, 50);
+  }
+  function gateSignUp(){
+    $("jjGateBody").innerHTML = `<h2 style="margin-bottom:6px">Create your account</h2><p style="margin:0 auto 12px">After you sign up, the site owner approves your account.</p>
+      <form class="jjform" id="jjSignup" autocomplete="on">
+        <div class="jjrow2"><label>First name<input name="given-name" id="jjFirst" autocomplete="given-name" required></label><label>Last name<input name="family-name" id="jjLast" autocomplete="family-name" required></label></div>
+        <label>Email<input type="email" name="email" id="jjEmail" autocomplete="username" required></label>
+        <label>Password<input type="password" name="new-password" id="jjPass" autocomplete="new-password" minlength="8" required></label>
+        <label>Confirm password<input type="password" id="jjPass2" autocomplete="new-password" minlength="8" required></label>
+        <button class="jjsubmit" type="submit" id="jjSignupBtn">Create account</button>
+        <p class="jjpriv">Only you know your password. It is kept by Google's secure sign-in service, and no one else, including the site owner, can see it or use it to open your account.</p>
+        <button type="button" class="jjglink" id="jjBack">I already have an account</button>
+      </form>`;
+    gateStatus("");
+    $("jjBack").onclick = gateSignIn;
+    $("jjSignup").onsubmit = async ev=>{
+      ev.preventDefault();
+      if ($("jjPass").value !== $("jjPass2").value) { gateStatus("The two passwords don't match.", true); return; }
+      const b = $("jjSignupBtn"); b.disabled = true; gateStatus("Creating your account…");
+      const first = $("jjFirst").value.trim(), last = $("jjLast").value.trim();
+      if (!first || !last) { gateStatus("Please enter your first and last name.", true); b.disabled = false; return; }
+      try { window.JJ_NEWNAME = {first, last}; const r = await auth.createUserWithEmailAndPassword($("jjEmail").value.trim(), $("jjPass").value);
+        try { await r.user.updateProfile({displayName:first + " " + last}); } catch(e){} }
+      catch(e) { gateStatus(authMsg(e), true); b.disabled = false; }
+    };
+  }
+  // Accounts made with Google set a password once, so they can sign in with email and password from now on.
+  function gateSetPassword(u){
+    return new Promise(done=>{
+      $("jjGateBody").innerHTML = `<h2 style="margin-bottom:6px">Set a JJ QBank password</h2><p style="margin:0 auto 12px">Optional: with a password you can also sign in with your email instead of Google.</p>
+        <form class="jjform" id="jjSetPw" autocomplete="on">
+          <label>Email<input type="email" name="email" autocomplete="username" value="${esc(u.email||"")}" readonly></label>
+          <label>New password<input type="password" name="new-password" id="jjPass" autocomplete="new-password" minlength="8" required></label>
+          <label>Confirm password<input type="password" id="jjPass2" autocomplete="new-password" minlength="8" required></label>
+          <button class="jjsubmit" type="submit" id="jjSetBtn">Save password</button>
+          <button type="button" class="jjglink" id="jjSetCancel">Not now</button>
+          <p class="jjpriv">Only you know your password. It is kept by Google's secure sign-in service, and no one else, including the site owner, can see it or use it to open your account.</p>
+        </form>`;
+      gateStatus(""); showGate(); setTimeout(()=>{ const p = $("jjPass"); if (p) p.focus(); }, 50);
+      $("jjSetCancel").onclick = ()=>{ hideGate(); done(false); };
+      $("jjSetPw").onsubmit = async ev=>{
+        ev.preventDefault();
+        if ($("jjPass").value.length < 8) { gateStatus("Use at least 8 characters.", true); return; }
+        if ($("jjPass").value !== $("jjPass2").value) { gateStatus("The two passwords don't match.", true); return; }
+        const b = $("jjSetBtn"); b.disabled = true; gateStatus("Saving…");
+        try { await u.linkWithCredential(firebase.auth.EmailAuthProvider.credential(u.email, $("jjPass").value)); gateStatus("Password saved."); setTimeout(()=>{ hideGate(); accountChip(); }, 700); done(true); }
+        catch(e) {
+          if (e.code === "auth/operation-not-allowed") { gateStatus("Password sign-in isn't switched on yet.", true); b.disabled = false; return; }
+          if (e.code === "auth/requires-recent-login") { gateStatus("For your security, sign in with Google once more, then set the password.", true); auth.signOut(); return; }
+          if (e.code === "auth/provider-already-linked" || e.code === "auth/credential-already-in-use") { done(true); return; }
+          gateStatus(authMsg(e), true); b.disabled = false; }
+      };
+    });
   }
   function gateBlocked(){
     $("jjGateBody").innerHTML = `<h2>Access removed</h2><p style="margin:10px auto 16px">Your access to JJ QBank has been removed by the site owner. If you think this is a mistake, contact them.</p><button class="jjglink" id="jjOther">Sign in with a different account</button>`;
@@ -180,11 +269,14 @@
       else if (Math.max(ms(d0.lastSeen), d0.requestedAt ? ms(d0.approvedAt) : 0) < Date.now() - INACTIVE_MS) { pending = true; lapsed = true; }
     }
 
+    // email sign-ups typed their first and last name; Google accounts already carry their name
+    let nm = window.JJ_NEWNAME || null;
     // profile (blocked and approved can only ever be set by an admin)
-    const FV = firebase.firestore.FieldValue, prof = {uid:u.uid, email:u.email||"", name:u.displayName||"", photo:u.photoURL||"", lastSeen:FV.serverTimestamp(), sessions:FV.increment(1)};
+    const FV = firebase.firestore.FieldValue, prof = {uid:u.uid, email:u.email||"", name:nm ? nm.first + " " + nm.last : (u.displayName||(d0 && d0.name)||""), photo:u.photoURL||"", lastSeen:FV.serverTimestamp(), sessions:FV.increment(1)};
     if (!udoc.exists) { prof.firstSeen = FV.serverTimestamp(); prof.blocked = false; }
     if (pending) { prof.approved = false; if (!d0 || !d0.requestedAt || lapsed) prof.requestedAt = FV.serverTimestamp(); }
     try { await uref.set(prof, {merge:true}); } catch(e) { console.warn("JJ profile write failed", e); }
+    if (nm) { try { await uref.set({firstName:nm.first, lastName:nm.last}, {merge:true}); } catch(e) { console.warn("JJ name fields", e); } }
 
     if (pending) {
       kicked = true; window.JJ_HOLD = true; gatePending(lapsed); showGate();
@@ -227,6 +319,7 @@
   }
 
   function ready(){
+    actAt = 0; markAct(); synced = true; idleNote = "";
     hideGate();
     accountChip();
     if (unsubUser) unsubUser();
@@ -249,8 +342,9 @@
     const init = (user.displayName || user.email || "?").trim().charAt(0).toUpperCase();
     el.innerHTML = `<span class="av">${user.photoURL ? `<img src="${user.photoURL}" alt="" referrerpolicy="no-referrer">` : init}</span>
       <span class="who"><b>${esc(user.displayName || "Signed in")}</b><span>${esc(user.email || "")}</span><span class="jjsync" id="jjSyncTime">Sync on</span></span>
-      ${isAdmin(user) ? `<a href="admin.html" target="jjadmin" id="jjAdminLink" title="See who uses the site">Admin</a>` : ""}<button id="jjSignOut" title="Sign out">Sign out</button>`;
+      ${isAdmin(user) ? `<a href="admin.html" target="jjadmin" id="jjAdminLink" title="See who uses the site">Admin</a>` : ""}${user.email && !(user.providerData||[]).some(p=>p && p.providerId==="password") ? `<button id="jjSetPwBtn" title="Optional: also sign in with your email and a password">Set password</button>` : ""}<button id="jjSignOut" title="Sign out">Sign out</button>`;
     $("jjSignOut").onclick = signOut;
+    if ($("jjSetPwBtn")) $("jjSetPwBtn").onclick = ()=>gateSetPassword(user);
     samsLink(el, user);
     if (isAdmin(user) && !window.JJ_PENDWATCH) {                       // admins see how many people are waiting for approval
       window.JJ_PENDWATCH = db.collection("users").where("approved", "==", false).onSnapshot(sn=>{
@@ -280,17 +374,41 @@
     location.reload();
   }
 
+  // ---------------- sign out after an hour away ----------------
+  // Activity is shared by all tabs. After 60 minutes with no clicks, keys or scrolling (and never during a timed
+  // block), the person is signed out and sees the sign-in screen; the browser can fill in their email and password.
+  // Progress is kept on this device and in the cloud, so nothing is lost.
+  const IDLE_MS = 60 * 60 * 1000, ACT = "jj-act";
+  const lastAct = () => +localStorage.getItem(ACT) || 0;
+  let actAt = 0;
+  function markAct(){ const n = Date.now(); if (n - actAt < 20000) return; actAt = n; try { localStorage.setItem(ACT, String(n)); } catch(e){} }
+  const idleGone = () => { const a = lastAct(); return a && Date.now() - a > IDLE_MS && !(window.JJ_TIMED && window.JJ_TIMED()); };
+  ["pointerdown","keydown","wheel","touchstart"].forEach(t=>document.addEventListener(t, markAct, {capture:true, passive:true}));
+  let idleOut = false, synced = false, idleNote = "";
+  async function idleSignOut(){
+    if (idleOut || !user) return; idleOut = true;
+    const cur = localStorage.getItem(KEY);
+    if (synced && cur && cur !== lastUploaded && !kicked && !window.JJ_HOLD) { try { await upload(cur, "idle"); } catch(e){} }   // only a session that finished syncing may upload
+    try { localStorage.removeItem(ACT); } catch(e){}
+    synced = false; idleNote = "You were signed out after an hour away. Sign in to carry on where you left off."; gateSignIn(); gateStatus(idleNote); showGate();
+    try { await auth.signOut(); } catch(e){}
+    idleOut = false;
+  }
+  setInterval(()=>{ if (user && gate.hidden && idleGone()) idleSignOut(); }, 60000);
+  document.addEventListener("visibilitychange", ()=>{ if (!document.hidden && user && idleGone()) idleSignOut(); });
+
   // ---------------- boot ----------------
   function load(src){ return new Promise((res, rej)=>{ const s = document.createElement("script"); s.src = SDK + src; s.onload = res; s.onerror = ()=>rej(new Error("load " + src)); document.head.appendChild(s); }); }
   // Signed in on this browser before? Go straight in while Google confirms it; only signed-out visitors see the sign-in screen.
-  if (getMark().uid) hideGate(); else showGate();
+  if (getMark().uid && !idleGone()) hideGate(); else showGate();
   load("firebase-app-compat.js").then(()=>Promise.all([load("firebase-auth-compat.js"), load("firebase-firestore-compat.js")])).then(()=>{
     firebase.initializeApp(CFG);
     auth = firebase.auth(); db = firebase.firestore();
     auth.getRedirectResult().catch(e=>{ if (e && e.code) gateStatus("Couldn't sign in: " + (e.message || e.code), true); });
     auth.onAuthStateChanged(u=>{
+      if (u && idleGone()) { user = u; idleSignOut(); return; }   // came back after more than an hour away
       if (u) { afterSignIn(u); }
-      else { user = null; if (!kicked) gateSignIn(); showGate(); }
+      else { user = null; if (!kicked) { gateSignIn(); if (idleNote) gateStatus(idleNote); } showGate(); }
     });
     setInterval(()=>checkUpload("timer"), 20000);
     document.addEventListener("visibilitychange", ()=>{ if (document.hidden) checkUpload("hidden"); });
