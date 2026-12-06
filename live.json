@@ -2,21 +2,17 @@
  "about": "Live status for the SAMS office, written by tests/live_status.py. Public: no names, emails or keys.",
  "work": {
   "qbank": {
-   "task": "QBank: warn when filters hide questions",
+   "task": "Proper login: email and password, sign out after an hour away, faster loading",
    "steps": [
     {
-     "t": "2026-12-06T19:58:17Z",
-     "text": "Quick check, then pushing"
-    },
-    {
-     "t": "2026-12-06T19:58:26Z",
-     "text": "Filter note is live"
+     "t": "2026-12-06T20:14:03Z",
+     "text": "Reading the sign-in code"
     }
    ],
-   "robot": "Mechanic",
-   "state": "done",
-   "step": "Filter note is live",
-   "t": "2026-12-06T19:58:26Z"
+   "robot": "Builder",
+   "state": "working",
+   "step": "Reading the sign-in code",
+   "t": "2026-12-06T20:14:03Z"
   },
   "sams": {
    "task": "SAMS routine",
@@ -333,7 +329,15 @@
    "state": "done",
    "task": "QBank: warn when filters hide questions",
    "text": "Filter note is live"
+  },
+  {
+   "t": "2026-12-06T20:14:03Z",
+   "desk": "qbank",
+   "robot": "Builder",
+   "state": "working",
+   "task": "Proper login: email and password, sign out after an hour away, faster loading",
+   "text": "Reading the sign-in code"
   }
  ],
- "updated": "2026-12-06T19:58:26Z"
+ "updated": "2026-12-06T20:14:03Z"
 }
