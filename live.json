@@ -2,25 +2,17 @@
  "about": "Live status for the SAMS office, written by tests/live_status.py. Public: no names, emails or keys.",
  "work": {
   "qbank": {
-   "task": "Add the Study Planner connector (off until deployed)",
+   "task": "Pomodoro music: keep playing with admin open, resume where it left off",
    "steps": [
     {
-     "t": "2026-12-05T17:46:51Z",
-     "text": "Applying the connector patch"
-    },
-    {
-     "t": "2026-12-05T17:47:01Z",
-     "text": "Connector tests passed; running the site checks"
-    },
-    {
-     "t": "2026-12-05T17:54:37Z",
-     "text": "Connector added, switched off until deployed"
+     "t": "2026-12-06T04:22:45Z",
+     "text": "Changing the music player"
     }
    ],
-   "robot": "Builder",
-   "state": "done",
-   "step": "Connector added, switched off until deployed",
-   "t": "2026-12-05T17:54:37Z"
+   "robot": "Mechanic",
+   "state": "working",
+   "step": "Changing the music player",
+   "t": "2026-12-06T04:22:45Z"
   },
   "sams": {
    "task": "Scheduled site check-up",
@@ -253,7 +245,15 @@
    "state": "done",
    "task": "Add the Study Planner connector (off until deployed)",
    "text": "Connector added, switched off until deployed"
+  },
+  {
+   "t": "2026-12-06T04:22:45Z",
+   "desk": "qbank",
+   "robot": "Mechanic",
+   "state": "working",
+   "task": "Pomodoro music: keep playing with admin open, resume where it left off",
+   "text": "Changing the music player"
   }
  ],
- "updated": "2026-12-05T17:54:37Z"
+ "updated": "2026-12-06T04:22:45Z"
 }
