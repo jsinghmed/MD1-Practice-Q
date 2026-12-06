@@ -2,21 +2,17 @@
  "about": "Live status for the SAMS office, written by tests/live_status.py. Public: no names, emails or keys.",
  "work": {
   "qbank": {
-   "task": "QBank: reset Source filter on module switch, warn when filters hide questions",
+   "task": "QBank: warn when filters hide questions",
    "steps": [
     {
-     "t": "2026-12-06T19:57:12Z",
-     "text": "Finding the QBank filter code"
-    },
-    {
-     "t": "2026-12-06T19:58:01Z",
-     "text": "Stopped at the owner's request; nothing pushed"
+     "t": "2026-12-06T19:58:17Z",
+     "text": "Quick check, then pushing"
     }
    ],
    "robot": "Mechanic",
-   "state": "done",
-   "step": "Stopped at the owner's request; nothing pushed",
-   "t": "2026-12-06T19:58:01Z"
+   "state": "working",
+   "step": "Quick check, then pushing",
+   "t": "2026-12-06T19:58:17Z"
   },
   "sams": {
    "task": "SAMS routine",
@@ -317,7 +313,15 @@
    "state": "done",
    "task": "QBank: reset Source filter on module switch, warn when filters hide questions",
    "text": "Stopped at the owner's request; nothing pushed"
+  },
+  {
+   "t": "2026-12-06T19:58:17Z",
+   "desk": "qbank",
+   "robot": "Mechanic",
+   "state": "working",
+   "task": "QBank: warn when filters hide questions",
+   "text": "Quick check, then pushing"
   }
  ],
- "updated": "2026-12-06T19:58:01Z"
+ "updated": "2026-12-06T19:58:17Z"
 }
