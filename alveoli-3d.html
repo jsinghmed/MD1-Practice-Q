@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alveoli · 3D</title>
+<script>function jjTheme(){try{var th=localStorage.getItem("msk-theme");document.documentElement.setAttribute("data-theme",th==="dark"?"dark":"light");}catch(e){}}jjTheme();window.addEventListener("storage",function(e){if(e.key==="msk-theme"){jjTheme();if(window.alvTheme)window.alvTheme();}});</script>
+<style>
+:root{--bg:#0d1117;--panel:#161b22;--card:#1c2129;--line:#2a313c;--line2:#353d4a;--text:#e6edf3;--muted:#8b949e;--acc:#4fb8b0;--accbg:rgba(79,184,176,.14)}
+:root[data-theme="light"]{--bg:#f6f8fa;--panel:#fff;--card:#f6f8fa;--line:#d0d7de;--line2:#c3cad2;--text:#1f2328;--muted:#59636e;--acc:#1a8c84;--accbg:rgba(26,140,132,.1)}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{padding:14px 16px 20px;max-width:1500px;margin:0 auto}
+.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.top h1{font-size:18px;margin:0}.top .sub{color:var(--muted);font-size:13px}
+.btn{background:var(--card);border:1px solid var(--line2);border-radius:9px;padding:7px 12px;font-weight:600;font-size:13px}
+.btn.on{background:var(--accbg);border-color:var(--acc)}
+.grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(300px,1fr);gap:14px;align-items:start}
+@media (max-width:980px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-width:0}
+.card h3{margin:0 0 8px;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+#stage{position:relative;height:max(420px,min(calc(100vh - 175px),900px));border-radius:12px;overflow:hidden;
+ background:radial-gradient(circle at 18% 30%,rgba(120,70,40,.35) 0,rgba(120,70,40,0) 9%),radial-gradient(circle at 78% 22%,rgba(140,80,45,.28) 0,rgba(140,80,45,0) 8%),radial-gradient(circle at 88% 70%,rgba(120,68,40,.3) 0,rgba(120,68,40,0) 10%),radial-gradient(circle at 35% 85%,rgba(110,60,35,.25) 0,rgba(110,60,35,0) 9%),radial-gradient(circle at 60% 12%,rgba(110,60,35,.22) 0,rgba(110,60,35,0) 7%),radial-gradient(ellipse at 50% 45%,#3a2418,#140c08 75%)}
+#busy{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#f3e2cf;font-size:13px;background:rgba(0,0,0,.45);padding:8px 14px;border-radius:9px;pointer-events:none;display:none}
+#stage canvas{display:block;width:100%;height:100%;touch-action:none}
+#cap{z-index:2;position:absolute;left:12px;top:10px;font-size:12.5px;font-weight:700;color:#fff;background:rgba(0,0,0,.5);padding:5px 10px;border-radius:8px;pointer-events:none}
+#note{z-index:2;position:absolute;left:12px;top:42px;max-width:min(560px,calc(100% - 24px));font-size:13px;line-height:1.45;color:#fff;background:rgba(0,0,0,.58);padding:8px 12px;border-radius:9px;pointer-events:none}
+#note b{color:#ffd27a}
+.hint{position:absolute;right:12px;top:10px;font-size:11.5px;color:#cdb8a6;pointer-events:none}
+.ro{z-index:2;position:absolute;right:10px;bottom:10px;display:flex;gap:8px;pointer-events:none;flex-wrap:wrap;justify-content:flex-end}
+.ro div{background:rgba(255,255,255,.92);color:#1f2328;border-radius:10px;padding:6px 10px;font-size:12px;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+:root[data-theme="dark"] .ro div{background:rgba(22,27,34,.92);color:#e6edf3}
+.ro b{display:block;font-size:16px;font-variant-numeric:tabular-nums}
+.ctrl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.ctrl .sp{color:var(--muted);font-size:12.5px;margin-left:auto}
+.steps{display:flex;flex-direction:column;gap:6px}
+.step{display:flex;gap:10px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;width:100%}
+.step .n{flex:0 0 22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;background:var(--line);color:var(--muted)}
+.step div>b{display:block;font-size:13px}.step span{font-size:12.5px;color:var(--muted)}
+.step.on{border-color:var(--acc);background:var(--accbg)}.step.on .n{background:var(--acc);color:#fff}.step.on span{color:var(--text)}
+.pres{display:flex;flex-wrap:wrap;gap:6px}
+.sl{display:grid;grid-template-columns:132px 1fr 52px;gap:8px;align-items:center;margin:6px 0;font-size:12.5px}
+.sl label{font-weight:600}.sl label span{display:block;font-weight:400;font-size:11px;color:var(--muted)}
+.sl output{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--acc)}
+.why{font-size:13px;margin-top:8px;color:var(--text)}.why b{color:var(--acc)}
+.key{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;font-size:12.5px;color:var(--muted)}
+.key i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.tp{margin-top:10px;font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}.tp b{color:var(--text)}
+</style></head><body>
+<div class="wrap">
+  <div class="top">
+    <div><h1>Alveoli: gas exchange, surfactant and recoil</h1><div class="sub">Breathe with an acinus, follow O₂ and CO₂ across the wall, see why alveoli don't collapse, and compare healthy alveoli with damaged ones.</div></div>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <div id="stage"><div id="cap"></div><div id="note"></div><div style="position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,rgba(0,0,0,0) 55%,rgba(0,0,0,.55) 100%);z-index:1"></div><div id="busy">Building the alveoli…</div><div class="hint">Drag to rotate · scroll to zoom</div><div class="ro" id="ro"></div></div>
+      <div class="ctrl">
+        <button class="btn" id="prev">← Back</button>
+        <button class="btn on" id="play">Pause</button>
+        <button class="btn" id="next">Next →</button>
+        <button class="btn" id="fly">Fly through</button>
+        <span class="sp" id="pos"></span>
+      </div>
+    </div>
+    <div>
+      <div class="card"><h3>Steps</h3><div class="steps" id="steps"></div></div>
+      <div class="card" style="margin-top:14px"><h3>Lungs</h3>
+        <div class="pres" id="cond"></div>
+        <div class="why" id="cwhy"></div>
+        <div class="sl"><label>Breathing rate<span>breaths per minute</span></label><input type="range" id="rr" min="6" max="30" step="1" value="12"><output id="rro"></output></div>
+        <div class="sl"><label>Surfactant<span>switch it off to see collapse</span></label><input type="range" id="surf" min="0" max="100" step="5" value="100"><output id="surfo"></output></div>
+        <div class="sl"><label>Elastic fibers<span>recoil that empties the alveolus</span></label><input type="range" id="elas" min="0" max="200" step="10" value="100"><output id="elaso"></output></div>
+      </div>
+      <div class="card" style="margin-top:14px"><h3>Key</h3>
+        <div class="key">
+          <div><i style="background:#f1dcc4"></i>Alveolar wall (type I cells)</div><div><i style="background:#9b6fd6"></i>Type II cells (make surfactant)</div>
+          <div><i style="background:#cf5a4a"></i>Capillaries in the wall</div><div><i style="background:#e8d35a;border-radius:2px;height:4px;vertical-align:3px"></i>Elastic fibers</div>
+          <div><i style="background:#3d6fa8"></i>Pulmonary artery: O₂-poor</div><div><i style="background:#c8372d"></i>Pulmonary vein: O₂-rich</div>
+          <div><i style="background:#ff5a4f"></i>O₂</div><div><i style="background:#9aa4b2"></i>CO₂</div>
+        </div>
+        <div class="tp"><b>Laplace:</b> P = 2T / r. Smaller bubbles need more pressure to stay open, unless surfactant lowers T as they shrink. <b>Compliance</b> = ΔV / ΔP: how easily the lung stretches. <b>Elastic recoil</b> is the opposite pull that empties it.</div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(function(){
+const $=id=>document.getElementById(id),V=(x,y,z)=>new THREE.Vector3(x,y,z),lerp=(a,b,t)=>a+(b-a)*t,clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+let seed=11;const rnd=()=>{seed=(seed*9301+49297)%233280;return seed/233280;};
+// ---------- value noise (same in JS and GLSL) ----------
+function hsh(x,y,z){x=(x*.3183099+.1)%1;y=(y*.3183099+.1)%1;z=(z*.3183099+.1)%1;if(x<0)x+=1;if(y<0)y+=1;if(z<0)z+=1;x*=17;y*=17;z*=17;return (x*y*z*(x+y+z))%1;}
+function vn(x,y,z){const ix=Math.floor(x),iy=Math.floor(y),iz=Math.floor(z);let fx=x-ix,fy=y-iy,fz=z-iz;fx=fx*fx*(3-2*fx);fy=fy*fy*(3-2*fy);fz=fz*fz*(3-2*fz);
+  const a=lerp(hsh(ix,iy,iz),hsh(ix+1,iy,iz),fx),b=lerp(hsh(ix,iy+1,iz),hsh(ix+1,iy+1,iz),fx),c=lerp(hsh(ix,iy,iz+1),hsh(ix+1,iy,iz+1),fx),d=lerp(hsh(ix,iy+1,iz+1),hsh(ix+1,iy+1,iz+1),fx);
+  return lerp(lerp(a,b,fy),lerp(c,d,fy),fz);}
+// ---------- renderer ----------
+const stage=$("stage");
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});renderer.setPixelRatio(Math.min(2,devicePixelRatio||1));
+
+stage.insertBefore(renderer.domElement,stage.firstChild);
+const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(36,1,.1,300);camera.position.set(-2,1,26);
+const controls=new THREE.OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.minDistance=3;controls.maxDistance=60;
+let userMoved=0;controls.addEventListener("start",()=>{userMoved=performance.now();});
+// studio light: soft boxes reflected in the wet surfaces
+(function(){const es=new THREE.Scene();const sky=new THREE.Mesh(new THREE.SphereGeometry(50,32,16),new THREE.MeshBasicMaterial({color:0x2a1a12,side:THREE.BackSide}));es.add(sky);
+  const box=(x,y,z,w,h,c)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:c,side:THREE.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);es.add(m);};
+  box(0,30,25,30,12,0xffffff);box(-30,10,20,14,20,0xffe9d6);box(30,-5,15,10,18,0x9a7a68);box(0,-30,-10,40,10,0x5a3a2a);
+  const pm=new THREE.PMREMGenerator(renderer);scene.environment=pm.fromScene(es,.04).texture;})();
+scene.add(new THREE.HemisphereLight(0xfff4ea,0x3a2018,.55));
+const head=new THREE.PointLight(0xffeedd,.7,40,1.4);camera.add(head);scene.add(camera);
+scene.fog=new THREE.FogExp2(0x1d120c,.011);
+const kl=new THREE.DirectionalLight(0xfff1e4,1.05);kl.position.set(-6,12,16);scene.add(kl);
+const rl=new THREE.DirectionalLight(0xffc9a8,.45);rl.position.set(10,-4,-8);scene.add(rl);
+// ---------- labels ----------
+const sprites=[];
+function label(text,o={}){const c=document.createElement("canvas");const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthTest:false,transparent:true,sizeAttenuation:false,toneMapped:false,fog:false}));
+  s.userData={c,text,fs:o.fs||38,col:o.col,k:(o.scale||1)*.00042};s.renderOrder=40;sprites.push(s);draw(s);return s;}
+function draw(s){const u=s.userData,c=u.c,x=c.getContext("2d");x.font=`700 ${u.fs}px Inter,system-ui,sans-serif`;const w=Math.ceil(x.measureText(u.text).width)+30,h=u.fs+22;c.width=w;c.height=h;
+  x.font=`700 ${u.fs}px Inter,system-ui,sans-serif`;x.fillStyle="rgba(255,255,255,.93)";const r=14;x.beginPath();x.moveTo(r,0);x.arcTo(w,0,w,h,r);x.arcTo(w,h,0,h,r);x.arcTo(0,h,0,0,r);x.arcTo(0,0,w,0,r);x.fill();
+  x.fillStyle=u.col||"#1f2328";x.textBaseline="middle";x.fillText(u.text,15,h/2+1);s.material.map.dispose();s.material.map=new THREE.CanvasTexture(c);s.scale.set(w*u.k,h*u.k,1);}
+function setLbl(s,t){if(s.userData.text!==t){s.userData.text=t;draw(s);}}
+window.alvTheme=()=>{};
+
+// ================= tissue material: wet, glossy, with the capillary pattern =================
+// aK: 0 = alveolar lining, 1 = cut face of the walls, 2 = outer pleural surface, 3 = bronchiole, 4 = fluid, 5 = exudate
+const U={uFib:{value:0},uEmph:{value:0},uWall:{value:.26}};
+function tissueMat(extra){const m=new THREE.MeshPhysicalMaterial(Object.assign({vertexColors:false,roughness:.5,metalness:0,clearcoat:.8,clearcoatRoughness:.16,side:THREE.DoubleSide},extra||{}));
+  m.extensions={derivatives:true};m.onBeforeCompile=sh=>{Object.assign(sh.uniforms,U);
+    sh.vertexShader=sh.vertexShader.replace("#include <common>","#include <common>\nattribute float aK;attribute float aC;attribute float aW;varying float vK;varying float vC;varying float vW;varying vec3 vP;")
+      .replace("#include <begin_vertex>","#include <begin_vertex>\nvK=aK;vC=aC;vW=aW;vP=position;");
+    sh.fragmentShader=sh.fragmentShader.replace("#include <common>",`#include <common>
+uniform float uFib;uniform float uEmph;uniform float uWall;float gH=0.;varying float vK;varying float vC;varying float vW;varying vec3 vP;
+float h3(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
+vec3 h33(vec3 p){p=vec3(dot(p,vec3(127.1,311.7,74.7)),dot(p,vec3(269.5,183.3,246.1)),dot(p,vec3(113.5,271.9,124.6)));return fract(sin(p)*43758.5453);}
+float wor(vec3 x){vec3 i=floor(x),f=fract(x);float d1=8.,d2=8.;for(int a=-1;a<=1;a++)for(int b=-1;b<=1;b++)for(int c=-1;c<=1;c++){vec3 g=vec3(float(a),float(b),float(c));vec3 r=g+h33(i+g)-f;float d=dot(r,r);if(d<d1){d2=d1;d1=d;}else if(d<d2)d2=d;}return sqrt(d2)-sqrt(d1);}
+float n3(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}`)
+    .replace("#include <color_fragment>",`#include <color_fragment>
+{ vec3 c; float k=floor(vK+.5); float var=fract(vC*.618)*.08;
+  if(k<.5){ // alveolar lining: pale peach with a brain-like net of capillaries showing through
+    vec3 q=vP+.18*vec3(n3(vP*2.1),n3(vP*2.1+5.),n3(vP*2.1+9.));
+    float e=wor(q*3.)+.5*wor(q*6.1);float aa=clamp(length(fwidth(q*3.))*3.,0.,1.);
+    float cap=smoothstep(.2,.05,e)*(1.-aa);float fine=n3(vP*16.);
+    c=mix(vec3(.91-var,.66,.58),vec3(.97,.82,.74),smoothstep(.3,.8,e)*.45);
+    c=mix(c,mix(vec3(.80,.43,.39),vec3(.86,.55,.49),aa),max(cap*.7,aa*.35)*(1.-uEmph*.6));
+    c*=.93+.1*fine;
+    gH=cap*.022;
+    c=mix(c,vec3(.72,.70,.68),uFib*.55);
+  } else if(k<1.5){ // cut face of the septa: cream with red capillary sections
+    float s=n3(vP*2.2+7.);float s2=n3(vP*9.+1.);
+    float mid=smoothstep(.10,.035,vW)*smoothstep(.3,.45,s);   // capillaries run inside the middle of each septum
+    float rim=smoothstep(.05,.0,abs(vW-.13))*.0;
+    c=vec3(.95,.87,.74);
+    float edge=smoothstep(uWall*.5-.035,uWall*.5,vW);
+    c=mix(c,vec3(.90,.58,.50),edge*.4);
+    c=mix(c,vec3(.78,.24,.20),mid*(1.-uEmph*.7));
+    c*=.94+.08*s2; gH=mid*.012; c=mix(c,vec3(.80,.78,.76),uFib*.5);
+  } else if(k<2.5){ // visceral surface
+    float r=abs(n3(vP*2.6)-.5);c=mix(vec3(.88,.66,.58),vec3(.78,.42,.38),smoothstep(.1,.03,r)*.5);
+  } else if(k<3.5){ // bronchiole: tan, finely textured
+    float t=n3(vP*7.)*.6+n3(vP*15.)*.4;float cb=wor(vP*3.);c=vec3(.80,.66,.50)*(.85+.25*t);c=mix(c,vec3(.66,.50,.40),smoothstep(.1,.02,cb)*.3);gH=smoothstep(.1,.02,cb)*.015*(1.-clamp(length(fwidth(vP*3.))*3.,0.,1.));
+  } else if(k<4.5){ c=vec3(.80,.84,.90);
+  } else { float t=n3(vP*3.)*.7+n3(vP*9.)*.3;c=mix(vec3(.86,.80,.56),vec3(.72,.62,.40),t); c=mix(c,vec3(.75,.42,.32),smoothstep(.75,.9,n3(vP*5.+2.))*.5); }
+  diffuseColor.rgb=c; }`).replace("#include <normal_fragment_maps>",`#include <normal_fragment_maps>
+{ vec3 dpx=dFdx(-vViewPosition),dpy=dFdy(-vViewPosition);float hx=dFdx(gH),hy=dFdy(gH);
+  vec3 bq1=cross(dpy,normal),bq2=cross(normal,dpx);float det=dot(dpx,bq1);vec3 gr=sign(det)*(hx*bq1+hy*bq2);}`);
+  };return m;}
+const wallMat=tissueMat();
+const fluidMat=tissueMat({transparent:true,opacity:.55,roughness:.1,clearcoat:1,depthWrite:false});
+const exuMat=tissueMat({roughness:.75,clearcoat:.2});
+
+// ================= geometry: a cut-open alveolar sac built from a honeycomb (Voronoi) field =================
+const R=[9,6.4,4.4],CUT=.4;
+// alveolar duct: the central passage the alveoli open into
+const DUCT=[[-12,1.1,-.7],[-7,.8,-.9],[-3,.2,-1.3],[1.5,-.3,-1.4],[5,.6,-1.3]];
+function ductD(x,y,z){let best=1e9;for(let s=0;s<DUCT.length-1;s++){const a=DUCT[s],b=DUCT[s+1];const bx=b[0]-a[0],by=b[1]-a[1],bz=b[2]-a[2];
+  let t=((x-a[0])*bx+(y-a[1])*by+(z-a[2])*bz)/(bx*bx+by*by+bz*bz);t=clamp(t,0,1);const dx=x-a[0]-bx*t,dy=y-a[1]-by*t,dz=z-a[2]-bz*t;best=Math.min(best,dx*dx+dy*dy+dz*dz);}return Math.sqrt(best);}
+// seeds = centres of the alveoli
+const S=[];
+for(let tries=0;tries<6000&&S.length<34;tries++){const front=tries<3000;const x=(rnd()*2-1)*R[0]*.9,y=(rnd()*2-1)*R[1]*.88,z=front?CUT-.55+(rnd()-.5)*.7:CUT-3.4+(rnd()-.5)*1.2;
+  if((x/R[0])**2+(y/R[1])**2+(z/R[2])**2>.78)continue;if(ductD(x,y,z)<1.6)continue;
+  if(S.some(s=>(s.x-x)**2+(s.y-y)**2+(s.z-z)**2<2.6*2.6))continue;S.push({x,y,z,i:S.length});}
+const N=S.length;const NB=S.map((a,i)=>S.map((b,j)=>j).filter(j=>j!==i&&Math.hypot(S[j].x-a.x,S[j].y-a.y,S[j].z-a.z)<7.5));
+const PV=new Float32Array(N*N*4);  // unit vector i->j and half-distance
+for(let i=0;i<N;i++)for(let j=0;j<N;j++){const dx=S[j].x-S[i].x,dy=S[j].y-S[i].y,dz=S[j].z-S[i].z,L=Math.hypot(dx,dy,dz)||1;const o=(i*N+j)*4;PV[o]=dx/L;PV[o+1]=dy/L;PV[o+2]=dz/L;PV[o+3]=L/2;}
+// nearest-neighbour size (small alveoli collapse first without surfactant)
+S.forEach(s=>{s.nn=Math.min(...S.filter(t=>t!==s).map(t=>Math.hypot(t.x-s.x,t.y-s.y,t.z-s.z)));});
+const bySize=[...S].sort((a,b)=>a.nn-b.nn);
+// pores of Kohn: small holes in shared walls
+const PORES=[];for(let i=0;i<N;i++)for(let j=i+1;j<N;j++){const o=(i*N+j)*4;if(PV[o+3]>2.7||rnd()<.45)continue;
+  const mx=(S[i].x+S[j].x)/2,my=(S[i].y+S[j].y)/2,mz=(S[i].z+S[j].z)/2;if(mz>CUT-.3)continue;PORES.push({x:mx,y:my,z:mz,ux:PV[o],uy:PV[o+1],uz:PV[o+2],i,j});}
+// emphysema: walls between these neighbours are destroyed
+const DEST=new Uint8Array(N*N);for(let i=0;i<N;i++)for(let j=i+1;j<N;j++){if(rnd()<.42){DEST[i*N+j]=DEST[j*N+i]=1;}}
+let OPT={wall:.26,rad:null,dest:false};
+let K=0,KC=0,KW=0;   // which term made the surface, which alveolus
+const ellIn=(x,y,z)=>Math.hypot(x/R[0],y/R[1],z/R[2])-.97;
+function field(x,y,z){
+  const ex=x/R[0],ey=y/R[1],ez=z/R[2],k0=Math.hypot(ex,ey,ez),k1=Math.hypot(ex/R[0],ey/R[1],ez/R[2]);const ell=k0*(k0-1)/k1;
+  let d1=1e9,i1=0;for(let i=0;i<N;i++){const s=S[i],d=(x-s.x)**2+(y-s.y)**2+(z-s.z)**2;if(d<d1){d1=d;i1=i;}}
+  const s=S[i1];let h=1e9;const px=x-s.x,py=y-s.y,pz=z-s.z;
+  let sm=0;const nb=NB[i1];for(let q=0;q<nb.length;q++){const j=nb[q];if(OPT.dest&&DEST[i1*N+j])continue;const o=(i1*N+j)*4;const d=PV[o+3]-(px*PV[o]+py*PV[o+1]+pz*PV[o+2]);if(d<h)h=d;if(d<2.2)sm+=Math.exp(-d/.32);}
+  KW=h;if(sm>0)h=Math.min(h,-.32*Math.log(sm));
+  const nz=(vn(x*1.1,y*1.1,z*1.1)-.5)*.16;
+  let cav=Math.min(h-OPT.wall/2+nz,-ell-.38,(OPT.rad?OPT.rad[i1]:s.nn*.95)-Math.sqrt(d1));
+  for(let p=0;p<PORES.length;p++){const q=PORES[p];const qx=x-q.x,qy=y-q.y,qz=z-q.z;if(qx*qx+qy*qy+qz*qz>.5)continue;const a=qx*q.ux+qy*q.uy+qz*q.uz;
+    const rad=Math.sqrt(Math.max(0,qx*qx+qy*qy+qz*qz-a*a));cav=Math.max(cav,Math.min(.2-rad,.4-Math.abs(a)));}
+  const du=1.05-ductD(x,y,z);if(du>cav&&(ell<-.2||x<-6))cav=Math.max(cav,x<-6?du:Math.min(du,-ell-.3));
+  const cut=z-CUT;let f=ell,kk=2;if(cav>f){f=cav;kk=0;}if(cut>f){f=cut;kk=1;}K=kk;KC=i1;return f;}
+// ---------- surface nets mesher ----------
+function mesh(fn,b,h,wantK){const nx=b.nx,ny=b.ny,nz=b.nz,F=new Float32Array(nx*ny*nz);let q=0;
+  for(let k=0;k<nz;k++)for(let j=0;j<ny;j++)for(let i=0;i<nx;i++)F[q++]=fn(b.x0+i*h,b.y0+j*h,b.z0+k*h);
+  const I=(i,j,k)=>i+nx*(j+ny*k),Cv=new Int32Array(nx*ny*nz).fill(-1),P=[];
+  const OF=[[0,0,0],[1,0,0],[0,1,0],[1,1,0],[0,0,1],[1,0,1],[0,1,1],[1,1,1]],ED=[[0,1],[2,3],[4,5],[6,7],[0,2],[1,3],[4,6],[5,7],[0,4],[1,5],[2,6],[3,7]],g=new Float32Array(8);
+  for(let k=0;k<nz-1;k++)for(let j=0;j<ny-1;j++)for(let i=0;i<nx-1;i++){let m=0;for(let c=0;c<8;c++){const o=OF[c];g[c]=F[I(i+o[0],j+o[1],k+o[2])];if(g[c]<0)m|=1<<c;}
+    if(m===0||m===255)continue;let sx=0,sy=0,sz=0,n=0;
+    for(const e of ED){const a=g[e[0]],bb=g[e[1]];if((a<0)===(bb<0))continue;const t=a/(a-bb),A=OF[e[0]],B=OF[e[1]];sx+=A[0]+t*(B[0]-A[0]);sy+=A[1]+t*(B[1]-A[1]);sz+=A[2]+t*(B[2]-A[2]);n++;}
+    Cv[I(i,j,k)]=P.length/3;P.push(b.x0+(i+sx/n)*h,b.y0+(j+sy/n)*h,b.z0+(k+sz/n)*h);}
+  const T=[];const quad=(a,bq,c,d,fl)=>{if(a<0||bq<0||c<0||d<0)return;if(fl)T.push(a,c,bq,a,d,c);else T.push(a,bq,c,a,c,d);};
+  for(let k=1;k<nz-1;k++)for(let j=1;j<ny-1;j++)for(let i=1;i<nx-1;i++){const a=F[I(i,j,k)]<0;
+    if(i<nx-2&&a!==(F[I(i+1,j,k)]<0))quad(Cv[I(i,j-1,k-1)],Cv[I(i,j,k-1)],Cv[I(i,j,k)],Cv[I(i,j-1,k)],a);
+    if(j<ny-2&&a!==(F[I(i,j+1,k)]<0))quad(Cv[I(i-1,j,k-1)],Cv[I(i-1,j,k)],Cv[I(i,j,k)],Cv[I(i,j,k-1)],a);
+    if(k<nz-2&&a!==(F[I(i,j,k+1)]<0))quad(Cv[I(i-1,j-1,k)],Cv[I(i,j-1,k)],Cv[I(i,j,k)],Cv[I(i-1,j,k)],a);}
+  const nv=P.length/3,Nn=new Float32Array(nv*3),Ka=new Float32Array(nv),Ca=new Float32Array(nv),Wa=new Float32Array(nv),e=h*.5;
+  for(let v=0;v<nv;v++){const x=P[v*3],y=P[v*3+1],z=P[v*3+2];
+    const fx=(x-b.x0)/h,fy=(y-b.y0)/h,fz=(z-b.z0)/h,i0=Math.min(nx-2,Math.floor(fx)),j0=Math.min(ny-2,Math.floor(fy)),k0=Math.min(nz-2,Math.floor(fz)),tx=fx-i0,ty=fy-j0,tz=fz-k0;
+    let gx=0,gy=0,gz=0;for(let c=0;c<8;c++){const o=OF[c],i=i0+o[0],j=j0+o[1],k=k0+o[2],w=(o[0]?tx:1-tx)*(o[1]?ty:1-ty)*(o[2]?tz:1-tz);
+      gx+=w*(F[I(Math.min(nx-1,i+1),j,k)]-F[I(Math.max(0,i-1),j,k)]);gy+=w*(F[I(i,Math.min(ny-1,j+1),k)]-F[I(i,Math.max(0,j-1),k)]);gz+=w*(F[I(i,j,Math.min(nz-1,k+1))]-F[I(i,j,Math.max(0,k-1))]);}
+    const l=Math.hypot(gx,gy,gz)||1;Nn[v*3]=gx/l;Nn[v*3+1]=gy/l;Nn[v*3+2]=gz/l;
+    fn(x,y,z);Ka[v]=wantK==null?K:wantK;Ca[v]=KC;Wa[v]=KW;}
+  // keep the winding facing outward from tissue (the gradient direction)
+  if(T.length){const a=T[0]*3,b2=T[1]*3,c=T[2]*3;const ux=P[b2]-P[a],uy=P[b2+1]-P[a+1],uz=P[b2+2]-P[a+2],vx=P[c]-P[a],vy=P[c+1]-P[a+1],vz=P[c+2]-P[a+2];
+    const cx=uy*vz-uz*vy,cy=uz*vx-ux*vz,cz=ux*vy-uy*vx;if(cx*Nn[T[0]*3]+cy*Nn[T[0]*3+1]+cz*Nn[T[0]*3+2]<0)for(let t=0;t<T.length;t+=3){const s=T[t+1];T[t+1]=T[t+2];T[t+2]=s;}}
+  const geo=new THREE.BufferGeometry();geo.setAttribute("position",new THREE.Float32BufferAttribute(P,3));geo.setAttribute("normal",new THREE.BufferAttribute(Nn,3));
+  geo.setAttribute("aK",new THREE.BufferAttribute(Ka,1));geo.setAttribute("aC",new THREE.BufferAttribute(Ca,1));geo.setAttribute("aW",new THREE.BufferAttribute(Wa,1));geo.setIndex(T);return geo;}
+const H=.125,BOX={x0:-R[0]-.5,y0:-R[1]-.5,z0:-R[2]-.5};BOX.nx=Math.ceil((2*R[0]+1)/H)+1;BOX.ny=Math.ceil((2*R[1]+1)/H)+1;BOX.nz=Math.ceil((R[2]+CUT+1.2)/H)+1;
+
+const sac=new THREE.Group();scene.add(sac);
+const tissue=new THREE.Mesh(new THREE.BufferGeometry(),wallMat);sac.add(tissue);
+const fluid=new THREE.Mesh(new THREE.BufferGeometry(),fluidMat);fluid.renderOrder=5;sac.add(fluid);
+const exu=new THREE.Mesh(new THREE.BufferGeometry(),exuMat);sac.add(exu);
+
+// ================= bronchiole, pulmonary artery and vein, capillary net =================
+const bronPath=new THREE.CatmullRomCurve3([V(-21,5.5,-1.4),V(-16,3.8,-1),V(-12,1.8,-.8),V(-8.6,1.1,-.75)]);
+(function(){const g=new THREE.TubeGeometry(bronPath,80,1.35,40,false);const n=g.attributes.position.count;g.setAttribute("aK",new THREE.BufferAttribute(new Float32Array(n).fill(3),1));g.setAttribute("aC",new THREE.BufferAttribute(new Float32Array(n),1));
+  const m=new THREE.Mesh(g,tissueMat({clearcoat:.5,roughness:.6}));sac.add(m);
+  for(let k=0;k<9;k++){const t=.08+k*.1,p=bronPath.getPointAt(t),tg=bronPath.getTangentAt(t);const r=new THREE.Mesh(new THREE.TorusGeometry(1.39,.1,10,48),new THREE.MeshPhysicalMaterial({color:0xc98a80,roughness:.5,clearcoat:.4}));
+    r.position.copy(p);r.quaternion.setFromUnitVectors(V(0,0,1),tg);sac.add(r);}})();
+const vesselMat=c=>new THREE.MeshPhysicalMaterial({color:c,roughness:.28,clearcoat:1,clearcoatRoughness:.08,metalness:0});
+function vessel(pts,r,c){const cv=new THREE.CatmullRomCurve3(pts.map(p=>V(...p)));const m=new THREE.Mesh(new THREE.TubeGeometry(cv,Math.max(24,pts.length*14),r,14,false),vesselMat(c));sac.add(m);return cv;}
+const ART=0x2f5f9a,VEN=0xb8342a;
+vessel([[-22,7.6,-.6],[-16,5.9,-.3],[-11,4.2,-1.6],[-7.2,5.6,-2.4],[-3,6.6,-2.2],[2,6.6,-2.1],[6,5.2,-2.4]],.42,ART);
+vessel([[-11,4.2,-1.6],[-9.5,2.4,-3.6],[-6,0,-4.6],[-1,-1,-5.1]],.26,ART);
+vessel([[-3,6.6,-2.2],[-2.5,7.4,.2],[-1.8,7.0,1.2]],.18,ART);
+vessel([[-22,-.6,-1.6],[-16,.2,-2.2],[-11,-2.6,-1.8],[-6.8,-5.2,-2.2],[-1,-6.4,-2.1],[3.5,-6.2,-2.4],[6.2,-5.2,-2.9]],.4,VEN);
+vessel([[-6.8,-5.2,-2.2],[-4,-3.2,-4.4],[1,-2,-5.2]],.24,VEN);
+// capillaries: a dense net hugging the outside of the sac, blue at the arterial end, red at the venous end
+const CAPS=[];
+(function(){const onS=(x,y,z,k)=>{const l=Math.hypot(x/R[0],y/R[1],z/R[2]);return [x/l*k,y/l*k,z/l*k];};
+  for(let c=0;c<150;c++){let th=rnd()*Math.PI*2,ph=Math.acos(-1+rnd()*1.15);let p=onS(Math.cos(th)*Math.sin(ph)*R[0],Math.sin(th)*Math.sin(ph)*R[1],-Math.cos(ph)*R[2],1.035);
+    if(p[2]>CUT-.1){p[2]=CUT-.1-rnd();p=onS(...p,1.035);}if(p[2]>CUT-.2)continue;
+    const pts=[p];let dx=rnd()-.5,dy=rnd()-.5;for(let s=0;s<7;s++){dx+=(rnd()-.5)*.9;dy+=(rnd()-.5)*.9-.12;const L=Math.hypot(dx,dy)||1;dx/=L;dy/=L;
+      let q=[pts[s][0]+dx*1.1,pts[s][1]+dy*1.1,pts[s][2]+(rnd()-.6)*.6];if(q[2]>CUT-.1)q[2]=CUT-.1;q=onS(...q,1.035);if(q[2]>CUT-.2)break;pts.push(q);}
+    if(pts.length<3||pts.some(q=>q[0]<-6&&Math.hypot(q[1]-1,q[2]+.8)<3))continue;
+    const cv=new THREE.CatmullRomCurve3(pts.map(p=>V(...p)));const geo=new THREE.TubeGeometry(cv,40,.055+rnd()*.05,6,false);
+    const pos=geo.attributes.position,col=[];for(let v=0;v<pos.count;v++){const y=pos.getY(v),x=pos.getX(v);const t=clamp(.55-y/(R[1]*1.6)+x/(R[0]*5),0,1);const cc=new THREE.Color(0x3a6ea6).lerp(new THREE.Color(0xc23a2e),t);col.push(cc.r,cc.g,cc.b);}
+    geo.setAttribute("color",new THREE.Float32BufferAttribute(col,3));const m=new THREE.Mesh(geo,new THREE.MeshPhysicalMaterial({vertexColors:true,roughness:.3,clearcoat:1,clearcoatRoughness:.1}));sac.add(m);CAPS.push({m,cv});}})();
+// red cells flowing through the capillaries: blue in, red out
+const RBC=[];(function(){const lp=[];for(let i=0;i<=8;i++){const t=i/8;lp.push(new THREE.Vector2(.16*Math.sin(Math.PI*t)*(1-.35*Math.sin(Math.PI*t*2)**2)+.001,(t-.5)*.08));}
+  const g=new THREE.LatheGeometry([new THREE.Vector2(.001,-.05),new THREE.Vector2(.12,-.045),new THREE.Vector2(.17,0),new THREE.Vector2(.12,.045),new THREE.Vector2(.001,.05)],20);
+  CAPS.filter((c,i)=>i%3===0).forEach((c,k)=>{for(let j=0;j<2;j++){const m=new THREE.Mesh(g,new THREE.MeshPhysicalMaterial({color:0x3a6ea6,roughness:.35,clearcoat:.8}));sac.add(m);RBC.push({m,cv:c.cv,t:(j*.5+k*.17)%1});}});})();
+
+// ================= cell details placed on the real walls =================
+function rayToWall(o,d,max){let t=.15;for(let s=0;s<120&&t<max;s++){const p=o.clone().addScaledVector(d,t);if(field(p.x,p.y,p.z)<0)return p;t+=.05;}return null;}
+// focus alveolus: one near the middle whose open mouth faces the viewer
+const FOC=S.filter(s=>s.z>-1.6&&s.z<CUT&&Math.abs(s.x)<4&&Math.abs(s.y)<3).sort((a,b)=>(a.x*a.x+a.y*a.y)-(b.x*b.x+b.y*b.y))[0]||S[0];
+const FOCv=V(FOC.x,FOC.y,Math.min(FOC.z,CUT-.6));
+let WALLPTS=[];
+function findWallPts(){WALLPTS=[];for(let k=0;k<80&&WALLPTS.length<46;k++){const d=V(rnd()-.5,rnd()-.5,-rnd()*.9-.05).normalize();const p=rayToWall(FOCv,d,3.2);if(p)WALLPTS.push({p,d});}}
+const t2mat=new THREE.MeshPhysicalMaterial({color:0x9a6fcf,roughness:.35,clearcoat:.8}),T2=[];
+for(let k=0;k<6;k++){const m=new THREE.Mesh(new THREE.SphereGeometry(.15,16,12),t2mat);m.scale.set(1,1,.65);sac.add(m);T2.push(m);}
+const mac=new THREE.Mesh(new THREE.IcosahedronGeometry(.24,2),new THREE.MeshPhysicalMaterial({color:0xb08a5e,roughness:.7,clearcoat:.3,flatShading:true}));sac.add(mac);
+// gas
+const GAS=[];for(let i=0;i<40;i++){const o2=i<24;const m=new THREE.Mesh(new THREE.SphereGeometry(o2?.055:.06,10,8),new THREE.MeshBasicMaterial({color:o2?0xff6a55:0xb7c0cc,toneMapped:false}));sac.add(m);GAS.push({m,o2,t:rnd(),w:0,dur:1.3+rnd()});}
+// elastic fibers ring the mouths of the alveoli (where they are most concentrated)
+const ELF=new THREE.Group();sac.add(ELF);const COLL=new THREE.Group();sac.add(COLL);
+function rings(){[ELF,COLL].forEach(g=>{while(g.children.length){const c=g.children.pop();c.geometry.dispose();}});
+  const z=CUT-.06;S.forEach((s,si)=>{if(field(s.x,s.y,z)<=0)return;const pts=[];
+    for(let a=0;a<36;a++){const th=a/36*Math.PI*2,dx=Math.cos(th),dy=Math.sin(th);let r=0;while(r<4&&field(s.x+dx*r,s.y+dy*r,z)>0)r+=.05;if(r>=4)return;pts.push(V(s.x+dx*(r+.06),s.y+dy*(r+.06),z-.02));}
+    const cv=new THREE.CatmullRomCurve3(pts,true);
+    const ef=new THREE.Mesh(new THREE.TubeGeometry(cv,90,.085,8,true),new THREE.MeshPhysicalMaterial({color:0xf0d23a,emissive:0x5a4400,roughness:.3,clearcoat:1}));ef.userData.k=si;ELF.add(ef);
+    const cl=new THREE.Mesh(new THREE.TubeGeometry(cv,90,.13,6,true),new THREE.MeshStandardMaterial({color:0x9c958d,roughness:.9}));COLL.add(cl);});}
+
+// ================= rebuilding the sac for each state =================
+let buildKey="",busyT=0;
+function want(){const surf=+$("surf").value/100;const rad=new Float32Array(N).fill(9);
+  // without surfactant the smallest alveoli collapse (Laplace)
+  const col=cond==="nrds"?.55:(cur===3||cur===2)?(1-surf)*.55:0;const nc=Math.round(col*N);S.forEach(q=>rad[q.i]=q.nn*.95);for(let k=0;k<nc;k++)rad[bySize[k].i]=.55+.25*(k%2);
+  return {wall:cond==="fib"?.7:cond==="edema"?.42:.26,rad:nc?rad:null,dest:cond==="emph",cond,nc};}
+function rebuild(force){const w=want();const key=JSON.stringify([w.wall,w.nc,w.dest,w.cond]);if(key===buildKey&&!force)return;buildKey=key;
+  $("busy").style.display="block";clearTimeout(busyT);
+  busyT=setTimeout(()=>{OPT=w;tissue.geometry.dispose();tissue.geometry=mesh(field,BOX,H);
+    U.uWall.value=w.wall;U.uFib.value=w.cond==="fib"?1:0;U.uEmph.value=w.cond==="emph"?1:0;
+    fluid.geometry.dispose();fluid.geometry=new THREE.BufferGeometry();exu.geometry.dispose();exu.geometry=new THREE.BufferGeometry();
+    if(w.cond==="edema"){const lvl=-1.2;fluid.geometry=mesh((x,y,z)=>Math.max(-field(x,y,z)+.04,ellIn(x,y,z)*5,y-lvl-.25*Math.sin(x*.7),z-CUT+.05),BOX,H,4);}
+    if(w.cond==="pna"){const sick=new Set(S.filter(s=>s.x>-1).map(s=>s.i));exu.geometry=mesh((x,y,z)=>{const f=field(x,y,z);return Math.max(-f+.07,ellIn(x,y,z)*5,sick.has(KC)?-1:1,.56-vn(x*1.7+4,y*1.7,z*1.7)-.5*vn(x*4,y*4,z*4)*.4,z-CUT+.25);},BOX,H,5);}
+    rings();findWallPts();placeCells();$("busy").style.display="none";},30);}
+function placeCells(){T2.forEach((m,k)=>{const w=WALLPTS[(k*7)%Math.max(1,WALLPTS.length)];if(!w){m.visible=false;return;}m.position.copy(w.p);m.lookAt(FOCv);});}
+
+// drifting specks in the fluid around the tissue
+const dust=(function(){const c=document.createElement("canvas");c.width=c.height=64;const x=c.getContext("2d");const g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,"rgba(255,235,215,.9)");g.addColorStop(.35,"rgba(255,215,190,.35)");g.addColorStop(1,"rgba(255,200,170,0)");x.fillStyle=g;x.fillRect(0,0,64,64);
+  const n=420,pos=new Float32Array(n*3);for(let i=0;i<n;i++){pos[i*3]=(rnd()-.5)*44;pos[i*3+1]=(rnd()-.5)*26;pos[i*3+2]=(rnd()-.5)*30+4;}
+  const g2=new THREE.BufferGeometry();g2.setAttribute("position",new THREE.BufferAttribute(pos,3));
+  const p=new THREE.Points(g2,new THREE.PointsMaterial({map:new THREE.CanvasTexture(c),size:.22,transparent:true,opacity:.55,depthWrite:false,blending:THREE.AdditiveBlending,fog:false}));scene.add(p);return p;})();
+// ================= Laplace demo: two alveoli sharing one airway =================
+const lap=new THREE.Group();lap.visible=false;scene.add(lap);
+const lapA={r:1.3},lapB={r:2.6};
+const bubMat=()=>new THREE.MeshPhysicalMaterial({color:0xefb4a0,roughness:.25,clearcoat:1,clearcoatRoughness:.06,transparent:true,opacity:.55,side:THREE.DoubleSide,depthWrite:false});
+[lapA,lapB].forEach((b,i)=>{b.m=new THREE.Mesh(new THREE.SphereGeometry(1,48,36),bubMat());b.x=i?4.2:-4.2;b.m.position.set(b.x,1.5,0);lap.add(b.m);
+  b.film={visible:true,material:{}};b.m.material.transparent=false;b.m.material.depthWrite=true;b.m.material.side=THREE.FrontSide;
+  b.l=label("",{scale:.8});lap.add(b.l);});
+const lapCurve=new THREE.CatmullRomCurve3([V(-4.2,1.5,0),V(-2,-1.5,0),V(0,-3,0),V(2,-1.5,0),V(4.2,1.5,0)]);
+lap.add(new THREE.Mesh(new THREE.TubeGeometry(lapCurve,50,.35,14,false),new THREE.MeshPhysicalMaterial({color:0xd9c1a3,roughness:.5,clearcoat:.5})));
+const stem=new THREE.Mesh(new THREE.CylinderGeometry(.45,.45,4,18),new THREE.MeshPhysicalMaterial({color:0xd9c1a3,roughness:.5,clearcoat:.5}));stem.position.set(0,-5,0);lap.add(stem);
+const lapFlow=[];for(let k=0;k<10;k++){const m=new THREE.Mesh(new THREE.SphereGeometry(.13,10,8),new THREE.MeshBasicMaterial({color:0x9fd6ff,toneMapped:false}));m.visible=false;lap.add(m);lapFlow.push({m,t:k/10});}
+
+// ================= labels =================
+const L={bron:label("Respiratory bronchiole",{scale:.8}),duct:label("Alveolar duct",{scale:.8}),foc:label("Alveolus",{scale:.85}),
+ sept:label("Septum: wall shared by two alveoli",{scale:.78}),pore:label("Pore of Kohn",{scale:.75}),art:label("Pulmonary artery: O₂-poor blood in",{col:"#2f5f9a",scale:.76}),
+ ven:label("Pulmonary vein: O₂-rich blood out",{col:"#b8342a",scale:.76}),cap:label("Capillary net",{col:"#b8342a",scale:.78}),
+ t2:label("Type II cell: makes surfactant",{col:"#6a43a8",scale:.76}),mac:label("Macrophage",{col:"#7a5428",scale:.75}),elf:label("Elastic fibers ring each mouth",{col:"#8a7300",scale:.78}),state:label("",{scale:1,fs:42})};
+Object.values(L).forEach(s=>scene.add(s));
+
+// ================= conditions =================
+const CONDS=[
+ {id:"normal",n:"Healthy",w:"Thin walls (about 0.5 µm where gas crosses), a dense capillary net, plenty of surfactant and intact elastic fibers. Alveoli open easily on the way in and spring back on the way out, but never close completely."},
+ {id:"emph",n:"Emphysema",w:"<b>Elastase destroys the walls between alveoli</b>, so many small alveoli merge into a few big air spaces. Less surface and fewer capillaries, so <b>DLCO falls</b>. With the elastic fibers gone, recoil is weak: the lung is <b>very compliant</b>, overinflates and empties slowly (air trapping, barrel chest)."},
+ {id:"fib",n:"Fibrosis",w:"<b>Collagen thickens and stiffens the walls.</b> The air spaces shrink and barely expand (<b>low compliance, high recoil</b>). O₂ has to cross a thicker barrier, so it diffuses slowly and saturation drops with exercise; <b>DLCO falls</b>."},
+ {id:"nrds",n:"No surfactant (NRDS)",w:"<b>Without surfactant, surface tension stays high</b> and the smaller alveoli collapse (atelectasis). Seen in premature babies (type II cells immature before ~34 weeks) and in ARDS. Each breath has to reopen them: hard work, low compliance, and blood flows past closed alveoli (shunt)."},
+ {id:"edema",n:"Pulmonary edema",w:"<b>Fluid leaks out of the capillaries</b> (high pressure in left heart failure, or leaky walls in ARDS). First it thickens the walls, then it floods the alveoli from the bottom up. Flooded alveoli get no air but still get blood: <b>shunt</b>, so extra O₂ helps little."},
+ {id:"pna",n:"Pneumonia",w:"<b>Alveoli fill with pus</b> (white cells, fluid, bacteria): consolidation. No air reaches them, so blood passing by stays blue (shunt). Hypoxic vasoconstriction tries to send blood elsewhere."}];
+let cond="normal",cur=0;
+$("cond").innerHTML=CONDS.map(c=>`<button class="btn ${c.id===cond?"on":""}" data-c="${c.id}">${c.n}</button>`).join("");
+$("cond").onclick=e=>{const b=e.target.closest("[data-c]");if(!b)return;if(STEPS[cur].lap)go(5);setCond(b.dataset.c);};
+function setCond(id){cond=id;document.querySelectorAll("#cond .btn").forEach(b=>b.classList.toggle("on",b.dataset.c===id));$("cwhy").innerHTML=CONDS.find(c=>c.id===id).w;
+  $("surf").value=id==="nrds"?0:100;$("elas").value=id==="emph"?20:id==="fib"?200:100;sliders();rebuild();}
+
+// ================= steps =================
+const STEPS=[
+ {t:"The acinus",s:"Bronchiole → duct → alveoli",cam:[-2,1,26],tgt:[-1.5,0,-1],
+  n:"Cut open, an alveolar sac looks like a honeycomb. Air comes down the <b>respiratory bronchiole</b>, along the <b>alveolar duct</b>, into the <b>alveoli</b>. Neighbouring alveoli share one wall (a <b>septum</b>) with capillaries inside it. <b>Pores of Kohn</b> link neighbours. About 300 million alveoli give ~70 m² for gas exchange."},
+ {t:"Gas exchange",s:"O₂ in, CO₂ out across a 0.5 µm wall",cam:[0,0,12],tgt:[0,0,-1],gas:1,
+  n:"The pink lining is the alveolar wall with its capillary net showing through. Blood arrives <b>O₂-poor (PO₂ 40)</b> and meets alveolar air <b>(PO₂ 100)</b>: O₂ diffuses into the blood, CO₂ (45 → 40) diffuses out. The barrier is surfactant, type I cell, fused basement membrane and endothelium, <b>under 0.5 µm</b>. Red cells equilibrate in ~<b>0.25 s</b> of their 0.75 s transit (Fick: rate ∝ area × ΔP / thickness)."},
+ {t:"Surface tension & Laplace",s:"Why small alveoli would empty into big ones",lap:1,cam:[0,0,20],tgt:[0,0,0],
+  n:"The wet lining has <b>surface tension</b> that pulls each alveolus inward. <b>Laplace: P = 2T / r</b>. With the same T, the <b>small</b> alveolus has the <b>higher</b> pressure and empties into the big one. <b>Surfactant</b> (DPPC, from type II cells) lowers T, and lowers it <b>more when the alveolus is small</b> because the film packs tighter. Slide surfactant to 0 and watch."},
+ {t:"Why they don't collapse",s:"Surfactant, neighbours and residual volume",cam:[-1,1,22],tgt:[-1,0,-1],
+  n:"Three things keep alveoli open at the end of expiration: <b>1. Surfactant</b> lowers surface tension, most in small alveoli. <b>2. Interdependence</b>: alveoli share walls, so a shrinking one is pulled open by its neighbours. <b>3. The chest wall</b> springs outward against lung recoil, so some air always stays in (<b>residual volume</b>). Lower the surfactant slider to see the small alveoli collapse."},
+ {t:"Elastic recoil & compliance",s:"Fibers stretch in, spring back out",cam:[1,1,15],tgt:[0,0,-1],elf:1,
+  n:"<b>Elastic fibers</b> (elastin) wrap the mouths of the alveoli. They stretch as the alveoli fill and recoil to push air out, so normal expiration is passive. <b>Compliance</b> (ΔV/ΔP) is how easily the lung stretches; <b>recoil</b> is the opposite. Fewer fibers = floppy, easy to fill, poor recoil (emphysema). More fibrous tissue = stiff, small breaths (fibrosis)."},
+ {t:"Damaged alveoli",s:"Emphysema, fibrosis, NRDS, edema, pneumonia",cam:[-1,1,23],tgt:[-1,0,-1],dmg:1,
+  n:"Pick a condition on the right. Watch how each one changes the <b>surface for diffusion</b>, the <b>wall thickness</b>, the <b>capillaries</b>, and whether air can get in at all."}];
+let playing=true;
+$("steps").innerHTML=STEPS.map((s,i)=>`<button class="step" data-i="${i}"><span class="n">${i+1}</span><div><b>${s.t}</b><span>${s.s}</span></div></button>`).join("");
+$("steps").onclick=e=>{const b=e.target.closest("[data-i]");if(b)go(+b.dataset.i);};
+let camFrom=null,camTo=null,tgFrom=null,tgTo=null,camT=1;
+// journey: in through the bronchiole, down the alveolar duct, into one alveolus, then out to the overview
+let tour=null;
+function startTour(){if(STEPS[cur].lap)go(0);
+  const pts=[V(-21,5.5,-1.4),V(-17,4.2,-1.05),V(-13,2.2,-.85),V(-9.5,1.25,-.78),V(-7,.8,-.9),V(-4.5,.45,-1.15),V(-2.2,.3,-.9),
+    FOCv.clone().add(V(-.6,.2,.9)),FOCv.clone().add(V(0,0,-.2)),FOCv.clone().add(V(.4,.6,3.2)),V(-1.5,1,13),V(-2,1,26)];
+  tour={path:new THREE.CatmullRomCurve3(pts),t:0,dur:20};controls.enabled=false;camera.near=.03;camera.updateProjectionMatrix();$("fly").classList.add("on");
+  $("note").innerHTML="<b>Riding the airflow:</b> down the respiratory bronchiole, along the alveolar duct, and into one alveolus. Drag at any time to take over.";}
+function endTour(){if(!tour)return;tour=null;controls.enabled=true;camera.near=.1;camera.updateProjectionMatrix();$("fly").classList.remove("on");go(cur);}
+$("fly").onclick=()=>tour?endTour():startTour();
+renderer.domElement.addEventListener("pointerdown",()=>{if(tour)endTour();});
+function go(i){const prev=cur;cur=(i+STEPS.length)%STEPS.length;const s=STEPS[cur];document.querySelectorAll(".step").forEach((b,k)=>b.classList.toggle("on",k===cur));
+  $("cap").textContent=`${cur+1}. ${s.t}`;$("note").innerHTML=s.n;$("pos").textContent=`Step ${cur+1} of ${STEPS.length}`;
+  let cam=V(...s.cam),tg=V(...s.tgt);if(s.gas){tg=FOCv.clone();cam=FOCv.clone().add(V(.8,1,9.5));}
+  camFrom=camera.position.clone();tgFrom=controls.target.clone();camTo=cam;tgTo=tg;camT=0;
+  sac.visible=!s.lap;lap.visible=!!s.lap;if(s.lap){lapA.r=1.3;lapB.r=2.6;}
+  if(!s.dmg&&cond!=="normal"){cond="normal";setCond("normal");}else if(s.dmg&&cond==="normal")setCond("emph");
+  else if((prev===2||prev===3)&&cur!==2&&cur!==3){$("surf").value=100;sliders();}
+  rebuild();}
+$("prev").onclick=()=>go(cur-1);$("next").onclick=()=>go(cur+1);
+$("play").onclick=()=>{playing=!playing;$("play").textContent=playing?"Pause":"Play";$("play").classList.toggle("on",playing);};
+function sliders(){$("rro").textContent=$("rr").value;$("surfo").textContent=$("surf").value+"%";$("elaso").textContent=$("elas").value+"%";}
+let rbT=0;$("rr").oninput=sliders;$("elas").oninput=sliders;$("surf").oninput=()=>{sliders();clearTimeout(rbT);rbT=setTimeout(()=>rebuild(),180);};
+sliders();$("cwhy").innerHTML=CONDS[0].w;
+
+// ================= animation =================
+let last=performance.now(),phase=0;
+function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
+addEventListener("resize",resize);resize();
+const tmp=V(0,0,0),wp=o=>{o.updateMatrixWorld();return o.getWorldPosition(V(0,0,0));};
+const toW=p=>sac.localToWorld(p.clone());
+function frame(now){
+  const dt=Math.min(.05,(now-last)/1000);last=now;
+  const s=STEPS[cur],surf=+$("surf").value/100,elas=+$("elas").value/100,rr=+$("rr").value;
+  if(playing)phase+=dt*rr/60*Math.PI*2;
+  const breath=(1-Math.cos(phase))/2;
+  if(tour){tour.t+=dt/tour.dur;if(tour.t>=1)endTour();else{const t=tour.t,e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,u=clamp(e,0,.999);
+      const p=toW(tour.path.getPointAt(u)),la=toW(tour.path.getPointAt(Math.min(1,u+.025)));if(u>.85){la.lerp(toW(V(-1.5,0,-1)),(u-.85)/.15);}
+      camera.position.copy(p);controls.target.copy(la);camera.lookAt(la);}}
+  else if(camT<1&&performance.now()-userMoved>300){camT=Math.min(1,camT+dt*1.1);const e=camT<.5?2*camT*camT:1-Math.pow(-2*camT+2,2)/2;camera.position.lerpVectors(camFrom,camTo,e);controls.target.lerpVectors(tgFrom,tgTo,e);}
+  // breathing: compliance sets how much the sac swells; weak recoil empties slowly
+  const comp=cond==="fib"?.3:cond==="nrds"?.45:clamp(1.25-elas*.45,.4,1.6);
+  const lag=(cond==="emph"||elas<.5)?Math.pow(breath,.5):breath;
+  const base=cond==="emph"?1.05:cond==="fib"?.94:1;
+  sac.scale.setScalar(base*(1+.045*comp*lag));
+  wallMat.clearcoat=.15+.85*surf;wallMat.clearcoatRoughness=.35-.25*surf;
+  // fibers
+  ELF.visible=(!!s.elf||cond==="emph")&&cond!=="fib";COLL.visible=cond==="fib";
+  ELF.children.forEach((m,i)=>{m.visible=!(cond==="emph"||elas<.5)||i%3===0;const st=lag*comp;m.material.color.setRGB(lerp(.91,1,st),lerp(.81,.5,st),lerp(.29,.18,st));});
+  // red cells: pick up O2 as they cross (stay blue when no air reaches the wall)
+  const noAir=cond==="pna"||cond==="edema"||cond==="nrds";
+  RBC.forEach(r=>{if(playing)r.t=(r.t+dt*.07)%1;const p=r.cv.getPointAt(r.t);r.m.position.copy(p);r.m.quaternion.setFromUnitVectors(V(0,1,0),r.cv.getTangentAt(r.t));
+    const ox=noAir?.15:clamp((r.t-.05)/(cond==="fib"?.7:.3),0,1);r.m.material.color.set(0x3a6ea6).lerp(new THREE.Color(0xd23a30),ox);});
+  CAPS.forEach((c,i)=>c.m.visible=!(cond==="emph"&&i%3!==0));
+  // gas particles in the focus alveolus
+  const showGas=(!!s.gas||cur===5)&&WALLPTS.length;
+  GAS.forEach((g,i)=>{g.m.visible=!!showGas&&!(noAir&&g.o2);if(!g.m.visible)return;if(playing){g.t+=dt/g.dur*(cond==="fib"?.45:1);if(g.t>1){g.t=0;g.w=Math.floor(rnd()*WALLPTS.length);}}
+    const w=WALLPTS[g.w%WALLPTS.length].p,mouth=FOCv.clone().add(V((i%5-2)*.35,(i%3-1)*.35,1.2));const t=g.o2?g.t:1-g.t;g.m.position.lerpVectors(mouth,w,t);});
+  T2.forEach(m=>m.visible=!!s.gas||cur===0);
+  mac.visible=cur===0||!!s.gas;mac.position.copy(FOCv).add(V(Math.sin(now/2300)*.6-.3,Math.cos(now/1900)*.4-.5,-.6));mac.rotation.y=now/900;
+  // ---- Laplace demo ----
+  if(lap.visible){const T=r=>1-surf*(.85-.35*clamp((r-1)/2,0,1));const PA=2*T(lapA.r)/lapA.r,PB=2*T(lapB.r)/lapB.r;
+    if(playing){const flow=(PA-PB)*dt*.9;if(lapA.r>.3||flow<0){const vA=lapA.r**3,vB=lapB.r**3;lapA.r=clamp(lapA.r-flow,.25,3.2);lapB.r=Math.cbrt(Math.max(.02,vB+vA-lapA.r**3));}
+      if(surf>.6){lapA.r=lerp(lapA.r,1.3,dt*.6);lapB.r=lerp(lapB.r,2.6,dt*.6);}}
+    [lapA,lapB].forEach(b=>{b.m.scale.setScalar(b.r);b.m.material.color.set(0xe9a492).lerp(new THREE.Color(0xf2cf7a),surf*.45);b.l.position.set(b.x,1.5+b.r+.9,0);setLbl(b.l,`r ${b.r.toFixed(1)} · T ${T(b.r).toFixed(2)} · P ${(2*T(b.r)/b.r).toFixed(2)}`);});
+    const dir=PA>PB+.02?1:PB>PA+.02?-1:0;lapFlow.forEach(f=>{f.m.visible=dir!==0&&playing;if(!f.m.visible)return;f.t=(f.t+dt*.5)%1;f.m.position.copy(lapCurve.getPointAt(dir>0?f.t:1-f.t));});
+    setLbl(L.state,surf<.3?(lapA.r<.4?"Small alveolus collapsed into the big one":"Higher P in the small one: air flows into the big one"):"Surfactant evens out the pressures: both stay open");L.state.position.set(0,-7.8,0);}
+  // ---- labels ----
+  Object.values(L).forEach(l=>l.visible=false);const on=(k,p)=>{L[k].visible=true;L[k].position.copy(p);};
+  if(lap.visible)L.state.visible=true;
+  else{
+    if(cur===0){on("bron",toW(bronPath.getPointAt(.45)).add(V(0,2.2,0)));on("duct",toW(V(-4.5,.4,CUT)));on("foc",toW(FOCv).add(V(0,1.6,1)));
+      on("art",toW(V(4,7.6,-1)));on("ven",toW(V(-1,-7.2,-1)));if(PORES[0]){const p=PORES.find(q=>q.z<CUT-.6&&q.z>-2)||PORES[0];on("pore",toW(V(p.x,p.y,p.z)).add(V(0,.6,.6)));}}
+    if(cur===1){if(T2[0].visible)on("t2",wp(T2[0]).add(V(0,.5,0)));on("mac",wp(mac).add(V(0,.55,0)));on("cap",toW(FOCv).add(V(-1.6,-1.6,.6)));}
+    if(cur===3){on("sept",toW(V(FOC.x+1.8,FOC.y+1.6,CUT)));}
+    if(cur===4&&ELF.children.length){on("elf",toW(FOCv).add(V(0,2.2,.8)));}
+    if(cur===5){L.state.visible=true;L.state.position.copy(toW(V(0,-8.2,0)));setLbl(L.state,CONDS.find(c=>c.id===cond).n);}
+  }
+  if(tour)Object.values(L).forEach(l=>l.visible=false);
+  // ---- readouts ----
+  const ro=[];
+  if(lap.visible)ro.push(["Surfactant",Math.round(surf*100)+"%"]);
+  else{const area=cond==="emph"?"↓ area":cond==="fib"?"↑ thickness":noAir?"no air":"normal";const pao2=noAir?"~40 (shunt)":cond==="fib"?"falls with exercise":"~100";
+    ro.push(["Breath",breath>.5?"inspiration":"expiration"],["Compliance",cond==="emph"?"high":(cond==="fib"||cond==="nrds")?"low":elas<.5?"high":elas>1.5?"low":"normal"],["Diffusion",area],["Blood leaving PO₂",pao2]);}
+  const html=ro.map(([a,b])=>`<div>${a}<b>${b}</b></div>`).join("");if($("ro").innerHTML!==html)$("ro").innerHTML=html;
+  dust.rotation.y+=dt*.004;dust.position.y=Math.sin(now/9000)*.6;
+  if(!tour)controls.update();renderer.render(scene,camera);requestAnimationFrame(frame);
+}
+{const m=location.hash.match(/s=(\d+)/);go(m?clamp(+m[1]-1,0,STEPS.length-1):0);if(!m)setTimeout(()=>{if(cur===0&&performance.now()-userMoved>2000)startTour();},2600);}requestAnimationFrame(frame);
+})();
+</script>
+</body></html>
