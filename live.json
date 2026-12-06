@@ -7,12 +7,16 @@
     {
      "t": "2026-12-06T20:46:47Z",
      "text": "Working out prices that cover Stripe's fees"
+    },
+    {
+     "t": "2026-12-06T20:47:13Z",
+     "text": "Writing the payment worker (Stripe checkout, webhook, billing page)"
     }
    ],
    "robot": "Builder",
    "state": "working",
-   "step": "Working out prices that cover Stripe's fees",
-   "t": "2026-12-06T20:46:47Z"
+   "step": "Writing the payment worker (Stripe checkout, webhook, billing page)",
+   "t": "2026-12-06T20:47:13Z"
   },
   "sams": {
    "task": "SAMS routine",
@@ -409,7 +413,15 @@
    "state": "working",
    "task": "Stripe subscriptions: $15/month net, semester plan",
    "text": "Working out prices that cover Stripe's fees"
+  },
+  {
+   "t": "2026-12-06T20:47:13Z",
+   "desk": "qbank",
+   "robot": "Builder",
+   "state": "working",
+   "task": "Stripe subscriptions: $15/month net, semester plan",
+   "text": "Writing the payment worker (Stripe checkout, webhook, billing page)"
   }
  ],
- "updated": "2026-12-06T20:46:47Z"
+ "updated": "2026-12-06T20:47:13Z"
 }
