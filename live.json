@@ -7,12 +7,16 @@
     {
      "t": "2026-12-06T20:31:15Z",
      "text": "Updating the sign-up form"
+    },
+    {
+     "t": "2026-12-06T20:32:17Z",
+     "text": "Sign-in updated and tested; waiting for the go-ahead to push"
     }
    ],
    "robot": "Builder",
-   "state": "working",
-   "step": "Updating the sign-up form",
-   "t": "2026-12-06T20:31:15Z"
+   "state": "done",
+   "step": "Sign-in updated and tested; waiting for the go-ahead to push",
+   "t": "2026-12-06T20:32:17Z"
   },
   "sams": {
    "task": "SAMS routine",
@@ -377,7 +381,15 @@
    "state": "working",
    "task": "Sign-in: first and last name at sign-up, optional password for Google users",
    "text": "Updating the sign-up form"
+  },
+  {
+   "t": "2026-12-06T20:32:17Z",
+   "desk": "qbank",
+   "robot": "Builder",
+   "state": "done",
+   "task": "Sign-in: first and last name at sign-up, optional password for Google users",
+   "text": "Sign-in updated and tested; waiting for the go-ahead to push"
   }
  ],
- "updated": "2026-12-06T20:31:15Z"
+ "updated": "2026-12-06T20:32:17Z"
 }
