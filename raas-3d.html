@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RAAS · 3D</title>
+<script>function jjTheme(){try{var th=localStorage.getItem("msk-theme");document.documentElement.setAttribute("data-theme",th==="dark"?"dark":"light");}catch(e){}}jjTheme();window.addEventListener("storage",function(e){if(e.key==="msk-theme"){jjTheme();}});</script>
+<style>
+:root{--bg:#0d1117;--panel:#161b22;--card:#1c2129;--line:#2a313c;--line2:#353d4a;--text:#e6edf3;--muted:#8b949e;--acc:#4fb8b0;--accbg:rgba(79,184,176,.14)}
+:root[data-theme="light"]{--bg:#f6f8fa;--panel:#fff;--card:#f6f8fa;--line:#d0d7de;--line2:#c3cad2;--text:#1f2328;--muted:#59636e;--acc:#1a8c84;--accbg:rgba(26,140,132,.1)}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{padding:14px 16px 20px;max-width:1500px;margin:0 auto}
+.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.top h1{font-size:18px;margin:0}.top .sub{color:var(--muted);font-size:13px}
+.btn{background:var(--card);border:1px solid var(--line2);border-radius:9px;padding:7px 12px;font-weight:600;font-size:13px}
+.btn.on{background:var(--accbg);border-color:var(--acc)}
+.grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(300px,1fr);gap:14px;align-items:start}
+@media (max-width:980px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-width:0}
+.card h3{margin:0 0 8px;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+#stage{position:relative;height:max(420px,min(calc(100vh - 175px),900px));border-radius:12px;overflow:hidden;background:#07090f;transition:background .8s}
+#fade{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .35s;z-index:3}
+.big{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;font-size:12.5px}.big div{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:6px 9px}.big b{display:block;font-size:15px}.up{color:#d9534f}.dn{color:#3a8fd9}.blk{color:#c0392b}
+#busy{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#f3e2cf;font-size:13px;background:rgba(0,0,0,.45);padding:8px 14px;border-radius:9px;pointer-events:none;display:none}
+#stage canvas{display:block;width:100%;height:100%;touch-action:none}
+#cap{z-index:2;position:absolute;left:12px;top:10px;font-size:12.5px;font-weight:700;color:#fff;background:rgba(0,0,0,.5);padding:5px 10px;border-radius:8px;pointer-events:none}
+#note{z-index:2;position:absolute;left:12px;top:42px;max-width:min(560px,calc(100% - 24px));font-size:13px;line-height:1.45;color:#fff;background:rgba(0,0,0,.58);padding:8px 12px;border-radius:9px;pointer-events:none}
+#note b{color:#ffd27a}
+.hint{position:absolute;right:12px;top:10px;font-size:11.5px;color:#cdb8a6;pointer-events:none}
+.ro{z-index:2;position:absolute;right:10px;bottom:10px;display:flex;gap:8px;pointer-events:none;flex-wrap:wrap;justify-content:flex-end}
+.ro div{background:rgba(255,255,255,.92);color:#1f2328;border-radius:10px;padding:6px 10px;font-size:12px;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+:root[data-theme="dark"] .ro div{background:rgba(22,27,34,.92);color:#e6edf3}
+.ro b{display:block;font-size:16px;font-variant-numeric:tabular-nums}
+.ctrl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.ctrl .sp{color:var(--muted);font-size:12.5px;margin-left:auto}
+.steps{display:flex;flex-direction:column;gap:6px}
+.step{display:flex;gap:10px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;width:100%}
+.step .n{flex:0 0 22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;background:var(--line);color:var(--muted)}
+.step div>b{display:block;font-size:13px}.step span{font-size:12.5px;color:var(--muted)}
+.step.on{border-color:var(--acc);background:var(--accbg)}.step.on .n{background:var(--acc);color:#fff}.step.on span{color:var(--text)}
+.pres{display:flex;flex-wrap:wrap;gap:6px}
+.sl{display:grid;grid-template-columns:132px 1fr 52px;gap:8px;align-items:center;margin:6px 0;font-size:12.5px}
+.sl label{font-weight:600}.sl label span{display:block;font-weight:400;font-size:11px;color:var(--muted)}
+.sl output{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--acc)}
+.why{font-size:13px;margin-top:8px;color:var(--text)}.why b{color:var(--acc)}
+.key{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;font-size:12.5px;color:var(--muted)}
+.key i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.tp{margin-top:10px;font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}.tp b{color:var(--text)}
+</style>
+</head><body>
+<div class="wrap">
+  <div class="top">
+    <div><h1>Renin-angiotensin-aldosterone system</h1><div class="sub">Follow the cascade through the body: kidney → liver → lungs → vessels, adrenal and collecting duct, then back again as feedback. Switch triggers and drugs to see what changes.</div></div>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <div id="stage"><div id="cap"></div><div id="note"></div><div style="position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,rgba(0,0,0,0) 55%,rgba(0,0,0,.6) 100%);z-index:1"></div><div id="fade"></div><div class="hint">Drag to rotate · scroll to zoom</div><div class="ro" id="ro"></div></div>
+      <div class="ctrl">
+        <button class="btn" id="prev">← Back</button>
+        <button class="btn on" id="play">Pause</button>
+        <button class="btn" id="next">Next →</button>
+        <span class="sp" id="pos"></span>
+      </div>
+    </div>
+    <div>
+      <div class="card"><h3>Steps</h3><div class="steps" id="steps"></div></div>
+      <div class="card" style="margin-top:14px"><h3>What sets it off</h3>
+        <div class="pres" id="trig"></div><div class="why" id="twhy"></div>
+      </div>
+      <div class="card" style="margin-top:14px"><h3>Drugs</h3>
+        <div class="pres" id="drug"></div><div class="why" id="dwhy"></div>
+      </div>
+      <div class="card" style="margin-top:14px"><h3>Levels</h3><div class="big" id="lv"></div>
+        <div class="tp"><b>Rate-limiting step:</b> renin. <b>Any block below renin</b> removes the negative feedback, so renin rises with ACE inhibitors, ARBs and aliskiren.</div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(function(){
+const $=id=>document.getElementById(id),V=(x,y,z)=>new THREE.Vector3(x,y,z),lerp=(a,b,t)=>a+(b-a)*t,clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+let seed=5;const rnd=()=>{seed=(seed*9301+49297)%233280;return seed/233280;};
+// ---------- renderer ----------
+const stage=$("stage");
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});renderer.setPixelRatio(Math.min(2,devicePixelRatio||1));stage.insertBefore(renderer.domElement,stage.firstChild);
+const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(38,1,.05,400);scene.add(camera);
+const controls=new THREE.OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.minDistance=1.5;controls.maxDistance=70;
+let userMoved=0;controls.addEventListener("start",()=>{userMoved=performance.now();});
+(function(){const es=new THREE.Scene();es.add(new THREE.Mesh(new THREE.SphereGeometry(50,32,16),new THREE.MeshBasicMaterial({color:0x1a1014,side:THREE.BackSide})));
+  const box=(x,y,z,w,h,c)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:c,side:THREE.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);es.add(m);};
+  box(0,30,25,30,12,0xffffff);box(-30,10,20,14,20,0xffe6d6);box(30,-5,15,10,18,0x8a7080);
+  scene.environment=new THREE.PMREMGenerator(renderer).fromScene(es,.04).texture;})();
+const hemi=new THREE.HemisphereLight(0xfff4ea,0x301820,.55);scene.add(hemi);
+const key=new THREE.DirectionalLight(0xfff1e4,1);key.position.set(-6,12,16);scene.add(key);
+const rim=new THREE.DirectionalLight(0x9ab8ff,.45);rim.position.set(8,-3,-10);scene.add(rim);
+const head=new THREE.PointLight(0xffeedd,.5,40,1.5);camera.add(head);
+const phys=(c,o)=>new THREE.MeshPhysicalMaterial(Object.assign({color:c,roughness:.38,clearcoat:.8,clearcoatRoughness:.15},o||{}));
+const glow=c=>new THREE.MeshBasicMaterial({color:c,toneMapped:false});
+// ---------- labels ----------
+function label(text,o={}){const c=document.createElement("canvas");const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthTest:false,transparent:true,sizeAttenuation:false,fog:false}));
+  s.userData={c,text,fs:o.fs||38,col:o.col,k:(o.scale||1)*.00042};s.renderOrder=40;draw(s);return s;}
+function draw(s){const u=s.userData,c=u.c,x=c.getContext("2d");x.font=`700 ${u.fs}px Inter,system-ui,sans-serif`;const w=Math.ceil(x.measureText(u.text).width)+30,h=u.fs+22;c.width=w;c.height=h;
+  x.font=`700 ${u.fs}px Inter,system-ui,sans-serif`;x.fillStyle="rgba(10,14,20,.78)";x.strokeStyle=u.col||"rgba(255,255,255,.5)";x.lineWidth=3;const r=10;x.beginPath();x.moveTo(r,0);x.arcTo(w,0,w,h,r);x.arcTo(w,h,0,h,r);x.arcTo(0,h,0,0,r);x.arcTo(0,0,w,0,r);x.fill();x.stroke();
+  x.fillStyle=u.col||"#f2f4f7";x.textBaseline="middle";x.fillText(u.text,15,h/2+1);s.material.map.dispose();s.material.map=new THREE.CanvasTexture(c);s.scale.set(w*u.k,h*u.k,1);}
+function setLbl(s,t){if(s.userData.text!==t){s.userData.text=t;draw(s);}}
+// ---------- shared shapes ----------
+function bumpy(r,n,col,o){const g=new THREE.SphereGeometry(r,72,54),p=g.attributes.position,C=[];for(let k=0;k<n;k++)C.push(V(rnd()-.5,rnd()-.5,rnd()-.5).normalize().multiplyScalar(r));
+  const v=V(0,0,0);for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);let d=0;for(const c of C){const q=v.distanceToSquared(c);d+=Math.exp(-q/(r*r*.06));}v.multiplyScalar(1+.22*Math.min(d,1.6)-.12);p.setXYZ(i,v.x,v.y,v.z);}
+  g.computeVertexNormals();return new THREE.Mesh(g,phys(col,Object.assign({roughness:.55,clearcoat:.5},o||{})));}
+const rbcGeo=new THREE.LatheGeometry([new THREE.Vector2(.001,-.12),new THREE.Vector2(.25,-.13),new THREE.Vector2(.44,-.06),new THREE.Vector2(.5,0),new THREE.Vector2(.44,.06),new THREE.Vector2(.25,.13),new THREE.Vector2(.001,.12)].map((p,i)=>i===0||i===6?p:new THREE.Vector2(p.x,p.y*(p.x<.3?.45:1))),28);
+const rbcMat=phys(0xb3221d,{roughness:.32,clearcoat:.9,sheen:new THREE.Color(0x401010)});
+function bean(sc,col,o){const g=new THREE.SphereGeometry(1,48,36),p=g.attributes.position,v=V(0,0,0);for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);v.x-=.32*Math.exp(-v.y*v.y/.18)*Math.max(0,-v.x+.2);p.setXYZ(i,v.x*.62,v.y,v.z*.42);}g.computeVertexNormals();
+  const m=new THREE.Mesh(g,phys(col,o));m.scale.setScalar(sc);return m;}
+// glowing dots texture
+const dotTex=(function(){const c=document.createElement("canvas");c.width=c.height=64;const x=c.getContext("2d");const g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,"rgba(255,255,255,1)");g.addColorStop(.3,"rgba(255,255,255,.55)");g.addColorStop(1,"rgba(255,255,255,0)");x.fillStyle=g;x.fillRect(0,0,64,64);return new THREE.CanvasTexture(c);})();
+function swarm(n,col,size){const pos=new Float32Array(n*3),g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.BufferAttribute(pos,3));
+  const p=new THREE.Points(g,new THREE.PointsMaterial({map:dotTex,color:col,size:size||.35,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,fog:false}));p.frustumCulled=false;p.userData.st=[...Array(n)].map(()=>({t:rnd(),o:V(rnd()-.5,rnd()-.5,rnd()-.5),s:.6+rnd()*.8}));return p;}
+// bead chain (peptides)
+function chain(n,col,r){const g=new THREE.Group();const mat=phys(col,{emissive:col,emissiveIntensity:.45,roughness:.25,clearcoat:1});
+  for(let i=0;i<n;i++){const b=new THREE.Mesh(new THREE.SphereGeometry(r||.16,16,12),mat);g.add(b);}g.userData.mat=mat;return g;}
+function lay(ch,o,dir,sp,wig,t,from,to){const kids=ch.children;for(let i=0;i<kids.length;i++){if(i<(from||0)||i>=(to==null?kids.length:to))continue;const k=kids[i];k.position.copy(o).addScaledVector(dir,i*sp);k.position.y+=Math.sin(i*.9+t*2)*wig;k.position.z+=Math.cos(i*.7+t*1.6)*wig;}}
+// procedural textures
+function canvasTex(w,h,fn,rep){const c=document.createElement("canvas");c.width=w;c.height=h;fn(c.getContext("2d"),w,h);const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;if(rep)t.repeat.set(...rep);return t;}
+const vesselTex=canvasTex(512,512,(x,w,h)=>{x.fillStyle="#8e2a26";x.fillRect(0,0,w,h);for(let i=0;i<400;i++){x.fillStyle=`rgba(${120+rnd()*60|0},${30+rnd()*20|0},${30+rnd()*20|0},.25)`;x.beginPath();x.arc(rnd()*w,rnd()*h,4+rnd()*20,0,7);x.fill();}
+  x.strokeStyle="rgba(255,215,200,.55)";x.lineWidth=2.2;x.shadowColor="rgba(255,220,210,.9)";x.shadowBlur=6;
+  for(let i=0;i<26;i++){x.beginPath();const y0=i*(h/26);for(let X=0;X<=w;X+=8){const y=y0+Math.sin(X*.035+i*1.7)*7+Math.sin(X*.011+i)*5;X?x.lineTo(X,y):x.moveTo(X,y);}x.stroke();}},[1,6]);
+const muscleTex=canvasTex(512,256,(x,w,h)=>{x.fillStyle="#b7564b";x.fillRect(0,0,w,h);x.strokeStyle="rgba(240,170,150,.45)";x.lineWidth=1.4;for(let i=0;i<90;i++){x.beginPath();const y=rnd()*h;x.moveTo(0,y);x.bezierCurveTo(w*.3,y+rnd()*20-10,w*.6,y+rnd()*20-10,w,y+rnd()*14-7);x.stroke();}
+  x.strokeStyle="rgba(90,25,22,.35)";for(let i=0;i<60;i++){x.beginPath();const y=rnd()*h;x.moveTo(0,y);x.lineTo(w,y+rnd()*10-5);x.stroke();}},[3,1]);
+const organTex=canvasTex(256,256,(x,w,h)=>{x.fillStyle="#fff";x.fillRect(0,0,w,h);for(let i=0;i<700;i++){x.fillStyle=`rgba(0,0,0,${rnd()*.08})`;x.beginPath();x.arc(rnd()*w,rnd()*h,1+rnd()*6,0,7);x.fill();}},[3,3]);
+// drifting specks
+const dust=swarm(380,0xffe2c8,.18);scene.add(dust);dust.userData.st.forEach(s=>s.o.set((rnd()-.5)*40,(rnd()-.5)*26,(rnd()-.5)*30));
+
+// ================= scenes =================
+const SC=[];function mk(i){const g=new THREE.Group();g.position.set(i*300,0,0);g.visible=false;scene.add(g);return g;}
+const BG={body:"radial-gradient(ellipse at 50% 40%,#0d2236 0,#03070d 70%)",warm:"radial-gradient(ellipse at 50% 45%,#3a1f1c 0,#0c0607 75%)",deep:"radial-gradient(ellipse at 50% 45%,#2a1420 0,#070409 75%)"};
+
+// ---------- 0. the body ----------
+const BODY=mk(0);
+const xray=new THREE.ShaderMaterial({uniforms:{c:{value:new THREE.Color(0x48a8ff)},p:{value:2.4},a:{value:.85}},transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.FrontSide,
+  vertexShader:"varying vec3 n;varying vec3 v;void main(){vec4 mv=modelViewMatrix*vec4(position,1.);n=normalize(normalMatrix*normal);v=normalize(-mv.xyz);gl_Position=projectionMatrix*mv;}",
+  fragmentShader:"uniform vec3 c;uniform float p;uniform float a;varying vec3 n;varying vec3 v;void main(){float f=pow(1.-abs(dot(n,v)),p);gl_FragColor=vec4(c*(f*2.2+.08),f*a+.05);}"});
+const boneX=xray.clone();boneX.uniforms.c.value=new THREE.Color(0xbfe0ff);boneX.uniforms.p.value=1.6;
+function limb(pts,r){const cv=new THREE.CatmullRomCurve3(pts.map(p=>V(...p)));const m=new THREE.Mesh(new THREE.TubeGeometry(cv,40,r,20,false),xray);BODY.add(m);pts.forEach((p,i)=>{if(i===0||i===pts.length-1){const s=new THREE.Mesh(new THREE.SphereGeometry(r,20,14),xray);s.position.set(...p);BODY.add(s);}});}
+(function(){const prof=[[0,-1.9],[1.55,-1.75],[2.05,-1],[1.85,.4],[1.7,1.8],[1.95,3.4],[2.45,4.9],[2.4,5.7],[1.4,6.25],[.62,6.5],[.55,7.1],[0,7.15]].map(p=>new THREE.Vector2(p[0],p[1]));
+  const t=new THREE.Mesh(new THREE.LatheGeometry(prof,48),xray);t.scale.z=.6;BODY.add(t);
+  const hd=new THREE.Mesh(new THREE.SphereGeometry(1,40,30),xray);hd.scale.set(.95,1.18,1.05);hd.position.set(0,8.25,0);BODY.add(hd);
+  limb([[2.3,5.6,0],[3.6,4.2,0],[5,2.2,.2],[6.4,.2,.5]],.48);limb([[-2.3,5.6,0],[-3.6,4.2,0],[-5,2.2,.2],[-6.4,.2,.5]],.48);
+  limb([[1,-1.6,0],[1.25,-5.5,0],[1.35,-9.5,.1],[1.4,-13,.3]],.72);limb([[-1,-1.6,0],[-1.25,-5.5,0],[-1.35,-9.5,.1],[-1.4,-13,.3]],.72);
+  for(let k=0;k<8;k++){const y=5.3-k*.45,w=1.95-Math.abs(k-3)*.08;const r=new THREE.Mesh(new THREE.TorusGeometry(w,.06,6,48,Math.PI*1.7),boneX);r.rotation.set(Math.PI/2,0,Math.PI*.65);r.scale.set(1,.62,1);r.position.y=y;BODY.add(r);}
+  const sp=new THREE.Mesh(new THREE.CylinderGeometry(.16,.2,9,12),boneX);sp.position.set(0,2.4,-.75);BODY.add(sp);})();
+const ORG={};
+ORG.lungL=new THREE.Mesh(new THREE.SphereGeometry(1,32,24),phys(0xd98c8f,{transparent:true,opacity:.55,map:organTex}));ORG.lungL.scale.set(.85,1.45,.7);ORG.lungL.position.set(-1.05,4.1,0);
+ORG.lungR=ORG.lungL.clone();ORG.lungR.position.x=1.05;
+ORG.heart=new THREE.Mesh(new THREE.SphereGeometry(.48,32,24),phys(0xc0392b));ORG.heart.scale.set(1,1.15,.9);ORG.heart.position.set(.35,3.4,.35);
+ORG.liver=new THREE.Mesh(new THREE.SphereGeometry(1,32,24),phys(0x7a2e24,{map:organTex,transparent:true,opacity:.85}));ORG.liver.scale.set(1.25,.55,.6);ORG.liver.position.set(-.55,1.9,.1);
+ORG.kidL=bean(.55,0xd2611f,{emissive:0xff5a00,emissiveIntensity:.25});ORG.kidL.position.set(1.05,.35,-.45);ORG.kidL.rotation.z=-.2;
+ORG.kidR=bean(.55,0xd2611f,{emissive:0xff5a00,emissiveIntensity:.25});ORG.kidR.position.set(-1.05,.2,-.45);ORG.kidR.rotation.set(0,Math.PI,.2);
+ORG.adrL=new THREE.Mesh(new THREE.ConeGeometry(.2,.28,4),phys(0xf2c14e,{emissive:0xc08a00,emissiveIntensity:.3}));ORG.adrL.position.set(1.0,.95,-.45);
+ORG.adrR=ORG.adrL.clone();ORG.adrR.position.set(-1.0,.8,-.45);
+ORG.brain=new THREE.Mesh(new THREE.SphereGeometry(.78,32,24),phys(0xe8a7a7,{transparent:true,opacity:.7,map:organTex}));ORG.brain.scale.set(1,.8,1.1);ORG.brain.position.set(0,8.55,0);
+ORG.pit=new THREE.Mesh(new THREE.SphereGeometry(.1,12,10),glow(0x7fd7ff));ORG.pit.position.set(0,7.95,.15);
+Object.values(ORG).forEach(m=>BODY.add(m));
+const aorta=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([V(.35,3.6,.3),V(.2,4.4,0),V(-.1,3.9,-.4),V(0,1.5,-.55),V(0,-1.6,-.4)]),60,.12,10),phys(0xd23a30,{emissive:0x400000}));BODY.add(aorta);
+// the loop of the cascade drawn on the body: kidney → liver → lungs → body
+const LOOP=[{a:ORG.kidL,b:ORG.liver,c:0xffd54a},{a:ORG.liver,b:ORG.lungL,c:0x6ff58a},{a:ORG.lungR,b:ORG.adrL,c:0xc58bff},{a:ORG.lungR,b:ORG.pit,c:0xc58bff}];
+LOOP.forEach(l=>{l.sw=swarm(60,l.c,.28);BODY.add(l.sw);const a=l.a.position,b=l.b.position,mid=a.clone().add(b).multiplyScalar(.5).add(V(0,0,1.4));l.cv=new THREE.QuadraticBezierCurve3(a.clone(),mid,b.clone());});
+const bodyL={kid:label("Kidneys: juxtaglomerular cells",{col:"#ffb070"}),liv:label("Liver: angiotensinogen",{col:"#7ff59a"}),lung:label("Lungs: ACE",{col:"#ffc0c0"}),adr:label("Adrenal cortex",{col:"#ffd66a"}),pit:label("Posterior pituitary: ADH",{col:"#9fe3ff"})};
+Object.values(bodyL).forEach(l=>BODY.add(l));
+SC.push({g:BODY,bg:BG.body,cam:[2.5,3.2,22],tgt:[0,2.6,0],from:[5,8,38],update(t,dt){
+  const pulse=.4+.4*Math.sin(t*3);ORG.kidL.material.emissiveIntensity=ORG.kidR.material.emissiveIntensity=.15+pulse*.5*clamp(lv.renin/3,0,1);
+  ORG.heart.scale.set(1,1.15,.9).multiplyScalar(1+.05*Math.max(0,Math.sin(t*7)));
+  const on=cur===7;LOOP.forEach((l,i)=>{l.sw.visible=on||cur===0;const st=l.sw.userData.st,p=l.sw.geometry.attributes.position;const blocked=(i===0&&drug==="alis")||(i===1&&drug==="acei")||(i>=2&&drug==="arb");
+    st.forEach((s,k)=>{if(playing)s.t=(s.t+dt*.25*s.s)%1;const q=l.cv.getPointAt(blocked?s.t*.45:s.t);p.setXYZ(k,q.x+s.o.x*.25,q.y+s.o.y*.25,q.z+s.o.z*.25);});p.needsUpdate=true;l.sw.material.opacity=blocked?.35:1;});
+  bodyL.kid.position.set(2.9,.2,0);bodyL.liv.position.set(-3.2,1.5,.5);bodyL.lung.position.set(-3.3,4.6,0);bodyL.adr.position.set(3,1.3,0);bodyL.pit.position.set(2.8,8.2,0);}});
+
+// ---------- 1. juxtaglomerular apparatus ----------
+const JGA=mk(1);
+const bow=new THREE.Mesh(new THREE.SphereGeometry(3,48,32,0,Math.PI*1.45),phys(0xe7c9b0,{transparent:true,opacity:.32,side:THREE.DoubleSide,depthWrite:false}));bow.rotation.y=-Math.PI*.95;JGA.add(bow);
+const tuft=new THREE.Group();JGA.add(tuft);
+for(let k=0;k<16;k++){const pts=[V(-.35,2.6,0)];let p=V(-.3,2.2,0);for(let j=0;j<6;j++){p=p.clone().add(V(rnd()-.5,-.55-rnd()*.3,rnd()-.5).multiplyScalar(1.1));if(p.length()>2.3)p.setLength(2.2);pts.push(p);}
+  for(let j=0;j<5;j++){p=p.clone().add(V(rnd()-.5,.5+rnd()*.3,rnd()-.5).multiplyScalar(1.1));if(p.length()>2.3)p.setLength(2.2);pts.push(p);}pts.push(V(.35,2.6,0));
+  tuft.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),80,.17,8),phys(k%2?0xc0392b:0xa82d26,{roughness:.3,clearcoat:1})));}
+const affC=new THREE.CatmullRomCurve3([V(-8,8,-1),V(-5,6.2,0),V(-2.2,4.2,.2),V(-.5,2.9,0)]),effC=new THREE.CatmullRomCurve3([V(.5,2.9,0),V(2.2,4.3,.1),V(4.6,6.4,-.4),V(7.6,8.6,-1)]);
+const aff=new THREE.Mesh(new THREE.TubeGeometry(affC,60,.62,24),phys(0xc0574a,{map:muscleTex,roughness:.45}));JGA.add(aff);
+const eff=new THREE.Mesh(new THREE.TubeGeometry(effC,60,.48,24),phys(0xb04a40,{map:muscleTex,roughness:.45}));JGA.add(eff);
+const dctC=new THREE.CatmullRomCurve3([V(-7,4.8,-3.6),V(-3,4.4,-2.2),V(0,4.1,-1.5),V(3,4.4,-2.2),V(7,5,-3.8)]);
+const dct=new THREE.Mesh(new THREE.TubeGeometry(dctC,80,.95,28),phys(0xe8d3b8,{transparent:true,opacity:.55,depthWrite:false,roughness:.5}));JGA.add(dct);
+const MD=new THREE.Group();JGA.add(MD);for(let k=0;k<12;k++){const t=.42+k*.014;const p=dctC.getPointAt(t),c=new THREE.Mesh(new THREE.CylinderGeometry(.13,.15,.55,8),phys(0x8f6a9e));c.position.copy(p).add(V(0,-.5,.5+((k%2)*.12)));c.lookAt(p);c.rotateX(Math.PI/2);MD.add(c);}
+const JGc=[];for(let k=0;k<16;k++){const t=.72+(k%8)*.03,a=(k<8?0:Math.PI)+rnd()*2.6-1.3;const p=affC.getPointAt(t),tg=affC.getTangentAt(t),nrm=V(0,0,1).cross(tg).normalize(),bn=tg.clone().cross(nrm);
+  const c=bumpy(.3,6,0xe0b25a,{emissive:0x5a3c00,emissiveIntensity:.4});c.position.copy(p).addScaledVector(nrm,Math.cos(a)*.7).addScaledVector(bn,Math.sin(a)*.7);JGA.add(c);JGc.push(c);}
+const nerve=new THREE.CatmullRomCurve3([V(-8,1,2),V(-5,2.2,1.5),V(-3.2,3.2,1),V(-1.6,3.6,.8)]);JGA.add(new THREE.Mesh(new THREE.TubeGeometry(nerve,40,.07,6),phys(0xf4e7c2,{emissive:0x332a10})));
+const spikes=swarm(14,0xfff2a0,.5);JGA.add(spikes);
+const renSw=swarm(220,0xffd54a,.32);JGA.add(renSw);
+const renOut=new THREE.CatmullRomCurve3([V(-1.4,3.6,.4),V(-.5,5.2,-1.2),V(1.6,6.6,-2.4),V(4.5,7.6,-3.6),V(8,8.5,-4.6)]);
+const jgL={jg:label("JG cells: release renin",{col:"#ffd54a"}),md:label("Macula densa: senses NaCl",{col:"#d6b4ff"}),aff:label("Afferent arteriole: pressure sensor",{col:"#ffb0a0"}),eff:label("Efferent arteriole"),glom:label("Glomerulus"),nv:label("Sympathetic nerve: β₁",{col:"#fff2a0"}),dct:label("Distal tubule")};
+Object.values(jgL).forEach(l=>JGA.add(l));
+SC.push({g:JGA,bg:BG.warm,cam:[-.5,3.5,17],tgt:[-.3,2.8,0],from:[-5,9,28],update(t,dt){
+  const R=lv.reninRel;const st=renSw.userData.st,p=renSw.geometry.attributes.position;const n=Math.round(st.length*clamp(R/3,.08,1));
+  st.forEach((s,k)=>{if(k>=n){p.setXYZ(k,0,-99,0);return;}if(playing)s.t=(s.t+dt*.18*s.s)%1;const q=renOut.getPointAt(s.t);const spread=.3+s.t*1.4;p.setXYZ(k,q.x+s.o.x*spread,q.y+s.o.y*spread,q.z+s.o.z*spread);});p.needsUpdate=true;
+  JGc.forEach((c,i)=>{c.material.emissiveIntensity=.25+.5*clamp(R/3,0,1)*(.6+.4*Math.sin(t*4+i));});
+  const ss=spikes.userData.st,sp=spikes.geometry.attributes.position;const symp=trig==="symp"||trig==="lowbp";ss.forEach((s,k)=>{if(playing)s.t=(s.t+dt*(symp?.6:.15))%1;const q=nerve.getPointAt(s.t);sp.setXYZ(k,q.x,q.y,q.z);});sp.needsUpdate=true;spikes.visible=symp;
+  MD.children.forEach((c,i)=>{c.material.emissive=c.material.emissive||new THREE.Color();c.material.emissive.setRGB(trig==="lownacl"?.25+.2*Math.sin(t*5):0,0,trig==="lownacl"?.3:0);});
+  const pr=trig==="lowbp"?.9+.05*Math.sin(t*6):1+.06*Math.sin(t*6);aff.scale.set(1,1,1);tuft.scale.setScalar(pr*.98);
+  jgL.jg.position.copy(JGc[3].position).add(V(-.5,1.1,.5));jgL.md.position.copy(dctC.getPointAt(.48)).add(V(1.4,-.6,1.2));jgL.aff.position.copy(affC.getPointAt(.35)).add(V(0,1.1,0));
+  jgL.eff.position.copy(effC.getPointAt(.45)).add(V(.8,.9,0));jgL.glom.position.set(1.8,-2.6,1.4);jgL.nv.position.copy(nerve.getPointAt(.25)).add(V(0,-.8,0));jgL.dct.position.copy(dctC.getPointAt(.85)).add(V(0,1.4,0));}});
+
+// ---------- 2. blood: renin cuts angiotensinogen ----------
+const BLOOD=mk(2);
+const tunC=new THREE.CatmullRomCurve3([V(0,0,30),V(1.5,.5,10),V(-1,-.4,-10),V(1,.6,-30),V(0,0,-60)]);
+const tunTex=vesselTex.clone();tunTex.needsUpdate=true;tunTex.repeat.set(10,3);
+const tunnel=new THREE.Mesh(new THREE.TubeGeometry(tunC,120,4,48),phys(0xffffff,{map:tunTex,bumpMap:tunTex,bumpScale:.06,side:THREE.BackSide,roughness:.42,clearcoat:.6}));BLOOD.add(tunnel);
+const RBC2=[];for(let i=0;i<34;i++){const m=new THREE.Mesh(rbcGeo,rbcMat);m.scale.setScalar(1.3+rnd()*.3);BLOOD.add(m);RBC2.push({m,t:rnd(),o:V((rnd()-.5)*5,(rnd()-.5)*5,0),r:V(rnd(),rnd(),rnd())});}
+const agt=chain(24,0x3fe07a,.17);BLOOD.add(agt);const renin=bumpy(.75,10,0xe7c24f,{emissive:0x6a4c00,emissiveIntensity:.35});BLOOD.add(renin);
+const reninX=new THREE.Mesh(new THREE.TorusGeometry(1.1,.08,8,40),glow(0xff3030));renin.add(reninX);
+const b2L={agt:label("Angiotensinogen: from the liver",{col:"#7ff59a"}),ren:label("Renin",{col:"#ffd54a"}),a1:label("Angiotensin I: 10 amino acids",{col:"#7ff59a"}),st:label("",{fs:40})};Object.values(b2L).forEach(l=>BLOOD.add(l));
+SC.push({g:BLOOD,bg:BG.warm,cam:[0,.3,14],tgt:[0,0,0],from:[0,.6,26],fog:[0x2a0d0b,.035],update(t,dt){
+  if(playing)tunTex.offset.y-=dt*.05;
+  RBC2.forEach(r=>{if(playing)r.t=(r.t+dt*.035)%1;const q=tunC.getPointAt(.15+r.t*.55);r.m.position.copy(q).add(r.o);r.m.rotation.set(r.r.x*6+t*.3,r.r.y*6+t*.2,r.r.z*6);});
+  // one cleavage every 7 s
+  const T=(t%7)/7,blocked=drug==="alis";reninX.visible=blocked;
+  const c0=V(-6,.4,0);const dir=V(1,0,0);
+  const cutI=10;const join=clamp(T/.35,0,1),split=blocked?0:clamp((T-.45)/.4,0,1);
+  renin.position.set(lerp(6,1.1,ease(join)),lerp(2.5,.95,ease(join)),lerp(-2,.2,ease(join)));renin.rotation.y=t*.4;
+  if(blocked&&T>.4)renin.position.add(V(Math.sin(T*30)*.06,0,0));
+  agt.children.forEach((b,i)=>{const base=c0.clone().addScaledVector(dir,i*.42);base.y+=Math.sin(i*.8+t*2)*.15;base.z+=Math.cos(i*.6+t*1.5)*.15;
+    if(i<cutI){base.add(V(-split*2.5,split*1.6,split*2.2));b.material=b.userData.m1||(b.userData.m1=phys(0x7dff9f,{emissive:0x23a04a,emissiveIntensity:.7,clearcoat:1,roughness:.2}));}
+    else{base.add(V(split*.8,-split*1.2,-split*1.5));b.material=agt.userData.mat;}
+    b.position.copy(base);});
+  b2L.agt.position.set(2,-1.8,0);b2L.ren.position.copy(renin.position).add(V(0,1.3,0));b2L.a1.visible=split>.5;b2L.a1.position.copy(agt.children[4].position).add(V(0,1,0));
+  setLbl(b2L.st,blocked?"Aliskiren blocks renin: no angiotensin I made":split>.5?"Renin cut it: angiotensin I released":"Renin finds angiotensinogen");b2L.st.position.set(0,-3.4,0);}});
+
+// ---------- 3. lungs: ACE ----------
+const LUNG=mk(3);
+const endo=new THREE.Mesh(new THREE.CylinderGeometry(9,9,30,64,8,true,Math.PI*.15,Math.PI*.7),phys(0xd98a7e,{map:vesselTex,bumpMap:vesselTex,bumpScale:.05,side:THREE.DoubleSide,roughness:.5}));endo.rotation.z=Math.PI/2;endo.position.y=-9.5;LUNG.add(endo);
+const ACE=bumpy(1.6,16,0x9b7b63,{roughness:.6,clearcoat:.35});ACE.position.set(.8,.3,0);LUNG.add(ACE);
+const aceStem=new THREE.Mesh(new THREE.CylinderGeometry(.18,.22,1.6,12),phys(0x8a6a55));aceStem.position.set(.8,-1.4,0);LUNG.add(aceStem);
+const aceX=new THREE.Mesh(new THREE.TorusGeometry(2.1,.09,8,48),glow(0xff3030));ACE.add(aceX);
+const a1=chain(10,0x7dff9f,.17),bk=chain(9,0x6fc8ff,.15);LUNG.add(a1);LUNG.add(bk);
+const a2mat=phys(0xc070ff,{emissive:0x6a20b0,emissiveIntensity:.8,clearcoat:1,roughness:.2});
+const RBC3=[];for(let i=0;i<14;i++){const m=new THREE.Mesh(rbcGeo,rbcMat);m.scale.setScalar(1.6);LUNG.add(m);RBC3.push({m,o:V((rnd()-.5)*22,1.5+rnd()*5,-3-rnd()*6),r:rnd()*6,s:.5+rnd()});}
+const spark=swarm(160,0x7dff9f,.22);LUNG.add(spark);spark.userData.st.forEach(s=>s.o.set((rnd()-.5)*14,(rnd()-.2)*7,(rnd()-.5)*8));
+const l3L={ace:label("ACE on lung capillary endothelium",{col:"#e6cbb0"}),a1:label("Angiotensin I",{col:"#7ff59a"}),a2:label("Angiotensin II: 8 amino acids",{col:"#d6a4ff"}),bk:label("Bradykinin",{col:"#9fd8ff"}),st:label("",{fs:40})};Object.values(l3L).forEach(l=>LUNG.add(l));
+SC.push({g:LUNG,bg:BG.deep,cam:[0,2.2,10],tgt:[.5,.8,0],from:[-4,5,20],fog:[0x1a0a12,.03],update(t,dt){
+  const blocked=drug==="acei";aceX.visible=blocked;ACE.rotation.y=Math.sin(t*.3)*.2;
+  RBC3.forEach(r=>{const x=((r.o.x+t*1.2*r.s+11)%22)-11;r.m.position.set(x,r.o.y,r.o.z);r.m.rotation.set(r.r+t*.3,r.r,t*.2);});
+  const ss=spark.userData.st,sp=spark.geometry.attributes.position;ss.forEach((s,k)=>{sp.setXYZ(k,s.o.x+Math.sin(t*.4+k)*.4,s.o.y+Math.sin(t*.3+k*2)*.3,s.o.z);});sp.needsUpdate=true;
+  const T=(t%8)/8,come=ease(clamp(T/.35,0,1)),cut=blocked?0:ease(clamp((T-.45)/.35,0,1));
+  const start=V(-8,2.2,1),dock=V(-.6,1.2,1.2);const o=start.clone().lerp(dock,come);
+  a1.children.forEach((b,i)=>{const p=o.clone().add(V(i*.4,Math.sin(i*.9+t*2)*.12,Math.cos(i*.7+t*1.6)*.12));
+    if(i>=8){p.add(V(cut*1.2,-cut*.6+cut*cut*-1,cut*1.5));b.material=a1.userData.mat;}else{p.add(V(-cut*3.5,cut*2.2,cut*1.2));b.material=cut>.2?a2mat:a1.userData.mat;}b.position.copy(p);});
+  // bradykinin: broken up by ACE unless ACE is blocked
+  const T2=((t+4)%8)/8,bc=ease(clamp(T2/.35,0,1)),bcut=blocked?0:ease(clamp((T2-.45)/.35,0,1));const bo=V(-7,-.4,2.4).lerp(V(-.4,-.2,2),bc);
+  bk.children.forEach((b,i)=>{const p=bo.clone().add(V(i*.36,Math.sin(i+t*2)*.1,0));if(bcut>0){p.add(V((i-4)*bcut*.6,(i%3-1)*bcut*1.2,(i%2?1:-1)*bcut));}b.position.copy(p);b.visible=!(bcut>.9);});
+  l3L.ace.position.set(.8,2.6,0);l3L.a1.visible=cut<.3;l3L.a1.position.copy(a1.children[3].position).add(V(0,.9,0));l3L.a2.visible=cut>.3;l3L.a2.position.copy(a1.children[3].position).add(V(0,.9,0));
+  l3L.bk.position.copy(bk.children[2].position).add(V(0,-.8,0));l3L.bk.visible=bcut<.5;
+  setLbl(l3L.st,blocked?"ACE inhibitor: no angiotensin II, and bradykinin builds up (cough)":cut>.3?"ACE snipped 2 amino acids: angiotensin II":"Angiotensin I docks in ACE");l3L.st.position.set(0,-2.6,2);}});
+
+// ---------- 4. arteriole: vasoconstriction ----------
+const ART=mk(4);
+function vesselHalf(r,len,mat,front){const g=new THREE.CylinderGeometry(r,r,len,64,80,true,front?-Math.PI/2:Math.PI/2,Math.PI);g.rotateZ(Math.PI/2);g.userData.base=g.attributes.position.array.slice();const m=new THREE.Mesh(g,mat);ART.add(m);return m;}
+const media=vesselHalf(2.2,22,phys(0xffffff,{map:muscleTex,bumpMap:muscleTex,bumpScale:.04,side:THREE.DoubleSide,roughness:.45,clearcoat:.5}));
+const intima=vesselHalf(1.7,22,phys(0xd9776b,{side:THREE.DoubleSide,roughness:.35,clearcoat:.9}));
+const frontW=vesselHalf(2.2,22,phys(0xd98c80,{transparent:true,opacity:.16,depthWrite:false,side:THREE.DoubleSide}),true);
+const rimR=[];[-11,11].forEach(x=>{const r=new THREE.Mesh(new THREE.RingGeometry(1.7,2.2,48,1,-Math.PI/2,Math.PI),phys(0xe7b3a0,{side:THREE.DoubleSide}));r.rotation.y=Math.PI/2;r.position.x=x;ART.add(r);rimR.push(r);});
+const RBC4=[];for(let i=0;i<26;i++){const m=new THREE.Mesh(rbcGeo,rbcMat);m.scale.setScalar(.9);ART.add(m);RBC4.push({m,x:rnd()*22-11,y:(rnd()-.5),z:(rnd()-.5),r:rnd()*6});}
+const a2s=[];for(let i=0;i<70;i++){const g=chain(8,0xc070ff,.045);g.children.forEach(b=>b.material=a2mat);ART.add(g);a2s.push({g,o:V(rnd()*10-3,(rnd()-.5)*7,(rnd()-.5)*6),ph:rnd()*6});}
+const AT1=[];for(let i=0;i<14;i++){const x=-2+i*.6,a=Math.PI+.35+(i%5)*.6;const m=new THREE.Mesh(new THREE.CylinderGeometry(.1,.1,.35,10),phys(0x63d0a8,{emissive:0x0b4a35}));m.userData={x,a};ART.add(m);AT1.push(m);}
+const arrows=[];for(let i=0;i<4;i++){const a=new THREE.ArrowHelper(V(0,i<2?-1:1,0),V(0,0,0),1.2,0xf2e6d8,.45,.3);ART.add(a);arrows.push(a);}
+const prof=(x,k)=>1-k*Math.exp(-((x-3)*(x-3))/10);
+function squeeze(m,r,k){const p=m.geometry.attributes.position,b=m.geometry.userData.base;for(let i=0;i<p.count;i++){const x=b[i*3],y=b[i*3+1],z=b[i*3+2];const f=prof(x,k*(r<2?1:.85));p.setXYZ(i,x,y*f,z*f);}p.needsUpdate=true;m.geometry.computeVertexNormals();}
+let sq=0;
+const l4L={n:label("Normal arteriole",{}),vc:label("Vasoconstriction: ↑ resistance, ↑ BP",{col:"#ffd0c0"}),a2:label("Angiotensin II",{col:"#d6a4ff"}),at1:label("AT₁ receptors (Gq) on smooth muscle",{col:"#8ff0c8"})};Object.values(l4L).forEach(l=>ART.add(l));
+SC.push({g:ART,bg:BG.deep,cam:[1,2.5,22],tgt:[1,0,0],from:[-8,7,32],fog:[0x120610,.02],update(t,dt){
+  const k=clamp(lv.a2eff/3,0,1)*.52;sq=lerp(sq,k,dt*1.5);[media,intima,frontW].forEach(m=>squeeze(m,m===intima?1.7:2.2,sq));
+  RBC4.forEach(r=>{if(playing)r.x+=dt*(2.2/(prof(r.x,sq)**2));if(r.x>11)r.x-=22;const f=prof(r.x,sq);r.m.position.set(r.x,r.y*1.4*f,r.z*1.4*f);r.m.rotation.set(r.r+t,r.r,0);});
+  a2s.forEach((a,i)=>{const amt=clamp(lv.a2/3,0,1);a.g.visible=i<70*amt;const p=a.o.clone().add(V(Math.sin(t*.5+a.ph)*.3,Math.cos(t*.4+a.ph)*.3,0));a.g.children.forEach((b,j)=>{b.position.copy(p).add(V(j*.09,Math.sin(j+t*3)*.03,0));});});
+  AT1.forEach(m=>{const f=prof(m.userData.x,sq)*2.25;m.position.set(m.userData.x,Math.cos(m.userData.a)*f*.78,Math.sin(m.userData.a)*f*.78);m.lookAt(m.userData.x,0,0);m.rotateX(Math.PI/2);m.material.color.set(drug==="arb"?0xff4040:0x63d0a8);});
+  arrows.forEach((a,i)=>{const f=prof(3,sq)*2.2;a.position.set(1.5+(i%2)*3,(i<2?1:-1)*(f+1.6),0.3);a.visible=sq>.08;});
+  l4L.n.position.set(-7,-3.3,0);l4L.vc.position.set(3,3.9+0,0);l4L.vc.visible=sq>.08;l4L.a2.position.set(-1.5,3.4,1.5);l4L.at1.position.set(1,-3.6,0);
+  setLbl(l4L.at1,drug==="arb"?"AT₁ receptors blocked by the ARB":"AT₁ receptors (Gq) on smooth muscle");}});
+
+// ---------- 5. adrenal cortex: aldosterone ----------
+const ADR=mk(5);
+const kid=bean(3.2,0x8a3a2c,{map:organTex,roughness:.5});kid.position.set(0,-3.4,0);kid.rotation.z=-.15;ADR.add(kid);
+const layers=[[2.5,0xf3d27a,"Zona glomerulosa: aldosterone"],[2.3,0xe8b24f,"Zona fasciculata: cortisol"],[1.55,0xcf8a45,"Zona reticularis: androgens"],[1.0,0x7a2f2f,"Medulla: epinephrine","#e8a0a0"]];
+const adrG=new THREE.Group();adrG.position.set(0,1.1,0);ADR.add(adrG);const adrL=[];
+layers.forEach(([r,c,n,lc],i)=>{if(i===0){const m=new THREE.Mesh(new THREE.SphereGeometry(r,64,40,Math.PI,Math.PI),phys(c,{side:THREE.DoubleSide,map:organTex,roughness:.5,emissive:0x5a4000,emissiveIntensity:.3}));m.scale.set(1.5,1.15,.8);adrG.add(m);}
+  const cap=new THREE.Mesh(new THREE.CircleGeometry(r,64),phys(c,{roughness:.55,map:organTex,emissive:i===0?0x3a2a00:0}));cap.scale.set(1.5,1.15,1);cap.position.z=.004*i;adrG.add(cap);
+  const l=label(n,{col:lc||"#"+new THREE.Color(c).getHexString(),scale:.8});ADR.add(l);adrL.push({l,r});});
+const aldo=swarm(240,0xffa53a,.38);ADR.add(aldo);const a2in=swarm(120,0xc070ff,.3);ADR.add(a2in);const kIn=swarm(60,0x9dff6a,.3);ADR.add(kIn);
+const l5L={ald:label("Aldosterone",{col:"#ffb45a"}),a2:label("Angiotensin II",{col:"#d6a4ff"}),k:label("High K⁺ also triggers it",{col:"#b6ff8a"}),st:label("",{fs:40})};Object.values(l5L).forEach(l=>ADR.add(l));
+SC.push({g:ADR,bg:BG.warm,cam:[1.5,.5,18],tgt:[0,0,0],from:[5,6,30],update(t,dt){
+  adrL.forEach((a,i)=>{a.l.position.set([-5.2,4.4,4.2,3.8][i],[1.4,2.4,1.3,.2][i],.5);});
+  const A=lv.aldo;const n=Math.round(240*clamp(A/3,.05,1));const st=aldo.userData.st,p=aldo.geometry.attributes.position;
+  st.forEach((s,k)=>{if(k>=n){p.setXYZ(k,0,-99,0);return;}if(playing)s.t=(s.t+dt*.15*s.s)%1;const a=s.o.x*6.28;const r=2.3+s.t*6;p.setXYZ(k,Math.cos(a)*r*1.4*.6+s.t*3,1.6+Math.sin(a)*r*.5+s.t*1.5,1+s.o.z*2+s.t*2);});p.needsUpdate=true;
+  const sa=a2in.userData.st,pa=a2in.geometry.attributes.position;const na=Math.round(120*clamp(lv.a2/3,.05,1));sa.forEach((s,k)=>{if(k>=na){pa.setXYZ(k,0,-99,0);return;}if(playing)s.t=(s.t+dt*.2*s.s)%1;
+    const from=V(-9,5+s.o.y*3,2+s.o.z*3),to=V(-2.6+s.o.x,2.4+s.o.y,1);const q=from.lerp(to,s.t);pa.setXYZ(k,q.x,q.y,q.z);});pa.needsUpdate=true;
+  const hk=trig==="hik";kIn.visible=hk;const sk=kIn.userData.st,pk=kIn.geometry.attributes.position;sk.forEach((s,k)=>{if(playing)s.t=(s.t+dt*.2*s.s)%1;const q=V(-9,-1+s.o.y*3,2).lerp(V(-2.8,1.2,1),s.t);pk.setXYZ(k,q.x,q.y,q.z+s.o.z);});pk.needsUpdate=true;
+  l5L.ald.position.set(5.2,-1.2,2.5);l5L.a2.position.set(-6.5,5.6,1);l5L.k.visible=hk;l5L.k.position.set(-6.5,-1.6,1);
+  setLbl(l5L.st,drug==="arb"||drug==="acei"||drug==="alis"?"Less angiotensin II reaches the cortex: aldosterone falls":drug==="spiro"?"Aldosterone is made, but spironolactone blocks its receptor":"Zona glomerulosa releases aldosterone");l5L.st.position.set(0,-7.6,0);}});
+
+// ---------- 6. collecting duct principal cell ----------
+const CD=mk(6);
+const cell=new THREE.Mesh(new THREE.BoxGeometry(6,6.5,5,1,1,1),phys(0xe9c9b3,{transparent:true,opacity:.42,depthWrite:false,roughness:.4}));CD.add(cell);
+const cellEdge=new THREE.LineSegments(new THREE.EdgesGeometry(cell.geometry),new THREE.LineBasicMaterial({color:0xf5d9c6,transparent:true,opacity:.5}));CD.add(cellEdge);
+const nuc=new THREE.Mesh(new THREE.SphereGeometry(1.1,32,24),phys(0x7a5aa8,{transparent:true,opacity:.85}));nuc.position.set(.6,-.6,0);CD.add(nuc);
+const MR=bumpy(.38,5,0xffa53a,{emissive:0x7a3a00,emissiveIntensity:.5});MR.position.set(-.6,.4,.6);CD.add(MR);const MRx=new THREE.Mesh(new THREE.TorusGeometry(.6,.05,8,32),glow(0xff3030));MR.add(MRx);
+const lumen=new THREE.Mesh(new THREE.PlaneGeometry(7,7),new THREE.MeshBasicMaterial({color:0xf2e7a0,transparent:true,opacity:.12,side:THREE.DoubleSide,depthWrite:false}));lumen.rotation.y=Math.PI/2;lumen.position.x=-3.02;CD.add(lumen);
+const blood=new THREE.Mesh(new THREE.PlaneGeometry(7,7),new THREE.MeshBasicMaterial({color:0xc0392b,transparent:true,opacity:.18,side:THREE.DoubleSide,depthWrite:false}));blood.rotation.y=Math.PI/2;blood.position.x=3.02;CD.add(blood);
+function chan(col,x,y,z){const g=new THREE.Group();for(let i=0;i<5;i++){const s=new THREE.Mesh(new THREE.CylinderGeometry(.13,.13,.7,10),phys(col,{emissive:col,emissiveIntensity:.2}));const a=i/5*6.28;s.position.set(0,Math.cos(a)*.2,Math.sin(a)*.2);s.rotation.z=Math.PI/2;g.add(s);}g.position.set(x,y,z);CD.add(g);return g;}
+const ENaC=[],ROMK=[],PUMP=[],AQP=[];for(let i=0;i<4;i++){ENaC.push(chan(0x3fd17a,-3,2.2-i*.9,1.2));ROMK.push(chan(0xb07cff,-3,1.8-i*.9,-1.1));PUMP.push(chan(0x4aa3ff,3,2-i*1.1,0));AQP.push(chan(0x8fe8ff,-3,-2.2-i*.45,0));}
+const na=swarm(80,0xffe14a,.32),kk=swarm(60,0xc58bff,.3),wa=swarm(60,0x8fe8ff,.26),ald6=swarm(40,0xffa53a,.34);[na,kk,wa,ald6].forEach(s=>CD.add(s));
+const l6L={lum:label("Tubule lumen (urine)",{col:"#f2e7a0"}),bl:label("Blood",{col:"#ff9a8a"}),enac:label("ENaC: Na⁺ in",{col:"#7ff0a8"}),romk:label("ROMK: K⁺ out",{col:"#d6b4ff"}),pump:label("Na⁺/K⁺-ATPase",{col:"#9fd0ff"}),mr:label("Mineralocorticoid receptor",{col:"#ffb45a"}),aqp:label("Aquaporin-2 (ADH)",{col:"#bff3ff"})};Object.values(l6L).forEach(l=>CD.add(l));
+SC.push({g:CD,bg:BG.deep,cam:[-3.5,2.6,17],tgt:[0,0,0],from:[-9,7,28],update(t,dt){
+  const blocked=drug==="spiro";MRx.visible=blocked;const eff=blocked?.25:clamp(lv.aldo/2,.25,1.5);
+  ENaC.forEach((c,i)=>c.visible=i<Math.max(1,Math.round(eff*2.7)));ROMK.forEach((c,i)=>c.visible=i<Math.max(1,Math.round(eff*2.7)));PUMP.forEach((c,i)=>c.visible=i<Math.max(1,Math.round(eff*2.7)));
+  const adh=lv.adh;AQP.forEach((c,i)=>c.visible=i<Math.max(1,Math.round(adh*1.4)));
+  const mv=(sw,n,f)=>{const st=sw.userData.st,p=sw.geometry.attributes.position;st.forEach((s,k)=>{if(k>=n){p.setXYZ(k,0,-99,0);return;}if(playing)s.t=(s.t+dt*.25*s.s)%1;const q=f(s,k);p.setXYZ(k,q.x,q.y,q.z);});p.needsUpdate=true;};
+  const vis=c=>c.filter(x=>x.visible);
+  mv(na,Math.round(80*clamp(eff/1.5,.1,1)),(s,k)=>{const ch=vis(ENaC)[k%vis(ENaC).length].position,pu=vis(PUMP)[k%vis(PUMP).length].position;const a=V(-6,ch.y+s.o.y,ch.z+s.o.z);
+    return s.t<.35?a.lerp(ch,s.t/.35):s.t<.7?ch.clone().lerp(pu,(s.t-.35)/.35):pu.clone().lerp(V(6,pu.y+s.o.y,s.o.z*2),(s.t-.7)/.3);});
+  mv(kk,Math.round(60*clamp(eff/1.5,.1,1)),(s,k)=>{const ch=vis(ROMK)[k%vis(ROMK).length].position,pu=vis(PUMP)[k%vis(PUMP).length].position;const a=V(6,pu.y+s.o.y,s.o.z*2);
+    return s.t<.3?a.lerp(pu,s.t/.3):s.t<.65?pu.clone().lerp(ch,(s.t-.3)/.35):ch.clone().lerp(V(-6,ch.y+s.o.y,ch.z+s.o.z),(s.t-.65)/.35);});
+  mv(wa,Math.round(60*clamp(adh/2,.1,1)),(s,k)=>{const ch=vis(AQP)[k%vis(AQP).length].position;return s.t<.4?V(-6,ch.y+s.o.y,s.o.z).lerp(ch,s.t/.4):ch.clone().lerp(V(6,ch.y+s.o.y*2,s.o.z*3),(s.t-.4)/.6);});
+  mv(ald6,Math.round(40*clamp(lv.aldo/3,.1,1)),(s)=>{const st=V(6,2.5+s.o.y*2,s.o.z*3);return st.lerp(MR.position,ease(s.t));});
+  l6L.lum.position.set(-5.4,3.9,0);l6L.bl.position.set(5,3.9,0);l6L.enac.position.set(-4.8,2.7,1.6);l6L.romk.position.set(-4.8,1.3,-1.6);l6L.pump.position.set(4.9,2.4,0);l6L.mr.position.set(-.6,1.3,.8);l6L.aqp.position.set(-5,-2.4,0);
+  setLbl(l6L.mr,blocked?"Receptor blocked by spironolactone":"Mineralocorticoid receptor");}});
+
+// ---------- 7. feedback: back to the body ----------
+SC.push({g:BODY,bg:BG.body,cam:[-4,3.2,21],tgt:[0,2.6,0],from:[0,3,12],update(t,dt){SC[0].update(t,dt);}});
+
+// ================= model of the levels =================
+const TRIG=[{id:"norm",n:"Normal",w:"Baseline: a little renin is always being released, keeping angiotensin II and aldosterone at normal levels."},
+ {id:"lowbp",n:"Low blood pressure",w:"<b>Hemorrhage, dehydration or renal artery stenosis.</b> Lower pressure in the afferent arteriole stretches the JG cells less (an intrarenal baroreceptor), and baroreceptor reflexes raise sympathetic β₁ tone. Both release renin."},
+ {id:"lownacl",n:"Low NaCl at macula densa",w:"<b>Less NaCl reaches the macula densa</b> (low GFR or volume). It signals the JG cells (prostaglandins, NO) to release renin. Loop diuretics block NKCC2 here, so the macula densa senses low NaCl too."},
+ {id:"symp",n:"Sympathetic β₁",w:"<b>Sympathetic nerves act on β₁ receptors on the JG cells</b> to release renin. That is why β-blockers lower renin."},
+ {id:"hik",n:"High K⁺",w:"<b>High plasma K⁺ acts directly on the zona glomerulosa</b> to release aldosterone, without renin or angiotensin II. Aldosterone then secretes K⁺ in the collecting duct."},
+ {id:"hibp",n:"High BP / volume",w:"<b>Volume overload:</b> more stretch of the JG cells, more NaCl at the macula densa and ANP from the atria all switch renin off."}];
+const DRUG=[{id:"none",n:"None",w:""},
+ {id:"alis",n:"Aliskiren",w:"<b>Direct renin inhibitor.</b> Renin concentration rises (no feedback) but its activity falls, so angiotensin I, angiotensin II and aldosterone all fall."},
+ {id:"acei",n:"ACE inhibitor",w:"<b>-prils.</b> Angiotensin II and aldosterone fall; renin and angiotensin I rise. ACE also breaks down bradykinin, so bradykinin builds up: <b>dry cough, angioedema</b>. Can cause hyperkalemia, and a drop in GFR in bilateral renal artery stenosis."},
+ {id:"arb",n:"ARB",w:"<b>-sartans block the AT₁ receptor.</b> Angiotensin II rises but cannot act, so vessels relax and aldosterone falls. No bradykinin build-up, so no cough."},
+ {id:"spiro",n:"Spironolactone",w:"<b>Blocks the mineralocorticoid receptor</b> (eplerenone too). Aldosterone is still made, but Na⁺ is lost and K⁺ is kept: K⁺-sparing diuretic. Spironolactone also blocks androgen receptors (gynecomastia)."}];
+let trig="lowbp",drug="none",lv={};
+function model(){const drive={norm:1,lowbp:3,lownacl:2.5,symp:2.4,hik:1,hibp:.3}[trig];
+  const fb=(drug==="acei"||drug==="arb"||drug==="alis")?1.8:drug==="spiro"?1.3:1;
+  const reninConc=drive*fb,reninAct=drug==="alis"?.25:reninConc;
+  const a1=reninAct*(drug==="acei"?1.8:1),a2=drug==="acei"?.3:drug==="alis"?.25:reninAct;
+  const a2eff=drug==="arb"?.2:a2;
+  let aldo=Math.max(.2,a2eff*.9+(trig==="hik"?2:0));if(drug==="spiro")aldo=Math.max(aldo,reninConc*.9+(trig==="hik"?2:0));
+  const aldoEff=drug==="spiro"?.2:aldo;
+  const adh=clamp(a2eff*.7+(trig==="lowbp"?1:0),.3,3);
+  const bk=drug==="acei"?3:1;const K=(drug==="acei"||drug==="arb"||drug==="alis"||drug==="spiro")?2.2:trig==="hik"?2.8:1;
+  const bp=trig==="lowbp"?(drug==="none"?"low, rising":"stays low"):trig==="hibp"?(drug==="none"?"high":"lower"):drug==="none"?"normal":"lower";
+  lv={renin:reninConc,reninRel:drug==="alis"?reninConc*.5:reninConc,a1,a2,a2eff,aldo,aldoEff,adh,bk,K,bp};
+  const tag=(v,b)=>{if(b)return`<b class="blk">blocked</b>`;return v>2.2?`<b class="up">↑↑</b>`:v>1.35?`<b class="up">↑</b>`:v<.45?`<b class="dn">↓↓</b>`:v<.8?`<b class="dn">↓</b>`:`<b>normal</b>`;};
+  $("lv").innerHTML=[["Renin",tag(reninConc)+(drug==="alis"?" activity ↓":"")],["Angiotensin I",tag(a1)],["Angiotensin II",tag(a2)+(drug==="arb"?" can't act":"")],["Aldosterone",tag(aldo)+(drug==="spiro"?" can't act":"")],["Bradykinin",tag(bk)],["Plasma K⁺",K>1.3?`<b class="up">↑</b>`:`<b>normal</b>`],["ADH and thirst",tag(adh)],["Blood pressure",`<b>${bp}</b>`]].map(([a,b])=>`<div>${a}${b}</div>`).join("");}
+$("trig").innerHTML=TRIG.map(c=>`<button class="btn ${c.id===trig?"on":""}" data-t="${c.id}">${c.n}</button>`).join("");
+$("drug").innerHTML=DRUG.map(c=>`<button class="btn ${c.id===drug?"on":""}" data-d="${c.id}">${c.n}</button>`).join("");
+$("trig").onclick=e=>{const b=e.target.closest("[data-t]");if(!b)return;trig=b.dataset.t;document.querySelectorAll("#trig .btn").forEach(x=>x.classList.toggle("on",x===b));$("twhy").innerHTML=TRIG.find(c=>c.id===trig).w;model();};
+$("drug").onclick=e=>{const b=e.target.closest("[data-d]");if(!b)return;drug=b.dataset.d;document.querySelectorAll("#drug .btn").forEach(x=>x.classList.toggle("on",x===b));$("dwhy").innerHTML=DRUG.find(c=>c.id===drug).w;model();};
+$("twhy").innerHTML=TRIG[1].w;model();
+
+// ================= steps =================
+const STEPS=[
+ {t:"The cascade at a glance",s:"Kidney → liver → lungs → body",n:"When blood pressure or volume falls, the <b>kidneys</b> release <b>renin</b>. Renin acts on <b>angiotensinogen</b> from the <b>liver</b>. <b>ACE</b>, mostly in the <b>lungs</b>, makes <b>angiotensin II</b>, which squeezes arterioles, makes the <b>adrenal cortex</b> release aldosterone, and triggers <b>ADH</b> and thirst. Net result: more salt and water, higher pressure."},
+ {t:"Renin release",s:"Juxtaglomerular apparatus",n:"<b>JG cells</b> are modified smooth muscle cells in the wall of the <b>afferent arteriole</b>. They release renin when: <b>1.</b> pressure in the afferent arteriole falls, <b>2.</b> the <b>macula densa</b> (distal tubule) senses less NaCl, <b>3.</b> <b>sympathetic β₁</b> stimulation. Renin is the <b>rate-limiting step</b>. Try the triggers on the right."},
+ {t:"Renin cuts angiotensinogen",s:"In the blood",n:"The liver makes <b>angiotensinogen</b> all the time; its level barely limits the cascade. <b>Renin</b> (a protease) cuts off the first 10 amino acids: <b>angiotensin I</b>, which is inactive. <b>Aliskiren</b> blocks renin directly."},
+ {t:"ACE makes angiotensin II",s:"Lung capillary endothelium",n:"<b>ACE</b> sits on the endothelium, mostly of the <b>pulmonary capillaries</b>. It removes 2 amino acids from angiotensin I → <b>angiotensin II</b> (8 amino acids, the active hormone). ACE also <b>breaks down bradykinin</b>, a vasodilator. ACE inhibitors stop both: less angiotensin II, more bradykinin (<b>dry cough, angioedema</b>)."},
+ {t:"Angiotensin II: vasoconstriction",s:"AT₁ receptors on arterioles",n:"Angiotensin II binds <b>AT₁ receptors (Gq → ↑ Ca²⁺)</b> on vascular smooth muscle → arterioles constrict → <b>↑ total peripheral resistance → ↑ BP</b>. In the kidney it constricts the <b>efferent more than the afferent</b> arteriole, keeping GFR up (↑ filtration fraction). It also boosts Na⁺/H⁺ exchange in the proximal tubule. <b>ARBs</b> block AT₁."},
+ {t:"Aldosterone from the adrenal",s:"Zona glomerulosa",n:"Angiotensin II (and <b>high K⁺</b>) make the <b>zona glomerulosa</b>, the outer layer of the adrenal cortex, release <b>aldosterone</b>. Remember <b>GFR</b>: Glomerulosa → mineralocorticoids, Fasciculata → glucocorticoids, Reticularis → androgens. ACTH matters little for aldosterone."},
+ {t:"Aldosterone and ADH act",s:"Collecting duct principal cell",n:"Aldosterone enters the <b>principal cell</b> and binds the <b>mineralocorticoid receptor</b> → more <b>ENaC</b> (Na⁺ in), <b>Na⁺/K⁺-ATPase</b> and <b>ROMK</b> (K⁺ out). Na⁺ is kept, <b>K⁺ is lost</b> (and H⁺ via α-intercalated cells). Angiotensin II also releases <b>ADH</b> → aquaporin-2 → water follows, and causes <b>thirst</b>."},
+ {t:"Feedback and drugs",s:"Pressure restored, renin switched off",n:"More salt, water and vascular tone raise BP and volume, which <b>switch renin off</b> (negative feedback); <b>ANP</b> from stretched atria opposes the system. Drugs that block <b>after</b> renin (ACE inhibitors, ARBs, aliskiren) remove the feedback, so <b>renin rises</b>. All RAAS blockers can raise K⁺. Switch drugs to see the loop break."}];
+let cur=0,playing=true;
+$("steps").innerHTML=STEPS.map((s,i)=>`<button class="step" data-i="${i}"><span class="n">${i+1}</span><div><b>${s.t}</b><span>${s.s}</span></div></button>`).join("");
+$("steps").onclick=e=>{const b=e.target.closest("[data-i]");if(b)go(+b.dataset.i);};
+let camFrom=V(0,0,0),camTo=V(0,0,0),tgTo=V(0,0,0),camT=1,fadeT=0;
+function go(i){cur=(i+STEPS.length)%STEPS.length;const s=STEPS[cur],S=SC[cur];document.querySelectorAll(".step").forEach((b,k)=>b.classList.toggle("on",k===cur));
+  $("cap").textContent=`${cur+1}. ${s.t}`;$("note").innerHTML=s.n;$("pos").textContent=`Step ${cur+1} of ${STEPS.length}`;
+  $("fade").style.opacity=1;clearTimeout(fadeT);
+  fadeT=setTimeout(()=>{SC.forEach(x=>x.g.visible=false);S.g.visible=true;stage.style.background=S.bg;
+    scene.fog=S.fog?new THREE.FogExp2(S.fog[0],S.fog[1]):new THREE.FogExp2(0x05070c,.008);
+    const o=S.g.position;camFrom=V(...S.from).add(o);camTo=V(...S.cam).add(o);tgTo=V(...S.tgt).add(o);camera.position.copy(camFrom);controls.target.copy(tgTo);camT=0;
+    dust.position.copy(o);$("fade").style.opacity=0;},360);}
+$("prev").onclick=()=>go(cur-1);$("next").onclick=()=>go(cur+1);
+$("play").onclick=()=>{playing=!playing;$("play").textContent=playing?"Pause":"Play";$("play").classList.toggle("on",playing);};
+
+// ================= loop =================
+let last=performance.now(),T=0;
+function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
+addEventListener("resize",resize);resize();
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(playing)T+=dt;
+  if(camT<1&&performance.now()-userMoved>300){camT=Math.min(1,camT+dt*.45);camera.position.lerpVectors(camFrom,camTo,ease(camT));}
+  const S=SC[cur];if(S&&S.g.visible)S.update(T,playing?dt:0);
+  const ds=dust.userData.st,dp=dust.geometry.attributes.position;ds.forEach((s,k)=>{dp.setXYZ(k,s.o.x+Math.sin(T*.1+k)*.6,s.o.y+Math.sin(T*.13+k*1.7)*.5,s.o.z);});dp.needsUpdate=true;
+  // readouts
+  const ro=[["Renin",lv.renin],["Angiotensin II",lv.a2],["Aldosterone",lv.aldo]].map(([a,v])=>`<div>${a}<b>${v>2.2?"↑↑":v>1.35?"↑":v<.45?"↓↓":v<.8?"↓":"normal"}</b></div>`).join("")+`<div>Blood pressure<b>${lv.bp}</b></div>`;
+  if($("ro").innerHTML!==ro)$("ro").innerHTML=ro;
+  controls.update();renderer.render(scene,camera);requestAnimationFrame(frame);}
+{const m=location.hash.match(/s=(\d+)/);go(m?clamp(+m[1]-1,0,STEPS.length-1):0);}requestAnimationFrame(frame);
+})();
+</script>
+</body></html>
