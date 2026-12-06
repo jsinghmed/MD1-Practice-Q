@@ -39,10 +39,17 @@
     const t = cur(), pv = {autoplay:0, controls:0, loop:1, playsinline:1, rel:0};
     if (t.list) { pv.listType="playlist"; pv.list=t.list; } else pv.playlist = t.v;
     yt = new YT.Player("pomoYTp", {width:200, height:200, videoId:t.v||undefined, playerVars:pv,
-      events:{ onReady:()=>{ ytReady=true; ytErr=""; try{ yt.setVolume(st.vol); }catch(e){} sync(); paint(); },
+      events:{ onReady:()=>{ ytReady=true; ytErr=""; try{ yt.setVolume(st.vol); resume(); }catch(e){} setTimeout(()=>{ sync(); paint(); }, 300); },
                onError:()=>{ ytErr="This video can't play here. Paste a different link."; paint(); },
                onStateChange:()=>paint() }}); }
-  function loadTrack(){ ytErr=""; if (!ytReady) return; const t = cur(), was = playing();
+  // remember the song and spot, so a refresh carries on where it stopped
+  const tkey = t => t.list || t.v;
+  function savePos(){ try{ if (!ytReady || !playing()) return; const t = cur();
+    st.pos = {k:tkey(t), i:t.list ? Math.max(0, yt.getPlaylistIndex()) : 0, t:Math.floor(yt.getCurrentTime())}; save(); }catch(e){} }
+  function resume(){ const t = cur(), p = st.pos; if (!p || p.k !== tkey(t) || !(p.t > 0 || p.i > 0)) return;
+    if (t.list) yt.cuePlaylist({listType:"playlist", list:t.list, index:p.i, startSeconds:p.t}); else yt.cueVideoById({videoId:t.v, startSeconds:p.t}); }
+  setInterval(savePos, 5000); window.addEventListener("pagehide", savePos);
+  function loadTrack(){ ytErr=""; st.pos = null; save(); if (!ytReady) return; const t = cur(), was = playing();
     try{ if (t.list) (was ? yt.loadPlaylist : yt.cuePlaylist).call(yt, {listType:"playlist", list:t.list}); else (was ? yt.loadVideoById : yt.cueVideoById).call(yt, t.v); }catch(e){} setTimeout(()=>{ sync(); paint(); }, 400); }
   // previous / next: songs inside a pasted playlist, otherwise the track list (your pasted video counts as the last one)
   function step(d){ const t = cur();

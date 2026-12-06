@@ -249,7 +249,7 @@
     const init = (user.displayName || user.email || "?").trim().charAt(0).toUpperCase();
     el.innerHTML = `<span class="av">${user.photoURL ? `<img src="${user.photoURL}" alt="" referrerpolicy="no-referrer">` : init}</span>
       <span class="who"><b>${esc(user.displayName || "Signed in")}</b><span>${esc(user.email || "")}</span><span class="jjsync" id="jjSyncTime">Sync on</span></span>
-      ${isAdmin(user) ? `<a href="admin.html" id="jjAdminLink" title="See who uses the site">Admin</a>` : ""}<button id="jjSignOut" title="Sign out">Sign out</button>`;
+      ${isAdmin(user) ? `<a href="admin.html" target="jjadmin" id="jjAdminLink" title="See who uses the site">Admin</a>` : ""}<button id="jjSignOut" title="Sign out">Sign out</button>`;
     $("jjSignOut").onclick = signOut;
     samsLink(el, user);
     if (isAdmin(user) && !window.JJ_PENDWATCH) {                       // admins see how many people are waiting for approval
