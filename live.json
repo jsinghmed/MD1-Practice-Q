@@ -2,29 +2,17 @@
  "about": "Live status for the SAMS office, written by tests/live_status.py. Public: no names, emails or keys.",
  "work": {
   "qbank": {
-   "task": "Stripe subscriptions: $15/month net, semester plan",
+   "task": "3D alveoli study tool",
    "steps": [
     {
-     "t": "2026-12-06T20:46:47Z",
-     "text": "Working out prices that cover Stripe's fees"
-    },
-    {
-     "t": "2026-12-06T20:47:13Z",
-     "text": "Writing the payment worker (Stripe checkout, webhook, billing page)"
-    },
-    {
-     "t": "2026-12-06T20:48:58Z",
-     "text": "Adding the plan picker and billing button to the site"
-    },
-    {
-     "t": "2026-12-06T20:49:32Z",
-     "text": "Subscriptions built and tested, off until Stripe is connected; waiting for the go-ahead"
+     "t": "2026-12-06T21:48:56Z",
+     "text": "Looking at how the other 3D tools are built"
     }
    ],
    "robot": "Builder",
-   "state": "done",
-   "step": "Subscriptions built and tested, off until Stripe is connected; waiting for the go-ahead",
-   "t": "2026-12-06T20:49:32Z"
+   "state": "working",
+   "step": "Looking at how the other 3D tools are built",
+   "t": "2026-12-06T21:48:56Z"
   },
   "sams": {
    "task": "SAMS routine",
@@ -445,7 +433,15 @@
    "state": "done",
    "task": "Stripe subscriptions: $15/month net, semester plan",
    "text": "Subscriptions built and tested, off until Stripe is connected; waiting for the go-ahead"
+  },
+  {
+   "t": "2026-12-06T21:48:56Z",
+   "desk": "qbank",
+   "robot": "Builder",
+   "state": "working",
+   "task": "3D alveoli study tool",
+   "text": "Looking at how the other 3D tools are built"
   }
  ],
- "updated": "2026-12-06T20:49:32Z"
+ "updated": "2026-12-06T21:48:56Z"
 }
