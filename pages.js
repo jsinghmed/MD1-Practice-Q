@@ -342,12 +342,14 @@
   const wchk = t => `<button class="pwchk ${isDone(t) ? "on" : ""}" data-jpdone="${esc(t.id)}" aria-label="${isDone(t) ? "Mark not done" : "Mark done"}" title="${isDone(t) ? "Mark not done" : "Mark done"}">${isDone(t) ? ic("check", 9) : ""}</button>`;
   document.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches('div[role="button"][data-jxpop]')) { e.preventDefault(); e.target.click(); } });
   // ---------- question sets on a block: {k: chapter key, a, b (1-based, inclusive), mode, tids:{day: test id}, auto:{day:1}} ----------
-  const chapOf = k => k ? A.chapters().find(c => c.key === k) : null;
+  // "Incorrect questions" is a live set (whatever you have missed right now in a subject): key "<prefix>:rv:inc"
+  const isInc = k => /:rv:inc$/.test(k || "");
+  const chapOf = k => { if (!k) return null; if (isInc(k)) { const pfx = k.split(":")[0], h = A.chapters().find(c => c.pfx === pfx && c.head); return h ? {key:k, pfx, sec:h.sec, course:h.course, name:"Incorrect questions", ids:A.incorrectIds(pfx), virtual:true} : null; } return A.chapters().find(c => c.key === k) || null; };
   // planner class for a question subject, so each subject gets its own color
   const SEC_SUBJ = [[/physiolog/i, "phys"], [/biochem/i, "bio"], [/anatom/i, "anat"], [/embryo/i, "emb"], [/histolog/i, "his"], [/genetic/i, "gen"], [/cell bio/i, "cb"], [/pbmr/i, "pbmr"], [/ethic/i, "eth"]];
   const secSubj = sec => { const m = SEC_SUBJ.find(([r]) => r.test(sec || "")); return m ? m[1] : ""; };
   const qsSubj = q => { const c = q && chapOf(q.k); return c ? secSubj(c.sec) : ""; };
-  const qsName = (ch, a, z) => (ch.head ? ch.sec : ch.name) + (a === 1 && z === ch.ids.length ? " · all " + z + " Qs" : " · Q" + a + "–" + z);
+  const qsName = (ch, a, z) => ch.virtual ? "Go over all incorrect " + ch.sec + " questions" : (ch.head ? ch.sec : ch.name) + (a === 1 && z === ch.ids.length ? " · all " + z + " Qs" : " · Q" + a + "–" + z);
   const qsLabel = c => { const cur = A.S.course; return new RegExp("^" + c.course + "\\b", "i").test(c.sec) || c.course === cur ? c.sec : c.course.toUpperCase() + " · " + c.sec; };
   function qsSubjects(sel){
     const cur = A.S.course, H = A.chapters().filter(c => c.head && !c.nbme).sort((x, y) => (x.course === cur ? 0 : 1) - (y.course === cur ? 0 : 1));
@@ -364,7 +366,7 @@
       if (cur) cur.k.push([c, c.name]); else other.push(c);
     });
     const top = cs.filter(c => !c.head && !/:x:/.test(c.key));
-    return (head ? `<option value="${esc(head.key)}" ${head.key === sel ? "selected" : ""}>All ${esc(head.sec)} questions (${head.ids.length})</option>` : "")
+    return (head ? `<option value="${esc(head.key)}" ${head.key === sel ? "selected" : ""}>All ${esc(head.sec)} questions (${head.ids.length})</option>` + `<option value="${esc(pfx)}:rv:inc" ${isInc(sel) ? "selected" : ""}>Incorrect questions (${A.incorrectIds(pfx).length})</option>` : "")
       + G.map(g => `<optgroup label="${esc(g.c.name)}">${o(g.c, "Whole lecture")}${g.k.map(([c, l]) => o(c, l)).join("")}</optgroup>`).join("")
       + (other.length ? `<optgroup label="More">${other.map(c => o(c)).join("")}</optgroup>` : "")
       + (top.length ? `<optgroup label="${G.length ? "By topic" : "Topics"}">${top.map(c => o(c)).join("")}</optgroup>` : "");
@@ -379,11 +381,12 @@
   const testDone = t => t && (t.finished || t.ids.every(id => t.ans[id] !== undefined));
   // tutor mode opens the questions themselves (numbered from the first one, with your saved answers and the usual reset);
   // timed mode builds a timed test block
-  const rangeDone = q => { const ids = A.rangeIds(q.k, q.a, q.b); return {n:ids.length, d:ids.filter(A.answered).length}; };
+  const rangeDone = q => { if (isInc(q.k)) return {n:0, d:0}; const ids = A.rangeIds(q.k, q.a, q.b); return {n:ids.length, d:ids.filter(A.answered).length}; };
   function qsBtn(t){
     let lab;
     const tt = testOf((t.qs.tids || {})[t.day]), tTimed = tt && tt.mode === "timed";
-    if (tTimed) lab = testDone(tt) ? "Review" : "Continue " + Object.keys(tt.ans).filter(id => tt.ids.includes(id)).length + "/" + tt.ids.length;
+    if (isInc(t.qs.k)) lab = "Review incorrect (" + A.incorrectIds(t.qs.k.split(":")[0]).length + ")";
+    else if (tTimed) lab = testDone(tt) ? "Review" : "Continue " + Object.keys(tt.ans).filter(id => tt.ids.includes(id)).length + "/" + tt.ids.length;
     else if (t.qs.mode === "timed") lab = "Start timed block";
     else { const r = rangeDone(t.qs); lab = !r.d ? "Start questions" : r.d >= r.n ? "Review" : "Continue " + r.d + "/" + r.n; }
     return `<button class="pbtn pri sm jxqbtn" data-jxqs="${esc(t.mine)}|${t.day}">${ic("play", 13)} ${lab}</button>`;
@@ -395,6 +398,7 @@
     const old = testOf(b.qs.tids[d]); if (old && old.mode !== "timed") delete b.qs.tids[d];
     if (A.openTest(b.qs.tids[d])) return;
     if (!ch) { A.toast("Those questions aren't on the site anymore"); return; }
+    if (ch.virtual) { A.openIncorrect(ch.pfx); return; }
     if (b.qs.mode !== "timed") { b.qs.open[d] = 1; A.save(); A.openRange(b.qs.k, b.qs.a, b.qs.b); return; }
     const ids = ch.ids.slice(b.qs.a - 1, b.qs.b); if (!ids.length) { A.toast("No questions in that range"); return; }
     const before = (A.S.tests || []).length ? A.S.tests[A.S.tests.length - 1].id : 0;
@@ -467,7 +471,8 @@
     document.body.appendChild(w); setTimeout(() => $("jpbX").focus(), 30);
     const drawLinks = () => { $("jxLinks").innerHTML = links.map((l, i) => `<div class="jxlk">${ic("link", 13)}<span><b>${esc(lname(l))}</b><small>${esc(l.u)}</small></span><button type="button" class="pdel" data-rmlink="${i}" aria-label="Remove link">${ic("x", 14)}</button></div>`).join(""); };
     drawLinks();
-    const qsSync = (autoName) => { const k = $("jpbQk").value, ch = chapOf(k); $("jxQsRow").style.display = ch ? "" : "none"; if (!ch) return;
+    const qsSync = (autoName) => { const k = $("jpbQk").value, ch = chapOf(k); $("jxQsRow").style.display = ch && !ch.virtual ? "" : "none"; if (!ch) return;
+      if (ch.virtual) { const xi = $("jpbX"); $("jxQsN").textContent = ch.ids.length + " incorrect right now"; if (autoName && (!xi.value.trim() || xi.dataset.auto === "1")) { xi.value = qsName(ch); xi.dataset.auto = "1"; } return; }
       const n = ch.ids.length; let a = Math.max(1, Math.min(n, parseInt($("jpbQa").value) || 1)), z = parseInt($("jpbQb").value) || n; z = Math.max(a, Math.min(n, z));
       $("jpbQa").value = a; $("jpbQb").value = z; $("jpbQa").max = n; $("jpbQb").max = n;
       $("jxQsN").textContent = (z - a + 1) + " of " + n + " questions";
@@ -487,7 +492,7 @@
       const t = $("jpbT").value || "", rem = +$("jpbR2").value;
       return {d:dd, x, t, m:Math.max(0, (parseInt($("jpbH").value) || 0) * 60 + (parseInt($("jpbMi").value) || 0)), rep:$("jpbR").checked ? 1 : 0, c:$("jpbC").value,
         n:Math.max(0, parseInt($("jpbN").value) || 0) || "", pg:Math.max(0, parseInt($("jpbP").value) || 0) || "", links, u:"", note:$("jpbNote").value.trim(), col, rem:t ? rem : -1, vid:b.vid || "", qs:readQs()}; };
-    const readQs = () => { const k = $("jpbQk").value, ch = chapOf(k); if (!ch) return null; const a = +$("jpbQa").value, z = +$("jpbQb").value, mode = (w.querySelector('[name=jpbQm]:checked') || {}).value || "tutor";
+    const readQs = () => { const k = $("jpbQk").value, ch = chapOf(k); if (!ch) return null; if (ch.virtual) { const o = b.qs || {}, sm = o.k === k; return {k, a:1, b:0, mode:"tutor", tids:sm ? (o.tids || {}) : {}, auto:sm ? (o.auto || {}) : {}}; } const a = +$("jpbQa").value, z = +$("jpbQb").value, mode = (w.querySelector('[name=jpbQm]:checked') || {}).value || "tutor";
       const old = b.qs || {}; const same = old.k === k && old.a === a && old.b === z && old.mode === mode; return {k, a, b:z, mode, tids:same ? (old.tids || {}) : {}, auto:same ? (old.auto || {}) : {}}; };
     w.addEventListener("click", ev => {
       const T = ev.target;
