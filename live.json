@@ -2,37 +2,17 @@
  "about": "Live status for the SAMS office, written by tests/live_status.py. Public: no names, emails or keys.",
  "work": {
   "qbank": {
-   "task": "3D alveoli study tool",
+   "task": "3D RAAS tool",
    "steps": [
     {
-     "t": "2026-12-06T21:48:56Z",
-     "text": "Looking at how the other 3D tools are built"
-    },
-    {
-     "t": "2026-12-06T21:55:37Z",
-     "text": "Rebuilding the 3D model to look like the reference pictures"
-    },
-    {
-     "t": "2026-12-06T22:11:50Z",
-     "text": "3D alveoli built and tested, waiting to push"
-    },
-    {
-     "t": "2026-12-06T22:14:12Z",
-     "text": "Sharper walls, textured lining and a fly-through camera"
-    },
-    {
-     "t": "2026-12-06T22:32:23Z",
-     "text": "Pushing the 3D alveoli as a quiet update"
-    },
-    {
-     "t": "2026-12-06T22:32:46Z",
-     "text": "3D alveoli tool live (quiet update)"
+     "t": "2026-12-06T22:41:51Z",
+     "text": "Planning the scenes from the reference pictures"
     }
    ],
    "robot": "Builder",
-   "state": "done",
-   "step": "3D alveoli tool live (quiet update)",
-   "t": "2026-12-06T22:32:46Z"
+   "state": "working",
+   "step": "Planning the scenes from the reference pictures",
+   "t": "2026-12-06T22:41:51Z"
   },
   "sams": {
    "task": "SAMS routine",
@@ -501,7 +481,15 @@
    "state": "done",
    "task": "3D alveoli study tool",
    "text": "3D alveoli tool live (quiet update)"
+  },
+  {
+   "t": "2026-12-06T22:41:51Z",
+   "desk": "qbank",
+   "robot": "Builder",
+   "state": "working",
+   "task": "3D RAAS tool",
+   "text": "Planning the scenes from the reference pictures"
   }
  ],
- "updated": "2026-12-06T22:32:46Z"
+ "updated": "2026-12-06T22:41:51Z"
 }
