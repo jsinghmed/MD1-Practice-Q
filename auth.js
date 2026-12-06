@@ -382,7 +382,7 @@
   const lastAct = () => +localStorage.getItem(ACT) || 0;
   let actAt = 0;
   function markAct(){ const n = Date.now(); if (n - actAt < 20000) return; actAt = n; try { localStorage.setItem(ACT, String(n)); } catch(e){} }
-  const idleGone = () => { const a = lastAct(); return a && Date.now() - a > IDLE_MS && !(window.JJ_TIMED && window.JJ_TIMED()); };
+  const idleGone = () => { const a = lastAct(); return a && Date.now() - a > IDLE_MS && !(window.JJ_TIMED && window.JJ_TIMED()) && !(window.JJ_POMO_BUSY && window.JJ_POMO_BUSY()); };
   ["pointerdown","keydown","wheel","touchstart"].forEach(t=>document.addEventListener(t, markAct, {capture:true, passive:true}));
   let idleOut = false, synced = false, idleNote = "";
   async function idleSignOut(){

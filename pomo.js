@@ -48,6 +48,7 @@
     st.pos = {k:tkey(t), i:t.list ? Math.max(0, yt.getPlaylistIndex()) : 0, t:Math.floor(yt.getCurrentTime())}; save(); }catch(e){} }
   function resume(){ const t = cur(), p = st.pos; if (!p || p.k !== tkey(t) || !(p.t > 0 || p.i > 0)) return;
     if (t.list) yt.cuePlaylist({listType:"playlist", list:t.list, index:p.i, startSeconds:p.t}); else yt.cueVideoById({videoId:t.v, startSeconds:p.t}); }
+  window.JJ_POMO_BUSY = () => !!st.run || playing();   // the site never reloads itself during a Pomodoro or while music plays
   setInterval(savePos, 5000); window.addEventListener("pagehide", savePos);
   function loadTrack(){ ytErr=""; st.pos = null; save(); if (!ytReady) return; const t = cur(), was = playing();
     try{ if (t.list) (was ? yt.loadPlaylist : yt.cuePlaylist).call(yt, {listType:"playlist", list:t.list}); else (was ? yt.loadVideoById : yt.cueVideoById).call(yt, t.v); }catch(e){} setTimeout(()=>{ sync(); paint(); }, 400); }
