@@ -2,21 +2,17 @@
  "about": "Live status for the SAMS office, written by tests/live_status.py. Public: no names, emails or keys.",
  "work": {
   "qbank": {
-   "task": "Sign-in: first and last name at sign-up, optional password for Google users",
+   "task": "Push the new sign-in, hour-away sign-out and faster reloads",
    "steps": [
     {
-     "t": "2026-12-06T20:31:15Z",
-     "text": "Updating the sign-up form"
-    },
-    {
-     "t": "2026-12-06T20:32:17Z",
-     "text": "Sign-in updated and tested; waiting for the go-ahead to push"
+     "t": "2026-12-06T20:39:12Z",
+     "text": "Quick check, then pushing quietly"
     }
    ],
    "robot": "Builder",
-   "state": "done",
-   "step": "Sign-in updated and tested; waiting for the go-ahead to push",
-   "t": "2026-12-06T20:32:17Z"
+   "state": "working",
+   "step": "Quick check, then pushing quietly",
+   "t": "2026-12-06T20:39:12Z"
   },
   "sams": {
    "task": "SAMS routine",
@@ -389,7 +385,15 @@
    "state": "done",
    "task": "Sign-in: first and last name at sign-up, optional password for Google users",
    "text": "Sign-in updated and tested; waiting for the go-ahead to push"
+  },
+  {
+   "t": "2026-12-06T20:39:12Z",
+   "desk": "qbank",
+   "robot": "Builder",
+   "state": "working",
+   "task": "Push the new sign-in, hour-away sign-out and faster reloads",
+   "text": "Quick check, then pushing quietly"
   }
  ],
- "updated": "2026-12-06T20:32:17Z"
+ "updated": "2026-12-06T20:39:12Z"
 }
