@@ -1095,6 +1095,7 @@ html.jjlock .cpick{visibility:hidden}
 .qxlbl{font-size:11.5px;letter-spacing:.07em;color:var(--muted);font-weight:700;margin:12px 0 6px}
 .qxlbl:first-of-type{margin-top:0}
 .qxpills,.qxmode{display:flex;flex-wrap:wrap;gap:8px}
+.qxhide{margin-top:12px;padding:8px 10px;border-radius:8px;background:#fff7e6;color:#7a4b00;font-size:13px}.qxhide button{border:0;background:none;color:#1f4e79;font:inherit;font-weight:700;cursor:pointer;padding:0 2px;text-decoration:underline}
 .qxpill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line2);background:var(--card);color:var(--text);border-radius:6px;padding:7px 12px;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer}
 .qxpill small{color:var(--muted);font-weight:500}
 .qxpill.on{border-color:#1f4e79}
@@ -4661,10 +4662,12 @@ function renderQBank(){
     h += `<div class="qxp"><div class="qxh"><b>SYSTEMS</b><span><button data-qx="sysall">All</button></span></div><div class="qxbox">` +
       QX_SYS.map(([k,l])=>`<div class="qxrow">${cb(X.sys[k], `data-qxy="${k}"`)}<button class="qxname" data-qxy="${k}"><span>${l}</span></button><span class="qxn">${pool.filter(id=>qxPass(byId[id], X, "sys") && qSys(byId[id])===k).length}</span></div>`).join("") + `</div></div>`;
   }
-  h += `<div class="qxp"><div class="qxh"><b>FILTERS</b></div>
+  const filt = X.st!=="all" || X.src!=="all" || X.lv!=="all", hidden = filt ? pool.length - pool.filter(id=>qxPass(byId[id], X)).length : 0;
+  h += `<div class="qxp"><div class="qxh"><b>FILTERS</b>${filt ? `<span><button data-qx="reset">Reset</button></span>` : ""}</div>
       <div class="qxlbl">QUESTIONS</div><div class="qxpills">${QX_ST.map(([k,l])=>pill("st",k,l, pool.filter(id=>qxPass(byId[id], Object.assign({},X,{st:k}))).length)).join("")}</div>
-      <div class="qxlbl">SOURCE</div><div class="qxpills">${QX_SRC.map(([k,l])=>pill("src",k,l)).join("")}</div>
-      <div class="qxlbl">DIFFICULTY</div><div class="qxpills">${QX_LV.map(([k,l])=>pill("lv",k,l)).join("")}</div></div>`;
+      <div class="qxlbl">SOURCE</div><div class="qxpills">${QX_SRC.map(([k,l])=>pill("src",k,l, pool.filter(id=>qxPass(byId[id], Object.assign({},X,{src:k}))).length)).join("")}</div>
+      <div class="qxlbl">DIFFICULTY</div><div class="qxpills">${QX_LV.map(([k,l])=>pill("lv",k,l, pool.filter(id=>qxPass(byId[id], Object.assign({},X,{lv:k}))).length)).join("")}</div>
+      ${hidden ? `<div class="qxhide">Filters are hiding ${hidden.toLocaleString()} of ${pool.length.toLocaleString()} questions. <button data-qx="reset">Show all</button></div>` : ""}</div>`;
   h += `</div></div>`;
   const avail = pool.filter(id=>qxPass(byId[id], X)).length, n = Math.min(avail, Math.max(1, parseInt(X.n,10)||avail));
   const none = !Object.keys(X.sel).length;
@@ -4704,6 +4707,7 @@ document.addEventListener("click", e=>{
   if (D.qx==="start") { qxStart(); return; }
   if (D.qx==="all") T.forEach(t=>t.lecs.forEach(L=>X.sel[L.c.key] = true));
   else if (D.qx==="none") X.sel = {};
+  else if (D.qx==="reset") { X.st = "all"; X.src = "all"; X.lv = "all"; }
   else if (D.qx==="sysall") X.sys = {};
   else if (D.qxo) X.open[D.qxo] = !X.open[D.qxo];
   else if (D.qxs) { const t = T.find(t=>t.sec.prefix===D.qxs), on = !t.lecs.every(L=>X.sel[L.c.key]); t.lecs.forEach(L=>{ X.sel[L.c.key] = on; L.kids.forEach(k=>delete X.sel[k.key]); }); if (on) X.open[D.qxs] = true; }
@@ -6909,7 +6913,7 @@ window.JJ_STATS = function(st){
 // ---- Updates: version.json says which version is live. When it's newer than this page, a card offers a refresh
 // (skips the logo intro). After a refresh to a new version, "What's new" lists every change since the last one seen.
 const JJ_VERSION = "2026-12-04b";
-const JJ_BUILD = "20261206042303";      // changes on every push, quiet ones included
+const JJ_BUILD = "20261206195822";      // changes on every push, quiet ones included
 const UPD_ICON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>';
 let updLater = "";
 async function updFetch(){ const r = await fetch("version.json?t=" + Date.now(), {cache:"no-store"}); if (!r.ok) throw new Error(r.status); return r.json(); }
