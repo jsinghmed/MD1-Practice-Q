@@ -2,21 +2,17 @@
  "about": "Live status for the SAMS office, written by tests/live_status.py. Public: no names, emails or keys.",
  "work": {
   "qbank": {
-   "task": "Push the new sign-in, hour-away sign-out and faster reloads",
+   "task": "Stripe subscriptions: $15/month net, semester plan",
    "steps": [
     {
-     "t": "2026-12-06T20:39:12Z",
-     "text": "Quick check, then pushing quietly"
-    },
-    {
-     "t": "2026-12-06T20:39:37Z",
-     "text": "New sign-in is live"
+     "t": "2026-12-06T20:46:47Z",
+     "text": "Working out prices that cover Stripe's fees"
     }
    ],
    "robot": "Builder",
-   "state": "done",
-   "step": "New sign-in is live",
-   "t": "2026-12-06T20:39:37Z"
+   "state": "working",
+   "step": "Working out prices that cover Stripe's fees",
+   "t": "2026-12-06T20:46:47Z"
   },
   "sams": {
    "task": "SAMS routine",
@@ -405,7 +401,15 @@
    "state": "done",
    "task": "Push the new sign-in, hour-away sign-out and faster reloads",
    "text": "New sign-in is live"
+  },
+  {
+   "t": "2026-12-06T20:46:47Z",
+   "desk": "qbank",
+   "robot": "Builder",
+   "state": "working",
+   "task": "Stripe subscriptions: $15/month net, semester plan",
+   "text": "Working out prices that cover Stripe's fees"
   }
  ],
- "updated": "2026-12-06T20:39:37Z"
+ "updated": "2026-12-06T20:46:47Z"
 }
