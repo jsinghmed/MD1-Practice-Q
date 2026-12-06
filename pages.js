@@ -398,7 +398,10 @@
     const old = testOf(b.qs.tids[d]); if (old && old.mode !== "timed") delete b.qs.tids[d];
     if (A.openTest(b.qs.tids[d])) return;
     if (!ch) { A.toast("Those questions aren't on the site anymore"); return; }
-    if (ch.virtual) { A.openIncorrect(ch.pfx); return; }
+    if (ch.virtual) {   // remember how long you had spent on each missed question; the block ticks itself off once you have spent time on every one
+      b.qs.snap ??= {}; const ids = A.incorrectIds(ch.pfx);
+      if (!ids.length) { A.toast("No incorrect questions left in " + ch.sec); const p = P(), id = "B|" + b.id + "|" + d; b.qs.auto[d] = 1; if (!p.done[id]) { p.done[id] = 1; logHist(findTask(id) || {title:b.x, type:"me", k:b.c}, true, id); } A.save(); A.rerender(); return; }
+      b.qs.snap[d] = ids; b.qs.seen ??= {}; b.qs.seen[d] = {}; b.qs.open[d] = 1; A.save(); A.openIncorrect(ch.pfx); return; }
     if (b.qs.mode !== "timed") { b.qs.open[d] = 1; A.save(); A.openRange(b.qs.k, b.qs.a, b.qs.b); return; }
     const ids = ch.ids.slice(b.qs.a - 1, b.qs.b); if (!ids.length) { A.toast("No questions in that range"); return; }
     const before = (A.S.tests || []).length ? A.S.tests[A.S.tests.length - 1].id : 0;
@@ -411,10 +414,15 @@
     const tick = (b, d) => { b.qs.auto[d] = 1; const id = "B|" + b.id + "|" + d; if (!p.done[id]) { p.done[id] = 1; logHist(findTask(id) || {title:b.x, type:"me", k:b.c}, true, id); A.toast("Checked off your plan: " + b.x); } ch = true; };
     (p.blocks || []).forEach(b => { if (!b.qs) return; b.qs.auto ??= {};
       Object.entries(b.qs.tids || {}).forEach(([d, tid]) => { const t = testOf(tid); if (t && t.mode !== "timed") { b.qs.open ??= {}; b.qs.open[d] = 1; return; } if (!b.qs.auto[d] && testDone(t)) tick(b, d); });
+      if (isInc(b.qs.k)) { Object.entries(b.qs.snap || {}).forEach(([d, s]) => { const sn = (b.qs.seen || {})[d] || {}; if (!b.qs.auto[d] && s.length && s.every(i => sn[i])) tick(b, d); }); return; }
       Object.keys(b.qs.open || {}).forEach(d => { const t0 = testOf((b.qs.tids || {})[d]); if (b.qs.auto[d] || (t0 && t0.mode === "timed")) return; const r = rangeDone(b.qs); if (r.n && r.d >= r.n) tick(b, d); }); });
     if (ch) { A.save(); if (A.view === "planner" || A.view === "home") A.rerender(); else refreshPop(); }
   }
   setInterval(qsTick, 2000);
+  // while you go through an incorrect-questions set, note each question you have looked at
+  setInterval(() => { if (!A || !A.S || !A.S.plan) return; const id = A.reviewingId && A.reviewingId(); if (!id) return; let ch = false;
+    (P().blocks || []).forEach(b => { if (!b.qs || !isInc(b.qs.k)) return; Object.entries(b.qs.snap || {}).forEach(([d, s]) => { if (b.qs.auto && b.qs.auto[d] || !s.includes(id)) return; b.qs.seen ??= {}; const sn = (b.qs.seen[d] ??= {}); if (!sn[id]) { sn[id] = 1; ch = true; } }); });
+    if (ch) A.save(); }, 700);
   document.addEventListener("click", ev => { const t = ev.target.closest("[data-jxqs]"); if (!t || !A) return; const [bid, d] = t.dataset.jxqs.split("|"); const w = $("jxPop"); if (w) { w.remove(); popId = null; } launchQs(bid, d); });
 
   // ---------- week view: open a task in a popup instead of jumping to the day ----------
@@ -492,7 +500,7 @@
       const t = $("jpbT").value || "", rem = +$("jpbR2").value;
       return {d:dd, x, t, m:Math.max(0, (parseInt($("jpbH").value) || 0) * 60 + (parseInt($("jpbMi").value) || 0)), rep:$("jpbR").checked ? 1 : 0, c:$("jpbC").value,
         n:Math.max(0, parseInt($("jpbN").value) || 0) || "", pg:Math.max(0, parseInt($("jpbP").value) || 0) || "", links, u:"", note:$("jpbNote").value.trim(), col, rem:t ? rem : -1, vid:b.vid || "", qs:readQs()}; };
-    const readQs = () => { const k = $("jpbQk").value, ch = chapOf(k); if (!ch) return null; if (ch.virtual) { const o = b.qs || {}, sm = o.k === k; return {k, a:1, b:0, mode:"tutor", tids:sm ? (o.tids || {}) : {}, auto:sm ? (o.auto || {}) : {}}; } const a = +$("jpbQa").value, z = +$("jpbQb").value, mode = (w.querySelector('[name=jpbQm]:checked') || {}).value || "tutor";
+    const readQs = () => { const k = $("jpbQk").value, ch = chapOf(k); if (!ch) return null; if (ch.virtual) { const o = b.qs || {}, sm = o.k === k; return {k, a:1, b:0, mode:"tutor", tids:sm ? (o.tids || {}) : {}, auto:sm ? (o.auto || {}) : {}, open:sm ? (o.open || {}) : {}, snap:sm ? (o.snap || {}) : {}, seen:sm ? (o.seen || {}) : {}}; } const a = +$("jpbQa").value, z = +$("jpbQb").value, mode = (w.querySelector('[name=jpbQm]:checked') || {}).value || "tutor";
       const old = b.qs || {}; const same = old.k === k && old.a === a && old.b === z && old.mode === mode; return {k, a, b:z, mode, tids:same ? (old.tids || {}) : {}, auto:same ? (old.auto || {}) : {}}; };
     w.addEventListener("click", ev => {
       const T = ev.target;
@@ -522,7 +530,7 @@
     w.addEventListener("keydown", ev => { if (ev.key === "Escape") w.remove();
       if (ev.key === "Enter" && ev.target.tagName === "INPUT") { ev.preventDefault(); if (ev.target.id === "jpbU" || ev.target.id === "jpbUn") addLink(); else w.querySelector("[data-jpsave]").click(); } });
   }
-  const copyBlock = (b, d) => Object.assign({}, b, {qs:b.qs ? Object.assign({}, b.qs, {tids:{}, auto:{}}) : null, links:(b.links || []).map(l => Object.assign({}, l)), id:Date.now().toString(36) + Math.random().toString(36).slice(2, 5), d:d || b.d});
+  const copyBlock = (b, d) => Object.assign({}, b, {qs:b.qs ? Object.assign({}, b.qs, {tids:{}, auto:{}, open:{}, snap:{}, seen:{}}) : null, links:(b.links || []).map(l => Object.assign({}, l)), id:Date.now().toString(36) + Math.random().toString(36).slice(2, 5), d:d || b.d});
 
   // ---------- drag to reorder, select and move (day view) ----------
   let selMode = false; const selIds = new Set();

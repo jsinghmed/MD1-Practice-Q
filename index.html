@@ -1875,7 +1875,8 @@ if (window.JJP) JJP.bind({ get S(){ return S; }, get view(){ return view; }, esc
     if (L.course && L.course !== S.course) { if (view !== "quiz") quizCourse = S.course; S.curBy[S.course] = S.cur; S.course = L.course; }
     openChapter("rng|"+k+"|"+a+"|"+b); return true; },
   rangeIds:(k,a,b)=>{ const L = STATIC_BY_KEY[k]; return L ? L.ids.slice(Math.max(0,a-1), b).filter(id=>byId[id]) : []; },
-  incorrectIds:pfx=>scopeQs(pfx).filter(q=>status(q,S)==="bad").map(q=>q.id),
+  reviewingId:()=>{ if (view!=="quiz" || !/:rv:inc$/.test(S.cur||"")) return null; const q = curQ(); return q ? q.id : null; },
+    incorrectIds:pfx=>scopeQs(pfx).filter(q=>status(q,S)==="bad").map(q=>q.id),
   openIncorrect:pfx=>{ const ids = scopeQs(pfx).filter(q=>status(q,S)==="bad").map(q=>q.id); if (!ids.length) { toast("No incorrect questions left in this subject"); return false; }
     const k = pfx+":rv:inc", co = (SEC_BY_PFX[pfx]||{}).course; if (co && co !== S.course) { if (view !== "quiz") quizCourse = S.course; S.curBy[S.course] = S.cur; S.course = co; }
     S.snap[k] = ids; openChapter(k, 0); return true; },
