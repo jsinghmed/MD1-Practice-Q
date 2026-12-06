@@ -2,33 +2,17 @@
  "about": "Live status for the SAMS office, written by tests/live_status.py. Public: no names, emails or keys.",
  "work": {
   "qbank": {
-   "task": "Proper login: email and password, sign out after an hour away, faster loading",
+   "task": "Sign-in: first and last name at sign-up, optional password for Google users",
    "steps": [
     {
-     "t": "2026-12-06T20:14:03Z",
-     "text": "Reading the sign-in code"
-    },
-    {
-     "t": "2026-12-06T20:14:25Z",
-     "text": "Building the email and password sign-in screen"
-    },
-    {
-     "t": "2026-12-06T20:15:20Z",
-     "text": "Adding sign-out after an hour away"
-    },
-    {
-     "t": "2026-12-06T20:16:51Z",
-     "text": "Testing the new sign-in on the student pages"
-    },
-    {
-     "t": "2026-12-06T20:27:53Z",
-     "text": "New sign-in built and tested; waiting for the owner's go-ahead to push"
+     "t": "2026-12-06T20:31:15Z",
+     "text": "Updating the sign-up form"
     }
    ],
-   "robot": "Bug Catcher",
-   "state": "done",
-   "step": "New sign-in built and tested; waiting for the owner's go-ahead to push",
-   "t": "2026-12-06T20:27:53Z"
+   "robot": "Builder",
+   "state": "working",
+   "step": "Updating the sign-up form",
+   "t": "2026-12-06T20:31:15Z"
   },
   "sams": {
    "task": "SAMS routine",
@@ -385,7 +369,15 @@
    "state": "done",
    "task": "Proper login: email and password, sign out after an hour away, faster loading",
    "text": "New sign-in built and tested; waiting for the owner's go-ahead to push"
+  },
+  {
+   "t": "2026-12-06T20:31:15Z",
+   "desk": "qbank",
+   "robot": "Builder",
+   "state": "working",
+   "task": "Sign-in: first and last name at sign-up, optional password for Google users",
+   "text": "Updating the sign-up form"
   }
  ],
- "updated": "2026-12-06T20:27:53Z"
+ "updated": "2026-12-06T20:31:15Z"
 }
