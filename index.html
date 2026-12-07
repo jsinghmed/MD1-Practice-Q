@@ -4205,22 +4205,32 @@ function xpBlock(q, o, pick){
     if (L.length) h += `<div class="xps"><h5>You got it right. The traps other students fall into</h5>` + L.map(([k,oi])=>`<div class="xptrap"><b>${LET[k]}.</b>${para(P[oi])}</div>`).join("") + `</div>`; }
   return h + `</div></div>`;
 }
+function mehlBoxSet(q){ return /^(usn[bp]|usf\d)/.test(String(q.id)); }
 function mehlPhysBoxes(q){
-  const ps = String(q.eh).match(/<p>[\s\S]*?<\/p>/g) || [];
-  const letter = ((ps[0]||"").match(/Correct Answer:\s*([A-L])/)||[])[1] || LET[(q.c||[]).indexOf(q.a)] || "";
+  const id = String(q.id), ps = String(q.eh).match(/<p>[\s\S]*?<\/p>/g) || [];
+  const fm = id.match(/^usf(\d\d)/) || [0,""];
+  const subj = /^usnp/.test(id) ? "Physiology" : /^usnb/.test(id) ? "Biochemistry" : "NBME Form " + fm[1];
+  const letter = ((ps[0]||"").match(/Correct Answer:\s*([A-L])/)||[])[1] || ((ps[0]||"").match(/correct answer is ([A-L])/i)||[])[1] || LET[(q.c||[]).indexOf(q.a)] || "";
+  const hasHead = /^<p><b>Correct Answer:/.test(ps[0]||"");
   const body = [], wrong = [];
-  ps.slice(1).forEach(p=>{ (/^<p><b>Choice [A-L]:/.test(p) ? wrong : body).push(p); });
-  let h = `<div class="mhbox"><h5>Correct answer explanation / general explanation:</h5><p><b>The correct answer is ${letter}.</b></p>${body.join("")}</div>`;
+  let key = String(q.key||"").replace(/^Educational takeaway:\s*/i,"").trim();
+  const isWrong = p => /^<p>(<b>)?(Choice [A-L]:|Incorrect Answers?:)/.test(p);
+  let inWrong = false;
+  ps.slice(1).forEach(p=>{ if (isWrong(p)) inWrong = true; (inWrong ? wrong : body).push(p); });
+  if (!key && wrong.length) {   // Biochemistry: the takeaway follows a line break at the end of the last wrong-answer paragraph
+    const last = wrong[wrong.length-1], m = last.match(/^([\s\S]*?)\s*<br\s*\/?>\s*([\s\S]*?)<\/p>$/);
+    if (m && m[2].replace(/<[^>]+>/g,"").trim()) { wrong[wrong.length-1] = m[1] + "</p>"; key = m[2].replace(/<[^>]+>/g,"").trim(); }
+  }
+  let h = `<div class="mhbox"><h5>Correct answer explanation / general explanation:</h5>${hasHead ? ps[0] : `<p><b>The correct answer is ${letter}.</b></p>`}${body.join("")}</div>`;
   if (wrong.length) h += `<div class="mhbox"><h5>Wrong answer explanations:</h5>${wrong.join("")}</div>`;
-  const key = String(q.key||"").replace(/^Educational takeaway:\s*/i,"").trim();
   if (key) h += `<div class="mhbottom"><h5>Bottom line:</h5><p>${esc(key)}</p></div>`;
-  h += `<div class="mhmeta"><div>Physiology<small>Subject</small></div>${q.sys?`<div>${esc(q.sys)}<small>System</small></div>`:""}${q.t?`<div>${esc(q.t)}<small>Topic</small></div>`:""}</div>`;
+  h += `<div class="mhmeta"><div>${esc(subj)}<small>Subject</small></div>${q.sys?`<div>${esc(q.sys)}<small>System</small></div>`:""}${q.t?`<div>${esc(q.t)}<small>Topic</small></div>`:""}</div>`;
   return h;
 }
 function explanation(q, o, s){
   s = s || store();
   let h = `<div class="exp">`;
-  const mhy = !!(o && q.eh && /^usnp\d/.test(String(q.id)));
+  const mhy = !!(o && q.eh && mehlBoxSet(q));
   const aiBtn = (cls)=>`<div class="aitutor${cls}"><button type="button" class="btn aibtn" data-aitutor aria-expanded="false">AI Tutor</button><div class="aibody" hidden>${q.ai}</div></div>`;
   if (mhy && q.ai) h += aiBtn(" top");
   if (o) {
@@ -4270,7 +4280,7 @@ function explanation(q, o, s){
   if (mh.length) h += `<h4>Mehlman</h4><div class="mehl">` + mh.map(([bk,p,l])=>`<button class="mehlref" data-mehlb="${bk}" data-mehlp="${p}"><span class="pg">${esc(MEHL_BOOKS[bk].name)} · p. ${p}</span><span class="ml">${esc(l)}</span><span class="go">Open ›</span></button>`).join("") + `</div>`;
   const vz = vizFor(q);
   if (vz) h += `<button class="vizbtn" data-viz="${vz.page}" data-vizh="${esc(vz.hash||"")}" data-vizt="${esc(vz.label)}" data-vizs="${esc("On the "+vz.name)}"><span class="vi" aria-hidden="true">${vz.icon}</span><span><b>See it on the ${esc(vz.name)}</b><small>${esc(vz.label)}</small></span><span class="go">Open ›</span></button>`;
-  if (q.key) h += `<div class="keynote">${esc(q.key)}</div>`;
+  if (q.key && !mhy) h += `<div class="keynote">${esc(q.key)}</div>`;
   if (q.src==="doc" && !q.given && !q.key) h += `<div class="srcnote">The document doesn't give an answer for this question; the answer here is supplied.</div>`;
   if (q.note) h += `<div class="srcnote">${esc(q.note)}</div>`;
   if (q.src==="new") h += `<div class="srcnote">Written for this site from the exam blueprint — not in the document.</div>`;
