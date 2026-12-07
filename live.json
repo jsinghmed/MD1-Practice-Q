@@ -2,29 +2,17 @@
  "about": "Live status for the SAMS office, written by tests/live_status.py. Public: no names, emails or keys.",
  "work": {
   "qbank": {
-   "task": "3D RAAS tool",
+   "task": "Alveoli breathing",
    "steps": [
     {
-     "t": "2026-12-06T22:41:51Z",
-     "text": "Planning the scenes from the reference pictures"
-    },
-    {
-     "t": "2026-12-06T22:50:58Z",
-     "text": "3D RAAS built and tested, waiting to push"
-    },
-    {
-     "t": "2026-12-06T22:52:56Z",
-     "text": "Pushing the 3D RAAS as a quiet update"
-    },
-    {
-     "t": "2026-12-06T22:53:21Z",
-     "text": "3D RAAS tool live (quiet update)"
+     "t": "2026-12-07T00:08:04Z",
+     "text": "Making the alveoli swell more on each breath"
     }
    ],
-   "robot": "Builder",
-   "state": "done",
-   "step": "3D RAAS tool live (quiet update)",
-   "t": "2026-12-06T22:53:21Z"
+   "robot": "Mechanic",
+   "state": "working",
+   "step": "Making the alveoli swell more on each breath",
+   "t": "2026-12-07T00:08:04Z"
   },
   "sams": {
    "task": "SAMS routine",
@@ -525,7 +513,15 @@
    "state": "done",
    "task": "3D RAAS tool",
    "text": "3D RAAS tool live (quiet update)"
+  },
+  {
+   "t": "2026-12-07T00:08:04Z",
+   "desk": "qbank",
+   "robot": "Mechanic",
+   "state": "working",
+   "task": "Alveoli breathing",
+   "text": "Making the alveoli swell more on each breath"
   }
  ],
- "updated": "2026-12-06T22:53:21Z"
+ "updated": "2026-12-07T00:08:04Z"
 }
