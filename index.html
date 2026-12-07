@@ -4210,7 +4210,18 @@ function mehlBoxSet(q){ return /^(usn[bp]|usf\d|us(ph|bc|pp|gn|em|an|im|hi)\d)/.
 function uworldBoxes(q, letter){
   const id = String(q.id), eh = String(q.eh), subj = UW_SUBJ[id.slice(2,4)] || "";
   const i = eh.search(/<p>\s*\(Choices?\s/), key = String(q.key||"").replace(/^Educational (takeaway|objective):\s*/i,"").trim();
-  const body = i < 0 ? eh : eh.slice(0,i), wrong = i < 0 ? "" : eh.slice(i);
+  let body = i < 0 ? eh : eh.slice(0,i), wrong = i < 0 ? "" : eh.slice(i);
+  if (i < 0) {   // choices are explained inside the text: pull the sentences about the wrong choices into their own box
+    const ok = LET[q.a] || letter, moved = [];
+    body = body.replace(/<p>([\s\S]*?)<\/p>/g, (m, t)=>{
+      if (/<(b|i|table|ul|li|br)\b/i.test(t)) return m;
+      const parts = t.split(/(?<=[.!?])\s+(?=[A-Z(])/), keep = [];
+      parts.forEach(x=>{ const mm = x.match(/\((Choices?)\s+([A-L](?:(?:,|\s+and|\s+or|\s*&)\s*[A-L])*)\)/);
+        if (mm && !mm[2].split(/[^A-L]+/).includes(ok) && x.length < 600) moved.push(x); else keep.push(x); });
+      return keep.length ? "<p>"+keep.join(" ")+"</p>" : "";
+    });
+    if (moved.length) wrong = moved.map(x=>"<p>"+x+"</p>").join("");
+  }
   let h = `<div class="mhbox"><h5>Correct answer explanation / general explanation:</h5><p><b>The correct answer is ${letter}.</b></p>${body}</div>`;
   if (wrong) h += `<div class="mhbox"><h5>Wrong answer explanations:</h5>${wrong}</div>`;
   if (key) h += `<div class="mhbottom"><h5>Bottom line:</h5><p>${esc(key)}</p></div>`;
@@ -4218,7 +4229,7 @@ function uworldBoxes(q, letter){
   return h;
 }
 function mehlPhysBoxes(q, letterOv){
-  if (/^us(ph|bc|pp|gn|em|an|im|hi)\d/.test(String(q.id))) return uworldBoxes(q, letterOv || LET[(q.c||[]).indexOf(q.a)] || "");
+  if (/^us(ph|bc|pp|gn|em|an|im|hi)\d/.test(String(q.id))) return uworldBoxes(q, letterOv || LET[q.a] || "");
   const id = String(q.id), ps = String(q.eh).match(/<p>[\s\S]*?<\/p>/g) || [];
   const fm = id.match(/^usf(\d\d)/) || [0,""];
   const subj = /^usnp/.test(id) ? "Physiology" : /^usnb/.test(id) ? "Biochemistry" : "NBME Form " + fm[1];
@@ -4229,6 +4240,7 @@ function mehlPhysBoxes(q, letterOv){
   const isWrong = p => /^<p>(<b>)?(Choice [A-L]:|Incorrect Answers?:)/.test(p);
   let inWrong = false;
   ps.slice(1).forEach(p=>{ if (isWrong(p)) inWrong = true; (inWrong ? wrong : body).push(p); });
+  if (!key && wrong.length && /^usnb/.test(id) && !isWrong(wrong[wrong.length-1])) key = wrong.pop().replace(/<[^>]+>/g,"").trim();   // Biochemistry: takeaway as its own last paragraph
   if (!key && wrong.length) {   // Biochemistry: the takeaway follows a line break at the end of the last wrong-answer paragraph
     const last = wrong[wrong.length-1], m = last.match(/^([\s\S]*?)\s*<br\s*\/?>\s*([\s\S]*?)<\/p>$/);
     if (m && m[2].replace(/<[^>]+>/g,"").trim()) { wrong[wrong.length-1] = m[1] + "</p>"; key = m[2].replace(/<[^>]+>/g,"").trim(); }
