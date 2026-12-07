@@ -49,23 +49,19 @@
     {
      "t": "2026-12-07T01:15:48Z",
      "text": "Linking Form 27 questions to CRS subjects (NBME chip per subject)"
+    },
+    {
+     "t": "2026-12-07T01:16:22Z",
+     "text": "NBME chip on 5 CRS subjects (30 Form 27 questions)"
     }
    ],
    "robot": "Librarian",
-   "state": "working",
-   "step": "Linking Form 27 questions to CRS subjects (NBME chip per subject)",
-   "t": "2026-12-07T01:15:48Z"
+   "state": "done",
+   "step": "NBME chip on 5 CRS subjects (30 Form 27 questions)",
+   "t": "2026-12-07T01:16:22Z"
   }
  },
  "feed": [
-  {
-   "t": "2026-12-05T15:23:45Z",
-   "desk": "usmle",
-   "robot": "Builder",
-   "state": "working",
-   "task": "USMLE module: two boxes (USMLE style, NBME style)",
-   "text": "Reading how the USMLE module is laid out"
-  },
   {
    "t": "2026-12-05T15:24:39Z",
    "desk": "usmle",
@@ -537,7 +533,15 @@
    "state": "working",
    "task": "NBME chip per CRS subject from Form 27",
    "text": "Linking Form 27 questions to CRS subjects (NBME chip per subject)"
+  },
+  {
+   "t": "2026-12-07T01:16:22Z",
+   "desk": "usmle",
+   "robot": "Librarian",
+   "state": "done",
+   "task": "NBME chip per CRS subject from Form 27",
+   "text": "NBME chip on 5 CRS subjects (30 Form 27 questions)"
   }
  ],
- "updated": "2026-12-07T01:15:48Z"
+ "updated": "2026-12-07T01:16:22Z"
 }
