@@ -2,21 +2,17 @@
  "about": "Live status for the SAMS office, written by tests/live_status.py. Public: no names, emails or keys.",
  "work": {
   "qbank": {
-   "task": "Remove hour-away sign-out",
+   "task": "Transport of Gases lecture",
    "steps": [
     {
-     "t": "2026-12-07T20:19:41Z",
-     "text": "Taking out the sign-out after an hour away"
-    },
-    {
-     "t": "2026-12-07T20:20:30Z",
-     "text": "Hour-away sign-out removed (quiet update)"
+     "t": "2026-12-07T21:33:42Z",
+     "text": "Reading the slides"
     }
    ],
-   "robot": "Mechanic",
-   "state": "done",
-   "step": "Hour-away sign-out removed (quiet update)",
-   "t": "2026-12-07T20:20:30Z"
+   "robot": "Builder",
+   "state": "working",
+   "step": "Reading the slides",
+   "t": "2026-12-07T21:33:42Z"
   },
   "sams": {
    "task": "SAMS routine check",
@@ -54,14 +50,6 @@
   }
  },
  "feed": [
-  {
-   "t": "2026-12-06T20:39:37Z",
-   "desk": "qbank",
-   "robot": "Builder",
-   "state": "done",
-   "task": "Push the new sign-in, hour-away sign-out and faster reloads",
-   "text": "New sign-in is live"
-  },
   {
    "t": "2026-12-06T20:46:47Z",
    "desk": "qbank",
@@ -533,7 +521,15 @@
    "state": "done",
    "task": "Biochemistry AI Tutor",
    "text": "Biochemistry AI Tutor pushed"
+  },
+  {
+   "t": "2026-12-07T21:33:42Z",
+   "desk": "qbank",
+   "robot": "Builder",
+   "state": "working",
+   "task": "Transport of Gases lecture",
+   "text": "Reading the slides"
   }
  ],
- "updated": "2026-12-07T21:31:45Z"
+ "updated": "2026-12-07T21:33:42Z"
 }
