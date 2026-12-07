@@ -45,23 +45,19 @@
     {
      "t": "2026-12-07T20:33:00Z",
      "text": "Physiology set live; writing AI Tutor breakdowns (41 of 683 done)"
+    },
+    {
+     "t": "2026-12-07T20:46:03Z",
+     "text": "Mehlman Physiology AI Tutor complete"
     }
    ],
    "robot": "Librarian",
-   "state": "working",
-   "step": "Physiology set live; writing AI Tutor breakdowns (41 of 683 done)",
-   "t": "2026-12-07T20:33:00Z"
+   "state": "done",
+   "step": "Mehlman Physiology AI Tutor complete",
+   "t": "2026-12-07T20:46:03Z"
   }
  },
  "feed": [
-  {
-   "t": "2026-12-06T19:54:45Z",
-   "desk": "qbank",
-   "robot": "Bug Catcher",
-   "state": "done",
-   "task": "Genetics shows only 1 question for a student",
-   "text": "Genetics loads all 371 questions; waiting on a screenshot from the student"
-  },
   {
    "t": "2026-12-06T19:57:12Z",
    "desk": "qbank",
@@ -533,7 +529,15 @@
    "state": "working",
    "task": "Add Mehlman Physiology set",
    "text": "Physiology set live; writing AI Tutor breakdowns (41 of 683 done)"
+  },
+  {
+   "t": "2026-12-07T20:46:03Z",
+   "desk": "usmle",
+   "robot": "Librarian",
+   "state": "done",
+   "task": "Add Mehlman Physiology set",
+   "text": "Mehlman Physiology AI Tutor complete"
   }
  ],
- "updated": "2026-12-07T20:33:00Z"
+ "updated": "2026-12-07T20:46:03Z"
 }
