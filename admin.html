@@ -233,10 +233,14 @@ tr.det td{background:#fafbfc;white-space:normal}
     const todo = users.filter(u=>u.approved === undefined && notAdmin(u));
     // anyone approved but away for more than 7 days goes back to "Must re-request" (same rule the site applies at sign-in)
     const ms = t => ts(t) ? ts(t).getTime() : 0, lapsed = users.filter(u=>u.approved === true && notAdmin(u) && !u.blocked && Math.max(ms(u.lastSeen), ms(u.approvedAt)) < Date.now() - 7*24*60*60*1000);
-    if (!todo.length && !lapsed.length) return;
+    // people who were approved before and really studied in the last 7 days (progress saved) stay in, even if an older
+    // version of the 7-day rule sent them back to request access
+    const back = users.filter(u=>u.approved === false && notAdmin(u) && !u.blocked && ts(u.approvedAt) && ms(u.lastSync) > Date.now() - 7*24*60*60*1000);
+    if (!todo.length && !lapsed.length && !back.length) return;
     const batch = db.batch();
     todo.forEach(u=>{ const ok = !!ts(u.lastSeen) && ts(u.lastSeen).getTime() >= APPROVAL_CUTOFF; batch.update(db.collection("users").doc(u.id), ok ? {approved:true, approvedAt:FV.serverTimestamp()} : {approved:false}); });
     lapsed.forEach(u=>batch.update(db.collection("users").doc(u.id), {approved:false, requestedAt:FV.delete()}));
+    back.forEach(u=>batch.update(db.collection("users").doc(u.id), {approved:true, approvedAt:FV.serverTimestamp(), requestedAt:FV.delete()}));
     batch.commit().catch(e=>console.warn("Approval sweep needs the new Firestore rules:", e.message));
   }
   const isPending = u => u.approved === false && !!u.requestedAt && !u.blocked;
