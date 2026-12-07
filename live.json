@@ -2,25 +2,17 @@
  "about": "Live status for the SAMS office, written by tests/live_status.py. Public: no names, emails or keys.",
  "work": {
   "qbank": {
-   "task": "Question toolbar spacing",
+   "task": "Question Status sidebar",
    "steps": [
     {
-     "t": "2026-12-07T01:06:56Z",
-     "text": "Fixing the toolbar class name clash"
-    },
-    {
-     "t": "2026-12-07T01:07:34Z",
-     "text": "Question toolbar spacing fixed (quiet update)"
-    },
-    {
-     "t": "2026-12-07T01:08:08Z",
-     "text": "Question toolbar spacing fixed (quiet update)"
+     "t": "2026-12-07T01:08:47Z",
+     "text": "Widening the sidebar and fixing the flag layout"
     }
    ],
    "robot": "Mechanic",
-   "state": "done",
-   "step": "Question toolbar spacing fixed (quiet update)",
-   "t": "2026-12-07T01:08:08Z"
+   "state": "working",
+   "step": "Widening the sidebar and fixing the flag layout",
+   "t": "2026-12-07T01:08:47Z"
   },
   "sams": {
    "task": "SAMS routine",
@@ -58,14 +50,6 @@
   }
  },
  "feed": [
-  {
-   "t": "2026-12-05T08:41:43Z",
-   "desk": "sams",
-   "robot": "Bug Catcher",
-   "state": "working",
-   "task": "Scheduled site check-up",
-   "text": "Reading the latest check results"
-  },
   {
    "t": "2026-12-05T08:42:22Z",
    "desk": "sams",
@@ -537,7 +521,15 @@
    "state": "done",
    "task": "Question toolbar spacing",
    "text": "Question toolbar spacing fixed (quiet update)"
+  },
+  {
+   "t": "2026-12-07T01:08:47Z",
+   "desk": "qbank",
+   "robot": "Mechanic",
+   "state": "working",
+   "task": "Question Status sidebar",
+   "text": "Widening the sidebar and fixing the flag layout"
   }
  ],
- "updated": "2026-12-07T01:08:08Z"
+ "updated": "2026-12-07T01:08:47Z"
 }
