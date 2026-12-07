@@ -36,32 +36,20 @@
    "t": "2026-12-06T08:53:33Z"
   },
   "usmle": {
-   "task": "Rename chips: USMLE to UWorld, UWorld to UWorld ID",
+   "task": "NBME box: Form 27 (200 questions) with AI Tutor",
    "steps": [
     {
-     "t": "2026-12-05T16:08:44Z",
-     "text": "Renaming the chips"
-    },
-    {
-     "t": "2026-12-05T16:09:02Z",
-     "text": "Chips renamed: UWorld and UWorld ID"
+     "t": "2026-12-07T01:05:07Z",
+     "text": "Reading the Form 27 document"
     }
    ],
-   "robot": "Builder",
-   "state": "done",
-   "step": "Chips renamed: UWorld and UWorld ID",
-   "t": "2026-12-05T16:09:02Z"
+   "robot": "Librarian",
+   "state": "working",
+   "step": "Reading the Form 27 document",
+   "t": "2026-12-07T01:05:07Z"
   }
  },
  "feed": [
-  {
-   "t": "2026-12-05T00:12:21Z",
-   "desk": "qbank",
-   "robot": "Builder",
-   "state": "working",
-   "task": "Make SAMS show live work",
-   "text": "Setting up the live status feed"
-  },
   {
    "t": "2026-12-05T00:12:24Z",
    "desk": "qbank",
@@ -533,7 +521,15 @@
    "state": "done",
    "task": "Alveoli breathing",
    "text": "Alveoli now expand and shrink with each breath (quiet update)"
+  },
+  {
+   "t": "2026-12-07T01:05:07Z",
+   "desk": "usmle",
+   "robot": "Librarian",
+   "state": "working",
+   "task": "NBME box: Form 27 (200 questions) with AI Tutor",
+   "text": "Reading the Form 27 document"
   }
  ],
- "updated": "2026-12-07T00:14:46Z"
+ "updated": "2026-12-07T01:05:07Z"
 }
