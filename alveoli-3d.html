@@ -123,11 +123,11 @@ window.alvTheme=()=>{};
 
 // ================= tissue material: wet, glossy, with the capillary pattern =================
 // aK: 0 = alveolar lining, 1 = cut face of the walls, 2 = outer pleural surface, 3 = bronchiole, 4 = fluid, 5 = exudate
-const U={uFib:{value:0},uEmph:{value:0},uWall:{value:.26}};
+const U={uFib:{value:0},uEmph:{value:0},uWall:{value:.26},uB:{value:0},uSeeds:{value:[...Array(40)].map(()=>new THREE.Vector3())}};
 function tissueMat(extra){const m=new THREE.MeshPhysicalMaterial(Object.assign({vertexColors:false,roughness:.5,metalness:0,clearcoat:.8,clearcoatRoughness:.16,side:THREE.DoubleSide},extra||{}));
   m.extensions={derivatives:true};m.onBeforeCompile=sh=>{Object.assign(sh.uniforms,U);
-    sh.vertexShader=sh.vertexShader.replace("#include <common>","#include <common>\nattribute float aK;attribute float aC;attribute float aW;varying float vK;varying float vC;varying float vW;varying vec3 vP;")
-      .replace("#include <begin_vertex>","#include <begin_vertex>\nvK=aK;vC=aC;vW=aW;vP=position;");
+    sh.vertexShader=sh.vertexShader.replace("#include <common>","#include <common>\nuniform vec3 uSeeds[40];uniform float uB;uniform float uWall;attribute float aK;attribute float aC;attribute float aW;varying float vK;varying float vC;varying float vW;varying vec3 vP;")
+      .replace("#include <begin_vertex>","#include <begin_vertex>\nvK=aK;vC=aC;vW=aW;vP=position;{vec3 dv=transformed-uSeeds[int(aC+.5)];dv.z*=.35;float wg=aK<.5?1.:(aK<1.5?smoothstep(0.,uWall*.5,aW):0.);transformed+=normalize(dv+vec3(1e-5))*uB*wg;}");
     sh.fragmentShader=sh.fragmentShader.replace("#include <common>",`#include <common>
 uniform float uFib;uniform float uEmph;uniform float uWall;float gH=0.;varying float vK;varying float vC;varying float vW;varying vec3 vP;
 float h3(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
@@ -179,7 +179,7 @@ const S=[];
 for(let tries=0;tries<6000&&S.length<34;tries++){const front=tries<3000;const x=(rnd()*2-1)*R[0]*.9,y=(rnd()*2-1)*R[1]*.88,z=front?CUT-.55+(rnd()-.5)*.7:CUT-3.4+(rnd()-.5)*1.2;
   if((x/R[0])**2+(y/R[1])**2+(z/R[2])**2>.78)continue;if(ductD(x,y,z)<1.6)continue;
   if(S.some(s=>(s.x-x)**2+(s.y-y)**2+(s.z-z)**2<2.6*2.6))continue;S.push({x,y,z,i:S.length});}
-const N=S.length;const NB=S.map((a,i)=>S.map((b,j)=>j).filter(j=>j!==i&&Math.hypot(S[j].x-a.x,S[j].y-a.y,S[j].z-a.z)<7.5));
+const N=S.length;S.forEach((q,i)=>{if(i<40)U.uSeeds.value[i].set(q.x,q.y,q.z);});const NB=S.map((a,i)=>S.map((b,j)=>j).filter(j=>j!==i&&Math.hypot(S[j].x-a.x,S[j].y-a.y,S[j].z-a.z)<7.5));
 const PV=new Float32Array(N*N*4);  // unit vector i->j and half-distance
 for(let i=0;i<N;i++)for(let j=0;j<N;j++){const dx=S[j].x-S[i].x,dy=S[j].y-S[i].y,dz=S[j].z-S[i].z,L=Math.hypot(dx,dy,dz)||1;const o=(i*N+j)*4;PV[o]=dx/L;PV[o+1]=dy/L;PV[o+2]=dz/L;PV[o+3]=L/2;}
 // nearest-neighbour size (small alveoli collapse first without surfactant)
@@ -404,7 +404,8 @@ function frame(now){
   const comp=cond==="fib"?.3:cond==="nrds"?.45:clamp(1.25-elas*.45,.4,1.6);
   const lag=(cond==="emph"||elas<.5)?Math.pow(breath,.5):breath;
   const base=cond==="emph"?1.05:cond==="fib"?.94:1;
-  sac.scale.setScalar(base*(1+.045*comp*lag));
+  sac.scale.setScalar(base*(.97+.06*comp*lag));
+  U.uB.value=Math.min(OPT.wall*.5-.03,-.07+.2*comp*lag);
   wallMat.clearcoat=.15+.85*surf;wallMat.clearcoatRoughness=.35-.25*surf;
   // fibers
   ELF.visible=(!!s.elf||cond==="emph")&&cond!=="fib";COLL.visible=cond==="fib";
