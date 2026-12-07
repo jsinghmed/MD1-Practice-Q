@@ -36,32 +36,20 @@
    "t": "2026-12-06T08:53:33Z"
   },
   "usmle": {
-   "task": "Subject-level UWorld, Mehlman and NBME chips",
+   "task": "Add NBME Form 26",
    "steps": [
     {
-     "t": "2026-12-07T01:25:13Z",
-     "text": "Checking how the subject chips render"
-    },
-    {
-     "t": "2026-12-07T01:26:59Z",
-     "text": "All-UWorld and all-Mehlman chips at the bottom of each CRS subject"
+     "t": "2026-12-07T03:14:17Z",
+     "text": "Reading the Form 26 document"
     }
    ],
-   "robot": "Builder",
-   "state": "done",
-   "step": "All-UWorld and all-Mehlman chips at the bottom of each CRS subject",
-   "t": "2026-12-07T01:26:59Z"
+   "robot": "Librarian",
+   "state": "working",
+   "step": "Reading the Form 26 document",
+   "t": "2026-12-07T03:14:17Z"
   }
  },
  "feed": [
-  {
-   "t": "2026-12-05T16:09:02Z",
-   "desk": "usmle",
-   "robot": "Builder",
-   "state": "done",
-   "task": "Rename chips: USMLE to UWorld, UWorld to UWorld ID",
-   "text": "Chips renamed: UWorld and UWorld ID"
-  },
   {
    "t": "2026-12-05T17:46:51Z",
    "desk": "qbank",
@@ -533,7 +521,15 @@
    "state": "done",
    "task": "Restore wrongly lapsed accounts",
    "text": "Admin page now restores wrongly lapsed accounts (quiet update)"
+  },
+  {
+   "t": "2026-12-07T03:14:17Z",
+   "desk": "usmle",
+   "robot": "Librarian",
+   "state": "working",
+   "task": "Add NBME Form 26",
+   "text": "Reading the Form 26 document"
   }
  ],
- "updated": "2026-12-07T03:05:16Z"
+ "updated": "2026-12-07T03:14:17Z"
 }
