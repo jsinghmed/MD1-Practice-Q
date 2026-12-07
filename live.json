@@ -7,12 +7,16 @@
     {
      "t": "2026-12-07T03:04:49Z",
      "text": "Adding the restore step to the admin page"
+    },
+    {
+     "t": "2026-12-07T03:05:16Z",
+     "text": "Admin page now restores wrongly lapsed accounts (quiet update)"
     }
    ],
    "robot": "Guard",
-   "state": "working",
-   "step": "Adding the restore step to the admin page",
-   "t": "2026-12-07T03:04:49Z"
+   "state": "done",
+   "step": "Admin page now restores wrongly lapsed accounts (quiet update)",
+   "t": "2026-12-07T03:05:16Z"
   },
   "sams": {
    "task": "SAMS routine",
@@ -50,14 +54,6 @@
   }
  },
  "feed": [
-  {
-   "t": "2026-12-05T16:08:44Z",
-   "desk": "usmle",
-   "robot": "Builder",
-   "state": "working",
-   "task": "Rename chips: USMLE to UWorld, UWorld to UWorld ID",
-   "text": "Renaming the chips"
-  },
   {
    "t": "2026-12-05T16:09:02Z",
    "desk": "usmle",
@@ -529,7 +525,15 @@
    "state": "working",
    "task": "Restore wrongly lapsed accounts",
    "text": "Adding the restore step to the admin page"
+  },
+  {
+   "t": "2026-12-07T03:05:16Z",
+   "desk": "qbank",
+   "robot": "Guard",
+   "state": "done",
+   "task": "Restore wrongly lapsed accounts",
+   "text": "Admin page now restores wrongly lapsed accounts (quiet update)"
   }
  ],
- "updated": "2026-12-07T03:04:49Z"
+ "updated": "2026-12-07T03:05:16Z"
 }
