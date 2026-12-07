@@ -954,7 +954,7 @@ html.jjlock .cpick{visibility:hidden}
 .ufbtn.solid{background:#fff;color:#1b3550;font-weight:700}
 .ufbtn.solid:hover{background:#e8eef5}
 .ufoot .pop{top:auto;bottom:calc(100% + 8px)}
-.app.usmle{grid-template-columns:72px 1fr}
+.app.usmle{grid-template-columns:100px 1fr}
 .app.usmle .rail{background:#eef2f6;padding:0;gap:0;align-items:stretch;border-right:1px solid #d5dde6}
 :root:not([data-theme="light"]) .app.usmle .rail{background:var(--panel);border-right-color:var(--line)}
 .app.usmle .rail-h{display:none}
@@ -975,7 +975,16 @@ html.jjlock .cpick{visibility:hidden}
 :root[data-theme="light"] .app.usmle .tile:nth-child(odd){background:#d9d9d9!important}
 :root[data-theme="light"] .app.usmle .tile.cur{background:#1f4e79!important;color:#fff!important;font-weight:400}
 :root[data-theme="light"] .app.usmle .rail::before{font-size:14px;font-weight:800;color:#000}
-@media (max-width:900px){ .app.usmle .rail{flex-direction:row;overflow-x:auto;border-right:none;border-bottom:1px solid #d5dde6} .app.usmle .tile{width:48px;flex:none} :root:not([data-theme="light"]) .app.usmle .rail{border-bottom-color:var(--line)} }
+/* Question Status rows: three fixed lanes so nothing shifts: status mark on the left, number in the middle, flag on the right */
+.app.usmle .tile{display:block;text-align:center;font-variant-numeric:tabular-nums}
+.app.usmle .tile.un::before{left:14px}
+.app.usmle .tile.ok::before,.app.usmle .tile.bad::before{position:absolute;left:11px;top:50%;transform:translateY(-50%);font-size:15px;font-weight:800;line-height:1}
+.app.usmle .tile.ok::before{content:"✓";color:#1e9e4a}
+.app.usmle .tile.bad::before{content:"✗";color:#d93025}
+:root[data-theme] .app.usmle .tile.cur.ok::before{color:#8ff0b0}
+:root[data-theme] .app.usmle .tile.cur.bad::before{color:#ffa3a3}
+.app.usmle .tile.flag::after{position:absolute;right:12px;top:50%;transform:translateY(-50%);width:13px;height:13px}
+@media (max-width:900px){ .app.usmle .rail{flex-direction:row;overflow-x:auto;border-right:none;border-bottom:1px solid #d5dde6} .app.usmle .tile{width:72px;flex:none} :root:not([data-theme="light"]) .app.usmle .rail{border-bottom-color:var(--line)} }
 .app.usmle .side,.app.usmle .mob,.app.usmle #quizView>.top,.app.usmle #stats{display:none!important}
 .app.usmle .main{padding:30px 48px 40px}
 .app.usmle .card{border:none;background:transparent;padding:0;max-width:900px}
@@ -6941,7 +6950,7 @@ window.JJ_STATS = function(st){
 // ---- Updates: version.json says which version is live. When it's newer than this page, a card offers a refresh
 // (skips the logo intro). After a refresh to a new version, "What's new" lists every change since the last one seen.
 const JJ_VERSION = "2026-12-04b";
-const JJ_BUILD = "20261207010749";      // changes on every push, quiet ones included
+const JJ_BUILD = "20261207010959";      // changes on every push, quiet ones included
 const UPD_ICON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>';
 let updLater = "";
 async function updFetch(){ const r = await fetch("version.json?t=" + Date.now(), {cache:"no-store"}); if (!r.ok) throw new Error(r.status); return r.json(); }
