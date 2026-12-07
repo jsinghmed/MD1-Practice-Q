@@ -247,7 +247,7 @@ def usmle_sets_problems(browser, base):
         if "firebase-config.js" in u: return r.fulfill(body="window.JJ_FIREBASE=null;window.JJ_ADMINS=[];", content_type="text/javascript")
         if u.split("?")[0] == base + "index.html":
             src = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
-            return r.fulfill(body=src.replace(HOOK, HOOK + " window.__J3=()=>({subAllChips,nbSubChip,USS_CH,explanation,byId,STATIC,dbg:()=>({st:USC_STATE,has:!!byId.usnb1,lec:!!STATIC.find(c=>c.pfx==='cbr'&&c.name==='Lecture 1 \u00b7 Fatty Acid Oxidation'&&!c.sub)}),S,usmleLoadEnc,uscLoad,mhChip,USN_CH,setOK:()=>{usmleOK=true},courseSecs,courseQ,renderAll,idStats,setView:v=>{view=v}});"), content_type="text/html")
+            return r.fulfill(body=src.replace(HOOK, HOOK + " window.__J3=()=>({usmSetOf,subAllChips,nbSubChip,USS_CH,explanation,byId,STATIC,dbg:()=>({st:USC_STATE,has:!!byId.usnb1,lec:!!STATIC.find(c=>c.pfx==='cbr'&&c.name==='Lecture 1 \u00b7 Fatty Acid Oxidation'&&!c.sub)}),S,usmleLoadEnc,uscLoad,mhChip,USN_CH,setOK:()=>{usmleOK=true},courseSecs,courseQ,renderAll,idStats,setView:v=>{view=v}});"), content_type="text/html")
         return r.continue_()
     pg.route("**/*", route)
     try:
@@ -270,6 +270,8 @@ def usmle_sets_problems(browser, base):
         if "UWorld" not in c["all"] or "Mehlman" not in c["all"]: bad.append("the all-UWorld and all-Mehlman chips do not appear at the bottom of the subject")
         if "NBME" not in c["sub"]: bad.append("the NBME chip does not appear at the top of its subject")
         if c["n"] != 1 or "Mehlman" not in c["chip"]: bad.append("the Mehlman chip does not appear on its lecture " + str(c)[:150])
+        so = pg.evaluate("()=>{ const f = __J3().usmSetOf; return [f('usnb'), f('usnp'), f('usf26'), f('usph')]; }")
+        if so != ["nbme", "nbme", "forms", "usmle"]: bad.append("the Mehlman sets (usnb, usnp) or the NBME forms do not land in the right box " + str(so))
         if r["boxes"] != 3: bad.append("the USMLE dashboard does not show the two boxes")
         if r["pick"] != 3: bad.append("the USMLE QBank page does not start with the two boxes")
         if r["nb"] != "usnb" or r["nbq"] != 1 or not r["back"]: bad.append("the NBME style box does not open only the NBME questions")

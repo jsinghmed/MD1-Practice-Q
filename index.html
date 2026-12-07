@@ -1959,7 +1959,7 @@ const REVIEW_BY_K = Object.fromEntries(REVIEW.concat([{k:"c100", label:"In 100 C
 function course(){ return COURSE_BY_ID[S.course]; }
 // USMLE module: two sets, "USMLE style" and "NBME style" (prefix usnb). S.usmSet picks one; empty = the two boxes.
 function usmF(){ return S.course==="usmle" ? S.usmSet : null; }
-function usmSetOf(pfx){ return pfx==="usnb" ? "nbme" : /^usf\d/.test(pfx) ? "forms" : "usmle"; }   // usmle = UWorld, nbme = Mehlman, forms = NBME forms (one section per form)
+function usmSetOf(pfx){ return /^usn[bp]$/.test(pfx) ? "nbme" : /^usf\d/.test(pfx) ? "forms" : "usmle"; }   // usmle = UWorld, nbme = Mehlman, forms = NBME forms (one section per form)
 function usmIn(pfx, k){ return usmSetOf(pfx) === k; }
 function courseQ(){ const f = usmF(); return f ? course().items.filter(q=>usmIn(q.pfx, f)) : course().items; }
 function courseSecs(){ const f = usmF(); return f ? course().sections.filter(x=>usmIn(x.prefix, f)) : course().sections; }
