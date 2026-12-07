@@ -2,21 +2,17 @@
  "about": "Live status for the SAMS office, written by tests/live_status.py. Public: no names, emails or keys.",
  "work": {
   "qbank": {
-   "task": "Restore wrongly lapsed accounts",
+   "task": "Remove hour-away sign-out",
    "steps": [
     {
-     "t": "2026-12-07T03:04:49Z",
-     "text": "Adding the restore step to the admin page"
-    },
-    {
-     "t": "2026-12-07T03:05:16Z",
-     "text": "Admin page now restores wrongly lapsed accounts (quiet update)"
+     "t": "2026-12-07T20:19:41Z",
+     "text": "Taking out the sign-out after an hour away"
     }
    ],
-   "robot": "Guard",
-   "state": "done",
-   "step": "Admin page now restores wrongly lapsed accounts (quiet update)",
-   "t": "2026-12-07T03:05:16Z"
+   "robot": "Mechanic",
+   "state": "working",
+   "step": "Taking out the sign-out after an hour away",
+   "t": "2026-12-07T20:19:41Z"
   },
   "sams": {
    "task": "SAMS routine check",
@@ -62,14 +58,6 @@
   }
  },
  "feed": [
-  {
-   "t": "2026-12-06T04:23:06Z",
-   "desk": "qbank",
-   "robot": "Mechanic",
-   "state": "done",
-   "task": "Pomodoro music: keep playing with admin open, resume where it left off",
-   "text": "Pomodoro music change is live"
-  },
   {
    "t": "2026-12-06T08:41:38Z",
    "desk": "sams",
@@ -541,7 +529,15 @@
    "state": "done",
    "task": "SAMS routine check",
    "text": "Checked: GitHub checks failing on alveoli 3D tool; fix pending"
+  },
+  {
+   "t": "2026-12-07T20:19:41Z",
+   "desk": "qbank",
+   "robot": "Mechanic",
+   "state": "working",
+   "task": "Remove hour-away sign-out",
+   "text": "Taking out the sign-out after an hour away"
   }
  ],
- "updated": "2026-12-07T08:59:47Z"
+ "updated": "2026-12-07T20:19:41Z"
 }
