@@ -2,25 +2,17 @@
  "about": "Live status for the SAMS office, written by tests/live_status.py. Public: no names, emails or keys.",
  "work": {
   "qbank": {
-   "task": "Question Status sidebar",
+   "task": "Navigation redesign previews",
    "steps": [
     {
-     "t": "2026-12-07T01:08:47Z",
-     "text": "Widening the sidebar and fixing the flag layout"
-    },
-    {
-     "t": "2026-12-07T01:09:44Z",
-     "text": "Pushing the sidebar fix as a quiet update"
-    },
-    {
-     "t": "2026-12-07T01:10:16Z",
-     "text": "Question Status sidebar fixed (quiet update)"
+     "t": "2026-12-07T01:27:11Z",
+     "text": "Looking at how the site is laid out now"
     }
    ],
-   "robot": "Mechanic",
-   "state": "done",
-   "step": "Question Status sidebar fixed (quiet update)",
-   "t": "2026-12-07T01:10:16Z"
+   "robot": "Builder",
+   "state": "working",
+   "step": "Looking at how the site is laid out now",
+   "t": "2026-12-07T01:27:11Z"
   },
   "sams": {
    "task": "SAMS routine",
@@ -58,14 +50,6 @@
   }
  },
  "feed": [
-  {
-   "t": "2026-12-05T15:50:21Z",
-   "desk": "usmle",
-   "robot": "Builder",
-   "state": "working",
-   "task": "Rename the two USMLE boxes",
-   "text": "Renaming to UWorld and Mehlman"
-  },
   {
    "t": "2026-12-05T15:50:50Z",
    "desk": "usmle",
@@ -537,7 +521,15 @@
    "state": "done",
    "task": "Subject-level UWorld, Mehlman and NBME chips",
    "text": "All-UWorld and all-Mehlman chips at the bottom of each CRS subject"
+  },
+  {
+   "t": "2026-12-07T01:27:11Z",
+   "desk": "qbank",
+   "robot": "Builder",
+   "state": "working",
+   "task": "Navigation redesign previews",
+   "text": "Looking at how the site is laid out now"
   }
  ],
- "updated": "2026-12-07T01:26:59Z"
+ "updated": "2026-12-07T01:27:11Z"
 }
