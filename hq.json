@@ -105,7 +105,6 @@
         "Decide what comes next: question-level links or other courses"
       ],
       "done": [
-        "2026-12-06: Added the NBME box (forms, one set per form) with Form 27 (200 questions) and an AI Tutor button that stays hidden until clicked",
         "2026-12-05: Added the NBME Biochemistry set (566 questions) as its own section in the USMLE module, separate from USMLE links; percentages show after answering",
         "2026-12-05: Fixed USMLE bank pictures not showing (they filled in hidden copies); added a check so it cannot come back",
         "USMLE chip on CRS lectures opens the matched questions as a quiz (837 links across 514 questions; Heart Tubes has no match)",
@@ -114,7 +113,8 @@
         "Library overviews done for Physiology, Biochemistry, Immunology, Genetics, Embryology and Histology",
         "A-Z Index added to the library; answer choices and quiz-style content removed from it",
         "Mehlman Physiology set (683 questions) added with AI Tutor on every question",
-        "Mehlman Physiology linked to CRS Physiology lecture chips; 14 irregular explanations fixed"
+        "Mehlman Physiology linked to CRS Physiology lecture chips; 14 irregular explanations fixed",
+        "Mehlman set labels shortened to Biochemistry and Physiology"
       ],
       "decisions": [
         "USMLE bank, library and link changes are always quiet updates.",
