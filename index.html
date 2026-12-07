@@ -4205,8 +4205,20 @@ function xpBlock(q, o, pick){
     if (L.length) h += `<div class="xps"><h5>You got it right. The traps other students fall into</h5>` + L.map(([k,oi])=>`<div class="xptrap"><b>${LET[k]}.</b>${para(P[oi])}</div>`).join("") + `</div>`; }
   return h + `</div></div>`;
 }
-function mehlBoxSet(q){ return /^(usn[bp]|usf\d)/.test(String(q.id)); }
-function mehlPhysBoxes(q){
+const UW_SUBJ = {ph:"Physiology", bc:"Biochemistry", pp:"Pathophysiology", gn:"Genetics", em:"Embryology", an:"Anatomy", im:"Immunology", hi:"Histology"};
+function mehlBoxSet(q){ return /^(usn[bp]|usf\d|us(ph|bc|pp|gn|em|an|im|hi)\d)/.test(String(q.id)); }
+function uworldBoxes(q, letter){
+  const id = String(q.id), eh = String(q.eh), subj = UW_SUBJ[id.slice(2,4)] || "";
+  const i = eh.search(/<p>\s*\(Choices?\s/), key = String(q.key||"").replace(/^Educational (takeaway|objective):\s*/i,"").trim();
+  const body = i < 0 ? eh : eh.slice(0,i), wrong = i < 0 ? "" : eh.slice(i);
+  let h = `<div class="mhbox"><h5>Correct answer explanation / general explanation:</h5><p><b>The correct answer is ${letter}.</b></p>${body}</div>`;
+  if (wrong) h += `<div class="mhbox"><h5>Wrong answer explanations:</h5>${wrong}</div>`;
+  if (key) h += `<div class="mhbottom"><h5>Bottom line:</h5><p>${esc(key)}</p></div>`;
+  h += `<div class="mhmeta"><div>${esc(subj)}<small>Subject</small></div>${q.sys?`<div>${esc(q.sys)}<small>System</small></div>`:""}${q.t?`<div>${esc(q.t)}<small>Topic</small></div>`:""}</div>`;
+  return h;
+}
+function mehlPhysBoxes(q, letterOv){
+  if (/^us(ph|bc|pp|gn|em|an|im|hi)\d/.test(String(q.id))) return uworldBoxes(q, letterOv || LET[(q.c||[]).indexOf(q.a)] || "");
   const id = String(q.id), ps = String(q.eh).match(/<p>[\s\S]*?<\/p>/g) || [];
   const fm = id.match(/^usf(\d\d)/) || [0,""];
   const subj = /^usnp/.test(id) ? "Physiology" : /^usnb/.test(id) ? "Biochemistry" : "NBME Form " + fm[1];
@@ -4254,7 +4266,7 @@ function explanation(q, o, s){
   }
   // "Explain my answer": a deeper walk-through, tailored to the choice this student picked
   if (o && q.xp && typeof q.xp === "object" && s.ans[q.id] !== undefined) h += xpBlock(q, o, s.ans[q.id]);
-  if (mhy) h += mehlPhysBoxes(q);
+  if (mhy) h += mehlPhysBoxes(q, LET[o.indexOf(q.a)]);
   else if (q.eh) h += `<h4>Explanation</h4><div class="eh">${q.eh}</div>`;
   if (q.ai && o && !mhy) h += aiBtn("");
   if (q.ref) h += `<div class="srcnote">Source: ${esc(q.ref)}</div>`;
