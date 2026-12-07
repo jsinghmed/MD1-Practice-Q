@@ -36,40 +36,20 @@
    "t": "2026-12-07T08:59:47Z"
   },
   "usmle": {
-   "task": "Add NBME Form 26",
+   "task": "Add Mehlman Physiology set",
    "steps": [
     {
-     "t": "2026-12-07T03:14:17Z",
-     "text": "Reading the Form 26 document"
-    },
-    {
-     "t": "2026-12-07T03:15:07Z",
-     "text": "Form 26 bank built, linking to subject chips"
-    },
-    {
-     "t": "2026-12-07T03:15:44Z",
-     "text": "Running checks"
-    },
-    {
-     "t": "2026-12-07T03:16:25Z",
-     "text": "NBME Form 26 added"
+     "t": "2026-12-07T20:28:51Z",
+     "text": "Reading the Physiology document"
     }
    ],
    "robot": "Librarian",
-   "state": "done",
-   "step": "NBME Form 26 added",
-   "t": "2026-12-07T03:16:25Z"
+   "state": "working",
+   "step": "Reading the Physiology document",
+   "t": "2026-12-07T20:28:51Z"
   }
  },
  "feed": [
-  {
-   "t": "2026-12-06T08:53:33Z",
-   "desk": "sams",
-   "robot": "Bug Catcher",
-   "state": "done",
-   "task": "SAMS routine",
-   "text": "Routine checked: last checks and live monitor green, no open messages, nothing to fix"
-  },
   {
    "t": "2026-12-06T19:53:52Z",
    "desk": "qbank",
@@ -541,7 +521,15 @@
    "state": "done",
    "task": "Remove hour-away sign-out",
    "text": "Hour-away sign-out removed (quiet update)"
+  },
+  {
+   "t": "2026-12-07T20:28:51Z",
+   "desk": "usmle",
+   "robot": "Librarian",
+   "state": "working",
+   "task": "Add Mehlman Physiology set",
+   "text": "Reading the Physiology document"
   }
  ],
- "updated": "2026-12-07T20:20:30Z"
+ "updated": "2026-12-07T20:28:51Z"
 }
