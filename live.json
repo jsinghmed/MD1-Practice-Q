@@ -5,26 +5,14 @@
    "task": "Transport of Gases lecture",
    "steps": [
     {
-     "t": "2026-12-07T21:33:42Z",
-     "text": "Reading the slides"
-    },
-    {
-     "t": "2026-12-07T21:36:32Z",
-     "text": "Writing the lecture questions"
-    },
-    {
-     "t": "2026-12-07T21:43:11Z",
-     "text": "Lecture questions drafted; writing related questions"
-    },
-    {
-     "t": "2026-12-07T21:54:26Z",
-     "text": "Questions, NBME and guide added; checking AnKing cards"
+     "t": "2026-12-07T21:59:10Z",
+     "text": "Testing the new questions in a browser"
     }
    ],
-   "robot": "Builder",
+   "robot": "Bug Catcher",
    "state": "working",
-   "step": "Questions, NBME and guide added; checking AnKing cards",
-   "t": "2026-12-07T21:54:26Z"
+   "step": "Testing the new questions in a browser",
+   "t": "2026-12-07T21:59:10Z"
   },
   "sams": {
    "task": "SAMS routine check",
@@ -62,14 +50,6 @@
   }
  },
  "feed": [
-  {
-   "t": "2026-12-06T20:49:32Z",
-   "desk": "qbank",
-   "robot": "Builder",
-   "state": "done",
-   "task": "Stripe subscriptions: $15/month net, semester plan",
-   "text": "Subscriptions built and tested, off until Stripe is connected; waiting for the go-ahead"
-  },
   {
    "t": "2026-12-06T21:48:56Z",
    "desk": "qbank",
@@ -541,7 +521,15 @@
    "state": "working",
    "task": "Transport of Gases lecture",
    "text": "Questions, NBME and guide added; checking AnKing cards"
+  },
+  {
+   "t": "2026-12-07T21:59:10Z",
+   "desk": "qbank",
+   "robot": "Bug Catcher",
+   "state": "working",
+   "task": "Transport of Gases lecture",
+   "text": "Testing the new questions in a browser"
   }
  ],
- "updated": "2026-12-07T21:54:26Z"
+ "updated": "2026-12-07T21:59:10Z"
 }
