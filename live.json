@@ -45,23 +45,19 @@
     {
      "t": "2026-12-07T03:15:07Z",
      "text": "Form 26 bank built, linking to subject chips"
+    },
+    {
+     "t": "2026-12-07T03:15:44Z",
+     "text": "Running checks"
     }
    ],
    "robot": "Librarian",
    "state": "working",
-   "step": "Form 26 bank built, linking to subject chips",
-   "t": "2026-12-07T03:15:07Z"
+   "step": "Running checks",
+   "t": "2026-12-07T03:15:44Z"
   }
  },
  "feed": [
-  {
-   "t": "2026-12-05T17:47:01Z",
-   "desk": "qbank",
-   "robot": "Builder",
-   "state": "working",
-   "task": "Add the Study Planner connector (off until deployed)",
-   "text": "Connector tests passed; running the site checks"
-  },
   {
    "t": "2026-12-05T17:54:37Z",
    "desk": "qbank",
@@ -533,7 +529,15 @@
    "state": "working",
    "task": "Add NBME Form 26",
    "text": "Form 26 bank built, linking to subject chips"
+  },
+  {
+   "t": "2026-12-07T03:15:44Z",
+   "desk": "usmle",
+   "robot": "Librarian",
+   "state": "working",
+   "task": "Add NBME Form 26",
+   "text": "Running checks"
   }
  ],
- "updated": "2026-12-07T03:15:07Z"
+ "updated": "2026-12-07T03:15:44Z"
 }
