@@ -36,32 +36,20 @@
    "t": "2026-12-07T08:59:47Z"
   },
   "usmle": {
-   "task": "Fix remaining layout gaps",
+   "task": "AI Tutor for Mehlman Biochemistry",
    "steps": [
     {
-     "t": "2026-12-07T21:18:03Z",
-     "text": "Reviewing wrong-box and bottom-line gaps"
-    },
-    {
-     "t": "2026-12-07T21:18:48Z",
-     "text": "Layout gaps reduced"
+     "t": "2026-12-07T21:20:14Z",
+     "text": "Setting up breakdown batches"
     }
    ],
    "robot": "Librarian",
-   "state": "done",
-   "step": "Layout gaps reduced",
-   "t": "2026-12-07T21:18:48Z"
+   "state": "working",
+   "step": "Setting up breakdown batches",
+   "t": "2026-12-07T21:20:14Z"
   }
  },
  "feed": [
-  {
-   "t": "2026-12-06T20:31:15Z",
-   "desk": "qbank",
-   "robot": "Builder",
-   "state": "working",
-   "task": "Sign-in: first and last name at sign-up, optional password for Google users",
-   "text": "Updating the sign-up form"
-  },
   {
    "t": "2026-12-06T20:32:17Z",
    "desk": "qbank",
@@ -533,7 +521,15 @@
    "state": "done",
    "task": "Fix remaining layout gaps",
    "text": "Layout gaps reduced"
+  },
+  {
+   "t": "2026-12-07T21:20:14Z",
+   "desk": "usmle",
+   "robot": "Librarian",
+   "state": "working",
+   "task": "AI Tutor for Mehlman Biochemistry",
+   "text": "Setting up breakdown batches"
   }
  ],
- "updated": "2026-12-07T21:18:48Z"
+ "updated": "2026-12-07T21:20:14Z"
 }
