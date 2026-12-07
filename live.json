@@ -2,21 +2,17 @@
  "about": "Live status for the SAMS office, written by tests/live_status.py. Public: no names, emails or keys.",
  "work": {
   "qbank": {
-   "task": "Navigation redesign previews",
+   "task": "Re-request bug",
    "steps": [
     {
-     "t": "2026-12-07T01:27:11Z",
-     "text": "Looking at how the site is laid out now"
-    },
-    {
-     "t": "2026-12-07T01:33:05Z",
-     "text": "Three navigation previews ready for the owner to choose from"
+     "t": "2026-12-07T02:52:52Z",
+     "text": "Fixing approvals being ignored by the 7-day rule"
     }
    ],
-   "robot": "Builder",
-   "state": "done",
-   "step": "Three navigation previews ready for the owner to choose from",
-   "t": "2026-12-07T01:33:05Z"
+   "robot": "Guard",
+   "state": "working",
+   "step": "Fixing approvals being ignored by the 7-day rule",
+   "t": "2026-12-07T02:52:52Z"
   },
   "sams": {
    "task": "SAMS routine",
@@ -54,14 +50,6 @@
   }
  },
  "feed": [
-  {
-   "t": "2026-12-05T15:57:46Z",
-   "desk": "usmle",
-   "robot": "Librarian",
-   "state": "working",
-   "task": "Mehlman chip on lectures from the NBME Biochemistry set",
-   "text": "Matching the 566 NBME Biochemistry questions to lectures"
-  },
   {
    "t": "2026-12-05T15:58:41Z",
    "desk": "usmle",
@@ -533,7 +521,15 @@
    "state": "done",
    "task": "Navigation redesign previews",
    "text": "Three navigation previews ready for the owner to choose from"
+  },
+  {
+   "t": "2026-12-07T02:52:52Z",
+   "desk": "qbank",
+   "robot": "Guard",
+   "state": "working",
+   "task": "Re-request bug",
+   "text": "Fixing approvals being ignored by the 7-day rule"
   }
  ],
- "updated": "2026-12-07T01:33:05Z"
+ "updated": "2026-12-07T02:52:52Z"
 }
