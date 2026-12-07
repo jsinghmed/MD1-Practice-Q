@@ -197,7 +197,7 @@ def usmle_image_problems(browser, base):
     png = b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", 1, 1, 8, 2, 0, 0, 0)) + chunk(b"IDAT", zlib.compress(b"\x00\xff\x00\x00")) + chunk(b"IEND", b"")
     img = "data:image/png;base64," + base64.b64encode(png).decode()
     files = {"usb-keys.json": json.dumps({"w": [b64(enc(pk, dk))]}).encode()}
-    for i in range(9):
+    for i in range(10):
         sec = {"course": "usmle", "name": "Picture test %d" % i, "all": "All", "prefix": "zzt%d" % i, "topics": ["T"],
                "qs": [{"t": "T", "s": 'Stem <img src="@img:0">', "c": ["one", "two"], "a": 0, "e": "why", "w": ["", "no"], "eimg": ["@img:0"]}]}
         files["usb-%d.bin" % (i + 1)] = enc(dk, gzip.compress(json.dumps({"sections": [sec]}).encode()))
@@ -221,7 +221,7 @@ def usmle_image_problems(browser, base):
         return []
     except Exception:
         bad = pg.evaluate("()=>__JJU.Q.filter(q=>q.pfx&&q.pfx.startsWith('zzt')&&(q.s+(q.eimg||[]).join()).includes('#b')).length")
-        return ["USMLE bank pictures do not reach the shown questions (%s of 9 test banks still blank)" % bad]
+        return ["USMLE bank pictures do not reach the shown questions (%s of 10 test banks still blank)" % bad]
     finally: pg.close()
 
 def usmle_sets_problems(browser, base):
@@ -233,9 +233,9 @@ def usmle_sets_problems(browser, base):
     dk, pk = os.urandom(32), os.urandom(32)
     def enc(key, data): iv = os.urandom(12); return iv + AESGCM(key).encrypt(iv, data, None)
     files = {"usb-keys.json": json.dumps({"w": [b64(enc(pk, dk))]}).encode()}
-    for i in range(9):
-        pre = "usnb" if i == 8 else "zzs%d" % i
-        sec = {"course": "usmle", "name": "Set test %d" % i, "all": "All", "prefix": pre, "topics": ["T"], "qs": [{"t": "T", "s": "Stem", "c": ["one", "two"], "a": 0, "e": "why", "w": ["", "no"]}]}
+    for i in range(10):
+        pre = "usnb" if i == 8 else "usf99" if i == 9 else "zzs%d" % i
+        sec = {"course": "usmle", "name": "Set test %d" % i, "all": "All", "prefix": pre, "topics": ["T"], "qs": [{"t": "T", "s": "Stem", "c": ["one", "two"], "a": 0, "e": "why", "w": ["", "no"], "ai": "<p>tutor</p>"}]}
         files["usb-%d.bin" % (i + 1)] = enc(dk, gzip.compress(json.dumps({"sections": [sec]}).encode()))
         files["usi-%d.bin" % (i + 1)] = enc(dk, gzip.compress(json.dumps({"images": []}).encode()))
     files["usc.bin"] = enc(dk, gzip.compress(json.dumps({"map": {}, "nmap": {"cbr|Lecture 1 \u00b7 Fatty Acid Oxidation": ["usnb1"]}}).encode()))
@@ -247,7 +247,7 @@ def usmle_sets_problems(browser, base):
         if "firebase-config.js" in u: return r.fulfill(body="window.JJ_FIREBASE=null;window.JJ_ADMINS=[];", content_type="text/javascript")
         if u.split("?")[0] == base + "index.html":
             src = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
-            return r.fulfill(body=src.replace(HOOK, HOOK + " window.__J3=()=>({byId,STATIC,dbg:()=>({st:USC_STATE,has:!!byId.usnb1,lec:!!STATIC.find(c=>c.pfx==='cbr'&&c.name==='Lecture 1 \u00b7 Fatty Acid Oxidation'&&!c.sub)}),S,usmleLoadEnc,uscLoad,mhChip,USN_CH,setOK:()=>{usmleOK=true},courseSecs,courseQ,renderAll,idStats,setView:v=>{view=v}});"), content_type="text/html")
+            return r.fulfill(body=src.replace(HOOK, HOOK + " window.__J3=()=>({explanation,byId,STATIC,dbg:()=>({st:USC_STATE,has:!!byId.usnb1,lec:!!STATIC.find(c=>c.pfx==='cbr'&&c.name==='Lecture 1 \u00b7 Fatty Acid Oxidation'&&!c.sub)}),S,usmleLoadEnc,uscLoad,mhChip,USN_CH,setOK:()=>{usmleOK=true},courseSecs,courseQ,renderAll,idStats,setView:v=>{view=v}});"), content_type="text/html")
         return r.continue_()
     pg.route("**/*", route)
     try:
@@ -259,18 +259,21 @@ def usmle_sets_problems(browser, base):
           setView("qbank"); renderAll(); o.pick = document.querySelectorAll("#main [data-usmset]").length;
           S.usmSet = "nbme"; renderAll(); o.nb = courseSecs().map(x=>x.prefix).join(); o.nbq = courseQ().length; o.back = !!document.querySelector('#main [data-usmset=""]');
           S.usmSet = "usmle"; renderAll(); o.us = courseSecs().length; o.usq = courseQ().length; o.usnb = courseSecs().some(x=>x.prefix==="usnb");
-          setView("home"); renderAll(); o.reset = S.usmSet; o.all = courseQ().length; return o; }""")
+          setView("home"); renderAll(); o.reset = S.usmSet; o.all = courseQ().length; setView("qbank"); S.usmSet = "forms"; renderAll(); o.fm = courseSecs().map(x=>x.prefix).join(); S.usmSet = null; return o; }""")
         pg.evaluate("()=>{ const J = __J3(); J.setOK(); J.uscLoad(); }")
         try: pg.wait_for_function("()=>__J3().dbg().st===2", timeout=20000)
         except Exception: pass
         c = pg.evaluate("()=>{ const J = __J3(); const k = Object.keys(J.USN_CH)[0]; return {n: Object.keys(J.USN_CH).length, chip: k ? J.mhChip(k) : '', dbg: J.dbg()}; }")
         bad = []
+        h = pg.evaluate("()=>{ const J = __J3(), q = J.byId.usf991; return J.explanation(q, [0,1], {ans:{[q.id]:q.a}, chgq:{}}); }")
+        if "data-aitutor" not in h or 'class="aibody" hidden' not in h: bad.append("the AI Tutor button is missing or its text is not hidden until clicked")
         if c["n"] != 1 or "Mehlman" not in c["chip"]: bad.append("the Mehlman chip does not appear on its lecture " + str(c)[:150])
-        if r["boxes"] != 2: bad.append("the USMLE dashboard does not show the two boxes")
-        if r["pick"] != 2: bad.append("the USMLE QBank page does not start with the two boxes")
+        if r["boxes"] != 3: bad.append("the USMLE dashboard does not show the two boxes")
+        if r["pick"] != 3: bad.append("the USMLE QBank page does not start with the two boxes")
         if r["nb"] != "usnb" or r["nbq"] != 1 or not r["back"]: bad.append("the NBME style box does not open only the NBME questions")
         if r["us"] != 8 or r["usq"] != 8 or r["usnb"]: bad.append("the USMLE style box does not open only the USMLE questions")
-        if r["reset"] is not None or r["all"] != 9: bad.append("the USMLE dashboard does not go back to both sets")
+        if r["reset"] is not None or r["all"] != 10: bad.append("the USMLE dashboard does not go back to all sets")
+        if r["fm"] != "usf99": bad.append("the NBME box does not open only the NBME forms: " + str(r["fm"]))
         return bad
     except Exception as e: return ["USMLE set boxes could not be tested: " + str(e)[:120]]
     finally: pg.close()

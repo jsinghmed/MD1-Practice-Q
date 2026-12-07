@@ -389,6 +389,7 @@ iframe.jjfs{position:fixed!important;inset:0!important;width:100vw!important;hei
 .why li .ct{color:var(--text);font-weight:600}
 .why li .wt{color:var(--wt)}
 .keynote{margin-top:16px;padding:10px 13px;border-left:3px solid var(--flag);background:var(--key-bg);color:var(--key-fg);font-size:14px;line-height:1.55;border-radius:0 6px 6px 0}
+.aitutor{margin:14px 0}.aibtn.on{background:var(--accent,#2b6cb0);color:#fff}.aibody{margin-top:10px;padding:12px 16px;border:1px solid var(--line);border-left:4px solid #7c5cbf;border-radius:8px;background:rgba(124,92,191,.06)}.aibody .aih{margin:12px 0 4px;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#6b4fb3}.aibody p{margin:6px 0}
 .eimgs{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
 .eimgs img{max-height:260px;max-width:100%;border-radius:6px;border:1px solid var(--line);background:#fff;cursor:zoom-in}
 
@@ -1958,12 +1959,13 @@ const REVIEW_BY_K = Object.fromEntries(REVIEW.concat([{k:"c100", label:"In 100 C
 function course(){ return COURSE_BY_ID[S.course]; }
 // USMLE module: two sets, "USMLE style" and "NBME style" (prefix usnb). S.usmSet picks one; empty = the two boxes.
 function usmF(){ return S.course==="usmle" ? S.usmSet : null; }
-function usmIn(pfx, k){ return (pfx==="usnb") === (k==="nbme"); }
+function usmSetOf(pfx){ return pfx==="usnb" ? "nbme" : /^usf\d/.test(pfx) ? "forms" : "usmle"; }   // usmle = UWorld, nbme = Mehlman, forms = NBME forms (one section per form)
+function usmIn(pfx, k){ return usmSetOf(pfx) === k; }
 function courseQ(){ const f = usmF(); return f ? course().items.filter(q=>usmIn(q.pfx, f)) : course().items; }
 function courseSecs(){ const f = usmF(); return f ? course().sections.filter(x=>usmIn(x.prefix, f)) : course().sections; }
 function usmSetsHTML(){
   const all = course().items.filter(q=>q.type!=="reveal");
-  const defs = [["usmle","UWorld","USMLE Step 1 questions, by subject"],["nbme","Mehlman","NBME style questions"]];
+  const defs = [["usmle","UWorld","USMLE Step 1 questions, by subject"],["nbme","Mehlman","NBME style questions"],["forms","NBME","NBME forms, one set per form"]];
   return `<div class="usmsets" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:14px 0">` + defs.map(([k,n,d])=>{
     const st = idStats(all.filter(q=>usmIn(q.pfx,k)).map(q=>q.id));
     return `<button class="card dcard usmbox" data-usmset="${k}" style="text-align:left;cursor:pointer;padding:22px"><div class="dch"><h3 style="font-size:20px">${n}</h3></div><p class="muted" style="margin:4px 0 12px">${d}</p><b style="font-size:26px">${st.n.toLocaleString()}</b> <span class="muted">questions</span><div class="muted" style="margin-top:6px">${st.done.toLocaleString()} answered${st.done ? " · "+Math.round(st.ok*100/st.done)+"% correct" : ""}</div></button>`; }).join("") + `</div>`;
@@ -3008,7 +3010,7 @@ async function admLoad(u){
   finally { admBusy = false; }
 }
 // USMLE QBank files: encrypted question banks kept in the repo (useless without a personal key). Each file = 12-byte IV + AES-GCM(gzip(JSON {images:[...], sections:[...]})).
-const USMLE_FILES = ["usb-1.bin", "usb-2.bin", "usb-3.bin", "usb-4.bin", "usb-5.bin", "usb-6.bin", "usb-7.bin", "usb-8.bin", "usb-9.bin"];
+const USMLE_FILES = ["usb-1.bin", "usb-2.bin", "usb-3.bin", "usb-4.bin", "usb-5.bin", "usb-6.bin", "usb-7.bin", "usb-8.bin", "usb-9.bin", "usb-10.bin"];
 function usmleB64(k){ const b = String(k).trim().replace(/-/g,"+").replace(/_/g,"/"); return Uint8Array.from(atob(b + "=".repeat((4 - b.length % 4) % 4)), c=>c.charCodeAt(0)); }
 // Each admin has their own personal key. usb-keys.json holds the bank's data key wrapped once per admin; a personal key only
 // opens its own wrap, so access can be given or taken away per admin (take it away by re-encrypting with a new data key).
@@ -3024,8 +3026,8 @@ async function usmleDataKey(personal){
 let usmleOK = false, usmleBusy = false, usmleErr = "";
 let USMLE_PRE = null, USMLE_PRE_I = null, USMLE_DKEY = null, USMLE_IMGS = {}, USMLE_IMGR = {};
 try { if (localStorage.getItem("jj_ukey")) { usmleBusy = true; setTimeout(()=>{ if (usmleBusy && !usmleOK) { usmleBusy = false; try { renderAll(); } catch(e) {} } }, 45000);
-  USMLE_PRE = ["usb-1.bin","usb-2.bin","usb-3.bin","usb-4.bin","usb-5.bin","usb-6.bin","usb-7.bin","usb-8.bin","usb-9.bin"].map(f=>fetch(f,{cache:"no-cache"}).then(r=>r.ok ? r.arrayBuffer() : null).catch(()=>null));
-  USMLE_PRE_I = []; Promise.all(USMLE_PRE).then(()=>{ ["usi-1.bin","usi-2.bin","usi-3.bin","usi-4.bin","usi-5.bin","usi-6.bin","usi-7.bin","usi-8.bin","usi-9.bin"].forEach((f,i)=>{ USMLE_PRE_I[i] = fetch(f,{cache:"no-cache"}).then(r=>r.ok ? r.arrayBuffer() : null).catch(()=>null); }); }); } } catch(e) {}
+  USMLE_PRE = ["usb-1.bin","usb-2.bin","usb-3.bin","usb-4.bin","usb-5.bin","usb-6.bin","usb-7.bin","usb-8.bin","usb-9.bin","usb-10.bin"].map(f=>fetch(f,{cache:"no-cache"}).then(r=>r.ok ? r.arrayBuffer() : null).catch(()=>null));
+  USMLE_PRE_I = []; Promise.all(USMLE_PRE).then(()=>{ ["usi-1.bin","usi-2.bin","usi-3.bin","usi-4.bin","usi-5.bin","usi-6.bin","usi-7.bin","usi-8.bin","usi-9.bin","usi-10.bin"].forEach((f,i)=>{ USMLE_PRE_I[i] = fetch(f,{cache:"no-cache"}).then(r=>r.ok ? r.arrayBuffer() : null).catch(()=>null); }); }); } } catch(e) {}
 const ukIDB = () => new Promise((res,rej)=>{ try { const r = indexedDB.open("jjqbank-keys",1); r.onupgradeneeded = ()=>r.result.createObjectStore("k"); r.onsuccess = ()=>res(r.result); r.onerror = ()=>rej(r.error); } catch(e) { rej(e); } });
 async function ukGet(){ let v = ""; try { v = localStorage.getItem("jj_ukey") || ""; } catch(e) {}
   if (!v) { try { const db = await ukIDB(); v = await new Promise(r=>{ const q = db.transaction("k").objectStore("k").get("jj_ukey"); q.onsuccess = ()=>r(q.result||""); q.onerror = ()=>r(""); });
@@ -4210,6 +4212,7 @@ function explanation(q, o, s){
   // "Explain my answer": a deeper walk-through, tailored to the choice this student picked
   if (o && q.xp && typeof q.xp === "object" && s.ans[q.id] !== undefined) h += xpBlock(q, o, s.ans[q.id]);
   if (q.eh) h += `<h4>Explanation</h4><div class="eh">${q.eh}</div>`;
+  if (q.ai && o) h += `<div class="aitutor"><button type="button" class="btn aibtn" data-aitutor aria-expanded="false">AI Tutor</button><div class="aibody" hidden>${q.ai}</div></div>`;
   if (q.ref) h += `<div class="srcnote">Source: ${esc(q.ref)}</div>`;
   if (q.se) h += `<h4>${q.seLabel || "Explanation from the slides"}</h4><p class="pre">${esc(q.se)}</p>`;
   let eTx = q.e;
@@ -4617,7 +4620,7 @@ function genBlueprintCard(){
     <table class="rec"><thead><tr><th>Blueprint topic</th><th>Questions</th><th>Answered</th><th>Your accuracy</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 const _renderQBank0 = renderQBank;
-renderQBank = function(){ _renderQBank0(); if (S.course==="usmle" && S.usmSet) { const pg = document.querySelector("#main .page"); if (pg) pg.insertAdjacentHTML("afterbegin", `<div style="margin:0 0 10px"><button class="pbtn" data-usmset="">&larr; UWorld and Mehlman</button> <b style="margin-left:8px">${S.usmSet==="nbme"?"Mehlman":"UWorld"}</b></div>`); } };
+renderQBank = function(){ _renderQBank0(); if (S.course==="usmle" && S.usmSet) { const pg = document.querySelector("#main .page"); if (pg) pg.insertAdjacentHTML("afterbegin", `<div style="margin:0 0 10px"><button class="pbtn" data-usmset="">&larr; All question sets</button> <b style="margin-left:8px">${S.usmSet==="nbme"?"Mehlman":S.usmSet==="forms"?"NBME":"UWorld"}</b></div>`); } };
 function idStats(ids){ let done = 0, ok = 0, bad = 0; ids.forEach(id=>{ const q = byId[id]; if (!q || !answered(q,S)) return; done++; if (status(q,S)==="ok") ok++; else bad++; }); return {n:ids.length, done, ok, bad}; }
 function qbBar(st){ return `<span class="qbbar"><i class="ok" style="width:${st.n?st.ok*100/st.n:0}%"></i><i class="bad" style="width:${st.n?st.bad*100/st.n:0}%"></i></span>`; }
 // ---------- QBank: one page to pick subjects, lectures, topics and filters, then start (USMLE-style) ----------
@@ -6306,6 +6309,7 @@ document.addEventListener("click", e=>{
       const fm = (window.JJ_MOCKS||[]).find(m=>m.course===S.course); if (k==="as" && fm) S.mockV = fm.id;
       const home = {qb:"qbank", as:"assess", thx:"thorax", nb:"guides"}[k];
       if (op && home && view!==home) { view = home; $("side").classList.remove("open"); renderAll(); $("main").scrollTo({top:0}); } else renderChaps(); return; } }
+  { const ai = t.closest("[data-aitutor]"); if (ai) { const bd = ai.parentElement.querySelector(".aibody"), open = bd.hidden; bd.hidden = !open; ai.setAttribute("aria-expanded", String(open)); ai.classList.toggle("on", open); return; } }
   { const us = t.closest("[data-usmset]"); if (us) { S.usmSet = us.dataset.usmset || null; save(); view = "qbank"; renderAll(); $("main").scrollTo({top:0}); return; } }
   { const qs = t.closest("[data-qbsec]"); if (qs) { S.qbSec = qs.dataset.qbsec; S.openSec = qs.dataset.qbsec; save(); if (view!=="qbank") { view = "qbank"; renderAll(); $("main").scrollTo({top:0}); } else renderQBank(); return; } }
   { const qt = t.closest("[data-qbt]"); if (qt) { QB_OPEN[qt.dataset.qbt] = !QB_OPEN[qt.dataset.qbt]; renderQBank(); return; } }
