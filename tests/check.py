@@ -312,6 +312,10 @@ def main():
         for cls, disp in top:
             if cls in seen and seen[cls] != disp: issue("syntax", f"CSS class .{cls} is defined twice with different layouts ({seen[cls]} and {disp})")
             seen.setdefault(cls, disp)
+        # the 7-day re-request rule must count every approval as activity (approvals given before a new request were ignored)
+        for f in ("auth.js", "admin.html"):
+            src = open(os.path.join(ROOT, f), encoding="utf-8").read()
+            if re.search(r"requestedAt \? ms\([\w.]*approvedAt\)", src): issue("syntax", f + ": the 7-day rule ignores approvals given without a request")
         try: json.load(open(os.path.join(ROOT, "version.json"), encoding="utf-8"))["v"]
         except Exception: issue("syntax", "version.json is not valid")
 
