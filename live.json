@@ -36,28 +36,20 @@
    "t": "2026-12-07T08:59:47Z"
   },
   "usmle": {
-   "task": "AI Tutor for Mehlman Biochemistry",
+   "task": "Biochemistry AI Tutor",
    "steps": [
     {
-     "t": "2026-12-07T21:20:14Z",
-     "text": "Setting up breakdown batches"
+     "t": "2026-12-07T21:31:34Z",
+     "text": "Pushing AI Tutor for Mehlman Biochemistry"
     }
    ],
    "robot": "Librarian",
    "state": "working",
-   "step": "Setting up breakdown batches",
-   "t": "2026-12-07T21:20:14Z"
+   "step": "Pushing AI Tutor for Mehlman Biochemistry",
+   "t": "2026-12-07T21:31:34Z"
   }
  },
  "feed": [
-  {
-   "t": "2026-12-06T20:32:17Z",
-   "desk": "qbank",
-   "robot": "Builder",
-   "state": "done",
-   "task": "Sign-in: first and last name at sign-up, optional password for Google users",
-   "text": "Sign-in updated and tested; waiting for the go-ahead to push"
-  },
   {
    "t": "2026-12-06T20:39:12Z",
    "desk": "qbank",
@@ -529,7 +521,15 @@
    "state": "working",
    "task": "AI Tutor for Mehlman Biochemistry",
    "text": "Setting up breakdown batches"
+  },
+  {
+   "t": "2026-12-07T21:31:34Z",
+   "desk": "usmle",
+   "robot": "Librarian",
+   "state": "working",
+   "task": "Biochemistry AI Tutor",
+   "text": "Pushing AI Tutor for Mehlman Biochemistry"
   }
  ],
- "updated": "2026-12-07T21:20:14Z"
+ "updated": "2026-12-07T21:31:34Z"
 }
