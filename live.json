@@ -36,40 +36,20 @@
    "t": "2026-12-07T08:59:47Z"
   },
   "usmle": {
-   "task": "Add Mehlman Physiology set",
+   "task": "Rename Mehlman set labels",
    "steps": [
     {
-     "t": "2026-12-07T20:28:51Z",
-     "text": "Reading the Physiology document"
-    },
-    {
-     "t": "2026-12-07T20:33:00Z",
-     "text": "Physiology set live; writing AI Tutor breakdowns (41 of 683 done)"
-    },
-    {
-     "t": "2026-12-07T20:46:03Z",
-     "text": "Mehlman Physiology AI Tutor complete"
-    },
-    {
-     "t": "2026-12-07T20:51:13Z",
-     "text": "Mehlman Physiology linked to CRS lectures"
+     "t": "2026-12-07T20:55:21Z",
+     "text": "Renaming picker labels to Biochemistry and Physiology"
     }
    ],
    "robot": "Librarian",
-   "state": "done",
-   "step": "Mehlman Physiology linked to CRS lectures",
-   "t": "2026-12-07T20:51:13Z"
+   "state": "working",
+   "step": "Renaming picker labels to Biochemistry and Physiology",
+   "t": "2026-12-07T20:55:21Z"
   }
  },
  "feed": [
-  {
-   "t": "2026-12-06T19:58:01Z",
-   "desk": "qbank",
-   "robot": "Mechanic",
-   "state": "done",
-   "task": "QBank: reset Source filter on module switch, warn when filters hide questions",
-   "text": "Stopped at the owner's request; nothing pushed"
-  },
   {
    "t": "2026-12-06T19:58:17Z",
    "desk": "qbank",
@@ -541,7 +521,15 @@
    "state": "done",
    "task": "Add Mehlman Physiology set",
    "text": "Mehlman Physiology linked to CRS lectures"
+  },
+  {
+   "t": "2026-12-07T20:55:21Z",
+   "desk": "usmle",
+   "robot": "Librarian",
+   "state": "working",
+   "task": "Rename Mehlman set labels",
+   "text": "Renaming picker labels to Biochemistry and Physiology"
   }
  ],
- "updated": "2026-12-07T20:51:13Z"
+ "updated": "2026-12-07T20:55:21Z"
 }
