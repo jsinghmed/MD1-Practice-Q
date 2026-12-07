@@ -49,23 +49,19 @@
     {
      "t": "2026-12-07T01:07:23Z",
      "text": "Adding the NBME box and AI Tutor button to the site"
+    },
+    {
+     "t": "2026-12-07T01:10:27Z",
+     "text": "NBME box with Form 27 and AI Tutor button is live"
     }
    ],
    "robot": "Builder",
-   "state": "working",
-   "step": "Adding the NBME box and AI Tutor button to the site",
-   "t": "2026-12-07T01:07:23Z"
+   "state": "done",
+   "step": "NBME box with Form 27 and AI Tutor button is live",
+   "t": "2026-12-07T01:10:27Z"
   }
  },
  "feed": [
-  {
-   "t": "2026-12-05T15:06:25Z",
-   "desk": "usmle",
-   "robot": "Librarian",
-   "state": "working",
-   "task": "Redo NBME Biochemistry figures from new document",
-   "text": "Reading the new document"
-  },
   {
    "t": "2026-12-05T15:09:54Z",
    "desk": "usmle",
@@ -537,7 +533,15 @@
    "state": "done",
    "task": "Question Status sidebar",
    "text": "Question Status sidebar fixed (quiet update)"
+  },
+  {
+   "t": "2026-12-07T01:10:27Z",
+   "desk": "usmle",
+   "robot": "Builder",
+   "state": "done",
+   "task": "NBME box: Form 27 (200 questions) with AI Tutor",
+   "text": "NBME box with Form 27 and AI Tutor button is live"
   }
  ],
- "updated": "2026-12-07T01:10:16Z"
+ "updated": "2026-12-07T01:10:27Z"
 }
