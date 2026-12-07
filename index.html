@@ -389,6 +389,10 @@ iframe.jjfs{position:fixed!important;inset:0!important;width:100vw!important;hei
 .why li .ct{color:var(--text);font-weight:600}
 .why li .wt{color:var(--wt)}
 .keynote{margin-top:16px;padding:10px 13px;border-left:3px solid var(--flag);background:var(--key-bg);color:var(--key-fg);font-size:14px;line-height:1.55;border-radius:0 6px 6px 0}
+.mhbox{margin:14px 0;padding:14px 18px;border:1px solid #6b7686;border-radius:4px;background:var(--card,transparent)}.mhbox h5{margin:0 0 10px;font-size:16px;font-weight:700;color:#3a4558}.mhbox p{margin:0 0 14px;line-height:1.65;font-size:15.5px}.mhbox p:last-child{margin-bottom:0}
+.mhbottom{margin:14px 0;padding:14px 18px;border:1px solid #7a6a3c;border-radius:4px;background:#fcf6c9;color:#5b4a26}.mhbottom h5{margin:0 0 8px;font-size:16px;font-weight:700}.mhbottom p{margin:0;line-height:1.6;font-size:15.5px}
+.mhmeta{display:flex;flex-wrap:wrap;gap:18px 40px;margin:18px 0 6px;padding-top:16px;border-top:2px solid var(--line)}.mhmeta div{font-size:16px;font-weight:500}.mhmeta small{display:block;margin-top:2px;font-size:14px;font-weight:400;color:var(--muted)}
+.aitutor.top{margin:0 0 14px}
 .aitutor{margin:14px 0}.aibtn.on{background:var(--accent,#2b6cb0);color:#fff}.aibody{margin-top:10px;padding:12px 16px;border:1px solid var(--line);border-left:4px solid #7c5cbf;border-radius:8px;background:rgba(124,92,191,.06)}.aibody .aih{margin:12px 0 4px;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#6b4fb3}.aibody p{margin:6px 0}
 .eimgs{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
 .eimgs img{max-height:260px;max-width:100%;border-radius:6px;border:1px solid var(--line);background:#fff;cursor:zoom-in}
@@ -4201,9 +4205,24 @@ function xpBlock(q, o, pick){
     if (L.length) h += `<div class="xps"><h5>You got it right. The traps other students fall into</h5>` + L.map(([k,oi])=>`<div class="xptrap"><b>${LET[k]}.</b>${para(P[oi])}</div>`).join("") + `</div>`; }
   return h + `</div></div>`;
 }
+function mehlPhysBoxes(q){
+  const ps = String(q.eh).match(/<p>[\s\S]*?<\/p>/g) || [];
+  const letter = ((ps[0]||"").match(/Correct Answer:\s*([A-L])/)||[])[1] || LET[(q.c||[]).indexOf(q.a)] || "";
+  const body = [], wrong = [];
+  ps.slice(1).forEach(p=>{ (/^<p><b>Choice [A-L]:/.test(p) ? wrong : body).push(p); });
+  let h = `<div class="mhbox"><h5>Correct answer explanation / general explanation:</h5><p><b>The correct answer is ${letter}.</b></p>${body.join("")}</div>`;
+  if (wrong.length) h += `<div class="mhbox"><h5>Wrong answer explanations:</h5>${wrong.join("")}</div>`;
+  const key = String(q.key||"").replace(/^Educational takeaway:\s*/i,"").trim();
+  if (key) h += `<div class="mhbottom"><h5>Bottom line:</h5><p>${esc(key)}</p></div>`;
+  h += `<div class="mhmeta"><div>Physiology<small>Subject</small></div>${q.sys?`<div>${esc(q.sys)}<small>System</small></div>`:""}${q.t?`<div>${esc(q.t)}<small>Topic</small></div>`:""}</div>`;
+  return h;
+}
 function explanation(q, o, s){
   s = s || store();
   let h = `<div class="exp">`;
+  const mhy = !!(o && q.eh && /^usnp\d/.test(String(q.id)));
+  const aiBtn = (cls)=>`<div class="aitutor${cls}"><button type="button" class="btn aibtn" data-aitutor aria-expanded="false">AI Tutor</button><div class="aibody" hidden>${q.ai}</div></div>`;
+  if (mhy && q.ai) h += aiBtn(" top");
   if (o) {
     const a = s.ans[q.id], letter = LET[o.indexOf(q.a)];
     if (a === undefined) h += `<div class="verdict m">Not answered. The answer is ${letter}. ${cTxt(q,q.a)}</div>`;
@@ -4225,8 +4244,9 @@ function explanation(q, o, s){
   }
   // "Explain my answer": a deeper walk-through, tailored to the choice this student picked
   if (o && q.xp && typeof q.xp === "object" && s.ans[q.id] !== undefined) h += xpBlock(q, o, s.ans[q.id]);
-  if (q.eh) h += `<h4>Explanation</h4><div class="eh">${q.eh}</div>`;
-  if (q.ai && o) h += `<div class="aitutor"><button type="button" class="btn aibtn" data-aitutor aria-expanded="false">AI Tutor</button><div class="aibody" hidden>${q.ai}</div></div>`;
+  if (mhy) h += mehlPhysBoxes(q);
+  else if (q.eh) h += `<h4>Explanation</h4><div class="eh">${q.eh}</div>`;
+  if (q.ai && o && !mhy) h += aiBtn("");
   if (q.ref) h += `<div class="srcnote">Source: ${esc(q.ref)}</div>`;
   if (q.se) h += `<h4>${q.seLabel || "Explanation from the slides"}</h4><p class="pre">${esc(q.se)}</p>`;
   let eTx = q.e;
