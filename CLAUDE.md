@@ -62,6 +62,7 @@ personal emails, private student information or restricted material in it.
   bank files (owner approved, Dec 2026). The owner gives the key in that chat; never write it into the repository.
   Other sessions never edit them. After every lecture push, post a message to the `usmle` desk in `hq.json` naming the
   exact lecture key (`"<prefix>|<lecture name>"`) instead of asking the owner to relay it.
+- Every question set added to the USMLE bank (UWorld, Mehlman sets such as Biochemistry and Physiology, NBME forms) must also be linked to the matching class-schedule lectures, at the time it is added, not later: Mehlman sets go on lecture chips (`nmap`), NBME forms on the subject NBME chips (`smap`). Never leave a new set unlinked.
 - New lectures are also checked against the UWorld set (the USMLE bank), the Mehlman set (NBME Biochemistry, prefix `usnb`)
   and the NBME forms (sections `usf<form number>`). The USMLE chat adds a "UWorld" chip and a "Mehlman" chip on the lecture when
   questions fit, and adds any fitting NBME form questions to the subject's NBME chip (`smap` in `usc.bin`), as a quiet update. The "UWorld ID" chip is
