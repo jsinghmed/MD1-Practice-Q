@@ -238,7 +238,7 @@ def usmle_sets_problems(browser, base):
         sec = {"course": "usmle", "name": "Set test %d" % i, "all": "All", "prefix": pre, "topics": ["T"], "qs": [{"t": "T", "s": "Stem", "c": ["one", "two"], "a": 0, "e": "why", "w": ["", "no"], "ai": "<p>tutor</p>"}]}
         files["usb-%d.bin" % (i + 1)] = enc(dk, gzip.compress(json.dumps({"sections": [sec]}).encode()))
         files["usi-%d.bin" % (i + 1)] = enc(dk, gzip.compress(json.dumps({"images": []}).encode()))
-    files["usc.bin"] = enc(dk, gzip.compress(json.dumps({"map": {}, "nmap": {"cbr|Lecture 1 \u00b7 Fatty Acid Oxidation": ["usnb1"]}, "smap": {"cbr": ["usnb1"]}}).encode()))
+    files["usc.bin"] = enc(dk, gzip.compress(json.dumps({"map": {"cbr|Lecture 1 \u00b7 Fatty Acid Oxidation": ["usnb1"]}, "nmap": {"cbr|Lecture 1 \u00b7 Fatty Acid Oxidation": ["usnb1"]}, "smap": {"cbr": ["usnb1"]}}).encode()))
     pg = browser.new_page()
     def route(r):
         u = r.request.url; name = u.split("?")[0].rsplit("/", 1)[-1]
@@ -247,7 +247,7 @@ def usmle_sets_problems(browser, base):
         if "firebase-config.js" in u: return r.fulfill(body="window.JJ_FIREBASE=null;window.JJ_ADMINS=[];", content_type="text/javascript")
         if u.split("?")[0] == base + "index.html":
             src = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
-            return r.fulfill(body=src.replace(HOOK, HOOK + " window.__J3=()=>({nbSubChip,USS_CH,explanation,byId,STATIC,dbg:()=>({st:USC_STATE,has:!!byId.usnb1,lec:!!STATIC.find(c=>c.pfx==='cbr'&&c.name==='Lecture 1 \u00b7 Fatty Acid Oxidation'&&!c.sub)}),S,usmleLoadEnc,uscLoad,mhChip,USN_CH,setOK:()=>{usmleOK=true},courseSecs,courseQ,renderAll,idStats,setView:v=>{view=v}});"), content_type="text/html")
+            return r.fulfill(body=src.replace(HOOK, HOOK + " window.__J3=()=>({subAllChips,nbSubChip,USS_CH,explanation,byId,STATIC,dbg:()=>({st:USC_STATE,has:!!byId.usnb1,lec:!!STATIC.find(c=>c.pfx==='cbr'&&c.name==='Lecture 1 \u00b7 Fatty Acid Oxidation'&&!c.sub)}),S,usmleLoadEnc,uscLoad,mhChip,USN_CH,setOK:()=>{usmleOK=true},courseSecs,courseQ,renderAll,idStats,setView:v=>{view=v}});"), content_type="text/html")
         return r.continue_()
     pg.route("**/*", route)
     try:
@@ -263,10 +263,11 @@ def usmle_sets_problems(browser, base):
         pg.evaluate("()=>{ const J = __J3(); J.setOK(); J.uscLoad(); }")
         try: pg.wait_for_function("()=>__J3().dbg().st===2", timeout=20000)
         except Exception: pass
-        c = pg.evaluate("()=>{ const J = __J3(); const k = Object.keys(J.USN_CH)[0]; return {n: Object.keys(J.USN_CH).length, chip: k ? J.mhChip(k) : '', sub: J.nbSubChip('cbr'), dbg: J.dbg()}; }")
+        c = pg.evaluate("()=>{ const J = __J3(); const k = Object.keys(J.USN_CH)[0]; return {n: Object.keys(J.USN_CH).length, chip: k ? J.mhChip(k) : '', sub: J.nbSubChip('cbr'), all: J.subAllChips('cbr'), dbg: J.dbg()}; }")
         bad = []
         h = pg.evaluate("()=>{ const J = __J3(), q = J.byId.usf991; return J.explanation(q, [0,1], {ans:{[q.id]:q.a}, chgq:{}}); }")
         if "data-aitutor" not in h or 'class="aibody" hidden' not in h: bad.append("the AI Tutor button is missing or its text is not hidden until clicked")
+        if "UWorld" not in c["all"] or "Mehlman" not in c["all"]: bad.append("the all-UWorld and all-Mehlman chips do not appear at the bottom of the subject")
         if "NBME" not in c["sub"]: bad.append("the NBME chip does not appear at the top of its subject")
         if c["n"] != 1 or "Mehlman" not in c["chip"]: bad.append("the Mehlman chip does not appear on its lecture " + str(c)[:150])
         if r["boxes"] != 3: bad.append("the USMLE dashboard does not show the two boxes")
