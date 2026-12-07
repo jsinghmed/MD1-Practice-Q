@@ -7,12 +7,16 @@
     {
      "t": "2026-12-07T21:33:42Z",
      "text": "Reading the slides"
+    },
+    {
+     "t": "2026-12-07T21:36:32Z",
+     "text": "Writing the lecture questions"
     }
    ],
    "robot": "Builder",
    "state": "working",
-   "step": "Reading the slides",
-   "t": "2026-12-07T21:33:42Z"
+   "step": "Writing the lecture questions",
+   "t": "2026-12-07T21:36:32Z"
   },
   "sams": {
    "task": "SAMS routine check",
@@ -50,14 +54,6 @@
   }
  },
  "feed": [
-  {
-   "t": "2026-12-06T20:46:47Z",
-   "desk": "qbank",
-   "robot": "Builder",
-   "state": "working",
-   "task": "Stripe subscriptions: $15/month net, semester plan",
-   "text": "Working out prices that cover Stripe's fees"
-  },
   {
    "t": "2026-12-06T20:47:13Z",
    "desk": "qbank",
@@ -529,7 +525,15 @@
    "state": "working",
    "task": "Transport of Gases lecture",
    "text": "Reading the slides"
+  },
+  {
+   "t": "2026-12-07T21:36:32Z",
+   "desk": "qbank",
+   "robot": "Builder",
+   "state": "working",
+   "task": "Transport of Gases lecture",
+   "text": "Writing the lecture questions"
   }
  ],
- "updated": "2026-12-07T21:33:42Z"
+ "updated": "2026-12-07T21:36:32Z"
 }
