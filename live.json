@@ -2,21 +2,17 @@
  "about": "Live status for the SAMS office, written by tests/live_status.py. Public: no names, emails or keys.",
  "work": {
   "qbank": {
-   "task": "Re-request bug",
+   "task": "Restore wrongly lapsed accounts",
    "steps": [
     {
-     "t": "2026-12-07T02:52:52Z",
-     "text": "Fixing approvals being ignored by the 7-day rule"
-    },
-    {
-     "t": "2026-12-07T02:54:00Z",
-     "text": "Early re-request bug fixed (quiet update)"
+     "t": "2026-12-07T03:04:49Z",
+     "text": "Adding the restore step to the admin page"
     }
    ],
    "robot": "Guard",
-   "state": "done",
-   "step": "Early re-request bug fixed (quiet update)",
-   "t": "2026-12-07T02:54:00Z"
+   "state": "working",
+   "step": "Adding the restore step to the admin page",
+   "t": "2026-12-07T03:04:49Z"
   },
   "sams": {
    "task": "SAMS routine",
@@ -54,14 +50,6 @@
   }
  },
  "feed": [
-  {
-   "t": "2026-12-05T16:00:33Z",
-   "desk": "usmle",
-   "robot": "Librarian",
-   "state": "done",
-   "task": "Mehlman chip on lectures from the NBME Biochemistry set",
-   "text": "Mehlman chip on 9 CRS Biochemistry lectures (76 questions)"
-  },
   {
    "t": "2026-12-05T16:08:44Z",
    "desk": "usmle",
@@ -533,7 +521,15 @@
    "state": "done",
    "task": "Re-request bug",
    "text": "Early re-request bug fixed (quiet update)"
+  },
+  {
+   "t": "2026-12-07T03:04:49Z",
+   "desk": "qbank",
+   "robot": "Guard",
+   "state": "working",
+   "task": "Restore wrongly lapsed accounts",
+   "text": "Adding the restore step to the admin page"
   }
  ],
- "updated": "2026-12-07T02:54:00Z"
+ "updated": "2026-12-07T03:04:49Z"
 }
