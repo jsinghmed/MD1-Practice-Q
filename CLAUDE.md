@@ -57,6 +57,9 @@ personal emails, private student information or restricted material in it.
   bank files (owner approved, Dec 2026). The owner gives the key in that chat; never write it into the repository.
   Other sessions never edit them. After every lecture push, post a message to the `usmle` desk in `hq.json` naming the
   exact lecture key (`"<prefix>|<lecture name>"`) instead of asking the owner to relay it.
+- New lectures are also checked against the UWorld set (the USMLE bank) and the Mehlman set (NBME Biochemistry, prefix `usnb`).
+  The USMLE chat adds a "UWorld" chip and a "Mehlman" chip when questions fit, as a quiet update. The "UWorld ID" chip is
+  different: it only copies UWorld question IDs for the Anki cards and opens no questions.
 
 ## Look and content
 - Professional look: no emojis before stats; class stats show percent correct only.
