@@ -318,7 +318,7 @@
   }
 
   function ready(){
-    actAt = 0; markAct(); synced = true; idleNote = "";
+    synced = true; idleNote = "";
     hideGate();
     accountChip();
     if (unsubUser) unsubUser();
@@ -373,39 +373,18 @@
     location.reload();
   }
 
-  // ---------------- sign out after an hour away ----------------
-  // Activity is shared by all tabs. After 60 minutes with no clicks, keys or scrolling (and never during a timed
-  // block), the person is signed out and sees the sign-in screen; the browser can fill in their email and password.
-  // Progress is kept on this device and in the cloud, so nothing is lost.
-  const IDLE_MS = 60 * 60 * 1000, ACT = "jj-act";
-  const lastAct = () => +localStorage.getItem(ACT) || 0;
-  let actAt = 0;
-  function markAct(){ const n = Date.now(); if (n - actAt < 20000) return; actAt = n; try { localStorage.setItem(ACT, String(n)); } catch(e){} }
-  const idleGone = () => { const a = lastAct(); return a && Date.now() - a > IDLE_MS && !(window.JJ_TIMED && window.JJ_TIMED()) && !(window.JJ_POMO_BUSY && window.JJ_POMO_BUSY()); };
-  ["pointerdown","keydown","wheel","touchstart"].forEach(t=>document.addEventListener(t, markAct, {capture:true, passive:true}));
-  let idleOut = false, synced = false, idleNote = "";
-  async function idleSignOut(){
-    if (idleOut || !user) return; idleOut = true;
-    const cur = localStorage.getItem(KEY);
-    if (synced && cur && cur !== lastUploaded && !kicked && !window.JJ_HOLD) { try { await upload(cur, "idle"); } catch(e){} }   // only a session that finished syncing may upload
-    try { localStorage.removeItem(ACT); } catch(e){}
-    synced = false; idleNote = "You were signed out after an hour away. Sign in to carry on where you left off."; gateSignIn(); gateStatus(idleNote); showGate();
-    try { await auth.signOut(); } catch(e){}
-    idleOut = false;
-  }
-  setInterval(()=>{ if (user && gate.hidden && idleGone()) idleSignOut(); }, 60000);
-  document.addEventListener("visibilitychange", ()=>{ if (!document.hidden && user && idleGone()) idleSignOut(); });
+  // Signed-in people stay signed in until they sign out themselves (the sign-out after an hour away was removed, Dec 2026).
+  let synced = false, idleNote = "";
 
   // ---------------- boot ----------------
   function load(src){ return new Promise((res, rej)=>{ const s = document.createElement("script"); s.src = SDK + src; s.onload = res; s.onerror = ()=>rej(new Error("load " + src)); document.head.appendChild(s); }); }
   // Signed in on this browser before? Go straight in while Google confirms it; only signed-out visitors see the sign-in screen.
-  if (getMark().uid && !idleGone()) hideGate(); else showGate();
+  if (getMark().uid) hideGate(); else showGate();
   load("firebase-app-compat.js").then(()=>Promise.all([load("firebase-auth-compat.js"), load("firebase-firestore-compat.js")])).then(()=>{
     firebase.initializeApp(CFG);
     auth = firebase.auth(); db = firebase.firestore();
     auth.getRedirectResult().catch(e=>{ if (e && e.code) gateStatus("Couldn't sign in: " + (e.message || e.code), true); });
     auth.onAuthStateChanged(u=>{
-      if (u && idleGone()) { user = u; idleSignOut(); return; }   // came back after more than an hour away
       if (u) { afterSignIn(u); }
       else { user = null; if (!kicked) { gateSignIn(); if (idleNote) gateStatus(idleNote); } showGate(); }
     });
