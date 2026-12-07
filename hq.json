@@ -1,6 +1,6 @@
 {
   "about": "Project HQ for the SAMS office. One desk per project chat. This file is public: no names, emails, keys or student information. Claude updates the desk it worked on at the end of every session. Desks talk to each other through \"messages\": a chat posts {id, from, to, date, status: open, text}; the receiving chat handles it at its next session and sets status done with a one-line reply.",
-  "updated": "2026-12-06",
+  "updated": "2026-12-07",
   "desks": [
     {
       "id": "qbank",
@@ -113,7 +113,8 @@
         "USMLE chip on the 5 Genetics lectures",
         "Added Gas Exchange (40 questions)",
         "Library overviews done for Physiology, Biochemistry, Immunology, Genetics, Embryology and Histology",
-        "A-Z Index added to the library; answer choices and quiz-style content removed from it"
+        "A-Z Index added to the library; answer choices and quiz-style content removed from it",
+        "Mehlman Physiology set (683 questions) added with AI Tutor on every question"
       ],
       "decisions": [
         "USMLE bank, library and link changes are always quiet updates.",
@@ -124,7 +125,7 @@
         "USMLE links are admin-only, stored encrypted, and matched by general topic, not difficulty.",
         "Another chat edits the same repository: pull first, keep edits small and separate."
       ],
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "sehajleen",
