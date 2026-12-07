@@ -1,171 +1,172 @@
 {
- "about": "Project HQ for the SAMS office. One desk per project chat. This file is public: no names, emails, keys or student information. Claude updates the desk it worked on at the end of every session. Desks talk to each other through \"messages\": a chat posts {id, from, to, date, status: open, text}; the receiving chat handles it at its next session and sets status done with a one-line reply.",
- "updated": "2026-12-06",
- "desks": [
-  {
-   "id": "qbank",
-   "name": "JJ QBank",
-   "job": "Lecture questions and the main site",
-   "color": "#2563eb",
-   "status": "Medical Library pilot is live for admins: Subject, topic, then one article. Carbohydrate and energy metabolism is written.",
-   "todo": [
-    "Add USMLE bank figures to the carbohydrate article (needs the USMLE chat)",
-    "Write the other Medical Library topics in batches",
-    "Add the 5 biochemistry questions to the end of the CRS Biochemistry NBME bank (from the Sehajleen chat)",
-    "Apply the new question interface to that whole bank",
-    "Link each of the 5 questions to its matching 3D tool"
-   ],
-   "waiting": [
-    "Review the carbohydrate pilot article",
-    "Approve removing the earlier short TCA and electron transport notes",
-    "Rewrite the 5 biochemistry questions in original wording? They use a commercial bank's wording and the site is public",
-    "Confirm Question 2's answer (B) of the 5 biochemistry questions; it was inferred from the explanation",
-    "Check the COPD TBL answers against the professor's key: 1 B, 2 C, 3 D, 4 A, 5 C, 6 B, 7 D, 8 A, 9 C, 10 B, Case 1 C, Case 2 B",
-    "Decide on making the site private: Cloudflare Pages plus Cloudflare Access, free under 50 users"
-   ],
-   "done": [
-    "2026-12-05: Every mock exam now uses an exam-software style screen (number strip with scrollbar, flag, cross-out eye, Previous/Next); NBME and QBank timed tests keep the USMLE screen",
-    "2026-12-05: New Ethics Final Mock: 50 original questions weighted to the final blueprint, kept out of the QBank so the mock stays unseen",
-    "2026-12-04: SAMS shows live work: robots light up with what each session is doing, and new updates load on their own",
-    "2026-12-04: Live site monitor checks jjqbank.com every hour and opens a GitHub issue if anything breaks",
-    "2026-12-04: USMLE chip shows progress and a checkmark when done",
-    "2026-12-04: Medical Genetics Final study guide",
-    "2026-12-04: CRS Physiology Lecture 18 Gas Exchange and the COPD TBL Professor Qs",
-    "2026-12-04: Study Planner: Anki quick add, roll over, exam countdown, templates, missed questions",
-    "2026-12-04: Medical Library new layout and carbohydrate pilot article"
-   ],
-   "decisions": [
-    "Never reset saved progress: new questions go at the end of a section.",
-    "Lecture updates: What's new says only that the new slide questions were added.",
-    "Explanations are in depth and explain why every wrong choice is wrong.",
-    "Professor-provided review questions are tagged Professor Q, without a name.",
-    "Medical Library: subject, then topic, then one long article with figures, clinical applications, summary and high-yield takeaways.",
-    "Medical Library stays admin-only for now; old notes are removed only with approval.",
-    "The 5 biochemistry questions join the existing CRS Biochemistry NBME bank, not a separate quiz; their explanations are kept.",
-    "Only the USMLE chat adds USMLE links; each lecture report ends with a paste-ready lecture key.",
-    "The NBME bank and guide are named Respiratory, not Respiratory & Blood.",
-    "Every session posts its main steps live with tests/live_status.py so SAMS shows the work as it happens.",
-    "All mock exams use the exam-software style screen with no layout switch; NBME dashboard and QBank timed tests keep the USMLE screen."
-   ],
-   "updated": "2026-12-05"
-  },
-  {
-   "id": "sams",
-   "name": "SAMS site",
-   "job": "Owner-only office that watches the site",
-   "color": "#7c3aed",
-   "status": "SAMS office is running with automated checks and the scheduled check-up.",
-   "todo": [],
-   "waiting": [
-    "Approve or skip the Dr. Sage suggestion: balance choice lengths in up to 10 CVS Final Practice Quiz questions"
-   ],
-   "updated": "2026-12-05",
-   "done": [
-    "2026-12-05: Scheduled check-up: checks and live monitor healthy; one Dr. Sage suggestion posted",
-    "2026-12-05: Second Opinion reviewed 80 more CRS Physiology questions (circulations, heart sounds, murmurs, study guide); 1 finding",
-    "2026-12-05: Second Opinion reviewed 40 Gas Exchange questions (Lecture 18 and its NBME); no problems found",
-    "2026-12-04: Scheduled 40-question medical review turned off",
-    "Wrote the site rulebook, automated checks and the scheduled check-up routine",
-    "Built the owner-only SAMS office with a 3D room and moving robots",
-    "Added a student-style tester: questions, 3D links, library and planner",
-    "Ran the first Second Opinion review and pushed the approved fixes",
-    "Added Project HQ with an office per project"
-   ],
-   "decisions": [
-    "SAMS changes are always quiet updates.",
-    "Every button does something real; never show made-up status or numbers.",
-    "The scheduled check-up follows tests/ROUTINE.md.",
-    "Run the full checks before any push; never push if they fail.",
-    "Fix code errors, broken pages and links, layout faults and missing figures without asking.",
-    "Ask first about answer keys, question meaning, medical content and deletions.",
-    "Dr. Sage is fictional: one small, measurable suggestion at a time, nothing live without approval.",
-    "Claude only for now; Gemini is on hold.",
-    "The SAMS chat has USMLE bank access, like the USMLE chat; the key is never stored in the repository.",
-    "The scheduled Second Opinion medical review is off; run it only when the owner asks."
-   ]
-  },
-  {
-   "id": "usmle",
-   "name": "USMLE questions",
-   "job": "USMLE-style bank inside JJ QBank (admin only)",
-   "color": "#0f766e",
-   "status": "Admin-only USMLE Bank, Medical Library and lecture links are live: 48 of 49 CRS lectures, the 5 Genetics lectures and CRS Physiology Lecture 18 are linked.",
-   "todo": [
-    "Add the other NBME forms as the owner sends them (each form is its own set in the NBME box)",
-    "Add each new CRS lecture to the USMLE link list (the lecture chat sends the exact lecture key)",
-    "Make the NBME Biochemistry percent-correct live, starting from the percentages in the document",
-    "Write library overviews for Pathophysiology (176 topics), then Anatomy (195 topics)",
-    "Fix the one library entry that still has quiz-style wording",
-    "Optional: link MSK and other courses, or link at question level instead of lecture level"
-   ],
-   "waiting": [
-    "Pick the module-switcher redesign (recommended: two-column menu with progress and a search box)",
-    "Supply images for missing exhibits: Pathophysiology 033, 327, 404 and 211 (audio); Immunology 024 and 037",
-    "Decide whether to send full, uncropped figures to replace the cropped ones",
-    "Decide what comes next: question-level links or other courses"
-   ],
-   "done": [
-    "2026-12-06: Added the NBME box (forms, one set per form) with Form 27 (200 questions) and an AI Tutor button that stays hidden until clicked",
-    "2026-12-05: Added the NBME Biochemistry set (566 questions) as its own section in the USMLE module, separate from USMLE links; percentages show after answering",
-    "2026-12-05: Fixed USMLE bank pictures not showing (they filled in hidden copies); added a check so it cannot come back",
-    "USMLE chip on CRS lectures opens the matched questions as a quiz (837 links across 514 questions; Heart Tubes has no match)",
-    "USMLE chip on the 5 Genetics lectures",
-    "Added Gas Exchange (40 questions)",
-    "Library overviews done for Physiology, Biochemistry, Immunology, Genetics, Embryology and Histology",
-    "A-Z Index added to the library; answer choices and quiz-style content removed from it"
-   ],
-   "decisions": [
-    "USMLE bank, library and link changes are always quiet updates.",
-    "Only the USMLE chat and the SAMS chat hold the usc.bin key; other sessions never edit usc.bin.",
-    "After every lecture push, the USMLE chat gets the lecture key line to paste.",
-    "Keep existing question text as written.",
-    "The library is a reference (overview, figures, index), not quiz material: no answer choices, question IDs or vignette wording.",
-    "USMLE links are admin-only, stored encrypted, and matched by general topic, not difficulty.",
-    "Another chat edits the same repository: pull first, keep edits small and separate."
-   ],
-   "updated": "2026-12-05"
-  },
-  {
-   "id": "sehajleen",
-   "name": "Sehajleen Step",
-   "job": "Separate repository: search across the Mehlman PDFs",
-   "color": "#ea8a1a",
-   "repo": "jsinghmed/Sehajleen-Step",
-   "status": "The Mehlman PDF search site is live. Phrase search, in-page highlighting and the speed-ups are built and tested; which app.js version is live is unconfirmed.",
-   "todo": [
-    "Compress any new PDF over 25 MB before upload",
-    "Delete the stray PDFs uploaded to the repository's top level",
-    "Run text recognition on any scanned PDF without selectable text, if one comes up"
-   ],
-   "waiting": [
-    "Upload the latest app.js so the plain-text preview is gone (last answer: leave it as is)"
-   ],
-   "done": [
-    "Phrase-only multi-word search, with abbreviations still matching",
-    "In-page highlighting with next/previous match arrows, zoom and page navigation",
-    "Faster PDF loading: preloading, partial downloads and parallel drawing; plain-text preview removed",
-    "Compressed 5 new PDFs (28-53 MB down to 2-4 MB) with identical text",
-    "Built a clickable preview of a new question interface with 5 biochemistry questions, handed to the JJ QBank chat"
-   ],
-   "decisions": [
-    "Multi-word searches match only as a phrase; if nothing matches, fall back to separate words and say so.",
-    "Search and highlighting only work on PDFs with selectable text.",
-    "Big PDFs are compressed for upload with their text kept identical.",
-    "New PDFs go in the pdfs folder; the index rebuilds automatically.",
-    "Any new top-level site file must be added to the workflow's copy list.",
-    "Uploads to this repository are done by the owner through GitHub's web page."
-   ]
-  }
- ],
- "messages": [
-  {
-   "id": "m1",
-   "from": "qbank",
-   "to": "usmle",
-   "date": "2026-12-04",
-   "status": "done",
-   "text": "Check that all 5 Genetics lectures have USMLE links and add any that are missing: cgn|LMS Quiz 8 · Regulation of Gene Expression, cgn|LMS Quiz 9 · Signal Transduction, cgn|LMS Quiz 10 · Gene Mutation & Trinucleotide Repeats, cgn|Final Exam Prep · Blueprint Practice, cgn|Final Review · Molecular Methods & Inheritance.",
-   "reply": "Already done: the USMLE desk status shows all 5 Genetics lectures are linked."
-  }
- ]
+  "about": "Project HQ for the SAMS office. One desk per project chat. This file is public: no names, emails, keys or student information. Claude updates the desk it worked on at the end of every session. Desks talk to each other through \"messages\": a chat posts {id, from, to, date, status: open, text}; the receiving chat handles it at its next session and sets status done with a one-line reply.",
+  "updated": "2026-12-06",
+  "desks": [
+    {
+      "id": "qbank",
+      "name": "JJ QBank",
+      "job": "Lecture questions and the main site",
+      "color": "#2563eb",
+      "status": "Medical Library pilot is live for admins: Subject, topic, then one article. Carbohydrate and energy metabolism is written.",
+      "todo": [
+        "Add USMLE bank figures to the carbohydrate article (needs the USMLE chat)",
+        "Write the other Medical Library topics in batches",
+        "Add the 5 biochemistry questions to the end of the CRS Biochemistry NBME bank (from the Sehajleen chat)",
+        "Apply the new question interface to that whole bank",
+        "Link each of the 5 questions to its matching 3D tool"
+      ],
+      "waiting": [
+        "Review the carbohydrate pilot article",
+        "Approve removing the earlier short TCA and electron transport notes",
+        "Rewrite the 5 biochemistry questions in original wording? They use a commercial bank's wording and the site is public",
+        "Confirm Question 2's answer (B) of the 5 biochemistry questions; it was inferred from the explanation",
+        "Check the COPD TBL answers against the professor's key: 1 B, 2 C, 3 D, 4 A, 5 C, 6 B, 7 D, 8 A, 9 C, 10 B, Case 1 C, Case 2 B",
+        "Decide on making the site private: Cloudflare Pages plus Cloudflare Access, free under 50 users"
+      ],
+      "done": [
+        "2026-12-05: Every mock exam now uses an exam-software style screen (number strip with scrollbar, flag, cross-out eye, Previous/Next); NBME and QBank timed tests keep the USMLE screen",
+        "2026-12-05: New Ethics Final Mock: 50 original questions weighted to the final blueprint, kept out of the QBank so the mock stays unseen",
+        "2026-12-04: SAMS shows live work: robots light up with what each session is doing, and new updates load on their own",
+        "2026-12-04: Live site monitor checks jjqbank.com every hour and opens a GitHub issue if anything breaks",
+        "2026-12-04: USMLE chip shows progress and a checkmark when done",
+        "2026-12-04: Medical Genetics Final study guide",
+        "2026-12-04: CRS Physiology Lecture 18 Gas Exchange and the COPD TBL Professor Qs",
+        "2026-12-04: Study Planner: Anki quick add, roll over, exam countdown, templates, missed questions",
+        "2026-12-04: Medical Library new layout and carbohydrate pilot article"
+      ],
+      "decisions": [
+        "Never reset saved progress: new questions go at the end of a section.",
+        "Lecture updates: What's new says only that the new slide questions were added.",
+        "Explanations are in depth and explain why every wrong choice is wrong.",
+        "Professor-provided review questions are tagged Professor Q, without a name.",
+        "Medical Library: subject, then topic, then one long article with figures, clinical applications, summary and high-yield takeaways.",
+        "Medical Library stays admin-only for now; old notes are removed only with approval.",
+        "The 5 biochemistry questions join the existing CRS Biochemistry NBME bank, not a separate quiz; their explanations are kept.",
+        "Only the USMLE chat adds USMLE links; each lecture report ends with a paste-ready lecture key.",
+        "The NBME bank and guide are named Respiratory, not Respiratory & Blood.",
+        "Every session posts its main steps live with tests/live_status.py so SAMS shows the work as it happens.",
+        "All mock exams use the exam-software style screen with no layout switch; NBME dashboard and QBank timed tests keep the USMLE screen."
+      ],
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "sams",
+      "name": "SAMS site",
+      "job": "Owner-only office that watches the site",
+      "color": "#7c3aed",
+      "status": "SAMS office is running with automated checks and the scheduled check-up.",
+      "todo": [],
+      "waiting": [
+        "Approve or skip the Dr. Sage suggestion: balance choice lengths in up to 10 CVS Final Practice Quiz questions"
+      ],
+      "updated": "2026-12-05",
+      "done": [
+        "2026-12-05: Scheduled check-up: checks and live monitor healthy; one Dr. Sage suggestion posted",
+        "2026-12-05: Second Opinion reviewed 80 more CRS Physiology questions (circulations, heart sounds, murmurs, study guide); 1 finding",
+        "2026-12-05: Second Opinion reviewed 40 Gas Exchange questions (Lecture 18 and its NBME); no problems found",
+        "2026-12-04: Scheduled 40-question medical review turned off",
+        "Wrote the site rulebook, automated checks and the scheduled check-up routine",
+        "Built the owner-only SAMS office with a 3D room and moving robots",
+        "Added a student-style tester: questions, 3D links, library and planner",
+        "Ran the first Second Opinion review and pushed the approved fixes",
+        "Added Project HQ with an office per project"
+      ],
+      "decisions": [
+        "SAMS changes are always quiet updates.",
+        "Every button does something real; never show made-up status or numbers.",
+        "The scheduled check-up follows tests/ROUTINE.md.",
+        "Run the full checks before any push; never push if they fail.",
+        "Fix code errors, broken pages and links, layout faults and missing figures without asking.",
+        "Ask first about answer keys, question meaning, medical content and deletions.",
+        "Dr. Sage is fictional: one small, measurable suggestion at a time, nothing live without approval.",
+        "Claude only for now; Gemini is on hold.",
+        "The SAMS chat has USMLE bank access, like the USMLE chat; the key is never stored in the repository.",
+        "The scheduled Second Opinion medical review is off; run it only when the owner asks."
+      ]
+    },
+    {
+      "id": "usmle",
+      "name": "USMLE questions",
+      "job": "USMLE-style bank inside JJ QBank (admin only)",
+      "color": "#0f766e",
+      "status": "Admin-only USMLE Bank, Medical Library and lecture links are live: 48 of 49 CRS lectures, the 5 Genetics lectures and CRS Physiology Lecture 18 are linked.",
+      "todo": [
+        "Add the other NBME forms as the owner sends them (each form is its own set in the NBME box)",
+        "Add each new CRS lecture to the USMLE link list (the lecture chat sends the exact lecture key)",
+        "Make the NBME Biochemistry percent-correct live, starting from the percentages in the document",
+        "Write library overviews for Pathophysiology (176 topics), then Anatomy (195 topics)",
+        "Fix the one library entry that still has quiz-style wording",
+        "Optional: link MSK and other courses, or link at question level instead of lecture level"
+      ],
+      "waiting": [
+        "Pick the module-switcher redesign (recommended: two-column menu with progress and a search box)",
+        "Supply images for missing exhibits: Pathophysiology 033, 327, 404 and 211 (audio); Immunology 024 and 037",
+        "Decide whether to send full, uncropped figures to replace the cropped ones",
+        "Decide what comes next: question-level links or other courses"
+      ],
+      "done": [
+        "2026-12-06: Added NBME Form 26 (200 questions) as its own set in the NBME box, with AI Tutor; 76 questions linked to the five CRS subject NBME chips",
+        "2026-12-06: Added the NBME box (forms, one set per form) with Form 27 (200 questions) and an AI Tutor button that stays hidden until clicked",
+        "2026-12-05: Added the NBME Biochemistry set (566 questions) as its own section in the USMLE module, separate from USMLE links; percentages show after answering",
+        "2026-12-05: Fixed USMLE bank pictures not showing (they filled in hidden copies); added a check so it cannot come back",
+        "USMLE chip on CRS lectures opens the matched questions as a quiz (837 links across 514 questions; Heart Tubes has no match)",
+        "USMLE chip on the 5 Genetics lectures",
+        "Added Gas Exchange (40 questions)",
+        "Library overviews done for Physiology, Biochemistry, Immunology, Genetics, Embryology and Histology",
+        "A-Z Index added to the library; answer choices and quiz-style content removed from it"
+      ],
+      "decisions": [
+        "USMLE bank, library and link changes are always quiet updates.",
+        "Only the USMLE chat and the SAMS chat hold the usc.bin key; other sessions never edit usc.bin.",
+        "After every lecture push, the USMLE chat gets the lecture key line to paste.",
+        "Keep existing question text as written.",
+        "The library is a reference (overview, figures, index), not quiz material: no answer choices, question IDs or vignette wording.",
+        "USMLE links are admin-only, stored encrypted, and matched by general topic, not difficulty.",
+        "Another chat edits the same repository: pull first, keep edits small and separate."
+      ],
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "sehajleen",
+      "name": "Sehajleen Step",
+      "job": "Separate repository: search across the Mehlman PDFs",
+      "color": "#ea8a1a",
+      "repo": "jsinghmed/Sehajleen-Step",
+      "status": "The Mehlman PDF search site is live. Phrase search, in-page highlighting and the speed-ups are built and tested; which app.js version is live is unconfirmed.",
+      "todo": [
+        "Compress any new PDF over 25 MB before upload",
+        "Delete the stray PDFs uploaded to the repository's top level",
+        "Run text recognition on any scanned PDF without selectable text, if one comes up"
+      ],
+      "waiting": [
+        "Upload the latest app.js so the plain-text preview is gone (last answer: leave it as is)"
+      ],
+      "done": [
+        "Phrase-only multi-word search, with abbreviations still matching",
+        "In-page highlighting with next/previous match arrows, zoom and page navigation",
+        "Faster PDF loading: preloading, partial downloads and parallel drawing; plain-text preview removed",
+        "Compressed 5 new PDFs (28-53 MB down to 2-4 MB) with identical text",
+        "Built a clickable preview of a new question interface with 5 biochemistry questions, handed to the JJ QBank chat"
+      ],
+      "decisions": [
+        "Multi-word searches match only as a phrase; if nothing matches, fall back to separate words and say so.",
+        "Search and highlighting only work on PDFs with selectable text.",
+        "Big PDFs are compressed for upload with their text kept identical.",
+        "New PDFs go in the pdfs folder; the index rebuilds automatically.",
+        "Any new top-level site file must be added to the workflow's copy list.",
+        "Uploads to this repository are done by the owner through GitHub's web page."
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "id": "m1",
+      "from": "qbank",
+      "to": "usmle",
+      "date": "2026-12-04",
+      "status": "done",
+      "text": "Check that all 5 Genetics lectures have USMLE links and add any that are missing: cgn|LMS Quiz 8 · Regulation of Gene Expression, cgn|LMS Quiz 9 · Signal Transduction, cgn|LMS Quiz 10 · Gene Mutation & Trinucleotide Repeats, cgn|Final Exam Prep · Blueprint Practice, cgn|Final Review · Molecular Methods & Inheritance.",
+      "reply": "Already done: the USMLE desk status shows all 5 Genetics lectures are linked."
+    }
+  ]
 }
