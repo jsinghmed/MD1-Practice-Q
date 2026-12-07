@@ -105,7 +105,6 @@
         "Decide what comes next: question-level links or other courses"
       ],
       "done": [
-        "USMLE chip on CRS lectures opens the matched questions as a quiz (837 links across 514 questions; Heart Tubes has no match)",
         "USMLE chip on the 5 Genetics lectures",
         "Added Gas Exchange (40 questions)",
         "Library overviews done for Physiology, Biochemistry, Immunology, Genetics, Embryology and Histology",
@@ -114,7 +113,8 @@
         "Mehlman Physiology linked to CRS Physiology lecture chips; 14 irregular explanations fixed",
         "Mehlman set labels shortened to Biochemistry and Physiology",
         "Boxed explanation layout (AI Tutor on top, bottom line, no duplicate takeaway) applied to Mehlman, NBME forms and UWorld",
-        "Removed AI Tutor text that was pasted into 15 NBME form explanations (it stays in the AI Tutor)"
+        "Removed AI Tutor text that was pasted into 15 NBME form explanations (it stays in the AI Tutor)",
+        "Cleaned one more NBME form explanation with pasted AI text and a stray footnote marker in UWorld Physiology"
       ],
       "decisions": [
         "USMLE bank, library and link changes are always quiet updates.",
