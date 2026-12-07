@@ -37,23 +37,19 @@
     {
      "t": "2026-12-07T01:05:07Z",
      "text": "Reading the Form 27 document"
+    },
+    {
+     "t": "2026-12-07T01:07:23Z",
+     "text": "Adding the NBME box and AI Tutor button to the site"
     }
    ],
-   "robot": "Librarian",
+   "robot": "Builder",
    "state": "working",
-   "step": "Reading the Form 27 document",
-   "t": "2026-12-07T01:05:07Z"
+   "step": "Adding the NBME box and AI Tutor button to the site",
+   "t": "2026-12-07T01:07:23Z"
   }
  },
  "feed": [
-  {
-   "t": "2026-12-05T00:13:52Z",
-   "desk": "qbank",
-   "robot": "Builder",
-   "state": "working",
-   "task": "Make SAMS show live work",
-   "text": "Testing the live view and running the site checks"
-  },
   {
    "t": "2026-12-05T00:24:40Z",
    "desk": "qbank",
@@ -525,7 +521,15 @@
    "state": "working",
    "task": "Question toolbar spacing",
    "text": "Fixing the toolbar class name clash"
+  },
+  {
+   "t": "2026-12-07T01:07:23Z",
+   "desk": "usmle",
+   "robot": "Builder",
+   "state": "working",
+   "task": "NBME box: Form 27 (200 questions) with AI Tutor",
+   "text": "Adding the NBME box and AI Tutor button to the site"
   }
  ],
- "updated": "2026-12-07T01:06:56Z"
+ "updated": "2026-12-07T01:07:23Z"
 }
