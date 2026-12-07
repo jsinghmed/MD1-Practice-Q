@@ -300,6 +300,13 @@ def main():
                 try:
                     if re.search(m.group(2).replace("\\/", "/"), neutral, re.I): issue("syntax", "Mehlman rule fires on plain text: " + m.group(5))
                 except re.error: pass
+        # one CSS class name must not style two different things (the toolbar split buttons once got the explanation grid)
+        css = "\n".join(re.findall(r"<style[^>]*>(.*?)</style>", idx, re.S))
+        top = re.findall(r"(?m)^\.([a-zA-Z][\w-]*)\{display:(\w[\w-]*)", css)
+        seen = {}
+        for cls, disp in top:
+            if cls in seen and seen[cls] != disp: issue("syntax", f"CSS class .{cls} is defined twice with different layouts ({seen[cls]} and {disp})")
+            seen.setdefault(cls, disp)
         try: json.load(open(os.path.join(ROOT, "version.json"), encoding="utf-8"))["v"]
         except Exception: issue("syntax", "version.json is not valid")
 

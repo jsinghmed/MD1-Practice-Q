@@ -934,7 +934,7 @@ html.jjlock .cpick{visibility:hidden}
 .ubtn:hover{background:rgba(255,255,255,.1)}
 .ubtn.on{background:rgba(255,255,255,.2)}
 .ubtn .sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-left:4px;vertical-align:-1px}
-.usplit{display:inline-flex;align-items:center}
+.utsplit{display:inline-flex;align-items:center}
 .ucaret{height:50px;width:20px;border:none;background:none;color:#c3d2e2;font-size:11px;border-radius:6px;padding:0}
 .ucaret:hover{background:rgba(255,255,255,.1);color:#fff}
 .ubar .pop,.ufoot .pop{color:var(--text)}
@@ -3295,10 +3295,10 @@ function renderUBar(){
       <button class="uarrow" id="uNext" ${p===n-1?"disabled":""} aria-label="Next question" title="Next (→)">${uico("next",22)}</button>
     </div>
     <div class="ur">
-      <span class="menu hlmenu" id="hlMenu"><span class="usplit"><button class="ubtn ${mode==="hl"?"on":""}" id="hlBtn" title="Select text to highlight it. Highlight a highlighted part again to erase it.">${uico("hl")}<span class="lb">Highlight<i class="sw hl-${hlColor}"></i></span></button><button class="ucaret" id="hlCaret" title="Highlighter color" aria-label="Choose highlighter color">▾</button></span>
+      <span class="menu hlmenu" id="hlMenu"><span class="utsplit"><button class="ubtn ${mode==="hl"?"on":""}" id="hlBtn" title="Select text to highlight it. Highlight a highlighted part again to erase it.">${uico("hl")}<span class="lb">Highlight<i class="sw hl-${hlColor}"></i></span></button><button class="ucaret" id="hlCaret" title="Highlighter color" aria-label="Choose highlighter color">▾</button></span>
         <div class="pop hlpop"><div class="mi-h">HIGHLIGHTER COLOR</div>${HL_COLORS.map(x=>`<button class="mi" data-hlc="${x.k}"><span class="sw hl-${x.k}"></span>${x.name}<span class="ck" style="margin-left:auto">${hlColor===x.k?"✓":""}</span></button>`).join("")}
         <div class="mi-sep"></div><div class="hlhint">Highlight a highlighted part again to erase it. Tap a highlight to remove it.</div></div></span>`;
-  if (!timed) h += `<span class="menu gmenu" id="gMenu"><span class="usplit"><button class="ubtn" id="gBtn" title="Search this question on Google (new tab)">${uico("g")}<span class="lb">Google it</span></button><button class="ucaret" id="gCaret" title="Edit the search or type your own" aria-label="Google search options">▾</button></span>
+  if (!timed) h += `<span class="menu gmenu" id="gMenu"><span class="utsplit"><button class="ubtn" id="gBtn" title="Search this question on Google (new tab)">${uico("g")}<span class="lb">Google it</span></button><button class="ucaret" id="gCaret" title="Edit the search or type your own" aria-label="Google search options">▾</button></span>
         <div class="pop"><div class="mi-h">SEARCH GOOGLE</div><form class="gform" id="gForm"><input id="gIn" type="search" autocomplete="off" placeholder="Type anything to search…"><button class="btn primary" type="submit">Search</button></form>
         <div class="gnote">Pre-filled with this question${done?" and its answer":""} — edit it or type your own. Tip: select any words in the question or explanation to Google just those.</div></div></span>`;
   h += `<button class="ubtn ${uNotes?"on":""}" id="uNotes" title="Show or hide your note for this question">${uico("notes")}<span class="lb">Notes</span></button>`;
@@ -6941,7 +6941,7 @@ window.JJ_STATS = function(st){
 // ---- Updates: version.json says which version is live. When it's newer than this page, a card offers a refresh
 // (skips the logo intro). After a refresh to a new version, "What's new" lists every change since the last one seen.
 const JJ_VERSION = "2026-12-04b";
-const JJ_BUILD = "20261207001419";      // changes on every push, quiet ones included
+const JJ_BUILD = "20261207010749";      // changes on every push, quiet ones included
 const UPD_ICON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>';
 let updLater = "";
 async function updFetch(){ const r = await fetch("version.json?t=" + Date.now(), {cache:"no-store"}); if (!r.ok) throw new Error(r.status); return r.json(); }
