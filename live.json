@@ -45,23 +45,19 @@
     {
      "t": "2026-12-07T01:25:13Z",
      "text": "Checking how the subject chips render"
+    },
+    {
+     "t": "2026-12-07T01:26:59Z",
+     "text": "All-UWorld and all-Mehlman chips at the bottom of each CRS subject"
     }
    ],
    "robot": "Builder",
-   "state": "working",
-   "step": "Checking how the subject chips render",
-   "t": "2026-12-07T01:25:13Z"
+   "state": "done",
+   "step": "All-UWorld and all-Mehlman chips at the bottom of each CRS subject",
+   "t": "2026-12-07T01:26:59Z"
   }
  },
  "feed": [
-  {
-   "t": "2026-12-05T15:38:17Z",
-   "desk": "usmle",
-   "robot": "Builder",
-   "state": "done",
-   "task": "USMLE module: two boxes (USMLE style, NBME style)",
-   "text": "USMLE module now opens to USMLE style and NBME style boxes"
-  },
   {
    "t": "2026-12-05T15:50:21Z",
    "desk": "usmle",
@@ -533,7 +529,15 @@
    "state": "working",
    "task": "Subject-level UWorld, Mehlman and NBME chips",
    "text": "Checking how the subject chips render"
+  },
+  {
+   "t": "2026-12-07T01:26:59Z",
+   "desk": "usmle",
+   "robot": "Builder",
+   "state": "done",
+   "task": "Subject-level UWorld, Mehlman and NBME chips",
+   "text": "All-UWorld and all-Mehlman chips at the bottom of each CRS subject"
   }
  ],
- "updated": "2026-12-07T01:25:13Z"
+ "updated": "2026-12-07T01:26:59Z"
 }
