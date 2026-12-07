@@ -41,23 +41,19 @@
     {
      "t": "2026-12-07T20:55:21Z",
      "text": "Renaming picker labels to Biochemistry and Physiology"
+    },
+    {
+     "t": "2026-12-07T20:55:40Z",
+     "text": "Set labels renamed"
     }
    ],
    "robot": "Librarian",
-   "state": "working",
-   "step": "Renaming picker labels to Biochemistry and Physiology",
-   "t": "2026-12-07T20:55:21Z"
+   "state": "done",
+   "step": "Set labels renamed",
+   "t": "2026-12-07T20:55:40Z"
   }
  },
  "feed": [
-  {
-   "t": "2026-12-06T19:58:17Z",
-   "desk": "qbank",
-   "robot": "Mechanic",
-   "state": "working",
-   "task": "QBank: warn when filters hide questions",
-   "text": "Quick check, then pushing"
-  },
   {
    "t": "2026-12-06T19:58:26Z",
    "desk": "qbank",
@@ -529,7 +525,15 @@
    "state": "working",
    "task": "Rename Mehlman set labels",
    "text": "Renaming picker labels to Biochemistry and Physiology"
+  },
+  {
+   "t": "2026-12-07T20:55:40Z",
+   "desk": "usmle",
+   "robot": "Librarian",
+   "state": "done",
+   "task": "Rename Mehlman set labels",
+   "text": "Set labels renamed"
   }
  ],
- "updated": "2026-12-07T20:55:21Z"
+ "updated": "2026-12-07T20:55:40Z"
 }
