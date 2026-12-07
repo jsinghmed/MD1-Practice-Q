@@ -45,23 +45,19 @@
     {
      "t": "2026-12-07T01:14:56Z",
      "text": "Looking at the CRS subjects"
+    },
+    {
+     "t": "2026-12-07T01:15:48Z",
+     "text": "Linking Form 27 questions to CRS subjects (NBME chip per subject)"
     }
    ],
    "robot": "Librarian",
    "state": "working",
-   "step": "Looking at the CRS subjects",
-   "t": "2026-12-07T01:14:56Z"
+   "step": "Linking Form 27 questions to CRS subjects (NBME chip per subject)",
+   "t": "2026-12-07T01:15:48Z"
   }
  },
  "feed": [
-  {
-   "t": "2026-12-05T15:21:03Z",
-   "desk": "usmle",
-   "robot": "Librarian",
-   "state": "done",
-   "task": "Redo NBME Biochemistry figures from new document",
-   "text": "NBME Biochemistry figures moved to the right places"
-  },
   {
    "t": "2026-12-05T15:23:45Z",
    "desk": "usmle",
@@ -533,7 +529,15 @@
    "state": "working",
    "task": "NBME chip per CRS subject from Form 27",
    "text": "Looking at the CRS subjects"
+  },
+  {
+   "t": "2026-12-07T01:15:48Z",
+   "desk": "usmle",
+   "robot": "Librarian",
+   "state": "working",
+   "task": "NBME chip per CRS subject from Form 27",
+   "text": "Linking Form 27 questions to CRS subjects (NBME chip per subject)"
   }
  ],
- "updated": "2026-12-07T01:14:56Z"
+ "updated": "2026-12-07T01:15:48Z"
 }
