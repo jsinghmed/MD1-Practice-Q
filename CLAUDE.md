@@ -33,6 +33,11 @@ personal emails, private student information or restricted material in it.
 - Starred slide pages are high yield in full. Underlines and handwritten notes must be tested.
 - Easy: 1-2 layers. Hard: a long vignette needing 2-3 reasoning steps to ONE answer, never a multi-part answer.
 - Hard questions need plausible NBME-style distractors. Stay close to the slides.
+- NBME-style questions for new lecture slides are modeled on the NBME-style sets already on the site (the Mehlman set, prefix `usnb`,
+  and the NBME forms, `usf<form number>`): same formatting (clinical vignette stem, one "Which of the following..." lead-in,
+  lettered choices, answer-column notes for multi-column choices), the same kind of plausible same-category distractors,
+  the same way of asking, and the same explanation layout (Correct Answer, Incorrect Answer with each wrong choice explained,
+  then an Educational Takeaway). Questions stay original; never copy or closely reword those sets.
 - AI-written choices: no parentheses or over-explaining; the correct choice must not be longer than the others.
 - Explanations are in depth (3-4+ paragraphs) and explain why every wrong choice is wrong.
 - New questions, and all NBME-style questions, also get an "Explain" walk-through, including what may
