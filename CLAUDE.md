@@ -8,6 +8,9 @@ personal emails, private student information or restricted material in it.
    so add new questions at the END of a section. Never insert, delete or reorder questions or choices.
    Never rename a section prefix or the `msk-summative-v1` storage key.
 2. Changing an answer key or the meaning of an existing question needs the owner's approval first.
+2b. **Once approved, approved for good** (owner decision, Dec 2026). No inactivity or lapse rule may send an accepted
+   account back to "Must re-request", and nothing moves people into or out of that list automatically. Access is
+   withdrawn only by the owner blocking an account.
 3. Run `python tests/check.py` before any push. Do not push if it fails.
 4. Update `tests/baseline.json` (`--accept`) only after the owner approves, and never to hide a failure.
 

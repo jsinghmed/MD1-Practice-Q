@@ -152,7 +152,6 @@
   // New people must be approved by an admin. Accounts that already existed stay in if they were active in the
   // 7 days before approval was switched on (Nov 25, 2026); everyone else has to request again.
   const APPROVAL_CUTOFF = Date.UTC(2026, 10, 18, 21, 0);
-  const INACTIVE_MS = 7 * 24 * 60 * 60 * 1000;
   let unsubPend = null;
   function gatePending(lapsed){
     $("jjGateBody").innerHTML = `<h2>Request sent</h2><p style="margin:10px auto 16px">JJ QBank is invite only. ${lapsed ? "You haven't been on in over a week, so your access needs to be approved again. " : ""}Your request to join has been sent to the site owner. This page will open by itself as soon as you're approved, so you can leave it open or come back later.</p><p class="jjgnote" style="margin:0 auto 14px">Signed in as <b>${esc((user && user.email) || "")}</b></p><button class="jjglink" id="jjOther">Sign in with a different account</button>`;
@@ -263,9 +262,8 @@
       const ms = t => t && t.toMillis ? t.toMillis() : 0;
       if (!d0 || d0.approved === false) { pending = true; if (d0 && d0.approvedAt && !d0.requestedAt) lapsed = true; }
       else if (d0.approved === undefined) { if (ms(d0.lastSeen) < APPROVAL_CUTOFF) pending = true; }
-      // rolling rule: anyone away for more than 7 days has to request again. Any approval counts as activity,
-      // including one given from the "Must re-request" row before the person asked, so they aren't sent straight back.
-      else if (Math.max(ms(d0.lastSeen), ms(d0.approvedAt)) < Date.now() - INACTIVE_MS) { pending = true; lapsed = true; }
+      // Once approved, approved for good (owner decision, Dec 2026): there is no inactivity rule any more, so nobody
+      // who has been accepted is ever sent back to request access. Access is withdrawn only by blocking the account.
     }
 
     // email sign-ups typed their first and last name; Google accounts already carry their name

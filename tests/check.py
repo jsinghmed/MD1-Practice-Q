@@ -314,10 +314,16 @@ def main():
         for cls, disp in top:
             if cls in seen and seen[cls] != disp: issue("syntax", f"CSS class .{cls} is defined twice with different layouts ({seen[cls]} and {disp})")
             seen.setdefault(cls, disp)
-        # the 7-day re-request rule must count every approval as activity (approvals given before a new request were ignored)
+        # an approved account never lapses (owner decision, Dec 2026): no inactivity rule may send anyone back to re-request
         for f in ("auth.js", "admin.html"):
             src = open(os.path.join(ROOT, f), encoding="utf-8").read()
             if re.search(r"requestedAt \? ms\([\w.]*approvedAt\)", src): issue("syntax", f + ": the 7-day rule ignores approvals given without a request")
+            if re.search(r"INACTIVE_MS|7\s*\*\s*24\s*\*\s*60\s*\*\s*60\s*\*\s*1000", src): issue("syntax", f + ": an inactivity rule is back; approved accounts must stay approved until blocked")
+        # every script and style index.html loads must exist in the repo
+        idx = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
+        for src_attr in re.findall(r'<(?:script|link)[^>]+(?:src|href)="([^":#?]+)(?:\?[^"]*)?"', idx):
+            if src_attr.startswith(("http", "//", "data:", "mailto:")): continue
+            if not os.path.exists(os.path.join(ROOT, src_attr)): issue("syntax", "index.html loads " + src_attr + ", which is not in the repo")
         # no professor's name may appear in anything a student sees (owner decision, Dec 2026)
         names = re.compile(r"Sampath's Q|Maria's Q|Shetty Practice Q|Dr\. Shetty|Dr\. Sampath|Taala-Bayubay")
         for f in sorted(glob.glob(os.path.join(ROOT, "*.js")) + [os.path.join(ROOT, "index.html")]):
