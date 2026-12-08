@@ -1,6 +1,22 @@
 {
- "v": "2026-12-07a",
+ "v": "2026-12-08a",
  "notes": [
+  {
+   "v": "2026-12-08a",
+   "date": "Dec 8, 2026",
+   "groups": [
+    {
+     "h": "Questions",
+     "items": [
+      {
+       "tag": "new",
+       "title": "CRS Physiology Lecture 20 · Regulation of Respiration",
+       "text": "New questions from the slides."
+      }
+     ]
+    }
+   ]
+  },
   {
    "v": "2026-12-07a",
    "date": "Dec 7, 2026",
