@@ -5,14 +5,14 @@
    "task": "Transport of Gases lecture",
    "steps": [
     {
-     "t": "2026-12-07T21:59:10Z",
-     "text": "Testing the new questions in a browser"
+     "t": "2026-12-08T03:01:50Z",
+     "text": "Pushing the lecture"
     }
    ],
-   "robot": "Bug Catcher",
+   "robot": "Librarian",
    "state": "working",
-   "step": "Testing the new questions in a browser",
-   "t": "2026-12-07T21:59:10Z"
+   "step": "Pushing the lecture",
+   "t": "2026-12-08T03:01:50Z"
   },
   "sams": {
    "task": "SAMS routine check",
@@ -50,14 +50,6 @@
   }
  },
  "feed": [
-  {
-   "t": "2026-12-06T21:48:56Z",
-   "desk": "qbank",
-   "robot": "Builder",
-   "state": "working",
-   "task": "3D alveoli study tool",
-   "text": "Looking at how the other 3D tools are built"
-  },
   {
    "t": "2026-12-06T21:55:37Z",
    "desk": "qbank",
@@ -529,7 +521,15 @@
    "state": "working",
    "task": "Transport of Gases lecture",
    "text": "Testing the new questions in a browser"
+  },
+  {
+   "t": "2026-12-08T03:01:50Z",
+   "desk": "qbank",
+   "robot": "Librarian",
+   "state": "working",
+   "task": "Transport of Gases lecture",
+   "text": "Pushing the lecture"
   }
  ],
- "updated": "2026-12-07T21:59:10Z"
+ "updated": "2026-12-08T03:01:50Z"
 }
