@@ -285,7 +285,8 @@
       ${after}${v === "month" ? "" : rollBanner() + examStrip()}
       <div class="pgrid ${v === "day" ? "" : "wide"}"><div class="pmain">${body}${subjLegend()}</div><div class="pside">${sidePanel()}</div></div></div>`);
   };
-  function load(d){ const T = tasksFor(d); return {T, m:T.reduce((a, t) => a + (t.mins || 0), 0), dn:T.filter(isDone).length}; }
+  function load(d){ const T = tasksFor(d); return {T, m:T.reduce((a, t) => a + (t.mins || 0), 0),
+    left:T.reduce((a, t) => a + (isDone(t) ? 0 : (t.mins || 0)), 0), dn:T.filter(isDone).length}; }
   function weekView(d){
     const m = monday(d), td = today();
     return `<div class="pweek">` + [0,1,2,3,4,5,6].map(i => {
@@ -293,7 +294,7 @@
       return `<div class="pday ${day === td ? "today" : ""} ${isRest(day) ? "rest" : ""}" data-wday="${day}"><button class="pdh" data-jpday="${day}"><span>${DOW[parse(day).getDay()]}</span><b>${parse(day).getDate()}</b></button>
         <div class="pevs">${dayEv(day).filter(e => P().cls || e.k === "exam").map(e => { const lt = L.T.find(t => t.type === "lec" && t.id === day + "|L|" + e.t + "|" + e.c); return evBlock(e, lt); }).join("")}</div>
         <div class="pwt">${doneLast(ordered(day, L.T.filter(t => t.type !== "lec" || !P().cls || t.moved))).map(t => `<div role="button" tabindex="0"${t.mine && t.rep ? "" : ` draggable="true" data-jxwd="${esc(t.mine ? "B|" + t.mine : t.id)}"`} class="pwtask ${t.type} ${isDone(t) ? "done" : ""} ${t.col ? "hasc" : ""}"${t.col ? ` style="--tc:${esc(t.col)}"` : ""} data-jxpop="${esc(t.id)}" title="${esc(t.title + (t.sub ? " · " + t.sub : ""))}">${wchk(t)}<span>${t.qs ? `<button class="pwplay" data-jxqs="${esc(t.mine)}|${t.day}" title="Go to these questions" aria-label="Go to these questions">${ic("play", 9)}</button>` : ""}${esc(t.type === "rev" ? "Review " + (t.steps.length) + " · " + t.title.split(" · ").pop() : t.type === "anki" ? "Anki" : t.type === "usmle" ? "USMLE Qs" : t.type === "weak" ? "Missed Qs · " + stepsDone(t) + "/" + t.steps.length : t.type === "lec" ? t.title + " · " + stepsDone(t) + "/" + t.steps.length : t.title.replace(/^Prep: /, "Prep · "))}${t.tm || t.mins ? `<small class="pwm">${t.tm ? `<em>${t12(t.tm)}</em>` : ""}${t.mins ? ic("clock", 10) + mins(t.mins).replace(" min", "m").replace(" h", "h") : ""}</small>` : ""}</span></div>`).join("")}</div>
-        <div class="pdf ${over ? "over" : ""}">${L.T.length ? `${L.dn}/${L.T.length} done · ${mins(L.m)}` : (isRest(day) ? "Rest day" : "")}</div>
+        <div class="pdf ${over ? "over" : ""}">${L.T.length ? `${L.dn}/${L.T.length} done · ${L.left ? mins(L.left) + " left" : "all done"}` : (isRest(day) ? "Rest day" : "")}</div>
         <button class="padd" data-jpadd="${day}">${ic("plus", 13)} Add</button></div>`;
     }).join("") + `</div><div class="plegend"><span><i class="t-lec"></i>Lecture work</span><span><i class="t-rev"></i>Spaced review</span><span><i class="t-anki"></i>Anki</span><span><i class="t-usmle"></i>USMLE Qs</span><span><i class="t-ramp"></i>Exam prep</span><span><i class="t-me"></i>Your blocks</span><em class="jxdraghint">Drag a task onto another task to reorder it, or onto another day to move it</em></div>`;
   }
