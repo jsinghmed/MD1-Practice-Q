@@ -11,12 +11,16 @@
     {
      "t": "2026-12-08T18:37:14Z",
      "text": "Wired Lecture 20: chips, guide, NBME bank, related questions"
+    },
+    {
+     "t": "2026-12-08T18:52:29Z",
+     "text": "Lecture 20 Regulation of Respiration is live (2026-12-08a)"
     }
    ],
    "robot": "Builder",
-   "state": "working",
-   "step": "Wired Lecture 20: chips, guide, NBME bank, related questions",
-   "t": "2026-12-08T18:37:14Z"
+   "state": "done",
+   "step": "Lecture 20 Regulation of Respiration is live (2026-12-08a)",
+   "t": "2026-12-08T18:52:29Z"
   },
   "sams": {
    "task": "Routine check",
@@ -62,14 +66,6 @@
   }
  },
  "feed": [
-  {
-   "t": "2026-12-07T00:14:46Z",
-   "desk": "qbank",
-   "robot": "Mechanic",
-   "state": "done",
-   "task": "Alveoli breathing",
-   "text": "Alveoli now expand and shrink with each breath (quiet update)"
-  },
   {
    "t": "2026-12-07T01:05:07Z",
    "desk": "usmle",
@@ -541,7 +537,15 @@
    "state": "working",
    "task": "Regulation of Respiration lecture",
    "text": "Wired Lecture 20: chips, guide, NBME bank, related questions"
+  },
+  {
+   "t": "2026-12-08T18:52:29Z",
+   "desk": "qbank",
+   "robot": "Builder",
+   "state": "done",
+   "task": "Regulation of Respiration lecture",
+   "text": "Lecture 20 Regulation of Respiration is live (2026-12-08a)"
   }
  ],
- "updated": "2026-12-08T18:37:14Z"
+ "updated": "2026-12-08T18:52:29Z"
 }
