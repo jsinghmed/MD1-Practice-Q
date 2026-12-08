@@ -1,6 +1,22 @@
 {
- "v": "2026-12-04b",
+ "v": "2026-12-07a",
  "notes": [
+  {
+   "v": "2026-12-07a",
+   "date": "Dec 7, 2026",
+   "groups": [
+    {
+     "h": "Questions",
+     "items": [
+      {
+       "tag": "new",
+       "title": "CRS Physiology Lecture 19 · Transport of Gases",
+       "text": "New questions from the slides."
+      }
+     ]
+    }
+   ]
+  },
   {
    "v": "2026-12-04b",
    "date": "Dec 4, 2026",
