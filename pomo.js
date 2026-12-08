@@ -10,6 +10,8 @@
     {name:"Ambient study music", v:"sjkrrmBnpGE"},
     {name:"Classical study music", v:"65J3eJH_yMY"},
     {name:"Brown noise", v:"0GDfOAuUvQ0"},
+    {name:"Trap beats for focus", v:"7VAUDImpqGQ"},
+    {name:"Study mix", v:"POH5DmNygI0"},
   ];
   let st = Object.assign({mode:"focus", round:1, end:0, left:25*60, run:false, len:{focus:25, short:5, long:15}, music:true, vol:60, track:0, custom:null}, LS.get(K, {}));
   const save = ()=>LS.set(K, st);
@@ -103,7 +105,7 @@
           <div class="pmbtns"><button class="pmbtn pmsk" data-pa="prev" title="${t.list?"Previous song":"Previous track"}" aria-label="Previous"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button><button class="pmbtn" data-pa="mtoggle" title="${np?"Pause music":"Play music now"}">${np?"❚❚":"▶"}</button><button class="pmbtn pmsk" data-pa="next" title="${t.list?"Next song":"Next track"}" aria-label="Next"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button></div></div>
         <div class="pmseek"><span id="pmCur">0:00</span><input type="range" id="pmSeek" min="0" max="1" step="1" value="0" aria-label="Position in track" disabled><span id="pmDur">--:--</span></div>
         <div class="pmvolr" title="Volume"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg><input type="range" id="pmVol" min="0" max="100" step="1" value="${st.vol}" aria-label="Music volume"></div>
-        <div class="pmchips">${TRACKS.map((x,i)=>`<button class="${st.track===i?"on":""}" data-pt="${i}">${esc(x.name)}</button>`).join("")}${st.custom ? `<button class="${st.track===-1?"on":""}" data-pt="-1">${esc(st.custom.name)}</button>` : ""}</div>
+        <div class="pmpick"><select id="pmPick" aria-label="Choose study music">${TRACKS.map((x,i)=>`<option value="${i}" ${st.track===i?"selected":""}>${esc(x.name)}</option>`).join("")}${st.custom ? `<option value="-1" ${st.track===-1?"selected":""}>${esc(st.custom.name)}</option>` : ""}</select></div>
         <form class="pmform" id="pmForm"><input id="pmUrl" placeholder="Paste a YouTube link" autocomplete="off"><button>Use</button></form>
       </div>
       <div class="pomofoot"><span>Pomodoros today: <b>${cnt()}</b></span><button data-pa="lens">Lengths</button></div>
@@ -129,10 +131,10 @@
       else if (k==="mtoggle") { if (!yt) { st.music=true; save(); loadAPI(); ytWant=true; setTimeout(()=>{ try{ yt && ytReady && yt.playVideo(); }catch(e){} }, 1500); return; }
         try{ playing() ? yt.pauseVideo() : yt.playVideo(); }catch(e){} setTimeout(paint, 300); }
       return; }
-    const t = e.target.closest("[data-pt]"); if (t) { st.track = +t.dataset.pt; save(); loadTrack(); paint(); return; }
   });
   document.addEventListener("change", e=>{
     if (e.target.id==="pmSeek") { delete e.target.dataset.drag; try{ ytReady && yt.seekTo(+e.target.value, true); }catch(er){} return; }
+    if (e.target.id==="pmPick") { st.track = +e.target.value; save(); loadTrack(); paint(); return; }
     if (e.target.id==="pmOn") { st.music = e.target.checked; save(); sync(); paint(); }
     if (e.target.dataset && e.target.dataset.pl) { const v = Math.max(1, Math.min(120, Math.round(+e.target.value||1))); st.len[e.target.dataset.pl] = v; if (!st.run && st.mode===e.target.dataset.pl) st.left = v*60; save(); tick(); }
   });
