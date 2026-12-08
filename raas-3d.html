@@ -391,7 +391,7 @@ $("play").onclick=()=>{playing=!playing;$("play").textContent=playing?"Pause":"P
 let last=performance.now(),T=0;
 function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
 addEventListener("resize",resize);resize();
-function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(playing)T+=dt;
+function frame(now){const dt=Math.max(0,Math.min(.05,(now-last)/1000));last=now;if(playing)T+=dt;
   if(camT<1&&performance.now()-userMoved>300){camT=Math.min(1,camT+dt*.45);camera.position.lerpVectors(camFrom,camTo,ease(camT));}
   const S=SC[cur];if(S&&S.g.visible)S.update(T,playing?dt:0);
   const ds=dust.userData.st,dp=dust.geometry.attributes.position;ds.forEach((s,k)=>{dp.setXYZ(k,s.o.x+Math.sin(T*.1+k)*.6,s.o.y+Math.sin(T*.13+k*1.7)*.5,s.o.z);});dp.needsUpdate=true;

@@ -309,7 +309,7 @@ function syncUI(){SL.forEach(([k,,,,,,u])=>{$("s_"+k).value=P[k];$("o_"+k).textC
 function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();if(typeof STEPS!=="undefined"&&camGoal){const st=STEPS[si];camTo(st.cam,st.tg,false);}}
 window.addEventListener("resize",resize);resize();
 let last=performance.now();
-function loop(now){const dt=Math.min(0.05,(now-last)/1000);last=now;
+function loop(now){const dt=Math.max(0,Math.min(0.05,(now-last)/1000));last=now;
   if(!document.hidden){
     flow=spd;sim(dt);draw();
     if(camGoal&&(!userMoved||now-userMoved>6000)){const f=camGoal.fast?1:0.04;camera.position.lerp(camGoal.p,f);controls.target.lerp(camGoal.t,f);}

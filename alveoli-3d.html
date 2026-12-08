@@ -392,7 +392,7 @@ addEventListener("resize",resize);resize();
 const tmp=V(0,0,0),wp=o=>{o.updateMatrixWorld();return o.getWorldPosition(V(0,0,0));};
 const toW=p=>sac.localToWorld(p.clone());
 function frame(now){
-  const dt=Math.min(.05,(now-last)/1000);last=now;
+  const dt=Math.max(0,Math.min(.05,(now-last)/1000));last=now;
   const s=STEPS[cur],surf=+$("surf").value/100,elas=+$("elas").value/100,rr=+$("rr").value;
   if(playing)phase+=dt*rr/60*Math.PI*2;
   const breath=(1-Math.cos(phase))/2;

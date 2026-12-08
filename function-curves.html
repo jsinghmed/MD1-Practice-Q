@@ -255,7 +255,7 @@ $("settleBtn").addEventListener("click",()=>{
   if(mode==="quiz"&&!revealed)return;
   stopAnim();const start=sameAsBase()?3.6:op(BASE).x;const target=op(P);let x=start,t0=performance.now(),last=t0;hoverX=null;$("settleBtn").disabled=true;
   anim={};
-  const step=now=>{const dt=Math.min(0.05,(now-last)/1000);last=now;const c=CO(P,x),v=VR(P,x);x+=(v-c)*dt*0.9;animRAP=x;
+  const step=now=>{const dt=Math.max(0,Math.min(0.05,(now-last)/1000));last=now;const c=CO(P,x),v=VR(P,x);x+=(v-c)*dt*0.9;animRAP=x;
     const cP=css("--co"),vP=css("--vr"),pt=css("--pt");
     const ex=`<line x1="${sx(x)}" y1="${sy(c)}" x2="${sx(x)}" y2="${sy(v)}" stroke="${pt}" stroke-width="3" opacity=".7"/><circle cx="${sx(x)}" cy="${sy(c)}" r="6" fill="${cP}"/><circle cx="${sx(x)}" cy="${sy(v)}" r="6" fill="${vP}"/>`+arrow(sx(x),sy(0)-14,sx(x+(v>c?0.9:-0.9)),sy(0)-14,pt);
     draw(ex);
@@ -280,7 +280,7 @@ function heartState(){const Q=(mode==="quiz"&&!revealed)?BASE:P;const o=op(Q);co
 const BH=(()=>{const q=BASE,o=op(q);const sv=o.y*1000/70,edv=70+25*o.x;return {rap:o.x,co:o.y,edv,esv:edv-sv,sv,g:q.msfp-o.x};})();
 function tag(v,b,t){return Math.abs(v-b)<t?"":v>b?" ↑":" ↓";}
 function drawHeart(now){
-  const dt=Math.min(0.1,(now-hLast)/1000);hLast=now;const H=heartState();
+  const dt=Math.max(0,Math.min(0.1,(now-hLast)/1000));hLast=now;const H=heartState();
   const cCO=css("--co"),cVR=css("--vr"),cT=css("--text"),cM=css("--muted"),cL=css("--line2"),cP=css("--pt"),cBg=css("--card"),blood=css("--vr");
   // ventricle beat: period stretched 1.6× so it is easy to watch
   const per=60/H.hr*1.6;hPhase=(hPhase+dt/per)%1;const sys=0.36;

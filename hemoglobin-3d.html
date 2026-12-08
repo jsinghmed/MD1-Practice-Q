@@ -276,7 +276,7 @@ addEventListener("resize",resize);
 drawCurve();resize();show(0);po2=po2Goal;camera.position.copy(camGoal.p);controls.target.copy(camGoal.t);
 const m=location.hash.match(/s=(\d+)/);if(m)show(+m[1]-1);
 let last=performance.now();
-(function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;
+(function loop(now){const dt=Math.max(0,Math.min(.05,(now-last)/1000));last=now;
   if(!document.hidden){update(dt);
     if(camGoal&&(!userMoved||now-userMoved>6000)){camera.position.lerp(camGoal.p,.05);controls.target.lerp(camGoal.t,.05);}
     if(playing&&guided){stepT+=dt;if(stepT>STEP_SEC&&si<STEPS.length-1)show(si+1);}

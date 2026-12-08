@@ -642,7 +642,7 @@ window.addEventListener("resize",resize);
 const hm=(location.hash.match(/p=(\w+)/)||[])[1],hv=/v=map/.test(location.hash)||hm==="all"?"map":"j";
 mode=P[hm]||hm==="all"?hm:"chylo";resize();setView(hv);
 let last=performance.now();
-(function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;
+(function loop(now){const dt=Math.max(0,Math.min(.05,(now-last)/1000));last=now;
   if(view==="j"){jTick(dt);jctl.update();renderer.render(jscene,jcam);}
   else{runs.forEach(r=>tickRun(r,dt));tickDots(dt);liver.rotation.y+=dt*.05;controls.update();renderer.render(scene,camera);}
   requestAnimationFrame(loop);})(last);

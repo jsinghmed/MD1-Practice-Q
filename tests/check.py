@@ -323,6 +323,10 @@ def main():
         for f in sorted(glob.glob(os.path.join(ROOT, "*.js")) + [os.path.join(ROOT, "index.html")]):
             if os.path.basename(f) == "pages.js": continue   # slide-title lookup keys; they hide the name rather than show it
             if names.search(open(f, encoding="utf-8").read()): issue("syntax", os.path.basename(f) + ": a professor's name is still shown on the site")
+        # the first animation frame can be earlier than the start time; a negative step froze the 3D alveoli
+        for f in sorted(glob.glob(os.path.join(ROOT, "*.html"))):
+            if re.search(r"dt\s*=\s*Math\.min\([\d.]+,\s*\(now\s*-", open(f, encoding="utf-8").read()):
+                issue("syntax", os.path.basename(f) + ": animation time step can go negative (wrap it in Math.max(0, ...))")
         try: json.load(open(os.path.join(ROOT, "version.json"), encoding="utf-8"))["v"]
         except Exception: issue("syntax", "version.json is not valid")
 
