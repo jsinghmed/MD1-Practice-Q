@@ -318,6 +318,11 @@ def main():
         for f in ("auth.js", "admin.html"):
             src = open(os.path.join(ROOT, f), encoding="utf-8").read()
             if re.search(r"requestedAt \? ms\([\w.]*approvedAt\)", src): issue("syntax", f + ": the 7-day rule ignores approvals given without a request")
+        # no professor's name may appear in anything a student sees (owner decision, Dec 2026)
+        names = re.compile(r"Sampath's Q|Maria's Q|Shetty Practice Q|Dr\. Shetty|Dr\. Sampath|Taala-Bayubay")
+        for f in sorted(glob.glob(os.path.join(ROOT, "*.js")) + [os.path.join(ROOT, "index.html")]):
+            if os.path.basename(f) == "pages.js": continue   # slide-title lookup keys; they hide the name rather than show it
+            if names.search(open(f, encoding="utf-8").read()): issue("syntax", os.path.basename(f) + ": a professor's name is still shown on the site")
         try: json.load(open(os.path.join(ROOT, "version.json"), encoding="utf-8"))["v"]
         except Exception: issue("syntax", "version.json is not valid")
 

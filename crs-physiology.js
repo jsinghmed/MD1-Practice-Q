@@ -1,4 +1,4 @@
-// CRS Physiology — Dr. Sampath V. lecture slides. Reworked set: fewer, multi-concept, high-yield questions; lv = Easy/Hard; sampath = Challenge Yourself questions from the slides, word for word
+// CRS Physiology — lecture slides. Reworked set: fewer, multi-concept, high-yield questions; lv = Easy/Hard; sampath = Challenge Yourself questions from the slides, word for word
 window.CRS_PH_TOPICS = [
 "Big Picture & Cardiac Cell Types",
 "Conduction System Anatomy",
@@ -10,7 +10,7 @@ window.CRS_PH_TOPICS = [
 "Refractory Periods",
 "Na⁺ Channel States",
 "Why the AP & Refractory Period Are Long",
-"Challenge Yourself · Sampath's Q's",
+"Challenge Yourself · Professor Q's",
 "Pacemaker Cells, Automaticity & Key Terms",
 "Slow vs Fast Response APs",
 "Phase 4 · Pacemaker Potential",
@@ -39,14 +39,14 @@ window.CRS_PH_TOPICS = [
 "PV Loop Shifts: Preload, Afterload, Contractility",
 "Cardiac Work",
 "Measuring CO: Indicator Dilution & Fick",
-"Sampath's Q's · Very Easy Set",
-"Sampath's Q's · Medium Set",
-"Sampath's Q's · Medium-Hard Set",
-"Sampath's Q's · Hard Set",
-"Sampath's Q's · Cardiac Cycle MCQs",
-"Sampath's Q's · Wiggers Diagram MCQs",
-"Sampath's Q's · Wiggers Diagram Easy",
-"Sampath's Q's · Cardiac Cycle Clinical Quiz",
+"Professor Q's · Very Easy Set",
+"Professor Q's · Medium Set",
+"Professor Q's · Medium-Hard Set",
+"Professor Q's · Hard Set",
+"Professor Q's · Cardiac Cycle MCQs",
+"Professor Q's · Wiggers Diagram MCQs",
+"Professor Q's · Wiggers Diagram Easy",
+"Professor Q's · Cardiac Cycle Clinical Quiz",
 "Ohm's Law & the Pressure Gradient",
 "Poiseuille's Law & Vessel Radius",
 "Series vs Parallel Resistance",
@@ -80,7 +80,7 @@ window.CRS_PH_TOPICS = [
 "Starling Forces & Net Filtration",
 "Lymphatics & Fluid Balance",
 "Edema: Causes & Heart Failure",
-"Sampath's Q's · Pulmonary Edema Case & Starling Calculation",
+"Professor Q's · Pulmonary Edema Case & Starling Calculation",
 "Coronary Circulation",
 "Cerebral Circulation & Cushing Reflex",
 "Pulmonary Circulation: Hypoxic Vasoconstriction",
@@ -90,14 +90,14 @@ window.CRS_PH_TOPICS = [
 "S3 & S4 Heart Sounds",
 "Systolic Murmurs: Aortic Stenosis & Mitral Regurgitation",
 "Diastolic Murmurs: Aortic Regurgitation & Mitral Stenosis",
-"Sampath's Q's · Challenge Yourself: Murmurs",
+"Professor Q's · Challenge Yourself: Murmurs",
 "Hemostasis Phases & Vascular Spasm",
 "Platelets & the Platelet Plug",
 "Coagulation Cascade: Extrinsic, Intrinsic & Common",
 "Thrombin, Fibrin & Factor XIII",
 "Natural Anticoagulants & Fibrinolysis",
 "Bleeding Disorders, Lab Tests & Drugs",
-  "Maria's Q's · SGD Activity: Hemostasis & Blood Coagulation",
+  "Professor Q's · SGD Activity: Hemostasis & Blood Coagulation",
   "ABO Genetics & Isohemagglutinins",
   "Rh System & Hemolytic Disease of the Newborn",
   "Minor Blood Groups: Kell, Duffy, Kidd & MNS",
@@ -547,7 +547,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Challenge Yourself · Sampath's Q's",
+"t": "Challenge Yourself · Professor Q's",
 "s": "Questions 3–4<br>Correlate the ionic mechanism to the appropriate phase (labeled A–E)<br><br>3. High Na⁺ conductance",
 "html": true,
 "img": "cp-fig1.svg",
@@ -572,7 +572,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Challenge Yourself · Sampath's Q's",
+"t": "Challenge Yourself · Professor Q's",
 "s": "Questions 3–4<br>Correlate the ionic mechanism to the appropriate phase (labeled A–E)<br><br>4. High Ca²⁺ conductance",
 "html": true,
 "img": "cp-fig1.svg",
@@ -597,7 +597,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Challenge Yourself · Sampath's Q's",
+"t": "Challenge Yourself · Professor Q's",
 "s": "Is it an AP of a slow or a fast fiber?",
 "html": true,
 "img": "cp-fig1.svg",
@@ -622,7 +622,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Challenge Yourself · Sampath's Q's",
+"t": "Challenge Yourself · Professor Q's",
 "s": "What criterion you should use to distinguish between fast and slow fibers?",
 "html": true,
 "img": "cp-fig1.svg",
@@ -647,7 +647,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Challenge Yourself · Sampath's Q's",
+"t": "Challenge Yourself · Professor Q's",
 "s": "Explain the function of each ionic current. Know when it is turned on and off.<br><br>Which current is turned on only briefly at the very start of the AP and produces the upstroke?",
 "html": true,
 "img": "cp-fig2.svg",
@@ -672,7 +672,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Challenge Yourself · Sampath's Q's",
+"t": "Challenge Yourself · Professor Q's",
 "s": "Explain the function of each ionic current. Know when it is turned on and off.<br><br>Which inward current turns on after the upstroke and slowly decays during the plateau?",
 "html": true,
 "img": "cp-fig2.svg",
@@ -697,7 +697,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Challenge Yourself · Sampath's Q's",
+"t": "Challenge Yourself · Professor Q's",
 "s": "Explain the function of each ionic current. Know when it is turned on and off.<br><br>Which current is on at rest, turns off during the plateau, and turns back on at the end of repolarization?",
 "html": true,
 "img": "cp-fig2.svg",
@@ -722,7 +722,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Challenge Yourself · Sampath's Q's",
+"t": "Challenge Yourself · Professor Q's",
 "s": "Explain the function of each ionic current. Know when it is turned on and off.<br><br>Which outward current slowly increases during the plateau and peaks as Phase 3 begins?",
 "html": true,
 "img": "cp-fig2.svg",
@@ -747,7 +747,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Challenge Yourself · Sampath's Q's",
+"t": "Challenge Yourself · Professor Q's",
 "s": "Explain the function of each ionic current. Know when it is turned on and off.<br><br>Which outward current turns on briefly just after the upstroke and makes the notch?",
 "html": true,
 "img": "cp-fig2.svg",
@@ -772,7 +772,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Challenge Yourself · Sampath's Q's",
+"t": "Challenge Yourself · Professor Q's",
 "s": "Which current can be blocked by local anesthetic antiarrhythmic drugs (i.e., lidocaine)?",
 "html": true,
 "img": "cp-fig2.svg",
@@ -797,7 +797,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Challenge Yourself · Sampath's Q's",
+"t": "Challenge Yourself · Professor Q's",
 "s": "What are the effects of Ca++ blockers on the heart and blood vessels?",
 "html": true,
 "img": "cp-fig2.svg",
@@ -1314,7 +1314,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Challenge Yourself · Sampath's Q's",
+"t": "Challenge Yourself · Professor Q's",
 "s": "A cardiac muscle cell isolated from a healthy ventricle is placed in a dish of normal physiologic solution. A microelectrode records a stable resting membrane potential of -85 mV, with the inside of the cell negative.<br><br>Which of the following is the most important determinant of this resting potential?",
 "html": true,
 "ns": true,
@@ -1338,7 +1338,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Challenge Yourself · Sampath's Q's",
+"t": "Challenge Yourself · Professor Q's",
 "s": "A 30-year-old woman has an ECG as part of a routine pre-employment physical. The tracing is normal: PR 160 ms, QRS 90 ms, QT 400 ms, and an isoelectric ST segment.<br><br>Which of the following ventricular events does the isoelectric ST segment represent?",
 "html": true,
 "ns": true,
@@ -1362,7 +1362,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Challenge Yourself · Sampath's Q's",
+"t": "Challenge Yourself · Professor Q's",
 "s": "In a physiology demonstration, a skeletal muscle and an isolated cardiac papillary muscle are each stimulated with rapid repeated electrical pulses. The skeletal muscle goes into sustained fused contraction (tetanus). The cardiac muscle continues to contract and relax with each beat and never fuses.<br><br>Which of the following best explains the difference?",
 "html": true,
 "ns": true,
@@ -1482,7 +1482,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Challenge Yourself · Sampath's Q's",
+"t": "Challenge Yourself · Professor Q's",
 "s": "A 62-year-old woman with end-stage renal disease misses two dialysis sessions and presents with weakness. Serum potassium is 7.9 mEq/L. ECG shows peaked T waves, flattened P waves, and a QRS of 160 ms. She is given IV calcium gluconate, and the QRS narrows within minutes.<br><br>Which of the following best explains the widened QRS?",
 "html": true,
 "ns": true,
@@ -1506,7 +1506,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Challenge Yourself · Sampath's Q's",
+"t": "Challenge Yourself · Professor Q's",
 "s": "A 68-year-old woman with heart failure takes furosemide daily and has had poor oral intake for a week. She reports palpitations and muscle cramps. Serum potassium is 2.6 mEq/L. ECG shows flattened T waves, a prominent U wave, and frequent premature ventricular beats.<br><br>Which of the following best explains her ECG findings and ectopy?",
 "html": true,
 "ns": true,
@@ -1530,7 +1530,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Challenge Yourself · Sampath's Q's",
+"t": "Challenge Yourself · Professor Q's",
 "s": "A 72-year-old woman with a recent urinary tract infection is started on a macrolide antibiotic while also taking an antiemetic that prolongs the QT interval. Her serum potassium is 3.0 mEq/L. During hospitalization she has a brief pause after a premature beat, followed by several seconds of polymorphic ventricular tachycardia whose QRS appears to twist around the baseline. She has a pulse and is awake. ECG after the event shows a QTc of 570 ms.<br><br>Which of the following is the most appropriate treatment?",
 "html": true,
 "ns": true,
@@ -1554,7 +1554,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Challenge Yourself · Sampath's Q's",
+"t": "Challenge Yourself · Professor Q's",
 "s": "A 78-year-old man with heart failure and atrial fibrillation takes digoxin and furosemide. He reports nausea, anorexia, and seeing yellow-tinged halos around lights. Serum potassium is 3.1 mEq/L. ECG shows frequent premature ventricular beats in a bigeminal pattern and an atrial tachycardia with AV block.<br><br>Which of the following best explains the ventricular ectopy?",
 "html": true,
 "ns": true,
@@ -1578,7 +1578,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Challenge Yourself · Sampath's Q's",
+"t": "Challenge Yourself · Professor Q's",
 "s": "A 66-year-old man presents with palpitations and near-syncope 3 weeks after an anterior wall myocardial infarction. ECG shows a regular wide-complex tachycardia at 170/min with a uniform QRS morphology. An echocardiogram shows an akinetic, thinned anterior wall with scar.<br><br>Which of the following best explains this arrhythmia?",
 "html": true,
 "ns": true,
@@ -1626,7 +1626,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Challenge Yourself · Sampath's Q's",
+"t": "Challenge Yourself · Professor Q's",
 "s": "A 19-year-old woman is brought to the emergency department after an intentional ingestion of her mother’s amitriptyline. She is confused with dry mucous membranes and dilated pupils. Heart rate is 124/min and blood pressure is 82/48 mm Hg. ECG shows sinus tachycardia with a QRS duration of 148 ms and a prominent terminal R wave in lead aVR.<br><br>Which of the following is the most appropriate next step, and why does it work?",
 "html": true,
 "ns": true,
@@ -1650,7 +1650,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Challenge Yourself · Sampath's Q's",
+"t": "Challenge Yourself · Professor Q's",
 "s": "Q1. Resting cell (Phase 4). The membrane sits at about −85 mV. If you gently opened more K⁺ channels, which way would K⁺ move, and where would the membrane head?",
 "ns": true,
 "sampath": 1,
@@ -1673,7 +1673,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Challenge Yourself · Sampath's Q's",
+"t": "Challenge Yourself · Professor Q's",
 "s": "Q2. The spark (Phase 0). A stimulus pushes the cell to threshold. Which way does Na⁺ move, and does the membrane reach E_Na (about +60 mV)?",
 "ns": true,
 "sampath": 1,
@@ -1696,7 +1696,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Challenge Yourself · Sampath's Q's",
+"t": "Challenge Yourself · Professor Q's",
 "s": "Q3. The notch (Phase 1). Right after the peak, the voltage dips slightly. Name the two events behind it.",
 "ns": true,
 "sampath": 1,
@@ -2732,7 +2732,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Challenge Yourself · Sampath's Q's",
+"t": "Challenge Yourself · Professor Q's",
 "s": "Clinical vignette. A 62-year-old man is admitted with an acute anterior MI and develops sustained ventricular tachycardia. He is hemodynamically stable and is given IV lidocaine, a class IB antiarrhythmic that blocks fast voltage-gated channels. The drug preferentially suppresses ectopic activity in depolarized, ischemic myocardium.<br><br>Which phase of the ventricular action potential, and which ionic event, is most directly affected by this drug?",
 "html": true,
 "ns": true,
@@ -2756,7 +2756,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Challenge Yourself · Sampath's Q's",
+"t": "Challenge Yourself · Professor Q's",
 "s": "Clinical vignette. In a physiology lab, an isolated, field-stimulated ventricular myocyte is bathed in a solution containing no extracellular Ca²⁺. The cell is otherwise healthy, with normal Na⁺ and K⁺ concentrations and a normal resting potential. An electrode records the membrane potential while a force transducer records contraction.<br><br>Compared with normal Ca²⁺ conditions, which findings are most likely?",
 "html": true,
 "ns": true,
@@ -2780,7 +2780,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Challenge Yourself · Sampath's Q's",
+"t": "Challenge Yourself · Professor Q's",
 "s": "Clinical vignette. A 20-year-old medical student asks why the heart, unlike skeletal muscle, cannot develop sustained tetanic contraction. Your attending notes that a ventricular action potential lasts about 250 ms, while a ventricular twitch lasts a similar duration.<br><br>Which of the following best explains why ventricular myocardium cannot be tetanized?",
 "html": true,
 "ns": true,
@@ -2804,7 +2804,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Challenge Yourself · Sampath's Q's",
+"t": "Challenge Yourself · Professor Q's",
 "s": "Clinical vignette. A 58-year-old man with end-stage renal disease misses two dialysis sessions and presents with generalized weakness and palpitations. Serum K⁺ is 7.4 mEq/L (normal 3.5–5.0). Reason about the cellular mechanism of his arrhythmia risk, not any tracing.<br><br>Which cellular change best explains impaired ventricular excitability in severe hyperkalemia?",
 "html": true,
 "ns": true,
@@ -2948,7 +2948,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Challenge Yourself · Sampath's Q's",
+"t": "Challenge Yourself · Professor Q's",
 "s": "Clinical vignette. A 72-year-old woman with chronic heart failure and atrial fibrillation takes digoxin and furosemide. She presents with nausea, visual disturbances (yellow halos), and new palpitations. Serum K⁺ is 3.0 mEq/L. Her cardiologist explains that digoxin raises myocardial contractility through effects on ion handling.<br><br>Which sequence best explains digoxin's positive inotropic mechanism?",
 "html": true,
 "ns": true,
@@ -3588,7 +3588,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Very Easy Set",
+"t": "Professor Q's · Very Easy Set",
 "s": "The complete sequence of events in the heart during a single heartbeat is known as the:",
 "ns": true,
 "sampath": 1,
@@ -3612,7 +3612,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Very Easy Set",
+"t": "Professor Q's · Very Easy Set",
 "s": "The period of ventricular contraction and blood ejection is termed:",
 "ns": true,
 "sampath": 1,
@@ -3636,7 +3636,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Very Easy Set",
+"t": "Professor Q's · Very Easy Set",
 "s": "As heart rate increases, which of the following periods shortens the most?",
 "ns": true,
 "sampath": 1,
@@ -3660,7 +3660,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Very Easy Set",
+"t": "Professor Q's · Very Easy Set",
 "s": "The volume of blood in the ventricle at the end of relaxation (diastole) is called:",
 "ns": true,
 "sampath": 1,
@@ -3684,7 +3684,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Very Easy Set",
+"t": "Professor Q's · Very Easy Set",
 "s": "In a healthy adult heart, what is the typical normal value for End-Diastolic Volume (EDV)?",
 "ns": true,
 "sampath": 1,
@@ -3708,7 +3708,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Very Easy Set",
+"t": "Professor Q's · Very Easy Set",
 "s": "If a patient has an EDV of 120 mL and an ESV of 50 mL, what is the Stroke Volume (SV)?",
 "ns": true,
 "sampath": 1,
@@ -3732,7 +3732,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Very Easy Set",
+"t": "Professor Q's · Very Easy Set",
 "s": "What percentage of ventricular filling is normally provided by atrial contraction (atrial systole)?",
 "ns": true,
 "sampath": 1,
@@ -3756,7 +3756,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Very Easy Set",
+"t": "Professor Q's · Very Easy Set",
 "s": "Most ventricular filling occurs passively during which general phase?",
 "ns": true,
 "sampath": 1,
@@ -3780,7 +3780,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Very Easy Set",
+"t": "Professor Q's · Very Easy Set",
 "s": "During the isovolumetric contraction phase, which valves are closed?",
 "ns": true,
 "sampath": 1,
@@ -3804,7 +3804,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Very Easy Set",
+"t": "Professor Q's · Very Easy Set",
 "s": "The aortic valve opens when the pressure in the Left Ventricle exceeds the pressure in the:",
 "ns": true,
 "sampath": 1,
@@ -3828,7 +3828,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Very Easy Set",
+"t": "Professor Q's · Very Easy Set",
 "s": "What percentage of blood is ejected during the first third of the ejection phase (Phase C)?",
 "ns": true,
 "sampath": 1,
@@ -3852,7 +3852,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Very Easy Set",
+"t": "Professor Q's · Very Easy Set",
 "s": "Which phase is characterized by ventricles relaxing while all valves remain closed?",
 "ns": true,
 "sampath": 1,
@@ -3876,7 +3876,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Very Easy Set",
+"t": "Professor Q's · Very Easy Set",
 "s": "The first heart sound (S1 or \"lub\") is caused by the closure of the:",
 "ns": true,
 "sampath": 1,
@@ -3900,7 +3900,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Very Easy Set",
+"t": "Professor Q's · Very Easy Set",
 "s": "The second heart sound (S2 or \"dub\") occurs at the start of:",
 "ns": true,
 "sampath": 1,
@@ -3924,7 +3924,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Very Easy Set",
+"t": "Professor Q's · Very Easy Set",
 "s": "Which phase of the cardiac cycle is described as the longest?",
 "ns": true,
 "sampath": 1,
@@ -3948,7 +3948,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Very Easy Set",
+"t": "Professor Q's · Very Easy Set",
 "s": "The \"a\" wave in the jugular venous pulse is produced by:",
 "ns": true,
 "sampath": 1,
@@ -3972,7 +3972,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Very Easy Set",
+"t": "Professor Q's · Very Easy Set",
 "s": "The \"c\" wave in the jugular venous pulse is caused by:",
 "ns": true,
 "sampath": 1,
@@ -3996,7 +3996,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Very Easy Set",
+"t": "Professor Q's · Very Easy Set",
 "s": "On the aortic pressure curve, the closure of the aortic valve causes a small dip called the:",
 "ns": true,
 "sampath": 1,
@@ -4020,7 +4020,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Very Easy Set",
+"t": "Professor Q's · Very Easy Set",
 "s": "Based on the summary table, what is the normal maximal pressure reached by the Left Ventricle (LV)?",
 "ns": true,
 "sampath": 1,
@@ -4044,7 +4044,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Very Easy Set",
+"t": "Professor Q's · Very Easy Set",
 "s": "In the \"Language of the Pump,\" the term Preload is used interchangeably with:",
 "ns": true,
 "sampath": 1,
@@ -4068,7 +4068,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Medium Set",
+"t": "Professor Q's · Medium Set",
 "s": "A 65-year-old male with long-standing hypertension is found to have a stiff, non-compliant left ventricle on echocardiography. He later develops atrial fibrillation, resulting in the loss of coordinated atrial contraction. Which of the following describes the most likely impact on his ventricular filling?",
 "ns": true,
 "sampath": 1,
@@ -4092,7 +4092,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Medium Set",
+"t": "Professor Q's · Medium Set",
 "s": "A patient undergoes cardiac catheterization, which determines an End-Diastolic Volume (EDV) of 120 mL and a Stroke Volume (SV) of 70 mL. What is this patient’s Ejection Fraction (EF)?",
 "ns": true,
 "sampath": 1,
@@ -4116,7 +4116,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Medium Set",
+"t": "Professor Q's · Medium Set",
 "s": "A medical student is reviewing a Wiggers diagram and identifies a phase where the ventricular pressure is rising rapidly, but the ventricular volume remains constant at 120 mL. Which of the following describes the status of the heart valves during this phase?",
 "ns": true,
 "sampath": 1,
@@ -4140,7 +4140,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Medium Set",
+"t": "Professor Q's · Medium Set",
 "s": "During a physical exam, a physician hears the first heart sound (S1). Which mechanical event in the cardiac cycle is most directly responsible for this sound?",
 "ns": true,
 "sampath": 1,
@@ -4164,7 +4164,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Medium Set",
+"t": "Professor Q's · Medium Set",
 "s": "A 25-year-old athlete’s heart rate increases from 60 bpm to 150 bpm during a sprint. Which of the following is the most significant physiological change regarding the timing of his cardiac cycle?",
 "ns": true,
 "sampath": 1,
@@ -4188,7 +4188,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Medium Set",
+"t": "Professor Q's · Medium Set",
 "s": "On an aortic pressure tracing, a clinician notices a \"dicrotic notch\" (incisura). This specific landmark on the Wiggers diagram signifies which of the following?",
 "ns": true,
 "sampath": 1,
@@ -4212,7 +4212,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Medium Set",
+"t": "Professor Q's · Medium Set",
 "s": "While observing a patient's jugular venous pulse, a \"c\" wave is identified. This wave is caused by which of the following?",
 "ns": true,
 "sampath": 1,
@@ -4236,7 +4236,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Medium Set",
+"t": "Professor Q's · Medium Set",
 "s": "During the cardiac cycle, blood is ejected from the ventricles into the great arteries. Approximately how much of the stroke volume is ejected during the first third of the ejection phase (Rapid Ejection)?",
 "ns": true,
 "sampath": 1,
@@ -4260,7 +4260,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Medium Set",
+"t": "Professor Q's · Medium Set",
 "s": "A patient has a pulmonary artery catheter placed. According to the summary of normal heart pressures, what is the expected maximal (systolic) pressure of the pulmonary artery?",
 "ns": true,
 "sampath": 1,
@@ -4284,7 +4284,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Medium Set",
+"t": "Professor Q's · Medium Set",
 "s": "Which of the following describes the state of the heart during Phase E (Isovolumetric Relaxation) of the Wiggers diagram?",
 "ns": true,
 "sampath": 1,
@@ -4308,7 +4308,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Medium-Hard Set",
+"t": "Professor Q's · Medium-Hard Set",
 "s": "A 62-year-old male with a history of myocardial infarction undergoes an echocardiogram. The study reveals an End-Diastolic Volume (EDV) of 150 mL and an End-Systolic Volume (ESV) of 90 mL. Which of the following best describes this patient's cardiac status?",
 "ns": true,
 "sampath": 1,
@@ -4332,7 +4332,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Medium-Hard Set",
+"t": "Professor Q's · Medium-Hard Set",
 "s": "During a cardiac physiology lab, a student observes a pressure tracing where the Left Ventricle (LV) pressure has just risen to 85 mmHg, while the Aortic pressure is 80 mmHg. Which of the following mechanical events is occurring at this exact moment?",
 "ns": true,
 "sampath": 1,
@@ -4356,7 +4356,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Medium-Hard Set",
+"t": "Professor Q's · Medium-Hard Set",
 "s": "A 22-year-old female presents to the clinic for a sports physical. While she is running on a treadmill, her heart rate increases from 70 bpm to 160 bpm. Which phase of her cardiac cycle will experience the most significant proportional reduction in time?",
 "ns": true,
 "sampath": 1,
@@ -4380,7 +4380,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Medium-Hard Set",
+"t": "Professor Q's · Medium-Hard Set",
 "s": "A 75-year-old male is diagnosed with atrial fibrillation, a condition where the atria quiver instead of contracting effectively. Which of the following waveforms would most likely be absent on this patient’s jugular venous pulse tracing?",
 "ns": true,
 "sampath": 1,
@@ -4404,7 +4404,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Medium-Hard Set",
+"t": "Professor Q's · Medium-Hard Set",
 "s": "A patient is found to have a second heart sound (S2) that is abnormally loud. In which phase of the cardiac cycle, as labeled on the Wiggers diagram, does this heart sound occur?",
 "ns": true,
 "sampath": 1,
@@ -4428,7 +4428,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Medium-Hard Set",
+"t": "Professor Q's · Medium-Hard Set",
 "s": "A student is examining a ventricular volume curve. He notices the volume is at its absolute minimum. This specific volume is defined as the:",
 "ns": true,
 "sampath": 1,
@@ -4452,7 +4452,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Medium-Hard Set",
+"t": "Professor Q's · Medium-Hard Set",
 "s": "A 50-year-old patient has a pressure-monitoring catheter in the aorta. The clinician identifies a small upward wave on the descending limb of the aortic pressure tracing, occurring just after the aortic valve closes. What is the physiological name and cause of this wave?",
 "ns": true,
 "sampath": 1,
@@ -4476,7 +4476,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Medium-Hard Set",
+"t": "Professor Q's · Medium-Hard Set",
 "s": "A patient with a stiff, non-compliant left ventricle (diastolic dysfunction) relies heavily on the \"atrial kick\" for ventricular filling. According to the slides, what percentage of total ventricular filling is this patient potentially losing if they develop an atrial arrhythmia?",
 "ns": true,
 "sampath": 1,
@@ -4500,7 +4500,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Medium-Hard Set",
+"t": "Professor Q's · Medium-Hard Set",
 "s": "A clinician is comparing the maximal pressures of the chambers of the heart. Which of the following chambers or vessels has the lowest maximal pressure during the cardiac cycle?",
 "ns": true,
 "sampath": 1,
@@ -4524,7 +4524,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Medium-Hard Set",
+"t": "Professor Q's · Medium-Hard Set",
 "s": "During isovolumetric contraction, the pressure in the ventricles rises rapidly. This leads to a small positive deflection in the atrial pressure curve known as the \"c wave.\" What is the mechanical cause of this deflection?",
 "ns": true,
 "sampath": 1,
@@ -4548,7 +4548,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Hard Set",
+"t": "Professor Q's · Hard Set",
 "s": "A 72-year-old male with a history of long-standing hypertension and left ventricular hypertrophy presents to the emergency department with a sudden onset of palpitations and shortness of breath. An ECG reveals an irregularly irregular rhythm with absent P waves. Physical examination reveals a disappearing S4 gallop that was previously noted in his chart. Which of the following is the most likely physiological consequence of this change in his cardiac cycle?",
 "ns": true,
 "sampath": 1,
@@ -4572,7 +4572,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Hard Set",
+"t": "Professor Q's · Hard Set",
 "s": "A 65-year-old female undergoes cardiac catheterization. The pressure in her aorta is measured at 110/75 mmHg. During which phase of the cardiac cycle will her LV pressure be rising from 10mmg to 80 mmHg?",
 "ns": true,
 "sampath": 1,
@@ -4596,7 +4596,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Hard Set",
+"t": "Professor Q's · Hard Set",
 "s": "A 19-year-old marathon runner has a resting heart rate of 45 bpm. During a race, her heart rate increases to 180 bpm. Which of the following phases of her cardiac cycle will be most significantly reduced in duration?",
 "ns": true,
 "sampath": 1,
@@ -4620,7 +4620,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Hard Set",
+"t": "Professor Q's · Hard Set",
 "s": "A patient is diagnosed with a condition that causes abnormally high resistance to ventricular contraction, leading to extremely high intraventricular pressures during Phase B of the cardiac cycle. Which of the following changes would most likely be seen in the Jugular Venous Pulse?",
 "ns": true,
 "sampath": 1,
@@ -4644,7 +4644,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Hard Set",
+"t": "Professor Q's · Hard Set",
 "s": "A 40-year-old male presents with a bounding pulse. Examination reveals a \"water-hammer\" pulse and a decrescendo diastolic murmur. In this patient, the dicrotic notch on the aortic pressure curve is virtually absent. This is because:",
 "ns": true,
 "sampath": 1,
@@ -4668,7 +4668,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Hard Set",
+"t": "Professor Q's · Hard Set",
 "s": "A clinician is looking at the Wiggers diagram of a patient with severe Mitral Regurgitation. He notices that the \"v\" wave in the Left Atrial Pressure curve is significantly taller than normal. Which phase of the cardiac cycle is most responsible for this finding?",
 "ns": true,
 "sampath": 1,
@@ -4692,7 +4692,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Hard Set",
+"t": "Professor Q's · Hard Set",
 "s": "A patient has an EDV of 150 mL and an ESV of 60 mL. His heart rate is 100 bpm. Which of the following statements regarding this patient is correct?",
 "ns": true,
 "sampath": 1,
@@ -4716,7 +4716,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Hard Set",
+"t": "Professor Q's · Hard Set",
 "s": "A catheter is advanced from the femoral vein into the heart. The transducer records a pressure that fluctuates between a minimum of 4 mmHg and a maximum of 25 mmHg. According to the summary table in the slides, where is the catheter tip located?",
 "ns": true,
 "sampath": 1,
@@ -4740,7 +4740,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Cardiac Cycle MCQs",
+"t": "Professor Q's · Cardiac Cycle MCQs",
 "s": "Which of the following heart sounds occurs at the exact onset of the isovolumetric contraction phase?",
 "ns": true,
 "sampath": 1,
@@ -4763,7 +4763,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Cardiac Cycle MCQs",
+"t": "Professor Q's · Cardiac Cycle MCQs",
 "s": "During isovolumetric contraction, which of the following describes the state of the cardiac valves and ventricular volume?",
 "ns": true,
 "sampath": 1,
@@ -4786,7 +4786,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Cardiac Cycle MCQs",
+"t": "Professor Q's · Cardiac Cycle MCQs",
 "s": "Which ECG event marks the electrical trigger for the onset of isovolumetric contraction?",
 "ns": true,
 "sampath": 1,
@@ -4809,7 +4809,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Cardiac Cycle MCQs",
+"t": "Professor Q's · Cardiac Cycle MCQs",
 "s": "During isovolumetric contraction, a small positive deflection is noted in the jugular venous pulse. What is the mechanical cause of this specific wave?",
 "ns": true,
 "sampath": 1,
@@ -4832,7 +4832,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Cardiac Cycle MCQs",
+"t": "Professor Q's · Cardiac Cycle MCQs",
 "s": "The rapid ejection phase begins immediately after which event?",
 "ns": true,
 "sampath": 1,
@@ -4855,7 +4855,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Cardiac Cycle MCQs",
+"t": "Professor Q's · Cardiac Cycle MCQs",
 "s": "Approximately what percentage of the total stroke volume is ejected during the first third of the ejection period?",
 "ns": true,
 "sampath": 1,
@@ -4878,7 +4878,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Cardiac Cycle MCQs",
+"t": "Professor Q's · Cardiac Cycle MCQs",
 "s": "During rapid ejection, what is the relationship between left ventricular (LV) pressure and aortic pressure?",
 "ns": true,
 "sampath": 1,
@@ -4901,7 +4901,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Cardiac Cycle MCQs",
+"t": "Professor Q's · Cardiac Cycle MCQs",
 "s": "On the ECG, the rapid ejection phase corresponds most closely with which of the following?",
 "ns": true,
 "sampath": 1,
@@ -4924,7 +4924,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Cardiac Cycle MCQs",
+"t": "Professor Q's · Cardiac Cycle MCQs",
 "s": "The slow ejection phase accounts for what proportion of the total ejection time?",
 "ns": true,
 "sampath": 1,
@@ -4947,7 +4947,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Cardiac Cycle MCQs",
+"t": "Professor Q's · Cardiac Cycle MCQs",
 "s": "Which of the following occurs to the ventricular pressure and ejection rate during the reduced ejection phase?",
 "ns": true,
 "sampath": 1,
@@ -4970,7 +4970,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Cardiac Cycle MCQs",
+"t": "Professor Q's · Cardiac Cycle MCQs",
 "s": "Which ECG wave is typically occurring during the reduced ejection phase?",
 "ns": true,
 "sampath": 1,
@@ -4993,7 +4993,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Cardiac Cycle MCQs",
+"t": "Professor Q's · Cardiac Cycle MCQs",
 "s": "During reduced ejection, the \"v-wave\" of the atrial pressure curve begins to rise. What is the physiological reason for this rise?",
 "ns": true,
 "sampath": 1,
@@ -5016,7 +5016,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Cardiac Cycle MCQs",
+"t": "Professor Q's · Cardiac Cycle MCQs",
 "s": "What valvular event marks the transition from reduced ejection to isovolumic relaxation?",
 "ns": true,
 "sampath": 1,
@@ -5039,7 +5039,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Cardiac Cycle MCQs",
+"t": "Professor Q's · Cardiac Cycle MCQs",
 "s": "In a healthy heart, what is the volume of blood in the left ventricle during the isovolumic relaxation phase?",
 "ns": true,
 "sampath": 1,
@@ -5062,7 +5062,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Cardiac Cycle MCQs",
+"t": "Professor Q's · Cardiac Cycle MCQs",
 "s": "Which heart sound is produced at the start of isovolumic relaxation?",
 "ns": true,
 "sampath": 1,
@@ -5085,7 +5085,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Cardiac Cycle MCQs",
+"t": "Professor Q's · Cardiac Cycle MCQs",
 "s": "A patient’s Wiggers diagram shows a \"dicrotic notch\" on the aortic pressure trace. Which phase does this notch immediately precede?",
 "ns": true,
 "sampath": 1,
@@ -5108,7 +5108,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Cardiac Cycle MCQs",
+"t": "Professor Q's · Cardiac Cycle MCQs",
 "s": "Ventricular filling (Phase F) begins when:",
 "ns": true,
 "sampath": 1,
@@ -5131,7 +5131,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Cardiac Cycle MCQs",
+"t": "Professor Q's · Cardiac Cycle MCQs",
 "s": "Why is the initial stage of filling termed \"rapid\"?",
 "ns": true,
 "sampath": 1,
@@ -5154,7 +5154,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Cardiac Cycle MCQs",
+"t": "Professor Q's · Cardiac Cycle MCQs",
 "s": "An S3 heart sound, if heard, would most likely occur during which phase?",
 "ns": true,
 "sampath": 1,
@@ -5177,7 +5177,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Cardiac Cycle MCQs",
+"t": "Professor Q's · Cardiac Cycle MCQs",
 "s": "During the rapid filling phase, what is the status of the \"v-wave\" in the jugular venous pulse?",
 "ns": true,
 "sampath": 1,
@@ -5200,7 +5200,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Cardiac Cycle MCQs",
+"t": "Professor Q's · Cardiac Cycle MCQs",
 "s": "What is the longest phase of the cardiac cycle in a person with a resting heart rate?",
 "ns": true,
 "sampath": 1,
@@ -5223,7 +5223,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Cardiac Cycle MCQs",
+"t": "Professor Q's · Cardiac Cycle MCQs",
 "s": "If a patient’s heart rate increases significantly, which phase is most compromised (shortened)?",
 "ns": true,
 "sampath": 1,
@@ -5246,7 +5246,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Cardiac Cycle MCQs",
+"t": "Professor Q's · Cardiac Cycle MCQs",
 "s": "Which of the following describes the movement of blood during the slow filling phase?",
 "ns": true,
 "sampath": 1,
@@ -5269,7 +5269,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Cardiac Cycle MCQs",
+"t": "Professor Q's · Cardiac Cycle MCQs",
 "s": "During the slow filling phase, ventricular pressure begins to rise slowly. What causes this rise?",
 "ns": true,
 "sampath": 1,
@@ -5292,7 +5292,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Cardiac Cycle MCQs",
+"t": "Professor Q's · Cardiac Cycle MCQs",
 "s": "The atrial contraction phase is represented by which wave on the ECG?",
 "ns": true,
 "sampath": 1,
@@ -5315,7 +5315,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Cardiac Cycle MCQs",
+"t": "Professor Q's · Cardiac Cycle MCQs",
 "s": "In a healthy resting adult, what percentage of ventricular filling is provided by atrial contraction (the \"atrial kick\")?",
 "ns": true,
 "sampath": 1,
@@ -5338,7 +5338,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Cardiac Cycle MCQs",
+"t": "Professor Q's · Cardiac Cycle MCQs",
 "s": "At the end of atrial contraction, the volume of blood in the ventricle is officially termed:",
 "ns": true,
 "sampath": 1,
@@ -5361,7 +5361,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Wiggers Diagram MCQs",
+"t": "Professor Q's · Wiggers Diagram MCQs",
 "s": "A 25-year-old athlete undergoes a treadmill stress test. As his heart rate increases from 70 bpm to 150 bpm, which of the following portions of the cardiac cycle will experience the most significant shortening in duration?",
 "ns": true,
 "sampath": 1,
@@ -5384,7 +5384,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Wiggers Diagram MCQs",
+"t": "Professor Q's · Wiggers Diagram MCQs",
 "s": "A patient is found to have an end-diastolic volume (EDV) of 120 mL and an end-systolic volume (ESV) of 50 mL. What is this patient’s ejection fraction (EF)?",
 "ns": true,
 "sampath": 1,
@@ -5407,7 +5407,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Wiggers Diagram MCQs",
+"t": "Professor Q's · Wiggers Diagram MCQs",
 "s": "During a routine physiological study, it is noted that the majority of ventricular filling occurs before the atria contract. Approximately what percentage of ventricular filling is attributed to passive flow during general diastole?",
 "ns": true,
 "sampath": 1,
@@ -5430,7 +5430,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Wiggers Diagram MCQs",
+"t": "Professor Q's · Wiggers Diagram MCQs",
 "s": "A medical student is analyzing a Wiggers diagram. He identifies a phase where the mitral valve has just closed, but the aortic valve has not yet opened. Which of the following describes the volume and pressure changes in the left ventricle during this specific phase?",
 "ns": true,
 "sampath": 1,
@@ -5453,7 +5453,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Wiggers Diagram MCQs",
+"t": "Professor Q's · Wiggers Diagram MCQs",
 "s": "At what point in the cardiac cycle does the first heart sound (S1) occur?",
 "ns": true,
 "sampath": 1,
@@ -5476,7 +5476,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Wiggers Diagram MCQs",
+"t": "Professor Q's · Wiggers Diagram MCQs",
 "s": "While monitoring a patient's jugular venous pulse, a clinician identifies the \"a\" wave. This wave is most directly caused by which of the following?",
 "ns": true,
 "sampath": 1,
@@ -5499,7 +5499,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Wiggers Diagram MCQs",
+"t": "Professor Q's · Wiggers Diagram MCQs",
 "s": "In the Wiggers diagram, the \"dicrotic notch\" (incisura) is a characteristic feature of the aortic pressure curve. What physiological event causes this notch?",
 "ns": true,
 "sampath": 1,
@@ -5522,7 +5522,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Wiggers Diagram MCQs",
+"t": "Professor Q's · Wiggers Diagram MCQs",
 "s": "Which of the following pressures most closely represents the maximal (systolic) pressure found in the Right Ventricle of a healthy adult?",
 "ns": true,
 "sampath": 1,
@@ -5545,7 +5545,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Wiggers Diagram MCQs",
+"t": "Professor Q's · Wiggers Diagram MCQs",
 "s": "During the \"Reduced Ejection\" phase of the cardiac cycle (Phase D), which of the following is true?",
 "ns": true,
 "sampath": 1,
@@ -5568,7 +5568,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Wiggers Diagram MCQs",
+"t": "Professor Q's · Wiggers Diagram MCQs",
 "s": "The term \"Preload\" is most synonymous with which of the following?",
 "ns": true,
 "sampath": 1,
@@ -5591,7 +5591,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Wiggers Diagram MCQs",
+"t": "Professor Q's · Wiggers Diagram MCQs",
 "s": "A 60-year-old male has a heart rate of 100 bpm. Which phase of his cardiac cycle is the longest?",
 "ns": true,
 "sampath": 1,
@@ -5614,7 +5614,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Wiggers Diagram MCQs",
+"t": "Professor Q's · Wiggers Diagram MCQs",
 "s": "Which valvular event marks the beginning of the \"Isovolumetric Relaxation\" phase?",
 "ns": true,
 "sampath": 1,
@@ -5637,7 +5637,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Wiggers Diagram MCQs",
+"t": "Professor Q's · Wiggers Diagram MCQs",
 "s": "Which of the following best describes the pressure relationship that allows for \"Rapid Active Filling\" of the ventricles?",
 "ns": true,
 "sampath": 1,
@@ -5660,7 +5660,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Wiggers Diagram MCQs",
+"t": "Professor Q's · Wiggers Diagram MCQs",
 "s": "During Isovolumetric Contraction, the Left Ventricle must exceed a certain pressure to open the aortic valve. Based on Slide 12, what is this pressure threshold in a normal individual?",
 "ns": true,
 "sampath": 1,
@@ -5683,7 +5683,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Wiggers Diagram MCQs",
+"t": "Professor Q's · Wiggers Diagram MCQs",
 "s": "Which ECG event immediately precedes atrial systole?",
 "ns": true,
 "sampath": 1,
@@ -5706,7 +5706,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Wiggers Diagram MCQs",
+"t": "Professor Q's · Wiggers Diagram MCQs",
 "s": "What is the primary mechanism that prevents blood from regurgitating into the great veins during atrial contraction?",
 "ns": true,
 "sampath": 1,
@@ -5729,7 +5729,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Wiggers Diagram MCQs",
+"t": "Professor Q's · Wiggers Diagram MCQs",
 "s": "In a patient with a very high heart rate, the \"atrial component\" of ventricular pressure recording becomes less distinct. This is because:",
 "ns": true,
 "sampath": 1,
@@ -5752,7 +5752,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Wiggers Diagram MCQs",
+"t": "Professor Q's · Wiggers Diagram MCQs",
 "s": "Which of the following occurs during the \"Rapid Ventricular Ejection\" phase (Phase C)?",
 "ns": true,
 "sampath": 1,
@@ -5775,7 +5775,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Wiggers Diagram MCQs",
+"t": "Professor Q's · Wiggers Diagram MCQs",
 "s": "Which of the following pressure readings would be considered normal for the Left Atrium?",
 "ns": true,
 "sampath": 1,
@@ -5798,7 +5798,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Wiggers Diagram MCQs",
+"t": "Professor Q's · Wiggers Diagram MCQs",
 "s": "The \"c wave\" in the venous pulsation chart occurs during which phase of the cardiac cycle?",
 "ns": true,
 "sampath": 1,
@@ -5821,7 +5821,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Wiggers Diagram Easy",
+"t": "Professor Q's · Wiggers Diagram Easy",
 "s": "According to the Wiggers diagram, the first heart sound (S1) is produced by the closure of which heart valves?",
 "ns": true,
 "sampath": 1,
@@ -5843,7 +5843,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Wiggers Diagram Easy",
+"t": "Professor Q's · Wiggers Diagram Easy",
 "s": "The volume of blood in the ventricle at the end of diastole is known as:",
 "ns": true,
 "sampath": 1,
@@ -5865,7 +5865,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Wiggers Diagram Easy",
+"t": "Professor Q's · Wiggers Diagram Easy",
 "s": "The P wave on the ECG, which represents atrial depolarization, immediately precedes which mechanical event in the cardiac cycle?",
 "ns": true,
 "sampath": 1,
@@ -5887,7 +5887,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Wiggers Diagram Easy",
+"t": "Professor Q's · Wiggers Diagram Easy",
 "s": "What is the formula for calculating Stroke Volume (SV)?",
 "ns": true,
 "sampath": 1,
@@ -5909,7 +5909,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Wiggers Diagram Easy",
+"t": "Professor Q's · Wiggers Diagram Easy",
 "s": "During the isovolumetric contraction phase of the cardiac cycle, which of the following is true?",
 "ns": true,
 "sampath": 1,
@@ -5931,7 +5931,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Wiggers Diagram Easy",
+"t": "Professor Q's · Wiggers Diagram Easy",
 "s": "A patient's heart rate increases from 75 bpm to 150 bpm during exercise. Which of the following is the most significant consequence of this change on the cardiac cycle?",
 "ns": true,
 "sampath": 1,
@@ -5953,7 +5953,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Wiggers Diagram Easy",
+"t": "Professor Q's · Wiggers Diagram Easy",
 "s": "A patient has an end-diastolic volume (EDV) of 140 mL and an end-systolic volume (ESV) of 60 mL. What is their Ejection Fraction (EF)?",
 "ns": true,
 "sampath": 1,
@@ -5975,7 +5975,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Wiggers Diagram Easy",
+"t": "Professor Q's · Wiggers Diagram Easy",
 "s": "In a patient with severe aortic stenosis, the left ventricle must generate a much higher pressure to eject blood. How would this pathology alter the timing of valve events in the left heart?",
 "ns": true,
 "sampath": 1,
@@ -5997,7 +5997,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Wiggers Diagram Easy",
+"t": "Professor Q's · Wiggers Diagram Easy",
 "s": "A patient develops atrial fibrillation, a condition where the atria quiver chaotically instead of contracting in a coordinated fashion. What would be the most direct effect on the components of the end-diastolic volume (EDV)?",
 "ns": true,
 "sampath": 1,
@@ -6019,7 +6019,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Cardiac Cycle Clinical Quiz",
+"t": "Professor Q's · Cardiac Cycle Clinical Quiz",
 "s": "A 70-year-old male with a history of heart failure with systolic dysfunction is noted to have a blood pressure of 90/60 mmHg and a heart rate of 110 bpm. Which of the following best explains the high heart rate in this patient?",
 "ns": true,
 "sampath": 1,
@@ -6042,7 +6042,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Cardiac Cycle Clinical Quiz",
+"t": "Professor Q's · Cardiac Cycle Clinical Quiz",
 "s": "A patient undergoes a right heart catheterization. The data shows: O2 consumption = 250 mL/min; Pulmonary artery O2 content = 150 mL/L; Femoral artery O2 content = 200 mL/L. What is the patient's cardiac output, and which physiological principle is being applied?",
 "ns": true,
 "sampath": 1,
@@ -6065,7 +6065,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Cardiac Cycle Clinical Quiz",
+"t": "Professor Q's · Cardiac Cycle Clinical Quiz",
 "s": "A patient with severe aortic regurgitation is being evaluated. Which of the following sets of changes in cardiac volumes and pressures would be most characteristic of chronic, compensated aortic regurgitation?",
 "ns": true,
 "sampath": 1,
@@ -6088,7 +6088,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Cardiac Cycle Clinical Quiz",
+"t": "Professor Q's · Cardiac Cycle Clinical Quiz",
 "s": "If a patient's heart rate increases from 70 bpm to 140 bpm during exercise, the duration of the cardiac cycle shortens from ~0.8s to 0.4s. If systole shortens from 0.3s to 0.2s, what is the new duration of diastole, and what is the primary limiting factor for cardiac output at very high heart rates?",
 "ns": true,
 "sampath": 1,
@@ -6111,7 +6111,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Cardiac Cycle Clinical Quiz",
+"t": "Professor Q's · Cardiac Cycle Clinical Quiz",
 "s": "During phase G of the Wiggers Diagram (Reduced ventricular filling/Diastasis), the ventricular volume is slowly increasing. What is the pressure relationship between the left atrium (LA) and left ventricle (LV) during this specific phase?",
 "ns": true,
 "sampath": 1,
@@ -6134,7 +6134,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Cardiac Cycle Clinical Quiz",
+"t": "Professor Q's · Cardiac Cycle Clinical Quiz",
 "s": "In which of the following conditions would the work done accelerating blood (kinetic energy) constitute a substantially larger fraction of total stroke work?",
 "ns": true,
 "sampath": 1,
@@ -6157,7 +6157,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Cardiac Cycle Clinical Quiz",
+"t": "Professor Q's · Cardiac Cycle Clinical Quiz",
 "s": "The medication successfully lowers their heart rate and blood pressure (afterload) but also has a negative inotropic effect. Assuming preload remains constant, what is the net effect on Stroke Volume (SV) and Ejection Fraction (EF)?",
 "ns": true,
 "sampath": 1,
@@ -6180,7 +6180,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Cardiac Cycle Clinical Quiz",
+"t": "Professor Q's · Cardiac Cycle Clinical Quiz",
 "s": "A patient has severe calcific mitral stenosis. The primary hemodynamic abnormality is obstruction of flow from the left atrium to the left ventricle. Which of the following pressure findings would be most characteristic of this condition?",
 "ns": true,
 "sampath": 1,
@@ -6203,7 +6203,7 @@ window.CRS_PH_QUESTIONS = [
 "src": "lec"
 },
 {
-"t": "Sampath's Q's · Cardiac Cycle Clinical Quiz",
+"t": "Professor Q's · Cardiac Cycle Clinical Quiz",
 "s": "Based on the Frank-Starling mechanism, what is the expected immediate effect on the patient's stroke volume and end-systolic volume, assuming afterload and contractility are unchanged?",
 "ns": true,
 "sampath": 1,
@@ -12777,7 +12777,7 @@ window.CRS_PH_QUESTIONS = [
 "viz": false
 },
 {
-"t": "Sampath's Q's · Pulmonary Edema Case & Starling Calculation",
+"t": "Professor Q's · Pulmonary Edema Case & Starling Calculation",
 "s": "A 68-year-old hypertensive man presents with sudden onset of extreme shortness of breath that wakes him up at night. He finds relief by sitting up in bed. He reports a history of heart failure. Exam reveals crackles in the lungs and pitting edema in his ankles.<br><br>What is the cause of the shortness of breath?",
 "html": true,
 "ns": true,
@@ -12805,7 +12805,7 @@ window.CRS_PH_QUESTIONS = [
 "viz": false
 },
 {
-"t": "Sampath's Q's · Pulmonary Edema Case & Starling Calculation",
+"t": "Professor Q's · Pulmonary Edema Case & Starling Calculation",
 "s": "A 68-year-old hypertensive man presents with sudden onset of extreme shortness of breath that wakes him up at night. He finds relief by sitting up in bed. He reports a history of heart failure. Exam reveals crackles in the lungs and pitting edema in his ankles.<br><br>Why does sitting up bring relief?",
 "html": true,
 "ns": true,
@@ -12833,7 +12833,7 @@ window.CRS_PH_QUESTIONS = [
 "viz": false
 },
 {
-"t": "Sampath's Q's · Pulmonary Edema Case & Starling Calculation",
+"t": "Professor Q's · Pulmonary Edema Case & Starling Calculation",
 "s": "A 68-year-old hypertensive man presents with sudden onset of extreme shortness of breath that wakes him up at night. He finds relief by sitting up in bed. He reports a history of heart failure. Exam reveals crackles in the lungs and pitting edema in his ankles.<br><br>What type of edema is present?",
 "html": true,
 "ns": true,
@@ -12861,7 +12861,7 @@ window.CRS_PH_QUESTIONS = [
 "viz": false
 },
 {
-"t": "Sampath's Q's · Pulmonary Edema Case & Starling Calculation",
+"t": "Professor Q's · Pulmonary Edema Case & Starling Calculation",
 "s": "A 68-year-old hypertensive man presents with sudden onset of extreme shortness of breath that wakes him up at night. He finds relief by sitting up in bed. He reports a history of heart failure. Exam reveals crackles in the lungs and pitting edema in his ankles.<br><br>What is the cause of pulmonary edema?",
 "html": true,
 "ns": true,
@@ -12889,7 +12889,7 @@ window.CRS_PH_QUESTIONS = [
 "viz": false
 },
 {
-"t": "Sampath's Q's · Pulmonary Edema Case & Starling Calculation",
+"t": "Professor Q's · Pulmonary Edema Case & Starling Calculation",
 "s": "In a tissue capillary, the interstitial hydrostatic pressure is 2 mmHg, the capillary hydrostatic pressure is 25 mmHg, and the interstitial oncotic pressure is 7 mmHg. If the net driving force across the capillary wall is 3 mmHg favoring filtration, what is the capillary oncotic pressure?",
 "html": true,
 "ns": true,
@@ -13778,7 +13778,7 @@ window.CRS_PH_QUESTIONS = [
 ]
 },
 {
-"t": "Sampath's Q's · Challenge Yourself: Murmurs",
+"t": "Professor Q's · Challenge Yourself: Murmurs",
 "s": "Physical examination reveals holosystolic murmur, chest pain & palpitations. Which of the following is the most likely diagnosis?",
 "ns": true,
 "sampath": 1,
@@ -13802,7 +13802,7 @@ window.CRS_PH_QUESTIONS = [
 ]
 },
 {
-"t": "Sampath's Q's · Challenge Yourself: Murmurs",
+"t": "Professor Q's · Challenge Yourself: Murmurs",
 "s": "A 52-year-old man is admitted to the hospital because of syncopal attacks & difficulty breathing. She had undergone mitral valve replacement 8 years ago. X-ray shows pulmonary congestion & an enlarged heart. A phonocardiogram showed a diastolic murmur. Aortic, LV & LA pressures were measured during cardiac catheterization are shown in the diagram. Which of the following diagnoses best accounts for these findings?",
 "img": "figs/crs/hs-q2-pressure.jpg",
 "html": true,
@@ -13828,7 +13828,7 @@ window.CRS_PH_QUESTIONS = [
 ]
 },
 {
-"t": "Sampath's Q's · Challenge Yourself: Murmurs",
+"t": "Professor Q's · Challenge Yourself: Murmurs",
 "s": "Physical examination reveals crescendo-descendo systolic murmur, chest pain & palpitations. Which of the following is the most likely diagnosis?",
 "ns": true,
 "sampath": 1,
@@ -13852,7 +13852,7 @@ window.CRS_PH_QUESTIONS = [
 ]
 },
 {
-"t": "Sampath's Q's · Challenge Yourself: Murmurs",
+"t": "Professor Q's · Challenge Yourself: Murmurs",
 "s": "A 67-year-old man presents to his doctor's office for an insurance physical. During blood pressure measurement, the nurse notes that systolic sounds are heard with the cuff completely deflated. The blood pressure is 180/60 mm Hg. Physical examination reveals bounding pulses & a high-pitched, blowing diastolic murmur, heard best along the left sternal border. Which of the following is the most likely diagnosis?",
 "ns": true,
 "sampath": 1,
@@ -14566,7 +14566,7 @@ window.CRS_PH_QUESTIONS = [
  ]
 },
 {
- "t": "Maria's Q's · SGD Activity: Hemostasis & Blood Coagulation",
+ "t": "Professor Q's · SGD Activity: Hemostasis & Blood Coagulation",
  "s": "A 24-year-old man has had recurrent painful swelling of the knees and elbows since childhood. His maternal uncle had a similar bleeding disorder. Platelet count is 250,000/µL. Prothrombin time is 12 sec, activated partial thromboplastin time is 68 sec, and bleeding time is 4 min. Which of the following is most likely deficient in this patient?",
  "ns": true,
  "maria": 1,
@@ -14592,7 +14592,7 @@ window.CRS_PH_QUESTIONS = [
  ]
 },
 {
- "t": "Maria's Q's · SGD Activity: Hemostasis & Blood Coagulation",
+ "t": "Professor Q's · SGD Activity: Hemostasis & Blood Coagulation",
  "s": "A 19-year-old woman has recurrent epistaxis and heavy menstrual bleeding. Her father has had similar symptoms. Platelet count is 240,000/µL. Prothrombin time is normal, activated partial thromboplastin time is mildly prolonged, and bleeding time is prolonged. Which of the following best explains the prolonged activated partial thromboplastin time in this patient?",
  "ns": true,
  "maria": 1,
@@ -14618,7 +14618,7 @@ window.CRS_PH_QUESTIONS = [
  ]
 },
 {
- "t": "Maria's Q's · SGD Activity: Hemostasis & Blood Coagulation",
+ "t": "Professor Q's · SGD Activity: Hemostasis & Blood Coagulation",
  "s": "A 6-year-old boy has recurrent nosebleeds and easy bruising. Platelet count is mildly decreased and the platelets appear unusually large on smear. Plasma von Willebrand factor concentration and function are normal. In vitro, his platelets fail to adhere to collagen-bound von Willebrand factor, but aggregate normally when ADP is added. A defect in which of the following is most likely responsible?",
  "ns": true,
  "maria": 1,
@@ -14644,7 +14644,7 @@ window.CRS_PH_QUESTIONS = [
  ]
 },
 {
- "t": "Maria's Q's · SGD Activity: Hemostasis & Blood Coagulation",
+ "t": "Professor Q's · SGD Activity: Hemostasis & Blood Coagulation",
  "s": "A 15-year-old girl has recurrent mucosal bleeding and prolonged bleeding time. Platelet count and morphology are normal. Platelets adhere normally to subendothelial collagen but fail to aggregate in response to ADP, and clot retraction is poor. Which of the following steps in primary hemostasis is most likely impaired?",
  "ns": true,
  "maria": 1,
@@ -14670,7 +14670,7 @@ window.CRS_PH_QUESTIONS = [
  ]
 },
 {
- "t": "Maria's Q's · SGD Activity: Hemostasis & Blood Coagulation",
+ "t": "Professor Q's · SGD Activity: Hemostasis & Blood Coagulation",
  "s": "A 30-year-old man sustains a deep laceration of a forearm artery. Within seconds the vessel constricts, and the constriction persists for up to an hour while a platelet plug forms. Which of the following pairs of mediators contributes to this sustained local vasoconstriction?",
  "ns": true,
  "maria": 1,
@@ -14696,7 +14696,7 @@ window.CRS_PH_QUESTIONS = [
  ]
 },
 {
- "t": "Maria's Q's · SGD Activity: Hemostasis & Blood Coagulation",
+ "t": "Professor Q's · SGD Activity: Hemostasis & Blood Coagulation",
  "s": "A 40-year-old man undergoing preoperative evaluation has no history of bleeding. Laboratory studies show a prolonged prothrombin time with a normal activated partial thromboplastin time, platelet count and bleeding time. Deficiency of which of the following factors best explains these findings?",
  "ns": true,
  "maria": 1,
@@ -14722,7 +14722,7 @@ window.CRS_PH_QUESTIONS = [
  ]
 },
 {
- "t": "Maria's Q's · SGD Activity: Hemostasis & Blood Coagulation",
+ "t": "Professor Q's · SGD Activity: Hemostasis & Blood Coagulation",
  "s": "A 34-year-old woman, 10 days postpartum, develops sudden dyspnea, pleuritic chest pain and unilateral leg swelling. Plasma D-dimer concentration is markedly elevated. Which of the following enzymes directly generates the D-dimer fragments measured in this assay?",
  "ns": true,
  "maria": 1,
@@ -14748,7 +14748,7 @@ window.CRS_PH_QUESTIONS = [
  ]
 },
 {
- "t": "Maria's Q's · SGD Activity: Hemostasis & Blood Coagulation",
+ "t": "Professor Q's · SGD Activity: Hemostasis & Blood Coagulation",
  "s": "A 5-day-old boy has persistent oozing from the umbilical stump that began 3 days after the cord separated. Platelet count, prothrombin time, activated partial thromboplastin time and bleeding time are all normal. A clot formed from his plasma dissolves readily in 5 M urea. Which of the following is the most likely underlying defect?",
  "ns": true,
  "maria": 1,
@@ -14774,7 +14774,7 @@ window.CRS_PH_QUESTIONS = [
  ]
 },
 {
- "t": "Maria's Q's · SGD Activity: Hemostasis & Blood Coagulation",
+ "t": "Professor Q's · SGD Activity: Hemostasis & Blood Coagulation",
  "s": "A 45-year-old woman is admitted with pneumonia and septic shock. She now has oozing from venipuncture sites and scattered petechiae. Platelet count is 38,000/µL. Prothrombin time and activated partial thromboplastin time are both prolonged, fibrinogen is decreased, and D-dimer is markedly elevated. Which of the following best explains these findings?",
  "ns": true,
  "maria": 1,
@@ -14800,7 +14800,7 @@ window.CRS_PH_QUESTIONS = [
  ]
 },
 {
- "t": "Maria's Q's · SGD Activity: Hemostasis & Blood Coagulation",
+ "t": "Professor Q's · SGD Activity: Hemostasis & Blood Coagulation",
  "s": "A researcher adds a trace amount of thrombin to citrated plasma and then recalcifies it. Clot formation is far faster than in plasma without added thrombin. This acceleration is due to thrombin directly activating which of the following sets of factors?",
  "ns": true,
  "maria": 1,
@@ -14826,7 +14826,7 @@ window.CRS_PH_QUESTIONS = [
  ]
 },
 {
- "t": "Maria's Q's · SGD Activity: Hemostasis & Blood Coagulation",
+ "t": "Professor Q's · SGD Activity: Hemostasis & Blood Coagulation",
  "s": "A 28-year-old woman taking a combined oral contraceptive develops a left leg deep venous thrombosis. Her mother had a pulmonary embolism at age 40. Prothrombin time and activated partial thromboplastin time are normal. Which of the following is the most likely underlying defect?",
  "ns": true,
  "maria": 1,
@@ -14852,7 +14852,7 @@ window.CRS_PH_QUESTIONS = [
  ]
 },
 {
- "t": "Maria's Q's · SGD Activity: Hemostasis & Blood Coagulation",
+ "t": "Professor Q's · SGD Activity: Hemostasis & Blood Coagulation",
  "s": "A 35-year-old man with a family history of venous thrombosis has recurrent deep venous thrombosis. During treatment with standard-dose intravenous unfractionated heparin, his activated partial thromboplastin time remains within the normal range. Deficiency of which of the following is the most likely cause?",
  "ns": true,
  "maria": 1,
@@ -14878,7 +14878,7 @@ window.CRS_PH_QUESTIONS = [
  ]
 },
 {
- "t": "Maria's Q's · SGD Activity: Hemostasis & Blood Coagulation",
+ "t": "Professor Q's · SGD Activity: Hemostasis & Blood Coagulation",
  "s": "Following a small blood vessel injury, platelets adhere to the exposed subendothelial surface. After adhesion, the platelets become activated and release substances that recruit and activate additional platelets. Which of the following substances released by activated platelets promotes further platelet activation and aggregation?",
  "ns": true,
  "maria": 1,
@@ -14904,7 +14904,7 @@ window.CRS_PH_QUESTIONS = [
  ]
 },
 {
- "t": "Maria's Q's · SGD Activity: Hemostasis & Blood Coagulation",
+ "t": "Professor Q's · SGD Activity: Hemostasis & Blood Coagulation",
  "s": "A 10-year-old boy is brought to the clinic because of recurrent episodes of painful swelling of his knees following minor injuries. His platelet count and bleeding time are normal. Laboratory results show a normal prothrombin time and a prolonged activated partial thromboplastin time. Further testing reveals a deficiency of a coagulation factor that participates in the intrinsic pathway. Which factor is most likely deficient?",
  "ns": true,
  "maria": 1,
@@ -14930,7 +14930,7 @@ window.CRS_PH_QUESTIONS = [
  ]
 },
 {
- "t": "Maria's Q's · SGD Activity: Hemostasis & Blood Coagulation",
+ "t": "Professor Q's · SGD Activity: Hemostasis & Blood Coagulation",
  "s": "A 42-year-old woman develops a deep venous thrombosis following prolonged immobilization. After the clot has served its hemostatic purpose, the body initiates a process to break down the fibrin mesh and restore blood flow. Which of the following substances directly converts plasminogen into its active form?",
  "ns": true,
  "maria": 1,
@@ -15483,7 +15483,7 @@ window.CRS_PH_QUESTIONS = [
 }
 ];
 
-// Lecture 16 · Introduction to Respiratory Physiology (Dr. Taala-Bayubay)
+// Lecture 16 · Introduction to Respiratory Physiology
 window.CRS_PH_TOPICS.push("Respiratory Processes, Airway Zones & Autonomic Control","Muscles of Breathing & Respiratory Pressures","Gas Laws, Compliance, Surfactant & Lung Disease","Partial Pressures, Humidification & Gas Solubility");
 window.CRS_PH_QUESTIONS.push(
 {"t": "Respiratory Processes, Airway Zones & Autonomic Control", "lv": "Easy", "s": "A 1-mm plastic bead is inhaled and lodges in the airway at the last branch point before the respiratory bronchioles. The airway segment where it lodged belongs to which zone, and what function does that zone serve?", "c": ["Respiratory zone, where gas exchange takes place", "Conducting zone, which conditions and filters air", "Respiratory zone, lined mainly by type II pneumocytes", "Conducting zone, the main site of oxygen diffusion", "Transitional zone made of alveolar ducts and sacs"], "a": 1, "e": "The airway tree divides about 23 times. Generations 0 to 16, from the trachea down to the TERMINAL BRONCHIOLES, make up the CONDUCTING zone. It moves air but does no gas exchange: it warms air to 37°C, saturates it with water vapor, and filters particles through the mucociliary escalator of ciliated epithelium and goblet cells. Its volume, about 150 mL, is the anatomical dead space. Cartilage thins along the tree and disappears below about 1.5 mm, and smooth muscle in the wall sets airway diameter and resistance. The respiratory zone (generations 17 to 23: respiratory bronchioles, alveolar ducts and alveolar sacs) is where gas exchange begins. The last branch before the respiratory bronchioles is a terminal bronchiole, so the bead sits in the conducting zone.\n\nWhy the other choices are wrong:\nThe respiratory zone starts at the respiratory bronchioles, one generation beyond where the bead lodged.\nType II pneumocytes cover only about 5% of the alveolar surface and line alveoli, not terminal bronchioles. Type I cells cover about 95%.\nNo oxygen diffuses into blood in the conducting zone. That is exactly why its volume is called dead space.\nAlveolar ducts and sacs belong to the respiratory zone, not a separate 'transitional' zone, and they lie distal to the bead.\n\nTakeaway: conducting zone = generations 0 to 16, trachea to terminal bronchioles; it warms, humidifies and filters air, with ~150 mL of anatomical dead space and no gas exchange.", "w": ["The respiratory zone begins one generation further down, at the respiratory bronchioles.", "Correct: terminal bronchioles are the last conducting airways; they condition air but do not exchange gas.", "Type II pneumocytes line alveoli and cover only about 5% of the surface, not terminal bronchioles.", "The conducting zone has no gas exchange; its 150 mL is the anatomical dead space.", "Alveolar ducts and sacs are part of the respiratory zone and lie beyond the bead."], "src": "lec", "fig": ["figs/crs/rph-zones"]},
@@ -15513,7 +15513,7 @@ window.CRS_PH_QUESTIONS.push(
 {"t": "Partial Pressures, Humidification & Gas Solubility", "lv": "Hard", "s": "At the alveolar-capillary membrane, the partial pressure gradient driving oxygen into the blood is about 64 mmHg (alveolar 104 vs mixed venous 40), but the gradient driving carbon dioxide out is only about 6 mmHg (venous 46 vs alveolar 40). Yet CO2 is cleared as effectively as O2 is taken up. What best explains this?", "c": ["CO2 has a smaller molecular weight than oxygen", "CO2 is far more soluble, so it diffuses ~20x faster", "CO2 is actively pumped across the alveolar wall", "The alveolar membrane is thinner for CO2 than for O2", "CO2 travels mainly dissolved, so needs no gradient"], "a": 1, "e": "By Fick's law, diffusion across the alveolar membrane depends on the partial pressure gradient, the membrane area and thickness, and the gas's diffusion coefficient, which rises with SOLUBILITY and falls with the square root of molecular weight.\n• CO2 is about 24 times more soluble in plasma than O2 (Henry's law coefficients of about 0.07 vs 0.003 mL/100 mL/mmHg).\n• Even though CO2 is heavier (44 vs 32), its high solubility gives it a diffusion rate about 20 times faster than O2 at the same partial pressure gradient.\nSo a gradient of only about 6 mmHg (46 → 40) clears CO2 completely, while O2 needs about 64 mmHg (104 → 40) because of its low solubility. Clinically, diffusion problems (fibrosis, edema) cause hypoxemia well before they cause CO2 retention.\n\nWhy the other choices are wrong:\nCO2 (44) is HEAVIER than O2 (32). Molecular weight works against it, and its solubility more than makes up for that.\nGas exchange in the lung is PASSIVE diffusion. No pump moves CO2.\nThe membrane is the same for both gases. The difference lies in the gases, not in the barrier.\nMost CO2 is carried as bicarbonate (about 70%), not dissolved, and CO2 still needs a gradient, just a small one.\n\nTakeaway: CO2 is ~24× more soluble and diffuses ~20× faster than O2, so a 6 mmHg gradient clears CO2 while O2 needs 64 mmHg; diffusion defects cause hypoxemia before hypercapnia.", "w": ["CO2 is heavier than O2; its solubility, not its weight, gives it the advantage.", "Correct: far higher solubility lets CO2 diffuse about 20× faster, so a 6 mmHg gradient is enough.", "Gas exchange is passive diffusion; there is no CO2 pump.", "Both gases cross the same membrane; the difference lies in their solubility.", "Most CO2 travels as bicarbonate, and it still needs a small gradient to diffuse."], "src": "lec", "fig": ["figs/crs/rph-henry"]}
 );
 
-// Lecture 17 · Lung Volumes and Capacities (Dr. Taala-Bayubay)
+// Lecture 17 · Lung Volumes and Capacities
 window.CRS_PH_TOPICS.push("Static Lung Volumes, Capacities & FRC Equilibrium","Measuring FRC & RV: Helium Dilution & Plethysmography","Dead Space, Bohr Equation & Alveolar Ventilation","Forced Spirometry, Flow-Volume Loops & Dynamic Compression","Obstructive vs Restrictive Patterns: Asthma, Emphysema & Fibrosis");
 window.CRS_PH_QUESTIONS.push(
 {"t": "Static Lung Volumes, Capacities & FRC Equilibrium", "lv": "Easy", "s": "A student breathes into a simple spirometer: several quiet breaths, a maximal inspiration, then a maximal expiration. Which of the following cannot be read from this tracing?", "c": ["Tidal volume", "Vital capacity", "Inspiratory capacity", "Expiratory reserve volume", "Residual volume"], "a": 4, "e": "A spirometer only measures air that moves in and out of the mouth. Tidal volume (0.5 L), IRV, ERV, inspiratory capacity (VT + IRV) and vital capacity (IRV + VT + ERV) all involve air that passes the mouthpiece, so they appear on the tracing. Residual volume (about 1.2 L in men, 1.1 L in women) is the air left in the lungs after a maximal expiration; it never leaves, so the spirometer cannot see it. Every capacity that contains RV, namely FRC (ERV + RV) and TLC (VC + RV), therefore also cannot be measured by spirometry and needs helium dilution or body plethysmography.\n\nWhy the other choices are wrong:\n• Vital capacity: Vital capacity is the full swing from maximal inspiration to maximal expiration, so the spirometer records it directly. It is air that actually moves through the mouthpiece.\n• Inspiratory capacity: Inspiratory capacity is the volume breathed in from the end of a quiet expiration to TLC. All of it enters the spirometer, so it can be measured.\n• Expiratory reserve volume: Expiratory reserve volume is the extra air pushed out after a quiet expiration. Because it leaves the lungs, the spirometer captures it.\n• Tidal volume: Tidal volume is the air moved in each quiet breath. It is the easiest volume to read from the tracing.\n\nTakeaway: Spirometry cannot measure RV, so it cannot measure FRC or TLC either.", "w": ["Tidal volume is the air moved in each quiet breath. It is the easiest volume to read from the tracing.", "Vital capacity is the full swing from maximal inspiration to maximal expiration, so the spirometer records it directly. It is air that actually moves through the mouthpiece.", "Inspiratory capacity is the volume breathed in from the end of a quiet expiration to TLC. All of it enters the spirometer, so it can be measured.", "Expiratory reserve volume is the extra air pushed out after a quiet expiration. Because it leaves the lungs, the spirometer captures it.", "Correct: Spirometry cannot measure RV, so it cannot measure FRC or TLC either."], "src": "lec", "fig": ["figs/crs/rph2-spirogram"]},
@@ -15541,46 +15541,46 @@ window.CRS_PH_QUESTIONS.push(
 {"t": "Obstructive vs Restrictive Patterns: Asthma, Emphysema & Fibrosis", "lv": "Hard", "s": "A 70-year-old woman with a 60-pack-year smoking history has emphysema mostly in the upper lobes. Which set of findings is most likely on her pulmonary function tests?", "c": ["High FEV1/FVC with high RV, FRC and TLC", "Low FEV1/FVC with low RV, FRC and TLC", "Normal FEV1/FVC with low RV, FRC and TLC", "Low FEV1/FVC with high RV, FRC and TLC", "Normal FEV1/FVC with normal lung volumes"], "a": 3, "e": "Smoking causes CENTRIACINAR emphysema, destroying respiratory bronchioles mainly in the upper lobes (panacinar emphysema from α1-antitrypsin deficiency affects the lower lobes). Destruction of alveolar septa removes the elastic recoil and radial traction that hold bronchioles open, so airways collapse early in forced expiration (dynamic compression). FEV1 falls far more than FVC, giving FEV1/FVC below 70%. Trapped air raises RV, FRC and TLC (hyperinflation), producing a barrel chest. Restrictive disease shows the opposite: a normal or high ratio with reduced volumes.\n\nWhy the other choices are wrong:\n• Low FEV1/FVC with low RV, FRC and TLC: Low volumes would mean restriction. Emphysema traps air and raises all of the static volumes.\n• Normal FEV1/FVC with low RV, FRC and TLC: This is the restrictive pattern of fibrosis. Emphysema is obstructive with a low ratio.\n• High FEV1/FVC with high RV, FRC and TLC: A high ratio doesn't fit obstruction. FEV1 falls far more than FVC in emphysema.\n• Normal FEV1/FVC with normal lung volumes: A 60-pack-year smoker with emphysema has clear obstruction and air trapping. Normal results wouldn't fit.\n\nTakeaway: Emphysema: FEV1/FVC < 70% with increased RV, FRC and TLC from air trapping.", "w": ["A high ratio doesn't fit obstruction. FEV1 falls far more than FVC in emphysema.", "Low volumes would mean restriction. Emphysema traps air and raises all of the static volumes.", "This is the restrictive pattern of fibrosis. Emphysema is obstructive with a low ratio.", "Correct: Emphysema: FEV1/FVC < 70% with increased RV, FRC and TLC from air trapping.", "A 60-pack-year smoker with emphysema has clear obstruction and air trapping. Normal results wouldn't fit."], "src": "lec", "fig": ["figs/crs/rph2-emphysema", "figs/crs/rph2-obsres"]},
 {"t": "Obstructive vs Restrictive Patterns: Asthma, Emphysema & Fibrosis", "lv": "Hard", "s": "A 58-year-old man with idiopathic pulmonary fibrosis breathes 32 times a minute with very small tidal volumes. Why does he adopt this pattern?", "c": ["It lowers the resistive work of narrow airways", "It lowers the elastic work of breathing", "It increases his alveolar ventilation", "It prevents dynamic compression of the airways", "It reduces his physiological dead space"], "a": 1, "e": "In IPF, alveolar injury leads to excess collagen and scarring, so lung compliance (C = ΔV/ΔP) is drastically reduced. Inflating stiff lungs takes a large pressure change for each milliliter, so the ELASTIC work of breathing rises steeply with tidal volume. Taking small breaths keeps each inflation in the less stiff part of the curve, and a higher rate maintains minute ventilation. The trade-off is more dead space ventilation per minute. Obstructive patients do the reverse, slow deep breaths, to lower resistive work. Spirometry in IPF shows reduced TLC, FRC, VC and RV with a normal or high ratio (often above 85%).\n\nWhy the other choices are wrong:\n• It lowers the resistive work of narrow airways: Narrow airways favor slow, deep breathing to reduce resistive work. That is the pattern seen in obstructive disease, not fibrosis.\n• It increases his alveolar ventilation: Rapid shallow breathing wastes more of each breath on dead space, so alveolar ventilation is less efficient, not more.\n• It prevents dynamic compression of the airways: Dynamic compression isn't a major problem in fibrosis. Radial traction from the stiff lung holds airways open.\n• It reduces his physiological dead space: Dead space volume doesn't fall with this pattern. A larger share of each small breath is wasted.\n\nTakeaway: Stiff lungs (fibrosis) lead to rapid, shallow breathing to minimize elastic work.", "w": ["Narrow airways favor slow, deep breathing to reduce resistive work. That is the pattern seen in obstructive disease, not fibrosis.", "Correct: Stiff lungs (fibrosis) lead to rapid, shallow breathing to minimize elastic work.", "Rapid shallow breathing wastes more of each breath on dead space, so alveolar ventilation is less efficient, not more.", "Dynamic compression isn't a major problem in fibrosis. Radial traction from the stiff lung holds airways open.", "Dead space volume doesn't fall with this pattern. A larger share of each small breath is wasted."], "src": "lec", "fig": ["figs/crs/rph2-matrix", "figs/crs/rph2-obsres"]}
 );
-// CVS study guide (Dr. Sampath V.): practice questions not already tested on the site, word for word
-window.CRS_PH_TOPICS.push("Sampath's Q's · Study Guide: Cardiac Action Potentials","Sampath's Q's · Study Guide: Effects of Cardiac Nerves","Sampath's Q's · Study Guide: The Cardiac Cycle","Sampath's Q's · Study Guide: Cardiac Output & PV Loop","Sampath's Q's · Study Guide: Hemodynamics","Sampath's Q's · Study Guide: Function Curves","Sampath's Q's · Study Guide: Regulation of BP","Sampath's Q's · Study Guide: ECG Essentials","Sampath's Q's · Study Guide: ECG Blocks & Arrhythmias","Sampath's Q's · Study Guide: Microcirculation & Edema","Sampath's Q's · Study Guide: Special Circulation","Sampath's Q's · Study Guide: Heart Sounds & Murmurs");
+// CVS study guide: practice questions not already tested on the site, word for word
+window.CRS_PH_TOPICS.push("Professor Q's · Study Guide: Cardiac Action Potentials","Professor Q's · Study Guide: Effects of Cardiac Nerves","Professor Q's · Study Guide: The Cardiac Cycle","Professor Q's · Study Guide: Cardiac Output & PV Loop","Professor Q's · Study Guide: Hemodynamics","Professor Q's · Study Guide: Function Curves","Professor Q's · Study Guide: Regulation of BP","Professor Q's · Study Guide: ECG Essentials","Professor Q's · Study Guide: ECG Blocks & Arrhythmias","Professor Q's · Study Guide: Microcirculation & Edema","Professor Q's · Study Guide: Special Circulation","Professor Q's · Study Guide: Heart Sounds & Murmurs");
 window.CRS_PH_QUESTIONS.push(
-{"t": "Sampath's Q's · Study Guide: Cardiac Action Potentials", "s": "A 24-year-old man collapses after being struck in the chest by a baseball. The ECG shows ventricular fibrillation. The impact occurred during the upstroke of the T wave. What is the underlying principle?", "ns": true, "sampath": 1, "c": ["A stimulus during the ARP depolarizes all cells uniformly", "A premature stimulus during the relative refractory (vulnerable) period can conduct unevenly and initiate re-entry", "Hyperpolarization of the SA node", "Activation of the funny current in ventricular cells", "Excess extracellular Ca²⁺"], "a": 1, "e": "Commotio cordis: a mechanical impulse on the T wave arrives when some regions have recovered and others have not (heterogeneous refractoriness), causing unidirectional block and re-entry.", "w": ["The absolute refractory period blocks any new AP, so a stimulus there cannot start an arrhythmia.", "Correct: Commotio cordis: a mechanical impulse on the T wave arrives when some regions have recovered and others have not (heterogeneous refractoriness), causing unidirectional block and re-entry.", "SA node hyperpolarization slows the rate; it does not cause ventricular fibrillation.", "Ventricular myocytes have essentially no funny current; it drives nodal Phase 4.", "Excess extracellular Ca²⁺ is unrelated to a chest blow timed on the T wave."], "src": "lec"},
-{"t": "Sampath's Q's · Study Guide: Effects of Cardiac Nerves", "s": "Cholera toxin permanently activates Gs in cells it enters. If the toxin were applied to cardiac myocytes, which would you expect?", "ns": true, "sampath": 1, "c": ["↓cAMP and bradycardia", "↑cAMP, mimicking sympathetic stimulation", "Opening of GIRK channels", "Loss of automaticity", "Hyperpolarization of the SA node"], "a": 1, "e": "A constitutively active Gs keeps adenylyl cyclase on, raising cAMP and PKA activity as if β₁ were constantly stimulated (clinical extension).", "w": ["Lower cAMP is what Gi does; cholera toxin activates Gs.", "Correct: A constitutively active Gs keeps adenylyl cyclase on, raising cAMP and PKA activity as if β₁ were constantly stimulated (clinical extension).", "GIRK (IK-ACh) channels open through Gi βγ, the vagal pathway, not Gs.", "Raising cAMP increases If and steepens Phase 4, so automaticity rises rather than being lost.", "SA node hyperpolarization is a vagal (Gi) effect; Gs activation does the opposite."], "src": "lec"},
-{"t": "Sampath's Q's · Study Guide: Effects of Cardiac Nerves", "s": "A researcher gives pertussis toxin (which inactivates Gi) to an isolated heart with intact vagal nerves, then stimulates the vagus. What happens to the vagal bradycardia?", "ns": true, "sampath": 1, "c": ["It is exaggerated", "It is greatly reduced because M₂ can no longer signal through Gi", "It is converted to tachycardia", "It is unchanged because it is mediated by Gs", "It switches to a ventricular effect"], "a": 1, "e": "Both parasympathetic arms (α_i and βγ) require Gi; blocking Gi uncouples M₂ from its effectors (clinical extension).", "w": ["Without Gi the vagal signal cannot reach its effectors, so bradycardia is weaker, not stronger.", "Correct: Both parasympathetic arms (α_i and βγ) require Gi; blocking Gi uncouples M₂ from its effectors (clinical extension).", "Blocking Gi removes the brake; it does not turn the vagus into an accelerator.", "M2 signals through Gi, not Gs, so the toxin does affect it.", "The vagus has little ventricular innervation, so its effect cannot switch to the ventricles."], "src": "lec"},
-{"t": "Sampath's Q's · Study Guide: Effects of Cardiac Nerves", "s": "A 23-year-old man begins sprinting. In the first seconds his heart rate rises abruptly, then continues to rise. Which combination best explains the early and late phases?", "ns": true, "sampath": 1, "c": ["Early: increased sympathetic only; late: vagal withdrawal only", "Early: vagal withdrawal (rapid release of the K⁺ brake); late: progressive sympathetic cAMP/PKA effect", "Early: β₂ activation; late: M₂ activation", "Early: ventricular If; late: Na⁺ channel opening", "Early and late: Gi activation"], "a": 1, "e": "Vagal effects switch on and off quickly (direct K⁺ arm), so vagal withdrawal produces a rapid initial rise; the sympathetic cascade then builds over seconds.", "w": ["Sympathetic effects build over seconds, so they cannot explain the abrupt first rise.", "Correct: Vagal effects switch on and off quickly (direct K⁺ arm), so vagal withdrawal produces a rapid initial rise; the sympathetic cascade then builds over seconds.", "β2 is not the cardiac rate receptor here, and M2 activation would slow the heart.", "Ventricular cells have no meaningful If, and Na⁺ channels do not set the sinus rate.", "Gi activation slows the heart, so it cannot explain a rising rate."], "src": "lec"},
-{"t": "Sampath's Q's · Study Guide: The Cardiac Cycle", "s": "A healthy 30-year-old has a resting heart rate of 75/min, so each cardiac cycle lasts 0.8 s. Using the lecture’s timing table, how long do the ventricles spend in diastole, and how long do the atria spend in systole, per cycle?", "ns": true, "sampath": 1, "c": ["Ventricular diastole 0.7 s; atrial systole 0.3 s", "Ventricular diastole 0.3 s; atrial systole 0.7 s", "Ventricular diastole 0.5 s; atrial systole 0.7 s", "Ventricular diastole 0.5 s; atrial systole 0.1 s", "Ventricular diastole 0.3 s; atrial systole 0.1 s"], "a": 3, "e": "Ventricular systole lasts 0.3 s, so ventricular diastole is 0.8 − 0.3 = 0.5 s. Atrial systole lasts 0.1 s (atrial diastole 0.7 s). The classic error is swapping the atrial and ventricular columns of the table.", "w": ["0.7 s is atrial diastole and 0.3 s is ventricular systole: the columns are swapped.", "These are the ventricular systole and atrial diastole values, not the ones asked for.", "0.5 s is right for ventricular diastole, but 0.7 s is atrial diastole, not atrial systole.", "Correct: Ventricular systole lasts 0.3 s, so ventricular diastole is 0.8 − 0.3 = 0.5 s. Atrial systole lasts 0.1 s (atrial diastole 0.7 s). The classic error is swapping the atrial and ventricular columns of the table.", "0.3 s is ventricular systole; ventricular diastole is 0.8 − 0.3 = 0.5 s."], "src": "lec"},
-{"t": "Sampath's Q's · Study Guide: The Cardiac Cycle", "s": "A 72-year-old has an irregularly irregular pulse and no discernible P waves on the ECG. Which jugular venous finding is expected, and why?", "ns": true, "sampath": 1, "c": ["Absent v waves, because the ventricles no longer fill", "Absent c waves, because the AV valves no longer close", "Normal a waves, because jugular veins transmit a regular pulse", "Giant a waves, because atrial pressure is abnormally high", "Absent a waves, because coordinated atrial systole is lost"], "a": 4, "e": "The a wave is generated by atrial systole. With no coordinated atrial contraction (as in atrial fibrillation) the a wave disappears, while c and v waves, generated by valve bulging and atrial filling, persist. The clinical example goes beyond the slides.", "w": ["v waves come from atrial filling against closed AV valves, which still happens in AF.", "c waves come from AV valve bulging during ventricular contraction, which still occurs.", "Without coordinated atrial contraction there is no a wave to see.", "Giant (cannon) a waves need the atrium contracting against a closed valve, as in complete heart block.", "Correct: The a wave is generated by atrial systole. With no coordinated atrial contraction (as in atrial fibrillation) the a wave disappears, while c and v waves, generated by valve bulging and atrial filling, persist. The clinical example goes beyond the slides."], "src": "lec"},
-{"t": "Sampath's Q's · Study Guide: Cardiac Output & PV Loop", "s": "A woman with a body surface area of 2.0 m² has a cardiac output of 3.6 L/min. What is her cardiac index?", "ns": true, "sampath": 1, "c": ["1.8 L/min/m²", "2.4 L/min/m²", "3.6 L/min/m²", "5.6 L/min/m²", "7.2 L/min/m²"], "a": 0, "e": "CI = CO ÷ BSA = 1.8; this is low (normal about 2.5–4).", "w": ["Correct: CI = CO ÷ BSA = 1.8; this is low (normal about 2.5–4).", "2.4 would need a cardiac output of 4.8 L/min.", "3.6 is the cardiac output itself, not divided by body surface area.", "5.6 adds CO and BSA instead of dividing.", "7.2 multiplies CO by BSA instead of dividing."], "src": "lec"},
-{"t": "Sampath's Q's · Study Guide: Cardiac Output & PV Loop", "s": "A hypotensive patient has his legs raised passively and stroke volume rises by 18%. What does this indicate?", "ns": true, "sampath": 1, "c": ["Contractility has increased", "He has cardiac tamponade that needs diuretics", "The ventricle is on the flat part of its function curve", "Afterload has fallen", "He is likely to respond to intravenous fluid"], "a": 4, "e": "A rise in SV shows preload reserve on the steep part of the curve.", "w": ["A leg raise adds preload; a rise in SV shows preload reserve, not a change in contractility.", "Tamponade restricts filling and is not treated with diuretics.", "On the flat part of the curve, extra preload would not raise stroke volume.", "Raising the legs adds venous return; it does not lower afterload.", "Correct: A rise in SV shows preload reserve on the steep part of the curve."], "src": "lec"},
-{"t": "Sampath's Q's · Study Guide: Cardiac Output & PV Loop", "s": "A patient with complete heart block has a ventricular rate of 40/min and normal myocardium. How are filling and stroke volume affected?", "ns": true, "sampath": 1, "c": ["Shorter filling, higher stroke volume", "Shorter filling, lower stroke volume", "Unchanged filling and stroke volume", "Longer filling, lower stroke volume", "Longer filling, higher stroke volume"], "a": 4, "e": "A slow rate lengthens diastole and raises preload.", "w": ["A slow rate lengthens diastole, so filling time rises, not falls.", "Filling time lengthens at a slow rate, and a normal ventricle ejects more.", "The slower rate changes filling time, so filling and SV do change.", "With normal myocardium, more filling gives a larger stroke volume (Frank–Starling).", "Correct: A slow rate lengthens diastole and raises preload."], "src": "lec"},
-{"t": "Sampath's Q's · Study Guide: Cardiac Output & PV Loop", "s": "When heart rate rises, isolated ventricular muscle develops more force at the same length. What is this called?", "ns": true, "sampath": 1, "c": ["Cushing reflex", "Bowditch (staircase) effect", "Frank-Starling effect", "Bainbridge reflex", "Anrep effect"], "a": 1, "e": "Calcium accumulates when beats come closer together.", "w": ["The Cushing reflex is hypertension and bradycardia from raised intracranial pressure.", "Correct: Calcium accumulates when beats come closer together.", "Frank–Starling is more force from more stretch, not from a faster rate.", "The Bainbridge reflex is a rate rise from atrial stretch, not more force per beat.", "The Anrep effect is a gradual rise in contractility after a sustained rise in afterload."], "src": "lec"},
-{"t": "Sampath's Q's · Study Guide: Cardiac Output & PV Loop", "s": "MAP is 93 mm Hg, central venous pressure 3 mm Hg and cardiac output 5 L/min. What is systemic vascular resistance in dyn·s·cm⁻⁵?", "ns": true, "sampath": 1, "c": ["480", "720", "960", "1200", "1440"], "a": 4, "e": "(93 − 3) ÷ 5 × 80 = 1440.", "w": ["480 is one third of the correct value; check the × 80 conversion.", "720 is half the correct value: (93 − 3) ÷ 5 = 18, then × 80.", "960 is too low: 18 × 80 = 1440.", "1200 equals 15 × 80, which uses the wrong pressure gradient or output.", "Correct: (93 − 3) ÷ 5 × 80 = 1440."], "src": "lec"},
-{"t": "Sampath's Q's · Study Guide: Cardiac Output & PV Loop", "s": "An elderly woman has dyspnea, an EF of 60% and an upward-shifted end-diastolic pressure-volume curve. What is the problem?", "ns": true, "sampath": 1, "c": ["Reduced contractility", "Low filling pressure", "Mitral valve prolapse alone", "Increased compliance", "Reduced compliance of the ventricle"], "a": 4, "e": "Diastolic dysfunction: high filling pressure at a small volume.", "w": ["Reduced contractility would lower the EF, which is normal here.", "An upward-shifted EDPVR means high filling pressure, not low.", "Mitral valve prolapse does not explain a stiff, upward-shifted EDPVR.", "Increased compliance would shift the EDPVR down, not up.", "Correct: Diastolic dysfunction: high filling pressure at a small volume."], "src": "lec"},
-{"t": "Sampath's Q's · Study Guide: Cardiac Output & PV Loop", "s": "During thermodilution, the area under the temperature-time curve is unusually large. What does this suggest?", "ns": true, "sampath": 1, "c": ["High ejection fraction", "Low cardiac output", "Low systemic resistance", "High cardiac output", "Normal output in every case"], "a": 1, "e": "The area is inversely proportional to flow.", "w": ["Ejection fraction is not measured by the thermodilution curve area.", "Correct: The area is inversely proportional to flow.", "The curve area reflects cardiac output, not systemic resistance.", "High output gives a small area, because the indicator washes past quickly.", "The area changes with output, so it is not normal in every case."], "src": "lec"},
-{"t": "Sampath's Q's · Study Guide: Hemodynamics", "s": "A coronary artery needs to double its flow at the same pressure gradient. About how much must its radius increase?", "ns": true, "sampath": 1, "c": ["19%", "50%", "100%", "200%", "400%"], "a": 0, "e": "1.19⁴ is about 2.", "w": ["Correct: 1.19⁴ is about 2.", "50% wider would raise flow about 5-fold (1.5⁴ ≈ 5).", "Doubling the radius raises flow 16-fold.", "Tripling the radius raises flow 81-fold.", "A 5-fold radius would raise flow 625-fold."], "src": "lec"},
-{"t": "Sampath's Q's · Study Guide: Hemodynamics", "s": "During cuff deflation, Korotkoff sounds are first heard. What produces them?", "ns": true, "sampath": 1, "c": ["Turbulent flow through a partly compressed artery", "Complete absence of flow", "Closure of venous valves", "Aortic valve closure heard at the elbow", "Laminar flow in a fully open artery"], "a": 0, "e": "Blood spurts through the narrowed segment.", "w": ["Correct: Blood spurts through the narrowed segment.", "With no flow the artery is silent; sounds need flow.", "Venous valve closure does not make the sounds heard under the cuff.", "Aortic valve closure is heard at the chest, not at the elbow.", "Laminar flow in an open artery is silent, which is why the sounds disappear."], "src": "lec"},
-{"t": "Sampath's Q's · Study Guide: Hemodynamics", "s": "A stenosis halves the radius of an artery and the same flow still passes. How does velocity in the narrowed segment change?", "ns": true, "sampath": 1, "c": ["Falls to one quarter", "Halves", "Doubles", "Rises 4-fold", "Rises 16-fold"], "a": 3, "e": "Area falls to one quarter, so v = Q ÷ A rises 4-fold.", "w": ["Velocity rises in a narrowing; it does not fall.", "Halving the radius quarters the area, so velocity rises rather than halves.", "Doubling would need the area to halve; here it falls to one quarter.", "Correct: Area falls to one quarter, so v = Q ÷ A rises 4-fold.", "16-fold is the resistance change with half the radius, not the velocity change."], "src": "lec"},
-{"t": "Sampath's Q's · Study Guide: Hemodynamics", "s": "A vessel segment gains 50 mL of blood and its pressure rises by 25 mm Hg. What is its compliance?", "ns": true, "sampath": 1, "c": ["0.5 mL/mm Hg", "2 mL/mm Hg", "25 mL/mm Hg", "75 mL/mm Hg", "1250 mL/mm Hg"], "a": 1, "e": "C = ΔV ÷ ΔP.", "w": ["0.5 divides pressure by volume instead of volume by pressure.", "Correct: C = ΔV ÷ ΔP.", "25 is just the pressure change, not compliance.", "75 adds the two numbers instead of dividing.", "1250 multiplies volume by pressure instead of dividing."], "src": "lec"},
-{"t": "Sampath's Q's · Study Guide: Hemodynamics", "s": "During dynamic exercise, systolic pressure rises a lot while diastolic pressure changes little or falls. Why?", "ns": true, "sampath": 1, "c": ["Arterial compliance rises greatly", "Heart rate falls", "Venous return stops", "Stroke volume rises and muscle vasodilation lowers TPR", "Stroke volume falls and TPR rises"], "a": 3, "e": "A wider pulse pressure with only a modest rise in MAP.", "w": ["Arterial compliance does not rise greatly during exercise.", "Heart rate rises during exercise.", "Venous return rises during exercise; it does not stop.", "Correct: A wider pulse pressure with only a modest rise in MAP.", "Stroke volume rises and TPR falls in exercise, the opposite of this choice."], "src": "lec"},
-{"t": "Sampath's Q's · Study Guide: Hemodynamics", "s": "At a very fast heart rate, why does the formula “diastolic + one third of pulse pressure” become less accurate?", "ns": true, "sampath": 1, "c": ["Diastole shortens, so systole occupies a larger share of the cycle", "Systole disappears", "TPR becomes zero", "Pulse pressure no longer exists", "Diastole lengthens greatly"], "a": 0, "e": "The time-weighted mean moves toward the midpoint.", "w": ["Correct: The time-weighted mean moves toward the midpoint.", "Systole is still present at fast rates.", "TPR stays well above zero.", "Pulse pressure still exists at fast rates.", "Diastole shortens at fast rates; it does not lengthen."], "src": "lec"},
-{"t": "Sampath's Q's · Study Guide: Microcirculation & Edema", "s": "A 30-year-old physiology student asks why capillaries, rather than arterioles or venules, are the main site of nutrient and oxygen exchange. Which structural feature best explains this?", "ns": true, "sampath": 1, "c": ["Thick smooth-muscle wall that regulates lumen diameter", "Multiple elastic lamellae that dampen pulsatile flow", "A single endothelial layer with minimal connective tissue, shortening the diffusion distance", "A narrow lumen that raises linear velocity to speed transport", "Abundant elastic fibers that increase vessel compliance"], "a": 2, "e": "Capillary walls are one endothelial cell thick, so diffusion distances are short. The very high total cross-sectional area also slows flow, giving more time for exchange.", "w": ["A thick smooth-muscle wall belongs to arterioles and lengthens the diffusion path.", "Elastic lamellae belong to large arteries, not exchange vessels.", "Correct: Capillary walls are one endothelial cell thick, so diffusion distances are short. The very high total cross-sectional area also slows flow, giving more time for exchange.", "Velocity is slowest in capillaries because their total area is huge.", "Abundant elastic fibers belong to arteries and do not explain exchange."], "src": "lec"},
-{"t": "Sampath's Q's · Study Guide: Microcirculation & Edema", "s": "When the examiner presses a thumb over the shin of a patient with bilateral ankle edema, a pit remains for several seconds. Which explanation is best?", "ns": true, "sampath": 1, "c": ["Intracellular fluid shifts after hyponatremia", "Lymphatic blockage causes firm, non-pitting edema", "Interstitial fluid is displaced by pressure and slowly redistributes, typical of hydrostatic or low-oncotic edema", "Plasma oncotic pressure has risen", "Air is trapped in the subcutaneous tissue"], "a": 2, "e": "Interstitial fluid is displaced by pressure and slowly redistributes, typical of hydrostatic or low-oncotic edema Pitting reflects fluid being pushed aside in the interstitium. It is typical of hydrostatic and low-oncotic causes, not lymphatic failure.", "w": ["Intracellular fluid shifts do not leave a pit in the skin.", "Lymphatic edema is typically firm and non-pitting, the opposite of this finding.", "Correct: Interstitial fluid is displaced by pressure and slowly redistributes, typical of hydrostatic or low-oncotic edema Pitting reflects fluid being pushed aside in the interstitium. It is typical of hydrostatic and low-oncotic causes, not lymphatic failure.", "A higher plasma oncotic pressure would pull fluid in and prevent edema.", "Trapped air gives crepitus, not a pit."], "src": "lec"},
-{"t": "Sampath's Q's · Study Guide: Special Circulation", "s": "A patient's mean arterial pressure rises from 100 to 190 mm Hg. Using the renal autoregulation curve, what is the most likely finding?", "ns": true, "sampath": 1, "c": ["GFR doubles in proportion to pressure", "GFR falls to near zero", "GFR stays unchanged across the whole range", "GFR is lower than it was at 40 mm Hg", "GFR begins to rise above the plateau because autoregulation is exceeded"], "a": 4, "e": "The plateau holds only to about 180 mm Hg MAP. Above that, the afferent arteriole can no longer buffer the pressure, so GFR rises passively.", "w": ["Autoregulation holds GFR steady through the normal range, so it does not rise in proportion.", "GFR falls toward zero at very low pressure, not at high pressure.", "The plateau holds only up to about 180 mm Hg, not across the whole range.", "At 40 mm Hg GFR is very low; at 190 mm Hg it is higher, not lower.", "Correct: The plateau holds only to about 180 mm Hg MAP. Above that, the afferent arteriole can no longer buffer the pressure, so GFR rises passively."], "src": "lec"},
-{"t": "Sampath's Q's · Study Guide: ECG Essentials", "s": "During repolarization, the wave travels away from a positive electrode. What deflection is recorded?", "ns": true, "sampath": 1, "c": ["Downward", "No deflection", "Upward", "Biphasic", "Undefined"], "a": 2, "e": "Repolarization moving away from the positive electrode gives an upward deflection, the reverse of depolarization in the same direction.", "w": ["Downward is what depolarization moving away records; repolarization is the reverse.", "A wave moving along the lead axis always produces a deflection.", "Correct: Repolarization moving away from the positive electrode gives an upward deflection, the reverse of depolarization in the same direction.", "Biphasic deflections come from a wave moving perpendicular to the lead.", "The direction rule fully defines the deflection."], "src": "lec"},
-{"t": "Sampath's Q's · Study Guide: ECG Essentials", "s": "What is the normal duration limit for the P wave?", "ns": true, "sampath": 1, "c": ["Less than 0.05 s", "Less than 0.11 s", "0.20–0.25 s", "0.12–0.21 s", "0.43 s"], "a": 1, "e": "The lecture gives the normal P-wave duration as less than 0.11 s. The 0.12–0.21 s range is the PR interval, not the P wave.", "w": ["0.05 s is too short; the normal P wave lasts up to 0.11 s.", "Correct: The lecture gives the normal P-wave duration as less than 0.11 s. The 0.12–0.21 s range is the PR interval, not the P wave.", "0.20–0.25 s would be an abnormally long P wave.", "0.12–0.21 s is the PR interval, not the P wave.", "0.43 s is the upper QT limit."], "src": "lec"},
-{"t": "Sampath's Q's · Study Guide: ECG Essentials", "s": "A patient has a QRS duration of 0.14 s. What does this suggest?", "ns": true, "sampath": 1, "c": ["Normal conduction", "Sinus bradycardia", "Atrial enlargement only", "Ventricular conduction delay, such as bundle branch block or ventricular hypertrophy", "Pericardial effusion"], "a": 3, "e": "A QRS longer than 0.10 s (here 0.14 s) indicates delayed ventricular conduction, as in bundle branch block, or ventricular hypertrophy and dilatation.", "w": ["A QRS of 0.14 s is longer than the normal 0.06–0.10 s.", "Sinus bradycardia is about rate, not QRS width.", "Atrial enlargement changes the P wave, not the QRS.", "Correct: A QRS longer than 0.10 s (here 0.14 s) indicates delayed ventricular conduction, as in bundle branch block, or ventricular hypertrophy and dilatation.", "Pericardial effusion lowers QRS voltage; it does not widen the QRS."], "src": "lec"},
-{"t": "Sampath's Q's · Study Guide: ECG Essentials", "s": "Where is the QT interval measured from and to?", "ns": true, "sampath": 1, "c": ["P-wave onset to start of QRS", "QRS onset to end of T wave", "R wave to next R wave", "P-wave onset to end of T wave", "Start of T wave to end of P wave"], "a": 1, "e": "The QT interval runs from QRS onset to the end of the T wave, representing ventricular electrical systole.", "w": ["P onset to QRS start is the PR interval.", "Correct: The QT interval runs from QRS onset to the end of the T wave, representing ventricular electrical systole.", "R to R is the cycle length used for heart rate.", "P onset to T end is not a standard interval.", "T start to P end is not a standard interval."], "src": "lec"},
-{"t": "Sampath's Q's · Study Guide: ECG Essentials", "s": "A patient has a markedly prolonged QT interval. Which electrolyte disturbance commonly causes this?", "ns": true, "sampath": 1, "c": ["Hyperkalemia", "Hypercalcemia", "Hypernatremia", "Hypocalcemia", "Hypermagnesemia"], "a": 3, "e": "Hypocalcemia prolongs the QT interval (standard teaching; the lecture does not list electrolytes).", "w": ["Hyperkalemia peaks the T wave and can widen the QRS; it does not classically prolong QT.", "Hypercalcemia shortens the QT interval.", "Hypernatremia has no classic QT effect.", "Correct: Hypocalcemia prolongs the QT interval (standard teaching; the lecture does not list electrolytes).", "Hypermagnesemia is not a classic cause of long QT; hypomagnesemia is."], "src": "lec"},
-{"t": "Sampath's Q's · Study Guide: ECG Blocks & Arrhythmias", "s": "In the three-step approach, what is the first question to ask?", "ns": true, "sampath": 1, "c": ["What is the heart rate?", "Is the rate regular?", "Is there a P wave for every QRS?", "Is the QT prolonged?", "What is the axis?"], "a": 2, "e": "The first step is to check for a P wave before every QRS, which separates sinus from other rhythms.", "w": ["Rate comes after checking for a P wave before every QRS.", "Regularity is the second question, not the first.", "Correct: The first step is to check for a P wave before every QRS, which separates sinus from other rhythms.", "QT is not one of the three steps.", "Axis is not one of the three steps."], "src": "lec"},
-{"t": "Sampath's Q's · Study Guide: Function Curves", "s": "A man standing motionless for 30 minutes feels faint, whereas walking relieves the symptom. Which mechanism most directly improves his cardiac output when he walks?", "ns": true, "sampath": 1, "c": ["Decreased contractility lowers oxygen demand", "Venodilation increases venous capacity", "The skeletal muscle pump (with the respiratory pump) increases venous return and therefore EDV", "Decreased heart rate lengthens diastole", "Increased arteriolar resistance raises venous pressure"], "a": 2, "e": "The lecture flowchart lists the skeletal muscle pump and respiratory pump as aids to venous return, which sets EDV and so stroke volume.", "w": ["Lower contractility would reduce cardiac output, not improve it.", "Venodilation pools blood and lowers venous return.", "Correct: The lecture flowchart lists the skeletal muscle pump and respiratory pump as aids to venous return, which sets EDV and so stroke volume.", "Walking does not slow the heart.", "Higher arteriolar resistance flattens the venous return curve."], "src": "lec"},
-{"t": "Sampath's Q's · Study Guide: Function Curves", "s": "Cardiac tamponade raises the external pressure on the heart from −4 mm Hg to +2 mm Hg. By how much is the cardiac function curve shifted to the right?", "ns": true, "sampath": 1, "c": ["2 mm Hg", "4 mm Hg", "6 mm Hg", "8 mm Hg", "10 mm Hg"], "a": 2, "e": "The rise is 6 mm Hg (−4 → +2), so the curve shifts 6 mm Hg right (lecture slide).", "w": ["2 mm Hg is the rise from −4 to −2, not from −4 to +2.", "4 mm Hg ignores the change across zero.", "Correct: The rise is 6 mm Hg (−4 → +2), so the curve shifts 6 mm Hg right (lecture slide).", "8 mm Hg overestimates the 6 mm Hg rise.", "10 mm Hg overestimates the 6 mm Hg rise."], "src": "lec"},
-{"t": "Sampath's Q's · Study Guide: Function Curves", "s": "Which of the following produces the same type of shift of the cardiac function curve as cardiac tamponade?", "ns": true, "sampath": 1, "c": ["Digoxin therapy, because it raises contractility", "A blood transfusion, because it raises MSFP", "Positive-pressure ventilation or opening the thoracic cavity, because they raise the pressure around the heart", "An α₁-agonist, because it raises TPR", "A vasodilator, because it lowers TPR"], "a": 2, "e": "Lecture: tamponade, positive-pressure breathing and an open thoracic cavity all raise intrapleural/external pressure.", "w": ["Digoxin shifts the cardiac curve up and left, not right.", "A transfusion moves the venous return curve, not the cardiac curve.", "Correct: Lecture: tamponade, positive-pressure breathing and an open thoracic cavity all raise intrapleural/external pressure.", "An α1 agonist flattens both curves by raising TPR.", "A vasodilator steepens both curves by lowering TPR."], "src": "lec"},
-{"t": "Sampath's Q's · Study Guide: Function Curves", "s": "Which rule correctly predicts the direction of change of CO and RAP at the new operating point?", "ns": true, "sampath": 1, "c": ["A change of either curve always moves CO and RAP in the same direction", "A change of either curve always moves CO and RAP in opposite directions", "CO changes but RAP never changes with any shift", "A change of the cardiac function curve moves CO and RAP in opposite directions, whereas a parallel change of the vascular function curve moves them in the same direction", "RAP changes but CO never changes with any shift"], "a": 3, "e": "Moving the CO curve slides the intersection along the VR line (opposite directions); moving the VR curve slides it along the CO curve (same direction).", "w": ["Only a volume shift of the vascular curve moves CO and RAP together.", "Only a change in the cardiac curve moves CO and RAP in opposite directions.", "RAP changes when either curve shifts.", "Correct: Moving the CO curve slides the intersection along the VR line (opposite directions); moving the VR curve slides it along the CO curve (same direction).", "CO changes when either curve shifts."], "src": "lec"},
-{"t": "Sampath's Q's · Study Guide: Regulation of BP", "s": "A 60-year-old has bilateral carotid sinus denervation after surgery. What is the most likely consequence?", "ns": true, "sampath": 1, "c": ["Blood pressure becomes more stable during posture changes", "Greater fluctuations in blood pressure, because reflex buffering is lost", "Heart rate becomes fixed regardless of exercise", "Increased renin secretion from the macula densa", "Complete loss of blood pressure control by the kidneys"], "a": 1, "e": "The baroreceptors buffer short-term pressure changes. Without them, the rapid corrections are lost and pressure swings more.", "w": ["Without baroreceptors, posture changes cause larger swings, not more stability.", "Correct: The baroreceptors buffer short-term pressure changes. Without them, the rapid corrections are lost and pressure swings more.", "Heart rate can still change through other inputs, such as exercise and central command.", "Macula densa renin release depends on NaCl delivery, not on carotid sinus input.", "The kidneys keep their long-term control without the baroreceptors."], "src": "lec"},
-{"t": "Sampath's Q's · Study Guide: Regulation of BP", "s": "Which part of the medulla contains the pressor area of the vasomotor center?", "ns": true, "sampath": 1, "c": ["Lateral part of the vasomotor center", "Dorsal motor nucleus of the vagus", "Nucleus tractus solitarius", "Hypothalamus", "Medial part of the vasomotor center"], "a": 0, "e": "The pressor (vasoconstrictor) area lies in the lateral part of the vasomotor center, in the rostral ventrolateral medulla. Its neurons fire tonically and drive the sympathetic preganglionic neurons in the spinal cord, keeping arterioles partly constricted and holding blood pressure up.\n\nThe depressor area lies more medially and caudally. It works mainly by inhibiting the pressor area. The nucleus tractus solitarius receives the baroreceptor and chemoreceptor input and adjusts both areas, and the cardioacceleratory and cardioinhibitory zones control heart rate.\n\nNote: some lecture notes swap these, calling the pressor area medial. Standard physiology texts place the pressor area laterally, which is the version used here.", "w": ["Correct: the pressor area is in the lateral part of the vasomotor center (rostral ventrolateral medulla).", "The dorsal motor nucleus of the vagus is a vagal output nucleus, not the pressor area.", "The nucleus tractus solitarius receives baroreceptor input; it is not the pressor area.", "The vasomotor center is in the medulla, not the hypothalamus.", "The medial part of the vasomotor center is the depressor area, which inhibits the pressor area."], "src": "lec"},
-{"t": "Sampath's Q's · Study Guide: Regulation of BP", "s": "Which component of the vasomotor center increases heart rate?", "ns": true, "sampath": 1, "c": ["Depressor area", "Cardio-inhibitory center", "Vagal nucleus only", "Cardio-stimulatory (acceleratory) zone", "Pulmonary stretch receptor"], "a": 3, "e": "The cardio-stimulatory (acceleratory) zone drives sympathetic cardiac output and increases heart rate.", "w": ["The depressor area lowers blood pressure.", "The cardio-inhibitory center slows the heart through the vagus.", "The vagal nucleus slows the heart.", "Correct: The cardio-stimulatory (acceleratory) zone drives sympathetic cardiac output and increases heart rate.", "Pulmonary stretch receptors are lung receptors, not part of the vasomotor center."], "src": "lec"},
-{"t": "Sampath's Q's · Study Guide: Regulation of BP", "s": "A patient has arterial pressure raised from 100 to 140 mm Hg for several weeks. The kidneys excrete more sodium. Which principle explains this?", "ns": true, "sampath": 1, "c": ["Baroreceptor adaptation", "Pressure natriuresis: higher renal perfusion pressure increases urinary sodium and water output", "Decreased GFR", "Aldosterone-driven sodium retention", "Increased renin release"], "a": 1, "e": "Higher renal perfusion pressure raises urinary sodium and water output. This is the basis of pressure natriuresis, which returns blood volume and pressure toward normal.", "w": ["Baroreceptor adaptation explains why baroreceptors cannot control long-term pressure, not why sodium output rises.", "Correct: Higher renal perfusion pressure raises urinary sodium and water output. This is the basis of pressure natriuresis, which returns blood volume and pressure toward normal.", "A decreased GFR would lower sodium excretion, not raise it.", "Aldosterone retains sodium; here the kidneys excrete more.", "Higher pressure suppresses renin; it does not raise it."], "src": "lec"},
-{"t": "Sampath's Q's · Study Guide: Heart Sounds & Murmurs", "s": "A 25-year-old has an S2 that is widely split and does NOT change with respiration. Which is the most likely cause?", "ns": true, "sampath": 1, "c": ["Normal physiology", "Aortic stenosis", "Atrial septal defect", "Mitral stenosis", "Aortic regurgitation"], "a": 2, "e": "A fixed, widely split S2 is the classic sign of an atrial septal defect, where the right ventricle is loaded regardless of respiration.", "w": ["Normal splitting widens on inspiration and narrows on expiration.", "Severe aortic stenosis can cause paradoxical splitting, not a fixed split.", "Correct: A fixed, widely split S2 is the classic sign of an atrial septal defect, where the right ventricle is loaded regardless of respiration.", "Mitral stenosis gives an opening snap and diastolic rumble, not a fixed split.", "Aortic regurgitation gives an early diastolic murmur, not a fixed split."], "src": "lec"}
+{"t": "Professor Q's · Study Guide: Cardiac Action Potentials", "s": "A 24-year-old man collapses after being struck in the chest by a baseball. The ECG shows ventricular fibrillation. The impact occurred during the upstroke of the T wave. What is the underlying principle?", "ns": true, "sampath": 1, "c": ["A stimulus during the ARP depolarizes all cells uniformly", "A premature stimulus during the relative refractory (vulnerable) period can conduct unevenly and initiate re-entry", "Hyperpolarization of the SA node", "Activation of the funny current in ventricular cells", "Excess extracellular Ca²⁺"], "a": 1, "e": "Commotio cordis: a mechanical impulse on the T wave arrives when some regions have recovered and others have not (heterogeneous refractoriness), causing unidirectional block and re-entry.", "w": ["The absolute refractory period blocks any new AP, so a stimulus there cannot start an arrhythmia.", "Correct: Commotio cordis: a mechanical impulse on the T wave arrives when some regions have recovered and others have not (heterogeneous refractoriness), causing unidirectional block and re-entry.", "SA node hyperpolarization slows the rate; it does not cause ventricular fibrillation.", "Ventricular myocytes have essentially no funny current; it drives nodal Phase 4.", "Excess extracellular Ca²⁺ is unrelated to a chest blow timed on the T wave."], "src": "lec"},
+{"t": "Professor Q's · Study Guide: Effects of Cardiac Nerves", "s": "Cholera toxin permanently activates Gs in cells it enters. If the toxin were applied to cardiac myocytes, which would you expect?", "ns": true, "sampath": 1, "c": ["↓cAMP and bradycardia", "↑cAMP, mimicking sympathetic stimulation", "Opening of GIRK channels", "Loss of automaticity", "Hyperpolarization of the SA node"], "a": 1, "e": "A constitutively active Gs keeps adenylyl cyclase on, raising cAMP and PKA activity as if β₁ were constantly stimulated (clinical extension).", "w": ["Lower cAMP is what Gi does; cholera toxin activates Gs.", "Correct: A constitutively active Gs keeps adenylyl cyclase on, raising cAMP and PKA activity as if β₁ were constantly stimulated (clinical extension).", "GIRK (IK-ACh) channels open through Gi βγ, the vagal pathway, not Gs.", "Raising cAMP increases If and steepens Phase 4, so automaticity rises rather than being lost.", "SA node hyperpolarization is a vagal (Gi) effect; Gs activation does the opposite."], "src": "lec"},
+{"t": "Professor Q's · Study Guide: Effects of Cardiac Nerves", "s": "A researcher gives pertussis toxin (which inactivates Gi) to an isolated heart with intact vagal nerves, then stimulates the vagus. What happens to the vagal bradycardia?", "ns": true, "sampath": 1, "c": ["It is exaggerated", "It is greatly reduced because M₂ can no longer signal through Gi", "It is converted to tachycardia", "It is unchanged because it is mediated by Gs", "It switches to a ventricular effect"], "a": 1, "e": "Both parasympathetic arms (α_i and βγ) require Gi; blocking Gi uncouples M₂ from its effectors (clinical extension).", "w": ["Without Gi the vagal signal cannot reach its effectors, so bradycardia is weaker, not stronger.", "Correct: Both parasympathetic arms (α_i and βγ) require Gi; blocking Gi uncouples M₂ from its effectors (clinical extension).", "Blocking Gi removes the brake; it does not turn the vagus into an accelerator.", "M2 signals through Gi, not Gs, so the toxin does affect it.", "The vagus has little ventricular innervation, so its effect cannot switch to the ventricles."], "src": "lec"},
+{"t": "Professor Q's · Study Guide: Effects of Cardiac Nerves", "s": "A 23-year-old man begins sprinting. In the first seconds his heart rate rises abruptly, then continues to rise. Which combination best explains the early and late phases?", "ns": true, "sampath": 1, "c": ["Early: increased sympathetic only; late: vagal withdrawal only", "Early: vagal withdrawal (rapid release of the K⁺ brake); late: progressive sympathetic cAMP/PKA effect", "Early: β₂ activation; late: M₂ activation", "Early: ventricular If; late: Na⁺ channel opening", "Early and late: Gi activation"], "a": 1, "e": "Vagal effects switch on and off quickly (direct K⁺ arm), so vagal withdrawal produces a rapid initial rise; the sympathetic cascade then builds over seconds.", "w": ["Sympathetic effects build over seconds, so they cannot explain the abrupt first rise.", "Correct: Vagal effects switch on and off quickly (direct K⁺ arm), so vagal withdrawal produces a rapid initial rise; the sympathetic cascade then builds over seconds.", "β2 is not the cardiac rate receptor here, and M2 activation would slow the heart.", "Ventricular cells have no meaningful If, and Na⁺ channels do not set the sinus rate.", "Gi activation slows the heart, so it cannot explain a rising rate."], "src": "lec"},
+{"t": "Professor Q's · Study Guide: The Cardiac Cycle", "s": "A healthy 30-year-old has a resting heart rate of 75/min, so each cardiac cycle lasts 0.8 s. Using the lecture’s timing table, how long do the ventricles spend in diastole, and how long do the atria spend in systole, per cycle?", "ns": true, "sampath": 1, "c": ["Ventricular diastole 0.7 s; atrial systole 0.3 s", "Ventricular diastole 0.3 s; atrial systole 0.7 s", "Ventricular diastole 0.5 s; atrial systole 0.7 s", "Ventricular diastole 0.5 s; atrial systole 0.1 s", "Ventricular diastole 0.3 s; atrial systole 0.1 s"], "a": 3, "e": "Ventricular systole lasts 0.3 s, so ventricular diastole is 0.8 − 0.3 = 0.5 s. Atrial systole lasts 0.1 s (atrial diastole 0.7 s). The classic error is swapping the atrial and ventricular columns of the table.", "w": ["0.7 s is atrial diastole and 0.3 s is ventricular systole: the columns are swapped.", "These are the ventricular systole and atrial diastole values, not the ones asked for.", "0.5 s is right for ventricular diastole, but 0.7 s is atrial diastole, not atrial systole.", "Correct: Ventricular systole lasts 0.3 s, so ventricular diastole is 0.8 − 0.3 = 0.5 s. Atrial systole lasts 0.1 s (atrial diastole 0.7 s). The classic error is swapping the atrial and ventricular columns of the table.", "0.3 s is ventricular systole; ventricular diastole is 0.8 − 0.3 = 0.5 s."], "src": "lec"},
+{"t": "Professor Q's · Study Guide: The Cardiac Cycle", "s": "A 72-year-old has an irregularly irregular pulse and no discernible P waves on the ECG. Which jugular venous finding is expected, and why?", "ns": true, "sampath": 1, "c": ["Absent v waves, because the ventricles no longer fill", "Absent c waves, because the AV valves no longer close", "Normal a waves, because jugular veins transmit a regular pulse", "Giant a waves, because atrial pressure is abnormally high", "Absent a waves, because coordinated atrial systole is lost"], "a": 4, "e": "The a wave is generated by atrial systole. With no coordinated atrial contraction (as in atrial fibrillation) the a wave disappears, while c and v waves, generated by valve bulging and atrial filling, persist. The clinical example goes beyond the slides.", "w": ["v waves come from atrial filling against closed AV valves, which still happens in AF.", "c waves come from AV valve bulging during ventricular contraction, which still occurs.", "Without coordinated atrial contraction there is no a wave to see.", "Giant (cannon) a waves need the atrium contracting against a closed valve, as in complete heart block.", "Correct: The a wave is generated by atrial systole. With no coordinated atrial contraction (as in atrial fibrillation) the a wave disappears, while c and v waves, generated by valve bulging and atrial filling, persist. The clinical example goes beyond the slides."], "src": "lec"},
+{"t": "Professor Q's · Study Guide: Cardiac Output & PV Loop", "s": "A woman with a body surface area of 2.0 m² has a cardiac output of 3.6 L/min. What is her cardiac index?", "ns": true, "sampath": 1, "c": ["1.8 L/min/m²", "2.4 L/min/m²", "3.6 L/min/m²", "5.6 L/min/m²", "7.2 L/min/m²"], "a": 0, "e": "CI = CO ÷ BSA = 1.8; this is low (normal about 2.5–4).", "w": ["Correct: CI = CO ÷ BSA = 1.8; this is low (normal about 2.5–4).", "2.4 would need a cardiac output of 4.8 L/min.", "3.6 is the cardiac output itself, not divided by body surface area.", "5.6 adds CO and BSA instead of dividing.", "7.2 multiplies CO by BSA instead of dividing."], "src": "lec"},
+{"t": "Professor Q's · Study Guide: Cardiac Output & PV Loop", "s": "A hypotensive patient has his legs raised passively and stroke volume rises by 18%. What does this indicate?", "ns": true, "sampath": 1, "c": ["Contractility has increased", "He has cardiac tamponade that needs diuretics", "The ventricle is on the flat part of its function curve", "Afterload has fallen", "He is likely to respond to intravenous fluid"], "a": 4, "e": "A rise in SV shows preload reserve on the steep part of the curve.", "w": ["A leg raise adds preload; a rise in SV shows preload reserve, not a change in contractility.", "Tamponade restricts filling and is not treated with diuretics.", "On the flat part of the curve, extra preload would not raise stroke volume.", "Raising the legs adds venous return; it does not lower afterload.", "Correct: A rise in SV shows preload reserve on the steep part of the curve."], "src": "lec"},
+{"t": "Professor Q's · Study Guide: Cardiac Output & PV Loop", "s": "A patient with complete heart block has a ventricular rate of 40/min and normal myocardium. How are filling and stroke volume affected?", "ns": true, "sampath": 1, "c": ["Shorter filling, higher stroke volume", "Shorter filling, lower stroke volume", "Unchanged filling and stroke volume", "Longer filling, lower stroke volume", "Longer filling, higher stroke volume"], "a": 4, "e": "A slow rate lengthens diastole and raises preload.", "w": ["A slow rate lengthens diastole, so filling time rises, not falls.", "Filling time lengthens at a slow rate, and a normal ventricle ejects more.", "The slower rate changes filling time, so filling and SV do change.", "With normal myocardium, more filling gives a larger stroke volume (Frank–Starling).", "Correct: A slow rate lengthens diastole and raises preload."], "src": "lec"},
+{"t": "Professor Q's · Study Guide: Cardiac Output & PV Loop", "s": "When heart rate rises, isolated ventricular muscle develops more force at the same length. What is this called?", "ns": true, "sampath": 1, "c": ["Cushing reflex", "Bowditch (staircase) effect", "Frank-Starling effect", "Bainbridge reflex", "Anrep effect"], "a": 1, "e": "Calcium accumulates when beats come closer together.", "w": ["The Cushing reflex is hypertension and bradycardia from raised intracranial pressure.", "Correct: Calcium accumulates when beats come closer together.", "Frank–Starling is more force from more stretch, not from a faster rate.", "The Bainbridge reflex is a rate rise from atrial stretch, not more force per beat.", "The Anrep effect is a gradual rise in contractility after a sustained rise in afterload."], "src": "lec"},
+{"t": "Professor Q's · Study Guide: Cardiac Output & PV Loop", "s": "MAP is 93 mm Hg, central venous pressure 3 mm Hg and cardiac output 5 L/min. What is systemic vascular resistance in dyn·s·cm⁻⁵?", "ns": true, "sampath": 1, "c": ["480", "720", "960", "1200", "1440"], "a": 4, "e": "(93 − 3) ÷ 5 × 80 = 1440.", "w": ["480 is one third of the correct value; check the × 80 conversion.", "720 is half the correct value: (93 − 3) ÷ 5 = 18, then × 80.", "960 is too low: 18 × 80 = 1440.", "1200 equals 15 × 80, which uses the wrong pressure gradient or output.", "Correct: (93 − 3) ÷ 5 × 80 = 1440."], "src": "lec"},
+{"t": "Professor Q's · Study Guide: Cardiac Output & PV Loop", "s": "An elderly woman has dyspnea, an EF of 60% and an upward-shifted end-diastolic pressure-volume curve. What is the problem?", "ns": true, "sampath": 1, "c": ["Reduced contractility", "Low filling pressure", "Mitral valve prolapse alone", "Increased compliance", "Reduced compliance of the ventricle"], "a": 4, "e": "Diastolic dysfunction: high filling pressure at a small volume.", "w": ["Reduced contractility would lower the EF, which is normal here.", "An upward-shifted EDPVR means high filling pressure, not low.", "Mitral valve prolapse does not explain a stiff, upward-shifted EDPVR.", "Increased compliance would shift the EDPVR down, not up.", "Correct: Diastolic dysfunction: high filling pressure at a small volume."], "src": "lec"},
+{"t": "Professor Q's · Study Guide: Cardiac Output & PV Loop", "s": "During thermodilution, the area under the temperature-time curve is unusually large. What does this suggest?", "ns": true, "sampath": 1, "c": ["High ejection fraction", "Low cardiac output", "Low systemic resistance", "High cardiac output", "Normal output in every case"], "a": 1, "e": "The area is inversely proportional to flow.", "w": ["Ejection fraction is not measured by the thermodilution curve area.", "Correct: The area is inversely proportional to flow.", "The curve area reflects cardiac output, not systemic resistance.", "High output gives a small area, because the indicator washes past quickly.", "The area changes with output, so it is not normal in every case."], "src": "lec"},
+{"t": "Professor Q's · Study Guide: Hemodynamics", "s": "A coronary artery needs to double its flow at the same pressure gradient. About how much must its radius increase?", "ns": true, "sampath": 1, "c": ["19%", "50%", "100%", "200%", "400%"], "a": 0, "e": "1.19⁴ is about 2.", "w": ["Correct: 1.19⁴ is about 2.", "50% wider would raise flow about 5-fold (1.5⁴ ≈ 5).", "Doubling the radius raises flow 16-fold.", "Tripling the radius raises flow 81-fold.", "A 5-fold radius would raise flow 625-fold."], "src": "lec"},
+{"t": "Professor Q's · Study Guide: Hemodynamics", "s": "During cuff deflation, Korotkoff sounds are first heard. What produces them?", "ns": true, "sampath": 1, "c": ["Turbulent flow through a partly compressed artery", "Complete absence of flow", "Closure of venous valves", "Aortic valve closure heard at the elbow", "Laminar flow in a fully open artery"], "a": 0, "e": "Blood spurts through the narrowed segment.", "w": ["Correct: Blood spurts through the narrowed segment.", "With no flow the artery is silent; sounds need flow.", "Venous valve closure does not make the sounds heard under the cuff.", "Aortic valve closure is heard at the chest, not at the elbow.", "Laminar flow in an open artery is silent, which is why the sounds disappear."], "src": "lec"},
+{"t": "Professor Q's · Study Guide: Hemodynamics", "s": "A stenosis halves the radius of an artery and the same flow still passes. How does velocity in the narrowed segment change?", "ns": true, "sampath": 1, "c": ["Falls to one quarter", "Halves", "Doubles", "Rises 4-fold", "Rises 16-fold"], "a": 3, "e": "Area falls to one quarter, so v = Q ÷ A rises 4-fold.", "w": ["Velocity rises in a narrowing; it does not fall.", "Halving the radius quarters the area, so velocity rises rather than halves.", "Doubling would need the area to halve; here it falls to one quarter.", "Correct: Area falls to one quarter, so v = Q ÷ A rises 4-fold.", "16-fold is the resistance change with half the radius, not the velocity change."], "src": "lec"},
+{"t": "Professor Q's · Study Guide: Hemodynamics", "s": "A vessel segment gains 50 mL of blood and its pressure rises by 25 mm Hg. What is its compliance?", "ns": true, "sampath": 1, "c": ["0.5 mL/mm Hg", "2 mL/mm Hg", "25 mL/mm Hg", "75 mL/mm Hg", "1250 mL/mm Hg"], "a": 1, "e": "C = ΔV ÷ ΔP.", "w": ["0.5 divides pressure by volume instead of volume by pressure.", "Correct: C = ΔV ÷ ΔP.", "25 is just the pressure change, not compliance.", "75 adds the two numbers instead of dividing.", "1250 multiplies volume by pressure instead of dividing."], "src": "lec"},
+{"t": "Professor Q's · Study Guide: Hemodynamics", "s": "During dynamic exercise, systolic pressure rises a lot while diastolic pressure changes little or falls. Why?", "ns": true, "sampath": 1, "c": ["Arterial compliance rises greatly", "Heart rate falls", "Venous return stops", "Stroke volume rises and muscle vasodilation lowers TPR", "Stroke volume falls and TPR rises"], "a": 3, "e": "A wider pulse pressure with only a modest rise in MAP.", "w": ["Arterial compliance does not rise greatly during exercise.", "Heart rate rises during exercise.", "Venous return rises during exercise; it does not stop.", "Correct: A wider pulse pressure with only a modest rise in MAP.", "Stroke volume rises and TPR falls in exercise, the opposite of this choice."], "src": "lec"},
+{"t": "Professor Q's · Study Guide: Hemodynamics", "s": "At a very fast heart rate, why does the formula “diastolic + one third of pulse pressure” become less accurate?", "ns": true, "sampath": 1, "c": ["Diastole shortens, so systole occupies a larger share of the cycle", "Systole disappears", "TPR becomes zero", "Pulse pressure no longer exists", "Diastole lengthens greatly"], "a": 0, "e": "The time-weighted mean moves toward the midpoint.", "w": ["Correct: The time-weighted mean moves toward the midpoint.", "Systole is still present at fast rates.", "TPR stays well above zero.", "Pulse pressure still exists at fast rates.", "Diastole shortens at fast rates; it does not lengthen."], "src": "lec"},
+{"t": "Professor Q's · Study Guide: Microcirculation & Edema", "s": "A 30-year-old physiology student asks why capillaries, rather than arterioles or venules, are the main site of nutrient and oxygen exchange. Which structural feature best explains this?", "ns": true, "sampath": 1, "c": ["Thick smooth-muscle wall that regulates lumen diameter", "Multiple elastic lamellae that dampen pulsatile flow", "A single endothelial layer with minimal connective tissue, shortening the diffusion distance", "A narrow lumen that raises linear velocity to speed transport", "Abundant elastic fibers that increase vessel compliance"], "a": 2, "e": "Capillary walls are one endothelial cell thick, so diffusion distances are short. The very high total cross-sectional area also slows flow, giving more time for exchange.", "w": ["A thick smooth-muscle wall belongs to arterioles and lengthens the diffusion path.", "Elastic lamellae belong to large arteries, not exchange vessels.", "Correct: Capillary walls are one endothelial cell thick, so diffusion distances are short. The very high total cross-sectional area also slows flow, giving more time for exchange.", "Velocity is slowest in capillaries because their total area is huge.", "Abundant elastic fibers belong to arteries and do not explain exchange."], "src": "lec"},
+{"t": "Professor Q's · Study Guide: Microcirculation & Edema", "s": "When the examiner presses a thumb over the shin of a patient with bilateral ankle edema, a pit remains for several seconds. Which explanation is best?", "ns": true, "sampath": 1, "c": ["Intracellular fluid shifts after hyponatremia", "Lymphatic blockage causes firm, non-pitting edema", "Interstitial fluid is displaced by pressure and slowly redistributes, typical of hydrostatic or low-oncotic edema", "Plasma oncotic pressure has risen", "Air is trapped in the subcutaneous tissue"], "a": 2, "e": "Interstitial fluid is displaced by pressure and slowly redistributes, typical of hydrostatic or low-oncotic edema Pitting reflects fluid being pushed aside in the interstitium. It is typical of hydrostatic and low-oncotic causes, not lymphatic failure.", "w": ["Intracellular fluid shifts do not leave a pit in the skin.", "Lymphatic edema is typically firm and non-pitting, the opposite of this finding.", "Correct: Interstitial fluid is displaced by pressure and slowly redistributes, typical of hydrostatic or low-oncotic edema Pitting reflects fluid being pushed aside in the interstitium. It is typical of hydrostatic and low-oncotic causes, not lymphatic failure.", "A higher plasma oncotic pressure would pull fluid in and prevent edema.", "Trapped air gives crepitus, not a pit."], "src": "lec"},
+{"t": "Professor Q's · Study Guide: Special Circulation", "s": "A patient's mean arterial pressure rises from 100 to 190 mm Hg. Using the renal autoregulation curve, what is the most likely finding?", "ns": true, "sampath": 1, "c": ["GFR doubles in proportion to pressure", "GFR falls to near zero", "GFR stays unchanged across the whole range", "GFR is lower than it was at 40 mm Hg", "GFR begins to rise above the plateau because autoregulation is exceeded"], "a": 4, "e": "The plateau holds only to about 180 mm Hg MAP. Above that, the afferent arteriole can no longer buffer the pressure, so GFR rises passively.", "w": ["Autoregulation holds GFR steady through the normal range, so it does not rise in proportion.", "GFR falls toward zero at very low pressure, not at high pressure.", "The plateau holds only up to about 180 mm Hg, not across the whole range.", "At 40 mm Hg GFR is very low; at 190 mm Hg it is higher, not lower.", "Correct: The plateau holds only to about 180 mm Hg MAP. Above that, the afferent arteriole can no longer buffer the pressure, so GFR rises passively."], "src": "lec"},
+{"t": "Professor Q's · Study Guide: ECG Essentials", "s": "During repolarization, the wave travels away from a positive electrode. What deflection is recorded?", "ns": true, "sampath": 1, "c": ["Downward", "No deflection", "Upward", "Biphasic", "Undefined"], "a": 2, "e": "Repolarization moving away from the positive electrode gives an upward deflection, the reverse of depolarization in the same direction.", "w": ["Downward is what depolarization moving away records; repolarization is the reverse.", "A wave moving along the lead axis always produces a deflection.", "Correct: Repolarization moving away from the positive electrode gives an upward deflection, the reverse of depolarization in the same direction.", "Biphasic deflections come from a wave moving perpendicular to the lead.", "The direction rule fully defines the deflection."], "src": "lec"},
+{"t": "Professor Q's · Study Guide: ECG Essentials", "s": "What is the normal duration limit for the P wave?", "ns": true, "sampath": 1, "c": ["Less than 0.05 s", "Less than 0.11 s", "0.20–0.25 s", "0.12–0.21 s", "0.43 s"], "a": 1, "e": "The lecture gives the normal P-wave duration as less than 0.11 s. The 0.12–0.21 s range is the PR interval, not the P wave.", "w": ["0.05 s is too short; the normal P wave lasts up to 0.11 s.", "Correct: The lecture gives the normal P-wave duration as less than 0.11 s. The 0.12–0.21 s range is the PR interval, not the P wave.", "0.20–0.25 s would be an abnormally long P wave.", "0.12–0.21 s is the PR interval, not the P wave.", "0.43 s is the upper QT limit."], "src": "lec"},
+{"t": "Professor Q's · Study Guide: ECG Essentials", "s": "A patient has a QRS duration of 0.14 s. What does this suggest?", "ns": true, "sampath": 1, "c": ["Normal conduction", "Sinus bradycardia", "Atrial enlargement only", "Ventricular conduction delay, such as bundle branch block or ventricular hypertrophy", "Pericardial effusion"], "a": 3, "e": "A QRS longer than 0.10 s (here 0.14 s) indicates delayed ventricular conduction, as in bundle branch block, or ventricular hypertrophy and dilatation.", "w": ["A QRS of 0.14 s is longer than the normal 0.06–0.10 s.", "Sinus bradycardia is about rate, not QRS width.", "Atrial enlargement changes the P wave, not the QRS.", "Correct: A QRS longer than 0.10 s (here 0.14 s) indicates delayed ventricular conduction, as in bundle branch block, or ventricular hypertrophy and dilatation.", "Pericardial effusion lowers QRS voltage; it does not widen the QRS."], "src": "lec"},
+{"t": "Professor Q's · Study Guide: ECG Essentials", "s": "Where is the QT interval measured from and to?", "ns": true, "sampath": 1, "c": ["P-wave onset to start of QRS", "QRS onset to end of T wave", "R wave to next R wave", "P-wave onset to end of T wave", "Start of T wave to end of P wave"], "a": 1, "e": "The QT interval runs from QRS onset to the end of the T wave, representing ventricular electrical systole.", "w": ["P onset to QRS start is the PR interval.", "Correct: The QT interval runs from QRS onset to the end of the T wave, representing ventricular electrical systole.", "R to R is the cycle length used for heart rate.", "P onset to T end is not a standard interval.", "T start to P end is not a standard interval."], "src": "lec"},
+{"t": "Professor Q's · Study Guide: ECG Essentials", "s": "A patient has a markedly prolonged QT interval. Which electrolyte disturbance commonly causes this?", "ns": true, "sampath": 1, "c": ["Hyperkalemia", "Hypercalcemia", "Hypernatremia", "Hypocalcemia", "Hypermagnesemia"], "a": 3, "e": "Hypocalcemia prolongs the QT interval (standard teaching; the lecture does not list electrolytes).", "w": ["Hyperkalemia peaks the T wave and can widen the QRS; it does not classically prolong QT.", "Hypercalcemia shortens the QT interval.", "Hypernatremia has no classic QT effect.", "Correct: Hypocalcemia prolongs the QT interval (standard teaching; the lecture does not list electrolytes).", "Hypermagnesemia is not a classic cause of long QT; hypomagnesemia is."], "src": "lec"},
+{"t": "Professor Q's · Study Guide: ECG Blocks & Arrhythmias", "s": "In the three-step approach, what is the first question to ask?", "ns": true, "sampath": 1, "c": ["What is the heart rate?", "Is the rate regular?", "Is there a P wave for every QRS?", "Is the QT prolonged?", "What is the axis?"], "a": 2, "e": "The first step is to check for a P wave before every QRS, which separates sinus from other rhythms.", "w": ["Rate comes after checking for a P wave before every QRS.", "Regularity is the second question, not the first.", "Correct: The first step is to check for a P wave before every QRS, which separates sinus from other rhythms.", "QT is not one of the three steps.", "Axis is not one of the three steps."], "src": "lec"},
+{"t": "Professor Q's · Study Guide: Function Curves", "s": "A man standing motionless for 30 minutes feels faint, whereas walking relieves the symptom. Which mechanism most directly improves his cardiac output when he walks?", "ns": true, "sampath": 1, "c": ["Decreased contractility lowers oxygen demand", "Venodilation increases venous capacity", "The skeletal muscle pump (with the respiratory pump) increases venous return and therefore EDV", "Decreased heart rate lengthens diastole", "Increased arteriolar resistance raises venous pressure"], "a": 2, "e": "The lecture flowchart lists the skeletal muscle pump and respiratory pump as aids to venous return, which sets EDV and so stroke volume.", "w": ["Lower contractility would reduce cardiac output, not improve it.", "Venodilation pools blood and lowers venous return.", "Correct: The lecture flowchart lists the skeletal muscle pump and respiratory pump as aids to venous return, which sets EDV and so stroke volume.", "Walking does not slow the heart.", "Higher arteriolar resistance flattens the venous return curve."], "src": "lec"},
+{"t": "Professor Q's · Study Guide: Function Curves", "s": "Cardiac tamponade raises the external pressure on the heart from −4 mm Hg to +2 mm Hg. By how much is the cardiac function curve shifted to the right?", "ns": true, "sampath": 1, "c": ["2 mm Hg", "4 mm Hg", "6 mm Hg", "8 mm Hg", "10 mm Hg"], "a": 2, "e": "The rise is 6 mm Hg (−4 → +2), so the curve shifts 6 mm Hg right (lecture slide).", "w": ["2 mm Hg is the rise from −4 to −2, not from −4 to +2.", "4 mm Hg ignores the change across zero.", "Correct: The rise is 6 mm Hg (−4 → +2), so the curve shifts 6 mm Hg right (lecture slide).", "8 mm Hg overestimates the 6 mm Hg rise.", "10 mm Hg overestimates the 6 mm Hg rise."], "src": "lec"},
+{"t": "Professor Q's · Study Guide: Function Curves", "s": "Which of the following produces the same type of shift of the cardiac function curve as cardiac tamponade?", "ns": true, "sampath": 1, "c": ["Digoxin therapy, because it raises contractility", "A blood transfusion, because it raises MSFP", "Positive-pressure ventilation or opening the thoracic cavity, because they raise the pressure around the heart", "An α₁-agonist, because it raises TPR", "A vasodilator, because it lowers TPR"], "a": 2, "e": "Lecture: tamponade, positive-pressure breathing and an open thoracic cavity all raise intrapleural/external pressure.", "w": ["Digoxin shifts the cardiac curve up and left, not right.", "A transfusion moves the venous return curve, not the cardiac curve.", "Correct: Lecture: tamponade, positive-pressure breathing and an open thoracic cavity all raise intrapleural/external pressure.", "An α1 agonist flattens both curves by raising TPR.", "A vasodilator steepens both curves by lowering TPR."], "src": "lec"},
+{"t": "Professor Q's · Study Guide: Function Curves", "s": "Which rule correctly predicts the direction of change of CO and RAP at the new operating point?", "ns": true, "sampath": 1, "c": ["A change of either curve always moves CO and RAP in the same direction", "A change of either curve always moves CO and RAP in opposite directions", "CO changes but RAP never changes with any shift", "A change of the cardiac function curve moves CO and RAP in opposite directions, whereas a parallel change of the vascular function curve moves them in the same direction", "RAP changes but CO never changes with any shift"], "a": 3, "e": "Moving the CO curve slides the intersection along the VR line (opposite directions); moving the VR curve slides it along the CO curve (same direction).", "w": ["Only a volume shift of the vascular curve moves CO and RAP together.", "Only a change in the cardiac curve moves CO and RAP in opposite directions.", "RAP changes when either curve shifts.", "Correct: Moving the CO curve slides the intersection along the VR line (opposite directions); moving the VR curve slides it along the CO curve (same direction).", "CO changes when either curve shifts."], "src": "lec"},
+{"t": "Professor Q's · Study Guide: Regulation of BP", "s": "A 60-year-old has bilateral carotid sinus denervation after surgery. What is the most likely consequence?", "ns": true, "sampath": 1, "c": ["Blood pressure becomes more stable during posture changes", "Greater fluctuations in blood pressure, because reflex buffering is lost", "Heart rate becomes fixed regardless of exercise", "Increased renin secretion from the macula densa", "Complete loss of blood pressure control by the kidneys"], "a": 1, "e": "The baroreceptors buffer short-term pressure changes. Without them, the rapid corrections are lost and pressure swings more.", "w": ["Without baroreceptors, posture changes cause larger swings, not more stability.", "Correct: The baroreceptors buffer short-term pressure changes. Without them, the rapid corrections are lost and pressure swings more.", "Heart rate can still change through other inputs, such as exercise and central command.", "Macula densa renin release depends on NaCl delivery, not on carotid sinus input.", "The kidneys keep their long-term control without the baroreceptors."], "src": "lec"},
+{"t": "Professor Q's · Study Guide: Regulation of BP", "s": "Which part of the medulla contains the pressor area of the vasomotor center?", "ns": true, "sampath": 1, "c": ["Lateral part of the vasomotor center", "Dorsal motor nucleus of the vagus", "Nucleus tractus solitarius", "Hypothalamus", "Medial part of the vasomotor center"], "a": 0, "e": "The pressor (vasoconstrictor) area lies in the lateral part of the vasomotor center, in the rostral ventrolateral medulla. Its neurons fire tonically and drive the sympathetic preganglionic neurons in the spinal cord, keeping arterioles partly constricted and holding blood pressure up.\n\nThe depressor area lies more medially and caudally. It works mainly by inhibiting the pressor area. The nucleus tractus solitarius receives the baroreceptor and chemoreceptor input and adjusts both areas, and the cardioacceleratory and cardioinhibitory zones control heart rate.\n\nNote: some lecture notes swap these, calling the pressor area medial. Standard physiology texts place the pressor area laterally, which is the version used here.", "w": ["Correct: the pressor area is in the lateral part of the vasomotor center (rostral ventrolateral medulla).", "The dorsal motor nucleus of the vagus is a vagal output nucleus, not the pressor area.", "The nucleus tractus solitarius receives baroreceptor input; it is not the pressor area.", "The vasomotor center is in the medulla, not the hypothalamus.", "The medial part of the vasomotor center is the depressor area, which inhibits the pressor area."], "src": "lec"},
+{"t": "Professor Q's · Study Guide: Regulation of BP", "s": "Which component of the vasomotor center increases heart rate?", "ns": true, "sampath": 1, "c": ["Depressor area", "Cardio-inhibitory center", "Vagal nucleus only", "Cardio-stimulatory (acceleratory) zone", "Pulmonary stretch receptor"], "a": 3, "e": "The cardio-stimulatory (acceleratory) zone drives sympathetic cardiac output and increases heart rate.", "w": ["The depressor area lowers blood pressure.", "The cardio-inhibitory center slows the heart through the vagus.", "The vagal nucleus slows the heart.", "Correct: The cardio-stimulatory (acceleratory) zone drives sympathetic cardiac output and increases heart rate.", "Pulmonary stretch receptors are lung receptors, not part of the vasomotor center."], "src": "lec"},
+{"t": "Professor Q's · Study Guide: Regulation of BP", "s": "A patient has arterial pressure raised from 100 to 140 mm Hg for several weeks. The kidneys excrete more sodium. Which principle explains this?", "ns": true, "sampath": 1, "c": ["Baroreceptor adaptation", "Pressure natriuresis: higher renal perfusion pressure increases urinary sodium and water output", "Decreased GFR", "Aldosterone-driven sodium retention", "Increased renin release"], "a": 1, "e": "Higher renal perfusion pressure raises urinary sodium and water output. This is the basis of pressure natriuresis, which returns blood volume and pressure toward normal.", "w": ["Baroreceptor adaptation explains why baroreceptors cannot control long-term pressure, not why sodium output rises.", "Correct: Higher renal perfusion pressure raises urinary sodium and water output. This is the basis of pressure natriuresis, which returns blood volume and pressure toward normal.", "A decreased GFR would lower sodium excretion, not raise it.", "Aldosterone retains sodium; here the kidneys excrete more.", "Higher pressure suppresses renin; it does not raise it."], "src": "lec"},
+{"t": "Professor Q's · Study Guide: Heart Sounds & Murmurs", "s": "A 25-year-old has an S2 that is widely split and does NOT change with respiration. Which is the most likely cause?", "ns": true, "sampath": 1, "c": ["Normal physiology", "Aortic stenosis", "Atrial septal defect", "Mitral stenosis", "Aortic regurgitation"], "a": 2, "e": "A fixed, widely split S2 is the classic sign of an atrial septal defect, where the right ventricle is loaded regardless of respiration.", "w": ["Normal splitting widens on inspiration and narrows on expiration.", "Severe aortic stenosis can cause paradoxical splitting, not a fixed split.", "Correct: A fixed, widely split S2 is the classic sign of an atrial septal defect, where the right ventricle is loaded regardless of respiration.", "Mitral stenosis gives an opening snap and diastolic rumble, not a fixed split.", "Aortic regurgitation gives an early diastolic murmur, not a fixed split."], "src": "lec"}
 );
 
 window.CRS_PH_TOPICS.push("Respiratory Membrane, Fick's Law & Diffusing Capacity","Perfusion-Limited vs Diffusion-Limited Gas Exchange","Pulmonary Circulation & Hypoxic Vasoconstriction","West Zones, Regional V/Q & the O2-CO2 Line","Hypoxemia, A–a Gradient & Clinical Correlations","Professor Q's · COPD TBL: Compliance & Airway Resistance","Professor Q's · COPD TBL: Lung Volumes & Spirometry","Professor Q's · COPD TBL: Gas Exchange & Compensation");
@@ -15619,7 +15619,7 @@ window.CRS_PH_QUESTIONS.push(
 {"t": "Professor Q's · COPD TBL: Lung Volumes & Spirometry", "s": "CASE: A 62-year-old man with a 45 pack-year smoking history has had progressive exertional dyspnea for 6 years. Chest CT shows emphysematous destruction predominantly in the upper lobes, with relative sparing of the lung bases.\n\nWhich set of pulmonary function results is most likely? (FEV1 = forced expiratory volume in 1 second; FVC = forced vital capacity; TLC = total lung capacity; DLCO = diffusing capacity for carbon monoxide.)", "ns": true, "prof": 1, "c": ["FEV1 decreased, FVC decreased, FEV1/FVC increased, TLC decreased, DLCO decreased", "FEV1 markedly decreased, FVC decreased, FEV1/FVC decreased, TLC increased, DLCO decreased", "FEV1 markedly decreased, FVC decreased, FEV1/FVC decreased, TLC increased, DLCO normal or increased", "FEV1 decreased, FVC decreased, FEV1/FVC normal, TLC decreased, DLCO normal", "FEV1 normal, FVC normal, FEV1/FVC normal, TLC normal, DLCO decreased"], "a": 1, "e": "Build the answer one test at a time.\n\nSpirometry: emphysema is obstructive. Loss of elastic recoil and airway collapse make forced expiration slow, so FEV1 falls markedly. FVC also falls, partly because air is trapped, but less than FEV1, so FEV1/FVC falls below 0.70.\n\nLung volumes: air trapping raises RV and FRC, and loss of recoil lets the lungs hyperinflate, so TLC is increased. That separates obstruction from restriction, where TLC is low.\n\nDLCO: the destroyed alveolar septa take their capillaries with them, so surface area for diffusion falls and DLCO is decreased.\n\nPutting it together: FEV1 markedly decreased, FVC decreased, FEV1/FVC decreased, TLC increased, DLCO decreased. The same pattern with a normal or high DLCO would suggest asthma or chronic bronchitis, where the alveolar walls are intact. A decreased TLC with a normal or high ratio and low DLCO is the pattern of interstitial fibrosis.\n\nTakeaway: Emphysema = low FEV1/FVC, high TLC and low DLCO.", "w": ["This is the restrictive pattern of interstitial fibrosis: high ratio, low TLC, low DLCO.", "Correct: obstruction (low FEV1/FVC), hyperinflation (high TLC) and lost surface area (low DLCO).", "Obstruction with a normal or high DLCO fits asthma or chronic bronchitis, not emphysema.", "A normal ratio with low TLC and normal DLCO suggests extrapulmonary restriction, such as obesity or neuromuscular disease.", "Normal spirometry and volumes with an isolated low DLCO suggest pulmonary vascular disease or anemia."], "fig": ["figs/crs/rph2-loops", "figs/crs/ge-clinical"], "xp": {"ask": "The case asks which PFT pattern fits upper-lobe emphysema in a smoker. It is testing how spirometry, lung volumes and DLCO combine.", "core": "Take each test in turn. Emphysema traps air and slows forced breathing out, so the FEV1 falls a lot more than the FVC, and the ratio drops below 0.70.\n\nTrapped air and floppy lungs make the lungs bigger, so total lung capacity goes up.\n\nThe destroyed walls between air sacs mean less surface for gas exchange, so DLCO goes down. Low ratio, big lungs, low DLCO: that's emphysema.", "pick": ["This is the fibrosis pattern. It is tempting because DLCO is low in both, but fibrosis makes the lungs small with a high ratio.", "", "This looks like emphysema at first glance, but a normal or high DLCO means the alveolar walls are intact, which fits asthma or chronic bronchitis.", "A normal ratio with small lungs is restriction from outside the lungs. It doesn't match a smoker with emphysema.", "An isolated low DLCO with normal mechanics points to vascular disease. This patient has clear obstruction."]}}
 );
 
-window.CRS_PH_TOPICS.push("O2 Transport: Dissolved vs Hb-Bound & O2 Content","The O2-Hb Dissociation Curve, Cooperativity & P50","Curve Shifts, Myoglobin & Fetal Hemoglobin","CO2 Transport, the Chloride Shift, Bohr & Haldane","Clinical Gas Transport: Anemia, CO, MetHb & Altitude","Maria's Q's · Transport of Gases Quiz");
+window.CRS_PH_TOPICS.push("O2 Transport: Dissolved vs Hb-Bound & O2 Content","The O2-Hb Dissociation Curve, Cooperativity & P50","Curve Shifts, Myoglobin & Fetal Hemoglobin","CO2 Transport, the Chloride Shift, Bohr & Haldane","Clinical Gas Transport: Anemia, CO, MetHb & Altitude","Professor Q's · Transport of Gases Quiz");
 window.CRS_PH_QUESTIONS.push(
 {"t": "O2 Transport: Dissolved vs Hb-Bound & O2 Content", "lv": "Easy", "s": "A healthy 25-year-old woman has an arterial blood gas drawn at rest. Her hemoglobin is 15 g/dL, PaO2 is 100 mmHg and SaO2 is 97%. What is her total arterial O2 content?", "c": ["20.4 mL O2/dL", "19.8 mL O2/dL", "20.1 mL O2/dL", "19.5 mL O2/dL", "15.0 mL O2/dL"], "a": 1, "e": "Arterial O2 content is the sum of O2 bound to hemoglobin and O2 dissolved in plasma. The slides build it in three steps.\n\nStep 1, binding capacity: each gram of pure Hb can hold 1.34 mL O2. With 15 g/dL, capacity = 15 × 1.34 = 20.1 mL O2/dL. This is the most Hb could carry if every heme were filled.\n\nStep 2, bound O2: Hb is only 97% saturated in arterial blood, so bound O2 = 20.1 × 0.97 = 19.5 mL/dL.\n\nStep 3, dissolved O2: by Henry's law, dissolved O2 = 0.003 mL/dL per mmHg × PaO2 = 0.003 × 100 = 0.3 mL/dL.\n\nTotal content = 19.5 + 0.3 = 19.8 mL O2/dL, which the slides round to about 20 vol%. Notice how small the dissolved share is: about 1.5% of the total. Hemoglobin carries the other 98.5%.\n\nWhy the other choices are wrong:\n• 20.4 mL O2/dL: 20.4 is the full binding capacity of 20.1 plus 0.3 dissolved. It forgets that only 97% of the hemes carry O2.\n• 20.1 mL O2/dL: 20.1 mL/dL is the O2 binding capacity (1.34 × 15). It is the maximum Hb could carry, not what it actually carries.\n• 19.5 mL O2/dL: 19.5 mL/dL is only the Hb-bound O2. Adding the 0.3 mL/dL dissolved in plasma gives the total.\n• 15.0 mL O2/dL: 15 mL/dL is the bound O2 of mixed venous blood at 75% saturation, not arterial blood.\n\nTakeaway: CaO2 = (1.34 × Hb × SaO2) + (0.003 × PaO2) = 19.5 + 0.3 = 19.8 mL O2/dL.", "w": ["20.4 is the full binding capacity of 20.1 plus 0.3 dissolved. It forgets that only 97% of the hemes carry O2.", "Correct: CaO2 = (1.34 × Hb × SaO2) + (0.003 × PaO2) = 19.5 + 0.3 = 19.8 mL O2/dL.", "20.1 mL/dL is the O2 binding capacity (1.34 × 15). It is the maximum Hb could carry, not what it actually carries.", "19.5 mL/dL is only the Hb-bound O2. Adding the 0.3 mL/dL dissolved in plasma gives the total.", "15 mL/dL is the bound O2 of mixed venous blood at 75% saturation, not arterial blood."], "src": "lec", "fig": ["figs/crs/tog-o2-bound", "figs/crs/tog-o2-content"], "xp": {"ask": "The stem gives Hb, PaO2 and SaO2 and asks for total arterial O2 content. It is testing the O2 content equation.", "core": "Think of hemoglobin as a fleet of buses, each with 4 seats for oxygen. With 15 g/dL of hemoglobin, the fleet has room for 20.1 mL of O2 in every 100 mL of blood.\n\nIn arterial blood, 97% of the seats are taken, so the buses carry 19.5 mL. A tiny extra amount, 0.3 mL, floats free in the plasma.\n\nAdd them: 19.8 mL. Almost all of it is on the buses; the free-floating part is a rounding error, but it is the part the blood gas machine measures as PaO2.", "pick": ["This is what you get if you skip the saturation step and treat Hb as 100% full.", "", "This is the capacity, a tempting stopping point after the first step.", "This is the right bound value, but the question asks for total content, which includes dissolved O2.", "This number appears on the slide for venous blood at 75% saturation, so it is easy to grab by mistake."]}},
 {"t": "O2 Transport: Dissolved vs Hb-Bound & O2 Content", "lv": "Easy", "s": "An arterial blood gas machine measures PaO2 by sensing O2 with an electrode in the plasma. Although it is less than 2% of the O2 in blood, which form of O2 sets the PaO2 and drives O2 diffusion from the capillary into the tissues?", "c": ["O2 bound to heme iron in HbA", "O2 carried by plasma albumin", "O2 dissolved in the plasma", "O2 stored on muscle myoglobin", "O2 on R-state oxyhemoglobin"], "a": 2, "e": "Only O2 that is physically dissolved in plasma exerts a partial pressure. By Henry's law, dissolved O2 = 0.003 mL/dL per mmHg × PO2, so at a PaO2 of 100 mmHg there is just 0.3 mL/dL, about 1.5% of total O2.\n\nYet this small fraction is what everything depends on. Diffusion moves gas down a partial pressure gradient, and only dissolved gas has a partial pressure. In the lungs, dissolved O2 rises first, and then Hb loads from it. In the tissues, Hb releases O2 into plasma, where it becomes dissolved again and diffuses down its gradient into cells with a PO2 below 40 mmHg.\n\nSo Hb is the reservoir and the dissolved O2 is the driving force. The slides call dissolved O2 the only form that exerts PaO2. That is also why PaO2 can be completely normal in anemia or CO poisoning, where the Hb reservoir is depleted but the plasma O2 is not.\n\nWhy the other choices are wrong:\n• O2 bound to heme iron in HbA: Bound O2 is held inside red cells and exerts no partial pressure. It only moves once it has been released into plasma.\n• O2 carried by plasma albumin: Albumin does not carry O2. It binds drugs, calcium and fatty acids, not O2.\n• O2 stored on muscle myoglobin: Myoglobin is inside muscle cells, not in blood. It stores O2 and releases it only when muscle PO2 falls very low.\n• O2 on R-state oxyhemoglobin: R-state Hb holds O2 tightly in the lungs. It is still bound O2, so it does not create PaO2.\n\nTakeaway: Only dissolved O2 exerts partial pressure, so it alone sets PaO2 and drives diffusion; Hb is the reservoir.", "w": ["Bound O2 is held inside red cells and exerts no partial pressure. It only moves once it has been released into plasma.", "Albumin does not carry O2. It binds drugs, calcium and fatty acids, not O2.", "Correct: Only dissolved O2 exerts partial pressure, so it alone sets PaO2 and drives diffusion; Hb is the reservoir.", "Myoglobin is inside muscle cells, not in blood. It stores O2 and releases it only when muscle PO2 falls very low.", "R-state Hb holds O2 tightly in the lungs. It is still bound O2, so it does not create PaO2."], "src": "lec", "fig": ["figs/crs/tog-o2-forms", "figs/crs/tog-o2-content"], "xp": {"ask": "The stem asks which form of O2 sets PaO2 and drives diffusion, even though it is a tiny share of total O2. It is testing the difference between O2 content and O2 partial pressure.", "core": "Picture hemoglobin as a warehouse full of oxygen, and plasma as the loading dock. Only oxygen standing on the loading dock can move anywhere; the boxes in the warehouse just wait.\n\nThe blood gas machine only sees the loading dock. That is PaO2. Oxygen crosses into tissues only from the dock, and hemoglobin keeps refilling it as fast as it empties.\n\nSo PaO2 tells you about the dock, not the warehouse. A patient can have a normal PaO2 with an almost empty warehouse, as in anemia.", "pick": ["This is tempting because Hb carries nearly all the O2. But carrying is not the same as exerting pressure.", "Albumin is the plasma carrier you know best, which makes this tempting, but it plays no part in O2 transport.", "", "Myoglobin is an O2 binder, so it sounds plausible, but it lives in muscle, not blood.", "This one adds the R state to make bound O2 sound active. Bound is bound, whatever the state."]}},
@@ -15641,10 +15641,10 @@ window.CRS_PH_QUESTIONS.push(
 {"t": "Clinical Gas Transport: Anemia, CO, MetHb & Altitude", "lv": "Easy", "s": "A 47-year-old man is found confused in a closed garage with a car engine running. He has a headache and nausea, his skin looks flushed, and he is not cyanotic. His PaO2 is 98 mmHg. Which pattern of O2 transport is expected?", "c": ["Low PaO2, low O2 content, right-shifted curve", "Normal PaO2, normal O2 content, normal P50", "Normal PaO2, low O2 content, right-shifted curve", "Normal PaO2, low O2 content, left-shifted curve", "Low PaO2, normal O2 content, left-shifted curve"], "a": 3, "e": "Carbon monoxide binds hemoglobin with about 250 times the affinity of O2. It does two harmful things.\n\nFirst, it occupies heme sites, so less O2 can be carried: O2 content falls sharply (the slides give less than 10 vol% in severe cases).\n\nSecond, CO bound to some hemes increases the O2 affinity of the remaining hemes, shifting their curve left (lower P50). The O2 that is carried is then released poorly in the tissues.\n\nPaO2 stays normal because the lungs and dissolved O2 are unaffected. With a normal PaO2, the patient is not cyanotic; the skin can look cherry red. Standard pulse oximetry also reads falsely normal, because it cannot tell carboxyhemoglobin from oxyhemoglobin. Treatment is 100% O2, or hyperbaric O2 in severe cases.\n\nWhy the other choices are wrong:\n• Low PaO2, low O2 content, right-shifted curve: His PaO2 is normal, and CO shifts the curve left, not right.\n• Normal PaO2, normal O2 content, normal P50: CO occupies heme sites, so O2 content falls even though PaO2 is normal.\n• Normal PaO2, low O2 content, right-shifted curve: CO shifts the remaining sites' curve to the left, not the right.\n• Low PaO2, normal O2 content, left-shifted curve: PaO2 stays normal because the lungs are unaffected, and O2 content is low, not normal.\n\nTakeaway: CO poisoning: normal PaO2, low O2 content and a left-shifted curve; no cyanosis.", "w": ["His PaO2 is normal, and CO shifts the curve left, not right.", "CO occupies heme sites, so O2 content falls even though PaO2 is normal.", "CO shifts the remaining sites' curve to the left, not the right.", "Correct: CO poisoning: normal PaO2, low O2 content and a left-shifted curve; no cyanosis.", "PaO2 stays normal because the lungs are unaffected, and O2 content is low, not normal."], "src": "lec", "fig": ["figs/crs/tog-matrix", "figs/crs/tog-shifts"], "xp": {"ask": "The stem describes CO exposure with a normal PaO2 and no cyanosis and asks for the O2 transport pattern. It is testing how CO affects PaO2, content and the curve.", "core": "Carbon monoxide does nothing to the lungs, so the oxygen dissolved in plasma, the PaO2, stays normal.\n\nBut CO sits in hemoglobin's oxygen seats and refuses to leave, so far less oxygen is carried. It also makes the remaining seats grip their oxygen harder: a left shift.\n\nLow content, poor unloading, normal PaO2. That combination is CO poisoning.", "pick": ["This treats CO poisoning like a lung problem.", "This trusts the normal PaO2, the classic trap in CO poisoning.", "The first two parts are right, but the shift direction is wrong.", "", "This gets the shift right but reverses the other two findings."]}},
 {"t": "Clinical Gas Transport: Anemia, CO, MetHb & Altitude", "lv": "Hard", "s": "A 58-year-old woman has her throat sprayed with topical benzocaine before an endoscopy. Twenty minutes later she has dyspnea and gray-blue lips. Her pulse oximeter reads 85% and does not improve on 100% O2. An arterial blood gas on 100% O2 shows a PaO2 of 450 mmHg, and the blood is chocolate brown. Which treatment addresses the cause of her hypoxia?", "c": ["Hyperbaric O2 to displace carbon monoxide", "Methylene blue to reduce ferric iron to ferrous iron", "Supplemental O2 to raise the dissolved O2", "Hydroxocobalamin to bind cyanide", "Intubation to correct alveolar hypoventilation"], "a": 1, "e": "Benzocaine, like dapsone and nitrites, is an oxidizing drug. It converts the iron in heme from the ferrous (Fe2+) to the ferric (Fe3+) state, forming methemoglobin.\n\nFerric iron cannot bind O2, so O2 content falls. In addition, the remaining ferrous hemes in a partly oxidized Hb hold O2 more tightly, shifting the curve left (the slides' matrix lists a left shift for methemoglobinemia). Less O2 is carried, and what is carried unloads poorly.\n\nThe clues: PaO2 is normal or high (450 mmHg on O2) because the lungs and dissolved O2 are fine. The blood is chocolate colored, and the patient is cyanotic. Pulse oximetry reads near 85% regardless of the true level, and it does not respond to O2.\n\nTreatment is methylene blue, which acts through NADPH-methemoglobin reductase to reduce Fe3+ back to Fe2+, restoring O2 binding. (In G6PD deficiency methylene blue does not work well and can cause hemolysis.)\n\nWhy the other choices are wrong:\n• Hyperbaric O2 to displace carbon monoxide: There is no CO exposure, and CO causes cherry-red skin rather than cyanosis with brown blood.\n• Supplemental O2 to raise the dissolved O2: She is already on 100% O2 with a PaO2 of 450 mmHg, and her saturation did not improve.\n• Hydroxocobalamin to bind cyanide: Cyanide blocks O2 use in mitochondria; it does not cause brown blood or cyanosis.\n• Intubation to correct alveolar hypoventilation: Hypoventilation would lower PaO2 and raise PaCO2. Hers is 450 mmHg on O2, so ventilation is adequate.\n\nTakeaway: Methemoglobinemia: oxidant drugs make Fe3+ that cannot bind O2; normal PaO2, chocolate blood, cyanosis; treat with methylene blue.", "w": ["There is no CO exposure, and CO causes cherry-red skin rather than cyanosis with brown blood.", "Correct: Methemoglobinemia: oxidant drugs make Fe3+ that cannot bind O2; normal PaO2, chocolate blood, cyanosis; treat with methylene blue.", "She is already on 100% O2 with a PaO2 of 450 mmHg, and her saturation did not improve.", "Cyanide blocks O2 use in mitochondria; it does not cause brown blood or cyanosis.", "Hypoventilation would lower PaO2 and raise PaCO2. Hers is 450 mmHg on O2, so ventilation is adequate."], "src": "lec", "fig": ["figs/crs/tog-matrix", "figs/crs/tog-hb-sites"], "xp": {"ask": "The stem describes cyanosis after benzocaine, an oximeter stuck at 85%, a high PaO2 and chocolate-brown blood, and asks for the treatment. It is testing methemoglobinemia.", "core": "Benzocaine has rusted her hemoglobin's iron. Iron is normally ferrous, Fe2+, which can hold oxygen; oxidized to ferric, Fe3+, it cannot.\n\nSo her lungs are fine and her PaO2 is high, but much of her hemoglobin is useless. The blood turns brown and she looks blue.\n\nMethylene blue reverses the rusting, turning Fe3+ back into Fe2+ so hemoglobin can carry oxygen again.", "pick": ["CO is the other classic normal-PaO2 hypoxia, but the clues here point elsewhere.", "", "More O2 cannot help when the iron itself cannot bind O2.", "Cyanide is another toxin of O2 use, but the blood color does not fit.", "Hypoventilation causes hypoxemia, which she does not have."]}},
 {"t": "Clinical Gas Transport: Anemia, CO, MetHb & Altitude", "lv": "Hard", "s": "A 26-year-old mountaineer has spent two weeks at a base camp at 4,500 m. He feels better than on arrival. Compared with his values at sea level, which set of findings is expected now?", "c": ["Low PaCO2, low plasma HCO3-, high 2,3-BPG", "High PaCO2, high plasma HCO3-, low 2,3-BPG", "Low PaCO2, high plasma HCO3-, high 2,3-BPG", "Normal PaCO2, normal plasma HCO3-, high 2,3-BPG", "Low PaCO2, low plasma HCO3-, low 2,3-BPG"], "a": 0, "e": "The slides list the steps of high-altitude acclimatization.\n1. Lower barometric pressure lowers inspired, alveolar and arterial PO2 (below about 60 mmHg).\n2. Hypoxemia stimulates the peripheral chemoreceptors, causing hyperventilation, which blows off CO2: PaCO2 falls and pH rises (respiratory alkalosis).\n3. Over 24 to 72 hours the kidneys excrete HCO3-, bringing pH back toward normal and allowing hyperventilation to continue. So plasma HCO3- is low.\n4. Renal hypoxia raises erythropoietin, causing polycythemia, which raises Hb and O2 content over weeks.\n5. Chronic hypoxia increases red cell 2,3-BPG, shifting the curve right to improve O2 unloading in the tissues.\n\nAfter two weeks he therefore has a low PaCO2, a low HCO3- and a high 2,3-BPG, along with a rising hematocrit. Acetazolamide, which makes the kidneys excrete HCO3-, speeds this process and is used to prevent acute mountain sickness.\n\nWhy the other choices are wrong:\n• High PaCO2, high plasma HCO3-, low 2,3-BPG: At altitude he hyperventilates, so PaCO2 falls, not rises, and 2,3-BPG increases.\n• Low PaCO2, high plasma HCO3-, high 2,3-BPG: The kidneys excrete HCO3- to correct the respiratory alkalosis, so HCO3- falls.\n• Normal PaCO2, normal plasma HCO3-, high 2,3-BPG: Hyperventilation persists while he stays at altitude, so PaCO2 remains low.\n• Low PaCO2, low plasma HCO3-, low 2,3-BPG: Chronic hypoxia raises 2,3-BPG, shifting the curve right, so 2,3-BPG goes up, not down.\n\nTakeaway: Altitude: hypoxemia → hyperventilation (↓PaCO2, alkalosis) → renal HCO3- excretion (↓HCO3-), ↑EPO and ↑2,3-BPG (right shift).", "w": ["Correct: Altitude: hypoxemia → hyperventilation (↓PaCO2, alkalosis) → renal HCO3- excretion (↓HCO3-), ↑EPO and ↑2,3-BPG (right shift).", "At altitude he hyperventilates, so PaCO2 falls, not rises, and 2,3-BPG increases.", "The kidneys excrete HCO3- to correct the respiratory alkalosis, so HCO3- falls.", "Hyperventilation persists while he stays at altitude, so PaCO2 remains low.", "Chronic hypoxia raises 2,3-BPG, shifting the curve right, so 2,3-BPG goes up, not down."], "src": "lec", "fig": ["figs/crs/tog-exercise-altitude", "figs/crs/tog-shifts"], "xp": {"ask": "The stem describes two weeks at 4,500 m and asks which set of PaCO2, HCO3- and 2,3-BPG values is expected. It is testing the steps of altitude acclimatization.", "core": "At altitude the air has less oxygen, so he breathes harder. Breathing harder blows off CO2, and his PaCO2 falls.\n\nLosing CO2 makes his blood alkaline, so over a few days his kidneys dump bicarbonate to bring the pH back. Bicarbonate falls.\n\nMeanwhile his red cells make more 2,3-BPG to unload oxygen more easily, and his kidneys make erythropoietin for more red cells. Low CO2, low bicarbonate, high 2,3-BPG.", "pick": ["", "This is the pattern of chronic CO2 retention, the opposite of altitude.", "This misses the renal compensation.", "This assumes acclimatization returns ventilation to normal, but the hyperventilation persists.", "The first two findings fit, but 2,3-BPG goes up, not down."]}},
-{"t": "Maria's Q's · Transport of Gases Quiz", "s": "Under resting conditions, arterial blood carries approximately 200 mL O₂/L and mixed venous blood carries approximately 150 mL O₂/L. If cardiac output is 5 L/min, what is the resting whole-body oxygen consumption (V̇O₂)?", "ns": true, "maria": 1, "c": ["50 mL O₂/min", "250 mL O₂/min", "750 mL O₂/min", "1,000 mL O₂/min"], "a": 1, "e": "By the Fick principle, V̇O₂ = cardiac output × (arterial O₂ content − venous O₂ content).\n\nThe A–V difference is 200 − 150 = 50 mL O₂ per liter of blood. Multiplying by a cardiac output of 5 L/min gives 5 × 50 = 250 mL O₂/min, the normal resting O₂ consumption on the slides.\n\nTissues therefore remove about a quarter of the O₂ delivered (50 of 200 mL/L), a utilization coefficient of about 25% at rest.\n\nWhy the other choices are wrong:\n• 50 mL O₂/min: 50 mL/min is the A–V difference per liter, not multiplied by cardiac output; it has the wrong units for consumption.\n• 750 mL O₂/min: 750 mL/min is cardiac output × venous content (5 × 150), the O₂ returning to the heart, not the O₂ used.\n• 1,000 mL O₂/min: 1,000 mL/min is O₂ delivery (5 × 200 mL/L), the O₂ carried to the tissues, not the O₂ consumed.", "w": ["50 mL/min is the A–V difference per liter, not multiplied by cardiac output; it has the wrong units for consumption.", "Correct. Cardiac output × A–V difference = 5 L/min × 50 mL/L = 250 mL O₂/min.", "750 mL/min is cardiac output × venous content (5 × 150), the O₂ returning to the heart, not the O₂ used.", "1,000 mL/min is O₂ delivery (5 × 200 mL/L), the O₂ carried to the tissues, not the O₂ consumed."], "fig": ["figs/crs/tog-o2-flow", "figs/crs/tog-o2-content"]},
-{"t": "Maria's Q's · Transport of Gases Quiz", "s": "In systemic tissues where PO₂ is below 40 mmHg and PCO₂ is 46–55 mmHg, hemoglobin unloads O₂ and forms more carbaminohemoglobin than in pulmonary capillaries. Which mechanism best explains this shift?", "ns": true, "maria": 1, "c": ["Transition to the R state exposes more heme iron sites for CO₂ binding", "Transition to the T state favors carbamate formation with uncharged terminal amino groups", "Higher PO₂ directly increases carbonic anhydrase activity in systemic plasma", "Lower PCO₂ in systemic tissues drives CO₂ onto globin chains"], "a": 1, "e": "CO₂ forms carbamino compounds by binding the uncharged terminal amino groups (−NH₂) of the globin chains: Hb-NH₂ + CO₂ ⇌ Hb-NHCOO⁻ + H⁺. It does not bind the heme iron.\n\nIn the tissues, Hb unloads O₂ and shifts to the deoxygenated T state. Deoxy-Hb binds H⁺ more readily (it is a weaker acid), which keeps more terminal amino groups uncharged and available, and the T-state conformation favors carbamate formation. Together with the higher PCO₂ in the tissues, this means deoxy-Hb carries more carbamino CO₂.\n\nThis is the Haldane effect from the tissue side: deoxygenation increases CO₂ carriage. In the lungs, oxygenation moves Hb to the R state, which releases carbamino CO₂ and H⁺.\n\nWhy the other choices are wrong:\n• Transition to the R state exposes more heme iron sites for CO₂ binding: The R state is the oxygenated form, which carries less carbamino CO₂, and CO₂ binds globin amino groups, not heme iron.\n• Higher PO₂ directly increases carbonic anhydrase activity in systemic plasma: Carbonic anhydrase is inside red cells, not in plasma, and PO₂ is lower, not higher, in systemic tissues.\n• Lower PCO₂ in systemic tissues drives CO₂ onto globin chains: PCO₂ is higher, not lower, in systemic tissues (46–55 mmHg) than in the lungs (40 mmHg).", "w": ["The R state is the oxygenated form, which carries less carbamino CO₂, and CO₂ binds globin amino groups, not heme iron.", "Correct. Deoxygenated T-state Hb favors carbamate formation on its uncharged terminal amino groups, so carbamino CO₂ rises in the tissues.", "Carbonic anhydrase is inside red cells, not in plasma, and PO₂ is lower, not higher, in systemic tissues.", "PCO₂ is higher, not lower, in systemic tissues (46–55 mmHg) than in the lungs (40 mmHg)."], "fig": ["figs/crs/tog-bohr-haldane", "figs/crs/tog-co2-rbc"]},
-{"t": "Maria's Q's · Transport of Gases Quiz", "s": "A patient with pyruvate kinase deficiency has a marked reduction in mature red blood cell 2,3-diphosphoglycerate (2,3-DPG) levels. How does this change affect the oxygen–hemoglobin dissociation curve?", "ns": true, "maria": 1, "c": ["Shifts the curve to the left and decreases P50", "Shifts the curve to the left and increases P50", "Shifts the curve to the right and decreases P50", "Shifts the curve to the right and increases P50"], "a": 0, "e": "2,3-DPG binds the β chains of deoxyhemoglobin and stabilizes the T state, lowering O₂ affinity. With less 2,3-DPG, Hb stays more in the high-affinity R state.\n\nHigher affinity means Hb is half saturated at a lower PO₂: P50 decreases and the curve shifts to the left. Tissues then find it harder to extract O₂.\n\n(As the question states, this patient has reduced 2,3-DPG. In classic pyruvate kinase deficiency the block is downstream of 2,3-DPG, which tends to raise it, but the principle being tested is the same: less 2,3-DPG means a left shift and a lower P50.)\n\nWhy the other choices are wrong:\n• Shifts the curve to the left and increases P50: A left shift always lowers P50; a left shift with a higher P50 is contradictory.\n• Shifts the curve to the right and decreases P50: A right shift always raises P50; a right shift with a lower P50 is contradictory.\n• Shifts the curve to the right and increases P50: This is the effect of more 2,3-DPG, as in chronic hypoxia or anemia, not less.", "w": ["Correct. Less 2,3-DPG raises O₂ affinity: the curve shifts left and P50 falls.", "A left shift always lowers P50; a left shift with a higher P50 is contradictory.", "A right shift always raises P50; a right shift with a lower P50 is contradictory.", "This is the effect of more 2,3-DPG, as in chronic hypoxia or anemia, not less."], "fig": ["figs/crs/tog-shifts", "figs/crs/tog-tr-states"]},
-{"t": "Maria's Q's · Transport of Gases Quiz", "s": "Why does fetal hemoglobin (HbF) exhibit a higher oxygen affinity in vivo than maternal adult hemoglobin (HbA)?", "ns": true, "maria": 1, "c": ["HbF lacks heme prosthetic groups and binds O₂ via cysteine residues", "Gamma-globin chains have fewer positively charged residues in the 2,3-DPG binding cavity", "HbF has a permanently locked T conformation with zero cooperativity", "2,3-DPG binds more tightly to γ chains than to β chains"], "a": 1, "e": "HbF is α₂γ₂. 2,3-DPG is negatively charged and binds in a central cavity lined by positively charged residues of the β chains in HbA. The γ chains of HbF have fewer of these positive residues (a serine replaces histidine 143), so 2,3-DPG binds HbF weakly.\n\nLess 2,3-DPG binding means less T-state stabilization, so HbF has a higher O₂ affinity in vivo: its P50 is about 19 mmHg versus 26.5 mmHg for HbA. This lets the fetus extract O₂ from maternal blood in the placenta, where PO₂ is only about 30–40 mmHg, helped by the double Bohr effect.\n\nWhy the other choices are wrong:\n• HbF lacks heme prosthetic groups and binds O₂ via cysteine residues: HbF has 4 heme groups with Fe²⁺, like HbA, and binds O₂ at the heme iron.\n• HbF has a permanently locked T conformation with zero cooperativity: HbF shows normal cooperativity with a sigmoidal curve; a locked T state would lower, not raise, affinity.\n• 2,3-DPG binds more tightly to γ chains than to β chains: This is the reverse: 2,3-DPG binds γ chains less tightly than β chains, which is why HbF's affinity is higher.", "w": ["HbF has 4 heme groups with Fe²⁺, like HbA, and binds O₂ at the heme iron.", "Correct. Fewer positive residues in the γ-chain cavity mean weak 2,3-DPG binding and a higher O₂ affinity.", "HbF shows normal cooperativity with a sigmoidal curve; a locked T state would lower, not raise, affinity.", "This is the reverse: 2,3-DPG binds γ chains less tightly than β chains, which is why HbF's affinity is higher."], "fig": ["figs/crs/tog-hbf", "figs/crs/tog-tr-states"]},
-{"t": "Maria's Q's · Transport of Gases Quiz", "s": "When the first O₂ molecule binds to a heme iron in deoxyhemoglobin, which structural event initiates the cooperative transition toward the R state?", "ns": true, "maria": 1, "c": ["Ferrous iron (Fe²⁺) is pulled into the porphyrin plane, shifting proximal histidine F8", "Ferric iron (Fe³⁺) is oxidized and expelled from the heme ring", "Salt bridges between all four subunits are strengthened to lock the R state", "2,3-DPG is covalently cross-linked to the α-globin N-termini"], "a": 0, "e": "In deoxy (T-state) Hb, the Fe²⁺ sits slightly out of the plane of the porphyrin ring, toward the proximal histidine (F8). When O₂ binds, the iron moves into the plane of the ring and pulls histidine F8 and its F helix with it.\n\nThis movement is transmitted to the subunit interfaces, breaking the salt bridges that hold the T state. The subunits rotate toward the R state, raising the O₂ affinity of the remaining hemes. That is positive cooperativity, and it gives the curve its sigmoid shape.\n\nWhy the other choices are wrong:\n• Ferric iron (Fe³⁺) is oxidized and expelled from the heme ring: Oxidation to Fe³⁺ forms methemoglobin, which cannot bind O₂; it is not part of normal O₂ binding.\n• Salt bridges between all four subunits are strengthened to lock the R state: Salt bridges are broken, not strengthened, as Hb moves to the R state; they stabilize the T state.\n• 2,3-DPG is covalently cross-linked to the α-globin N-termini: 2,3-DPG binds β chains non-covalently and stabilizes the T state; it is released, not cross-linked, during the switch.", "w": ["Correct. O₂ binding pulls Fe²⁺ into the porphyrin plane and drags proximal His F8, starting the T-to-R switch.", "Oxidation to Fe³⁺ forms methemoglobin, which cannot bind O₂; it is not part of normal O₂ binding.", "Salt bridges are broken, not strengthened, as Hb moves to the R state; they stabilize the T state.", "2,3-DPG binds β chains non-covalently and stabilizes the T state; it is released, not cross-linked, during the switch."], "fig": ["figs/crs/tog-tr-states", "figs/crs/tog-hb-sites"]},
-{"t": "Maria's Q's · Transport of Gases Quiz", "s": "A marathon runner's active quadriceps muscles reach a local temperature of 39.5°C while resting core temperature is 37.0°C. How does the elevated local temperature affect oxygen unloading in the working muscle?", "ns": true, "maria": 1, "c": ["Decreases O₂ affinity and shifts the dissociation curve to the right", "Increases O₂ affinity and shifts the dissociation curve to the left", "Prevents O₂ unloading in systemic capillaries to conserve arterial saturation", "Has no direct effect on hemoglobin O₂ affinity independent of blood pH"], "a": 0, "e": "Heat produced by contracting muscle alters Hb's salt bridges and lowers its O₂ affinity. The curve shifts to the right and P50 rises, so more O₂ is released at any given tissue PO₂.\n\nIn working muscle this adds to the right shift from higher PCO₂, lower pH and, over time, more 2,3-DPG. The result is extra O₂ delivered exactly where metabolism is highest.\n\nWhy the other choices are wrong:\n• Increases O₂ affinity and shifts the dissociation curve to the left: This is the effect of lower temperature (hypothermia), not higher.\n• Prevents O₂ unloading in systemic capillaries to conserve arterial saturation: A right shift increases, not prevents, O₂ unloading in systemic capillaries.\n• Has no direct effect on hemoglobin O₂ affinity independent of blood pH: Temperature has its own direct effect on Hb affinity, separate from pH.", "w": ["Correct. Higher temperature lowers O₂ affinity, shifting the curve right and increasing unloading.", "This is the effect of lower temperature (hypothermia), not higher.", "A right shift increases, not prevents, O₂ unloading in systemic capillaries.", "Temperature has its own direct effect on Hb affinity, separate from pH."], "fig": ["figs/crs/tog-shifts", "figs/crs/tog-odc"]}
+{"t": "Professor Q's · Transport of Gases Quiz", "s": "Under resting conditions, arterial blood carries approximately 200 mL O₂/L and mixed venous blood carries approximately 150 mL O₂/L. If cardiac output is 5 L/min, what is the resting whole-body oxygen consumption (V̇O₂)?", "ns": true, "maria": 1, "c": ["50 mL O₂/min", "250 mL O₂/min", "750 mL O₂/min", "1,000 mL O₂/min"], "a": 1, "e": "By the Fick principle, V̇O₂ = cardiac output × (arterial O₂ content − venous O₂ content).\n\nThe A–V difference is 200 − 150 = 50 mL O₂ per liter of blood. Multiplying by a cardiac output of 5 L/min gives 5 × 50 = 250 mL O₂/min, the normal resting O₂ consumption on the slides.\n\nTissues therefore remove about a quarter of the O₂ delivered (50 of 200 mL/L), a utilization coefficient of about 25% at rest.\n\nWhy the other choices are wrong:\n• 50 mL O₂/min: 50 mL/min is the A–V difference per liter, not multiplied by cardiac output; it has the wrong units for consumption.\n• 750 mL O₂/min: 750 mL/min is cardiac output × venous content (5 × 150), the O₂ returning to the heart, not the O₂ used.\n• 1,000 mL O₂/min: 1,000 mL/min is O₂ delivery (5 × 200 mL/L), the O₂ carried to the tissues, not the O₂ consumed.", "w": ["50 mL/min is the A–V difference per liter, not multiplied by cardiac output; it has the wrong units for consumption.", "Correct. Cardiac output × A–V difference = 5 L/min × 50 mL/L = 250 mL O₂/min.", "750 mL/min is cardiac output × venous content (5 × 150), the O₂ returning to the heart, not the O₂ used.", "1,000 mL/min is O₂ delivery (5 × 200 mL/L), the O₂ carried to the tissues, not the O₂ consumed."], "fig": ["figs/crs/tog-o2-flow", "figs/crs/tog-o2-content"]},
+{"t": "Professor Q's · Transport of Gases Quiz", "s": "In systemic tissues where PO₂ is below 40 mmHg and PCO₂ is 46–55 mmHg, hemoglobin unloads O₂ and forms more carbaminohemoglobin than in pulmonary capillaries. Which mechanism best explains this shift?", "ns": true, "maria": 1, "c": ["Transition to the R state exposes more heme iron sites for CO₂ binding", "Transition to the T state favors carbamate formation with uncharged terminal amino groups", "Higher PO₂ directly increases carbonic anhydrase activity in systemic plasma", "Lower PCO₂ in systemic tissues drives CO₂ onto globin chains"], "a": 1, "e": "CO₂ forms carbamino compounds by binding the uncharged terminal amino groups (−NH₂) of the globin chains: Hb-NH₂ + CO₂ ⇌ Hb-NHCOO⁻ + H⁺. It does not bind the heme iron.\n\nIn the tissues, Hb unloads O₂ and shifts to the deoxygenated T state. Deoxy-Hb binds H⁺ more readily (it is a weaker acid), which keeps more terminal amino groups uncharged and available, and the T-state conformation favors carbamate formation. Together with the higher PCO₂ in the tissues, this means deoxy-Hb carries more carbamino CO₂.\n\nThis is the Haldane effect from the tissue side: deoxygenation increases CO₂ carriage. In the lungs, oxygenation moves Hb to the R state, which releases carbamino CO₂ and H⁺.\n\nWhy the other choices are wrong:\n• Transition to the R state exposes more heme iron sites for CO₂ binding: The R state is the oxygenated form, which carries less carbamino CO₂, and CO₂ binds globin amino groups, not heme iron.\n• Higher PO₂ directly increases carbonic anhydrase activity in systemic plasma: Carbonic anhydrase is inside red cells, not in plasma, and PO₂ is lower, not higher, in systemic tissues.\n• Lower PCO₂ in systemic tissues drives CO₂ onto globin chains: PCO₂ is higher, not lower, in systemic tissues (46–55 mmHg) than in the lungs (40 mmHg).", "w": ["The R state is the oxygenated form, which carries less carbamino CO₂, and CO₂ binds globin amino groups, not heme iron.", "Correct. Deoxygenated T-state Hb favors carbamate formation on its uncharged terminal amino groups, so carbamino CO₂ rises in the tissues.", "Carbonic anhydrase is inside red cells, not in plasma, and PO₂ is lower, not higher, in systemic tissues.", "PCO₂ is higher, not lower, in systemic tissues (46–55 mmHg) than in the lungs (40 mmHg)."], "fig": ["figs/crs/tog-bohr-haldane", "figs/crs/tog-co2-rbc"]},
+{"t": "Professor Q's · Transport of Gases Quiz", "s": "A patient with pyruvate kinase deficiency has a marked reduction in mature red blood cell 2,3-diphosphoglycerate (2,3-DPG) levels. How does this change affect the oxygen–hemoglobin dissociation curve?", "ns": true, "maria": 1, "c": ["Shifts the curve to the left and decreases P50", "Shifts the curve to the left and increases P50", "Shifts the curve to the right and decreases P50", "Shifts the curve to the right and increases P50"], "a": 0, "e": "2,3-DPG binds the β chains of deoxyhemoglobin and stabilizes the T state, lowering O₂ affinity. With less 2,3-DPG, Hb stays more in the high-affinity R state.\n\nHigher affinity means Hb is half saturated at a lower PO₂: P50 decreases and the curve shifts to the left. Tissues then find it harder to extract O₂.\n\n(As the question states, this patient has reduced 2,3-DPG. In classic pyruvate kinase deficiency the block is downstream of 2,3-DPG, which tends to raise it, but the principle being tested is the same: less 2,3-DPG means a left shift and a lower P50.)\n\nWhy the other choices are wrong:\n• Shifts the curve to the left and increases P50: A left shift always lowers P50; a left shift with a higher P50 is contradictory.\n• Shifts the curve to the right and decreases P50: A right shift always raises P50; a right shift with a lower P50 is contradictory.\n• Shifts the curve to the right and increases P50: This is the effect of more 2,3-DPG, as in chronic hypoxia or anemia, not less.", "w": ["Correct. Less 2,3-DPG raises O₂ affinity: the curve shifts left and P50 falls.", "A left shift always lowers P50; a left shift with a higher P50 is contradictory.", "A right shift always raises P50; a right shift with a lower P50 is contradictory.", "This is the effect of more 2,3-DPG, as in chronic hypoxia or anemia, not less."], "fig": ["figs/crs/tog-shifts", "figs/crs/tog-tr-states"]},
+{"t": "Professor Q's · Transport of Gases Quiz", "s": "Why does fetal hemoglobin (HbF) exhibit a higher oxygen affinity in vivo than maternal adult hemoglobin (HbA)?", "ns": true, "maria": 1, "c": ["HbF lacks heme prosthetic groups and binds O₂ via cysteine residues", "Gamma-globin chains have fewer positively charged residues in the 2,3-DPG binding cavity", "HbF has a permanently locked T conformation with zero cooperativity", "2,3-DPG binds more tightly to γ chains than to β chains"], "a": 1, "e": "HbF is α₂γ₂. 2,3-DPG is negatively charged and binds in a central cavity lined by positively charged residues of the β chains in HbA. The γ chains of HbF have fewer of these positive residues (a serine replaces histidine 143), so 2,3-DPG binds HbF weakly.\n\nLess 2,3-DPG binding means less T-state stabilization, so HbF has a higher O₂ affinity in vivo: its P50 is about 19 mmHg versus 26.5 mmHg for HbA. This lets the fetus extract O₂ from maternal blood in the placenta, where PO₂ is only about 30–40 mmHg, helped by the double Bohr effect.\n\nWhy the other choices are wrong:\n• HbF lacks heme prosthetic groups and binds O₂ via cysteine residues: HbF has 4 heme groups with Fe²⁺, like HbA, and binds O₂ at the heme iron.\n• HbF has a permanently locked T conformation with zero cooperativity: HbF shows normal cooperativity with a sigmoidal curve; a locked T state would lower, not raise, affinity.\n• 2,3-DPG binds more tightly to γ chains than to β chains: This is the reverse: 2,3-DPG binds γ chains less tightly than β chains, which is why HbF's affinity is higher.", "w": ["HbF has 4 heme groups with Fe²⁺, like HbA, and binds O₂ at the heme iron.", "Correct. Fewer positive residues in the γ-chain cavity mean weak 2,3-DPG binding and a higher O₂ affinity.", "HbF shows normal cooperativity with a sigmoidal curve; a locked T state would lower, not raise, affinity.", "This is the reverse: 2,3-DPG binds γ chains less tightly than β chains, which is why HbF's affinity is higher."], "fig": ["figs/crs/tog-hbf", "figs/crs/tog-tr-states"]},
+{"t": "Professor Q's · Transport of Gases Quiz", "s": "When the first O₂ molecule binds to a heme iron in deoxyhemoglobin, which structural event initiates the cooperative transition toward the R state?", "ns": true, "maria": 1, "c": ["Ferrous iron (Fe²⁺) is pulled into the porphyrin plane, shifting proximal histidine F8", "Ferric iron (Fe³⁺) is oxidized and expelled from the heme ring", "Salt bridges between all four subunits are strengthened to lock the R state", "2,3-DPG is covalently cross-linked to the α-globin N-termini"], "a": 0, "e": "In deoxy (T-state) Hb, the Fe²⁺ sits slightly out of the plane of the porphyrin ring, toward the proximal histidine (F8). When O₂ binds, the iron moves into the plane of the ring and pulls histidine F8 and its F helix with it.\n\nThis movement is transmitted to the subunit interfaces, breaking the salt bridges that hold the T state. The subunits rotate toward the R state, raising the O₂ affinity of the remaining hemes. That is positive cooperativity, and it gives the curve its sigmoid shape.\n\nWhy the other choices are wrong:\n• Ferric iron (Fe³⁺) is oxidized and expelled from the heme ring: Oxidation to Fe³⁺ forms methemoglobin, which cannot bind O₂; it is not part of normal O₂ binding.\n• Salt bridges between all four subunits are strengthened to lock the R state: Salt bridges are broken, not strengthened, as Hb moves to the R state; they stabilize the T state.\n• 2,3-DPG is covalently cross-linked to the α-globin N-termini: 2,3-DPG binds β chains non-covalently and stabilizes the T state; it is released, not cross-linked, during the switch.", "w": ["Correct. O₂ binding pulls Fe²⁺ into the porphyrin plane and drags proximal His F8, starting the T-to-R switch.", "Oxidation to Fe³⁺ forms methemoglobin, which cannot bind O₂; it is not part of normal O₂ binding.", "Salt bridges are broken, not strengthened, as Hb moves to the R state; they stabilize the T state.", "2,3-DPG binds β chains non-covalently and stabilizes the T state; it is released, not cross-linked, during the switch."], "fig": ["figs/crs/tog-tr-states", "figs/crs/tog-hb-sites"]},
+{"t": "Professor Q's · Transport of Gases Quiz", "s": "A marathon runner's active quadriceps muscles reach a local temperature of 39.5°C while resting core temperature is 37.0°C. How does the elevated local temperature affect oxygen unloading in the working muscle?", "ns": true, "maria": 1, "c": ["Decreases O₂ affinity and shifts the dissociation curve to the right", "Increases O₂ affinity and shifts the dissociation curve to the left", "Prevents O₂ unloading in systemic capillaries to conserve arterial saturation", "Has no direct effect on hemoglobin O₂ affinity independent of blood pH"], "a": 0, "e": "Heat produced by contracting muscle alters Hb's salt bridges and lowers its O₂ affinity. The curve shifts to the right and P50 rises, so more O₂ is released at any given tissue PO₂.\n\nIn working muscle this adds to the right shift from higher PCO₂, lower pH and, over time, more 2,3-DPG. The result is extra O₂ delivered exactly where metabolism is highest.\n\nWhy the other choices are wrong:\n• Increases O₂ affinity and shifts the dissociation curve to the left: This is the effect of lower temperature (hypothermia), not higher.\n• Prevents O₂ unloading in systemic capillaries to conserve arterial saturation: A right shift increases, not prevents, O₂ unloading in systemic capillaries.\n• Has no direct effect on hemoglobin O₂ affinity independent of blood pH: Temperature has its own direct effect on Hb affinity, separate from pH.", "w": ["Correct. Higher temperature lowers O₂ affinity, shifting the curve right and increasing unloading.", "This is the effect of lower temperature (hypothermia), not higher.", "A right shift increases, not prevents, O₂ unloading in systemic capillaries.", "Temperature has its own direct effect on Hb affinity, separate from pH."], "fig": ["figs/crs/tog-shifts", "figs/crs/tog-odc"]}
 );

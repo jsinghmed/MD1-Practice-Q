@@ -45,9 +45,11 @@ personal emails, private student information or restricted material in it.
 - Use slide figures (flowcharts, diagrams) in explanations; new figures must be clean of handwriting.
 
 ## Tags
-- Word-for-word practice questions from slides keep their existing tags (Shetty Practice Q, Sampath's Q's, Maria's Q's),
-  only when the slides themselves contain the questions. One Sampath chip per lecture.
-- Other professor-provided review questions are tagged "Professor Q", without a name.
+- **No professor's name appears anywhere on the site** (owner decision, Dec 2026): not in a topic name, a badge, a chip,
+  a study guide heading or a question note. Word-for-word practice questions from slides are tagged "Professor Q",
+  and so are professor-provided review questions. One Professor Q chip per lecture.
+- The `shetty`, `sampath` and `maria` flags stay on the question objects, because saved progress and the chip filters
+  use them; only what the student sees is renamed.
 
 ## Lecture workflow
 - Group by class-schedule lecture, then topic. Add easy and hard questions.

@@ -1,4 +1,4 @@
-// FBS Cell Biology — Dr. S. Shetty lectures/SGDs/SDL + CB1 quiz. src: slide = word for word from the slides (Shetty Practice Q), cb1 = CB1 quiz, fcn = written for this site
+// FBS Cell Biology — lectures/SGDs/SDL + CB1 quiz. src: slide = word for word from the slides (Professor Q), cb1 = CB1 quiz, fcn = written for this site
 window.FBS_CB_TOPICS = ["Organelles: Cell Basics & Nucleus", "Organelles: Ribosomes, ER & Golgi", "Organelles: Lysosomes", "Organelles: Mitochondria", "Organelles: Peroxisomes", "Membrane: Lipids & Fluidity", "Membrane: Proteins & Transport", "Membrane: Fluid Mosaic, Polarity & Domains", "Cytoskeleton: Actin, Spectrin & Dystrophin", "Cytoskeleton: Intermediate Filaments", "Cytoskeleton: Microtubules, Motors & Cilia", "Cell Cycle: Phases, G0 & Cell Types", "Cell Cycle: Cyclins, CDKs & Checkpoints", "Cell Cycle: Mitosis & Meiosis", "Apoptosis: Features & Physiologic Roles", "Apoptosis: Pathways & Regulators", "Apoptosis: Disease & Detection"];
 window.FBS_CB_QUESTIONS = [
 {
@@ -21,7 +21,7 @@ window.FBS_CB_QUESTIONS = [
 "True, but it's about what organisms are made of, not where cells come from."
 ],
 "src": "fcn",
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Organelles: Cell Basics & Nucleus",
@@ -47,7 +47,7 @@ window.FBS_CB_QUESTIONS = [
 "cb-or-prokeuk",
 "cb-or-ribo"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Organelles: Cell Basics & Nucleus",
@@ -69,7 +69,7 @@ window.FBS_CB_QUESTIONS = [
 "Mitochondria have an outer and an inner (cristae-forming) membrane."
 ],
 "src": "fcn",
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Organelles: Cell Basics & Nucleus",
@@ -94,7 +94,7 @@ window.FBS_CB_QUESTIONS = [
 "fig": [
 "cb-or-nucleus"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Organelles: Cell Basics & Nucleus",
@@ -116,7 +116,7 @@ window.FBS_CB_QUESTIONS = [
 "rRNA transcription occurs in the (dense) fibrillar zone toward the center."
 ],
 "src": "fcn",
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions.",
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions.",
 "fig": [
 "cb-or-nucleolus"
 ]
@@ -141,7 +141,7 @@ window.FBS_CB_QUESTIONS = [
 "That defines the cytoplasm (cytosol + organelles + cytoskeleton + inclusions)."
 ],
 "src": "fcn",
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Organelles: Ribosomes, ER & Golgi",
@@ -291,7 +291,7 @@ window.FBS_CB_QUESTIONS = [
 "fig": [
 "cb-or-polysome"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Organelles: Ribosomes, ER & Golgi",
@@ -316,7 +316,7 @@ window.FBS_CB_QUESTIONS = [
 "fig": [
 "cb-or-er"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Organelles: Ribosomes, ER & Golgi",
@@ -338,7 +338,7 @@ window.FBS_CB_QUESTIONS = [
 "Peroxisomes oxidize VLCFAs and phytanic acid."
 ],
 "src": "fcn",
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Organelles: Ribosomes, ER & Golgi",
@@ -360,7 +360,7 @@ window.FBS_CB_QUESTIONS = [
 "The Golgi packages proteins; it doesn't store contraction calcium."
 ],
 "src": "fcn",
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Organelles: Ribosomes, ER & Golgi",
@@ -382,7 +382,7 @@ window.FBS_CB_QUESTIONS = [
 "Clathrin coats vesicles from the trans-Golgi (e.g., to lysosomes) and plasma membrane (endocytosis)."
 ],
 "src": "fcn",
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions.",
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions.",
 "fig": [
 "cb-or-ergic"
 ]
@@ -410,7 +410,7 @@ window.FBS_CB_QUESTIONS = [
 "fig": [
 "cb-or-golgi"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Organelles: Ribosomes, ER & Golgi",
@@ -432,7 +432,7 @@ window.FBS_CB_QUESTIONS = [
 "Centrosome-nucleated microtubules anchor the Golgi near the nucleus."
 ],
 "src": "fcn",
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions.",
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions.",
 "fig": [
 "cb-or-golgimt"
 ]
@@ -457,7 +457,7 @@ window.FBS_CB_QUESTIONS = [
 "Preproinsulin is a secretory protein made on the RER, and its synthesis is normal here."
 ],
 "src": "fcn",
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions.",
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions.",
 "fig": [
 "cb-or-proins"
 ]
@@ -539,7 +539,7 @@ window.FBS_CB_QUESTIONS = [
 "fig": [
 "cb-or-lyso"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Organelles: Lysosomes",
@@ -564,7 +564,7 @@ window.FBS_CB_QUESTIONS = [
 "fig": [
 "cb-or-lysopath"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Organelles: Lysosomes",
@@ -586,7 +586,7 @@ window.FBS_CB_QUESTIONS = [
 "That's I-cell disease, in which all enzymes are mis-sorted — not a single-enzyme deficiency."
 ],
 "src": "fcn",
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions.",
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions.",
 "fig": [
 "cb-or-lsd"
 ]
@@ -614,7 +614,7 @@ window.FBS_CB_QUESTIONS = [
 "fig": [
 "cb-or-icell"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Organelles: Mitochondria",
@@ -663,7 +663,7 @@ window.FBS_CB_QUESTIONS = [
 "fig": [
 "cb-or-mito"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Organelles: Mitochondria",
@@ -685,7 +685,7 @@ window.FBS_CB_QUESTIONS = [
 "Histone-wrapped linear DNA is nuclear chromatin."
 ],
 "src": "fcn",
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Organelles: Mitochondria",
@@ -707,7 +707,7 @@ window.FBS_CB_QUESTIONS = [
 "PEX gene mutations cause Zellweger spectrum, not isolated optic neuropathy."
 ],
 "src": "fcn",
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions.",
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions.",
 "fig": [
 "cb-or-mitodz"
 ]
@@ -732,7 +732,7 @@ window.FBS_CB_QUESTIONS = [
 "Zellweger is a peroxisome biogenesis disorder of infancy."
 ],
 "src": "fcn",
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions.",
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions.",
 "fig": [
 "cb-or-mitodz"
 ]
@@ -858,7 +858,7 @@ window.FBS_CB_QUESTIONS = [
 "fig": [
 "cb-or-zellweger"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Organelles: Peroxisomes",
@@ -883,7 +883,7 @@ window.FBS_CB_QUESTIONS = [
 "fig": [
 "cb-or-peximport"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Organelles: Peroxisomes",
@@ -908,7 +908,7 @@ window.FBS_CB_QUESTIONS = [
 "fig": [
 "cb-or-perfunc"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Organelles: Peroxisomes",
@@ -930,7 +930,7 @@ window.FBS_CB_QUESTIONS = [
 "The first peroxisomal step is acyl-CoA oxidase, which feeds O2 (making H2O2), not the ETC."
 ],
 "src": "fcn",
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Organelles: Peroxisomes",
@@ -952,7 +952,7 @@ window.FBS_CB_QUESTIONS = [
 "Glucose isn't oxidized by catalase."
 ],
 "src": "fcn",
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Organelles: Peroxisomes",
@@ -974,7 +974,7 @@ window.FBS_CB_QUESTIONS = [
 "ABCD1 deficiency → VLCFA buildup → X-ALD (adrenal insufficiency + demyelination)."
 ],
 "src": "fcn",
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "type": "reveal",
@@ -1027,7 +1027,7 @@ window.FBS_CB_QUESTIONS = [
 "fig": [
 "cb-mb-phospholipid"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Membrane: Lipids & Fluidity",
@@ -1052,7 +1052,7 @@ window.FBS_CB_QUESTIONS = [
 "fig": [
 "cb-mb-asymmetry"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Membrane: Lipids & Fluidity",
@@ -1077,7 +1077,7 @@ window.FBS_CB_QUESTIONS = [
 "fig": [
 "cb-mb-asymmetry"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Membrane: Lipids & Fluidity",
@@ -1102,7 +1102,7 @@ window.FBS_CB_QUESTIONS = [
 "fig": [
 "cb-mb-cholesterol"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Membrane: Lipids & Fluidity",
@@ -1127,7 +1127,7 @@ window.FBS_CB_QUESTIONS = [
 "fig": [
 "cb-mb-fluidtable"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Membrane: Lipids & Fluidity",
@@ -1149,7 +1149,7 @@ window.FBS_CB_QUESTIONS = [
 "The question describes lipids, not proteins."
 ],
 "src": "fcn",
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Membrane: Proteins & Transport",
@@ -1198,7 +1198,7 @@ window.FBS_CB_QUESTIONS = [
 "Peroxisomes and lysosomes aren't on the route to the plasma membrane."
 ],
 "src": "fcn",
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Membrane: Proteins & Transport",
@@ -1223,7 +1223,7 @@ window.FBS_CB_QUESTIONS = [
 "fig": [
 "cb-mb-proteins"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Membrane: Proteins & Transport",
@@ -1248,7 +1248,7 @@ window.FBS_CB_QUESTIONS = [
 "fig": [
 "cb-mb-proteins"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Membrane: Proteins & Transport",
@@ -1273,7 +1273,7 @@ window.FBS_CB_QUESTIONS = [
 "fig": [
 "cb-mb-barrel"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Membrane: Proteins & Transport",
@@ -1295,7 +1295,7 @@ window.FBS_CB_QUESTIONS = [
 "Cholesterol is present in all red cell membranes."
 ],
 "src": "fcn",
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Membrane: Proteins & Transport",
@@ -1320,7 +1320,7 @@ window.FBS_CB_QUESTIONS = [
 "fig": [
 "cb-mb-transporters"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Membrane: Proteins & Transport",
@@ -1342,7 +1342,7 @@ window.FBS_CB_QUESTIONS = [
 "Caveolins shape caveolae."
 ],
 "src": "fcn",
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Membrane: Proteins & Transport",
@@ -1364,7 +1364,7 @@ window.FBS_CB_QUESTIONS = [
 "That describes antiporters."
 ],
 "src": "fcn",
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Membrane: Proteins & Transport",
@@ -1389,7 +1389,7 @@ window.FBS_CB_QUESTIONS = [
 "fig": [
 "cb-mb-receptor"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Membrane: Fluid Mosaic, Polarity & Domains",
@@ -1441,7 +1441,7 @@ window.FBS_CB_QUESTIONS = [
 "fig": [
 "cb-mb-mosaic"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Membrane: Fluid Mosaic, Polarity & Domains",
@@ -1466,7 +1466,7 @@ window.FBS_CB_QUESTIONS = [
 "fig": [
 "cb-mb-polarity"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Membrane: Fluid Mosaic, Polarity & Domains",
@@ -1488,7 +1488,7 @@ window.FBS_CB_QUESTIONS = [
 "The nuclear lamina lines the inner nuclear membrane."
 ],
 "src": "fcn",
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Membrane: Fluid Mosaic, Polarity & Domains",
@@ -1513,7 +1513,7 @@ window.FBS_CB_QUESTIONS = [
 "fig": [
 "cb-mb-raft"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Membrane: Fluid Mosaic, Polarity & Domains",
@@ -1538,7 +1538,7 @@ window.FBS_CB_QUESTIONS = [
 "fig": [
 "cb-mb-caveolae"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Membrane: Fluid Mosaic, Polarity & Domains",
@@ -1560,7 +1560,7 @@ window.FBS_CB_QUESTIONS = [
 "This is a membrane function."
 ],
 "src": "fcn",
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Cytoskeleton: Actin, Spectrin & Dystrophin",
@@ -1663,7 +1663,7 @@ window.FBS_CB_QUESTIONS = [
 "fig": [
 "cb-cy-filaments"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Cytoskeleton: Actin, Spectrin & Dystrophin",
@@ -1689,7 +1689,7 @@ window.FBS_CB_QUESTIONS = [
 "cb-cy-actin",
 "cb-cy-actinpoly"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Cytoskeleton: Actin, Spectrin & Dystrophin",
@@ -1711,7 +1711,7 @@ window.FBS_CB_QUESTIONS = [
 "The mitotic spindle is made of microtubules and worked here (nuclei divided)."
 ],
 "src": "fcn",
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Cytoskeleton: Actin, Spectrin & Dystrophin",
@@ -1736,7 +1736,7 @@ window.FBS_CB_QUESTIONS = [
 "fig": [
 "cb-cy-microvilli"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Cytoskeleton: Actin, Spectrin & Dystrophin",
@@ -1758,7 +1758,7 @@ window.FBS_CB_QUESTIONS = [
 "Lamin A supports the nuclear envelope."
 ],
 "src": "fcn",
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Cytoskeleton: Actin, Spectrin & Dystrophin",
@@ -1784,7 +1784,7 @@ window.FBS_CB_QUESTIONS = [
 "cb-cy-spectrin"
 ],
 "img": "cb-cy-sphero.jpg",
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Cytoskeleton: Actin, Spectrin & Dystrophin",
@@ -1806,7 +1806,7 @@ window.FBS_CB_QUESTIONS = [
 "The kidney isn't the site of RBC destruction."
 ],
 "src": "fcn",
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Cytoskeleton: Actin, Spectrin & Dystrophin",
@@ -1831,7 +1831,7 @@ window.FBS_CB_QUESTIONS = [
 "fig": [
 "cb-cy-spectrin"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Cytoskeleton: Actin, Spectrin & Dystrophin",
@@ -1853,7 +1853,7 @@ window.FBS_CB_QUESTIONS = [
 "Partially functional dystrophin, later onset, slower course = Becker."
 ],
 "src": "fcn",
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Cytoskeleton: Intermediate Filaments",
@@ -1905,7 +1905,7 @@ window.FBS_CB_QUESTIONS = [
 "fig": [
 "cb-cy-tumor"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Cytoskeleton: Intermediate Filaments",
@@ -1930,7 +1930,7 @@ window.FBS_CB_QUESTIONS = [
 "fig": [
 "cb-cy-tumor"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Cytoskeleton: Intermediate Filaments",
@@ -1955,7 +1955,7 @@ window.FBS_CB_QUESTIONS = [
 "fig": [
 "cb-cy-ifcell"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Cytoskeleton: Intermediate Filaments",
@@ -1980,7 +1980,7 @@ window.FBS_CB_QUESTIONS = [
 "fig": [
 "cb-cy-if"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Cytoskeleton: Intermediate Filaments",
@@ -2002,7 +2002,7 @@ window.FBS_CB_QUESTIONS = [
 "Lamins line the inner nuclear membrane in every nucleated cell."
 ],
 "src": "fcn",
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Cytoskeleton: Intermediate Filaments",
@@ -2024,7 +2024,7 @@ window.FBS_CB_QUESTIONS = [
 "Desmin is muscular."
 ],
 "src": "fcn",
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Cytoskeleton: Intermediate Filaments",
@@ -2049,7 +2049,7 @@ window.FBS_CB_QUESTIONS = [
 "fig": [
 "cb-cy-tumor"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Cytoskeleton: Microtubules, Motors & Cilia",
@@ -2128,7 +2128,7 @@ window.FBS_CB_QUESTIONS = [
 "fig": [
 "cb-cy-mt"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Cytoskeleton: Microtubules, Motors & Cilia",
@@ -2153,7 +2153,7 @@ window.FBS_CB_QUESTIONS = [
 "fig": [
 "cb-cy-mtcell"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Cytoskeleton: Microtubules, Motors & Cilia",
@@ -2178,7 +2178,7 @@ window.FBS_CB_QUESTIONS = [
 "fig": [
 "cb-cy-dyninst"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Cytoskeleton: Microtubules, Motors & Cilia",
@@ -2200,7 +2200,7 @@ window.FBS_CB_QUESTIONS = [
 "DNA cross-linking is the mechanism of alkylating agents."
 ],
 "src": "fcn",
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Cytoskeleton: Microtubules, Motors & Cilia",
@@ -2222,7 +2222,7 @@ window.FBS_CB_QUESTIONS = [
 "Paclitaxel doesn't degrade tubulin."
 ],
 "src": "fcn",
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Cytoskeleton: Microtubules, Motors & Cilia",
@@ -2247,7 +2247,7 @@ window.FBS_CB_QUESTIONS = [
 "fig": [
 "cb-cy-motors"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Cytoskeleton: Microtubules, Motors & Cilia",
@@ -2272,7 +2272,7 @@ window.FBS_CB_QUESTIONS = [
 "fig": [
 "cb-cy-motors"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Cytoskeleton: Microtubules, Motors & Cilia",
@@ -2298,7 +2298,7 @@ window.FBS_CB_QUESTIONS = [
 "cb-cy-ciliaem",
 "cb-cy-cilia92"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Cytoskeleton: Microtubules, Motors & Cilia",
@@ -2320,7 +2320,7 @@ window.FBS_CB_QUESTIONS = [
 "The endometrium is normal."
 ],
 "src": "fcn",
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Cytoskeleton: Microtubules, Motors & Cilia",
@@ -2345,7 +2345,7 @@ window.FBS_CB_QUESTIONS = [
 "fig": [
 "cb-cy-cilia92"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Cytoskeleton: Microtubules, Motors & Cilia",
@@ -2367,7 +2367,7 @@ window.FBS_CB_QUESTIONS = [
 "9 + 2 is the motile cilium."
 ],
 "src": "fcn",
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Cytoskeleton: Microtubules, Motors & Cilia",
@@ -2389,7 +2389,7 @@ window.FBS_CB_QUESTIONS = [
 "Mucus-clearing 9 + 2 cilia line the airways, not this patterning role as described on the slides."
 ],
 "src": "fcn",
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Cytoskeleton: Microtubules, Motors & Cilia",
@@ -2411,7 +2411,7 @@ window.FBS_CB_QUESTIONS = [
 "The microtubule spindle separates chromosomes."
 ],
 "src": "fcn",
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Cell Cycle: Phases, G0 & Cell Types",
@@ -2487,7 +2487,7 @@ window.FBS_CB_QUESTIONS = [
 "Chromosome number doesn't double in S phase; only the DNA does."
 ],
 "src": "fcn",
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Cell Cycle: Phases, G0 & Cell Types",
@@ -2512,7 +2512,7 @@ window.FBS_CB_QUESTIONS = [
 "fig": [
 "cb-cc-chromatid"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Cell Cycle: Phases, G0 & Cell Types",
@@ -2534,7 +2534,7 @@ window.FBS_CB_QUESTIONS = [
 "That's G0."
 ],
 "src": "fcn",
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Cell Cycle: Phases, G0 & Cell Types",
@@ -2559,7 +2559,7 @@ window.FBS_CB_QUESTIONS = [
 "fig": [
 "cb-cc-celltypes"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Cell Cycle: Phases, G0 & Cell Types",
@@ -2584,7 +2584,7 @@ window.FBS_CB_QUESTIONS = [
 "fig": [
 "cb-cc-celltypes"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Cell Cycle: Phases, G0 & Cell Types",
@@ -2606,7 +2606,7 @@ window.FBS_CB_QUESTIONS = [
 "Lack of growth factors pauses the cycle; it doesn't immediately cause apoptosis."
 ],
 "src": "fcn",
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Cell Cycle: Cyclins, CDKs & Checkpoints",
@@ -2712,7 +2712,7 @@ window.FBS_CB_QUESTIONS = [
 "fig": [
 "cb-cc-cyclinlevels"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Cell Cycle: Cyclins, CDKs & Checkpoints",
@@ -2737,7 +2737,7 @@ window.FBS_CB_QUESTIONS = [
 "fig": [
 "cb-cc-cyclintable"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Cell Cycle: Cyclins, CDKs & Checkpoints",
@@ -2762,7 +2762,7 @@ window.FBS_CB_QUESTIONS = [
 "fig": [
 "cb-cc-cyclins"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Cell Cycle: Cyclins, CDKs & Checkpoints",
@@ -2788,7 +2788,7 @@ window.FBS_CB_QUESTIONS = [
 "cb-cc-rb",
 "cb-cc-rb2"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Cell Cycle: Cyclins, CDKs & Checkpoints",
@@ -2810,7 +2810,7 @@ window.FBS_CB_QUESTIONS = [
 "Phosphorylated Rb releases E2F."
 ],
 "src": "fcn",
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Cell Cycle: Cyclins, CDKs & Checkpoints",
@@ -2835,7 +2835,7 @@ window.FBS_CB_QUESTIONS = [
 "fig": [
 "cb-cc-p53"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Cell Cycle: Cyclins, CDKs & Checkpoints",
@@ -2860,7 +2860,7 @@ window.FBS_CB_QUESTIONS = [
 "fig": [
 "cb-cc-checkpoints"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Cell Cycle: Cyclins, CDKs & Checkpoints",
@@ -2885,7 +2885,7 @@ window.FBS_CB_QUESTIONS = [
 "fig": [
 "cb-cc-checkpoints"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Cell Cycle: Mitosis & Meiosis",
@@ -2910,7 +2910,7 @@ window.FBS_CB_QUESTIONS = [
 "fig": [
 "cb-cc-mitosis"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Cell Cycle: Mitosis & Meiosis",
@@ -2935,7 +2935,7 @@ window.FBS_CB_QUESTIONS = [
 "fig": [
 "cb-cc-mitosis"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Cell Cycle: Mitosis & Meiosis",
@@ -2960,7 +2960,7 @@ window.FBS_CB_QUESTIONS = [
 "fig": [
 "cb-cc-meiosis"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Cell Cycle: Mitosis & Meiosis",
@@ -2985,7 +2985,7 @@ window.FBS_CB_QUESTIONS = [
 "fig": [
 "cb-cc-cycle"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "type": "reveal",
@@ -3113,7 +3113,7 @@ window.FBS_CB_QUESTIONS = [
 "cb-ap-table"
 ],
 "img": "cb-ap-liver.jpg",
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Apoptosis: Features & Physiologic Roles",
@@ -3139,7 +3139,7 @@ window.FBS_CB_QUESTIONS = [
 "cb-ap-table",
 "cb-ap-necapo"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Apoptosis: Features & Physiologic Roles",
@@ -3164,7 +3164,7 @@ window.FBS_CB_QUESTIONS = [
 "fig": [
 "cb-ap-table"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Apoptosis: Features & Physiologic Roles",
@@ -3189,7 +3189,7 @@ window.FBS_CB_QUESTIONS = [
 "fig": [
 "cb-ap-phago"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Apoptosis: Features & Physiologic Roles",
@@ -3214,7 +3214,7 @@ window.FBS_CB_QUESTIONS = [
 "fig": [
 "cb-ap-table"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Apoptosis: Features & Physiologic Roles",
@@ -3239,7 +3239,7 @@ window.FBS_CB_QUESTIONS = [
 "fig": [
 "cb-ap-sculpt"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Apoptosis: Features & Physiologic Roles",
@@ -3264,7 +3264,7 @@ window.FBS_CB_QUESTIONS = [
 "fig": [
 "cb-ap-sculpt"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Apoptosis: Features & Physiologic Roles",
@@ -3286,7 +3286,7 @@ window.FBS_CB_QUESTIONS = [
 "Macrophages clear apoptotic cells, but phagocytosing antibodies doesn't delete self-reactive cells."
 ],
 "src": "fcn",
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Apoptosis: Features & Physiologic Roles",
@@ -3308,7 +3308,7 @@ window.FBS_CB_QUESTIONS = [
 "Complement lysis causes membrane rupture, not orderly shrinkage with condensed nuclei."
 ],
 "src": "fcn",
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Apoptosis: Features & Physiologic Roles",
@@ -3330,7 +3330,7 @@ window.FBS_CB_QUESTIONS = [
 "There's no neutrophilic destruction; apoptosis is non-inflammatory."
 ],
 "src": "fcn",
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "type": "reveal",
@@ -3473,7 +3473,7 @@ window.FBS_CB_QUESTIONS = [
 "fig": [
 "cb-ap-intrinsic"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Apoptosis: Pathways & Regulators",
@@ -3499,7 +3499,7 @@ window.FBS_CB_QUESTIONS = [
 "cb-ap-apoptosome",
 "cb-ap-intrinsic"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Apoptosis: Pathways & Regulators",
@@ -3521,7 +3521,7 @@ window.FBS_CB_QUESTIONS = [
 "Cytochrome c release is part of the intrinsic pathway, upstream of which FADD has no role."
 ],
 "src": "fcn",
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Apoptosis: Pathways & Regulators",
@@ -3546,7 +3546,7 @@ window.FBS_CB_QUESTIONS = [
 "fig": [
 "cb-ap-intrinsic"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Apoptosis: Pathways & Regulators",
@@ -3571,7 +3571,7 @@ window.FBS_CB_QUESTIONS = [
 "fig": [
 "cb-ap-caspases"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Apoptosis: Pathways & Regulators",
@@ -3593,7 +3593,7 @@ window.FBS_CB_QUESTIONS = [
 "The extrinsic pathway (caspase-8 → caspase-3) still works in group 2."
 ],
 "src": "fcn",
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Apoptosis: Pathways & Regulators",
@@ -3618,7 +3618,7 @@ window.FBS_CB_QUESTIONS = [
 "fig": [
 "cb-ap-caspases"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Apoptosis: Pathways & Regulators",
@@ -3640,7 +3640,7 @@ window.FBS_CB_QUESTIONS = [
 "Caspase-1 handles cytokine maturation (inflammation), not apoptosis."
 ],
 "src": "fcn",
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Apoptosis: Pathways & Regulators",
@@ -3662,7 +3662,7 @@ window.FBS_CB_QUESTIONS = [
 "The problem is too little apoptosis, not too much."
 ],
 "src": "fcn",
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Apoptosis: Pathways & Regulators",
@@ -3684,7 +3684,7 @@ window.FBS_CB_QUESTIONS = [
 "Cytochrome c activates the apoptosome; it promotes, rather than blocks, caspase activity."
 ],
 "src": "fcn",
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Apoptosis: Pathways & Regulators",
@@ -3706,7 +3706,7 @@ window.FBS_CB_QUESTIONS = [
 "Less, not more, cytochrome c release and apoptosome formation occurs without p53."
 ],
 "src": "fcn",
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "type": "reveal",
@@ -3762,7 +3762,7 @@ window.FBS_CB_QUESTIONS = [
 "By inhibiting Bax/Bak pores, Bcl-2 keeps cytochrome c inside the mitochondria."
 ],
 "src": "fcn",
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Apoptosis: Disease & Detection",
@@ -3784,7 +3784,7 @@ window.FBS_CB_QUESTIONS = [
 "Blocking Bcl-2 increases, not decreases, outer membrane permeability."
 ],
 "src": "fcn",
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Apoptosis: Disease & Detection",
@@ -3806,7 +3806,7 @@ window.FBS_CB_QUESTIONS = [
 "SLE involves defective apoptosis that lets autoreactive lymphocytes survive."
 ],
 "src": "fcn",
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Apoptosis: Disease & Detection",
@@ -3828,7 +3828,7 @@ window.FBS_CB_QUESTIONS = [
 "Northern blot detects RNA, not DNA breaks in tissue."
 ],
 "src": "fcn",
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Apoptosis: Disease & Detection",
@@ -3850,7 +3850,7 @@ window.FBS_CB_QUESTIONS = [
 "Telomerase lengthens telomeres; it doesn't cleave proteins."
 ],
 "src": "fcn",
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Apoptosis: Disease & Detection",
@@ -3872,6 +3872,6 @@ window.FBS_CB_QUESTIONS = [
 "Too little apoptosis → excessive growth (cancer); too much → tissue degeneration."
 ],
 "src": "fcn",
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 }
 ];

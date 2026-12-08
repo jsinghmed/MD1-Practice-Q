@@ -1,4 +1,4 @@
-// FBS Biochemistry — Dr. S. Shetty lectures/SGD/SDLs. src: slide = word for word from the slides (Shetty Practice Q), fbn = written for this site
+// FBS Biochemistry — lectures/SGD/SDLs. src: slide = word for word from the slides (Professor Q), fbn = written for this site
 window.FBS_BC_TOPICS = ["Carbohydrates: Classification & Isomers", "Carbohydrates: Glycosides, Disaccharides & Reducing Sugars", "Carbohydrates: Polysaccharides & GAGs", "Amino Acids: Structure & Classification", "Amino Acids: Acid–Base Properties & pI", "Proteins: Properties, Classification & Primary Structure", "Proteins: Secondary to Quaternary Structure", "Proteins: Folding & Misfolding Diseases", "Vitamins: Thiamine, Riboflavin, Niacin & Pantothenic Acid", "Vitamins: B6, Biotin & Vitamin C", "Vitamins: Folic Acid & B12"];
 window.FBS_BC_QUESTIONS = [
 {
@@ -21,7 +21,7 @@ window.FBS_BC_QUESTIONS = [
 "That's a nucleotide."
 ],
 "src": "fbn",
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Carbohydrates: Classification & Isomers",
@@ -43,7 +43,7 @@ window.FBS_BC_QUESTIONS = [
 "Oligosaccharides have 3–10 units, not 2."
 ],
 "src": "fbn",
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Carbohydrates: Classification & Isomers",
@@ -68,7 +68,7 @@ window.FBS_BC_QUESTIONS = [
 "fig": [
 "bc-cb-glufru"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Carbohydrates: Classification & Isomers",
@@ -90,7 +90,7 @@ window.FBS_BC_QUESTIONS = [
 "These are pentoses."
 ],
 "src": "fbn",
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Carbohydrates: Classification & Isomers",
@@ -115,7 +115,7 @@ window.FBS_BC_QUESTIONS = [
 "fig": [
 "bc-cb-epimers"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Carbohydrates: Classification & Isomers",
@@ -140,7 +140,7 @@ window.FBS_BC_QUESTIONS = [
 "fig": [
 "bc-cb-anomers"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Carbohydrates: Classification & Isomers",
@@ -165,7 +165,7 @@ window.FBS_BC_QUESTIONS = [
 "fig": [
 "bc-cb-deoxy"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Carbohydrates: Glycosides, Disaccharides & Reducing Sugars",
@@ -217,7 +217,7 @@ window.FBS_BC_QUESTIONS = [
 "fig": [
 "bc-cb-glycoside"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Carbohydrates: Glycosides, Disaccharides & Reducing Sugars",
@@ -242,7 +242,7 @@ window.FBS_BC_QUESTIONS = [
 "fig": [
 "bc-cb-sucrose"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Carbohydrates: Glycosides, Disaccharides & Reducing Sugars",
@@ -264,7 +264,7 @@ window.FBS_BC_QUESTIONS = [
 "α(1→4) is maltose."
 ],
 "src": "fbn",
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Carbohydrates: Glycosides, Disaccharides & Reducing Sugars",
@@ -289,7 +289,7 @@ window.FBS_BC_QUESTIONS = [
 "fig": [
 "bc-cb-benedict"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Carbohydrates: Polysaccharides & GAGs",
@@ -341,7 +341,7 @@ window.FBS_BC_QUESTIONS = [
 "fig": [
 "bc-cb-amylose"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Carbohydrates: Polysaccharides & GAGs",
@@ -366,7 +366,7 @@ window.FBS_BC_QUESTIONS = [
 "fig": [
 "bc-cb-glycogen"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Carbohydrates: Polysaccharides & GAGs",
@@ -388,7 +388,7 @@ window.FBS_BC_QUESTIONS = [
 "Adipose stores fat, not significant glycogen."
 ],
 "src": "fbn",
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Carbohydrates: Polysaccharides & GAGs",
@@ -410,7 +410,7 @@ window.FBS_BC_QUESTIONS = [
 "Starch is made only of glucose."
 ],
 "src": "fbn",
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Carbohydrates: Polysaccharides & GAGs",
@@ -432,7 +432,7 @@ window.FBS_BC_QUESTIONS = [
 "GAGs are negatively, not positively, charged."
 ],
 "src": "fbn",
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Carbohydrates: Polysaccharides & GAGs",
@@ -454,7 +454,7 @@ window.FBS_BC_QUESTIONS = [
 "They're negatively charged and repel."
 ],
 "src": "fbn",
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Carbohydrates: Polysaccharides & GAGs",
@@ -476,7 +476,7 @@ window.FBS_BC_QUESTIONS = [
 "Intracellular, anticoagulant, releases lipoprotein lipase = heparin."
 ],
 "src": "fbn",
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Carbohydrates: Polysaccharides & GAGs",
@@ -498,7 +498,7 @@ window.FBS_BC_QUESTIONS = [
 "Heparan sulfate is in basement membranes and arteries."
 ],
 "src": "fbn",
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Carbohydrates: Polysaccharides & GAGs",
@@ -520,7 +520,7 @@ window.FBS_BC_QUESTIONS = [
 "Keratan sulfate is in cornea, cartilage and discs."
 ],
 "src": "fbn",
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Amino Acids: Structure & Classification",
@@ -648,7 +648,7 @@ window.FBS_BC_QUESTIONS = [
 "fig": [
 "bc-aa-proline"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Amino Acids: Structure & Classification",
@@ -673,7 +673,7 @@ window.FBS_BC_QUESTIONS = [
 "fig": [
 "bc-aa-chiral"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Amino Acids: Structure & Classification",
@@ -695,7 +695,7 @@ window.FBS_BC_QUESTIONS = [
 "Ornithine (with citrulline) = urea cycle, not in proteins."
 ],
 "src": "fbn",
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Amino Acids: Structure & Classification",
@@ -720,7 +720,7 @@ window.FBS_BC_QUESTIONS = [
 "fig": [
 "bc-aa-aliphatic"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Amino Acids: Structure & Classification",
@@ -745,7 +745,7 @@ window.FBS_BC_QUESTIONS = [
 "fig": [
 "bc-aa-disulfide"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Amino Acids: Structure & Classification",
@@ -767,7 +767,7 @@ window.FBS_BC_QUESTIONS = [
 "Glutathione is an antioxidant tripeptide."
 ],
 "src": "fbn",
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Amino Acids: Structure & Classification",
@@ -792,7 +792,7 @@ window.FBS_BC_QUESTIONS = [
 "fig": [
 "bc-aa-uv"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Amino Acids: Structure & Classification",
@@ -817,7 +817,7 @@ window.FBS_BC_QUESTIONS = [
 "fig": [
 "bc-aa-nglyc"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Amino Acids: Structure & Classification",
@@ -839,7 +839,7 @@ window.FBS_BC_QUESTIONS = [
 "Serine is used for O-linked glycosylation of other proteins."
 ],
 "src": "fbn",
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Amino Acids: Structure & Classification",
@@ -861,7 +861,7 @@ window.FBS_BC_QUESTIONS = [
 "Met and Cys contain sulfur."
 ],
 "src": "fbn",
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Amino Acids: Structure & Classification",
@@ -883,7 +883,7 @@ window.FBS_BC_QUESTIONS = [
 "Asp and Glu are negatively charged and would repel DNA."
 ],
 "src": "fbn",
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Amino Acids: Structure & Classification",
@@ -908,7 +908,7 @@ window.FBS_BC_QUESTIONS = [
 "fig": [
 "bc-aa-hydrophobic"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Amino Acids: Structure & Classification",
@@ -933,7 +933,7 @@ window.FBS_BC_QUESTIONS = [
 "fig": [
 "bc-aa-essential"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Amino Acids: Structure & Classification",
@@ -958,7 +958,7 @@ window.FBS_BC_QUESTIONS = [
 "fig": [
 "bc-aa-glucoketo"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Amino Acids: Structure & Classification",
@@ -983,7 +983,7 @@ window.FBS_BC_QUESTIONS = [
 "fig": [
 "bc-aa-polarity"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Amino Acids: Acid–Base Properties & pI",
@@ -1005,7 +1005,7 @@ window.FBS_BC_QUESTIONS = [
 "At pH 7.4 the amino group is protonated."
 ],
 "src": "fbn",
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Amino Acids: Acid–Base Properties & pI",
@@ -1030,7 +1030,7 @@ window.FBS_BC_QUESTIONS = [
 "fig": [
 "bc-aa-titration"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Amino Acids: Acid–Base Properties & pI",
@@ -1055,7 +1055,7 @@ window.FBS_BC_QUESTIONS = [
 "fig": [
 "bc-aa-titration"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Amino Acids: Acid–Base Properties & pI",
@@ -1080,7 +1080,7 @@ window.FBS_BC_QUESTIONS = [
 "fig": [
 "bc-aa-asp"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Amino Acids: Acid–Base Properties & pI",
@@ -1105,7 +1105,7 @@ window.FBS_BC_QUESTIONS = [
 "fig": [
 "bc-aa-his"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Amino Acids: Acid–Base Properties & pI",
@@ -1127,7 +1127,7 @@ window.FBS_BC_QUESTIONS = [
 "Alanine is at its pI — no net charge, no movement."
 ],
 "src": "fbn",
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Proteins: Properties, Classification & Primary Structure",
@@ -1197,7 +1197,7 @@ window.FBS_BC_QUESTIONS = [
 "Net charge depends on pH; they aren't always positive."
 ],
 "src": "fbn",
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Proteins: Properties, Classification & Primary Structure",
@@ -1219,7 +1219,7 @@ window.FBS_BC_QUESTIONS = [
 "Hemoglobin = chromoprotein (protein + heme)."
 ],
 "src": "fbn",
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Proteins: Properties, Classification & Primary Structure",
@@ -1244,7 +1244,7 @@ window.FBS_BC_QUESTIONS = [
 "fig": [
 "bc-pr-fibglob"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Proteins: Properties, Classification & Primary Structure",
@@ -1266,7 +1266,7 @@ window.FBS_BC_QUESTIONS = [
 "Neither is an enzyme or hormone."
 ],
 "src": "fbn",
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Proteins: Properties, Classification & Primary Structure",
@@ -1291,7 +1291,7 @@ window.FBS_BC_QUESTIONS = [
 "fig": [
 "bc-pr-peptide"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Proteins: Properties, Classification & Primary Structure",
@@ -1316,7 +1316,7 @@ window.FBS_BC_QUESTIONS = [
 "fig": [
 "bc-pr-insulin"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Proteins: Properties, Classification & Primary Structure",
@@ -1338,7 +1338,7 @@ window.FBS_BC_QUESTIONS = [
 "A change in amino acid sequence = primary structure."
 ],
 "src": "fbn",
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Proteins: Properties, Classification & Primary Structure",
@@ -1360,7 +1360,7 @@ window.FBS_BC_QUESTIONS = [
 "Benedict's test detects reducing sugars."
 ],
 "src": "fbn",
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Proteins: Properties, Classification & Primary Structure",
@@ -1385,7 +1385,7 @@ window.FBS_BC_QUESTIONS = [
 "fig": [
 "bc-pr-gsh"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Proteins: Properties, Classification & Primary Structure",
@@ -1410,7 +1410,7 @@ window.FBS_BC_QUESTIONS = [
 "fig": [
 "bc-pr-oxyadh"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Proteins: Properties, Classification & Primary Structure",
@@ -1432,7 +1432,7 @@ window.FBS_BC_QUESTIONS = [
 "Insulin (51 aa) lowers blood glucose and comes from β-cells."
 ],
 "src": "fbn",
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Proteins: Secondary to Quaternary Structure",
@@ -1457,7 +1457,7 @@ window.FBS_BC_QUESTIONS = [
 "fig": [
 "bc-pr-hbond"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Proteins: Secondary to Quaternary Structure",
@@ -1482,7 +1482,7 @@ window.FBS_BC_QUESTIONS = [
 "fig": [
 "bc-pr-helix"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Proteins: Secondary to Quaternary Structure",
@@ -1507,7 +1507,7 @@ window.FBS_BC_QUESTIONS = [
 "fig": [
 "bc-pr-sheet"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Proteins: Secondary to Quaternary Structure",
@@ -1529,7 +1529,7 @@ window.FBS_BC_QUESTIONS = [
 "An α-helix is a long coil."
 ],
 "src": "fbn",
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Proteins: Secondary to Quaternary Structure",
@@ -1554,7 +1554,7 @@ window.FBS_BC_QUESTIONS = [
 "fig": [
 "bc-pr-motif"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Proteins: Secondary to Quaternary Structure",
@@ -1579,7 +1579,7 @@ window.FBS_BC_QUESTIONS = [
 "fig": [
 "bc-pr-motifdomain"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Proteins: Secondary to Quaternary Structure",
@@ -1601,7 +1601,7 @@ window.FBS_BC_QUESTIONS = [
 "Glycosidic bonds join sugars."
 ],
 "src": "fbn",
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Proteins: Secondary to Quaternary Structure",
@@ -1626,7 +1626,7 @@ window.FBS_BC_QUESTIONS = [
 "fig": [
 "bc-pr-quaternary"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Proteins: Folding & Misfolding Diseases",
@@ -1753,7 +1753,7 @@ window.FBS_BC_QUESTIONS = [
 "Chaperones are proteins."
 ],
 "src": "fbn",
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Proteins: Folding & Misfolding Diseases",
@@ -1775,7 +1775,7 @@ window.FBS_BC_QUESTIONS = [
 "Folding begins during synthesis."
 ],
 "src": "fbn",
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Proteins: Folding & Misfolding Diseases",
@@ -1800,7 +1800,7 @@ window.FBS_BC_QUESTIONS = [
 "fig": [
 "bc-pr-prion"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Proteins: Folding & Misfolding Diseases",
@@ -1825,7 +1825,7 @@ window.FBS_BC_QUESTIONS = [
 "fig": [
 "bc-pr-amyloid"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Vitamins: Thiamine, Riboflavin, Niacin & Pantothenic Acid",
@@ -1919,7 +1919,7 @@ window.FBS_BC_QUESTIONS = [
 "Vitamins aren't energy sources and are needed in small amounts."
 ],
 "src": "fbn",
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Vitamins: Thiamine, Riboflavin, Niacin & Pantothenic Acid",
@@ -1941,7 +1941,7 @@ window.FBS_BC_QUESTIONS = [
 "Vitamin A is fat soluble."
 ],
 "src": "fbn",
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Vitamins: Thiamine, Riboflavin, Niacin & Pantothenic Acid",
@@ -1963,7 +1963,7 @@ window.FBS_BC_QUESTIONS = [
 "Biotin isn't tied to carbohydrate intake."
 ],
 "src": "fbn",
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Vitamins: Thiamine, Riboflavin, Niacin & Pantothenic Acid",
@@ -1985,7 +1985,7 @@ window.FBS_BC_QUESTIONS = [
 "Erythrocyte transketolase reflects TPP status."
 ],
 "src": "fbn",
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Vitamins: Thiamine, Riboflavin, Niacin & Pantothenic Acid",
@@ -2007,7 +2007,7 @@ window.FBS_BC_QUESTIONS = [
 "Pellagra is niacin deficiency (3 Ds)."
 ],
 "src": "fbn",
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Vitamins: Thiamine, Riboflavin, Niacin & Pantothenic Acid",
@@ -2029,7 +2029,7 @@ window.FBS_BC_QUESTIONS = [
 "Tamponade isn't part of beriberi."
 ],
 "src": "fbn",
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Vitamins: Thiamine, Riboflavin, Niacin & Pantothenic Acid",
@@ -2054,7 +2054,7 @@ window.FBS_BC_QUESTIONS = [
 "fig": [
 "bc-vt-ribo"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Vitamins: Thiamine, Riboflavin, Niacin & Pantothenic Acid",
@@ -2076,7 +2076,7 @@ window.FBS_BC_QUESTIONS = [
 "Bile acid sequestrants work that way."
 ],
 "src": "fbn",
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Vitamins: Thiamine, Riboflavin, Niacin & Pantothenic Acid",
@@ -2098,7 +2098,7 @@ window.FBS_BC_QUESTIONS = [
 "Low tryptophan (and niacin) → pellagra."
 ],
 "src": "fbn",
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Vitamins: Thiamine, Riboflavin, Niacin & Pantothenic Acid",
@@ -2120,7 +2120,7 @@ window.FBS_BC_QUESTIONS = [
 "TPP comes from thiamine."
 ],
 "src": "fbn",
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "type": "reveal",
@@ -2203,7 +2203,7 @@ window.FBS_BC_QUESTIONS = [
 "Riboflavin isn't the isoniazid-related vitamin."
 ],
 "src": "fbn",
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Vitamins: B6, Biotin & Vitamin C",
@@ -2225,7 +2225,7 @@ window.FBS_BC_QUESTIONS = [
 "PLP is the active coenzyme."
 ],
 "src": "fbn",
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Vitamins: B6, Biotin & Vitamin C",
@@ -2247,7 +2247,7 @@ window.FBS_BC_QUESTIONS = [
 "Glycogen synthase doesn't use PLP (glycogen phosphorylase does)."
 ],
 "src": "fbn",
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Vitamins: B6, Biotin & Vitamin C",
@@ -2269,7 +2269,7 @@ window.FBS_BC_QUESTIONS = [
 "Raw egg-white avidin binds biotin."
 ],
 "src": "fbn",
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Vitamins: B6, Biotin & Vitamin C",
@@ -2291,7 +2291,7 @@ window.FBS_BC_QUESTIONS = [
 "Intrinsic factor is needed to absorb B12."
 ],
 "src": "fbn",
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Vitamins: B6, Biotin & Vitamin C",
@@ -2313,7 +2313,7 @@ window.FBS_BC_QUESTIONS = [
 "Collagen triple helices are stabilized by H-bonds; vitamin C acts at hydroxylation."
 ],
 "src": "fbn",
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Vitamins: B6, Biotin & Vitamin C",
@@ -2338,7 +2338,7 @@ window.FBS_BC_QUESTIONS = [
 "fig": [
 "bc-vt-scurvy"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Vitamins: Folic Acid & B12",
@@ -2414,7 +2414,7 @@ window.FBS_BC_QUESTIONS = [
 "fig": [
 "bc-vt-folate"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Vitamins: Folic Acid & B12",
@@ -2439,7 +2439,7 @@ window.FBS_BC_QUESTIONS = [
 "fig": [
 "bc-vt-thf"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Vitamins: Folic Acid & B12",
@@ -2464,7 +2464,7 @@ window.FBS_BC_QUESTIONS = [
 "fig": [
 "bc-vt-thf"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Vitamins: Folic Acid & B12",
@@ -2486,7 +2486,7 @@ window.FBS_BC_QUESTIONS = [
 "That's decreased absorption (intake)."
 ],
 "src": "fbn",
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Vitamins: Folic Acid & B12",
@@ -2511,7 +2511,7 @@ window.FBS_BC_QUESTIONS = [
 "fig": [
 "bc-vt-smear"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Vitamins: Folic Acid & B12",
@@ -2533,7 +2533,7 @@ window.FBS_BC_QUESTIONS = [
 "Iron doesn't treat megaloblastic anemia."
 ],
 "src": "fbn",
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Vitamins: Folic Acid & B12",
@@ -2555,7 +2555,7 @@ window.FBS_BC_QUESTIONS = [
 "Folate prevents neural tube defects."
 ],
 "src": "fbn",
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Vitamins: Folic Acid & B12",
@@ -2580,7 +2580,7 @@ window.FBS_BC_QUESTIONS = [
 "fig": [
 "bc-vt-b12abs"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Vitamins: Folic Acid & B12",
@@ -2605,7 +2605,7 @@ window.FBS_BC_QUESTIONS = [
 "fig": [
 "bc-vt-methsynth"
 ],
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Vitamins: Folic Acid & B12",
@@ -2627,7 +2627,7 @@ window.FBS_BC_QUESTIONS = [
 "It doesn't act at acetylcholine receptors."
 ],
 "src": "fbn",
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 },
 {
 "t": "Vitamins: Folic Acid & B12",
@@ -2649,6 +2649,6 @@ window.FBS_BC_QUESTIONS = [
 "Tapeworm competes for B12 but doesn't cause anti-parietal antibodies."
 ],
 "src": "fbn",
-"note": "Written for this site from Dr. Shetty's lecture slides to cover content not tested by the slides' own practice questions."
+"note": "Written for this site from the lecture slides to cover content not tested by the slides' own practice questions."
 }
 ];

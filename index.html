@@ -1687,10 +1687,10 @@ function lecExtras(lectures, tags){
     const inL = q=>ts.includes(q.t);
     return [{main:true, name:n, f:inL}].concat((ts.length===1 && n.endsWith(ts[0]) ? [] : ts).map(t=>({name:t, f:q=>q.t===t})),
       [{name:"Easy questions", key:n+" · Easy", f:q=>inL(q) && q.lv==="Easy"}, {name:"Hard questions", key:n+" · Hard", f:q=>inL(q) && q.lv==="Hard"}],
-      tags.map(([label,k,fld])=>({name:label, key:n+" · "+k, f:q=>inL(q) && q[fld]})));
+      tags.map(([label,k,fld])=>({name:label, key:n+" · "+k, f:q=>inL(q) && (typeof fld==="function"?fld(q):q[fld])})));
   });
   return all.concat([{main:true, name:"Easy questions", f:q=>q.lv==="Easy"}, {main:true, name:"Hard questions", f:q=>q.lv==="Hard"}],
-    tags.map(([label,k,fld])=>({main:true, name:label, f:q=>q[fld]})));
+    tags.map(([label,k,fld])=>({main:true, name:label, f:q=>(typeof fld==="function"?fld(q):q[fld])})));
 }
 const SECTIONS = [
   {course:"msk", name:"Histology", all:"All Histology", prefix:"q", topics:window.TOPICS, qs:window.QUESTIONS,
@@ -1705,9 +1705,9 @@ const SECTIONS = [
   {course:"fbs", name:"FBS Physiology", all:"All FBS Physiology", prefix:"fp", topics:window.FBS_PHYS_TOPICS, qs:window.FBS_PHYS_QUESTIONS,
    extra:[{name:"FBS Review 1", f:q=>q.src==="r1"}, {name:"Class Review Qs", f:q=>q.src==="cls"}, {name:"RMP & AP Questions", f:q=>q.src==="rmp"}]},
   {course:"fbs", name:"FBS Cell Biology", all:"All Cell Biology", prefix:"fc", topics:window.FBS_CB_TOPICS, qs:window.FBS_CB_QUESTIONS,
-   extra:[{name:"Shetty Practice Q's (from the slides)", f:q=>q.shetty}, {name:"CB1 Quiz – Cell Organelles", f:q=>q.src==="cb1"}, {name:"New NBME-style Q's", f:q=>q.src==="fcn"}]},
+   extra:[{name:"Professor Q's (from the slides)", f:q=>q.shetty}, {name:"CB1 Quiz – Cell Organelles", f:q=>q.src==="cb1"}, {name:"New NBME-style Q's", f:q=>q.src==="fcn"}]},
   {course:"fbs", name:"FBS Biochemistry", all:"All FBS Biochemistry", prefix:"fb", topics:window.FBS_BC_TOPICS, qs:window.FBS_BC_QUESTIONS,
-   extra:[{name:"Shetty Practice Q's (from the slides)", f:q=>q.shetty}, {name:"New NBME-style Q's", f:q=>q.src==="fbn"}]},
+   extra:[{name:"Professor Q's (from the slides)", f:q=>q.shetty}, {name:"New NBME-style Q's", f:q=>q.src==="fbn"}]},
   {course:"fbs", name:"FBS Embryology", all:"All FBS Embryology", prefix:"fe", topics:window.FBS_EMB_TOPICS, qs:window.FBS_EMB_QUESTIONS,
    extra:[{name:"Exam Points (red + exam questions)", f:q=>q.xp===true}]},
   {course:"fbs", name:"Anki Deck Practice Q's", all:"All Anki Deck Q's", prefix:"fa", topics:window.FBS_ANKI_TOPICS, qs:window.FBS_ANKI_QUESTIONS},
@@ -1763,15 +1763,15 @@ const SECTIONS = [
    // Practice questions grouped by lecture (no NBME dashboard for PBMR)
    extra:lecExtras(window.PBMR_LECTURES||[])},
   {course:"crs", name:"CRS Biochemistry", all:"All CRS Biochemistry", prefix:"cbr", topics:window.CRS_BC_TOPICS, hideTopics:true, qs:window.CRS_BC_QUESTIONS,
-   // Grouped by lecture (Dr. Shetty), then topic. Add each new lecture as one more [name, topics] row.
+   // Grouped by lecture, then topic. Add each new lecture as one more [name, topics] row.
    extra:(()=>{ const T = window.CRS_BC_TOPICS||[];
      return lecExtras([["Lecture 1 · Fatty Acid Oxidation", T.slice(0,10)], ["Lecture 2 · Fatty Acid & TAG Synthesis", T.slice(10,21)], ["Lecture 3 · Ketone Body Metabolism", T.slice(21,29)], ["Lecture 4 · Complex Lipid Metabolism", T.slice(29,44)], ["Lecture 5 · Eicosanoid Metabolism", T.slice(44,50)], ["Lecture 6 · Lipoprotein Metabolism", T.slice(50,58)], ["Lecture 7 · Cholesterol Biosynthesis", T.slice(58,62)], ["Lecture 8 · Hemoglobin & Myoglobin", T.slice(62,72)], ["Lecture 9 · Citric Acid Cycle", T.slice(76,83).concat(T.slice(72,75))], ["Lecture 10 · Electron Transport Chain", T.slice(83,89).concat(T.slice(75,76))]],
-       [["Shetty Practice Q's", "Shetty", "shetty"], ["USMLE Style Q's", "USMLE", "usmle"]]); })()},
+       [["Professor Q's", "Professor", "shetty"], ["USMLE Style Q's", "USMLE", "usmle"]]); })()},
   {course:"crs", name:"CRS Physiology", all:"All CRS Physiology", prefix:"cpr", topics:window.CRS_PH_TOPICS, hideTopics:true, qs:window.CRS_PH_QUESTIONS,
-   // Grouped by lecture (Dr. Sampath V.; Lecture 14 onward Dr. Taala-Bayubay), then topic. Add each new lecture as one more [name, topics] row.
+   // Grouped by lecture, then topic. Add each new lecture as one more [name, topics] row.
    extra:(()=>{ const T = window.CRS_PH_TOPICS||[];
      return lecExtras([["Lecture 1 · Cardiac Action Potential", T.slice(0,11).concat(T.slice(113,114))], ["Lecture 2 · Pacemaker Potential: SA & AV Nodes", T.slice(11,18)], ["Lecture 3 · Effects of Cardiac Nerves", T.slice(18,25).concat(T.slice(114,115))], ["Lecture 4 · The Cardiac Cycle", T.slice(25,32).concat(T.slice(39,47)).concat(T.slice(115,116))], ["Lecture 5 · Cardiac Output & Pressure-Volume Loops", T.slice(32,39).concat(T.slice(116,117))], ["Lecture 6 · Hemodynamics: Flow, Pressure & Resistance", T.slice(47,53).concat(T.slice(117,118))], ["Lecture 7 · Cardiac & Vascular Function Curves", T.slice(53,59).concat(T.slice(118,119))], ["Lecture 8 · Regulation of Blood Pressure", T.slice(59,64).concat(T.slice(119,120))], ["Lecture 9 · ECG Essentials Part 1", T.slice(64,70).concat(T.slice(120,121))], ["Lecture 10 · ECG Part 2: Blocks & Arrhythmias", T.slice(70,75).concat(T.slice(121,122))], ["Lecture 11 · Microcirculation, Lymphatics & Edema", T.slice(76,81).concat(T.slice(122,123))], ["Lecture 12 · Special Circulation", T.slice(81,86).concat(T.slice(123,124))], ["Lecture 13 · Heart Sounds & Murmurs", T.slice(86,91).concat(T.slice(124,125))], ["CVS Final Practice Quiz", T.slice(75,76)], ["Lecture 14 · Hemostasis & Blood Coagulation", T.slice(91,98)], ["Lecture 15 · Blood Groups & Transfusion", T.slice(98,104)], ["Lecture 16 · Introduction to Respiratory Physiology", T.slice(104,108).concat(T.slice(130,131))], ["Lecture 17 · Lung Volumes and Capacities", T.slice(108,113).concat(T.slice(131,132))], ["Lecture 18 · Gas Exchange", T.slice(125,130).concat(T.slice(132,133))], ["Lecture 19 · Transport of Gases", T.slice(133,139)]],
-       [["Sampath's Q's", "Sampath", "sampath"], ["Maria's Q's", "Maria", "maria"], ["Professor Q's", "Professor", "prof"], ["USMLE Style Q's", "USMLE", "usmle"]]); })()}
+       [["Professor Q's", "Professor", q=>q.sampath||q.maria||q.prof], ["USMLE Style Q's", "USMLE", "usmle"]]); })()}
 ].concat((window.NBME_QUIZZES||[]).map(z=>({course:z.course, name:z.name, all:z.name, prefix:z.prefix, topics:[], qs:z.qs, nbme:true, subject:z.subject, note:z.note})))
  .filter(s=>s.qs && s.qs.length);
 
@@ -2145,7 +2145,7 @@ function chapBtn(c){
   return `<button class="chap ${S.cur===c.key&&view==="quiz"?"on":""} ${c.head?"all":""} ${c.sub?"sub":""}" data-key="${esc(c.key)}"><span>${esc(c.name)}</span><span class="n">${c.ids.length}</span></button>`;
 }
 // CRS sidebar: each lecture is one row that opens to show its topics; Easy/Hard etc. sit at the bottom.
-const DIFF_RE = /^(Easy questions|Hard questions|Sampath's Q's|Maria's Q's|Professor Q's|Shetty Practice Q's)/;
+const DIFF_RE = /^(Easy questions|Hard questions|Professor Q's)/;
 let LEC_OPEN = {}; try { LEC_OPEN = JSON.parse(localStorage.getItem("jj-lec-open")||"{}"); } catch(e) {}
 // AnKing Step deck notes matched to each lecture. Students paste the search into Anki's Browse window.
 // Key: section prefix + "|" + lecture name (exactly as in lecExtras).
@@ -2531,7 +2531,7 @@ function lecTree(sec){
     if (c.head) head.push(c);
     else if (!c.sub && (DIFF_RE.test(c.name) || c.name==="USMLE Style Q's")) bottom.push(c);
     else if (!c.sub) groups.push({lec:c, kids:[], chips:[]});
-    else if (groups.length) { if (/^(Sampath's Q's|Maria's Q's|Professor Q's|Shetty Practice Q's) · /.test(c.name)) return; // professor sets fold into the lecture's one Sampath/Shetty tile
+    else if (groups.length) { if (/^(Professor Q's) · /.test(c.name)) return; // professor sets fold into the lecture's one Sampath/Shetty tile
       (DIFF_RE.test(c.name) ? groups[groups.length-1].chips : groups[groups.length-1].kids).push(c); }
     else head.push(c);
   });
@@ -2548,7 +2548,7 @@ function lecTree(sec){
       h += g.kids.map(chapBtn).join("");
       const ak = sec.prefix+"|"+g.lec.name, akN = ANKING[ak] ? ANKING[ak].replace(/^nid:/,"").split(",").length : 0, uwN = UWORLD[ak] ? UWORLD[ak].split(",").length : 0;
       // Tile grid: Easy · Hard · Incorrect on top, then Sampath/Shetty · AnKing · UWorld
-      const tile = c=>`<button class="lchip ${S.cur===c.key&&view==="quiz"?"on":""}" data-key="${esc(c.key)}" title="${esc(c.name)}"><b>${c.ids.length}</b><span><i class="d ${c.name[0]}"></i>${esc(c.name.replace(/ questions$/,"").replace(/^Sampath's Q's$/,"Sampath").replace(/^Maria's Q's$/,"Maria").replace(/^Professor Q's$/,"Professor").replace(/^Shetty Practice Q's$/,"Shetty"))}</span></button>`;
+      const tile = c=>`<button class="lchip ${S.cur===c.key&&view==="quiz"?"on":""}" data-key="${esc(c.key)}" title="${esc(c.name)}"><b>${c.ids.length}</b><span><i class="d ${c.name[0]}"></i>${esc(c.name.replace(/ questions$/,"").replace(/^Professor Q's$/,"Professor").replace(/^Professor Q's$/,"Professor"))}</span></button>`;
       const diff = g.chips.filter(c=>/^(Easy|Hard) questions/.test(c.name)), prof = g.chips.filter(c=>!diff.includes(c));
       const lk = "lrv|"+g.lec.key, incN = g.lec.ids.filter(id=>byId[id] && status(byId[id],S)==="bad").length;
       h += `<div class="lec-chips">` + diff.map(tile).join("")
@@ -3529,7 +3529,7 @@ function renderStats(){
   $("stats").innerHTML = `<b>${done.length}</b> / ${qs.length} answered · <span class="g">${ok} correct</span> · <span class="r">${bad} incorrect</span> · ${pct}%${note}`;
 }
 function srcBadge(q){
-  return (q.xp===true?' <span class="badge xp">Exam Point</span>':"")+(q.shetty?' <span class="badge shetty">Shetty Practice Q</span>':"")+(q.sampath?' <span class="badge sampath">Sampath\'s Q\'s</span>':"")+(q.maria?' <span class="badge maria">Maria\'s Q\'s</span>':"")+(q.usmle?' <span class="badge usmle">USMLE style</span>':"")+(q.prof?' <span class="badge shetty">Professor Q</span>':"")+(q.slideq?' <span class="badge">Slide practice Q</span>':"")+(q.lq?' <span class="badge">LMS Quiz '+q.lq+'</span>':"")+(q.sdiff?' <span class="badge sd'+q.sdiff.replace(/[^A-Za-z]/g,"")+'">'+q.sdiff+'</span>':"")+(q.src==="lec" && !q.sampath && !q.maria && !q.shetty && !q.usmle?' <span class="badge">Lecture slides</span>':"")+(q.src==="guide"?' <span class="badge">Study guide</span>':"")+(q.lv?' <span class="badge lv'+q.lv[0]+'">'+q.lv+'</span>':"")+(q.src==="new"?' <span class="badge">Blueprint practice</span>':"")+(q.src==="rev"?' <span class="badge">Review slides</span>':"")+
+  return (q.xp===true?' <span class="badge xp">Exam Point</span>':"")+(q.shetty?' <span class="badge shetty">Professor Q</span>':"")+(q.sampath?' <span class="badge sampath">Professor Q</span>':"")+(q.maria?' <span class="badge maria">Maria\'s Q\'s</span>':"")+(q.usmle?' <span class="badge usmle">USMLE style</span>':"")+(q.prof?' <span class="badge shetty">Professor Q</span>':"")+(q.slideq?' <span class="badge">Slide practice Q</span>':"")+(q.lq?' <span class="badge">LMS Quiz '+q.lq+'</span>':"")+(q.sdiff?' <span class="badge sd'+q.sdiff.replace(/[^A-Za-z]/g,"")+'">'+q.sdiff+'</span>':"")+(q.src==="lec" && !q.sampath && !q.maria && !q.shetty && !q.usmle?' <span class="badge">Lecture slides</span>':"")+(q.src==="guide"?' <span class="badge">Study guide</span>':"")+(q.lv?' <span class="badge lv'+q.lv[0]+'">'+q.lv+'</span>':"")+(q.src==="new"?' <span class="badge">Blueprint practice</span>':"")+(q.src==="rev"?' <span class="badge">Review slides</span>':"")+
     (q.src==="rev3"?' <span class="badge">MSK Review 3</span>':"")+(q.src==="rev4"?' <span class="badge">MSK Review 4</span>':"");
 }
 function renderCard(){
@@ -4044,7 +4044,7 @@ const LIPO_RULES = [
   [/\bHDL\b|LCAT|CETP|ABCA1|SR-?B1|reverse cholesterol/i, "p=hdl", "HDL and reverse cholesterol transport"],
   [/VLDL|\bIDL\b|\bLDL\b|apoB-100|hepatic lipase|lipoprotein lipase|lipoprotein/i, "p=vldl", "VLDL → IDL → LDL, step by step"]
 ];
-const STARLING_TOPICS = ["Microcirculation & Transcapillary Exchange", "Starling Forces & Net Filtration", "Edema: Causes & Heart Failure", "Sampath's Q's · Pulmonary Edema Case & Starling Calculation", "Lecture 11 · Microcirculation, Lymphatics & Edema"];
+const STARLING_TOPICS = ["Microcirculation & Transcapillary Exchange", "Starling Forces & Net Filtration", "Edema: Causes & Heart Failure", "Professor Q's · Pulmonary Edema Case & Starling Calculation", "Lecture 11 · Microcirculation, Lymphatics & Edema"];
 const STARLING_RULES = [
   [/burn|inflamm|histamine|bee sting|capillary permeability/i, "burn", "Edema from leaky capillary walls"],
   [/lymph node|lymphedema|lymphatic obstruction|filaria|dissection/i, "lymph", "Edema from blocked lymph drainage"],
@@ -4686,7 +4686,7 @@ function qbGroups(sec){
     if (!lecMode) { groups.push({lec:c, kids:[], chips:[]}); return; }
     if (!c.sub && (DIFF_RE.test(c.name) || c.name==="USMLE Style Q's")) bottom.push(c);
     else if (!c.sub) groups.push({lec:c, kids:[], chips:[]});
-    else if (groups.length) { if (/^(Sampath's Q's|Maria's Q's|Professor Q's|Shetty Practice Q's) · /.test(c.name)) return;
+    else if (groups.length) { if (/^(Professor Q's) · /.test(c.name)) return;
       (DIFF_RE.test(c.name) ? groups[groups.length-1].chips : groups[groups.length-1].kids).push(c); }
     else head.push(c);
   });
@@ -4766,7 +4766,7 @@ function renderQBank(){
         h += `<div class="qxrow qxlec">${cb(X.sel[c.key], `data-qxl="${esc(c.key)}"`, !X.sel[c.key] && kOn)}
           <div class="qxlm"><button class="qxname" ${L.kids.length?`data-qxo="${esc(c.key)}"`:`data-qxl="${esc(c.key)}"`}><span>${esc(c.name)}</span></button>
             <div class="qxmeta">${qbBar(st)}<span>${st.done}/${st.n}${a2!==null?` · ${a2}%`:""}</span>${L.kids.length?`<button class="qxtl" data-qxo="${esc(c.key)}">${kOpen?"Hide":L.kids.length+""} topic${L.kids.length>1?"s":""}</button>`:""}
-              ${prof.map(x=>`<button class="qxchip" data-key="${esc(x.key)}">${esc(x.name.replace(/^Sampath's Q's$/,"Sampath").replace(/^Maria's Q's$/,"Professor Qs").replace(/^Professor Q's$/,"Professor").replace(/^Shetty Practice Q's$/,"Shetty"))} ${x.ids.length}</button>`).join("")}
+              ${prof.map(x=>`<button class="qxchip" data-key="${esc(x.key)}">${esc(x.name.replace(/^Professor Q's$/,"Professor"))} ${x.ids.length}</button>`).join("")}
               ${akN ? akChip(ak, akN) : ""}${usmChip(ak)}${mhChip(ak)}${uwN ? `<button class="lchip uw ${copiedOn("uworld",ak)?"copied":""}" data-uworld="${esc(ak)}" title="UWorld Step 1 question IDs for this lecture"><b>${uwN}</b><span>${copiedOn("uworld",ak)?"✓ ":""}UWorld ID</span></button>` : ""}${deckChip(ak)}</div></div>
           <span class="qxn">${qxCnt(c.ids, X)}</span>
           <button class="qxgo1 qbgo" data-key="${esc(c.key)}">${!st.done?"Start":st.done<st.n?"Resume":"Review"}</button></div>`;
@@ -4880,7 +4880,7 @@ function renderQBankOld(){
     const ak = sec.prefix+"|"+c.name, akN = ANKING[ak] ? ANKING[ak].replace(/^nid:/,"").split(",").length : 0, uwN = UWORLD[ak] ? UWORLD[ak].split(",").length : 0;
     const diff = g.chips.filter(x=>/^(Easy|Hard) questions/.test(x.name)), prof = g.chips.filter(x=>!diff.includes(x));
     const incN = c.ids.filter(id=>byId[id] && status(byId[id],S)==="bad").length;
-    const chip = x=>`<button class="qbc ${/^Easy/.test(x.name)?"e":/^Hard/.test(x.name)?"h":"p"}" data-key="${esc(x.key)}">${esc(x.name.replace(/ questions$/,"").replace(/^Sampath's Q's$/,"Sampath").replace(/^Maria's Q's$/,"Maria").replace(/^Professor Q's$/,"Professor").replace(/^Shetty Practice Q's$/,"Shetty"))} <b>${x.ids.length}</b></button>`;
+    const chip = x=>`<button class="qbc ${/^Easy/.test(x.name)?"e":/^Hard/.test(x.name)?"h":"p"}" data-key="${esc(x.key)}">${esc(x.name.replace(/ questions$/,"").replace(/^Professor Q's$/,"Professor").replace(/^Professor Q's$/,"Professor"))} <b>${x.ids.length}</b></button>`;
     h += `<div class="qbrow ${t.done===t.n&&t.n?"done":""}">
       <div class="qbmain"><button class="qbname" data-key="${esc(c.key)}"><b>${esc(c.name)}</b></button>
         <div class="qbsub"><span>${c.ids.length} questions</span>${qbBar(t)}<span>${t.done}/${t.n}${a2!==null?` · ${a2}%`:""}</span>${g.kids.length?`<button class="lnk sm" data-qbt="${esc(c.key)}">${open?"Hide":"Show"} ${g.kids.length} topic${g.kids.length>1?"s":""}</button>`:""}</div>
@@ -7038,7 +7038,7 @@ window.JJ_STATS = function(st){
 // ---- Updates: version.json says which version is live. When it's newer than this page, a card offers a refresh
 // (skips the logo intro). After a refresh to a new version, "What's new" lists every change since the last one seen.
 const JJ_VERSION = "2026-12-07a";
-const JJ_BUILD = "20261208030309";      // changes on every push, quiet ones included
+const JJ_BUILD = "20261208042531";      // changes on every push, quiet ones included
 const UPD_ICON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>';
 let updLater = "";
 async function updFetch(){ const r = await fetch("version.json?t=" + Date.now(), {cache:"no-store"}); if (!r.ok) throw new Error(r.status); return r.json(); }
