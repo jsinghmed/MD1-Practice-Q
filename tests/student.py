@@ -138,7 +138,12 @@ def check_3d(browser, base, ROOT, issue, note):
             moved = shot is not None and shot != plain[page][3]
             if state == plain[page][0] and not moved and h != OPENS_ON.get(page) and not re.search(r"(^|&)(s|stage|p|c|view)=(1|normal|Anterior)$", h):
                 issue("3D link %s changes nothing in the tool (used by %d questions, e.g. %s)" % (target, len(qids), qids[0]))
-        except Exception as e: issue("3D link %s did not load: %s" % (target, type(e).__name__))
+        except Exception as e:
+            if page in plain: del plain[page]
+            try:    # one retry: a heavy 3D page can crash the headless browser on a busy runner
+                plain[page] = load(page); continue
+            except Exception as e2: e = e2
+            issue("3D link %s did not load: %s %s" % (target, type(e).__name__, str(e)[:160].replace("\n", " ")))
     return len(links)
 
 def check_library(browser, base, ROOT, issue):
