@@ -109,7 +109,6 @@
         "Decide what comes next: question-level links or other courses"
       ],
       "done": [
-        "Mehlman Physiology set (683 questions) added with AI Tutor on every question",
         "Mehlman Physiology linked to CRS Physiology lecture chips; 14 irregular explanations fixed",
         "Mehlman set labels shortened to Biochemistry and Physiology",
         "Boxed explanation layout (AI Tutor on top, bottom line, no duplicate takeaway) applied to Mehlman, NBME forms and UWorld",
@@ -118,7 +117,8 @@
         "AI Tutor breakdowns added to all 566 Mehlman Biochemistry questions",
         "Linked Lecture 19 Transport of Gases to UWorld and Mehlman",
         "Linked Lecture 20 Regulation of Respiration to UWorld and Mehlman",
-        "USMLE module can now be opened by one named non-admin account with its own key"
+        "USMLE module can now be opened by one named non-admin account with its own key",
+        "Added NBME Form 25 (200 questions, AI Tutor, exhibits) and linked it to the CRS subject NBME chips"
       ],
       "decisions": [
         "USMLE bank, library and link changes are always quiet updates.",
