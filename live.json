@@ -48,32 +48,20 @@
    "t": "2026-12-08T09:13:15Z"
   },
   "usmle": {
-   "task": "Biochemistry AI Tutor",
+   "task": "NBME Form 25",
    "steps": [
     {
-     "t": "2026-12-07T21:31:34Z",
-     "text": "Pushing AI Tutor for Mehlman Biochemistry"
-    },
-    {
-     "t": "2026-12-07T21:31:45Z",
-     "text": "Biochemistry AI Tutor pushed"
+     "t": "2026-12-08T23:51:45Z",
+     "text": "Pushing Form 25 to the USMLE bank"
     }
    ],
    "robot": "Librarian",
-   "state": "done",
-   "step": "Biochemistry AI Tutor pushed",
-   "t": "2026-12-07T21:31:45Z"
+   "state": "working",
+   "step": "Pushing Form 25 to the USMLE bank",
+   "t": "2026-12-08T23:51:45Z"
   }
  },
  "feed": [
-  {
-   "t": "2026-12-07T01:05:07Z",
-   "desk": "usmle",
-   "robot": "Librarian",
-   "state": "working",
-   "task": "NBME box: Form 27 (200 questions) with AI Tutor",
-   "text": "Reading the Form 27 document"
-  },
   {
    "t": "2026-12-07T01:06:56Z",
    "desk": "qbank",
@@ -545,7 +533,15 @@
    "state": "done",
    "task": "Regulation of Respiration lecture",
    "text": "Lecture 20 Regulation of Respiration is live (2026-12-08a)"
+  },
+  {
+   "t": "2026-12-08T23:51:45Z",
+   "desk": "usmle",
+   "robot": "Librarian",
+   "state": "working",
+   "task": "NBME Form 25",
+   "text": "Pushing Form 25 to the USMLE bank"
   }
  ],
- "updated": "2026-12-08T18:52:29Z"
+ "updated": "2026-12-08T23:51:45Z"
 }
