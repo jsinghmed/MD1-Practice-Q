@@ -1678,7 +1678,7 @@ const COURSES = [
 ];
 const YEARS = [...new Set(COURSES.map(c=>c.year))];
 // Courses and years this visitor may see: admin-only ones (USMLE) appear only for admins.
-function visCourses(){ let a = false; try { a = isAdminUser(firebase.auth().currentUser); } catch(e) {} return COURSES.filter(c=>!c.adminOnly || a); }
+function visCourses(){ let a = false; try { a = isUsmleUser(firebase.auth().currentUser); } catch(e) {} return COURSES.filter(c=>!c.adminOnly || a); }
 function visYears(){ return [...new Set(visCourses().map(c=>c.year))]; }
 // Lecture-grouped sidebar entries: each lecture, its topics, then its Easy/Hard (and slide practice Q) chips; course-wide filters at the bottom.
 function lecExtras(lectures, tags){
@@ -3011,10 +3011,11 @@ function ethLockPage(){
 const ADMQ_OWNER = "0kOaBNsAcbVR4l4pm1957RiE1k02";
 let admLoaded = false, admBusy = false;
 async function admLoad(u){
-  if (admLoaded || admBusy) return; if (!isAdminUser(u)) { usmleBusy = false; return; }
+  if (admLoaded || admBusy) return; if (!isUsmleUser(u)) { usmleBusy = false; return; }
   admBusy = true;
   try {
     const fsP = (async()=>{
+      if (!isAdminUser(u)) return;   // the private admin folder is for admins only
       try {
         const d = await firebase.firestore().collection("users").doc(ADMQ_OWNER).collection("private").doc("adminQs").get();
         if (d.exists) { const dat = d.data();
@@ -3119,7 +3120,7 @@ async function usmleLoadEnc(k){
 (function admWatch(){
   if (!(window.firebase && firebase.apps && firebase.apps.length && firebase.auth)) { setTimeout(admWatch, 500); return; }
   firebase.auth().onAuthStateChanged(u=>{ if (u) admLoad(u);
-    if (!isAdminUser(u) && course().adminOnly) { S.course = "crs"; try { save(); } catch(e) {} renderAll(); } else { try { finishSide(); } catch(e) {} } });
+    if (!isUsmleUser(u) && course().adminOnly) { S.course = "crs"; try { save(); } catch(e) {} renderAll(); } else { try { finishSide(); } catch(e) {} } });
 })();
 // ---- Restricted: Thorax anatomy study guide (CRS). Content lives in Firestore, readable only by the emails in the rules. ----
 const THX_USERS = ["jasjot.sayal@student.windsor.edu", "daniel.mandalaoui@student.windsor.edu"];
@@ -6662,6 +6663,8 @@ document.addEventListener("mouseup", e=>{
 var CLASS = null;
 const CLASS_MIN = 1;
 function fbUser(){ try { return window.firebase && firebase.apps && firebase.apps.length && firebase.auth().currentUser; } catch(e) { return null; } }
+// The USMLE module is for admins plus the accounts listed in JJ_USMLE_ONLY (firebase-config.js); they still need their own unlock key.
+function isUsmleUser(u){ return isAdminUser(u) || !!(u && u.email && (window.JJ_USMLE_ONLY||[]).map(e=>String(e).toLowerCase()).includes(u.email.toLowerCase())); }
 function isAdminUser(u){ return !!(u && u.email && (window.JJ_ADMINS||[]).map(e=>String(e).toLowerCase()).includes(u.email.toLowerCase())); }
 async function loadClass(){
   const u = fbUser(); if (!u) return;

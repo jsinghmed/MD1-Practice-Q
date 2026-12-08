@@ -31,3 +31,6 @@ window.JJ_FIREBASE = {
 // Google accounts that can open admin.html and block users.
 // Must match the list in the Firestore rules (firestore-rules.txt).
 window.JJ_ADMINS = ["gurdeepsayal@gmail.com", "jasjotsayal@gmail.com", "jasjot.sayal@student.windsor.edu", "daniel.mandalaoui@student.windsor.edu", "navin90345@gmail.com"];
+
+// Accounts that can open the USMLE module (with their own unlock key) without being admins. Nothing else changes for them.
+window.JJ_USMLE_ONLY = ["sehajleensayal@gmail.com"];
