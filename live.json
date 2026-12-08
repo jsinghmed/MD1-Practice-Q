@@ -5,18 +5,14 @@
    "task": "Regulation of Respiration lecture",
    "steps": [
     {
-     "t": "2026-12-08T18:12:34Z",
-     "text": "Reading the slides"
-    },
-    {
-     "t": "2026-12-08T18:14:51Z",
-     "text": "Writing the Lecture 20 questions"
+     "t": "2026-12-08T18:23:04Z",
+     "text": "Wrote 17 lecture questions with slide figures"
     }
    ],
    "robot": "Builder",
    "state": "working",
-   "step": "Writing the Lecture 20 questions",
-   "t": "2026-12-08T18:14:51Z"
+   "step": "Wrote 17 lecture questions with slide figures",
+   "t": "2026-12-08T18:23:04Z"
   },
   "sams": {
    "task": "Routine check",
@@ -62,14 +58,6 @@
   }
  },
  "feed": [
-  {
-   "t": "2026-12-06T22:53:21Z",
-   "desk": "qbank",
-   "robot": "Builder",
-   "state": "done",
-   "task": "3D RAAS tool",
-   "text": "3D RAAS tool live (quiet update)"
-  },
   {
    "t": "2026-12-07T00:08:04Z",
    "desk": "qbank",
@@ -541,7 +529,15 @@
    "state": "working",
    "task": "Regulation of Respiration lecture",
    "text": "Writing the Lecture 20 questions"
+  },
+  {
+   "t": "2026-12-08T18:23:04Z",
+   "desk": "qbank",
+   "robot": "Builder",
+   "state": "working",
+   "task": "Regulation of Respiration lecture",
+   "text": "Wrote 17 lecture questions with slide figures"
   }
  ],
- "updated": "2026-12-08T18:14:51Z"
+ "updated": "2026-12-08T18:23:04Z"
 }
