@@ -7,12 +7,16 @@
     {
      "t": "2026-12-09T15:29:23Z",
      "text": "Added 68 professor review questions across 7 topics"
+    },
+    {
+     "t": "2026-12-09T15:41:09Z",
+     "text": "Respiratory review quiz is live (68 questions, 2026-12-09a)"
     }
    ],
    "robot": "Librarian",
-   "state": "working",
-   "step": "Added 68 professor review questions across 7 topics",
-   "t": "2026-12-09T15:29:23Z"
+   "state": "done",
+   "step": "Respiratory review quiz is live (68 questions, 2026-12-09a)",
+   "t": "2026-12-09T15:41:09Z"
   },
   "sams": {
    "task": "SAMS routine check",
@@ -50,14 +54,6 @@
   }
  },
  "feed": [
-  {
-   "t": "2026-12-07T03:15:07Z",
-   "desk": "usmle",
-   "robot": "Librarian",
-   "state": "working",
-   "task": "Add NBME Form 26",
-   "text": "Form 26 bank built, linking to subject chips"
-  },
   {
    "t": "2026-12-07T03:15:44Z",
    "desk": "usmle",
@@ -529,7 +525,15 @@
    "state": "working",
    "task": "Respiratory review QBank",
    "text": "Added 68 professor review questions across 7 topics"
+  },
+  {
+   "t": "2026-12-09T15:41:09Z",
+   "desk": "qbank",
+   "robot": "Librarian",
+   "state": "done",
+   "task": "Respiratory review QBank",
+   "text": "Respiratory review quiz is live (68 questions, 2026-12-09a)"
   }
  ],
- "updated": "2026-12-09T15:29:23Z"
+ "updated": "2026-12-09T15:41:09Z"
 }
