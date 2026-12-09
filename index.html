@@ -1632,7 +1632,7 @@ html.exm-on, html.exm-on body{overflow:hidden}
 <script src="mocks.js?v=5"></script>
 <script src="crs-anatomy.js?v=4"></script>
 <script src="crs-biochem.js?v=15"></script>
-<script src="crs-physiology.js?v=30"></script>
+<script src="crs-physiology.js?v=31"></script>
 <script src="nbme.js?v=45"></script>
 <script src="medlib.js?v=14"></script>
 <script src="medlib-topics.js?v=1"></script>
@@ -1771,7 +1771,7 @@ const SECTIONS = [
   {course:"crs", name:"CRS Physiology", all:"All CRS Physiology", prefix:"cpr", topics:window.CRS_PH_TOPICS, hideTopics:true, qs:window.CRS_PH_QUESTIONS,
    // Grouped by lecture, then topic. Add each new lecture as one more [name, topics] row.
    extra:(()=>{ const T = window.CRS_PH_TOPICS||[];
-     return lecExtras([["Lecture 1 · Cardiac Action Potential", T.slice(0,11).concat(T.slice(113,114))], ["Lecture 2 · Pacemaker Potential: SA & AV Nodes", T.slice(11,18)], ["Lecture 3 · Effects of Cardiac Nerves", T.slice(18,25).concat(T.slice(114,115))], ["Lecture 4 · The Cardiac Cycle", T.slice(25,32).concat(T.slice(39,47)).concat(T.slice(115,116))], ["Lecture 5 · Cardiac Output & Pressure-Volume Loops", T.slice(32,39).concat(T.slice(116,117))], ["Lecture 6 · Hemodynamics: Flow, Pressure & Resistance", T.slice(47,53).concat(T.slice(117,118))], ["Lecture 7 · Cardiac & Vascular Function Curves", T.slice(53,59).concat(T.slice(118,119))], ["Lecture 8 · Regulation of Blood Pressure", T.slice(59,64).concat(T.slice(119,120))], ["Lecture 9 · ECG Essentials Part 1", T.slice(64,70).concat(T.slice(120,121))], ["Lecture 10 · ECG Part 2: Blocks & Arrhythmias", T.slice(70,75).concat(T.slice(121,122))], ["Lecture 11 · Microcirculation, Lymphatics & Edema", T.slice(76,81).concat(T.slice(122,123))], ["Lecture 12 · Special Circulation", T.slice(81,86).concat(T.slice(123,124))], ["Lecture 13 · Heart Sounds & Murmurs", T.slice(86,91).concat(T.slice(124,125))], ["CVS Final Practice Quiz", T.slice(75,76)], ["Lecture 14 · Hemostasis & Blood Coagulation", T.slice(91,98)], ["Lecture 15 · Blood Groups & Transfusion", T.slice(98,104)], ["Lecture 16 · Introduction to Respiratory Physiology", T.slice(104,108).concat(T.slice(130,131))], ["Lecture 17 · Lung Volumes and Capacities", T.slice(108,113).concat(T.slice(131,132))], ["Lecture 18 · Gas Exchange", T.slice(125,130).concat(T.slice(132,133))], ["Lecture 19 · Transport of Gases", T.slice(133,139)], ["Lecture 20 · Regulation of Respiration", T.slice(139,144)]],
+     return lecExtras([["Lecture 1 · Cardiac Action Potential", T.slice(0,11).concat(T.slice(113,114))], ["Lecture 2 · Pacemaker Potential: SA & AV Nodes", T.slice(11,18)], ["Lecture 3 · Effects of Cardiac Nerves", T.slice(18,25).concat(T.slice(114,115))], ["Lecture 4 · The Cardiac Cycle", T.slice(25,32).concat(T.slice(39,47)).concat(T.slice(115,116))], ["Lecture 5 · Cardiac Output & Pressure-Volume Loops", T.slice(32,39).concat(T.slice(116,117))], ["Lecture 6 · Hemodynamics: Flow, Pressure & Resistance", T.slice(47,53).concat(T.slice(117,118))], ["Lecture 7 · Cardiac & Vascular Function Curves", T.slice(53,59).concat(T.slice(118,119))], ["Lecture 8 · Regulation of Blood Pressure", T.slice(59,64).concat(T.slice(119,120))], ["Lecture 9 · ECG Essentials Part 1", T.slice(64,70).concat(T.slice(120,121))], ["Lecture 10 · ECG Part 2: Blocks & Arrhythmias", T.slice(70,75).concat(T.slice(121,122))], ["Lecture 11 · Microcirculation, Lymphatics & Edema", T.slice(76,81).concat(T.slice(122,123))], ["Lecture 12 · Special Circulation", T.slice(81,86).concat(T.slice(123,124))], ["Lecture 13 · Heart Sounds & Murmurs", T.slice(86,91).concat(T.slice(124,125))], ["CVS Final Practice Quiz", T.slice(75,76)], ["Lecture 14 · Hemostasis & Blood Coagulation", T.slice(91,98)], ["Lecture 15 · Blood Groups & Transfusion", T.slice(98,104)], ["Lecture 16 · Introduction to Respiratory Physiology", T.slice(104,108).concat(T.slice(130,131))], ["Lecture 17 · Lung Volumes and Capacities", T.slice(108,113).concat(T.slice(131,132))], ["Lecture 18 · Gas Exchange", T.slice(125,130).concat(T.slice(132,133))], ["Lecture 19 · Transport of Gases", T.slice(133,139)], ["Lecture 20 · Regulation of Respiration", T.slice(139,144)], ["Respiratory Final Practice Quiz", T.slice(144,151)]],
        [["Professor Q's", "Professor", q=>q.sampath||q.maria||q.prof], ["USMLE Style Q's", "USMLE", "usmle"]]); })()}
 ].concat((window.NBME_QUIZZES||[]).map(z=>({course:z.course, name:z.name, all:z.name, prefix:z.prefix, topics:[], qs:z.qs, nbme:true, subject:z.subject, note:z.note})))
  .filter(s=>s.qs && s.qs.length);
@@ -2512,7 +2512,7 @@ function ankingOpen(k){
   document.body.appendChild(d); d.querySelector("[data-ankcopy]").focus();
 }
 // CRS lectures are grouped into Cardiovascular and Respiratory. Every CRS lecture not listed here is cardiovascular.
-const RESP_LECS = new Set(["cpr|Lecture 14 · Hemostasis & Blood Coagulation", "cpr|Lecture 15 · Blood Groups & Transfusion", "cpr|Lecture 16 · Introduction to Respiratory Physiology", "cpr|Lecture 17 · Lung Volumes and Capacities", "cpr|Lecture 18 · Gas Exchange", "cpr|Lecture 19 · Transport of Gases", "cpr|Lecture 20 · Regulation of Respiration", "cbr|Lecture 8 · Hemoglobin & Myoglobin", "cbr|Lecture 9 · Citric Acid Cycle", "cbr|Lecture 10 · Electron Transport Chain", "ca|Lecture 7 · Pleura, Trachea & Lungs", "ca|Lecture 8 · Diaphragm",
+const RESP_LECS = new Set(["cpr|Lecture 14 · Hemostasis & Blood Coagulation", "cpr|Lecture 15 · Blood Groups & Transfusion", "cpr|Lecture 16 · Introduction to Respiratory Physiology", "cpr|Lecture 17 · Lung Volumes and Capacities", "cpr|Lecture 18 · Gas Exchange", "cpr|Lecture 19 · Transport of Gases", "cpr|Lecture 20 · Regulation of Respiration", "cpr|Respiratory Final Practice Quiz", "cbr|Lecture 8 · Hemoglobin & Myoglobin", "cbr|Lecture 9 · Citric Acid Cycle", "cbr|Lecture 10 · Electron Transport Chain", "ca|Lecture 7 · Pleura, Trachea & Lungs", "ca|Lecture 8 · Diaphragm",
   "ce|Lecture 7 · Formation of the Diaphragm"]);
 const BOTH_LECS = new Set(["ce|Lecture 6 · Veins, Nasal Cavity & Respiratory System", "ce|Lecture 8 · Congenital Anomalies (all lectures)"]);
 const SYS_NAME = {cvs:"Cardiovascular system", resp:"Respiratory system", both:"Cardiovascular + Respiratory"};
@@ -7117,8 +7117,8 @@ window.JJ_STATS = function(st){
 // Welcome screen: shown every time the page loads.
 // ---- Updates: version.json says which version is live. When it's newer than this page, a card offers a refresh
 // (skips the logo intro). After a refresh to a new version, "What's new" lists every change since the last one seen.
-const JJ_VERSION = "2026-12-08a";
-const JJ_BUILD = "20261209135258";      // changes on every push, quiet ones included
+const JJ_VERSION = "2026-12-09a";
+const JJ_BUILD = "20261209154045";      // changes on every push, quiet ones included
 const UPD_ICON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>';
 let updLater = "";
 async function updFetch(){ const r = await fetch("version.json?t=" + Date.now(), {cache:"no-store"}); if (!r.ok) throw new Error(r.status); return r.json(); }

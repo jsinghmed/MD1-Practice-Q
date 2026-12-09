@@ -11,15 +11,20 @@ personal emails, private student information or restricted material in it.
 2b. **Once approved, approved for good** (owner decision, Dec 2026). No inactivity or lapse rule may send an accepted
    account back to "Must re-request", and nothing moves people into or out of that list automatically. Access is
    withdrawn only by the owner blocking an account.
-3. Run `python tests/check.py` before any push. Do not push if it fails.
+3. Run the check groups that cover what changed before any push, and do not push if they fail. **Never run the
+   whole suite before a push** (owner decision, Dec 2026): it takes ~13 minutes and he does not want to wait for it.
+   `syntax` (~4 min), `questions` (~6 s) and `progress` (~6 s) are the quick ones; `figures`, `pages` and `student`
+   are the slow Playwright groups and are left to GitHub, which runs the full set after every push.
+   Questions, answer keys, choices, question IDs or saved progress: run `syntax questions progress`.
+   Labels, names, page layout: run `syntax`. Only `hq.json` or this file: run nothing.
 4. Update `tests/baseline.json` (`--accept`) only after the owner approves, and never to hide a failure.
 
 ## Fixing without asking (owner approved, Dec 2026)
 - Fix straight away and push quietly: code errors, broken pages, broken links, layout faults and missing figures.
 - Always ask first: answer keys, the meaning of a question, medical content, and any deletion.
-- While working, run only the check group you need; run the full set once before pushing.
+- While working, run only the check group you need. Never run the full set before pushing (see rule 3).
 - Changes that only touch `hq.json` (and this file) skip the full test suite: push straight away as a quiet update.
-- Small changes (labels, names, layout of a page) skip the full suite: run only the one quick group that covers what changed, push, and let GitHub run the full set after the push. Anything touching questions, answer keys, choices, question IDs or saved progress still gets the full suite before the push.
+- Every push skips the full suite: run the quick groups rule 3 names for what changed, push, and let GitHub run the full set afterwards.
 
 ## Publishing
 - If the owner has not said, ask: "quiet update or normal update?"
