@@ -3038,7 +3038,7 @@ async function admLoad(u){
   finally { admBusy = false; }
 }
 // USMLE QBank files: encrypted question banks kept in the repo (useless without a personal key). Each file = 12-byte IV + AES-GCM(gzip(JSON {images:[...], sections:[...]})).
-const USMLE_FILES = ["usb-1.bin", "usb-2.bin", "usb-3.bin", "usb-4.bin", "usb-5.bin", "usb-6.bin", "usb-7.bin", "usb-8.bin", "usb-9.bin", "usb-10.bin"];
+const USMLE_FILES = ["usb-1.bin", "usb-2.bin", "usb-3.bin", "usb-4.bin", "usb-5.bin", "usb-6.bin", "usb-7.bin", "usb-8.bin", "usb-9.bin", "usb-10.bin", "usb-11.bin"];
 function usmleB64(k){ const b = String(k).trim().replace(/-/g,"+").replace(/_/g,"/"); return Uint8Array.from(atob(b + "=".repeat((4 - b.length % 4) % 4)), c=>c.charCodeAt(0)); }
 // Each admin has their own personal key. usb-keys.json holds the bank's data key wrapped once per admin; a personal key only
 // opens its own wrap, so access can be given or taken away per admin (take it away by re-encrypting with a new data key).
@@ -3054,8 +3054,7 @@ async function usmleDataKey(personal){
 let usmleOK = false, usmleBusy = false, usmleErr = "";
 let USMLE_PRE = null, USMLE_PRE_I = null, USMLE_DKEY = null, USMLE_IMGS = {}, USMLE_IMGR = {};
 try { if (localStorage.getItem("jj_ukey")) { usmleBusy = true; setTimeout(()=>{ if (usmleBusy && !usmleOK) { usmleBusy = false; try { renderAll(); } catch(e) {} } }, 45000);
-  USMLE_PRE = ["usb-1.bin","usb-2.bin","usb-3.bin","usb-4.bin","usb-5.bin","usb-6.bin","usb-7.bin","usb-8.bin","usb-9.bin","usb-10.bin"].map(f=>fetch(f,{cache:"no-cache"}).then(r=>r.ok ? r.arrayBuffer() : null).catch(()=>null));
-  USMLE_PRE_I = []; Promise.all(USMLE_PRE).then(()=>{ ["usi-1.bin","usi-2.bin","usi-3.bin","usi-4.bin","usi-5.bin","usi-6.bin","usi-7.bin","usi-8.bin","usi-9.bin","usi-10.bin"].forEach((f,i)=>{ USMLE_PRE_I[i] = fetch(f,{cache:"no-cache"}).then(r=>r.ok ? r.arrayBuffer() : null).catch(()=>null); }); }); } } catch(e) {}
+  USMLE_PRE = ["usb-1.bin","usb-2.bin","usb-3.bin","usb-4.bin","usb-5.bin","usb-6.bin","usb-7.bin","usb-8.bin","usb-9.bin","usb-10.bin","usb-11.bin"].map(f=>fetch(f,{cache:"no-cache"}).then(r=>r.ok ? r.arrayBuffer() : null).catch(()=>null)); } } catch(e) {}
 const ukIDB = () => new Promise((res,rej)=>{ try { const r = indexedDB.open("jjqbank-keys",1); r.onupgradeneeded = ()=>r.result.createObjectStore("k"); r.onsuccess = ()=>res(r.result); r.onerror = ()=>rej(r.error); } catch(e) { rej(e); } });
 async function ukGet(){ let v = ""; try { v = localStorage.getItem("jj_ukey") || ""; } catch(e) {}
   if (!v) { try { const db = await ukIDB(); v = await new Promise(r=>{ const q = db.transaction("k").objectStore("k").get("jj_ukey"); q.onsuccess = ()=>r(q.result||""); q.onerror = ()=>r(""); });
@@ -3070,9 +3069,20 @@ async function usmleDecode(buf, key){
   const plain = await crypto.subtle.decrypt({name:"AES-GCM", iv:new Uint8Array(buf.slice(0,12))}, key, buf.slice(12));
   return JSON.parse(await new Response(new Blob([plain]).stream().pipeThrough(new DecompressionStream("gzip"))).text());
 }
+// Pictures are big (about 70 MB in all), so they never compete with the questions and chips: they start only after the chips are
+// ready, two files at a time, and a bank whose picture is on screen jumps to the front of the line.
+const USMLE_JOBS = [];   // pending [bank, run] pairs; the front runs next
+let USMLE_JOBS_ON = false, USMLE_JOBS_RUN = 0;
+function usmleJobsPump(){ if (!USMLE_JOBS_ON) return;
+  while (USMLE_JOBS_RUN < 2 && USMLE_JOBS.length) { const j = USMLE_JOBS.shift(); USMLE_JOBS_RUN++; Promise.resolve().then(j[1]).catch(()=>{}).then(()=>{ USMLE_JOBS_RUN--; usmleJobsPump(); }); } }
+function usmleBoost(bank){ const i = USMLE_JOBS.findIndex(j=>j[0]===bank); if (i > 0) USMLE_JOBS.unshift(USMLE_JOBS.splice(i,1)[0]); usmleJobsPump(); }
+try { new MutationObserver(ms=>{ const want = new Set(), pre = USMLE_PH + "#b";
+  ms.forEach(m=>m.addedNodes.forEach(n=>{ if (n.nodeType !== 1) return; const L = n.tagName === "IMG" ? [n] : n.querySelectorAll ? n.querySelectorAll("img") : [];
+    for (const im of L) { const src = im.getAttribute("src") || ""; if (src.startsWith(pre)) want.add(parseInt(src.slice(pre.length), 10)); } }));
+  want.forEach(b=>usmleBoost(b)); }).observe(document.documentElement, {childList:true, subtree:true}); } catch(e) {}
 async function usmleImgs(key, bank, secs){   // pictures load in the background; questions are usable before they arrive
   try {
-    let buf = null; if (USMLE_PRE_I && USMLE_PRE_I[bank]) { buf = await USMLE_PRE_I[bank]; USMLE_PRE_I[bank] = null; }
+    let buf = null;
     for (let i=0; i<3 && !buf; i++) { try { const r = await fetch(USMLE_IMG_FILES[bank], {cache:"no-cache"}); if (r.ok) buf = await r.arrayBuffer(); } catch(e) {} if (!buf) await new Promise(r=>setTimeout(r, 600*(i+1))); }
     if (!buf) return;
     const imgs = (await usmleDecode(buf, key)).images || []; USMLE_IMGS[bank] = imgs; (USMLE_IMGR[bank]||[]).forEach(f=>f(imgs)); const re = new RegExp(USMLE_PH.replace(/[+/=]/g, "\\$&") + "#b"+bank+":(\\d+)", "g"), fx = s => typeof s === "string" ? s.replace(re, (m,i)=>imgs[+i] || m) : s;
@@ -3113,9 +3123,9 @@ async function usmleLoadEnc(k){
       const extra = (sec.groups||[]).flatMap(([sy,ts])=>[{main:true, name:sy, key:sy, f:q=>q.sys===sy}].concat(ts.map(t=>({name:t, key:sy+" · "+t, f:q=>q.sys===sy && q.t===t}))));
       addSection({course:sec.course, name:sec.name, all:sec.all, prefix:sec.prefix, topics:sec.topics||[], qs:sec.qs, adminOnly:true, hideTopics:!!sec.groups, extra});
     });
-    if (!old && added.length) usmleImgs(key, i, added);
+    if (!old && added.length) USMLE_JOBS.push([i, ()=>usmleImgs(key, i, added)]);
   });
-  if (ok) { usmleOK = true; uscLoad(); }
+  if (ok) { usmleOK = true; Promise.resolve(uscLoad()).catch(()=>{}).then(()=>{ USMLE_JOBS_ON = true; usmleJobsPump(); }); setTimeout(()=>{ USMLE_JOBS_ON = true; usmleJobsPump(); }, 25000); }
   if (ok < USMLE_FILES.length) throw new Error(ok+" of "+USMLE_FILES.length+" banks loaded");
 }
 (function admWatch(){
