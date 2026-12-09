@@ -2,25 +2,17 @@
  "about": "Live status for the SAMS office, written by tests/live_status.py. Public: no names, emails or keys.",
  "work": {
   "qbank": {
-   "task": "Planner sync merge fix",
+   "task": "Respiratory review QBank",
    "steps": [
     {
-     "t": "2026-12-09T13:35:56Z",
-     "text": "Found that S.plan is replaced wholesale when two devices sync"
-    },
-    {
-     "t": "2026-12-09T13:37:34Z",
-     "text": "Rewrote the sync merge so planner blocks combine one by one; added merge tests"
-    },
-    {
-     "t": "2026-12-09T13:53:53Z",
-     "text": "Planner sync fix is live; blocks and ticks survive a second device"
+     "t": "2026-12-09T15:29:23Z",
+     "text": "Added 68 professor review questions across 7 topics"
     }
    ],
-   "robot": "Mechanic",
-   "state": "done",
-   "step": "Planner sync fix is live; blocks and ticks survive a second device",
-   "t": "2026-12-09T13:53:53Z"
+   "robot": "Librarian",
+   "state": "working",
+   "step": "Added 68 professor review questions across 7 topics",
+   "t": "2026-12-09T15:29:23Z"
   },
   "sams": {
    "task": "SAMS routine check",
@@ -58,14 +50,6 @@
   }
  },
  "feed": [
-  {
-   "t": "2026-12-07T03:14:17Z",
-   "desk": "usmle",
-   "robot": "Librarian",
-   "state": "working",
-   "task": "Add NBME Form 26",
-   "text": "Reading the Form 26 document"
-  },
   {
    "t": "2026-12-07T03:15:07Z",
    "desk": "usmle",
@@ -537,7 +521,15 @@
    "state": "done",
    "task": "Planner sync merge fix",
    "text": "Planner sync fix is live; blocks and ticks survive a second device"
+  },
+  {
+   "t": "2026-12-09T15:29:23Z",
+   "desk": "qbank",
+   "robot": "Librarian",
+   "state": "working",
+   "task": "Respiratory review QBank",
+   "text": "Added 68 professor review questions across 7 topics"
   }
  ],
- "updated": "2026-12-09T13:53:53Z"
+ "updated": "2026-12-09T15:29:23Z"
 }
