@@ -201,7 +201,8 @@ def usmle_image_problems(browser, base):
         sec = {"course": "usmle", "name": "Picture test %d" % i, "all": "All", "prefix": "zzt%d" % i, "topics": ["T"],
                "qs": [{"t": "T", "s": 'Stem <img src="@img:0">', "c": ["one", "two"], "a": 0, "e": "why", "w": ["", "no"], "eimg": ["@img:0"]}]}
         files["usb-%d.bin" % (i + 1)] = enc(dk, gzip.compress(json.dumps({"sections": [sec]}).encode()))
-        files["usi-%d.bin" % (i + 1)] = enc(dk, gzip.compress(json.dumps({"images": [img]}).encode()))
+        files["usi-%d-0.bin" % i] = enc(dk, gzip.compress(json.dumps({"images": [img]}).encode()))
+        files["usx-zzt%d-0.bin" % i] = enc(dk, gzip.compress(json.dumps({"d": [["<p>why</p>"]]}).encode()))
     pg = browser.new_page()
     def route(r):
         u = r.request.url; name = u.split("?")[0].rsplit("/", 1)[-1]
@@ -210,13 +211,14 @@ def usmle_image_problems(browser, base):
         if "firebase-config.js" in u: return r.fulfill(body="window.JJ_FIREBASE=null;window.JJ_ADMINS=[];", content_type="text/javascript")
         if u.split("?")[0] == base + "index.html":
             src = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
-            return r.fulfill(body=src.replace(HOOK, HOOK + " window.__JJU={Q,usmleLoadEnc};"), content_type="text/html")
+            return r.fulfill(body=src.replace(HOOK, HOOK + " window.__JJU={Q,usmleLoadEnc,usmleNeed,usmleLoadShards};"), content_type="text/html")
         return r.continue_()
     pg.route("**/*", route)
     try:
         pg.goto(base + "index.html", wait_until="load", timeout=120000)
         err = pg.evaluate("k=>__JJU.usmleLoadEnc(k).then(()=>'',e=>String(e))", b64(pk))
         if err: return ["USMLE test bank did not load: " + err[:120]]
+        pg.evaluate("()=>{ const ids = __JJU.Q.filter(q=>q.pfx&&q.pfx.startsWith('zzt')).map(q=>q.id); const need = __JJU.usmleNeed(ids); if (need.length !== 22) throw new Error('need ' + need.length); return __JJU.usmleLoadShards(need); }")
         pg.wait_for_function("()=>__JJU.Q.filter(q=>q.pfx&&q.pfx.startsWith('zzt')).every(q=>!q.s.includes('#b'))", timeout=20000)
         return []
     except Exception:
@@ -235,9 +237,9 @@ def usmle_sets_problems(browser, base):
     files = {"usb-keys.json": json.dumps({"w": [b64(enc(pk, dk))]}).encode()}
     for i in range(11):
         pre = "usnb" if i == 8 else "usf99" if i == 9 else "zzs%d" % i
-        sec = {"course": "usmle", "name": "Set test %d" % i, "all": "All", "prefix": pre, "topics": ["T"], "qs": [{"t": "T", "s": "Stem", "c": ["one", "two"], "a": 0, "e": "why", "w": ["", "no"], "ai": "<p>tutor</p>"}]}
+        sec = {"course": "usmle", "name": "Set test %d" % i, "all": "All", "prefix": pre, "topics": ["T"], "qs": [{"t": "T", "s": "Stem", "c": ["one", "two"], "a": 0, "e": "why", "w": ["", "no"]}]}
         files["usb-%d.bin" % (i + 1)] = enc(dk, gzip.compress(json.dumps({"sections": [sec]}).encode()))
-        files["usi-%d.bin" % (i + 1)] = enc(dk, gzip.compress(json.dumps({"images": []}).encode()))
+        files["usx-%s-0.bin" % pre] = enc(dk, gzip.compress(json.dumps({"d": [[None, "<p>tutor</p>"]]}).encode()))
     files["usc.bin"] = enc(dk, gzip.compress(json.dumps({"map": {"cbr|Lecture 1 \u00b7 Fatty Acid Oxidation": ["usnb1"]}, "nmap": {"cbr|Lecture 1 \u00b7 Fatty Acid Oxidation": ["usnb1"]}, "smap": {"cbr": ["usnb1"]}}).encode()))
     pg = browser.new_page()
     def route(r):
@@ -247,7 +249,7 @@ def usmle_sets_problems(browser, base):
         if "firebase-config.js" in u: return r.fulfill(body="window.JJ_FIREBASE=null;window.JJ_ADMINS=[];", content_type="text/javascript")
         if u.split("?")[0] == base + "index.html":
             src = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
-            return r.fulfill(body=src.replace(HOOK, HOOK + " window.__J3=()=>({usmSetOf,subAllChips,nbSubChip,USS_CH,explanation,byId,STATIC,dbg:()=>({st:USC_STATE,has:!!byId.usnb1,lec:!!STATIC.find(c=>c.pfx==='cbr'&&c.name==='Lecture 1 \u00b7 Fatty Acid Oxidation'&&!c.sub)}),S,usmleLoadEnc,uscLoad,mhChip,USN_CH,setOK:()=>{usmleOK=true},courseSecs,courseQ,renderAll,idStats,setView:v=>{view=v}});"), content_type="text/html")
+            return r.fulfill(body=src.replace(HOOK, HOOK + " window.__J3=()=>({usmSetOf,subAllChips,nbSubChip,USS_CH,explanation,byId,STATIC,dbg:()=>({st:USC_STATE,has:!!byId.usnb1,lec:!!STATIC.find(c=>c.pfx==='cbr'&&c.name==='Lecture 1 \u00b7 Fatty Acid Oxidation'&&!c.sub)}),S,usmleLoadEnc,usmleShard,uscLoad,mhChip,USN_CH,setOK:()=>{usmleOK=true},courseSecs,courseQ,renderAll,idStats,setView:v=>{view=v}});"), content_type="text/html")
         return r.continue_()
     pg.route("**/*", route)
     try:
@@ -265,6 +267,7 @@ def usmle_sets_problems(browser, base):
         except Exception: pass
         c = pg.evaluate("()=>{ const J = __J3(); const k = Object.keys(J.USN_CH)[0]; return {n: Object.keys(J.USN_CH).length, chip: k ? J.mhChip(k) : '', sub: J.nbSubChip('cbr'), all: J.subAllChips('cbr'), dbg: J.dbg()}; }")
         bad = []
+        pg.evaluate("()=>__J3().usmleShard('d','usf99',0)")
         h = pg.evaluate("()=>{ const J = __J3(), q = J.byId.usf991; return J.explanation(q, [0,1], {ans:{[q.id]:q.a}, chgq:{}}); }")
         if "data-aitutor" not in h or 'class="aibody" hidden' not in h: bad.append("the AI Tutor button is missing or its text is not hidden until clicked")
         if "UWorld" not in c["all"] or "Mehlman" not in c["all"]: bad.append("the all-UWorld and all-Mehlman chips do not appear at the bottom of the subject")

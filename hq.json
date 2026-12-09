@@ -110,6 +110,7 @@
         "Decide what comes next: question-level links or other courses"
       ],
       "done": [
+        "Made the USMLE module load fast: chips show first, pictures and explanations load in small files only when a chip is opened (with the JJ QBank loading screen)",
         "Removed AI Tutor text that was pasted into 15 NBME form explanations (it stays in the AI Tutor)",
         "Cleaned one more NBME form explanation with pasted AI text and a stray footnote marker in UWorld Physiology",
         "AI Tutor breakdowns added to all 566 Mehlman Biochemistry questions",
@@ -118,8 +119,7 @@
         "USMLE module can now be opened by one named non-admin account with its own key",
         "Added NBME Form 25 (200 questions, AI Tutor, exhibits) and linked it to the CRS subject NBME chips",
         "Added Mehlman Embryology (98 questions, set usne) and linked it to CRS Embryology lectures 1 to 8",
-        "Added Mehlman Histology (263 questions, set usnh) and linked it to CRS Histology lectures 1 to 4 and 8",
-        "Sped up the USMLE module: chips no longer wait behind the pictures (105s to 32s on a slow link in a test); pictures load after, two at a time, and the bank on screen goes first; Histology now has its own file"
+        "Added Mehlman Histology (263 questions, set usnh) and linked it to CRS Histology lectures 1 to 4 and 8"
       ],
       "decisions": [
         "USMLE bank, library and link changes are always quiet updates.",
@@ -129,7 +129,7 @@
         "The library is a reference (overview, figures, index), not quiz material: no answer choices, question IDs or vignette wording.",
         "USMLE links are admin-only, stored encrypted, and matched by general topic, not difficulty.",
         "Another chat edits the same repository: pull first, keep edits small and separate.",
-        "USMLE pictures must never compete with questions or chips: they load only after the chips are ready, two files at a time, on-screen bank first. New big question sets get their own bank file so a push does not re-download the others."
+        "USMLE pictures and explanations never download in the background. Question files (usb-N) hold stems and choices only; explanations/AI/key sit in usx-<prefix>-<k>.bin (50 q each) and pictures in usi-<bank>-<k>.bin (16 each); both load only when a chip is opened, behind the JJ QBank loading screen. New big question sets get their own bank file and must follow this layout."
       ],
       "updated": "2026-12-08"
     },
