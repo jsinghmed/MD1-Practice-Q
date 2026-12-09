@@ -48,44 +48,20 @@
    "t": "2026-12-08T09:13:15Z"
   },
   "usmle": {
-   "task": "USMLE load speed",
+   "task": "USMLE fast loading",
    "steps": [
     {
-     "t": "2026-12-09T00:40:49Z",
-     "text": "Measuring where the USMLE load time goes"
-    },
-    {
-     "t": "2026-12-09T00:44:05Z",
-     "text": "Found it: picture downloads compete with the chips; reproduced 105s on a slow link. Fixing"
-    },
-    {
-     "t": "2026-12-09T00:47:49Z",
-     "text": "USMLE load sped up"
-    },
-    {
-     "t": "2026-12-09T00:50:31Z",
-     "text": "Splitting explanations and AI Tutor text out of the question files so chips load in seconds"
-    },
-    {
-     "t": "2026-12-09T00:52:40Z",
-     "text": "Cutting pictures and explanations into small pieces so a chip only loads what it needs"
+     "t": "2026-12-09T00:55:43Z",
+     "text": "Verified chips-first loader, pushing"
     }
    ],
    "robot": "Mechanic",
    "state": "working",
-   "step": "Cutting pictures and explanations into small pieces so a chip only loads what it needs",
-   "t": "2026-12-09T00:52:40Z"
+   "step": "Verified chips-first loader, pushing",
+   "t": "2026-12-09T00:55:43Z"
   }
  },
  "feed": [
-  {
-   "t": "2026-12-07T01:26:59Z",
-   "desk": "usmle",
-   "robot": "Builder",
-   "state": "done",
-   "task": "Subject-level UWorld, Mehlman and NBME chips",
-   "text": "All-UWorld and all-Mehlman chips at the bottom of each CRS subject"
-  },
   {
    "t": "2026-12-07T01:27:11Z",
    "desk": "qbank",
@@ -557,7 +533,15 @@
    "state": "working",
    "task": "USMLE load speed",
    "text": "Cutting pictures and explanations into small pieces so a chip only loads what it needs"
+  },
+  {
+   "t": "2026-12-09T00:55:43Z",
+   "desk": "usmle",
+   "robot": "Mechanic",
+   "state": "working",
+   "task": "USMLE fast loading",
+   "text": "Verified chips-first loader, pushing"
   }
  ],
- "updated": "2026-12-09T00:52:40Z"
+ "updated": "2026-12-09T00:55:43Z"
 }
