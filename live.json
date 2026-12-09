@@ -7,12 +7,16 @@
     {
      "t": "2026-12-09T13:35:56Z",
      "text": "Found that S.plan is replaced wholesale when two devices sync"
+    },
+    {
+     "t": "2026-12-09T13:37:34Z",
+     "text": "Rewrote the sync merge so planner blocks combine one by one; added merge tests"
     }
    ],
    "robot": "Mechanic",
    "state": "working",
-   "step": "Found that S.plan is replaced wholesale when two devices sync",
-   "t": "2026-12-09T13:35:56Z"
+   "step": "Rewrote the sync merge so planner blocks combine one by one; added merge tests",
+   "t": "2026-12-09T13:37:34Z"
   },
   "sams": {
    "task": "SAMS routine check",
@@ -50,14 +54,6 @@
   }
  },
  "feed": [
-  {
-   "t": "2026-12-07T03:04:49Z",
-   "desk": "qbank",
-   "robot": "Guard",
-   "state": "working",
-   "task": "Restore wrongly lapsed accounts",
-   "text": "Adding the restore step to the admin page"
-  },
   {
    "t": "2026-12-07T03:05:16Z",
    "desk": "qbank",
@@ -529,7 +525,15 @@
    "state": "working",
    "task": "Planner sync merge fix",
    "text": "Found that S.plan is replaced wholesale when two devices sync"
+  },
+  {
+   "t": "2026-12-09T13:37:34Z",
+   "desk": "qbank",
+   "robot": "Mechanic",
+   "state": "working",
+   "task": "Planner sync merge fix",
+   "text": "Rewrote the sync merge so planner blocks combine one by one; added merge tests"
   }
  ],
- "updated": "2026-12-09T13:35:56Z"
+ "updated": "2026-12-09T13:37:34Z"
 }
