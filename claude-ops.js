@@ -14,7 +14,8 @@
           delete plan.done["B|" + b.id + "|" + from]; plan.done["B|" + b.id + "|" + b.d] = 1; }
       }
       else if (o.op === "done" && b) { const k = "B|" + b.id + "|" + o.date; if (o.done) plan.done[k] = 1; else delete plan.done[k]; }
-      else if (o.op === "delete" && b) plan.blocks = plan.blocks.filter(x => x.id !== o.bid);
+      else if (o.op === "delete" && b) { plan.blocks = plan.blocks.filter(x => x.id !== o.bid);
+        plan.tomb = plan.tomb || {}; plan.tomb[o.bid] = Date.now(); }                 // so the delete survives a sync from another device
       plan.cx.push(o.id); n++;
     });
     if (plan.cx.length > 500) plan.cx = plan.cx.slice(-500);

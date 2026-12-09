@@ -10,6 +10,7 @@
   const KEY = "msk-summative-v1", MARK = "jj-sync", SDK = "https://www.gstatic.com/firebasejs/10.12.2/";
   const ADMINS = (window.JJ_ADMINS || []).map(e=>String(e).toLowerCase());
   const $ = id => document.getElementById(id);
+  let PAYST = {need:false};
   let auth, db, user = null, uref = null, pref = null, lastUploaded = null, rev = 0, kicked = false, unsubUser = null, uploading = false;
 
   // ---------------- gate (sign-in screen) ----------------
@@ -45,6 +46,10 @@
   .jjrow{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
   .jjor{display:flex;align-items:center;gap:10px;color:#87a2b8;font-size:12px;width:min(340px,86vw);margin:4px 0}.jjor::before,.jjor::after{content:"";flex:1;height:1px;background:#2c4a6b}
   .jjgbtn.sm{padding:9px 16px;font-size:14px}
+  .jjplans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:min(460px,90vw)}
+  .jjplan{display:flex;flex-direction:column;gap:4px;align-items:center;padding:16px 8px;border-radius:12px;border:1px solid #2c4a6b;background:#10243a;color:#fff;font:inherit;font-family:inherit;cursor:pointer}
+  .jjplan:hover{border-color:#7fd3cb}.jjplan b{font-size:15px}.jjplan span{font-size:22px;font-weight:700;color:#7fd3cb}.jjplan small{font-size:12px;color:#a9c0d3}.jjplan:disabled{opacity:.6;cursor:default}
+  @media (max-width:520px){.jjplans{grid-template-columns:1fr}}
   .jjrow2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.jjrow2 label{min-width:0}.jjrow2 input{width:100%;min-width:0;box-sizing:border-box}
   .jjpriv{margin:2px 0 0!important;font-size:12px!important;color:#87a2b8!important;line-height:1.45!important;text-align:left}`;
   const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
@@ -116,6 +121,45 @@
       catch(e) { gateStatus(authMsg(e), true); b.disabled = false; }
     };
   }
+  // ---------------- subscriptions (off until pay-config.js has a url) ----------------
+  const PAY = window.JJ_PAY || {}, DAY = 864e5;
+  const tsMs = t => t && t.toMillis ? t.toMillis() : 0;
+  const subActive = s => !!s && ["active","trialing","past_due"].includes(s.status) && (+s.until||0) > Date.now() - 3*DAY;
+  // who pays: accounts created on/after the start date, after their free trial; admins and accounts marked free never pay
+  function payState(u, d){
+    if (!PAY.url || !PAY.start || !d || isAdmin(u) || d.free) return {need:false};
+    if (subActive(d.sub)) return {need:false, paid:true};
+    const born = tsMs(d.firstSeen); if (!born || born < Date.parse(PAY.start + "T00:00:00Z")) return {need:false};
+    const from = Math.max(born, tsMs(d.approvedAt)), left = Math.ceil((from + (PAY.trialDays||0)*DAY - Date.now()) / DAY);
+    return left > 0 ? {need:false, trial:left} : {need:true};
+  }
+  async function payCall(path, body){
+    const r = await fetch(PAY.url + path, {method:"POST", headers:{"content-type":"application/json"}, body:JSON.stringify(Object.assign({idToken:await user.getIdToken()}, body||{}))});
+    const j = await r.json().catch(()=>({})); if (!r.ok || !j.url) throw new Error(j.error || "Couldn't open the payment page."); return j.url;
+  }
+  let plansP = null;
+  const plans = () => plansP || (plansP = fetch(PAY.url + "/plans").then(r=>r.json()).then(j=>j.plans||[]).catch(()=>{ plansP = null; return []; }));
+  // The plan picker. blocking = the trial is over (no way past without paying); otherwise "Not now" closes it.
+  function gatePay(blocking, trialLeft){
+    return new Promise(async done=>{
+      const back = new URLSearchParams(location.search).get("paid");
+      $("jjGateBody").innerHTML = `<h2 style="margin-bottom:6px">${blocking ? "Your free trial has ended" : "Subscribe to JJ QBank"}</h2>
+        <p style="margin:0 auto 14px">${blocking ? "Pick a plan to keep using JJ QBank. Your progress is saved and waiting." : `You have ${trialLeft} free day${trialLeft===1?"":"s"} left. Subscribe any time.`}</p>
+        <div class="jjplans" id="jjPlans">Loading plans…</div>
+        <p class="jjpriv" style="text-align:center">Payments are handled by Stripe. JJ QBank never sees your card. Cancel any time from Billing.</p>
+        <div class="jjrow" style="justify-content:center;gap:18px">${blocking ? `<button class="jjglink" id="jjPayOut">Sign out</button>` : `<button class="jjglink" id="jjPayLater">Not now</button>`}</div>`;
+      gateStatus(back === "1" ? "Confirming your payment…" : back === "0" ? "Payment cancelled. Pick a plan when you're ready." : ""); showGate();
+      const P = await plans(), box = $("jjPlans"); if (!box) return;
+      box.innerHTML = P.length ? P.map(p=>`<button class="jjplan" data-plan="${esc(p.id)}"><b>${esc(p.label)}</b><span>$${p.price.toFixed(2)}</span><small>per ${esc(p.per)}</small></button>`).join("") : "Plans couldn't load. Refresh and try again.";
+      box.onclick = async e=>{ const b = e.target.closest("[data-plan]"); if (!b) return; box.querySelectorAll("button").forEach(x=>x.disabled = true); gateStatus("Opening secure checkout…");
+        try { location.href = await payCall("/checkout", {plan:b.dataset.plan}); } catch(err) { gateStatus(err.message, true); box.querySelectorAll("button").forEach(x=>x.disabled = false); } };
+      if ($("jjPayLater")) $("jjPayLater").onclick = ()=>{ hideGate(); done(false); };
+      if ($("jjPayOut")) $("jjPayOut").onclick = async ()=>{ try { await auth.signOut(); } catch(e){} location.reload(); };
+      // a finished checkout shows up here a few seconds later, when Stripe tells the payment worker
+      const stop = uref.onSnapshot(d=>{ const x = d.exists ? d.data() : {}; if (subActive(x.sub)) { stop(); gateStatus("Payment received. Welcome!"); history.replaceState(null, "", location.pathname + location.hash); setTimeout(()=>done(true), 700); } }, ()=>{});
+    });
+  }
+  async function openBilling(){ try { location.href = await payCall("/portal"); } catch(e) { alert(e.message); } }
   // Accounts made with Google set a password once, so they can sign in with email and password from now on.
   function gateSetPassword(u){
     return new Promise(done=>{
@@ -168,26 +212,8 @@
   const hasProgress = o => o && (Object.keys(o.ans||{}).length || Object.keys(o.notes||{}).length || Object.keys(o.flag||{}).length || (o.tests||[]).length || (o.anki||[]).length || Object.keys(o.hl||{}).length);
   const isAdmin = u => !!u && !!u.email && ADMINS.includes(u.email.toLowerCase());
 
-  // Combine two saved states. Lists/maps are unioned; on a clash `winner` ("a" or "b") is kept.
-  function merge(a, b, winner){
-    const W = winner==="a" ? a : b, L = winner==="a" ? b : a;
-    const out = Object.assign({}, L, W);
-    const MAPS = ["use","copied","bjg","ans","sel","strike","flag","notes","nimg","hl","ghl","order","qtime","first","chgq","posId","pos","scr","qshuf","snap","curBy","fu","S_unused"];
-    MAPS.forEach(k=>{ if (L[k] || W[k]) out[k] = Object.assign({}, L[k]||{}, W[k]||{}); });
-    if (L.qtime || W.qtime) { out.qtime = Object.assign({}, out.qtime); Object.keys(L.qtime||{}).forEach(id=>{ out.qtime[id] = Math.max(+(L.qtime||{})[id]||0, +(W.qtime||{})[id]||0); }); }
-    out.anki = Array.from(new Set([...(W.anki||[]), ...(L.anki||[])]));
-    out.ac = ((W.ac||[]).length >= (L.ac||[]).length ? W.ac : L.ac) || [];
-    // practice tests: keep both sets; renumber any id clash
-    const tests = (W.tests||[]).map(t=>Object.assign({}, t)), used = new Set(tests.map(t=>t.id));
-    let seq = Math.max(0, +W.testSeq||0, +L.testSeq||0, ...tests.map(t=>+t.id||0));
-    (L.tests||[]).forEach(t=>{
-      const same = tests.find(x=>x.id===t.id && x.name===t.name && JSON.stringify(x.ids)===JSON.stringify(t.ids));
-      if (same) return;
-      const c = Object.assign({}, t); if (used.has(c.id)) c.id = ++seq; used.add(c.id); tests.push(c);
-    });
-    out.tests = tests; out.testSeq = Math.max(seq, ...tests.map(t=>+t.id||0), 0);
-    return out;
-  }
+  // Combining two saved states lives in sync-merge.js, so the site and tests/check.py run the same code.
+  const merge = (a, b, winner) => window.JJ_MERGE(a, b, winner);
 
   function reloadWith(stateStr){
     // a merged copy of the same person's progress is applied in place (no second page load), unless a timed block is running
@@ -286,6 +312,11 @@
       return;
     }
 
+    // ---- subscription: new accounts pay after their free trial ----
+    PAYST = payState(u, d0);
+    if (PAYST.need) { const ok = await gatePay(true); if (!ok) return; PAYST = {need:false, paid:true}; }
+    else if (new URLSearchParams(location.search).get("paid") === "1" && !PAYST.paid && PAY.url) { const ok = await gatePay(false, PAYST.trial||0); if (ok) PAYST = {need:false, paid:true}; }
+
     // ---- progress ----
     let cloud = null;
     try { const p = await pref.get(); cloud = p.exists ? p.data() : null; } catch(e) { console.warn("JJ progress read failed", e); }
@@ -339,9 +370,11 @@
     const init = (user.displayName || user.email || "?").trim().charAt(0).toUpperCase();
     el.innerHTML = `<span class="av">${user.photoURL ? `<img src="${user.photoURL}" alt="" referrerpolicy="no-referrer">` : init}</span>
       <span class="who"><b>${esc(user.displayName || "Signed in")}</b><span>${esc(user.email || "")}</span><span class="jjsync" id="jjSyncTime">Sync on</span></span>
-      ${isAdmin(user) ? `<a href="admin.html" target="jjadmin" id="jjAdminLink" title="See who uses the site">Admin</a>` : ""}${user.email && !(user.providerData||[]).some(p=>p && p.providerId==="password") ? `<button id="jjSetPwBtn" title="Optional: also sign in with your email and a password">Set password</button>` : ""}<button id="jjSignOut" title="Sign out">Sign out</button>`;
+      ${isAdmin(user) ? `<a href="admin.html" target="jjadmin" id="jjAdminLink" title="See who uses the site">Admin</a>` : ""}${user.email && !(user.providerData||[]).some(p=>p && p.providerId==="password") ? `<button id="jjSetPwBtn" title="Optional: also sign in with your email and a password">Set password</button>` : ""}${PAYST.trial ? `<button id="jjSubBtn" title="Your free trial ends in ${PAYST.trial} day${PAYST.trial===1?"":"s"}">Subscribe · ${PAYST.trial}d left</button>` : PAYST.paid ? `<button id="jjBillBtn" title="Change plan, card or cancel">Billing</button>` : ""}<button id="jjSignOut" title="Sign out">Sign out</button>`;
     $("jjSignOut").onclick = signOut;
     if ($("jjSetPwBtn")) $("jjSetPwBtn").onclick = ()=>gateSetPassword(user);
+    if ($("jjSubBtn")) $("jjSubBtn").onclick = ()=>gatePay(false, PAYST.trial).then(ok=>{ if (ok) { PAYST = {need:false, paid:true}; hideGate(); accountChip(); } });
+    if ($("jjBillBtn")) $("jjBillBtn").onclick = openBilling;
     samsLink(el, user);
     if (isAdmin(user) && !window.JJ_PENDWATCH) {                       // admins see how many people are waiting for approval
       window.JJ_PENDWATCH = db.collection("users").where("approved", "==", false).onSnapshot(sn=>{

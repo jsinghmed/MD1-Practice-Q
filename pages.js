@@ -873,7 +873,7 @@
     if (ds.jptog) { p[ds.jptog] = !p[ds.jptog]; flush(); return; }
     if (ds.jphours) { p.hours = Math.max(1, Math.min(14, p.hours + +ds.jphours)); flush(); return; }
     if (ds.jpsubj) { p.subj[ds.jpsubj] = p.subj[ds.jpsubj] ? 0 : 1; flush(); return; }
-    if (ds.jpdel) { p.blocks = p.blocks.filter(b => b.id !== ds.jpdel); flush(); return; }
+    if (ds.jpdel) { p.blocks = p.blocks.filter(b => b.id !== ds.jpdel); if (window.JJ_TOMBSTONE) JJ_TOMBSTONE(p, ds.jpdel); flush(); return; }
     if (ds.jpreset !== undefined) { ["hours","iv","anki","pre","ramp","rest","subj"].forEach(k => p[k] = JSON.parse(JSON.stringify(DEF[k]))); flush(); A.toast("Planner reset to the JJ Method defaults"); return; }
     if (ds.jptab) { dashTab = ds.jptab; A.rerender(); return; }
     if (ds.jpkind !== undefined) { toolKind = ds.jpkind; J.toolsPage(); return; }

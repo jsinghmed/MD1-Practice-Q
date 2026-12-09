@@ -317,6 +317,14 @@ def main():
         for cls, disp in top:
             if cls in seen and seen[cls] != disp: issue("syntax", f"CSS class .{cls} is defined twice with different layouts ({seen[cls]} and {disp})")
             seen.setdefault(cls, disp)
+        # two devices, one account: combining their saved state must never lose planner work
+        r = subprocess.run(["node", os.path.join(ROOT, "tests", "merge_test.js")], capture_output=True, text=True)
+        if r.returncode: issue("syntax", "sync merge: " + (r.stdout + r.stderr).strip().replace("\n", " ")[:300])
+        src = open(os.path.join(ROOT, "sync-merge.js"), encoding="utf-8").read()
+        if "mergePlan" not in src: issue("syntax", "sync-merge.js no longer merges the planner block by block")
+        if re.search(r"function merge\s*\(a, b, winner\)", open(os.path.join(ROOT, "auth.js"), encoding="utf-8").read()):
+            issue("syntax", "auth.js has its own copy of merge again; it must use JJ_MERGE from sync-merge.js")
+
         # an approved account never lapses (owner decision, Dec 2026): no inactivity rule may send anyone back to re-request
         for f in ("auth.js", "admin.html"):
             src = open(os.path.join(ROOT, f), encoding="utf-8").read()
