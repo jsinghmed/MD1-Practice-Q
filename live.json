@@ -48,36 +48,20 @@
    "t": "2026-12-08T09:13:15Z"
   },
   "usmle": {
-   "task": "Mehlman Embryology",
+   "task": "Mehlman Histology",
    "steps": [
     {
-     "t": "2026-12-09T00:09:11Z",
-     "text": "Parsing the Mehlman Embryology doc"
-    },
-    {
-     "t": "2026-12-09T00:09:56Z",
-     "text": "Packed 98 Embryology questions; wiring into the Mehlman box"
-    },
-    {
-     "t": "2026-12-09T00:12:05Z",
-     "text": "Mehlman Embryology added"
+     "t": "2026-12-09T00:37:06Z",
+     "text": "Parsing the Mehlman Histology doc"
     }
    ],
    "robot": "Librarian",
-   "state": "done",
-   "step": "Mehlman Embryology added",
-   "t": "2026-12-09T00:12:05Z"
+   "state": "working",
+   "step": "Parsing the Mehlman Histology doc",
+   "t": "2026-12-09T00:37:06Z"
   }
  },
  "feed": [
-  {
-   "t": "2026-12-07T01:08:47Z",
-   "desk": "qbank",
-   "robot": "Mechanic",
-   "state": "working",
-   "task": "Question Status sidebar",
-   "text": "Widening the sidebar and fixing the flag layout"
-  },
   {
    "t": "2026-12-07T01:09:44Z",
    "desk": "qbank",
@@ -549,7 +533,15 @@
    "state": "done",
    "task": "Mehlman Embryology",
    "text": "Mehlman Embryology added"
+  },
+  {
+   "t": "2026-12-09T00:37:06Z",
+   "desk": "usmle",
+   "robot": "Librarian",
+   "state": "working",
+   "task": "Mehlman Histology",
+   "text": "Parsing the Mehlman Histology doc"
   }
  ],
- "updated": "2026-12-09T00:12:05Z"
+ "updated": "2026-12-09T00:37:06Z"
 }
