@@ -100,7 +100,8 @@
         "Make the NBME Biochemistry percent-correct live, starting from the percentages in the document",
         "Write library overviews for Pathophysiology (176 topics), then Anatomy (195 topics)",
         "Fix the one library entry that still has quiz-style wording",
-        "Optional: link MSK and other courses, or link at question level instead of lecture level"
+        "Optional: link MSK and other courses, or link at question level instead of lecture level",
+        "AI Tutor for Mehlman Embryology (98 questions) and Mehlman Histology once it is added (not started, owner said wait)"
       ],
       "waiting": [
         "Pick the module-switcher redesign (recommended: two-column menu with progress and a search box)",
