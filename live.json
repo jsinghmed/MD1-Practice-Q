@@ -61,23 +61,19 @@
     {
      "t": "2026-12-09T00:47:49Z",
      "text": "USMLE load sped up"
+    },
+    {
+     "t": "2026-12-09T00:50:31Z",
+     "text": "Splitting explanations and AI Tutor text out of the question files so chips load in seconds"
     }
    ],
    "robot": "Mechanic",
-   "state": "done",
-   "step": "USMLE load sped up",
-   "t": "2026-12-09T00:47:49Z"
+   "state": "working",
+   "step": "Splitting explanations and AI Tutor text out of the question files so chips load in seconds",
+   "t": "2026-12-09T00:50:31Z"
   }
  },
  "feed": [
-  {
-   "t": "2026-12-07T01:16:22Z",
-   "desk": "usmle",
-   "robot": "Librarian",
-   "state": "done",
-   "task": "NBME chip per CRS subject from Form 27",
-   "text": "NBME chip on 5 CRS subjects (30 Form 27 questions)"
-  },
   {
    "t": "2026-12-07T01:25:13Z",
    "desk": "usmle",
@@ -549,7 +545,15 @@
    "state": "done",
    "task": "USMLE load speed",
    "text": "USMLE load sped up"
+  },
+  {
+   "t": "2026-12-09T00:50:31Z",
+   "desk": "usmle",
+   "robot": "Mechanic",
+   "state": "working",
+   "task": "USMLE load speed",
+   "text": "Splitting explanations and AI Tutor text out of the question files so chips load in seconds"
   }
  ],
- "updated": "2026-12-09T00:47:49Z"
+ "updated": "2026-12-09T00:50:31Z"
 }
