@@ -1964,7 +1964,7 @@ const REVIEW_BY_K = Object.fromEntries(REVIEW.concat([{k:"c100", label:"In 100 C
 function course(){ return COURSE_BY_ID[S.course]; }
 // USMLE module: two sets, "USMLE style" and "NBME style" (prefix usnb). S.usmSet picks one; empty = the two boxes.
 function usmF(){ return S.course==="usmle" ? S.usmSet : null; }
-function usmSetOf(pfx){ return /^usn[bpe]$/.test(pfx) ? "nbme" : /^usf\d/.test(pfx) ? "forms" : "usmle"; }   // usmle = UWorld, nbme = Mehlman, forms = NBME forms (one section per form)
+function usmSetOf(pfx){ return /^usn[bpeh]$/.test(pfx) ? "nbme" : /^usf\d/.test(pfx) ? "forms" : "usmle"; }   // usmle = UWorld, nbme = Mehlman, forms = NBME forms (one section per form)
 function usmIn(pfx, k){ return usmSetOf(pfx) === k; }
 function courseQ(){ const f = usmF(); return f ? course().items.filter(q=>usmIn(q.pfx, f)) : course().items; }
 function courseSecs(){ const f = usmF(); return f ? course().sections.filter(x=>usmIn(x.prefix, f)) : course().sections; }
@@ -4231,7 +4231,7 @@ function xpBlock(q, o, pick){
   return h + `</div></div>`;
 }
 const UW_SUBJ = {ph:"Physiology", bc:"Biochemistry", pp:"Pathophysiology", gn:"Genetics", em:"Embryology", an:"Anatomy", im:"Immunology", hi:"Histology"};
-function mehlBoxSet(q){ return /^(usn[bpe]|usf\d|us(ph|bc|pp|gn|em|an|im|hi)\d)/.test(String(q.id)); }
+function mehlBoxSet(q){ return /^(usn[bpeh]|usf\d|us(ph|bc|pp|gn|em|an|im|hi)\d)/.test(String(q.id)); }
 function uworldBoxes(q, letter){
   const id = String(q.id), eh = String(q.eh), subj = UW_SUBJ[id.slice(2,4)] || "";
   const i = eh.search(/<p>\s*\(Choices?\s/), key = String(q.key||"").replace(/^Educational (takeaway|objective):\s*/i,"").trim();
@@ -4257,7 +4257,7 @@ function mehlPhysBoxes(q, letterOv){
   if (/^us(ph|bc|pp|gn|em|an|im|hi)\d/.test(String(q.id))) return uworldBoxes(q, letterOv || LET[q.a] || "");
   const id = String(q.id), ps = String(q.eh).match(/<p>[\s\S]*?<\/p>/g) || [];
   const fm = id.match(/^usf(\d\d)/) || [0,""];
-  const subj = /^usnp/.test(id) ? "Physiology" : /^usnb/.test(id) ? "Biochemistry" : /^usne/.test(id) ? "Embryology" : "NBME Form " + fm[1];
+  const subj = /^usnp/.test(id) ? "Physiology" : /^usnb/.test(id) ? "Biochemistry" : /^usne/.test(id) ? "Embryology" : /^usnh/.test(id) ? "Histology" : "NBME Form " + fm[1];
   const letter = ((ps[0]||"").match(/Correct Answer:\s*([A-L])/)||[])[1] || ((ps[0]||"").match(/correct answer is ([A-L])/i)||[])[1] || LET[(q.c||[]).indexOf(q.a)] || "";
   const hasHead = /^<p><b>Correct Answer:/.test(ps[0]||"");
   const body = [], wrong = [];
