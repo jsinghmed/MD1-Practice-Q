@@ -65,23 +65,19 @@
     {
      "t": "2026-12-09T00:50:31Z",
      "text": "Splitting explanations and AI Tutor text out of the question files so chips load in seconds"
+    },
+    {
+     "t": "2026-12-09T00:52:40Z",
+     "text": "Cutting pictures and explanations into small pieces so a chip only loads what it needs"
     }
    ],
    "robot": "Mechanic",
    "state": "working",
-   "step": "Splitting explanations and AI Tutor text out of the question files so chips load in seconds",
-   "t": "2026-12-09T00:50:31Z"
+   "step": "Cutting pictures and explanations into small pieces so a chip only loads what it needs",
+   "t": "2026-12-09T00:52:40Z"
   }
  },
  "feed": [
-  {
-   "t": "2026-12-07T01:25:13Z",
-   "desk": "usmle",
-   "robot": "Builder",
-   "state": "working",
-   "task": "Subject-level UWorld, Mehlman and NBME chips",
-   "text": "Checking how the subject chips render"
-  },
   {
    "t": "2026-12-07T01:26:59Z",
    "desk": "usmle",
@@ -553,7 +549,15 @@
    "state": "working",
    "task": "USMLE load speed",
    "text": "Splitting explanations and AI Tutor text out of the question files so chips load in seconds"
+  },
+  {
+   "t": "2026-12-09T00:52:40Z",
+   "desk": "usmle",
+   "robot": "Mechanic",
+   "state": "working",
+   "task": "USMLE load speed",
+   "text": "Cutting pictures and explanations into small pieces so a chip only loads what it needs"
   }
  ],
- "updated": "2026-12-09T00:50:31Z"
+ "updated": "2026-12-09T00:52:40Z"
 }
