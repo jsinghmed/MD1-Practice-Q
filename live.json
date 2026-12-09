@@ -53,23 +53,19 @@
     {
      "t": "2026-12-09T00:40:49Z",
      "text": "Measuring where the USMLE load time goes"
+    },
+    {
+     "t": "2026-12-09T00:44:05Z",
+     "text": "Found it: picture downloads compete with the chips; reproduced 105s on a slow link. Fixing"
     }
    ],
    "robot": "Mechanic",
    "state": "working",
-   "step": "Measuring where the USMLE load time goes",
-   "t": "2026-12-09T00:40:49Z"
+   "step": "Found it: picture downloads compete with the chips; reproduced 105s on a slow link. Fixing",
+   "t": "2026-12-09T00:44:05Z"
   }
  },
  "feed": [
-  {
-   "t": "2026-12-07T01:14:56Z",
-   "desk": "usmle",
-   "robot": "Librarian",
-   "state": "working",
-   "task": "NBME chip per CRS subject from Form 27",
-   "text": "Looking at the CRS subjects"
-  },
   {
    "t": "2026-12-07T01:15:48Z",
    "desk": "usmle",
@@ -541,7 +537,15 @@
    "state": "working",
    "task": "USMLE load speed",
    "text": "Measuring where the USMLE load time goes"
+  },
+  {
+   "t": "2026-12-09T00:44:05Z",
+   "desk": "usmle",
+   "robot": "Mechanic",
+   "state": "working",
+   "task": "USMLE load speed",
+   "text": "Found it: picture downloads compete with the chips; reproduced 105s on a slow link. Fixing"
   }
  ],
- "updated": "2026-12-09T00:40:49Z"
+ "updated": "2026-12-09T00:44:05Z"
 }
