@@ -11,12 +11,16 @@
     {
      "t": "2026-12-09T13:37:34Z",
      "text": "Rewrote the sync merge so planner blocks combine one by one; added merge tests"
+    },
+    {
+     "t": "2026-12-09T13:53:53Z",
+     "text": "Planner sync fix is live; blocks and ticks survive a second device"
     }
    ],
    "robot": "Mechanic",
-   "state": "working",
-   "step": "Rewrote the sync merge so planner blocks combine one by one; added merge tests",
-   "t": "2026-12-09T13:37:34Z"
+   "state": "done",
+   "step": "Planner sync fix is live; blocks and ticks survive a second device",
+   "t": "2026-12-09T13:53:53Z"
   },
   "sams": {
    "task": "SAMS routine check",
@@ -54,14 +58,6 @@
   }
  },
  "feed": [
-  {
-   "t": "2026-12-07T03:05:16Z",
-   "desk": "qbank",
-   "robot": "Guard",
-   "state": "done",
-   "task": "Restore wrongly lapsed accounts",
-   "text": "Admin page now restores wrongly lapsed accounts (quiet update)"
-  },
   {
    "t": "2026-12-07T03:14:17Z",
    "desk": "usmle",
@@ -533,7 +529,15 @@
    "state": "working",
    "task": "Planner sync merge fix",
    "text": "Rewrote the sync merge so planner blocks combine one by one; added merge tests"
+  },
+  {
+   "t": "2026-12-09T13:53:53Z",
+   "desk": "qbank",
+   "robot": "Mechanic",
+   "state": "done",
+   "task": "Planner sync merge fix",
+   "text": "Planner sync fix is live; blocks and ticks survive a second device"
   }
  ],
- "updated": "2026-12-09T13:37:34Z"
+ "updated": "2026-12-09T13:53:53Z"
 }
