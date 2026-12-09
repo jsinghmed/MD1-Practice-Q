@@ -48,36 +48,20 @@
    "t": "2026-12-08T09:13:15Z"
   },
   "usmle": {
-   "task": "Mehlman Histology",
+   "task": "USMLE load speed",
    "steps": [
     {
-     "t": "2026-12-09T00:37:06Z",
-     "text": "Parsing the Mehlman Histology doc"
-    },
-    {
-     "t": "2026-12-09T00:38:16Z",
-     "text": "Packed 263 Histology questions; linking to CRS Histology lectures"
-    },
-    {
-     "t": "2026-12-09T00:38:58Z",
-     "text": "Mehlman Histology added"
+     "t": "2026-12-09T00:40:49Z",
+     "text": "Measuring where the USMLE load time goes"
     }
    ],
-   "robot": "Librarian",
-   "state": "done",
-   "step": "Mehlman Histology added",
-   "t": "2026-12-09T00:38:58Z"
+   "robot": "Mechanic",
+   "state": "working",
+   "step": "Measuring where the USMLE load time goes",
+   "t": "2026-12-09T00:40:49Z"
   }
  },
  "feed": [
-  {
-   "t": "2026-12-07T01:10:27Z",
-   "desk": "usmle",
-   "robot": "Builder",
-   "state": "done",
-   "task": "NBME box: Form 27 (200 questions) with AI Tutor",
-   "text": "NBME box with Form 27 and AI Tutor button is live"
-  },
   {
    "t": "2026-12-07T01:14:56Z",
    "desk": "usmle",
@@ -549,7 +533,15 @@
    "state": "done",
    "task": "Mehlman Histology",
    "text": "Mehlman Histology added"
+  },
+  {
+   "t": "2026-12-09T00:40:49Z",
+   "desk": "usmle",
+   "robot": "Mechanic",
+   "state": "working",
+   "task": "USMLE load speed",
+   "text": "Measuring where the USMLE load time goes"
   }
  ],
- "updated": "2026-12-09T00:38:58Z"
+ "updated": "2026-12-09T00:40:49Z"
 }
