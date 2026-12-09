@@ -48,32 +48,20 @@
    "t": "2026-12-08T09:13:15Z"
   },
   "usmle": {
-   "task": "NBME Form 25",
+   "task": "Mehlman Embryology",
    "steps": [
     {
-     "t": "2026-12-08T23:51:45Z",
-     "text": "Pushing Form 25 to the USMLE bank"
-    },
-    {
-     "t": "2026-12-08T23:51:57Z",
-     "text": "NBME Form 25 added"
+     "t": "2026-12-09T00:09:11Z",
+     "text": "Parsing the Mehlman Embryology doc"
     }
    ],
    "robot": "Librarian",
-   "state": "done",
-   "step": "NBME Form 25 added",
-   "t": "2026-12-08T23:51:57Z"
+   "state": "working",
+   "step": "Parsing the Mehlman Embryology doc",
+   "t": "2026-12-09T00:09:11Z"
   }
  },
  "feed": [
-  {
-   "t": "2026-12-07T01:07:23Z",
-   "desk": "usmle",
-   "robot": "Builder",
-   "state": "working",
-   "task": "NBME box: Form 27 (200 questions) with AI Tutor",
-   "text": "Adding the NBME box and AI Tutor button to the site"
-  },
   {
    "t": "2026-12-07T01:07:34Z",
    "desk": "qbank",
@@ -545,7 +533,15 @@
    "state": "done",
    "task": "NBME Form 25",
    "text": "NBME Form 25 added"
+  },
+  {
+   "t": "2026-12-09T00:09:11Z",
+   "desk": "usmle",
+   "robot": "Librarian",
+   "state": "working",
+   "task": "Mehlman Embryology",
+   "text": "Parsing the Mehlman Embryology doc"
   }
  ],
- "updated": "2026-12-08T23:51:57Z"
+ "updated": "2026-12-09T00:09:11Z"
 }
