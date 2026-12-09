@@ -2,25 +2,17 @@
  "about": "Live status for the SAMS office, written by tests/live_status.py. Public: no names, emails or keys.",
  "work": {
   "qbank": {
-   "task": "Regulation of Respiration lecture",
+   "task": "Planner sync merge fix",
    "steps": [
     {
-     "t": "2026-12-08T18:23:04Z",
-     "text": "Wrote 17 lecture questions with slide figures"
-    },
-    {
-     "t": "2026-12-08T18:37:14Z",
-     "text": "Wired Lecture 20: chips, guide, NBME bank, related questions"
-    },
-    {
-     "t": "2026-12-08T18:52:29Z",
-     "text": "Lecture 20 Regulation of Respiration is live (2026-12-08a)"
+     "t": "2026-12-09T13:35:56Z",
+     "text": "Found that S.plan is replaced wholesale when two devices sync"
     }
    ],
-   "robot": "Builder",
-   "state": "done",
-   "step": "Lecture 20 Regulation of Respiration is live (2026-12-08a)",
-   "t": "2026-12-08T18:52:29Z"
+   "robot": "Mechanic",
+   "state": "working",
+   "step": "Found that S.plan is replaced wholesale when two devices sync",
+   "t": "2026-12-09T13:35:56Z"
   },
   "sams": {
    "task": "SAMS routine check",
@@ -58,14 +50,6 @@
   }
  },
  "feed": [
-  {
-   "t": "2026-12-07T02:54:00Z",
-   "desk": "qbank",
-   "robot": "Guard",
-   "state": "done",
-   "task": "Re-request bug",
-   "text": "Early re-request bug fixed (quiet update)"
-  },
   {
    "t": "2026-12-07T03:04:49Z",
    "desk": "qbank",
@@ -537,7 +521,15 @@
    "state": "done",
    "task": "SAMS routine check",
    "text": "Routine checked: all green, Dr. Sage date updated"
+  },
+  {
+   "t": "2026-12-09T13:35:56Z",
+   "desk": "qbank",
+   "robot": "Mechanic",
+   "state": "working",
+   "task": "Planner sync merge fix",
+   "text": "Found that S.plan is replaced wholesale when two devices sync"
   }
  ],
- "updated": "2026-12-09T09:17:55Z"
+ "updated": "2026-12-09T13:35:56Z"
 }
