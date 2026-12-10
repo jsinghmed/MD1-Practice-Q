@@ -36,32 +36,20 @@
    "t": "2026-12-10T08:42:27Z"
   },
   "usmle": {
-   "task": "USMLE fast loading",
+   "task": "Rate NBME questions vs lectures (read-only)",
    "steps": [
     {
-     "t": "2026-12-09T00:55:43Z",
-     "text": "Verified chips-first loader, pushing"
-    },
-    {
-     "t": "2026-12-09T00:57:07Z",
-     "text": "USMLE module loads fast"
+     "t": "2026-12-10T23:03:26Z",
+     "text": "Reading NBME chips and lecture content"
     }
    ],
-   "robot": "Mechanic",
-   "state": "done",
-   "step": "USMLE module loads fast",
-   "t": "2026-12-09T00:57:07Z"
+   "robot": "Librarian",
+   "state": "working",
+   "step": "Reading NBME chips and lecture content",
+   "t": "2026-12-10T23:03:26Z"
   }
  },
  "feed": [
-  {
-   "t": "2026-12-07T08:42:04Z",
-   "desk": "sams",
-   "robot": "Bug Catcher",
-   "state": "working",
-   "task": "SAMS routine check",
-   "text": "Reading latest check results"
-  },
   {
    "t": "2026-12-07T08:59:47Z",
    "desk": "sams",
@@ -533,7 +521,15 @@
    "state": "done",
    "task": "Routine site check",
    "text": "Check-up finished: all healthy"
+  },
+  {
+   "t": "2026-12-10T23:03:26Z",
+   "desk": "usmle",
+   "robot": "Librarian",
+   "state": "working",
+   "task": "Rate NBME questions vs lectures (read-only)",
+   "text": "Reading NBME chips and lecture content"
   }
  ],
- "updated": "2026-12-10T08:42:27Z"
+ "updated": "2026-12-10T23:03:26Z"
 }
