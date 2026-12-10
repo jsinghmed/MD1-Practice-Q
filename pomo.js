@@ -20,6 +20,7 @@
   const bump = ()=>LS.set(K+"-n", {d:today(), n:cnt()+1});
   const fmt = s=>{ s = Math.max(0, Math.round(s)); return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0"); };
   const remain = ()=>st.run ? Math.max(0, (st.end-Date.now())/1000) : st.left;
+  const started = ()=>st.run || Math.round(remain()) !== st.len[st.mode]*60;
   const LAB = {focus:"Focus", short:"Short break", long:"Long break"};
   const esc = s=>String(s).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
@@ -75,6 +76,11 @@
   function setMode(m, autostart){ st.mode=m; st.left=st.len[m]*60; st.run=!!autostart; if (st.run) st.end=Date.now()+st.left*1000; save(); sync(); paint(); }
   function start(){ if (st.run) return; const r = remain(); st.run=true; st.end=Date.now()+r*1000; save(); sync(); paint(); }
   function pause(){ if (!st.run) return; st.left=remain(); st.run=false; save(); sync(); paint(); }
+  // +/- on the clock: changes THIS session only, never the lengths below. Never drops under a minute, so the
+  // timer cannot be nudged into finishing by accident; caps at three hours.
+  function nudge(mins){ const r = remain(), n = Math.min(180*60, Math.max(Math.min(r, 60), r + mins*60));
+    if (st.run) st.end = Date.now() + n*1000; else st.left = n;
+    save(); paint(); }
   function reset(){ st.run=false; st.left=st.len[st.mode]*60; save(); sync(); paint(); }
   function finish(){ chime();
     if (st.mode==="focus") { bump(); const r = st.round; st.round = r%4+1; setMode(r%4===0 ? "long" : "short", true); }
@@ -85,10 +91,10 @@
   // ---- UI
   const ICON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 3h6"/></svg>';
   const NOTE = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 18V5l10-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/></svg>';
-  function pillHTML(){ const on = st.run || remain() < st.len[st.mode]*60;
+  function pillHTML(){ const on = started();
     return `<button class="pomopill ${st.run?"run":""} ${st.mode!=="focus"?"brk":""}" data-pomo="1" title="Pomodoro timer and study music">${ICON}<span class="pt">${on ? fmt(remain()) : "Pomodoro"}</span>${st.run && st.mode==="focus" && st.music && playing() ? `<span class="pn">${NOTE}</span>` : ""}</button>`; }
   function mount(){ document.querySelectorAll(".pomoSlot").forEach(el=>{ if (!el.querySelector(".pomopill")) el.innerHTML = pillHTML(); }); }
-  function tick(){ document.querySelectorAll(".pomopill").forEach(b=>{ const on = st.run || remain() < st.len[st.mode]*60;
+  function tick(){ document.querySelectorAll(".pomopill").forEach(b=>{ const on = started();
       b.querySelector(".pt").textContent = on ? fmt(remain()) : "Pomodoro"; b.classList.toggle("run", st.run); b.classList.toggle("brk", st.mode!=="focus"); });
     const big = document.getElementById("pomoBig"); if (big) big.textContent = fmt(remain()); seekTick();
     if (st.run) { if (!document.title.startsWith("⏱")) baseTitle = document.title; document.title = "⏱ " + fmt(remain()) + " · " + LAB[st.mode]; }
@@ -96,7 +102,7 @@
   let baseTitle = document.title;
   function panelHTML(){ const t = cur(), np = playing();
     return `<div class="pomomodes">${["focus","short","long"].map(m=>`<button class="${st.mode===m?"on":""}" data-pm="${m}">${m==="focus"?"Focus":m==="short"?"Short":"Long"} ${st.len[m]}</button>`).join("")}</div>
-      <div class="pomobig" id="pomoBig">${fmt(remain())}</div>
+      <div class="pomoadj"><button data-pn="-5" title="Take 5 minutes off this session" aria-label="Five minutes less">\u2212\u20095</button><div class="pomobig" id="pomoBig">${fmt(remain())}</div><button data-pn="5" title="Add 5 minutes to this session" aria-label="Five minutes more">+\u20095</button></div>
       <div class="pomolab">${st.mode==="focus" ? `Round ${st.round} of 4 · focus` : LAB[st.mode]}</div>
       <div class="pomoctl"><button class="pgo" data-pa="${st.run?"pause":"start"}">${st.run?"Pause":"Start"}</button><button data-pa="reset">Reset</button><button data-pa="skip" title="Skip to the next session">Skip</button></div>
       <div class="pomomus">
@@ -122,6 +128,7 @@
   document.addEventListener("click", e=>{
     const p = e.target.closest(".pomopill"); if (p) { e.preventDefault(); open(p); return; }
     if (!panel) return; if (!panel.contains(e.target)) { close(); return; }
+    const n = e.target.closest("[data-pn]"); if (n) { nudge(+n.dataset.pn); return; }
     const m = e.target.closest("[data-pm]"); if (m) { setMode(m.dataset.pm, false); return; }
     const a = e.target.closest("[data-pa]"); if (a) { const k = a.dataset.pa;
       if (k==="start") start(); else if (k==="pause") pause(); else if (k==="reset") reset();
