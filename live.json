@@ -2,21 +2,17 @@
  "about": "Live status for the SAMS office, written by tests/live_status.py. Public: no names, emails or keys.",
  "work": {
   "qbank": {
-   "task": "Stop the admin sweep demoting active accounts",
+   "task": "Preload question images before a set opens",
    "steps": [
     {
-     "t": "2026-12-11T01:32:29Z",
-     "text": "Fixing the approval sweep and pushing quietly"
-    },
-    {
-     "t": "2026-12-11T01:32:57Z",
-     "text": "Approval sweep can no longer demote an active account"
+     "t": "2026-12-11T03:03:48Z",
+     "text": "Pushing the image preload gate quietly"
     }
    ],
-   "robot": "Guard",
-   "state": "done",
-   "step": "Approval sweep can no longer demote an active account",
-   "t": "2026-12-11T01:32:57Z"
+   "robot": "Mechanic",
+   "state": "working",
+   "step": "Pushing the image preload gate quietly",
+   "t": "2026-12-11T03:03:48Z"
   },
   "sams": {
    "task": "Routine site check",
@@ -50,14 +46,6 @@
   }
  },
  "feed": [
-  {
-   "t": "2026-12-07T20:55:40Z",
-   "desk": "usmle",
-   "robot": "Librarian",
-   "state": "done",
-   "task": "Rename Mehlman set labels",
-   "text": "Set labels renamed"
-  },
   {
    "t": "2026-12-07T21:01:43Z",
    "desk": "usmle",
@@ -529,7 +517,15 @@
    "state": "done",
    "task": "Stop the admin sweep demoting active accounts",
    "text": "Approval sweep can no longer demote an active account"
+  },
+  {
+   "t": "2026-12-11T03:03:48Z",
+   "desk": "qbank",
+   "robot": "Mechanic",
+   "state": "working",
+   "task": "Preload question images before a set opens",
+   "text": "Pushing the image preload gate quietly"
   }
  ],
- "updated": "2026-12-11T01:32:57Z"
+ "updated": "2026-12-11T03:03:48Z"
 }
