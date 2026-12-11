@@ -1346,7 +1346,13 @@ button.dst:hover{background:var(--hover)}
 .dban{display:flex;align-items:center;justify-content:space-between;gap:16px;background:linear-gradient(135deg,var(--res-a),var(--res-b));border:1px solid var(--res-line);border-radius:14px;padding:18px 22px;margin-bottom:22px;color:var(--res-t)}
 .mockban .mockmeta{font-size:12.5px;color:var(--res-sub);margin-top:6px}.mockbtns{display:flex;gap:8px;flex-wrap:wrap}
 .mockgrp{font-size:13px;font-weight:600;color:var(--res-t);margin:14px 0 6px;padding-bottom:5px;border-bottom:1px solid var(--res-line)}
-.mockban.ingrp{margin-left:10px}.dgo2.ghost{background:transparent;border:1px solid var(--res-line);color:var(--res-t)}
+.mockban.ingrp{margin-left:10px}
+.astabs{display:flex;gap:4px;margin:0 0 14px;border-bottom:1px solid var(--res-line)}
+.astab{appearance:none;background:transparent;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:9px 15px;font:inherit;font-size:14px;font-weight:600;color:var(--res-sub);cursor:pointer}
+.astab:hover{color:var(--res-a)}
+.astab.on{color:var(--res-a);border-bottom-color:var(--res-a)}
+.asforms{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 16px}
+.asforms .pchip.on{border-color:var(--res-a);color:var(--res-a);font-weight:600}.dgo2.ghost{background:transparent;border:1px solid var(--res-line);color:var(--res-t)}
 .dban .dl{color:var(--res-sub);margin-bottom:6px}
 .dbt{font-size:19px;font-weight:650}.dbt span{font-size:14.5px;font-weight:400;color:var(--res-sub)}
 .dgo2{flex:none;background:var(--res-t);color:var(--res-a);border:none;font-weight:700;padding:10px 20px;border-radius:9px;font-size:14px}
@@ -4989,7 +4995,17 @@ function renderAssess(){
   const ms = (window.JJ_MOCKS||[]).filter(m=>m.course===S.course);
   if (!ms.length) { showPage(`<div class="page dash2 asp"><div class="card dcard pempty big">No mock exams for ${esc(course().name)} yet.</div></div>`); return; }
   const m = ms.find(x=>x.id===S.mockV) || ms[0], ids = m.ids.filter(id=>byId[id]), mine = S.tests.filter(t=>t.mock===m.id);
-  let h = `<div class="page dash2 asp"><div class="card dcard asmock"><span class="wntag">MOCK EXAM</span><h2 class="ash2">${esc(m.title)}</h2>
+  // One tab per exam (Formative, Summative), then one chip per form inside it.
+  const gname = x => x.grp || "Mock exam", groups = [];
+  ms.forEach(x=>{ let g = groups.find(y=>y.name===gname(x)); if (!g) groups.push(g = {name:gname(x), items:[]}); g.items.push(x); });
+  const cur = groups.find(g=>g.items.some(x=>x.id===m.id)) || groups[0];
+  let h = `<div class="page dash2 asp">`;
+  if (groups.length > 1) h += `<div class="astabs">` + groups.map(g=>
+    `<button class="astab${g===cur?" on":""}" data-mockv="${esc((g.items.find(x=>x.id===S.mockV)||g.items[0]).id)}">${esc(g.name)}</button>`).join("") + `</div>`;
+  const label = x => x.short || (x.title.match(/(?:Form|Version) \w+$/) || [x.title])[0];
+  if (cur.items.length > 1) h += `<div class="asforms">` + cur.items.map(x=>
+    `<button class="pchip${x.id===m.id?" on":""}" data-mockv="${esc(x.id)}">${esc(label(x))}</button>`).join("") + `</div>`;
+  h += `<div class="card dcard asmock"><span class="wntag">${esc(gname(m).toUpperCase())}</span><h2 class="ash2">${esc(m.title)}</h2>
     <div class="asfacts"><div><b>${ids.length}</b><small>questions</small></div><div><b>${fmtTime(ids.length*m.per)}</b><small>timed</small></div><div><b>${m.parts.length}</b><small>subjects</small></div></div>
     <div class="asparts">${m.parts.map(p=>`<span class="pchip">${esc(p[0])} · ${p[1]}</span>`).join("")}</div>
     <p class="sub" style="margin:14px 0 18px">Runs like the real exam: timed, exam-style screen, and a score report at the end.</p>
@@ -7143,7 +7159,7 @@ window.JJ_STATS = function(st){
 // ---- Updates: version.json says which version is live. When it's newer than this page, a card offers a refresh
 // (skips the logo intro). After a refresh to a new version, "What's new" lists every change since the last one seen.
 const JJ_VERSION = "2026-12-10a";
-const JJ_BUILD = "20261211003953";      // changes on every push, quiet ones included
+const JJ_BUILD = "20261211004650";      // changes on every push, quiet ones included
 const UPD_ICON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>';
 let updLater = "";
 async function updFetch(){ const r = await fetch("version.json?t=" + Date.now(), {cache:"no-store"}); if (!r.ok) throw new Error(r.status); return r.json(); }
