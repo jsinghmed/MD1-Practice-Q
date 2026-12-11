@@ -1344,7 +1344,9 @@ button.dst:hover{background:var(--hover)}
 .dst span{font-size:12.5px;color:var(--muted)}
 .dst .g{color:var(--green)}.dst .r{color:var(--red)}.dst .y{color:var(--flag)}
 .dban{display:flex;align-items:center;justify-content:space-between;gap:16px;background:linear-gradient(135deg,var(--res-a),var(--res-b));border:1px solid var(--res-line);border-radius:14px;padding:18px 22px;margin-bottom:22px;color:var(--res-t)}
-.mockban .mockmeta{font-size:12.5px;color:var(--res-sub);margin-top:6px}.mockbtns{display:flex;gap:8px;flex-wrap:wrap}.dgo2.ghost{background:transparent;border:1px solid var(--res-line);color:var(--res-t)}
+.mockban .mockmeta{font-size:12.5px;color:var(--res-sub);margin-top:6px}.mockbtns{display:flex;gap:8px;flex-wrap:wrap}
+.mockgrp{font-size:13px;font-weight:600;color:var(--res-t);margin:14px 0 6px;padding-bottom:5px;border-bottom:1px solid var(--res-line)}
+.mockban.ingrp{margin-left:10px}.dgo2.ghost{background:transparent;border:1px solid var(--res-line);color:var(--res-t)}
 .dban .dl{color:var(--res-sub);margin-bottom:6px}
 .dbt{font-size:19px;font-weight:650}.dbt span{font-size:14.5px;font-weight:400;color:var(--res-sub)}
 .dgo2{flex:none;background:var(--res-t);color:var(--res-a);border:none;font-weight:700;padding:10px 20px;border-radius:9px;font-size:14px}
@@ -1633,7 +1635,7 @@ html.exm-on, html.exm-on body{overflow:hidden}
 <script src="pomo.js?v=7"></script>
 <script src="genetics-blueprint.js?v=1"></script>
 <script src="pbmr.js?v=1"></script>
-<script src="mocks.js?v=6"></script>
+<script src="mocks.js?v=7"></script>
 <script src="crs-anatomy.js?v=5"></script>
 <script src="crs-biochem.js?v=15"></script>
 <script src="crs-physiology.js?v=31"></script>
@@ -3290,7 +3292,7 @@ function renderChaps(){
     + navRow('data-act="planner"'+hid, NVI.plan, "Study Planner", "", vw==="planner"||vw==="jjm")
     + (TOOL_GROUPS[S.course] ? navRow('data-act="toolshub"', NVI.tools, "Study Tools", "", vw==="toolshub" || TOOL_VIEWS.has(vw)) : "")
     + (!mocks.length ? "" : grp("as", NVI.list, "Assessments", inAS, asO,
-        mocks.map(m=>kid(`data-mockv="${esc(m.id)}"`, m.title.replace(/^.*?(Version \w+|Form \w+)$/, "Mock Exam · $1"), vw==="assess" && S.mockV===m.id, "", "form")).join("")))
+        mocks.map(m=>kid(`data-mockv="${esc(m.id)}"`, m.grp ? m.grp+" · "+(m.short||m.title) : m.title.replace(/^.*?(Version \w+|Form \w+)$/, "Mock Exam · $1"), vw==="assess" && S.mockV===m.id, "", "form")).join("")))
     + navRow('data-act="anki"', NVI.cards, "Flashcards", (S.anki.length + S.fc.length)||"", vw==="anki")
     + navRow('data-act="notebook"'+hid, NVI.book, "My Notebook", "", vw==="notebook")
     + (mlAdmin() ? navRow('data-act="medlib"', NVS('<path d="M4 4h4v16H4zM10 4h4v16h-4z"/><path d="m16.5 4.6 3.8-1 3.2 15.5-3.8.9z"/>'), "Medical Library", "", vw==="medlib") : "")
@@ -4673,6 +4675,9 @@ function homeSearchBox(){
   return `<div class="hsearch"><span class="ic">⌕</span><input id="homeSearchIn" type="search" autocomplete="off" placeholder="Search all ${SEARCH_IDX.length} questions across FBS, MSK and CRS…"></div>`;
 }
 function mockCards(){
+  // Mocks that share a grp (the formative forms, the summative forms) sit under one
+  // heading, so it is obvious which form belongs to which exam.
+  let grp = null;
   return (window.JJ_MOCKS||[]).filter(m=>m.course===S.course).map(m=>{
     const ids = m.ids.filter(id=>byId[id]), mine = S.tests.filter(t=>t.mock===m.id), t = mine[mine.length-1];
     const meta = `${ids.length} questions · timed, ${fmtTime(ids.length*m.per)} · ` + m.parts.map(p=>p[0]+" "+p[1]).join(" · ");
@@ -4680,7 +4685,9 @@ function mockCards(){
     if (t && !t.finished) btns = `<button class="dgo2" data-go="test:${t.id}">Resume mock →</button>`;
     else if (t) btns = `<button class="dgo2" data-mockrep="${t.id}">Score report</button><button class="dgo2 ghost" data-mock="${m.id}">Retake</button>`;
     else btns = `<button class="dgo2" data-mock="${m.id}">Start timed mock →</button>`;
-    return `<div class="dban mockban"><div><div class="dl">Mock exam${t&&t.finished?" · last score "+testLabel(t):""}</div><div class="dbt">${esc(m.title)} <span>· ${esc(m.sub)}</span></div><div class="mockmeta">${esc(meta)}</div></div><div class="mockbtns">${btns}</div></div>`;
+    const head = (m.grp && m.grp !== grp) ? `<div class="mockgrp">${esc(m.grp)}</div>` : "";
+    grp = m.grp || null;
+    return head + `<div class="dban mockban${m.grp?" ingrp":""}"><div><div class="dl">${m.grp ? "Mock exam · "+esc(m.grp) : "Mock exam"}${t&&t.finished?" · last score "+testLabel(t):""}</div><div class="dbt">${esc(m.short||m.title)} <span>· ${esc(m.sub)}</span></div><div class="mockmeta">${esc(meta)}</div></div><div class="mockbtns">${btns}</div></div>`;
   }).join("");
 }
 // USMLE QBank (admins only): upload a question file into the private admin Firestore doc.
@@ -7136,7 +7143,7 @@ window.JJ_STATS = function(st){
 // ---- Updates: version.json says which version is live. When it's newer than this page, a card offers a refresh
 // (skips the logo intro). After a refresh to a new version, "What's new" lists every change since the last one seen.
 const JJ_VERSION = "2026-12-10a";
-const JJ_BUILD = "20261211000130";      // changes on every push, quiet ones included
+const JJ_BUILD = "20261211003953";      // changes on every push, quiet ones included
 const UPD_ICON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>';
 let updLater = "";
 async function updFetch(){ const r = await fetch("version.json?t=" + Date.now(), {cache:"no-store"}); if (!r.ok) throw new Error(r.status); return r.json(); }
