@@ -3131,7 +3131,7 @@ function usmLoadUI(on, msg, retry){
   if (!el) { el = document.createElement("div"); el.id = "usmLoad"; el.className = "splash usmload"; el.setAttribute("role","status");
     const lg = document.getElementById("spLogo"), c = lg ? lg.cloneNode(true) : null; if (c) { c.removeAttribute("id"); el.appendChild(c); }
     const st = document.createElement("div"); st.className = "spstat"; st.id = "usmLoadStat"; el.appendChild(st);
-    const b = document.createElement("button"); b.className = "btn"; b.id = "usmLoadBack"; b.textContent = "Back"; b.style.cssText = "margin-top:18px"; b.onclick = ()=>{ USMLE_GATE = null; usmLoadUI(false); try { setView("home"); renderAll(); } catch(e) {} }; el.appendChild(b);
+    const b = document.createElement("button"); b.className = "btn"; b.id = "usmLoadBack"; b.textContent = "Back"; b.style.cssText = "margin-top:18px"; b.onclick = ()=>{ USMLE_GATE = null; IMG_GATE = null; usmLoadUI(false); try { setView("home"); renderAll(); } catch(e) {} }; el.appendChild(b);
     document.body.appendChild(el); }
   el.classList.remove("out"); el.style.display = "";
   const st = document.getElementById("usmLoadStat"); st.innerHTML = msg; st.onclick = retry || null; st.style.cursor = retry ? "pointer" : "";
@@ -6100,6 +6100,7 @@ function renderAll(){
   if (view==="home") renderHome();
   else if (view==="quiz") {
     if (usmleGate()) return;
+    if (imgGate()) return;
     $("quizView").hidden = false; $("pageView").hidden = true; $("app").classList.remove("norail");
     renderRail(); renderTools(); renderStats(); renderCard();
   } else if (view==="builder") { view = "qbank"; renderQBank(); }
@@ -6251,6 +6252,49 @@ function fixImgs(root){
     if (window.IMG && IMG[k]) { i.dataset.k=k; i.src=IMG[k]; }
     else { const L = LAZY_IMGS.find(x=>x.re.test(k)); if (L) { i.dataset.k=k; loadLazyImgs(L.file); } }
   });
+}
+// Which lazy image files a set of questions needs. Picture files are fetched only once a
+// question has rendered, so without this a set opens on "image 1" and fills in afterwards.
+function imgFilesFor(ids){
+  const need = new Set();
+  (ids||[]).forEach(id=>{
+    const q = byId[id]; if (!q) return;
+    const keys = [];
+    if (q.img) keys.push(String(q.img).replace(/^\.\//,""));
+    (q.eimg||[]).forEach(f=>keys.push(String(f).replace(/^\.\//,"")));
+    (q.fig||[]).forEach(f=>keys.push((/\.(svg|png|jpe?g|webp)$/i.test(f) ? f : f+".jpg").replace(/^\.\//,"")));
+    keys.forEach(k=>{
+      if (window.IMG && IMG[k]) return;
+      const L = LAZY_IMGS.find(x=>x.re.test(k)); if (L) need.add(L.file);
+    });
+  });
+  return Array.from(need);
+}
+let IMG_GATE = null;
+function imgGate(){
+  const c = chap(); if (!c || !c.ids || c._imgOK) return false;
+  const files = imgFilesFor(c.ids).filter(f=>lazyState[f] !== 2);
+  if (!files.length) { c._imgOK = true; return false; }
+  if (IMG_GATE === c.key) return true;
+  IMG_GATE = c.key; usmLoadUI(true, "Loading images&hellip;");
+  let done = 0;
+  const one = f => new Promise(res=>{
+    loadLazyImgs(f);
+    const t0 = Date.now(), tick = ()=>{
+      if (lazyState[f] === 2) return res();            // loaded
+      if (lazyState[f] === undefined) return res();    // the file failed; go in without it
+      if (Date.now() - t0 > 15000) return res();       // never hold anyone out for long
+      setTimeout(tick, 80);
+    };
+    tick();
+  });
+  Promise.all(files.map(f=>one(f).then(()=>{
+    done++; if (IMG_GATE === c.key) usmLoadUI(true, "Loading images&hellip; " + Math.round(done*100/files.length) + "%");
+  }))).then(()=>{
+    if (IMG_GATE !== c.key) return;
+    IMG_GATE = null; c._imgOK = true; usmLoadUI(false); renderAll();
+  });
+  return true;
 }
 function saveStem(){
   const q = curQ(), el = $("stem"); if (!el) return;
@@ -7159,7 +7203,7 @@ window.JJ_STATS = function(st){
 // ---- Updates: version.json says which version is live. When it's newer than this page, a card offers a refresh
 // (skips the logo intro). After a refresh to a new version, "What's new" lists every change since the last one seen.
 const JJ_VERSION = "2026-12-10a";
-const JJ_BUILD = "20261211013233";      // changes on every push, quiet ones included
+const JJ_BUILD = "20261211030353";      // changes on every push, quiet ones included
 const UPD_ICON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>';
 let updLater = "";
 async function updFetch(){ const r = await fetch("version.json?t=" + Date.now(), {cache:"no-store"}); if (!r.ok) throw new Error(r.status); return r.json(); }
