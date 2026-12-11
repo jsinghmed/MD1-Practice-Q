@@ -330,6 +330,15 @@ def main():
             src = open(os.path.join(ROOT, f), encoding="utf-8").read()
             if re.search(r"requestedAt \? ms\([\w.]*approvedAt\)", src): issue("syntax", f + ": the 7-day rule ignores approvals given without a request")
             if re.search(r"INACTIVE_MS|7\s*\*\s*24\s*\*\s*60\s*\*\s*60\s*\*\s*1000", src): issue("syntax", f + ": an inactivity rule is back; approved accounts must stay approved until blocked")
+        # the admin page may only ever let an account in. Writing approved:false there demotes whoever
+        # the sweep cannot vouch for, and lastSeen reads back null until the server resolves it.
+        strip = lambda s: re.sub(r"(?m)//.*$", "", s)   # comments may mention it; code may not
+        adm = strip(open(os.path.join(ROOT, "admin.html"), encoding="utf-8").read())
+        if re.search(r"approved\s*:\s*false", adm): issue("syntax", "admin.html: writes approved:false; the sweep must never move anyone into Must re-request")
+        # auth.js may only write approved:false for an account that has never been approved
+        ath = open(os.path.join(ROOT, "auth.js"), encoding="utf-8").read()
+        if re.search(r"approved\s*:\s*false", strip(ath)): issue("syntax", "auth.js: writes approved:false as a literal; it must be guarded on the account never having been approved")
+        if "if (!d0 || !d0.approvedAt) prof.approved = false" not in ath: issue("syntax", "auth.js: the guard that stops an approved account being demoted is gone")
         # every script and style index.html loads must exist in the repo
         idx = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
         for src_attr in re.findall(r'<(?:script|link)[^>]+(?:src|href)="([^":#?]+)(?:\?[^"]*)?"', idx):

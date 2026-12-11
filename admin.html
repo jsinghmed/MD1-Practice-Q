@@ -230,12 +230,16 @@ tr.det td{background:#fafbfc;white-space:normal}
   function sweep(){
     if (swept) return; swept = true;
     const FV = firebase.firestore.FieldValue, notAdmin = u => !ADMINS.includes((u.email||"").toLowerCase());
-    const todo = users.filter(u=>u.approved === undefined && notAdmin(u));
-    // No inactivity rule (owner decision, Dec 2026): an approved account stays approved until it is blocked, and
-    // nobody is moved into or out of "Must re-request" automatically. That list is the owner's to work through.
+    // This sweep may only ever let an old account IN. It must never write approved:false, because
+    // lastSeen is a server timestamp and reads back as null until the server resolves it, so an
+    // account that is active right now can look inactive for a moment. An account it cannot vouch
+    // for is left exactly as it is (owner decision, Dec 2026: nobody is moved into or out of
+    // "Must re-request" automatically; access is withdrawn only by blocking).
+    const todo = users.filter(u=>u.approved === undefined && notAdmin(u)
+      && !!ts(u.lastSeen) && ts(u.lastSeen).getTime() >= APPROVAL_CUTOFF);
     if (!todo.length) return;
     const batch = db.batch();
-    todo.forEach(u=>{ const ok = !!ts(u.lastSeen) && ts(u.lastSeen).getTime() >= APPROVAL_CUTOFF; batch.update(db.collection("users").doc(u.id), ok ? {approved:true, approvedAt:FV.serverTimestamp()} : {approved:false}); });
+    todo.forEach(u=>batch.update(db.collection("users").doc(u.id), {approved:true, approvedAt:FV.serverTimestamp()}));
     batch.commit().catch(e=>console.warn("Approval sweep needs the new Firestore rules:", e.message));
   }
   const isPending = u => u.approved === false && !!u.requestedAt && !u.blocked;

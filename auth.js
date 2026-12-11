@@ -287,7 +287,9 @@
     if (!isAdmin(u)) {
       const ms = t => t && t.toMillis ? t.toMillis() : 0;
       if (!d0 || d0.approved === false) { pending = true; if (d0 && d0.approvedAt && !d0.requestedAt) lapsed = true; }
-      else if (d0.approved === undefined) { if (ms(d0.lastSeen) < APPROVAL_CUTOFF) pending = true; }
+      // An unreadable lastSeen must never hold anyone out: it is a server timestamp, so it reads back
+      // as null until the server resolves it, and an account signing in right now can look inactive.
+      else if (d0.approved === undefined) { const seen = ms(d0.lastSeen); if (seen && seen < APPROVAL_CUTOFF) pending = true; }
       // Once approved, approved for good (owner decision, Dec 2026): there is no inactivity rule any more, so nobody
       // who has been accepted is ever sent back to request access. Access is withdrawn only by blocking the account.
     }
@@ -297,7 +299,8 @@
     // profile (blocked and approved can only ever be set by an admin)
     const FV = firebase.firestore.FieldValue, prof = {uid:u.uid, email:u.email||"", name:nm ? nm.first + " " + nm.last : (u.displayName||(d0 && d0.name)||""), photo:u.photoURL||"", lastSeen:FV.serverTimestamp(), sessions:FV.increment(1)};
     if (!udoc.exists) { prof.firstSeen = FV.serverTimestamp(); prof.blocked = false; }
-    if (pending) { prof.approved = false; if (!d0 || !d0.requestedAt || lapsed) prof.requestedAt = FV.serverTimestamp(); }
+    // Never write approved:false over an account that was accepted once: it stays in until it is blocked.
+    if (pending) { if (!d0 || !d0.approvedAt) prof.approved = false; if (!d0 || !d0.requestedAt || lapsed) prof.requestedAt = FV.serverTimestamp(); }
     try { await uref.set(prof, {merge:true}); } catch(e) { console.warn("JJ profile write failed", e); }
     if (nm) { try { await uref.set({firstName:nm.first, lastName:nm.last}, {merge:true}); } catch(e) { console.warn("JJ name fields", e); } }
 
