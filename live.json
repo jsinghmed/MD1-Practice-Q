@@ -2,21 +2,17 @@
  "about": "Live status for the SAMS office, written by tests/live_status.py. Public: no names, emails or keys.",
  "work": {
   "qbank": {
-   "task": "Group the mock forms under their exam",
+   "task": "Formative and Summative tabs on the Assessments page",
    "steps": [
     {
-     "t": "2026-12-11T00:39:49Z",
-     "text": "Pushing the grouped mock labels as a quiet update"
-    },
-    {
-     "t": "2026-12-11T00:40:57Z",
-     "text": "Mock forms now grouped under Formative and Summative"
+     "t": "2026-12-11T00:46:47Z",
+     "text": "Pushing the assessment tabs quietly"
     }
    ],
    "robot": "Mechanic",
-   "state": "done",
-   "step": "Mock forms now grouped under Formative and Summative",
-   "t": "2026-12-11T00:40:57Z"
+   "state": "working",
+   "step": "Pushing the assessment tabs quietly",
+   "t": "2026-12-11T00:46:47Z"
   },
   "sams": {
    "task": "Routine site check",
@@ -50,14 +46,6 @@
   }
  },
  "feed": [
-  {
-   "t": "2026-12-07T20:33:00Z",
-   "desk": "usmle",
-   "robot": "Librarian",
-   "state": "working",
-   "task": "Add Mehlman Physiology set",
-   "text": "Physiology set live; writing AI Tutor breakdowns (41 of 683 done)"
-  },
   {
    "t": "2026-12-07T20:46:03Z",
    "desk": "usmle",
@@ -529,7 +517,15 @@
    "state": "done",
    "task": "Group the mock forms under their exam",
    "text": "Mock forms now grouped under Formative and Summative"
+  },
+  {
+   "t": "2026-12-11T00:46:47Z",
+   "desk": "qbank",
+   "robot": "Mechanic",
+   "state": "working",
+   "task": "Formative and Summative tabs on the Assessments page",
+   "text": "Pushing the assessment tabs quietly"
   }
  ],
- "updated": "2026-12-11T00:40:57Z"
+ "updated": "2026-12-11T00:46:47Z"
 }
