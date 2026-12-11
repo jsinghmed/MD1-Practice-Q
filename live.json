@@ -7,12 +7,16 @@
     {
      "t": "2026-12-11T00:01:23Z",
      "text": "Version bumped, running checks before push"
+    },
+    {
+     "t": "2026-12-11T00:02:59Z",
+     "text": "Live: histology review lecture, axial CT questions and both mock summatives"
     }
    ],
    "robot": "Builder",
-   "state": "working",
-   "step": "Version bumped, running checks before push",
-   "t": "2026-12-11T00:01:23Z"
+   "state": "done",
+   "step": "Live: histology review lecture, axial CT questions and both mock summatives",
+   "t": "2026-12-11T00:02:59Z"
   },
   "sams": {
    "task": "Routine site check",
@@ -46,14 +50,6 @@
   }
  },
  "feed": [
-  {
-   "t": "2026-12-07T20:19:41Z",
-   "desk": "qbank",
-   "robot": "Mechanic",
-   "state": "working",
-   "task": "Remove hour-away sign-out",
-   "text": "Taking out the sign-out after an hour away"
-  },
   {
    "t": "2026-12-07T20:20:30Z",
    "desk": "qbank",
@@ -525,7 +521,15 @@
    "state": "working",
    "task": "CRS histology review set, axial CT questions and two mock summatives",
    "text": "Version bumped, running checks before push"
+  },
+  {
+   "t": "2026-12-11T00:02:59Z",
+   "desk": "qbank",
+   "robot": "Builder",
+   "state": "done",
+   "task": "CRS histology review set, axial CT questions and two mock summatives",
+   "text": "Live: histology review lecture, axial CT questions and both mock summatives"
   }
  ],
- "updated": "2026-12-11T00:01:23Z"
+ "updated": "2026-12-11T00:02:59Z"
 }
