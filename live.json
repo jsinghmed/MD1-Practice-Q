@@ -41,23 +41,19 @@
     {
      "t": "2026-12-11T14:20:57Z",
      "text": "Reading the Form 24 document"
+    },
+    {
+     "t": "2026-12-11T14:23:33Z",
+     "text": "Form 24 linked to subject chips; running quick checks"
     }
    ],
    "robot": "Librarian",
    "state": "working",
-   "step": "Reading the Form 24 document",
-   "t": "2026-12-11T14:20:57Z"
+   "step": "Form 24 linked to subject chips; running quick checks",
+   "t": "2026-12-11T14:23:33Z"
   }
  },
  "feed": [
-  {
-   "t": "2026-12-07T21:18:03Z",
-   "desk": "usmle",
-   "robot": "Librarian",
-   "state": "working",
-   "task": "Fix remaining layout gaps",
-   "text": "Reviewing wrong-box and bottom-line gaps"
-  },
   {
    "t": "2026-12-07T21:18:48Z",
    "desk": "usmle",
@@ -529,7 +525,15 @@
    "state": "working",
    "task": "Add NBME Form 24",
    "text": "Reading the Form 24 document"
+  },
+  {
+   "t": "2026-12-11T14:23:33Z",
+   "desk": "usmle",
+   "robot": "Librarian",
+   "state": "working",
+   "task": "Add NBME Form 24",
+   "text": "Form 24 linked to subject chips; running quick checks"
   }
  ],
- "updated": "2026-12-11T14:20:57Z"
+ "updated": "2026-12-11T14:23:33Z"
 }
