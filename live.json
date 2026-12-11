@@ -7,12 +7,16 @@
     {
      "t": "2026-12-11T01:32:29Z",
      "text": "Fixing the approval sweep and pushing quietly"
+    },
+    {
+     "t": "2026-12-11T01:32:57Z",
+     "text": "Approval sweep can no longer demote an active account"
     }
    ],
    "robot": "Guard",
-   "state": "working",
-   "step": "Fixing the approval sweep and pushing quietly",
-   "t": "2026-12-11T01:32:29Z"
+   "state": "done",
+   "step": "Approval sweep can no longer demote an active account",
+   "t": "2026-12-11T01:32:57Z"
   },
   "sams": {
    "task": "Routine site check",
@@ -46,14 +50,6 @@
   }
  },
  "feed": [
-  {
-   "t": "2026-12-07T20:55:21Z",
-   "desk": "usmle",
-   "robot": "Librarian",
-   "state": "working",
-   "task": "Rename Mehlman set labels",
-   "text": "Renaming picker labels to Biochemistry and Physiology"
-  },
   {
    "t": "2026-12-07T20:55:40Z",
    "desk": "usmle",
@@ -525,7 +521,15 @@
    "state": "working",
    "task": "Stop the admin sweep demoting active accounts",
    "text": "Fixing the approval sweep and pushing quietly"
+  },
+  {
+   "t": "2026-12-11T01:32:57Z",
+   "desk": "qbank",
+   "robot": "Guard",
+   "state": "done",
+   "task": "Stop the admin sweep demoting active accounts",
+   "text": "Approval sweep can no longer demote an active account"
   }
  ],
- "updated": "2026-12-11T01:32:29Z"
+ "updated": "2026-12-11T01:32:57Z"
 }
