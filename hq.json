@@ -111,6 +111,7 @@
         "Decide what comes next: question-level links or other courses"
       ],
       "done": [
+        "Linked the new Histology Review lecture: UWorld and Mehlman chips plus 17 NBME form questions on a new Histology NBME chip",
         "Added NBME Form 24 (200 questions) in its own bank file; linked 35 questions that match taught lectures to the CRS subject NBME chips",
         "Made the USMLE module load fast: chips show first, pictures and explanations load in small files only when a chip is opened (with the JJ QBank loading screen)",
         "Removed AI Tutor text that was pasted into 15 NBME form explanations (it stays in the AI Tutor)",
@@ -119,8 +120,7 @@
         "Linked Lecture 19 Transport of Gases to UWorld and Mehlman",
         "Linked Lecture 20 Regulation of Respiration to UWorld and Mehlman",
         "USMLE module can now be opened by one named non-admin account with its own key",
-        "Added NBME Form 25 (200 questions, AI Tutor, exhibits) and linked it to the CRS subject NBME chips",
-        "Added Mehlman Embryology (98 questions, set usne) and linked it to CRS Embryology lectures 1 to 8"
+        "Added NBME Form 25 (200 questions, AI Tutor, exhibits) and linked it to the CRS subject NBME chips"
       ],
       "decisions": [
         "USMLE bank, library and link changes are always quiet updates.",
@@ -200,8 +200,9 @@
       "from": "qbank",
       "to": "usmle",
       "date": "2026-12-10",
-      "status": "open",
-      "text": "New lecture pushed: \"chs|Histology Review · CRS Fall 2026\". Add the USMLE bank links for it (UWorld chip, Mehlman chip, and any NBME form questions that fit) as a quiet update."
+      "status": "done",
+      "text": "New lecture pushed: \"chs|Histology Review · CRS Fall 2026\". Add the USMLE bank links for it (UWorld chip, Mehlman chip, and any NBME form questions that fit) as a quiet update.",
+      "reply": "Added UWorld (137) and Mehlman (60) chips for the review lecture, plus 17 NBME questions on the Histology NBME chip."
     }
   ]
 }
