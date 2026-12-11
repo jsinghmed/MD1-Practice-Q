@@ -1,6 +1,42 @@
 {
- "v": "2026-12-09a",
+ "v": "2026-12-10a",
  "notes": [
+  {
+   "v": "2026-12-10a",
+   "date": "Dec 10, 2026",
+   "groups": [
+    {
+     "h": "Questions",
+     "items": [
+      {
+       "tag": "new",
+       "title": "Histology Review",
+       "text": "The new slide questions were added."
+      },
+      {
+       "tag": "new",
+       "title": "Axial CT labelling questions",
+       "text": "New chest CT questions were added to Lecture 6."
+      }
+     ]
+    },
+    {
+     "h": "Site",
+     "items": [
+      {
+       "tag": "new",
+       "title": "CRS Mock Summative · Forms A and B",
+       "text": "Two full-length mock summatives, weighted to the exam blueprint."
+      },
+      {
+       "tag": "new",
+       "title": "Likely range on the real exam",
+       "text": "Mock reports now show the range a score of that size actually supports."
+      }
+     ]
+    }
+   ]
+  },
   {
    "v": "2026-12-09a",
    "date": "Dec 9, 2026",
