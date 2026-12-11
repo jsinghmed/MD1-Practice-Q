@@ -49,23 +49,19 @@
     {
      "t": "2026-12-11T14:25:13Z",
      "text": "NBME Form 24 added and linked"
+    },
+    {
+     "t": "2026-12-11T14:25:35Z",
+     "text": "NBME Form 24 added and linked"
     }
    ],
    "robot": "Librarian",
    "state": "done",
    "step": "NBME Form 24 added and linked",
-   "t": "2026-12-11T14:25:13Z"
+   "t": "2026-12-11T14:25:35Z"
   }
  },
  "feed": [
-  {
-   "t": "2026-12-07T21:20:14Z",
-   "desk": "usmle",
-   "robot": "Librarian",
-   "state": "working",
-   "task": "AI Tutor for Mehlman Biochemistry",
-   "text": "Setting up breakdown batches"
-  },
   {
    "t": "2026-12-07T21:31:34Z",
    "desk": "usmle",
@@ -537,7 +533,15 @@
    "state": "done",
    "task": "Add NBME Form 24",
    "text": "NBME Form 24 added and linked"
+  },
+  {
+   "t": "2026-12-11T14:25:35Z",
+   "desk": "usmle",
+   "robot": "Librarian",
+   "state": "done",
+   "task": "Add NBME Form 24",
+   "text": "NBME Form 24 added and linked"
   }
  ],
- "updated": "2026-12-11T14:25:13Z"
+ "updated": "2026-12-11T14:25:35Z"
 }
