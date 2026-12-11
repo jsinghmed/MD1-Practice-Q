@@ -53,11 +53,12 @@ personal emails, private student information or restricted material in it.
 - Use slide figures (flowcharts, diagrams) in explanations; new figures must be clean of handwriting.
 
 ## Tags
-- **No professor's name appears anywhere on the site** (owner decision, Dec 2026): not in a topic name, a badge, a chip,
-  a study guide heading or a question note. Word-for-word practice questions from slides are tagged "Professor Q",
-  and so are professor-provided review questions. One Professor Q chip per lecture.
-- The `shetty`, `sampath` and `maria` flags stay on the question objects, because saved progress and the chip filters
-  use them; only what the student sees is renamed.
+- **Professor sets are credited by surname** (owner decision, Dec 2026, reversing the earlier anonymisation): topics,
+  chips and badges read "Shetty's Q's", "Sampath's Q's", "Maria's Q's", matching the `shetty`, `sampath` and `maria`
+  flags on the questions. Surname only: never a full name, never a title.
+- A set whose professor is not known keeps the generic "Professor Q's" and the `prof` flag. Do not guess whose it is;
+  ask. The CRS histology NBME High-Yield Review stays generic.
+- The flags are what the chip filters read, so a set that changes hands changes its flag and its topic name together.
 
 ## Lecture workflow
 - Group by class-schedule lecture, then topic. Add easy and hard questions.

@@ -344,11 +344,12 @@ def main():
         for src_attr in re.findall(r'<(?:script|link)[^>]+(?:src|href)="([^":#?]+)(?:\?[^"]*)?"', idx):
             if src_attr.startswith(("http", "//", "data:", "mailto:")): continue
             if not os.path.exists(os.path.join(ROOT, src_attr)): issue("syntax", "index.html loads " + src_attr + ", which is not in the repo")
-        # no professor's name may appear in anything a student sees (owner decision, Dec 2026)
-        names = re.compile(r"Sampath's Q|Maria's Q|Shetty Practice Q|Dr\. Shetty|Dr\. Sampath|Taala-Bayubay")
+        # Professor sets are credited by name again (owner decision, Dec 2026, reversing the Dec 2026
+        # anonymisation). Surnames only, never a full name or a title.
+        full = re.compile(r"Dr\.\s*(Shetty|Sampath|Maria)|Taala-Bayubay")
         for f in sorted(glob.glob(os.path.join(ROOT, "*.js")) + [os.path.join(ROOT, "index.html")]):
-            if os.path.basename(f) == "pages.js": continue   # slide-title lookup keys; they hide the name rather than show it
-            if names.search(open(f, encoding="utf-8").read()): issue("syntax", os.path.basename(f) + ": a professor's name is still shown on the site")
+            if os.path.basename(f) == "pages.js": continue   # slide-title lookup keys, matched against the LMS; never displayed
+            if full.search(open(f, encoding="utf-8").read()): issue("syntax", os.path.basename(f) + ": a professor's full name or title is shown; use the surname only")
         # the first animation frame can be earlier than the start time; a negative step froze the 3D alveoli
         for f in sorted(glob.glob(os.path.join(ROOT, "*.html"))):
             if re.search(r"dt\s*=\s*Math\.min\([\d.]+,\s*\(now\s*-", open(f, encoding="utf-8").read()):
