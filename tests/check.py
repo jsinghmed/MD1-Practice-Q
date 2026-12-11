@@ -344,6 +344,11 @@ def main():
         for src_attr in re.findall(r'<(?:script|link)[^>]+(?:src|href)="([^":#?]+)(?:\?[^"]*)?"', idx):
             if src_attr.startswith(("http", "//", "data:", "mailto:")): continue
             if not os.path.exists(os.path.join(ROOT, src_attr)): issue("syntax", "index.html loads " + src_attr + ", which is not in the repo")
+        # A mock is a sitting of an exam: its flags and its answers stay inside it (owner decision, Dec 2026)
+        idx = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
+        if "const isMock" not in idx: issue("syntax", "index.html: the isMock guard keeping a mock's answers out of QBank progress is gone")
+        if re.search(r"if \(s !== S\)\s*S\.ans", idx): issue("syntax", "index.html: a test writes its answers into QBank progress with no mock guard")
+        if re.search(r'exmFilter==="flag"\s*&&\s*S\.flag', idx): issue("syntax", "index.html: the exam navigator reads QBank flags; a mock must use its own")
         # Professor sets are credited by name again (owner decision, Dec 2026, reversing the Dec 2026
         # anonymisation). Surnames only, never a full name or a title.
         full = re.compile(r"Dr\.\s*(Shetty|Sampath|Maria)|Taala-Bayubay")

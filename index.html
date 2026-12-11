@@ -2053,7 +2053,13 @@ function getChap0(key){
   }
   return null;
 }
-function prepTest(t){ t.ans ??= {}; t.sel ??= {}; t.strike ??= {}; t.order ??= {}; t.first ??= {}; t.chgq ??= {}; }
+function prepTest(t){ t.ans ??= {}; t.sel ??= {}; t.strike ??= {}; t.order ??= {}; t.first ??= {}; t.chgq ??= {}; t.flag ??= {}; }
+// A mock is a sitting of an exam, not study. It keeps its own flags, so a question already
+// flagged in the QBank opens clean and anything flagged during the exam stays in the exam.
+// Its answers stay inside it too: answering here never changes QBank progress.
+const isMock = t => !!(t && t.mock);
+function flagsOf(t){ return isMock(t) ? (t.flag ??= {}) : S.flag; }
+function flagMap(){ let c = null; try { c = chap(); } catch(e) {} return flagsOf(c && c.test); }
 function chapCourse(c){
   if (!c) return null;
   if (c.course) return c.course;
@@ -3399,7 +3405,7 @@ function renderUBar(){
   const timed = timedActive(), tDone = timedDone();
   if (!q) { $("ubar").innerHTML = `<div class="ul"><button class="ubtn" id="uHome" aria-label="Home">${uico("home")}<span class="lb">Home</span></button><div class="uitem"><b>No questions</b></div></div>`; $("ufoot").innerHTML = ""; uFixPad(); return; }
   const isReveal = q.type==="reveal", done = answered(q, s) || (tDone && !isReveal);
-  const f = !!S.flag[q.id];
+  const f = !!flagMap()[q.id];
   const pg = (done && q.c100 && q.c100.length) ? q.c100[0] : (c100Page || 1);
   const light = document.documentElement.getAttribute("data-theme")==="light";
   let h = `<div class="ul">
@@ -3465,7 +3471,7 @@ const EXI = {
 };
 function exmList(c, s){
   return c.ids.map((id,i)=>i).filter(i=>{ const id = c.ids[i], a = s.sel[id]!==undefined;
-    return exmFilter==="all" || (exmFilter==="ans" && a) || (exmFilter==="un" && !a) || (exmFilter==="flag" && S.flag[id]); });
+    return exmFilter==="all" || (exmFilter==="ans" && a) || (exmFilter==="un" && !a) || (exmFilter==="flag" && flagMap()[id]); });
 }
 function renderExam(){
   let ov = $("exm");
@@ -3474,18 +3480,18 @@ function renderExam(){
   ov.hidden = false; document.documentElement.classList.add("exm-on");
   const c = chap(), t = c.test, n = c.ids.length, p = pos(), q = curQ(), s = store(), off = c.off||0;
   const nav = exmList(c, s).map(i=>{ const id = c.ids[i], a = s.sel[id]!==undefined;
-    return `<button class="exn ${i===p?"cur":a?"ans":""} ${S.flag[id]?"fl":""}" data-exi="${i}" aria-label="Question ${off+i+1}${a?", answered":""}${S.flag[id]?", flagged":""}">${off+i+1}${S.flag[id]?`<i>${EXI.flag}</i>`:""}</button>`; }).join("")
+    return `<button class="exn ${i===p?"cur":a?"ans":""} ${flagMap()[id]?"fl":""}" data-exi="${i}" aria-label="Question ${off+i+1}${a?", answered":""}${flagMap()[id]?", flagged":""}">${off+i+1}${flagMap()[id]?`<i>${EXI.flag}</i>`:""}</button>`; }).join("")
     || `<div class="exnone">None</div>`;
   const FL = [["all","All questions"],["ans","Answered"],["un","Unanswered"],["flag","Flagged"]];
   let main = "";
   if (paused) {
     main = `<div class="expause"><h3>Exam paused</h3><p>The timer is stopped and the question is hidden.</p><button class="exbtn solid" data-exa="resume">Resume</button></div>`;
   } else if (q) {
-    const o = order(q), sel = s.sel[q.id], st = s.strike[q.id] || {}, f = !!S.flag[q.id];
+    const o = order(q), sel = s.sel[q.id], st = s.strike[q.id] || {}, f = !!flagMap()[q.id];
     const stem = q.html ? q.s : esc(q.s);
     main = `<div class="exhead"><button class="exqn" data-exa="qlist" aria-haspopup="true">Question ${off+p+1} <span class="exchev">${EXI.chev}</span></button>
         <button class="exflag ${f?"on":""}" data-exa="flag" aria-pressed="${f}">${f?"FLAGGED":"FLAG QUESTION"}</button>
-        ${exmPanel==="qlist" ? `<div class="expop exqpop">${c.ids.map((id,i)=>`<button class="exqi ${i===p?"cur":""}" data-exi="${i}"><b>Question ${off+i+1}</b><span>${s.sel[id]!==undefined?"Answered":"Not answered"}${S.flag[id]?" · Flagged":""}</span></button>`).join("")}</div>` : ""}</div>
+        ${exmPanel==="qlist" ? `<div class="expop exqpop">${c.ids.map((id,i)=>`<button class="exqi ${i===p?"cur":""}" data-exi="${i}"><b>Question ${off+i+1}</b><span>${s.sel[id]!==undefined?"Answered":"Not answered"}${flagMap()[id]?" · Flagged":""}</span></button>`).join("")}</div>` : ""}</div>
       <div class="exstem">${stem}</div>
       ${q.img ? `<img class="exImg" src="${q.img}" alt="Image for question ${off+p+1}">` : ""}
       <div class="exalab">Answers: A - ${LET[o.length-1]}</div>
@@ -3529,7 +3535,7 @@ function exmClick(e){
   if (k==="up" || k==="down") { const nv = $("exNav"); if (nv) nv.scrollBy({top: (k==="up"?-1:1)*nv.clientHeight*0.8, behavior:"smooth"}); renderExam(); return; }
   if (k==="prev") return go(pos()-1);
   if (k==="next") return go(pos()+1);
-  if (k==="flag") { S.flag[q.id] = !S.flag[q.id]; if (!S.flag[q.id]) delete S.flag[q.id]; save(); renderChaps(); renderRail(); renderCard(); return; }
+  if (k==="flag") { const F = flagMap(); F[q.id] = !F[q.id]; if (!F[q.id]) delete F[q.id]; save(); renderChaps(); renderRail(); renderCard(); return; }
   if (k==="pause" || k==="resume") { paused = !paused; renderTools(); renderCard(); toast(paused?"Paused":"Resumed"); return; }
   if (k==="submit") { endBlock(); renderExam(); return; }
   if (k==="exit") {   // leave for now: the timer stops, come back to it from My tests
@@ -3553,7 +3559,7 @@ function renderRail(){
     const cls = timed ? (s.sel[id]!==undefined ? "pick" : "") : (status(q,s)||"");
     const un = timed ? s.sel[id]===undefined : !answered(q, s);
     const fx = window.JJFU && JJFU.fixed(id);
-    return `<button class="tile ${cls} ${un?"un":""} ${i===p?"cur":""} ${S.flag[id]?"flag":""} ${fx?"fufix":""}" data-i="${i}" title="Question ${i+1+(c.off||0)}${fx?" · concept fixed":""}">${i+1+(c.off||0)}</button>`;
+    return `<button class="tile ${cls} ${un?"un":""} ${i===p?"cur":""} ${flagMap()[id]?"flag":""} ${fx?"fufix":""}" data-i="${i}" title="Question ${i+1+(c.off||0)}${fx?" · concept fixed":""}">${i+1+(c.off||0)}</button>`;
   }).join("");
   const cur = $("rail").querySelector(".cur");
   if (cur) cur.scrollIntoView({block:"nearest", inline:"nearest"});
@@ -3649,7 +3655,7 @@ function renderCard(){
           <div class="pop"><div class="mi-h">SEARCH GOOGLE</div><form class="gform" id="gForm"><input id="gIn" type="search" autocomplete="off" placeholder="Type anything to search…"><button class="btn primary" type="submit">Search</button></form>
           <div class="gnote">Pre-filled with this question${done?" and its answer":""} — edit it or type your own. Tip: select any words in the question or explanation to Google just those.</div></div></span>` : ""}
         ${!timed && !chap().test && window.JJFU ? JJFU.btn(q, done, "inline") : ""}
-        <button class="btn ${S.flag[q.id]?"flagged":""}" id="flagBtn">⚑ ${S.flag[q.id]?"Flagged":"Flag"}</button>
+        <button class="btn ${flagMap()[q.id]?"flagged":""}" id="flagBtn">⚑ ${flagMap()[q.id]?"Flagged":"Flag"}</button>
         <button class="btn" id="resetQBtn" title="Clear your answer for this question only" ${hasProgress(q)&&!tDone?"":"disabled"}>↺ Reset question</button>
       </div></div>`;
   h += `<div class="stem ${mode==="hl"?"hl-mode":""}" id="stem">${stemHTML}</div>`;
@@ -5200,7 +5206,7 @@ function renderReport(t){
       <table class="rt"><thead><tr><th>#</th><th>Section · topic</th><th>Yours</th><th>Answer</th><th>Result</th></tr></thead><tbody>` +
       qs.map((q,i)=>{
         const o = order(q, t, !!t.scr), a = t.ans[q.id], r = status(q,t);
-        return `<tr class="click" data-treview="${i}"><td>${i+1}${S.flag[q.id]?' <span style="color:var(--flag)">⚑</span>':""}</td><td>${esc(secLabel(q,t))} · ${esc(q.t)}</td>
+        return `<tr class="click" data-treview="${i}"><td>${i+1}${flagsOf(t)[q.id]?' <span style="color:var(--flag)">⚑</span>':""}</td><td>${esc(secLabel(q,t))} · ${esc(q.t)}</td>
           <td>${a===undefined?"—":LET[o.indexOf(a)]}</td><td>${LET[o.indexOf(q.a)]}</td>
           <td class="res ${r==="ok"?"ok":r==="bad"?"bad":"na"}">${r==="ok"?"✓ Correct":r==="bad"?"✗ Incorrect":"— Not answered"}</td></tr>`;
       }).join("") + `</tbody></table></div></div>`;
@@ -5208,7 +5214,7 @@ function renderReport(t){
 }
 function finishTest(t, reason){
   prepTest(t);
-  t.ids.forEach(id=>{ if (t.sel[id]!==undefined) { t.ans[id] = t.sel[id]; S.ans[id] = t.sel[id]; if (byId[id]) logAnswerChange(byId[id], t, t.sel[id]); } });
+  t.ids.forEach(id=>{ if (t.sel[id]!==undefined) { t.ans[id] = t.sel[id]; if (!isMock(t)) S.ans[id] = t.sel[id]; if (byId[id]) logAnswerChange(byId[id], t, t.sel[id]); } });
   t.finished = true; t.remaining = Math.max(0, t.remaining||0); paused = false; save();
   view = "report"; reportTest = t.id; renderAll();
   toast(reason==="time" ? "Time's up — block ended" : "Block ended");
@@ -6230,7 +6236,7 @@ function submit(){
   const q = curQ(), s = store();
   if (!q || q.type==="reveal" || timedActive() || timedDone() || answered(q,s) || s.sel[q.id]===undefined) return;
   s.ans[q.id] = s.sel[q.id];
-  if (s !== S) S.ans[q.id] = s.sel[q.id];
+  if (s !== S && !isMock(s)) S.ans[q.id] = s.sel[q.id];
   logAnswerChange(q, s, s.sel[q.id]);
   save(); renderChaps(); renderRail(); renderStats(); renderCard();
 }
@@ -6665,7 +6671,7 @@ document.addEventListener("click", e=>{
   if (t.closest("#showBtn")) { store().ans[curQ().id] = "shown"; save(); renderCard(); return; }
   if (t.closest("#gotBtn") || t.closest("#missBtn")) {
     const v = t.closest("#gotBtn") ? "ok" : "bad", s = store(), id = curQ().id;
-    s.ans[id] = v; if (s !== S) S.ans[id] = v;
+    s.ans[id] = v; if (s !== S && !isMock(s)) S.ans[id] = v;
     save(); renderChaps(); renderRail(); renderStats(); renderCard(); return;
   }
   if (t.closest("#qtimerBtn")) { qtHidden = !qtHidden; try { localStorage.setItem("msk-qtimer", qtHidden ? "hide" : "show"); } catch(e) {} renderCard(); return; }
@@ -6694,7 +6700,7 @@ document.addEventListener("click", e=>{
   if (t.closest("#gBtn")) { googleOpen(questionQuery(curQ())); return; }
   if (t.closest("#gCaret")) { const m = $("gMenu"), open = !m.classList.contains("open"); m.classList.toggle("open", open); if (open) { const i = $("gIn"); i.value = questionQuery(curQ()); i.focus(); i.select(); } return; }
   if ($("gMenu") && $("gMenu").classList.contains("open") && !t.closest("#gMenu")) $("gMenu").classList.remove("open");
-  if (t.closest("#flagBtn")) { const id=curQ().id; S.flag[id]=!S.flag[id]; if(!S.flag[id]) delete S.flag[id]; save(); renderChaps(); renderRail(); renderCard(); return; }
+  if (t.closest("#flagBtn")) { const id=curQ().id, F=flagMap(); F[id]=!F[id]; if(!F[id]) delete F[id]; save(); renderChaps(); renderRail(); renderCard(); return; }
   if (t.closest("#hlBtn")) { if (highlightSelection()) { renderCard(); return; } mode = mode==="hl"?null:"hl"; renderCard(); return; }
   if (t.closest("#hlCaret")) { $("hlMenu").classList.toggle("open"); return; }
   if ($("hlMenu") && $("hlMenu").classList.contains("open") && !t.closest("#hlMenu")) $("hlMenu").classList.remove("open");
@@ -7203,7 +7209,7 @@ window.JJ_STATS = function(st){
 // ---- Updates: version.json says which version is live. When it's newer than this page, a card offers a refresh
 // (skips the logo intro). After a refresh to a new version, "What's new" lists every change since the last one seen.
 const JJ_VERSION = "2026-12-10a";
-const JJ_BUILD = "20261211191030";      // changes on every push, quiet ones included
+const JJ_BUILD = "20261211191434";      // changes on every push, quiet ones included
 const UPD_ICON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>';
 let updLater = "";
 async function updFetch(){ const r = await fetch("version.json?t=" + Date.now(), {cache:"no-store"}); if (!r.ok) throw new Error(r.status); return r.json(); }
