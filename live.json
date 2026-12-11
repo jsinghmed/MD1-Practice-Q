@@ -7,12 +7,16 @@
     {
      "t": "2026-12-11T00:39:49Z",
      "text": "Pushing the grouped mock labels as a quiet update"
+    },
+    {
+     "t": "2026-12-11T00:40:57Z",
+     "text": "Mock forms now grouped under Formative and Summative"
     }
    ],
    "robot": "Mechanic",
-   "state": "working",
-   "step": "Pushing the grouped mock labels as a quiet update",
-   "t": "2026-12-11T00:39:49Z"
+   "state": "done",
+   "step": "Mock forms now grouped under Formative and Summative",
+   "t": "2026-12-11T00:40:57Z"
   },
   "sams": {
    "task": "Routine site check",
@@ -46,14 +50,6 @@
   }
  },
  "feed": [
-  {
-   "t": "2026-12-07T20:28:51Z",
-   "desk": "usmle",
-   "robot": "Librarian",
-   "state": "working",
-   "task": "Add Mehlman Physiology set",
-   "text": "Reading the Physiology document"
-  },
   {
    "t": "2026-12-07T20:33:00Z",
    "desk": "usmle",
@@ -525,7 +521,15 @@
    "state": "working",
    "task": "Group the mock forms under their exam",
    "text": "Pushing the grouped mock labels as a quiet update"
+  },
+  {
+   "t": "2026-12-11T00:40:57Z",
+   "desk": "qbank",
+   "robot": "Mechanic",
+   "state": "done",
+   "task": "Group the mock forms under their exam",
+   "text": "Mock forms now grouped under Formative and Summative"
   }
  ],
- "updated": "2026-12-11T00:39:49Z"
+ "updated": "2026-12-11T00:40:57Z"
 }
