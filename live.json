@@ -19,21 +19,17 @@
    "t": "2026-12-11T03:04:30Z"
   },
   "sams": {
-   "task": "Routine site check",
+   "task": "SAMS routine",
    "steps": [
     {
-     "t": "2026-12-10T08:42:04Z",
-     "text": "Reading latest check results"
-    },
-    {
-     "t": "2026-12-10T08:42:27Z",
-     "text": "Check-up finished: all healthy"
+     "t": "2026-12-11T08:42:24Z",
+     "text": "Reading last check results"
     }
    ],
-   "robot": "Bug Catcher",
-   "state": "done",
-   "step": "Check-up finished: all healthy",
-   "t": "2026-12-10T08:42:27Z"
+   "robot": "Mechanic",
+   "state": "working",
+   "step": "Reading last check results",
+   "t": "2026-12-11T08:42:24Z"
   },
   "usmle": {
    "task": "Rate NBME questions vs lectures (read-only)",
@@ -50,14 +46,6 @@
   }
  },
  "feed": [
-  {
-   "t": "2026-12-07T21:02:24Z",
-   "desk": "usmle",
-   "robot": "Mechanic",
-   "state": "done",
-   "task": "Boxed layout for UWorld",
-   "text": "UWorld boxed layout live"
-  },
   {
    "t": "2026-12-07T21:04:12Z",
    "desk": "usmle",
@@ -529,7 +517,15 @@
    "state": "done",
    "task": "Preload question images before a set opens",
    "text": "Sets now load their images before opening"
+  },
+  {
+   "t": "2026-12-11T08:42:24Z",
+   "desk": "sams",
+   "robot": "Mechanic",
+   "state": "working",
+   "task": "SAMS routine",
+   "text": "Reading last check results"
   }
  ],
- "updated": "2026-12-11T03:04:30Z"
+ "updated": "2026-12-11T08:42:24Z"
 }
