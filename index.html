@@ -3049,7 +3049,7 @@ async function admLoad(u){
   finally { admBusy = false; }
 }
 // USMLE QBank files: encrypted question banks kept in the repo (useless without a personal key). Each file = 12-byte IV + AES-GCM(gzip(JSON {images:[...], sections:[...]})).
-const USMLE_FILES = ["usb-1.bin", "usb-2.bin", "usb-3.bin", "usb-4.bin", "usb-5.bin", "usb-6.bin", "usb-7.bin", "usb-8.bin", "usb-9.bin", "usb-10.bin", "usb-11.bin"];
+const USMLE_FILES = ["usb-1.bin", "usb-2.bin", "usb-3.bin", "usb-4.bin", "usb-5.bin", "usb-6.bin", "usb-7.bin", "usb-8.bin", "usb-9.bin", "usb-10.bin", "usb-11.bin", "usb-12.bin"];
 function usmleB64(k){ const b = String(k).trim().replace(/-/g,"+").replace(/_/g,"/"); return Uint8Array.from(atob(b + "=".repeat((4 - b.length % 4) % 4)), c=>c.charCodeAt(0)); }
 // Each admin has their own personal key. usb-keys.json holds the bank's data key wrapped once per admin; a personal key only
 // opens its own wrap, so access can be given or taken away per admin (take it away by re-encrypting with a new data key).
@@ -3065,7 +3065,7 @@ async function usmleDataKey(personal){
 let usmleOK = false, usmleBusy = false, usmleErr = "";
 let USMLE_PRE = null, USMLE_DKEY = null;
 try { if (localStorage.getItem("jj_ukey")) { usmleBusy = true; setTimeout(()=>{ if (usmleBusy && !usmleOK) { usmleBusy = false; try { renderAll(); } catch(e) {} } }, 45000);
-  USMLE_PRE = ["usb-1.bin","usb-2.bin","usb-3.bin","usb-4.bin","usb-5.bin","usb-6.bin","usb-7.bin","usb-8.bin","usb-9.bin","usb-10.bin","usb-11.bin"].map(f=>fetch(f,{cache:"no-cache"}).then(r=>r.ok ? r.arrayBuffer() : null).catch(()=>null)); } } catch(e) {}
+  USMLE_PRE = ["usb-1.bin","usb-2.bin","usb-3.bin","usb-4.bin","usb-5.bin","usb-6.bin","usb-7.bin","usb-8.bin","usb-9.bin","usb-10.bin","usb-11.bin","usb-12.bin"].map(f=>fetch(f,{cache:"no-cache"}).then(r=>r.ok ? r.arrayBuffer() : null).catch(()=>null)); } } catch(e) {}
 const ukIDB = () => new Promise((res,rej)=>{ try { const r = indexedDB.open("jjqbank-keys",1); r.onupgradeneeded = ()=>r.result.createObjectStore("k"); r.onsuccess = ()=>res(r.result); r.onerror = ()=>rej(r.error); } catch(e) { rej(e); } });
 async function ukGet(){ let v = ""; try { v = localStorage.getItem("jj_ukey") || ""; } catch(e) {}
   if (!v) { try { const db = await ukIDB(); v = await new Promise(r=>{ const q = db.transaction("k").objectStore("k").get("jj_ukey"); q.onsuccess = ()=>r(q.result||""); q.onerror = ()=>r(""); });
