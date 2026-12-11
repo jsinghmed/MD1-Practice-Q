@@ -7,12 +7,16 @@
     {
      "t": "2026-12-11T19:14:31Z",
      "text": "Pushing the mock isolation fix quietly"
+    },
+    {
+     "t": "2026-12-11T19:14:52Z",
+     "text": "Mocks keep their own flags and answers; QBank progress stays out"
     }
    ],
    "robot": "Guard",
-   "state": "working",
-   "step": "Pushing the mock isolation fix quietly",
-   "t": "2026-12-11T19:14:31Z"
+   "state": "done",
+   "step": "Mocks keep their own flags and answers; QBank progress stays out",
+   "t": "2026-12-11T19:14:52Z"
   },
   "sams": {
    "task": "SAMS routine",
@@ -62,14 +66,6 @@
   }
  },
  "feed": [
-  {
-   "t": "2026-12-07T21:36:32Z",
-   "desk": "qbank",
-   "robot": "Builder",
-   "state": "working",
-   "task": "Transport of Gases lecture",
-   "text": "Writing the lecture questions"
-  },
   {
    "t": "2026-12-07T21:43:11Z",
    "desk": "qbank",
@@ -541,7 +537,15 @@
    "state": "working",
    "task": "Keep QBank progress out of the mock exams",
    "text": "Pushing the mock isolation fix quietly"
+  },
+  {
+   "t": "2026-12-11T19:14:52Z",
+   "desk": "qbank",
+   "robot": "Guard",
+   "state": "done",
+   "task": "Keep QBank progress out of the mock exams",
+   "text": "Mocks keep their own flags and answers; QBank progress stays out"
   }
  ],
- "updated": "2026-12-11T19:14:31Z"
+ "updated": "2026-12-11T19:14:52Z"
 }
