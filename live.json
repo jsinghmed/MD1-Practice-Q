@@ -45,23 +45,19 @@
     {
      "t": "2026-12-11T14:23:33Z",
      "text": "Form 24 linked to subject chips; running quick checks"
+    },
+    {
+     "t": "2026-12-11T14:25:13Z",
+     "text": "NBME Form 24 added and linked"
     }
    ],
    "robot": "Librarian",
-   "state": "working",
-   "step": "Form 24 linked to subject chips; running quick checks",
-   "t": "2026-12-11T14:23:33Z"
+   "state": "done",
+   "step": "NBME Form 24 added and linked",
+   "t": "2026-12-11T14:25:13Z"
   }
  },
  "feed": [
-  {
-   "t": "2026-12-07T21:18:48Z",
-   "desk": "usmle",
-   "robot": "Librarian",
-   "state": "done",
-   "task": "Fix remaining layout gaps",
-   "text": "Layout gaps reduced"
-  },
   {
    "t": "2026-12-07T21:20:14Z",
    "desk": "usmle",
@@ -533,7 +529,15 @@
    "state": "working",
    "task": "Add NBME Form 24",
    "text": "Form 24 linked to subject chips; running quick checks"
+  },
+  {
+   "t": "2026-12-11T14:25:13Z",
+   "desk": "usmle",
+   "robot": "Librarian",
+   "state": "done",
+   "task": "Add NBME Form 24",
+   "text": "NBME Form 24 added and linked"
   }
  ],
- "updated": "2026-12-11T14:23:33Z"
+ "updated": "2026-12-11T14:25:13Z"
 }
