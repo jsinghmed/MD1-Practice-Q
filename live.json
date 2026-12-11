@@ -2,21 +2,17 @@
  "about": "Live status for the SAMS office, written by tests/live_status.py. Public: no names, emails or keys.",
  "work": {
   "qbank": {
-   "task": "Preload question images before a set opens",
+   "task": "Credit professor sets by surname again",
    "steps": [
     {
-     "t": "2026-12-11T03:03:48Z",
-     "text": "Pushing the image preload gate quietly"
-    },
-    {
-     "t": "2026-12-11T03:04:30Z",
-     "text": "Sets now load their images before opening"
+     "t": "2026-12-11T19:10:21Z",
+     "text": "Pushing the surname credits quietly"
     }
    ],
-   "robot": "Mechanic",
-   "state": "done",
-   "step": "Sets now load their images before opening",
-   "t": "2026-12-11T03:04:30Z"
+   "robot": "Librarian",
+   "state": "working",
+   "step": "Pushing the surname credits quietly",
+   "t": "2026-12-11T19:10:21Z"
   },
   "sams": {
    "task": "SAMS routine",
@@ -66,14 +62,6 @@
   }
  },
  "feed": [
-  {
-   "t": "2026-12-07T21:31:45Z",
-   "desk": "usmle",
-   "robot": "Librarian",
-   "state": "done",
-   "task": "Biochemistry AI Tutor",
-   "text": "Biochemistry AI Tutor pushed"
-  },
   {
    "t": "2026-12-07T21:33:42Z",
    "desk": "qbank",
@@ -545,7 +533,15 @@
    "state": "done",
    "task": "Add NBME Form 24",
    "text": "Histology Review lecture linked"
+  },
+  {
+   "t": "2026-12-11T19:10:21Z",
+   "desk": "qbank",
+   "robot": "Librarian",
+   "state": "working",
+   "task": "Credit professor sets by surname again",
+   "text": "Pushing the surname credits quietly"
   }
  ],
- "updated": "2026-12-11T14:26:50Z"
+ "updated": "2026-12-11T19:10:21Z"
 }
