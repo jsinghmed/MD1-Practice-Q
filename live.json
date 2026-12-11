@@ -36,28 +36,20 @@
    "t": "2026-12-11T08:42:43Z"
   },
   "usmle": {
-   "task": "Rate NBME questions vs lectures (read-only)",
+   "task": "Add NBME Form 24",
    "steps": [
     {
-     "t": "2026-12-10T23:03:26Z",
-     "text": "Reading NBME chips and lecture content"
+     "t": "2026-12-11T14:20:57Z",
+     "text": "Reading the Form 24 document"
     }
    ],
    "robot": "Librarian",
    "state": "working",
-   "step": "Reading NBME chips and lecture content",
-   "t": "2026-12-10T23:03:26Z"
+   "step": "Reading the Form 24 document",
+   "t": "2026-12-11T14:20:57Z"
   }
  },
  "feed": [
-  {
-   "t": "2026-12-07T21:05:28Z",
-   "desk": "usmle",
-   "robot": "Mechanic",
-   "state": "done",
-   "task": "Fix explanation formatting",
-   "text": "NBME form explanations cleaned"
-  },
   {
    "t": "2026-12-07T21:18:03Z",
    "desk": "usmle",
@@ -529,7 +521,15 @@
    "state": "done",
    "task": "SAMS routine",
    "text": "Routine done: checks green, no fixes needed"
+  },
+  {
+   "t": "2026-12-11T14:20:57Z",
+   "desk": "usmle",
+   "robot": "Librarian",
+   "state": "working",
+   "task": "Add NBME Form 24",
+   "text": "Reading the Form 24 document"
   }
  ],
- "updated": "2026-12-11T08:42:43Z"
+ "updated": "2026-12-11T14:20:57Z"
 }
