@@ -2,21 +2,17 @@
  "about": "Live status for the SAMS office, written by tests/live_status.py. Public: no names, emails or keys.",
  "work": {
   "qbank": {
-   "task": "Stop notes giving the answer away before submitting",
+   "task": "Stop review figures printing their own answer",
    "steps": [
     {
-     "t": "2026-12-12T21:20:43Z",
-     "text": "Hiding the notes panel until an answer is in"
-    },
-    {
-     "t": "2026-12-12T21:21:07Z",
-     "text": "Notes stay hidden until the answer is submitted"
+     "t": "2026-12-12T21:40:58Z",
+     "text": "Stripping giveaway labels from four figures"
     }
    ],
-   "robot": "Mechanic",
-   "state": "done",
-   "step": "Notes stay hidden until the answer is submitted",
-   "t": "2026-12-12T21:21:07Z"
+   "robot": "Librarian",
+   "state": "working",
+   "step": "Stripping giveaway labels from four figures",
+   "t": "2026-12-12T21:40:58Z"
   },
   "sams": {
    "task": "SAMS routine",
@@ -58,14 +54,6 @@
   }
  },
  "feed": [
-  {
-   "t": "2026-12-08T18:12:34Z",
-   "desk": "qbank",
-   "robot": "Builder",
-   "state": "working",
-   "task": "Regulation of Respiration lecture",
-   "text": "Reading the slides"
-  },
   {
    "t": "2026-12-08T18:14:51Z",
    "desk": "qbank",
@@ -537,7 +525,15 @@
    "state": "done",
    "task": "Stop notes giving the answer away before submitting",
    "text": "Notes stay hidden until the answer is submitted"
+  },
+  {
+   "t": "2026-12-12T21:40:58Z",
+   "desk": "qbank",
+   "robot": "Librarian",
+   "state": "working",
+   "task": "Stop review figures printing their own answer",
+   "text": "Stripping giveaway labels from four figures"
   }
  ],
- "updated": "2026-12-12T21:21:07Z"
+ "updated": "2026-12-12T21:40:58Z"
 }
