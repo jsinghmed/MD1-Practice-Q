@@ -2,21 +2,17 @@
  "about": "Live status for the SAMS office, written by tests/live_status.py. Public: no names, emails or keys.",
  "work": {
   "qbank": {
-   "task": "Keep QBank progress out of the mock exams",
+   "task": "Remove a copyright line from a review figure",
    "steps": [
     {
-     "t": "2026-12-11T19:14:31Z",
-     "text": "Pushing the mock isolation fix quietly"
-    },
-    {
-     "t": "2026-12-11T19:14:52Z",
-     "text": "Mocks keep their own flags and answers; QBank progress stays out"
+     "t": "2026-12-12T00:54:15Z",
+     "text": "Cropping the notice and pushing quietly"
     }
    ],
-   "robot": "Guard",
-   "state": "done",
-   "step": "Mocks keep their own flags and answers; QBank progress stays out",
-   "t": "2026-12-11T19:14:52Z"
+   "robot": "Librarian",
+   "state": "working",
+   "step": "Cropping the notice and pushing quietly",
+   "t": "2026-12-12T00:54:15Z"
   },
   "sams": {
    "task": "SAMS routine",
@@ -66,14 +62,6 @@
   }
  },
  "feed": [
-  {
-   "t": "2026-12-07T21:43:11Z",
-   "desk": "qbank",
-   "robot": "Builder",
-   "state": "working",
-   "task": "Transport of Gases lecture",
-   "text": "Lecture questions drafted; writing related questions"
-  },
   {
    "t": "2026-12-07T21:54:26Z",
    "desk": "qbank",
@@ -545,7 +533,15 @@
    "state": "done",
    "task": "Keep QBank progress out of the mock exams",
    "text": "Mocks keep their own flags and answers; QBank progress stays out"
+  },
+  {
+   "t": "2026-12-12T00:54:15Z",
+   "desk": "qbank",
+   "robot": "Librarian",
+   "state": "working",
+   "task": "Remove a copyright line from a review figure",
+   "text": "Cropping the notice and pushing quietly"
   }
  ],
- "updated": "2026-12-11T19:14:52Z"
+ "updated": "2026-12-12T00:54:15Z"
 }
