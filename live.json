@@ -7,12 +7,16 @@
     {
      "t": "2026-12-12T21:20:43Z",
      "text": "Hiding the notes panel until an answer is in"
+    },
+    {
+     "t": "2026-12-12T21:21:07Z",
+     "text": "Notes stay hidden until the answer is submitted"
     }
    ],
    "robot": "Mechanic",
-   "state": "working",
-   "step": "Hiding the notes panel until an answer is in",
-   "t": "2026-12-12T21:20:43Z"
+   "state": "done",
+   "step": "Notes stay hidden until the answer is submitted",
+   "t": "2026-12-12T21:21:07Z"
   },
   "sams": {
    "task": "SAMS routine",
@@ -54,14 +58,6 @@
   }
  },
  "feed": [
-  {
-   "t": "2026-12-08T09:13:15Z",
-   "desk": "sams",
-   "robot": "Mechanic",
-   "state": "done",
-   "task": "Routine check",
-   "text": "Fixed the 3D alveoli freeze; one GitHub check hit a one-off load error on the cardiac action potential tool"
-  },
   {
    "t": "2026-12-08T18:12:34Z",
    "desk": "qbank",
@@ -533,7 +529,15 @@
    "state": "working",
    "task": "Stop notes giving the answer away before submitting",
    "text": "Hiding the notes panel until an answer is in"
+  },
+  {
+   "t": "2026-12-12T21:21:07Z",
+   "desk": "qbank",
+   "robot": "Mechanic",
+   "state": "done",
+   "task": "Stop notes giving the answer away before submitting",
+   "text": "Notes stay hidden until the answer is submitted"
   }
  ],
- "updated": "2026-12-12T21:20:43Z"
+ "updated": "2026-12-12T21:21:07Z"
 }
