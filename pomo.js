@@ -12,6 +12,7 @@
     {name:"Brown noise", v:"0GDfOAuUvQ0"},
     {name:"Trap beats for focus", v:"7VAUDImpqGQ"},
     {name:"Study mix", v:"POH5DmNygI0"},
+    {name:"Violin Trap Beat", v:"KnDmv5JAYz8"},
   ];
   let st = Object.assign({mode:"focus", round:1, end:0, left:25*60, run:false, len:{focus:25, short:5, long:15}, music:true, vol:60, track:0, custom:null}, LS.get(K, {}));
   const save = ()=>LS.set(K, st);
