@@ -2,21 +2,17 @@
  "about": "Live status for the SAMS office, written by tests/live_status.py. Public: no names, emails or keys.",
  "work": {
   "qbank": {
-   "task": "Add a music track to the pomodoro",
+   "task": "Stop notes giving the answer away before submitting",
    "steps": [
     {
-     "t": "2026-12-12T05:06:28Z",
-     "text": "Pushing the new track quietly"
-    },
-    {
-     "t": "2026-12-12T05:07:27Z",
-     "text": "Violin Trap Beat added to the pomodoro"
+     "t": "2026-12-12T21:20:43Z",
+     "text": "Hiding the notes panel until an answer is in"
     }
    ],
    "robot": "Mechanic",
-   "state": "done",
-   "step": "Violin Trap Beat added to the pomodoro",
-   "t": "2026-12-12T05:07:27Z"
+   "state": "working",
+   "step": "Hiding the notes panel until an answer is in",
+   "t": "2026-12-12T21:20:43Z"
   },
   "sams": {
    "task": "SAMS routine",
@@ -58,14 +54,6 @@
   }
  },
  "feed": [
-  {
-   "t": "2026-12-08T08:44:06Z",
-   "desk": "sams",
-   "robot": "Mechanic",
-   "state": "working",
-   "task": "Routine check",
-   "text": "Fixed the 3D alveoli freeze; running all checks"
-  },
   {
    "t": "2026-12-08T09:13:15Z",
    "desk": "sams",
@@ -537,7 +525,15 @@
    "state": "done",
    "task": "Add a music track to the pomodoro",
    "text": "Violin Trap Beat added to the pomodoro"
+  },
+  {
+   "t": "2026-12-12T21:20:43Z",
+   "desk": "qbank",
+   "robot": "Mechanic",
+   "state": "working",
+   "task": "Stop notes giving the answer away before submitting",
+   "text": "Hiding the notes panel until an answer is in"
   }
  ],
- "updated": "2026-12-12T05:07:27Z"
+ "updated": "2026-12-12T21:20:43Z"
 }
