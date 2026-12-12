@@ -3821,6 +3821,10 @@ function renderCard(){
   $("note").value = S.notes[q.id] || "";
   $("noteBox").classList.toggle("has", hasNote(q.id));
   renderNoteImgs(q.id);
+  // A note on a question usually gives its answer away, so the panel stays hidden until the
+  // answer is submitted. Nothing is cleared: the note survives a reset and the panel comes
+  // back, note and images intact, as soon as the question is answered again.
+  if (!done) $("noteBox").hidden = true;
   if (U) renderUBar();
   if (fcSplitOn()) fcSplitRender();
 }
@@ -7434,7 +7438,7 @@ window.JJ_STATS = function(st){
 // ---- Updates: version.json says which version is live. When it's newer than this page, a card offers a refresh
 // (skips the logo intro). After a refresh to a new version, "What's new" lists every change since the last one seen.
 const JJ_VERSION = "2026-12-12a";
-const JJ_BUILD = "20261212050631";      // changes on every push, quiet ones included
+const JJ_BUILD = "20261212212047";      // changes on every push, quiet ones included
 const UPD_ICON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>';
 let updLater = "";
 async function updFetch(){ const r = await fetch("version.json?t=" + Date.now(), {cache:"no-store"}); if (!r.ok) throw new Error(r.status); return r.json(); }
