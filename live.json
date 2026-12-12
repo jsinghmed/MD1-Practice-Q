@@ -2,21 +2,17 @@
  "about": "Live status for the SAMS office, written by tests/live_status.py. Public: no names, emails or keys.",
  "work": {
   "qbank": {
-   "task": "Make the histology review set stand on its own without the slides",
+   "task": "Add a music track to the pomodoro",
    "steps": [
     {
-     "t": "2026-12-12T01:02:46Z",
-     "text": "Pushing 24 questions and 12 slide stains quietly"
-    },
-    {
-     "t": "2026-12-12T01:03:12Z",
-     "text": "Histology review now 89 questions with 17 of the deck's images tested"
+     "t": "2026-12-12T05:06:28Z",
+     "text": "Pushing the new track quietly"
     }
    ],
-   "robot": "Builder",
-   "state": "done",
-   "step": "Histology review now 89 questions with 17 of the deck's images tested",
-   "t": "2026-12-12T01:03:12Z"
+   "robot": "Mechanic",
+   "state": "working",
+   "step": "Pushing the new track quietly",
+   "t": "2026-12-12T05:06:28Z"
   },
   "sams": {
    "task": "SAMS routine",
@@ -58,14 +54,6 @@
   }
  },
  "feed": [
-  {
-   "t": "2026-12-08T08:41:59Z",
-   "desk": "sams",
-   "robot": "Bug Catcher",
-   "state": "working",
-   "task": "Routine check",
-   "text": "Reading last check results"
-  },
   {
    "t": "2026-12-08T08:42:23Z",
    "desk": "sams",
@@ -537,7 +525,15 @@
    "state": "done",
    "task": "Add Amboss question to USMLE bank",
    "text": "Amboss question added on Lecture 13"
+  },
+  {
+   "t": "2026-12-12T05:06:28Z",
+   "desk": "qbank",
+   "robot": "Mechanic",
+   "state": "working",
+   "task": "Add a music track to the pomodoro",
+   "text": "Pushing the new track quietly"
   }
  ],
- "updated": "2026-12-12T02:09:33Z"
+ "updated": "2026-12-12T05:06:28Z"
 }
