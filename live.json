@@ -7,12 +7,16 @@
     {
      "t": "2026-12-12T21:40:58Z",
      "text": "Stripping giveaway labels from four figures"
+    },
+    {
+     "t": "2026-12-12T21:41:25Z",
+     "text": "Four review figures no longer show their own answer"
     }
    ],
    "robot": "Librarian",
-   "state": "working",
-   "step": "Stripping giveaway labels from four figures",
-   "t": "2026-12-12T21:40:58Z"
+   "state": "done",
+   "step": "Four review figures no longer show their own answer",
+   "t": "2026-12-12T21:41:25Z"
   },
   "sams": {
    "task": "SAMS routine",
@@ -54,14 +58,6 @@
   }
  },
  "feed": [
-  {
-   "t": "2026-12-08T18:14:51Z",
-   "desk": "qbank",
-   "robot": "Builder",
-   "state": "working",
-   "task": "Regulation of Respiration lecture",
-   "text": "Writing the Lecture 20 questions"
-  },
   {
    "t": "2026-12-08T18:23:04Z",
    "desk": "qbank",
@@ -533,7 +529,15 @@
    "state": "working",
    "task": "Stop review figures printing their own answer",
    "text": "Stripping giveaway labels from four figures"
+  },
+  {
+   "t": "2026-12-12T21:41:25Z",
+   "desk": "qbank",
+   "robot": "Librarian",
+   "state": "done",
+   "task": "Stop review figures printing their own answer",
+   "text": "Four review figures no longer show their own answer"
   }
  ],
- "updated": "2026-12-12T21:40:58Z"
+ "updated": "2026-12-12T21:41:25Z"
 }
