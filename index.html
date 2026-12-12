@@ -1634,7 +1634,7 @@ html.exm-on, html.exm-on body{overflow:hidden}
 <script src="c100.js?v=34"></script>
 <script src="fbs-anki.js?v=34"></script>
 <script src="crs-embryology.js?v=35"></script>
-<script src="crs-histology.js?v=5"></script>
+<script src="crs-histology.js?v=6"></script>
 <script src="crs-genetics.js?v=4"></script>
 <script src="eth-final.js?v=2"></script>
 <script src="eth-mock.js?v=1"></script>
@@ -6243,7 +6243,7 @@ function submit(){
 // FBS and CRS images live in their own files and only download the first time one of their figures is shown.
 // MSK images (images.js, ~13 MB) also load only when one of them is first shown, so the site opens fast.
 const MSK_IMG_KEYS = new Set(["a001.jpg","a002.jpg","a003.jpg","a004.jpg","a005.jpg","a006.jpg","a007.jpg","a008.jpg","a009.jpg","a010.jpg","a011.jpg","a012.jpg","a013.jpg","a014.jpg","a015.jpg","a016.jpg","a017.jpg","a018.jpg","a019.jpg","a020.jpg","a021.jpg","a022.jpg","a023.jpg","a024.jpg","a025.jpg","a026.jpg","a027.jpg","a028.jpg","a029.jpg","emb-cartilage.jpg","emb-endochondral.jpg","emb-fontanelles.jpg","emb-limb-buds.jpg","emb-long-bone.jpg","emb-mandible-sphenoid.jpg","emb-myotome.jpg","emb-vertebra.jpg","h01-sarcomere-labels.jpg","h02-junction-table.jpg","h03-cell-junctions.jpg","h04-osteocytes.jpg","h05-collagen-scar.jpg","h05-collagen-table.jpg","hr-basal-lamina.jpg","hr-bone-cells.jpg","hr-cardiac-labeled.jpg","hr-cardiac-marked.jpg","hr-cartilage-growth.jpg","hr-cartilage-types.jpg","hr-connexon.jpg","hr-eds-joint.jpg","hr-eds-skin.jpg","hr-em-abcdef.jpg","hr-epidermal-cells.jpg","hr-epidermis.jpg","hr-gap-junction.jpg","hr-growth-plate.jpg","hr-hemidesmosome.jpg","hr-junction-diagram.jpg","hr-junction-em.jpg","hr-junction-summary.jpg","hr-laminin.jpg","hr-long-bone.jpg","hr-melanoma.jpg","hr-muscle-types.jpg","hr-oi.jpg","hr-ossification.jpg","hr-osteoblast-arrows.jpg","hr-pemphigoid.jpg","hr-skeletal-em-labeled.jpg","hr-skeletal-em.jpg","hr-skin-12345.jpg","hr-smooth.jpg","hr-thick-skin-cgsb.jpg","hr-zones-abcd.jpg","p002.jpg","p009.jpg","p010.jpg","p014.jpg","p015.jpg","p024.jpg","p028.jpg","p029.jpg","p030.jpg","p037.jpg","p041.jpg","p045.jpg","p052.jpg","p056.jpg","p060.jpg","p061.jpg","p062.jpg","p074.jpg","p081.jpg","p088.jpg","p089.jpg","p096.jpg","p097.jpg","p104.jpg","p111.jpg","p112.jpg","p119.jpg","p120.jpg","p127.jpg","p132.jpg","p133.jpg","p140.jpg","p145.jpg","p149.jpg","p154.jpg","p155.jpg","p160.jpg","p165.jpg","p166.jpg","p167.jpg","p168.jpg","p169.jpg","p170.jpg","q01-sarcomere.jpg","q06-melanoma.jpg","q22-slide.jpg","q23-slide.jpg","q26-slide.jpg","q29-microvillus.jpg","q30-slide.jpg","q32-slide.jpg","q35-slide.jpg","q44-thin-filament-a.png","q44-thin-filament-b.png"]);
-const LAZY_IMGS = [{re:{test:k=>MSK_IMG_KEYS.has(k)}, file:"images.js"}, {re:/^fp-/, file:"images-fbs.js"}, {re:/^ce-/, file:"images-crs.js"}, {re:/^chs-/, file:"images-crs-histo.js?v=5"}, {re:/^cb-/, file:"images-fbs-cb.js"}, {re:/^bc-/, file:"images-fbs-bc.js"}, {re:/^fe-/, file:"images-fbs-emb.js"}];
+const LAZY_IMGS = [{re:{test:k=>MSK_IMG_KEYS.has(k)}, file:"images.js"}, {re:/^fp-/, file:"images-fbs.js"}, {re:/^ce-/, file:"images-crs.js"}, {re:/^chs-/, file:"images-crs-histo.js?v=6"}, {re:/^cb-/, file:"images-fbs-cb.js"}, {re:/^bc-/, file:"images-fbs-bc.js"}, {re:/^fe-/, file:"images-fbs-emb.js"}];
 const lazyState = {}; // file -> 1 loading, 2 done
 function loadLazyImgs(file){
   if (lazyState[file]) return; lazyState[file] = 1;
@@ -7209,7 +7209,7 @@ window.JJ_STATS = function(st){
 // ---- Updates: version.json says which version is live. When it's newer than this page, a card offers a refresh
 // (skips the logo intro). After a refresh to a new version, "What's new" lists every change since the last one seen.
 const JJ_VERSION = "2026-12-10a";
-const JJ_BUILD = "20261212005420";      // changes on every push, quiet ones included
+const JJ_BUILD = "20261212010248";      // changes on every push, quiet ones included
 const UPD_ICON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>';
 let updLater = "";
 async function updFetch(){ const r = await fetch("version.json?t=" + Date.now(), {cache:"no-store"}); if (!r.ok) throw new Error(r.status); return r.json(); }
