@@ -197,7 +197,7 @@ def usmle_image_problems(browser, base):
     png = b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", 1, 1, 8, 2, 0, 0, 0)) + chunk(b"IDAT", zlib.compress(b"\x00\xff\x00\x00")) + chunk(b"IEND", b"")
     img = "data:image/png;base64," + base64.b64encode(png).decode()
     files = {"usb-keys.json": json.dumps({"w": [b64(enc(pk, dk))]}).encode()}
-    for i in range(12):
+    for i in range(13):
         sec = {"course": "usmle", "name": "Picture test %d" % i, "all": "All", "prefix": "zzt%d" % i, "topics": ["T"],
                "qs": [{"t": "T", "s": 'Stem <img src="@img:0">', "c": ["one", "two"], "a": 0, "e": "why", "w": ["", "no"], "eimg": ["@img:0"]}]}
         files["usb-%d.bin" % (i + 1)] = enc(dk, gzip.compress(json.dumps({"sections": [sec]}).encode()))
@@ -218,12 +218,12 @@ def usmle_image_problems(browser, base):
         pg.goto(base + "index.html", wait_until="load", timeout=120000)
         err = pg.evaluate("k=>__JJU.usmleLoadEnc(k).then(()=>'',e=>String(e))", b64(pk))
         if err: return ["USMLE test bank did not load: " + err[:120]]
-        pg.evaluate("()=>{ const ids = __JJU.Q.filter(q=>q.pfx&&q.pfx.startsWith('zzt')).map(q=>q.id); const need = __JJU.usmleNeed(ids); if (need.length !== 24) throw new Error('need ' + need.length); return __JJU.usmleLoadShards(need); }")
+        pg.evaluate("()=>{ const ids = __JJU.Q.filter(q=>q.pfx&&q.pfx.startsWith('zzt')).map(q=>q.id); const need = __JJU.usmleNeed(ids); if (need.length !== 26) throw new Error('need ' + need.length); return __JJU.usmleLoadShards(need); }")
         pg.wait_for_function("()=>__JJU.Q.filter(q=>q.pfx&&q.pfx.startsWith('zzt')).every(q=>!q.s.includes('#b'))", timeout=20000)
         return []
     except Exception:
         bad = pg.evaluate("()=>__JJU.Q.filter(q=>q.pfx&&q.pfx.startsWith('zzt')&&(q.s+(q.eimg||[]).join()).includes('#b')).length")
-        return ["USMLE bank pictures do not reach the shown questions (%s of 12 test banks still blank)" % bad]
+        return ["USMLE bank pictures do not reach the shown questions (%s of 13 test banks still blank)" % bad]
     finally: pg.close()
 
 def usmle_sets_problems(browser, base):
@@ -235,7 +235,7 @@ def usmle_sets_problems(browser, base):
     dk, pk = os.urandom(32), os.urandom(32)
     def enc(key, data): iv = os.urandom(12); return iv + AESGCM(key).encrypt(iv, data, None)
     files = {"usb-keys.json": json.dumps({"w": [b64(enc(pk, dk))]}).encode()}
-    for i in range(12):
+    for i in range(13):
         pre = "usnb" if i == 8 else "usf99" if i == 9 else "zzs%d" % i
         sec = {"course": "usmle", "name": "Set test %d" % i, "all": "All", "prefix": pre, "topics": ["T"], "qs": [{"t": "T", "s": "Stem", "c": ["one", "two"], "a": 0, "e": "why", "w": ["", "no"]}]}
         files["usb-%d.bin" % (i + 1)] = enc(dk, gzip.compress(json.dumps({"sections": [sec]}).encode()))
@@ -278,8 +278,8 @@ def usmle_sets_problems(browser, base):
         if r["boxes"] != 3: bad.append("the USMLE dashboard does not show the two boxes")
         if r["pick"] != 3: bad.append("the USMLE QBank page does not start with the two boxes")
         if r["nb"] != "usnb" or r["nbq"] != 1 or not r["back"]: bad.append("the NBME style box does not open only the NBME questions")
-        if r["us"] != 10 or r["usq"] != 10 or r["usnb"]: bad.append("the USMLE style box does not open only the USMLE questions")
-        if r["reset"] is not None or r["all"] != 12: bad.append("the USMLE dashboard does not go back to all sets")
+        if r["us"] != 11 or r["usq"] != 11 or r["usnb"]: bad.append("the USMLE style box does not open only the USMLE questions")
+        if r["reset"] is not None or r["all"] != 13: bad.append("the USMLE dashboard does not go back to all sets")
         if r["fm"] != "usf99": bad.append("the NBME box does not open only the NBME forms: " + str(r["fm"]))
         return bad
     except Exception as e: return ["USMLE set boxes could not be tested: " + str(e)[:120]]

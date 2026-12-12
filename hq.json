@@ -111,7 +111,6 @@
         "Decide what comes next: question-level links or other courses"
       ],
       "done": [
-        "Histology chips now keep only questions the lectures directly cover (UWorld 21, Mehlman 14 on the review lecture)",
         "Linked the new Histology Review lecture: UWorld and Mehlman chips plus 17 NBME form questions on a new Histology NBME chip",
         "Added NBME Form 24 (200 questions) in its own bank file; linked 35 questions that match taught lectures to the CRS subject NBME chips",
         "Made the USMLE module load fast: chips show first, pictures and explanations load in small files only when a chip is opened (with the JJ QBank loading screen)",
@@ -120,7 +119,8 @@
         "AI Tutor breakdowns added to all 566 Mehlman Biochemistry questions",
         "Linked Lecture 19 Transport of Gases to UWorld and Mehlman",
         "Linked Lecture 20 Regulation of Respiration to UWorld and Mehlman",
-        "USMLE module can now be opened by one named non-admin account with its own key"
+        "USMLE module can now be opened by one named non-admin account with its own key",
+        "Added an Amboss question set (admin only) on Lecture 13 Heart Sounds & Murmurs; stems and explanations can now hold a YouTube video"
       ],
       "decisions": [
         "USMLE bank, library and link changes are always quiet updates.",
@@ -132,7 +132,8 @@
         "Another chat edits the same repository: pull first, keep edits small and separate.",
         "USMLE pictures and explanations never download in the background. Question files (usb-N) hold stems and choices only; explanations/AI/key sit in usx-<prefix>-<k>.bin (50 q each) and pictures in usi-<bank>-<k>.bin (16 each); both load only when a chip is opened, behind the JJ QBank loading screen. New big question sets get their own bank file and must follow this layout.",
         "NBME Form 24 and later: link to a subject NBME chip only the questions that match taught lectures (not the whole subject tag). Older forms stay as they are until the owner marks which to move.",
-        "Histology UWorld and Mehlman chips hold only questions directly covered by the lectures; related-but-untaught ones are left off."
+        "Histology UWorld and Mehlman chips hold only questions directly covered by the lectures; related-but-untaught ones are left off.",
+        "Amboss questions live in their own set (prefix usam) with an Amboss chip on the lecture; a video goes in any stem or explanation as [[yt:VIDEOID]]"
       ],
       "updated": "2026-12-11"
     },

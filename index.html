@@ -389,6 +389,7 @@ iframe.jjfs{position:fixed!important;inset:0!important;width:100vw!important;hei
 .why li .ct{color:var(--text);font-weight:600}
 .why li .wt{color:var(--wt)}
 .keynote{margin-top:16px;padding:10px 13px;border-left:3px solid var(--flag);background:var(--key-bg);color:var(--key-fg);font-size:14px;line-height:1.55;border-radius:0 6px 6px 0}
+.ytv{position:relative;width:100%;max-width:640px;aspect-ratio:16/9;margin:6px 0 14px;border-radius:6px;overflow:hidden;background:#000}.ytv iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .mhbox{margin:14px 0;padding:14px 18px;border:1px solid #6b7686;border-radius:4px;background:var(--card,transparent)}.mhbox h5{margin:0 0 10px;font-size:16px;font-weight:700;color:#3a4558}.mhbox p{margin:0 0 14px;line-height:1.65;font-size:15.5px}.mhbox p:last-child{margin-bottom:0}
 .mhbottom{margin:14px 0;padding:14px 18px;border:1px solid #7a6a3c;border-radius:4px;background:#fcf6c9;color:#5b4a26}.mhbottom h5{margin:0 0 8px;font-size:16px;font-weight:700}.mhbottom p{margin:0;line-height:1.6;font-size:15.5px}
 .mhmeta{display:flex;flex-wrap:wrap;gap:18px 40px;margin:18px 0 6px;padding-top:16px;border-top:2px solid var(--line)}.mhmeta div{font-size:16px;font-weight:500}.mhmeta small{display:block;margin-top:2px;font-size:14px;font-weight:400;color:var(--muted)}
@@ -2059,13 +2060,13 @@ const REVIEW_BY_K = Object.fromEntries(REVIEW.concat([{k:"c100", label:"In 100 C
 function course(){ return COURSE_BY_ID[S.course]; }
 // USMLE module: two sets, "USMLE style" and "NBME style" (prefix usnb). S.usmSet picks one; empty = the two boxes.
 function usmF(){ return S.course==="usmle" ? S.usmSet : null; }
-function usmSetOf(pfx){ return /^usn[bpeh]$/.test(pfx) ? "nbme" : /^usf\d/.test(pfx) ? "forms" : "usmle"; }   // usmle = UWorld, nbme = Mehlman, forms = NBME forms (one section per form)
+function usmSetOf(pfx){ return /^usn[bpeh]$/.test(pfx) ? "nbme" : /^usf\d/.test(pfx) ? "forms" : /^usam$/.test(pfx) ? "amboss" : "usmle"; }   // usmle = UWorld, nbme = Mehlman, forms = NBME forms (one section per form)
 function usmIn(pfx, k){ return usmSetOf(pfx) === k; }
 function courseQ(){ const f = usmF(); return f ? course().items.filter(q=>usmIn(q.pfx, f)) : course().items; }
 function courseSecs(){ const f = usmF(); return f ? course().sections.filter(x=>usmIn(x.prefix, f)) : course().sections; }
 function usmSetsHTML(){
   const all = course().items.filter(q=>q.type!=="reveal");
-  const defs = [["usmle","UWorld","USMLE Step 1 questions, by subject"],["nbme","Mehlman","NBME style questions"],["forms","NBME","NBME forms, one set per form"]];
+  const defs = [["usmle","UWorld","USMLE Step 1 questions, by subject"],["nbme","Mehlman","NBME style questions"],["forms","NBME","NBME forms, one set per form"],["amboss","Amboss","Amboss questions"]];
   return `<div class="usmsets" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:14px 0">` + defs.map(([k,n,d])=>{
     const st = idStats(all.filter(q=>usmIn(q.pfx,k)).map(q=>q.id));
     return `<button class="card dcard usmbox" data-usmset="${k}" style="text-align:left;cursor:pointer;padding:22px"><div class="dch"><h3 style="font-size:20px">${n}</h3></div><p class="muted" style="margin:4px 0 12px">${d}</p><b style="font-size:26px">${st.n.toLocaleString()}</b> <span class="muted">questions</span><div class="muted" style="margin-top:6px">${st.done.toLocaleString()} answered${st.done ? " · "+Math.round(st.ok*100/st.done)+"% correct" : ""}</div></button>`; }).join("") + `</div>`;
@@ -2643,7 +2644,7 @@ function lecTree(sec){
   groups.forEach(g=>{
     if (sec.course==="crs" && (/^Lecture \d/.test(g.lec.name) || RESP_LECS.has(sec.prefix+"|"+g.lec.name))) { const sy = lecSys(sec.prefix, g.lec.name);
       if (sy!==lastSys) { h += `<div class="sys-h">${SYS_NAME[sy]}</div>`; lastSys = sy; } }
-    const inside = S.cur==="lrv|"+g.lec.key || S.cur==="usc|"+sec.prefix+"|"+g.lec.name || S.cur==="usn|"+sec.prefix+"|"+g.lec.name || [g.lec].concat(g.kids, g.chips).some(c=>c.key===S.cur);
+    const inside = S.cur==="lrv|"+g.lec.key || S.cur==="usc|"+sec.prefix+"|"+g.lec.name || S.cur==="usn|"+sec.prefix+"|"+g.lec.name || S.cur==="usam|"+sec.prefix+"|"+g.lec.name || [g.lec].concat(g.kids, g.chips).some(c=>c.key===S.cur);
     if (inside && view==="quiz" && S.cur!==g.lec.key) LEC_OPEN[g.lec.key] = true;
     const o = !!LEC_OPEN[g.lec.key], on = S.cur===g.lec.key && view==="quiz";
     h += `<div class="lec ${o?"open":""}"><button class="lec-t" data-lec="${esc(g.lec.key)}" aria-expanded="${o}" aria-label="${o?"Hide":"Show"} topics in ${esc(g.lec.name)}"><span class="chev">▶</span></button>`
@@ -2844,7 +2845,7 @@ function uslStamp(){ document.querySelectorAll("img[data-usl]:not([data-done])")
   if (!url) { const src = await usmleImgOne(b, n); if (!src) return; url = USL_CACHE[k] = await uslMark(src); }
   im.src = url; im.dataset.done = "1"; }); }
 // CRS lectures -> matching USMLE Bank questions (admins only): the lecture-to-question map lives encrypted in usc.bin; each lecture gets a hidden "usc|" chapter and a USMLE chip.
-let USC_STATE = 0; const USC_CH = {}, USN_CH = {}, USS_CH = {}, USCA_CH = {}, USNA_CH = {};
+let USC_STATE = 0; const USC_CH = {}, USN_CH = {}, USS_CH = {}, USCA_CH = {}, USNA_CH = {}, USAM_CH = {};
 async function uscLoad(){
   if (USC_STATE || !USMLE_DKEY) return; USC_STATE = 1;
   try { const r = await fetch("usc.bin", {cache:"no-cache"}); if (!r.ok) throw new Error("usc.bin "+r.status);
@@ -2858,6 +2859,11 @@ async function uscLoad(){
       const ids = (NM[ak]||[]).filter(id=>USMLE_CORE!==2 || byId[id]); if (!L || !ids.length || USN_CH[ak]) return;
       const c = {key:"usn|"+ak, name:"Mehlman questions", sec:L.sec, pfx:L.pfx, course:L.course, ids, hide:true, kind:"static"};
       STATIC.push(c); STATIC_BY_KEY[c.key] = c; USN_CH[ak] = c; });
+    const AM = D.amap || {};   // Amboss questions matched to a lecture
+    Object.keys(AM).forEach(ak=>{ const i = ak.indexOf("|"), pf = ak.slice(0,i), nm = ak.slice(i+1), L = STATIC.find(c=>c.pfx===pf && c.name===nm && !c.sub);
+      const ids = (AM[ak]||[]).filter(id=>USMLE_CORE!==2 || byId[id]); if (!L || !ids.length || USAM_CH[ak]) return;
+      const c = {key:"usam|"+ak, name:"Amboss questions", sec:L.sec, pfx:L.pfx, course:L.course, ids, hide:true, kind:"static"};
+      STATIC.push(c); STATIC_BY_KEY[c.key] = c; USAM_CH[ak] = c; });
     const SM = D.smap || {};   // NBME forms questions matched to a whole CRS subject (one chip at the top of the subject)
     Object.keys(SM).forEach(pf=>{ const L = STATIC.find(c=>c.pfx===pf && c.head), ids = (SM[pf]||[]).filter(id=>USMLE_CORE!==2 || byId[id]); if (!L || !ids.length || USS_CH[pf]) return;
       const c = {key:"uss|"+pf, name:"NBME questions", sec:L.sec, pfx:pf, course:L.course, ids, hide:true, kind:"static"};
@@ -2876,6 +2882,9 @@ function usmChip(ak){ const c = USC_CH[ak]; if (!c || !usmleChips()) return ""; 
 function mhChip(ak){ const c = USN_CH[ak]; if (!c || !usmleChips()) return ""; const on = S.cur===c.key && view==="quiz";
   const n = c.ids.length, d = c.ids.filter(id=>byId[id] && answered(byId[id])).length, all = d===n;
   return `<button class="lchip uw usm ${on?"on":""} ${all?"usmdone":""}" data-key="${esc(c.key)}" title="${all ? `All ${n} Mehlman questions done` : d ? `${d} of ${n} Mehlman questions done` : "Mehlman (NBME style) questions on this lecture's topics (admins only)"}"><b>${all ? `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>${n}` : d ? `${d}/${n}` : n}</b><span>Mehlman</span></button>`; }
+function amChip(ak){ const c = USAM_CH[ak]; if (!c || !usmleChips()) return ""; const on = S.cur===c.key && view==="quiz";
+  const n = c.ids.length, d = c.ids.filter(id=>byId[id] && answered(byId[id])).length, all = d===n;
+  return `<button class="lchip uw usm ${on?"on":""} ${all?"usmdone":""}" data-key="${esc(c.key)}" title="${all ? `All ${n} Amboss questions done` : d ? `${d} of ${n} Amboss questions done` : "Amboss questions on this lecture's topics (admins only)"}"><b>${all ? `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>${n}` : d ? `${d}/${n}` : n}</b><span>Amboss</span></button>`; }
 function nbSubChip(pf){ const c = USS_CH[pf]; if (!c || !usmleChips()) return ""; const on = S.cur===c.key && view==="quiz";
   const n = c.ids.length, d = c.ids.filter(id=>byId[id] && answered(byId[id])).length, all = d===n;
   return `<button class="lchip uw usm ${on?"on":""} ${all?"usmdone":""}" data-key="${esc(c.key)}" title="${all ? `All ${n} NBME questions done` : d ? `${d} of ${n} NBME questions done` : "NBME form questions on this subject (admins only)"}"><b>${all ? `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>${n}` : d ? `${d}/${n}` : n}</b><span>NBME</span></button>`; }
@@ -3138,7 +3147,7 @@ async function admLoad(u){
   finally { admBusy = false; }
 }
 // USMLE QBank files: encrypted question banks kept in the repo (useless without a personal key). Each file = 12-byte IV + AES-GCM(gzip(JSON {images:[...], sections:[...]})).
-const USMLE_FILES = ["usb-1.bin", "usb-2.bin", "usb-3.bin", "usb-4.bin", "usb-5.bin", "usb-6.bin", "usb-7.bin", "usb-8.bin", "usb-9.bin", "usb-10.bin", "usb-11.bin", "usb-12.bin"];
+const USMLE_FILES = ["usb-1.bin", "usb-2.bin", "usb-3.bin", "usb-4.bin", "usb-5.bin", "usb-6.bin", "usb-7.bin", "usb-8.bin", "usb-9.bin", "usb-10.bin", "usb-11.bin", "usb-12.bin", "usb-13.bin"];
 function usmleB64(k){ const b = String(k).trim().replace(/-/g,"+").replace(/_/g,"/"); return Uint8Array.from(atob(b + "=".repeat((4 - b.length % 4) % 4)), c=>c.charCodeAt(0)); }
 // Each admin has their own personal key. usb-keys.json holds the bank's data key wrapped once per admin; a personal key only
 // opens its own wrap, so access can be given or taken away per admin (take it away by re-encrypting with a new data key).
@@ -3154,7 +3163,7 @@ async function usmleDataKey(personal){
 let usmleOK = false, usmleBusy = false, usmleErr = "";
 let USMLE_PRE = null, USMLE_DKEY = null;
 try { if (localStorage.getItem("jj_ukey")) { usmleBusy = true; setTimeout(()=>{ if (usmleBusy && !usmleOK) { usmleBusy = false; try { renderAll(); } catch(e) {} } }, 45000);
-  USMLE_PRE = ["usb-1.bin","usb-2.bin","usb-3.bin","usb-4.bin","usb-5.bin","usb-6.bin","usb-7.bin","usb-8.bin","usb-9.bin","usb-10.bin","usb-11.bin","usb-12.bin"].map(f=>fetch(f,{cache:"no-cache"}).then(r=>r.ok ? r.arrayBuffer() : null).catch(()=>null)); } } catch(e) {}
+  USMLE_PRE = ["usb-1.bin","usb-2.bin","usb-3.bin","usb-4.bin","usb-5.bin","usb-6.bin","usb-7.bin","usb-8.bin","usb-9.bin","usb-10.bin","usb-11.bin","usb-12.bin", "usb-13.bin"].map(f=>fetch(f,{cache:"no-cache"}).then(r=>r.ok ? r.arrayBuffer() : null).catch(()=>null)); } } catch(e) {}
 const ukIDB = () => new Promise((res,rej)=>{ try { const r = indexedDB.open("jjqbank-keys",1); r.onupgradeneeded = ()=>r.result.createObjectStore("k"); r.onsuccess = ()=>res(r.result); r.onerror = ()=>rej(r.error); } catch(e) { rej(e); } });
 async function ukGet(){ let v = ""; try { v = localStorage.getItem("jj_ukey") || ""; } catch(e) {}
   if (!v) { try { const db = await ukIDB(); v = await new Promise(r=>{ const q = db.transaction("k").objectStore("k").get("jj_ukey"); q.onsuccess = ()=>r(q.result||""); q.onerror = ()=>r(""); });
@@ -3276,7 +3285,7 @@ async function usmleLoadEnc(k){
     });
   });
   if (ok) { usmleOK = true; USMLE_CORE = 2;
-    [USC_CH, USN_CH, USS_CH, USCA_CH, USNA_CH].forEach(d=>Object.keys(d).forEach(a=>{ d[a].ids = d[a].ids.filter(id=>byId[id]); })); }
+    [USC_CH, USN_CH, USAM_CH, USS_CH, USCA_CH, USNA_CH].forEach(d=>Object.keys(d).forEach(a=>{ d[a].ids = d[a].ids.filter(id=>byId[id]); })); }
   else USMLE_CORE = 3;
   if (ok) Promise.resolve(uscLoad()).catch(()=>{});
   if (ok < USMLE_FILES.length) throw new Error(ok+" of "+USMLE_FILES.length+" banks loaded");
@@ -3720,7 +3729,7 @@ function renderCard(){
   }
   const isReveal = q.type === "reveal";
   const done = answered(q, s) || (tDone && !isReveal);
-  const stemHTML = S.hl[q.id] || (q.html ? q.s : esc(q.s));
+  const stemHTML = ytEmbed(S.hl[q.id] || (q.html ? q.s : esc(q.s)));
   const U = usmleOn();
   // USMLE QBank: split screen after answering, choice notes go in the explanation pane, marks beside the radio
   const UL = U && !isReveal, ULX = UL && done && !timed;
@@ -4398,7 +4407,7 @@ function xpBlock(q, o, pick){
   return h + `</div></div>`;
 }
 const UW_SUBJ = {ph:"Physiology", bc:"Biochemistry", pp:"Pathophysiology", gn:"Genetics", em:"Embryology", an:"Anatomy", im:"Immunology", hi:"Histology"};
-function mehlBoxSet(q){ return /^(usn[bpeh]|usf\d|us(ph|bc|pp|gn|em|an|im|hi)\d)/.test(String(q.id)); }
+function mehlBoxSet(q){ return /^(usn[bpeh]|usf\d|usam\d|us(ph|bc|pp|gn|em|an|im|hi)\d)/.test(String(q.id)); }
 function uworldBoxes(q, letter){
   const id = String(q.id), eh = String(q.eh), subj = UW_SUBJ[id.slice(2,4)] || "";
   const i = eh.search(/<p>\s*\(Choices?\s/), key = String(q.key||"").replace(/^Educational (takeaway|objective):\s*/i,"").trim();
@@ -4424,7 +4433,7 @@ function mehlPhysBoxes(q, letterOv){
   if (/^us(ph|bc|pp|gn|em|an|im|hi)\d/.test(String(q.id))) return uworldBoxes(q, letterOv || LET[q.a] || "");
   const id = String(q.id), ps = String(q.eh).match(/<p>[\s\S]*?<\/p>/g) || [];
   const fm = id.match(/^usf(\d\d)/) || [0,""];
-  const subj = /^usnp/.test(id) ? "Physiology" : /^usnb/.test(id) ? "Biochemistry" : /^usne/.test(id) ? "Embryology" : /^usnh/.test(id) ? "Histology" : "NBME Form " + fm[1];
+  const subj = /^usnp/.test(id) ? "Physiology" : /^usnb/.test(id) ? "Biochemistry" : /^usne/.test(id) ? "Embryology" : /^usnh/.test(id) ? "Histology" : /^usam/.test(id) ? "Amboss" : "NBME Form " + fm[1];
   const letter = ((ps[0]||"").match(/Correct Answer:\s*([A-L])/)||[])[1] || ((ps[0]||"").match(/correct answer is ([A-L])/i)||[])[1] || LET[(q.c||[]).indexOf(q.a)] || "";
   const hasHead = /^<p><b>Correct Answer:/.test(ps[0]||"");
   const body = [], wrong = [];
@@ -4442,6 +4451,10 @@ function mehlPhysBoxes(q, letterOv){
   if (key) h += `<div class="mhbottom"><h5>Bottom line:</h5><p>${esc(key)}</p></div>`;
   h += `<div class="mhmeta"><div>${esc(subj)}<small>Subject</small></div>${q.sys?`<div>${esc(q.sys)}<small>System</small></div>`:""}${q.t?`<div>${esc(q.t)}<small>Topic</small></div>`:""}</div>`;
   return h;
+}
+// A video in a question stem or explanation: write [[yt:VIDEOID]] (11 characters) on its own line and it shows as a YouTube player (privacy mode, loads only when scrolled to)
+function ytEmbed(h){
+  return String(h).replace(/(?:<p>\s*)?\[\[yt:([A-Za-z0-9_-]{11})\]\](?:\s*<\/p>)?/g, (m, id)=>`<div class="ytv"><iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0" title="Video explanation" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>`);
 }
 function explanation(q, o, s){
   s = s || store();
@@ -4503,7 +4516,7 @@ function explanation(q, o, s){
   if (q.src==="new") h += `<div class="srcnote">Written for this site from the exam blueprint — not in the document.</div>`;
   if (q.src==="rev") h += `<div class="srcnote">Written for this site from your professor's histology review slides.</div>`;
   if (q.src==="rev3"||q.src==="rev4") h += `<div class="srcnote">From MSK Review ${q.src==="rev3"?3:4}. The document has no answer key, so the answer and explanation were supplied for this site.</div>`;
-  return h + `</div>`;
+  return ytEmbed(h + `</div>`);
 }
 
 // =====================================================================
@@ -4950,7 +4963,7 @@ function renderQBankClassic(){
           <div class="qxlm"><button class="qxname" ${L.kids.length?`data-qxo="${esc(c.key)}"`:`data-qxl="${esc(c.key)}"`}><span>${esc(c.name)}</span></button>
             <div class="qxmeta">${qbBar(st)}<span>${st.done}/${st.n}${a2!==null?` · ${a2}%`:""}</span>${L.kids.length?`<button class="qxtl" data-qxo="${esc(c.key)}">${kOpen?"Hide":L.kids.length+""} topic${L.kids.length>1?"s":""}</button>`:""}
               ${prof.map(x=>`<button class="qxchip" data-key="${esc(x.key)}">${esc(x.name.replace(/^(Shetty|Sampath|Maria)'s Q's$/,"$1").replace(/^Professor Q's$/,"Professor"))} ${x.ids.length}</button>`).join("")}
-              ${akN ? akChip(ak, akN) : ""}${usmChip(ak)}${mhChip(ak)}${uwN ? `<button class="lchip uw ${copiedOn("uworld",ak)?"copied":""}" data-uworld="${esc(ak)}" title="UWorld Step 1 question IDs for this lecture"><b>${uwN}</b><span>${copiedOn("uworld",ak)?"✓ ":""}UWorld ID</span></button>` : ""}${deckChip(ak)}</div></div>
+              ${akN ? akChip(ak, akN) : ""}${usmChip(ak)}${mhChip(ak)}${amChip(ak)}${uwN ? `<button class="lchip uw ${copiedOn("uworld",ak)?"copied":""}" data-uworld="${esc(ak)}" title="UWorld Step 1 question IDs for this lecture"><b>${uwN}</b><span>${copiedOn("uworld",ak)?"✓ ":""}UWorld ID</span></button>` : ""}${deckChip(ak)}</div></div>
           <span class="qxn">${qxCnt(c.ids, X)}</span>
           <button class="qxgo1 qbgo" data-key="${esc(c.key)}">${!st.done?"Start":st.done<st.n?"Resume":"Review"}</button></div>`;
         if (kOpen) L.kids.forEach(k=>{ h += `<div class="qxrow qxtop2">${cb(X.sel[c.key]||X.sel[k.key], `data-qxt="${esc(k.key)}" data-qxp="${esc(c.key)}"`)}<button class="qxname" data-qxt="${esc(k.key)}" data-qxp="${esc(c.key)}"><span>${esc(k.name)}</span></button><span class="qxn">${qxCnt(k.ids, X)}</span></div>`; });
@@ -5198,7 +5211,7 @@ function renderQBankOld(){
         <div class="qbsub"><span>${c.ids.length} questions</span>${qbBar(t)}<span>${t.done}/${t.n}${a2!==null?` · ${a2}%`:""}</span>${g.kids.length?`<button class="lnk sm" data-qbt="${esc(c.key)}">${open?"Hide":"Show"} ${g.kids.length} topic${g.kids.length>1?"s":""}</button>`:""}</div>
         ${open?`<div class="qbkids">${g.kids.map(k=>`<button class="pchip" data-key="${esc(k.key)}">${esc(k.name)} · ${k.ids.length}</button>`).join("")}</div>`:""}</div>
       <div class="qbchips">${diff.map(chip).join("")}${incN?`<button class="qbc i" data-lrv="${esc(c.key)}">Incorrect <b>${incN}</b></button>`:""}${prof.map(chip).join("")}
-        ${akN ? akChip(ak, akN) : ""}${usmChip(ak)}${mhChip(ak)}${uwN ? `<button class="lchip uw ${copiedOn("uworld",ak)?"copied":""}" data-uworld="${esc(ak)}" title="UWorld Step 1 question IDs for this lecture"><b>${uwN}</b><span>${copiedOn("uworld",ak)?"✓ ":""}UWorld ID</span></button>` : ""}${deckChip(ak)}</div>
+        ${akN ? akChip(ak, akN) : ""}${usmChip(ak)}${mhChip(ak)}${amChip(ak)}${uwN ? `<button class="lchip uw ${copiedOn("uworld",ak)?"copied":""}" data-uworld="${esc(ak)}" title="UWorld Step 1 question IDs for this lecture"><b>${uwN}</b><span>${copiedOn("uworld",ak)?"✓ ":""}UWorld ID</span></button>` : ""}${deckChip(ak)}</div>
       <button class="pbtn ${t.done&&t.done<t.n?"pri":""} qbgo" data-key="${esc(c.key)}">${!t.done?"Start":t.done<t.n?"Continue":"Review"}</button></div>`;
   });
   h += `</div>`;
