@@ -2,17 +2,17 @@
  "about": "Live status for the SAMS office, written by tests/live_status.py. Public: no names, emails or keys.",
  "work": {
   "qbank": {
-   "task": "Remove a copyright line from a review figure",
+   "task": "Make the histology review set stand on its own without the slides",
    "steps": [
     {
-     "t": "2026-12-12T00:54:15Z",
-     "text": "Cropping the notice and pushing quietly"
+     "t": "2026-12-12T01:02:46Z",
+     "text": "Pushing 24 questions and 12 slide stains quietly"
     }
    ],
-   "robot": "Librarian",
+   "robot": "Builder",
    "state": "working",
-   "step": "Cropping the notice and pushing quietly",
-   "t": "2026-12-12T00:54:15Z"
+   "step": "Pushing 24 questions and 12 slide stains quietly",
+   "t": "2026-12-12T01:02:46Z"
   },
   "sams": {
    "task": "SAMS routine",
@@ -62,14 +62,6 @@
   }
  },
  "feed": [
-  {
-   "t": "2026-12-07T21:54:26Z",
-   "desk": "qbank",
-   "robot": "Builder",
-   "state": "working",
-   "task": "Transport of Gases lecture",
-   "text": "Questions, NBME and guide added; checking AnKing cards"
-  },
   {
    "t": "2026-12-07T21:59:10Z",
    "desk": "qbank",
@@ -541,7 +533,15 @@
    "state": "working",
    "task": "Remove a copyright line from a review figure",
    "text": "Cropping the notice and pushing quietly"
+  },
+  {
+   "t": "2026-12-12T01:02:46Z",
+   "desk": "qbank",
+   "robot": "Builder",
+   "state": "working",
+   "task": "Make the histology review set stand on its own without the slides",
+   "text": "Pushing 24 questions and 12 slide stains quietly"
   }
  ],
- "updated": "2026-12-12T00:54:15Z"
+ "updated": "2026-12-12T01:02:46Z"
 }
