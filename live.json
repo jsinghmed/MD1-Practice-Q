@@ -36,44 +36,20 @@
    "t": "2026-12-11T08:42:43Z"
   },
   "usmle": {
-   "task": "Add NBME Form 24",
+   "task": "Add Amboss question to USMLE bank",
    "steps": [
     {
-     "t": "2026-12-11T14:20:57Z",
-     "text": "Reading the Form 24 document"
-    },
-    {
-     "t": "2026-12-11T14:23:33Z",
-     "text": "Form 24 linked to subject chips; running quick checks"
-    },
-    {
-     "t": "2026-12-11T14:25:13Z",
-     "text": "NBME Form 24 added and linked"
-    },
-    {
-     "t": "2026-12-11T14:25:35Z",
-     "text": "NBME Form 24 added and linked"
-    },
-    {
-     "t": "2026-12-11T14:26:50Z",
-     "text": "Histology Review lecture linked"
+     "t": "2026-12-12T02:05:54Z",
+     "text": "Reading how chips and sets are built"
     }
    ],
    "robot": "Librarian",
-   "state": "done",
-   "step": "Histology Review lecture linked",
-   "t": "2026-12-11T14:26:50Z"
+   "state": "working",
+   "step": "Reading how chips and sets are built",
+   "t": "2026-12-12T02:05:54Z"
   }
  },
  "feed": [
-  {
-   "t": "2026-12-08T03:01:50Z",
-   "desk": "qbank",
-   "robot": "Librarian",
-   "state": "working",
-   "task": "Transport of Gases lecture",
-   "text": "Pushing the lecture"
-  },
   {
    "t": "2026-12-08T03:03:48Z",
    "desk": "qbank",
@@ -545,7 +521,15 @@
    "state": "done",
    "task": "Make the histology review set stand on its own without the slides",
    "text": "Histology review now 89 questions with 17 of the deck's images tested"
+  },
+  {
+   "t": "2026-12-12T02:05:54Z",
+   "desk": "usmle",
+   "robot": "Librarian",
+   "state": "working",
+   "task": "Add Amboss question to USMLE bank",
+   "text": "Reading how chips and sets are built"
   }
  ],
- "updated": "2026-12-12T01:03:12Z"
+ "updated": "2026-12-12T02:05:54Z"
 }
