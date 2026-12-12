@@ -1078,6 +1078,89 @@ html.jjlock .cpick{visibility:hidden}
 .qxsum button{cursor:pointer} .qxsum button:hover{background:rgba(31,78,121,.06)}
 .qxtr{margin-left:auto;display:flex;gap:10px;align-items:center}
 .qxtr .qbsearch{min-width:260px}
+.qb2{max-width:1180px}
+.q2head{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.q2me{display:flex;align-items:center;gap:14px}.q2me b{display:block;font-size:20px;font-weight:700}.q2me span{color:var(--muted);font-size:14px}
+em.ok{color:var(--green);font-style:normal;font-weight:600}em.mid{color:#b7791f;font-style:normal;font-weight:600}em.low{color:var(--red);font-style:normal;font-weight:600}
+.q2ring{--c:var(--teal,#2b9a91);width:var(--s);height:var(--s);border-radius:50%;display:inline-grid;place-items:center;flex:none;background:conic-gradient(var(--c) calc(var(--p)*1%),var(--line) 0)}
+.q2ring b{width:calc(var(--s) - 10px);height:calc(var(--s) - 10px);border-radius:50%;background:var(--bg);display:grid;place-items:center;font-size:12.5px!important;font-weight:700}
+.q2search{min-width:300px;flex:0 1 380px}
+.q2tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:22px}
+.q2tab{display:flex;align-items:center;gap:12px;text-align:left;padding:14px 16px;border:1.5px solid var(--line);background:var(--card);border-radius:12px;transition:border-color .15s,box-shadow .15s}
+.q2tab:hover{border-color:var(--blue-line)}
+.q2tab i{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:var(--hover);color:var(--muted);flex:none}
+.q2tab b{display:block;font-size:15.5px}.q2tab small{display:block;color:var(--muted);font-size:12.5px;margin-top:1px}
+.q2tab.on{border-color:var(--blue);box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 15%,transparent)}.q2tab.on i{background:var(--blue);color:#fff}
+.q2lbl{font-size:12px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;color:var(--muted);margin:4px 2px 10px}
+.q2nexts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:12px;margin-bottom:22px}
+.q2next{min-width:0;display:flex;align-items:center;gap:14px;text-align:left;padding:16px 18px;border:1.5px solid var(--line);background:var(--card);border-radius:12px}
+.q2next:hover{border-color:var(--blue)}
+.q2next>i{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--hover);color:var(--blue);flex:none}
+.q2next>span{flex:1;min-width:0}.q2next small{display:block;font-size:12px;color:var(--muted)}.q2next b{display:block;font-size:16px;margin:2px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.q2next em{font-style:normal;font-size:13px;color:var(--muted)}
+.q2next u{text-decoration:none;font-weight:700;color:var(--blue);white-space:nowrap}
+.q2next.pri{background:#1b4f86;border-color:#1b4f86;color:#fff}.q2next.pri small,.q2next.pri em{color:rgba(255,255,255,.78)}.q2next.pri>i{background:rgba(255,255,255,.16);color:#fff}.q2next.pri u{color:#fff}
+.q2subs{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 6px;margin-bottom:12px;scrollbar-width:thin}
+.q2sub{flex:0 0 auto;min-width:150px;text-align:left;padding:10px 14px;border:1.5px solid var(--line);background:var(--card);border-radius:10px}
+.q2sub b{display:block;font-size:14.5px}.q2sub small{display:block;font-size:12px;color:var(--muted);margin:2px 0 7px}
+.q2sub.on{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 7%,var(--card))}
+.q2bar{display:block;height:5px;border-radius:3px;background:var(--line);overflow:hidden}.q2bar i{display:block;height:100%;background:var(--teal,#2b9a91);border-radius:3px}
+.q2subx{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:0 0 14px;font-size:13px}.q2subx>span{color:var(--muted);font-weight:600;margin-right:2px}
+.q2lecs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+.q2sys{grid-column:1/-1;font-size:12px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;color:var(--muted);margin:10px 2px -2px;display:flex;align-items:center;gap:10px}.q2sys::after{content:"";flex:1;height:1px;background:var(--line)}
+.q2card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.q2card.done{background:color-mix(in srgb,var(--green) 4%,var(--card))}
+.q2top{display:flex;align-items:flex-start;gap:12px}
+.q2num{flex:none;min-width:36px;height:36px;padding:0 6px;border-radius:9px;display:grid;place-items:center;font-weight:700;font-size:13.5px;background:var(--hover);color:var(--text)}
+.q2card.go .q2num{background:color-mix(in srgb,var(--blue) 14%,transparent);color:var(--blue)}.q2card.done .q2num{background:color-mix(in srgb,var(--green) 16%,transparent);color:var(--green)}
+.q2tt{flex:1;min-width:0}.q2tt b{display:block;font-size:15px;line-height:1.3}.q2tt small{display:block;font-size:12.5px;color:var(--muted);margin-top:3px}
+.q2go{flex:none;border:1.5px solid var(--blue);background:var(--card);color:var(--blue);font-weight:700;font-size:13.5px;border-radius:8px;padding:7px 16px}
+.q2go.new,.q2go.go{background:var(--blue);color:#fff}.q2go:hover{filter:brightness(1.08)}
+.q2pbar{display:flex!important;width:100%!important;height:5px!important}
+.q2row{display:flex;align-items:flex-start;gap:10px;border-top:1px dashed var(--line);padding-top:9px}
+.q2rl{flex:none;width:84px;white-space:nowrap;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);padding-top:5px}
+.q2row>div{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+.q2pill{border:1px solid var(--line2);background:var(--card);border-radius:999px;padding:4px 11px;font-size:12.5px;font-weight:600;white-space:nowrap}
+.q2pill b{font-weight:700;color:var(--muted);margin-left:2px}.q2pill:hover{border-color:var(--blue);color:var(--blue)}
+.q2pill.e{border-color:color-mix(in srgb,#2b8a3e 45%,var(--line))}.q2pill.e b{color:#2b8a3e}.q2pill.h{border-color:color-mix(in srgb,#e8590c 45%,var(--line))}.q2pill.h b{color:#e8590c}
+.q2pill.p{border-color:color-mix(in srgb,#7048e8 40%,var(--line))}.q2pill.p b{color:#7048e8}.q2pill.t{border-style:dashed;color:var(--muted)}
+.q2tools .lchip{flex-direction:row;gap:5px;padding:4px 10px;border-radius:999px;min-width:0}.q2tools .lchip b{font-size:12.5px}.q2tools .lchip span{font-size:12px}
+.q2topics{display:grid;grid-template-columns:1fr;gap:4px;margin-top:-2px}
+.q2topics button{display:flex;justify-content:space-between;gap:10px;text-align:left;border:0;background:var(--hover);border-radius:7px;padding:7px 10px;font-size:13px}.q2topics button:hover{color:var(--blue)}.q2topics small{color:var(--muted)}
+.q2presets{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:22px}
+.q2pre{display:flex;align-items:center;gap:12px;text-align:left;padding:14px 16px;border:1.5px solid var(--line);background:var(--card);border-radius:12px}.q2pre:hover:not(:disabled){border-color:var(--blue)}.q2pre:disabled{opacity:.5;cursor:default}
+.q2pre i{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--blue) 12%,transparent);color:var(--blue);flex:none}
+.q2pre b{display:block;font-size:15px}.q2pre small{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+.q2build{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:14px;align-items:start}
+.q2step{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.q2opts{position:sticky;top:12px}
+.q2sh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}.q2sh b{font-size:15.5px}
+.q2n{width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:700}
+.q2hint{font-size:12.5px;color:var(--muted)}.q2sa{margin-left:auto;font-size:13px;color:var(--muted)}.q2sa button{border:0;background:none;color:var(--blue);font-weight:600;padding:0}
+.q2bs{border:1px solid var(--line);border-radius:10px;margin-bottom:8px;overflow:hidden}
+.q2brow{display:flex;align-items:center;gap:10px;padding:8px 12px 8px 34px;border-top:1px solid var(--line)}.q2brow:first-child{border-top:0}
+.q2brow.q2bsub{padding-left:12px;background:var(--hover)}
+.q2bname{flex:1;min-width:0;text-align:left;border:0;background:none;padding:0;font-size:13.5px}.q2bname b{display:block;font-size:14.5px}.q2bname small{display:block;font-size:12px;color:var(--muted)}
+.q2bc{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}.q2car{border:0;background:none;color:var(--muted);padding:2px 4px}
+.q2o{display:grid;grid-template-columns:82px 1fr;align-items:center;gap:10px;margin-bottom:10px}.q2o>label{font-size:13px;font-weight:600;color:var(--muted)}
+.q2seg{display:flex;flex-wrap:wrap;gap:6px}
+.q2seg button{border:1.5px solid var(--line);background:var(--card);border-radius:8px;padding:6px 11px;font-size:13px;font-weight:600}
+.q2seg button small{font-weight:500;color:var(--muted);margin-left:2px}.q2seg button.on{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 10%,var(--card));color:var(--blue)}.q2seg button.on small{color:var(--blue)}
+.q2sum{margin:16px 0 12px;padding:12px 14px;border-radius:10px;background:var(--hover);font-size:14px;line-height:1.5}
+.q2start{width:100%;border:0;background:#1b4f86;color:#fff;font-weight:700;font-size:15.5px;border-radius:10px;padding:13px}.q2start:disabled{opacity:.45;cursor:default}.q2start:hover:not(:disabled){filter:brightness(1.12)}
+.q2rev{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:24px}
+.q2rc{display:grid;grid-template-columns:auto 1fr;grid-template-areas:"i b" "i s" "x x";column-gap:14px;text-align:left;padding:16px 18px;border:1.5px solid var(--line);background:var(--card);border-radius:12px}.q2rc:hover:not(:disabled){border-color:var(--blue)}.q2rc:disabled{opacity:.55;cursor:default}
+.q2rc i{grid-area:i;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--hover);color:var(--muted)}
+.q2rc.bad i{background:var(--red-bg);color:var(--red)}.q2rc.flag i{background:color-mix(in srgb,var(--flag) 15%,transparent);color:var(--flag)}
+.q2rc b{grid-area:b;font-size:24px;line-height:1.1}.q2rc span{grid-area:s;font-size:14px;font-weight:600}.q2rc small{grid-area:x;margin-top:10px;font-size:13px;color:var(--blue);font-weight:600}.q2rc:disabled small{color:var(--muted);font-weight:500}
+.q2weak{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.q2wr{display:flex;align-items:center;gap:16px;padding:12px 16px;border-top:1px solid var(--line)}.q2wr:first-child{border-top:0}
+.q2acc{display:flex;align-items:center;gap:8px;width:150px}.q2acc .q2bar{flex:1}.q2acc b{font-size:13.5px;width:38px;text-align:right}
+.q2acc.low .q2bar i{background:var(--red)}.q2acc.low b{color:var(--red)}.q2acc.mid .q2bar i{background:#d69e2e}.q2acc.mid b{color:#b7791f}.q2acc.ok .q2bar i{background:var(--green)}.q2acc.ok b{color:var(--green)}
+.q2empty{padding:22px;color:var(--muted);text-align:center}
+@media (max-width:900px){.q2lecs,.q2build{grid-template-columns:1fr}.q2opts{position:static}.q2presets,.q2rev{grid-template-columns:1fr}}
+@media (max-width:640px){.q2next u{display:none}.q2next{padding:14px}.q2tabs{gap:6px}.q2tab{flex-direction:column;align-items:center;text-align:center;padding:10px 6px;gap:6px}.q2tab small{display:none}.q2tab b{font-size:13px}.q2tab i{width:34px;height:34px}
+ .q2search{min-width:0;flex:1 1 100%}.q2wr{flex-wrap:wrap}.q2acc{width:100%}.q2rl{width:auto;padding-top:0}.q2row{flex-direction:column;gap:6px}.q2nexts{grid-template-columns:1fr}.q2o{grid-template-columns:1fr;gap:6px}}
+
 .qxgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(280px,1fr);gap:14px;align-items:start}
 .qxside{display:grid;gap:14px}
 .qxp{background:var(--card);border:1px solid var(--line2);border-radius:8px;padding:14px 16px}
@@ -4833,7 +4916,7 @@ function qxPool(X, T){ // selected ids in display order (before filters); nothin
   return out;
 }
 function qxCnt(ids, X){ let n = 0; ids.forEach(id=>{ if (qxPass(byId[id], X)) n++; }); return n; }
-function renderQBank(){
+function renderQBankClassic(){
   if (S.course==="usmle" && usmleOK && !S.usmSet) { showPage(`<div class="page dash2 qbp"><div class="hero"><div><h2>USMLE QBank</h2><p class="sub">Pick a question set</p></div></div>${usmSetsHTML()}</div>`); return; }
   const secs = courseSecs();
   if (!secs.length) { showPage(`<div class="page dash2 qbp"><div class="card dcard pempty big">No ${esc(course().name)} questions yet.</div></div>`); return; }
@@ -4899,6 +4982,135 @@ function renderQBank(){
     <button class="qxstart" data-qx="start" ${avail?"":"disabled"}>${avail ? `Start ${n.toLocaleString()} question${n===1?"":"s"}` : "No questions match"}</button></div>`;
   showPage(h + `</div>`); qxPin();
 }
+// ---------- QBank (v2): three clear jobs — study a lecture, build a custom test, review mistakes ----------
+const QB2_IC = {
+  study:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5a2 2 0 0 1 2-2h5a3 3 0 0 1 3 3v15a2 2 0 0 0-2-2H2z"/><path d="M22 5a2 2 0 0 0-2-2h-5a3 3 0 0 0-3 3v15a2 2 0 0 1 2-2h8z"/></svg>',
+  build:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>',
+  review:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>',
+  play:'<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>',
+  bolt:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>',
+  clock:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>',
+  x:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+  flag:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 21V4h11l-2 4 2 4H5"/></svg>',
+  list:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11M4 6h0M4 12h0M4 18h0"/></svg>',
+  search:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>'
+};
+function qb2Split(name){ const m = name.match(/^((?:Lecture|LMS Quiz|Lab) \d+)\s*·\s*(.*)$/); return m ? [m[1].replace(/^Lecture /,"L").replace(/^LMS Quiz /,"Quiz ").replace(/^Lab /,"Lab "), m[2]] : ["", name]; }
+function qb2Ring(p, size){ return `<span class="q2ring" style="--p:${Math.round(p)};--s:${size||44}px"><b>${Math.round(p)}%</b></span>`; }
+function renderQBank(){
+  if (S.course==="usmle") return renderQBankClassic();
+  const secs = courseSecs(); if (!secs.length) return renderQBankClassic();
+  const X = qxState(), T = qxTree(), allQ = courseQ().filter(q=>q.type!=="reveal");
+  if (!["study","build","review"].includes(X.tab)) X.tab = "study";
+  const used = allQ.filter(q=>answered(q,S)).length, ok = allQ.filter(q=>status(q,S)==="ok").length, bad = allQ.filter(q=>status(q,S)==="bad").length, fl = allQ.filter(q=>S.flag[q.id]).length;
+  const short = n => n.replace(new RegExp("^"+course().name+" "), "");
+  const lecAll = T.flatMap(t=>t.lecs.map(L=>({t, L, st:idStats(L.c.ids)})));
+  let h = `<div class="page qbp qbx qb2">`;
+  // ---- header: one line of progress + search
+  h += `<div class="q2head"><div class="q2me">${qb2Ring(allQ.length ? used*100/allQ.length : 0, 52)}<div><b>${esc(course().name)} QBank</b>
+      <span>${used.toLocaleString()} of ${allQ.length.toLocaleString()} questions done${used ? ` · <em class="ok">${Math.round(ok*100/used)}% correct</em>` : ""}</span></div></div>
+    <label class="jtsearch qbsearch q2search">${QB2_IC.search}<input id="qbSearchIn" type="search" placeholder="Search any question or topic" autocomplete="off"></label></div>`;
+  // ---- the three jobs
+  const tabs = [["study","Study a lecture","Work through one lecture's questions"],["build","Custom test","Mix lectures, filters and timing"],["review","Fix mistakes", bad||fl ? `${bad} wrong · ${fl} marked` : "Wrong answers and weak spots"]];
+  h += `<div class="q2tabs" role="tablist">` + tabs.map(([k,l,s])=>`<button class="q2tab ${X.tab===k?"on":""}" role="tab" aria-selected="${X.tab===k}" data-qbtab="${k}"><i>${QB2_IC[k]}</i><span><b>${l}</b><small>${s}</small></span></button>`).join("") + `</div>`;
+  if (X.tab==="study") h += qb2Study(X, T, lecAll, short);
+  else if (X.tab==="build") h += qb2Build(X, T, short, bad);
+  else h += qb2Review(X, T, lecAll, short, bad, fl);
+  showPage(h + `</div>`);
+  const a = document.querySelector(".q2sub.on"); if (a) a.parentNode.scrollLeft = a.offsetLeft - a.parentNode.offsetLeft - 8;
+}
+function qb2Study(X, T, lecAll, short){
+  let h = "";
+  const cur = lecAll.find(x=>x.L.c.key===S.cur && x.st.done<x.st.n) || lecAll.find(x=>x.st.done && x.st.done<x.st.n);
+  const next = (cur && lecAll.find(x=>!x.st.done && x.t===cur.t && lecAll.indexOf(x)>lecAll.indexOf(cur))) || lecAll.find(x=>!x.st.done && x!==cur);
+  const big = (x, kind) => { const [num, title] = qb2Split(x.L.c.name), st = x.st;
+    return `<button class="q2next ${kind==="go"?"pri":""}" data-key="${esc(x.L.c.key)}"><i>${QB2_IC.play}</i><span><small>${kind==="go"?"Pick up where you left off":"Next lecture you haven't started"}</small>
+      <b>${num?esc(num)+" · ":""}${esc(title)}</b><em>${esc(short(x.t.sec.name))} · ${kind==="go" ? `${st.n-st.done} question${st.n-st.done===1?"":"s"} left` : `${st.n} questions`}</em></span><u>${kind==="go"?"Resume":"Start"} →</u></button>`; };
+  if (cur || next) h += `<div class="q2nexts">${cur?big(cur,"go"):""}${next?big(next,"new"):""}</div>`;
+  // subject picker
+  let sp = X.subj; if (!T.some(t=>t.sec.prefix===sp)) sp = X.subj = (cur ? cur.t.sec.prefix : T[0].sec.prefix);
+  h += `<div class="q2lbl">Choose a subject</div><div class="q2subs">` + T.map(t=>{ const ids = [...new Set(t.lecs.flatMap(L=>L.c.ids))], st = idStats(ids), p = st.n ? st.done*100/st.n : 0;
+    return `<button class="q2sub ${t.sec.prefix===sp?"on":""}" data-qbsub="${t.sec.prefix}"><b>${esc(short(t.sec.name))}</b><small>${t.lecs.length} lecture${t.lecs.length===1?"":"s"} · ${Math.round(p)}% done</small><span class="q2bar"><i style="width:${p}%"></i></span></button>`; }).join("") + `</div>`;
+  const t = T.find(t=>t.sec.prefix===sp);
+  const subExtra = nbSubChip(sp) + subAllChips(sp) + t.extra.map(c=>`<button class="q2pill" data-key="${esc(c.key)}">${esc(c.name)} <b>${c.ids.length}</b></button>`).join("");
+  if (subExtra) h += `<div class="q2subx"><span>Whole-subject sets</span>${subExtra}</div>`;
+  h += `<div class="q2lecs">`;
+  let lastSys = null;
+  t.lecs.forEach(L=>{ const c = L.c, st = idStats(c.ids), a2 = st.done ? Math.round(st.ok*100/st.done) : null, [num, title] = qb2Split(c.name);
+    if (t.sec.course==="crs" && (/^Lecture \d/.test(c.name) || RESP_LECS.has(t.sec.prefix+"|"+c.name))) { const sy = lecSys(t.sec.prefix, c.name); if (sy!==lastSys) { h += `<div class="q2sys">${SYS_NAME[sy]}</div>`; lastSys = sy; } }
+    const state = !st.done ? "new" : st.done<st.n ? "go" : "done";
+    const ak = t.sec.prefix+"|"+c.name, akN = ANKING[ak] ? ANKING[ak].replace(/^nid:/,"").split(",").length : 0, uwN = UWORLD[ak] ? UWORLD[ak].split(",").length : 0;
+    const sets = L.chips.map(x=>`<button class="q2pill ${/^Easy/.test(x.name)?"e":/^Hard/.test(x.name)?"h":"p"}" data-key="${esc(x.key)}">${esc(x.name.replace(/ questions$/,"").replace(/^(Shetty|Sampath|Maria)'s Q's$/,"$1's Q's"))} <b>${x.ids.length}</b></button>`).join("");
+    const tools = (akN ? akChip(ak, akN) : "") + (uwN ? `<button class="lchip uw ${copiedOn("uworld",ak)?"copied":""}" data-uworld="${esc(ak)}" title="UWorld Step 1 question IDs for this lecture"><b>${uwN}</b><span>${copiedOn("uworld",ak)?"✓ ":""}UWorld ID</span></button>` : "") + usmChip(ak) + mhChip(ak) + deckChip(ak);
+    const open = X.open[c.key];
+    h += `<div class="q2card ${state}"><div class="q2top">${num?`<span class="q2num">${esc(num)}</span>`:""}<div class="q2tt"><b>${esc(title)}</b>
+        <small>${state==="new" ? `${st.n} questions · not started` : state==="go" ? `${st.done} of ${st.n} done · <em class="${a2>=70?"ok":a2>=50?"mid":"low"}">${a2}% correct</em>` : `All ${st.n} done · <em class="${a2>=70?"ok":a2>=50?"mid":"low"}">${a2}% correct</em>`}</small></div>
+        <button class="q2go ${state}" data-key="${esc(c.key)}">${state==="new"?"Start":state==="go"?"Resume":"Review"}</button></div>
+      <span class="qbbar q2pbar"><i class="ok" style="width:${st.n?st.ok*100/st.n:0}%"></i><i class="bad" style="width:${st.n?st.bad*100/st.n:0}%"></i></span>
+      ${sets || L.kids.length ? `<div class="q2row"><span class="q2rl">Practice</span><div>${sets}${L.kids.length?`<button class="q2pill t" data-qxo="${esc(c.key)}">${open?"Hide topics ▴":`By topic (${L.kids.length}) ▾`}</button>`:""}</div></div>` : ""}
+      ${open ? `<div class="q2topics">${L.kids.map(k=>{ const ks = idStats(k.ids); return `<button data-key="${esc(k.key)}"><span>${esc(k.name)}</span><small>${ks.done}/${ks.n}</small></button>`; }).join("")}</div>` : ""}
+      ${tools ? `<div class="q2row"><span class="q2rl">Study with</span><div class="q2tools">${tools}</div></div>` : ""}</div>`;
+  });
+  return h + `</div>`;
+}
+function qb2Build(X, T, short, bad){
+  const cb = (on, attr, part) => `<span class="qxcb ${on?"on":""} ${part?"part":""}" ${attr} role="checkbox" aria-checked="${on?"true":part?"mixed":"false"}" tabindex="0"></span>`;
+  let h = `<div class="q2lbl">Ready-made</div><div class="q2presets">
+    <button class="q2pre" data-qbp="q20"><i>${QB2_IC.bolt}</i><span><b>Quick 20</b><small>20 new questions, tutor mode</small></span></button>
+    <button class="q2pre" data-qbp="exam"><i>${QB2_IC.clock}</i><span><b>Exam block</b><small>40 questions, timed like the NBME</small></span></button>
+    <button class="q2pre" data-rv="${S.course}:rv:inc" ${bad?"":"disabled"}><i>${QB2_IC.x}</i><span><b>Every wrong answer</b><small>${bad ? bad+" question"+(bad===1?"":"s")+" to redo" : "Nothing wrong yet"}</small></span></button></div>
+    <div class="q2lbl">Or build your own</div><div class="q2build"><div class="q2step"><div class="q2sh"><span class="q2n">1</span><b>Which lectures?</b><span class="q2hint">Leave empty for all of ${esc(course().name)}</span><span class="q2sa"><button data-qx="all">All</button> · <button data-qx="none">None</button></span></div>`;
+  T.forEach(t=>{ const s = t.sec, lecIds = t.lecs.map(L=>L.c.key), nOn = lecIds.filter(k=>X.sel[k]).length, open = X.open["b:"+s.prefix];
+    const sIds = [...new Set(t.lecs.flatMap(L=>L.c.ids))];
+    h += `<div class="q2bs"><div class="q2brow q2bsub">${cb(nOn && nOn===lecIds.length, `data-qxs="${s.prefix}"`, nOn && nOn<lecIds.length)}<button class="q2bname" data-qxo="b:${s.prefix}"><b>${esc(short(s.name))}</b><small>${nOn ? nOn+" of "+lecIds.length+" lectures picked" : lecIds.length+" lectures"}</small></button><span class="q2bc">${qxCnt(sIds, X)}</span><button class="q2car" data-qxo="b:${s.prefix}">${open?"▴":"▾"}</button></div>`;
+    if (open) h += t.lecs.map(L=>`<div class="q2brow">${cb(X.sel[L.c.key], `data-qxl="${esc(L.c.key)}"`)}<button class="q2bname" data-qxl="${esc(L.c.key)}"><span>${esc(L.c.name)}</span></button><span class="q2bc">${qxCnt(L.c.ids, X)}</span></div>`).join("");
+    h += `</div>`; });
+  const pool = qxPool(X, T), avail = pool.filter(id=>qxPass(byId[id], X)).length;
+  const n = Math.min(avail, Math.max(1, parseInt(X.n,10)||avail));
+  const seg = (grp, opts) => `<div class="q2seg">` + opts.map(([k,l])=>`<button class="${X[grp]===k?"on":""}" data-qxf="${grp}" data-v="${k}">${l} <small>${pool.filter(id=>qxPass(byId[id], Object.assign({},X,{[grp]:k}))).length}</small></button>`).join("") + `</div>`;
+  const nLecs = Object.keys(X.sel).filter(k=>X.sel[k]).length;
+  const stW = {all:"", un:" new", inc:" previously wrong", flag:" marked"}[X.st], lvW = X.lv==="all" ? "" : " "+X.lv.toLowerCase(), srcW = X.src==="prof" ? " professor" : X.src==="lec" ? " lecture-slide" : "";
+  h += `</div><div class="q2step q2opts"><div class="q2sh"><span class="q2n">2</span><b>What kind of questions?</b></div>
+    <div class="q2o"><label>Show me</label>${seg("st",[["all","All"],["un","New"],["inc","Wrong"],["flag","Marked"]])}</div>
+    <div class="q2o"><label>Difficulty</label>${seg("lv",[["all","Any"],["Easy","Easy"],["Hard","Hard"]])}</div>
+    <div class="q2o"><label>From</label>${seg("src",[["all","Everything"],["lec","Lecture slides"],["prof","Professor sets"]])}</div>
+    ${S.course==="crs" ? `<div class="q2o"><label>System</label><div class="q2seg">${[["", "Both"],["cvs","Cardio"],["resp","Resp"]].map(([k,l])=>{ const on = k ? (X.sys[k] && !X.sys[k==="cvs"?"resp":"cvs"]) : !Object.values(X.sys).some(Boolean); return `<button class="${on?"on":""}" data-qbsys="${k}">${l}</button>`; }).join("")}</div></div>` : ""}
+    <div class="q2sh" style="margin-top:18px"><span class="q2n">3</span><b>How?</b></div>
+    <div class="q2o"><label>How many</label><div class="q2seg">${[["10","10"],["20","20"],["40","40"],["","All"]].map(([k,l])=>`<button class="${(X.n||"")===k?"on":""}" data-qbn="${k}">${l}</button>`).join("")}</div></div>
+    <div class="q2o"><label>Mode</label><div class="q2seg">${[["tutor","Tutor","see answers"],["timed","Timed","like the exam"]].map(([k,l,s])=>`<button class="${X.mode===k?"on":""}" data-qxm="${k}">${l} <small>${s}</small></button>`).join("")}</div></div>
+    <div class="q2sum">${avail ? `You'll get <b>${n.toLocaleString()}${srcW}${lvW}${stW} question${n===1?"":"s"}</b> from <b>${nLecs ? nLecs+" lecture"+(nLecs===1?"":"s") : "all of "+esc(course().name)}</b>, in <b>${X.mode==="timed"?"timed":"tutor"}</b> mode${X.mode==="timed"?` · about ${fmtTime(n*90)}`:""}.` : `Nothing matches. Try picking <b>All</b> under “Show me”.`}</div>
+    <button class="q2start" data-qx="start" ${avail?"":"disabled"}>${avail?`Start ${n.toLocaleString()} question${n===1?"":"s"} →`:"No questions match"}</button></div></div>`;
+  return h;
+}
+function qb2Review(X, T, lecAll, short, bad, fl){
+  const tests = courseTests().length;
+  let h = `<div class="q2rev">
+    <button class="q2rc bad" data-rv="${S.course}:rv:inc" ${bad?"":"disabled"}><i>${QB2_IC.x}</i><b>${bad}</b><span>Wrong answers</span><small>${bad?"Redo them until they stick →":"Nothing to redo yet"}</small></button>
+    <button class="q2rc flag" data-rv="${S.course}:rv:flag" ${fl?"":"disabled"}><i>${QB2_IC.flag}</i><b>${fl}</b><span>Marked questions</span><small>${fl?"Go back over what you marked →":"Mark a question to save it here"}</small></button>
+    <button class="q2rc" data-qbview="tests"><i>${QB2_IC.list}</i><b>${tests}</b><span>Past tests</span><small>See scores and review answers →</small></button></div>`;
+  const weak = lecAll.filter(x=>x.st.done>=3).sort((a,b)=>a.st.ok/a.st.done - b.st.ok/b.st.done).slice(0,8);
+  h += `<div class="q2lbl">Your weakest lectures</div><div class="q2weak">` + (weak.length ? weak.map(x=>{ const a2 = Math.round(x.st.ok*100/x.st.done), [num, title] = qb2Split(x.L.c.name);
+      return `<div class="q2wr"><div class="q2tt"><b>${num?esc(num)+" · ":""}${esc(title)}</b><small>${esc(short(x.t.sec.name))} · ${x.st.done} of ${x.st.n} answered</small></div>
+        <span class="q2acc ${a2>=70?"ok":a2>=50?"mid":"low"}"><span class="q2bar"><i style="width:${a2}%"></i></span><b>${a2}%</b></span>
+        ${x.st.bad?`<button class="q2go go" data-lrv="${esc(x.L.c.key)}">Redo ${x.st.bad} wrong</button>`:`<button class="q2go done" data-key="${esc(x.L.c.key)}">Open</button>`}</div>`; }).join("")
+    : `<div class="q2empty">Answer at least 3 questions in a lecture and it'll show up here, weakest first.</div>`) + `</div>`;
+  return h;
+}
+document.addEventListener("click", e=>{
+  if (!e.target.closest(".qb2")) return;
+  const d = e.target.closest("[data-qbtab],[data-qbsub],[data-qbn],[data-qbp],[data-qbsys],[data-qbview]"); if (!d) return;
+  const X = qxState(), D = d.dataset;
+  if (D.qbview) { view = D.qbview; renderAll(); return; }
+  if (D.qbtab) X.tab = D.qbtab;
+  else if (D.qbsub) X.subj = D.qbsub;
+  else if (D.qbn !== undefined) X.n = D.qbn;
+  else if (D.qbsys !== undefined) X.sys = D.qbsys ? {[D.qbsys]: true} : {};
+  else if (D.qbp) { const keep = {st:X.st, n:X.n, mode:X.mode, sel:X.sel, src:X.src, lv:X.lv, sys:X.sys};
+    Object.assign(X, {sel:{}, src:"all", lv:"all", sys:{}}, D.qbp==="q20" ? {st:"un", n:"20", mode:"tutor"} : {st:"all", n:"40", mode:"timed"});
+    qxStart(); Object.assign(X, keep); save(); return; }
+  save(); const m = $("main"), y = m ? m.scrollTop : 0; renderQBank(); if (m) m.scrollTop = D.qbtab ? 0 : y;
+});
+
 function qxPin(){   // the start bar is pinned to the bottom edge of the window, across the main area
   const g = document.querySelector(".qbx .qxgo"), m = $("main"); if (!g || !m) return;
   const r = m.getBoundingClientRect(); g.style.left = r.left + "px"; g.style.width = m.clientWidth + "px";
@@ -7208,8 +7420,8 @@ window.JJ_STATS = function(st){
 // Welcome screen: shown every time the page loads.
 // ---- Updates: version.json says which version is live. When it's newer than this page, a card offers a refresh
 // (skips the logo intro). After a refresh to a new version, "What's new" lists every change since the last one seen.
-const JJ_VERSION = "2026-12-10a";
-const JJ_BUILD = "20261212010248";      // changes on every push, quiet ones included
+const JJ_VERSION = "2026-12-12a";
+const JJ_BUILD = "20261212013138";      // changes on every push, quiet ones included
 const UPD_ICON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>';
 let updLater = "";
 async function updFetch(){ const r = await fetch("version.json?t=" + Date.now(), {cache:"no-store"}); if (!r.ok) throw new Error(r.status); return r.json(); }

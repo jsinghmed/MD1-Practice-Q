@@ -1,6 +1,32 @@
 {
- "v": "2026-12-10a",
+ "v": "2026-12-12a",
  "notes": [
+  {
+   "v": "2026-12-12a",
+   "date": "Dec 12, 2026",
+   "groups": [
+    {
+     "h": "Site",
+     "items": [
+      {
+       "tag": "new",
+       "title": "A simpler QBank page",
+       "text": "Three clear choices at the top: study a lecture, build a custom test, or fix your mistakes."
+      },
+      {
+       "tag": "new",
+       "title": "Pick up where you left off",
+       "text": "One tap resumes your last lecture or starts the next one you haven't done."
+      },
+      {
+       "tag": "new",
+       "title": "Ready-made sets",
+       "text": "Quick 20, a timed exam block and every wrong answer, each a single tap."
+      }
+     ]
+    }
+   ]
+  },
   {
    "v": "2026-12-10a",
    "date": "Dec 10, 2026",
