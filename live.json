@@ -19,21 +19,17 @@
    "t": "2026-12-12T21:41:25Z"
   },
   "sams": {
-   "task": "SAMS routine",
+   "task": "SAMS routine check",
    "steps": [
     {
-     "t": "2026-12-11T08:42:24Z",
+     "t": "2026-12-13T08:42:07Z",
      "text": "Reading last check results"
-    },
-    {
-     "t": "2026-12-11T08:42:43Z",
-     "text": "Routine done: checks green, no fixes needed"
     }
    ],
    "robot": "Mechanic",
-   "state": "done",
-   "step": "Routine done: checks green, no fixes needed",
-   "t": "2026-12-11T08:42:43Z"
+   "state": "working",
+   "step": "Reading last check results",
+   "t": "2026-12-13T08:42:07Z"
   },
   "usmle": {
    "task": "Add Amboss question to USMLE bank",
@@ -58,14 +54,6 @@
   }
  },
  "feed": [
-  {
-   "t": "2026-12-08T18:23:04Z",
-   "desk": "qbank",
-   "robot": "Builder",
-   "state": "working",
-   "task": "Regulation of Respiration lecture",
-   "text": "Wrote 17 lecture questions with slide figures"
-  },
   {
    "t": "2026-12-08T18:37:14Z",
    "desk": "qbank",
@@ -537,7 +525,15 @@
    "state": "done",
    "task": "Stop review figures printing their own answer",
    "text": "Four review figures no longer show their own answer"
+  },
+  {
+   "t": "2026-12-13T08:42:07Z",
+   "desk": "sams",
+   "robot": "Mechanic",
+   "state": "working",
+   "task": "SAMS routine check",
+   "text": "Reading last check results"
   }
  ],
- "updated": "2026-12-12T21:41:25Z"
+ "updated": "2026-12-13T08:42:07Z"
 }
