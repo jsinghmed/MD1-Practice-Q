@@ -2,21 +2,17 @@
  "about": "Live status for the SAMS office, written by tests/live_status.py. Public: no names, emails or keys.",
  "work": {
   "qbank": {
-   "task": "Stop review figures printing their own answer",
+   "task": "3D lung development tool for embryology",
    "steps": [
     {
-     "t": "2026-12-12T21:40:58Z",
-     "text": "Stripping giveaway labels from four figures"
-    },
-    {
-     "t": "2026-12-12T21:41:25Z",
-     "text": "Four review figures no longer show their own answer"
+     "t": "2026-12-13T21:19:17Z",
+     "text": "Pushing the new tool quietly"
     }
    ],
-   "robot": "Librarian",
-   "state": "done",
-   "step": "Four review figures no longer show their own answer",
-   "t": "2026-12-12T21:41:25Z"
+   "robot": "Builder",
+   "state": "working",
+   "step": "Pushing the new tool quietly",
+   "t": "2026-12-13T21:19:17Z"
   },
   "sams": {
    "task": "SAMS routine check",
@@ -62,14 +58,6 @@
   }
  },
  "feed": [
-  {
-   "t": "2026-12-08T23:51:45Z",
-   "desk": "usmle",
-   "robot": "Librarian",
-   "state": "working",
-   "task": "NBME Form 25",
-   "text": "Pushing Form 25 to the USMLE bank"
-  },
   {
    "t": "2026-12-08T23:51:57Z",
    "desk": "usmle",
@@ -541,7 +529,15 @@
    "state": "done",
    "task": "SAMS routine check",
    "text": "Routine finished: checks green, nothing needs the owner"
+  },
+  {
+   "t": "2026-12-13T21:19:17Z",
+   "desk": "qbank",
+   "robot": "Builder",
+   "state": "working",
+   "task": "3D lung development tool for embryology",
+   "text": "Pushing the new tool quietly"
   }
  ],
- "updated": "2026-12-13T08:42:31Z"
+ "updated": "2026-12-13T21:19:17Z"
 }
