@@ -36,8 +36,10 @@
   function merge(a, b, winner){
     const W = winner === "a" ? a : b, L = winner === "a" ? b : a;
     const out = Object.assign({}, L, W);
-    const MAPS = ["use","copied","bjg","ans","sel","strike","flag","notes","nimg","hl","ghl","order","qtime","first","chgq","posId","pos","scr","qshuf","snap","curBy","fu","S_unused"];
+    const MAPS = ["use","copied","bjg","ans","sel","strike","flag","notes","nimg","hl","ghl","order","qtime","first","chgq","tries","posId","pos","scr","qshuf","snap","curBy","fu","S_unused"];
     MAPS.forEach(k=>{ if (L[k] || W[k]) out[k] = Object.assign({}, L[k]||{}, W[k]||{}); });
+    // tries: the higher tally per question, so shared history is not counted twice
+    if (L.tries || W.tries) { out.tries = Object.assign({}, out.tries); Object.keys(Object.assign({}, L.tries, W.tries)).forEach(id=>{ out.tries[id] = Math.max(+(L.tries||{})[id]||0, +(W.tries||{})[id]||0); }); }
     if (L.qtime || W.qtime) { out.qtime = Object.assign({}, out.qtime); Object.keys(L.qtime||{}).forEach(id=>{ out.qtime[id] = Math.max(+(L.qtime||{})[id]||0, +(W.qtime||{})[id]||0); }); }
     out.anki = Array.from(new Set([...(W.anki||[]), ...(L.anki||[])]));
     out.ac = ((W.ac||[]).length >= (L.ac||[]).length ? W.ac : L.ac) || [];

@@ -115,6 +115,10 @@ tr.det td{background:#fafbfc;white-space:normal}
     return `${s.answered}<span class="pct"> / ${s.total} · ${Math.round(100*s.correct/s.answered)}%</span>`;
   }
   const totalAns = u => COURSES.reduce((n,[c])=>n+((cstat(u,c)||{}).answered||0), 0);
+  // Questions ever answered. Resetting a question clears it from the bank but it was still
+  // done once, so this figure never falls. Accounts whose stats predate the field fall back
+  // to the current count rather than showing nothing.
+  const everDone = u => { const e = +((u.stats||{}).ever); return Number.isFinite(e) && e > 0 ? Math.max(e, totalAns(u)) : totalAns(u); };
 
   const FEAT = {mehlman:"Mehlman PDF pages", c100:"100 Concepts PDF", anking:"AnKing chip", uworld:"UWorld chip", related:"Related questions",
     mock:"Mock exam started", nbme_quiz:"NBME quiz started", nbme_dash:"NBME Dashboard", create_test:"Create test", notes:"My notes",
@@ -176,7 +180,7 @@ tr.det td{background:#fafbfc;white-space:normal}
     }
     const now = Date.now(), wk = users.filter(u=>ts(u.lastSeen) && now-ts(u.lastSeen) < 7*86400e3).length;
     const day = users.filter(u=>ts(u.lastSeen) && now-ts(u.lastSeen) < 86400e3).length;
-    const answered = users.reduce((n,u)=>n+totalAns(u), 0);
+    const answered = users.reduce((n,u)=>n+everDone(u), 0);
     let list = users.filter(u=>!q || (u.name+" "+u.email).toLowerCase().includes(q));
     const key = {lastSeen:u=>-(ts(u.lastSeen)||0), firstSeen:u=>-(ts(u.firstSeen)||0), answered:u=>-totalAns(u), name:u=>(u.name||u.email||"").toLowerCase()}[sort];
     list.sort((a,b)=>{ const x = key(a), y = key(b); return x<y?-1:x>y?1:0; });

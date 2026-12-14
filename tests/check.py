@@ -344,6 +344,13 @@ def main():
         for src_attr in re.findall(r'<(?:script|link)[^>]+(?:src|href)="([^":#?]+)(?:\?[^"]*)?"', idx):
             if src_attr.startswith(("http", "//", "data:", "mailto:")): continue
             if not os.path.exists(os.path.join(ROOT, src_attr)): issue("syntax", "index.html loads " + src_attr + ", which is not in the repo")
+        # Questions ever answered must survive a reset and a sync (owner decision, Dec 2026)
+        idx0 = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
+        if "countTry" not in idx0: issue("syntax", "index.html: countTry is gone; the admin answered count will fall on a reset")
+        if re.search(r"delete\s+S\.tries", idx0): issue("syntax", "index.html: something deletes from S.tries, which must only ever grow")
+        sm = open(os.path.join(ROOT, "sync-merge.js"), encoding="utf-8").read()
+        if '"tries"' not in sm: issue("syntax", "sync-merge.js: tries is not merged, so a second device will shrink the admin answered count")
+        if "Math.max(+(L.tries" not in sm: issue("syntax", "sync-merge.js: tries must merge by the higher tally per question, not by overwrite")
         # A mock is a sitting of an exam: its flags and its answers stay inside it (owner decision, Dec 2026)
         idx = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
         if "const isMock" not in idx: issue("syntax", "index.html: the isMock guard keeping a mock's answers out of QBank progress is gone")

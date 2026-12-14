@@ -1934,6 +1934,14 @@ try { S = JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e) { S = {}; }
 let JJ_FRESH = false; try { JJ_FRESH = !localStorage.getItem(KEY); } catch(e) {}   // first visit on this browser: ask which year and module
 function sDefaults(){
 S.ans ??= {}; S.sel ??= {}; S.strike ??= {}; S.flag ??= {}; S.notes ??= {}; S.nimg ??= {}; S.hl ??= {}; S.ghl ??= {}; S.order ??= {};
+// How many times each question has been answered, for the admin page only. A reset clears
+// S.ans so the bank shows the question unanswered again, but it was still done, and doing it
+// again counts again. Kept per question rather than as one number so that two devices merge
+// by taking the higher tally for each question instead of double counting shared history.
+// Seeded at one per answered question, so an existing account keeps the count it has earned.
+if (!S.tries) { S.tries = {}; Object.keys(S.ans).forEach(id=>{ S.tries[id] = 1; }); }
+function countTry(id){ if (id) (S.tries ??= {})[id] = (S.tries[id] || 0) + 1; }
+let optsShown = null;   // the one question whose choices have been revealed by hand
 S.scr ??= {}; S.qshuf ??= {}; S.posId ??= {}; S.pos ??= {}; S.snap ??= {}; S.tests ??= []; S.testSeq ??= 0;
 S.first ??= {}; S.chgq ??= {}; S.ac ??= []; S.qtime ??= {}; S.anki ??= []; S.fc ??= []; S.fcPref ??= {};
 }
@@ -3472,6 +3480,7 @@ function optsItems(c){
   let h = (c.ids.length>1 ? `<button class="mi" id="qShufBtn"><span class="ck">${c.shuffled?"✓":""}</span>${c.shuffled?"Reshuffle questions":"Shuffle questions"}</button>` : "")
     + (c.shuffled ? `<button class="mi" id="qOrderBtn"><span class="ck"></span>Original question order</button>` : "");
   if (!t) h += `<button class="mi" id="scrambleBtn"><span class="ck">${scrOn()?"✓":""}</span>Scramble choices</button>`;
+  h += `<button class="mi" id="hideOptsBtn"><span class="ck">${S.hideOpts?"\u2713":""}</span>Hide answer choices</button>`;
   h += `<button class="mi" id="clearHlBtn"><span class="ck"></span>Clear highlights</button>`;
   if (!t) h += `<div class="mi-sep"></div><button class="mi danger" id="resetBtn"><span class="ck"></span>Reset chapter</button>`;
   return h;
@@ -3672,6 +3681,7 @@ function renderTools(){
     if (!focusOn) h += `<div class="menu"><button class="btn ${openMenu==="opts"?"on":""}" data-menu="opts">Options ▾</button>${openMenu==="opts"?`<div class="pop">
       ${c.ids.length>1 ? `<button class="mi" id="qShufBtn"><span class="ck">${c.shuffled?"✓":""}</span>${c.shuffled?"Reshuffle questions":"Shuffle questions"}</button>` : ""}
       ${c.shuffled ? `<button class="mi" id="qOrderBtn"><span class="ck"></span>Original question order</button>` : ""}
+      <button class="mi" id="hideOptsBtn"><span class="ck">${S.hideOpts?"\u2713":""}</span>Hide answer choices</button>
       <button class="mi" id="clearHlBtn"><span class="ck"></span>Clear highlights</button></div>`:""}</div>`;
   } else if (!focusOn) {
     if (c.shuffled) h += `<button class="btn on" id="qOrderChip" title="Questions are shuffled — click to restore the original order">Shuffled · Restore original order</button>`;
@@ -3680,6 +3690,7 @@ function renderTools(){
       ${c.ids.length>1 ? `<button class="mi" id="qShufBtn"><span class="ck">${c.shuffled?"✓":""}</span>${c.shuffled?"Reshuffle questions":"Shuffle questions"}</button>` : ""}
       ${c.shuffled ? `<button class="mi" id="qOrderBtn"><span class="ck"></span>Original question order</button>` : ""}
       <button class="mi" id="scrambleBtn"><span class="ck">${scrOn()?"✓":""}</span>Scramble choices</button>
+      <button class="mi" id="hideOptsBtn"><span class="ck">${S.hideOpts?"\u2713":""}</span>Hide answer choices</button>
       <button class="mi" id="clearHlBtn"><span class="ck"></span>Clear highlights</button>
       <div class="mi-sep"></div>
       <button class="mi danger" id="resetBtn"><span class="ck"></span>Reset chapter</button></div>`:""}</div>`;
@@ -3755,6 +3766,11 @@ function renderCard(){
 
   if (!isReveal) {
     const o = order(q), sel = s.sel[q.id], ans = s.ans[q.id], st = s.strike[q.id] || {};
+    // Hiding the choices lets a question be read and thought through before the options are
+    // seen. The setting stays on, and revealing applies to this question only.
+    if (S.hideOpts && !done && optsShown !== q.id) {
+      h += `<div class="choices${UL?" uchoices":""}"><button class="btn" id="showOptsBtn" style="width:100%">Show answer choices</button></div>`;
+    } else {
     h += `<div class="choices${UL?" uchoices":""}">` + o.map((oi,k)=>{
       let cls = "ch", tag = "";
       if (done && !timed) {
@@ -3775,6 +3791,7 @@ function renderCard(){
         return `<div class="${cls}" data-oi="${oi}">${mk}<span class="urad"></span><span class="L">${LET[k]}</span><span class="T"><span class="tx">${cTxt(q,oi)}</span>${cp}</span><button class="x ab" data-strike="${oi}" title="Cross out">ab</button></div>`; }
       return `<div class="${cls}" data-oi="${oi}"><span class="L">${LET[k]}</span><span class="T"><span class="tx">${cTxt(q,oi)}</span>${why}</span>${cp}${tag}<button class="x" data-strike="${oi}" title="Cross out">✕</button></div>`;
     }).join("") + `</div>`;
+    }
     if (timed) {
       h += `<div class="nav">
         <button class="nbtn" id="prevBtn" ${p===0?"disabled":""}>← Previous</button>
@@ -5443,7 +5460,7 @@ function renderReport(t){
 }
 function finishTest(t, reason){
   prepTest(t);
-  t.ids.forEach(id=>{ if (t.sel[id]!==undefined) { t.ans[id] = t.sel[id]; if (!isMock(t)) S.ans[id] = t.sel[id]; if (byId[id]) logAnswerChange(byId[id], t, t.sel[id]); } });
+  t.ids.forEach(id=>{ if (t.sel[id]!==undefined) { t.ans[id] = t.sel[id]; if (!isMock(t)) { const wasNew = S.ans[id] === undefined; S.ans[id] = t.sel[id]; if (wasNew) countTry(id); } if (byId[id]) logAnswerChange(byId[id], t, t.sel[id]); } });
   t.finished = true; t.remaining = Math.max(0, t.remaining||0); paused = false; save();
   view = "report"; reportTest = t.id; renderAll();
   toast(reason==="time" ? "Time's up — block ended" : "Block ended");
@@ -6465,8 +6482,10 @@ function changeBox(c, title){
 function submit(){
   const q = curQ(), s = store();
   if (!q || q.type==="reveal" || timedActive() || timedDone() || answered(q,s) || s.sel[q.id]===undefined) return;
+  const wasNew = S.ans[q.id] === undefined;
   s.ans[q.id] = s.sel[q.id];
   if (s !== S && !isMock(s)) S.ans[q.id] = s.sel[q.id];
+  if (wasNew && !isMock(s)) countTry(q.id);
   logAnswerChange(q, s, s.sel[q.id]);
   save(); renderChaps(); renderRail(); renderStats(); renderCard();
 }
@@ -6901,7 +6920,8 @@ document.addEventListener("click", e=>{
   if (t.closest("#showBtn")) { store().ans[curQ().id] = "shown"; save(); renderCard(); return; }
   if (t.closest("#gotBtn") || t.closest("#missBtn")) {
     const v = t.closest("#gotBtn") ? "ok" : "bad", s = store(), id = curQ().id;
-    s.ans[id] = v; if (s !== S && !isMock(s)) S.ans[id] = v;
+    const wasNew = S.ans[id] === undefined;
+    s.ans[id] = v; if (s !== S && !isMock(s)) S.ans[id] = v; if (wasNew && !isMock(s)) countTry(id);
     save(); renderChaps(); renderRail(); renderStats(); renderCard(); return;
   }
   if (t.closest("#qtimerBtn")) { qtHidden = !qtHidden; try { localStorage.setItem("msk-qtimer", qtHidden ? "hide" : "show"); } catch(e) {} renderCard(); return; }
@@ -6944,6 +6964,8 @@ document.addEventListener("click", e=>{
     if (S.scr[key]) chap().ids.forEach(id=>delete S.order[id]);
     save(); renderTools(); renderCard(); toast(S.scr[key] ? "Choices scrambled" : "Original choice order"); return;
   }
+  if (t.closest("#showOptsBtn")) { optsShown = curQ().id; renderCard(); return; }
+  if (t.closest("#hideOptsBtn")) { S.hideOpts = !S.hideOpts; optsShown = null; openMenu = null; save(); renderCard(); renderRail(); toast(S.hideOpts ? "Answer choices hidden until you ask for them" : "Answer choices shown"); return; }
   if (t.closest("#clearHlBtn")) { chap().ids.forEach(id=>delete S.hl[id]); save(); renderCard(); toast("Highlights cleared for this chapter"); return; }
   if (t.closest("#resetQBtn")) {
     const q = curQ(), s = store(); if (!hasProgress(q) || timedDone()) return;
@@ -7431,7 +7453,7 @@ window.JJ_STATS = function(st){
     c.total += qs.length; c.answered += done.length; c.correct += ok;
   });
   const cnt = o => Object.keys(o||{}).length;
-  return {courses, sections, flagged:cnt(st.flag), notes:Object.values(st.notes||{}).filter(v=>String(v).trim()).length,
+  return {courses, sections, ever:Object.values(st.tries||{}).reduce((n,v)=>n+(+v||0),0), flagged:cnt(st.flag), notes:Object.values(st.notes||{}).filter(v=>String(v).trim()).length,
     anki:(st.anki||[]).length, tests:(st.tests||[]).length, highlights:cnt(st.hl), lastCourse:st.course||null, use:st.use||{}};
 };
 
@@ -7439,7 +7461,7 @@ window.JJ_STATS = function(st){
 // ---- Updates: version.json says which version is live. When it's newer than this page, a card offers a refresh
 // (skips the logo intro). After a refresh to a new version, "What's new" lists every change since the last one seen.
 const JJ_VERSION = "2026-12-12a";
-const JJ_BUILD = "20261213211923";      // changes on every push, quiet ones included
+const JJ_BUILD = "20261214124029";      // changes on every push, quiet ones included
 const UPD_ICON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>';
 let updLater = "";
 async function updFetch(){ const r = await fetch("version.json?t=" + Date.now(), {cache:"no-store"}); if (!r.ok) throw new Error(r.status); return r.json(); }
@@ -7640,7 +7662,7 @@ function playIntro(){
 })();
 </script>
 <script>document.write('<script src="firebase-config.js?t=' + Date.now() + '"><\/script>');</script>
-<script src="sync-merge.js?v=1"></script>
+<script src="sync-merge.js?v=2"></script>
 <script src="auth.js?v=56"></script>
 <script>
 // Fail closed: if sign-in can't load (blocked, missing or failed file), the site stays locked instead of opening.
