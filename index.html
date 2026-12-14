@@ -1940,10 +1940,12 @@ S.ans ??= {}; S.sel ??= {}; S.strike ??= {}; S.flag ??= {}; S.notes ??= {}; S.ni
 // by taking the higher tally for each question instead of double counting shared history.
 // Seeded at one per answered question, so an existing account keeps the count it has earned.
 if (!S.tries) { S.tries = {}; Object.keys(S.ans).forEach(id=>{ S.tries[id] = 1; }); }
-function countTry(id){ if (id) (S.tries ??= {})[id] = (S.tries[id] || 0) + 1; }
 S.scr ??= {}; S.qshuf ??= {}; S.posId ??= {}; S.pos ??= {}; S.snap ??= {}; S.tests ??= []; S.testSeq ??= 0;
 S.first ??= {}; S.chgq ??= {}; S.ac ??= []; S.qtime ??= {}; S.anki ??= []; S.fc ??= []; S.fcPref ??= {};
 }
+// Must stay OUT of sDefaults: a function declared inside it is scoped to it, so submit() would
+// throw "countTry is not defined" after writing the answer but before saving or redrawing.
+function countTry(id){ if (id) (S.tries ??= {})[id] = (S.tries[id] || 0) + 1; }
 sDefaults();
 if (!(S.v >= 2)) {
   // chapter positions/scramble used to be stored by list number; move them to chapter keys
@@ -7449,7 +7451,7 @@ window.JJ_STATS = function(st){
 // ---- Updates: version.json says which version is live. When it's newer than this page, a card offers a refresh
 // (skips the logo intro). After a refresh to a new version, "What's new" lists every change since the last one seen.
 const JJ_VERSION = "2026-12-12a";
-const JJ_BUILD = "20261214124529";      // changes on every push, quiet ones included
+const JJ_BUILD = "20261214125613";      // changes on every push, quiet ones included
 const UPD_ICON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>';
 let updLater = "";
 async function updFetch(){ const r = await fetch("version.json?t=" + Date.now(), {cache:"no-store"}); if (!r.ok) throw new Error(r.status); return r.json(); }

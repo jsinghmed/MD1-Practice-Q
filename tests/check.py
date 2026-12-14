@@ -347,6 +347,10 @@ def main():
         # Questions ever answered must survive a reset and a sync (owner decision, Dec 2026)
         idx0 = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
         if "countTry" not in idx0: issue("syntax", "index.html: countTry is gone; the admin answered count will fall on a reset")
+        # countTry must be declared at the top level. Nested inside sDefaults() it is scoped to that
+        # function, so submit() throws after writing the answer and never saves or redraws the card.
+        elif not re.search(r"^function countTry\(", idx0, re.M):
+            issue("syntax", "index.html: countTry is not declared at the top level; submit() will throw and answers will not save")
         if re.search(r"delete\s+S\.tries", idx0): issue("syntax", "index.html: something deletes from S.tries, which must only ever grow")
         sm = open(os.path.join(ROOT, "sync-merge.js"), encoding="utf-8").read()
         if '"tries"' not in sm: issue("syntax", "sync-merge.js: tries is not merged, so a second device will shrink the admin answered count")
