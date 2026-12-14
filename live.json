@@ -24,12 +24,16 @@
     {
      "t": "2026-12-14T08:42:25Z",
      "text": "Reading last check results"
+    },
+    {
+     "t": "2026-12-14T08:42:50Z",
+     "text": "Routine finished; one flaky screenshot in last nightly run, no site fault"
     }
    ],
    "robot": "Bug Catcher",
-   "state": "working",
-   "step": "Reading last check results",
-   "t": "2026-12-14T08:42:25Z"
+   "state": "done",
+   "step": "Routine finished; one flaky screenshot in last nightly run, no site fault",
+   "t": "2026-12-14T08:42:50Z"
   },
   "usmle": {
    "task": "Add Amboss question to USMLE bank",
@@ -54,14 +58,6 @@
   }
  },
  "feed": [
-  {
-   "t": "2026-12-09T00:09:56Z",
-   "desk": "usmle",
-   "robot": "Librarian",
-   "state": "working",
-   "task": "Mehlman Embryology",
-   "text": "Packed 98 Embryology questions; wiring into the Mehlman box"
-  },
   {
    "t": "2026-12-09T00:12:05Z",
    "desk": "usmle",
@@ -533,7 +529,15 @@
    "state": "working",
    "task": "SAMS routine",
    "text": "Reading last check results"
+  },
+  {
+   "t": "2026-12-14T08:42:50Z",
+   "desk": "sams",
+   "robot": "Bug Catcher",
+   "state": "done",
+   "task": "SAMS routine",
+   "text": "Routine finished; one flaky screenshot in last nightly run, no site fault"
   }
  ],
- "updated": "2026-12-14T08:42:25Z"
+ "updated": "2026-12-14T08:42:50Z"
 }
