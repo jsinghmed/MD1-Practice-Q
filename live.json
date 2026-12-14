@@ -2,21 +2,17 @@
  "about": "Live status for the SAMS office, written by tests/live_status.py. Public: no names, emails or keys.",
  "work": {
   "qbank": {
-   "task": "Lifetime answered count and collapsible answer choices",
+   "task": "Fix answer submit",
    "steps": [
     {
-     "t": "2026-12-14T12:40:25Z",
-     "text": "Pushing both quietly"
-    },
-    {
-     "t": "2026-12-14T12:40:47Z",
-     "text": "Admin total counts every attempt; answer choices can be hidden"
+     "t": "2026-12-14T12:56:09Z",
+     "text": "Found the cause: countTry was scoped inside sDefaults, so submit threw before saving"
     }
    ],
-   "robot": "Guard",
-   "state": "done",
-   "step": "Admin total counts every attempt; answer choices can be hidden",
-   "t": "2026-12-14T12:40:47Z"
+   "robot": "Mechanic",
+   "state": "working",
+   "step": "Found the cause: countTry was scoped inside sDefaults, so submit threw before saving",
+   "t": "2026-12-14T12:56:09Z"
   },
   "sams": {
    "task": "SAMS routine",
@@ -58,14 +54,6 @@
   }
  },
  "feed": [
-  {
-   "t": "2026-12-09T00:38:16Z",
-   "desk": "usmle",
-   "robot": "Librarian",
-   "state": "working",
-   "task": "Mehlman Histology",
-   "text": "Packed 263 Histology questions; linking to CRS Histology lectures"
-  },
   {
    "t": "2026-12-09T00:38:58Z",
    "desk": "usmle",
@@ -537,7 +525,15 @@
    "state": "done",
    "task": "Lifetime answered count and collapsible answer choices",
    "text": "Admin total counts every attempt; answer choices can be hidden"
+  },
+  {
+   "t": "2026-12-14T12:56:09Z",
+   "desk": "qbank",
+   "robot": "Mechanic",
+   "state": "working",
+   "task": "Fix answer submit",
+   "text": "Found the cause: countTry was scoped inside sDefaults, so submit threw before saving"
   }
  ],
- "updated": "2026-12-14T12:40:47Z"
+ "updated": "2026-12-14T12:56:09Z"
 }
