@@ -2,21 +2,17 @@
  "about": "Live status for the SAMS office, written by tests/live_status.py. Public: no names, emails or keys.",
  "work": {
   "qbank": {
-   "task": "3D lung development tool for embryology",
+   "task": "Lifetime answered count and collapsible answer choices",
    "steps": [
     {
-     "t": "2026-12-13T21:19:17Z",
-     "text": "Pushing the new tool quietly"
-    },
-    {
-     "t": "2026-12-13T21:19:53Z",
-     "text": "3D lung development tool live under Study Tools"
+     "t": "2026-12-14T12:40:25Z",
+     "text": "Pushing both quietly"
     }
    ],
-   "robot": "Builder",
-   "state": "done",
-   "step": "3D lung development tool live under Study Tools",
-   "t": "2026-12-13T21:19:53Z"
+   "robot": "Guard",
+   "state": "working",
+   "step": "Pushing both quietly",
+   "t": "2026-12-14T12:40:25Z"
   },
   "sams": {
    "task": "SAMS routine",
@@ -58,14 +54,6 @@
   }
  },
  "feed": [
-  {
-   "t": "2026-12-09T00:12:05Z",
-   "desk": "usmle",
-   "robot": "Librarian",
-   "state": "done",
-   "task": "Mehlman Embryology",
-   "text": "Mehlman Embryology added"
-  },
   {
    "t": "2026-12-09T00:37:06Z",
    "desk": "usmle",
@@ -537,7 +525,15 @@
    "state": "done",
    "task": "SAMS routine",
    "text": "Routine finished; one flaky screenshot in last nightly run, no site fault"
+  },
+  {
+   "t": "2026-12-14T12:40:25Z",
+   "desk": "qbank",
+   "robot": "Guard",
+   "state": "working",
+   "task": "Lifetime answered count and collapsible answer choices",
+   "text": "Pushing both quietly"
   }
  ],
- "updated": "2026-12-14T08:42:50Z"
+ "updated": "2026-12-14T12:40:25Z"
 }
