@@ -19,25 +19,17 @@
    "t": "2026-12-13T21:19:53Z"
   },
   "sams": {
-   "task": "SAMS routine check",
+   "task": "SAMS routine",
    "steps": [
     {
-     "t": "2026-12-13T08:42:07Z",
+     "t": "2026-12-14T08:42:25Z",
      "text": "Reading last check results"
-    },
-    {
-     "t": "2026-12-13T08:42:16Z",
-     "text": "Running quick syntax check"
-    },
-    {
-     "t": "2026-12-13T08:42:31Z",
-     "text": "Routine finished: checks green, nothing needs the owner"
     }
    ],
-   "robot": "Mechanic",
-   "state": "done",
-   "step": "Routine finished: checks green, nothing needs the owner",
-   "t": "2026-12-13T08:42:31Z"
+   "robot": "Bug Catcher",
+   "state": "working",
+   "step": "Reading last check results",
+   "t": "2026-12-14T08:42:25Z"
   },
   "usmle": {
    "task": "Add Amboss question to USMLE bank",
@@ -62,14 +54,6 @@
   }
  },
  "feed": [
-  {
-   "t": "2026-12-09T00:09:11Z",
-   "desk": "usmle",
-   "robot": "Librarian",
-   "state": "working",
-   "task": "Mehlman Embryology",
-   "text": "Parsing the Mehlman Embryology doc"
-  },
   {
    "t": "2026-12-09T00:09:56Z",
    "desk": "usmle",
@@ -541,7 +525,15 @@
    "state": "done",
    "task": "3D lung development tool for embryology",
    "text": "3D lung development tool live under Study Tools"
+  },
+  {
+   "t": "2026-12-14T08:42:25Z",
+   "desk": "sams",
+   "robot": "Bug Catcher",
+   "state": "working",
+   "task": "SAMS routine",
+   "text": "Reading last check results"
   }
  ],
- "updated": "2026-12-13T21:19:53Z"
+ "updated": "2026-12-14T08:42:25Z"
 }
