@@ -7,12 +7,16 @@
     {
      "t": "2026-12-15T18:11:24Z",
      "text": "Built anatomy, histology and embryology NBME banks and the blueprint mock"
+    },
+    {
+     "t": "2026-12-15T18:12:36Z",
+     "text": "Three CRS NBME banks, respiratory top-up and the 130-question blueprint mock are live"
     }
    ],
    "robot": "Builder",
-   "state": "working",
-   "step": "Built anatomy, histology and embryology NBME banks and the blueprint mock",
-   "t": "2026-12-15T18:11:24Z"
+   "state": "done",
+   "step": "Three CRS NBME banks, respiratory top-up and the 130-question blueprint mock are live",
+   "t": "2026-12-15T18:12:36Z"
   },
   "sams": {
    "task": "SAMS routine",
@@ -54,14 +58,6 @@
   }
  },
  "feed": [
-  {
-   "t": "2026-12-09T00:50:31Z",
-   "desk": "usmle",
-   "robot": "Mechanic",
-   "state": "working",
-   "task": "USMLE load speed",
-   "text": "Splitting explanations and AI Tutor text out of the question files so chips load in seconds"
-  },
   {
    "t": "2026-12-09T00:52:40Z",
    "desk": "usmle",
@@ -533,7 +529,15 @@
    "state": "working",
    "task": "CRS NBME banks and blueprint mock",
    "text": "Built anatomy, histology and embryology NBME banks and the blueprint mock"
+  },
+  {
+   "t": "2026-12-15T18:12:36Z",
+   "desk": "qbank",
+   "robot": "Builder",
+   "state": "done",
+   "task": "CRS NBME banks and blueprint mock",
+   "text": "Three CRS NBME banks, respiratory top-up and the 130-question blueprint mock are live"
   }
  ],
- "updated": "2026-12-15T18:11:24Z"
+ "updated": "2026-12-15T18:12:36Z"
 }
