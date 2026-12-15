@@ -372,6 +372,17 @@ def main():
                 issue("syntax", os.path.basename(f) + ": animation time step can go negative (wrap it in Math.max(0, ...))")
         try: json.load(open(os.path.join(ROOT, "version.json"), encoding="utf-8"))["v"]
         except Exception: issue("syntax", "version.json is not valid")
+        # The "What's new" card reads group["h"] and item["title"]/item["text"]. Any other key name
+        # renders as UNDEFINED with blank rows, which is what happened on 2026-12-15.
+        try:
+            for n in json.load(open(os.path.join(ROOT, "version.json"), encoding="utf-8")).get("notes", []):
+                for g in n.get("groups", []):
+                    if not g.get("h"):
+                        issue("syntax", "version.json %s: a group has no 'h' heading, so What's new shows UNDEFINED" % n.get("v"))
+                    for it in g.get("items", []):
+                        if not it.get("title") or not it.get("text"):
+                            issue("syntax", "version.json %s: an item is missing 'title' or 'text', so its row renders blank" % n.get("v"))
+        except Exception: pass
 
     if set(groups) & {"questions", "progress", "figures", "pages", "student"} or accept:
         from playwright.sync_api import sync_playwright

@@ -6,32 +6,37 @@
    "date": "Dec 15, 2026",
    "groups": [
     {
-     "name": "Questions",
+     "h": "Questions",
      "items": [
       {
        "tag": "new",
-       "t": "NBME question banks for CRS Anatomy, Histology and Embryology"
+       "title": "NBME banks for anatomy, histology and embryology",
+       "text": "CRS now has an NBME-style bank for every subject, built from the high-yield topics, the histology review slides and the embryology guide."
       },
       {
        "tag": "new",
-       "t": "More questions in the CRS Respiratory Physiology NBME bank"
+       "title": "More respiratory physiology",
+       "text": "Six more questions in the CRS Respiratory Physiology NBME bank."
       }
      ]
     },
     {
-     "name": "Site",
+     "h": "Site",
      "items": [
       {
        "tag": "new",
-       "t": "NBME mock exam, built to the course blueprint"
+       "title": "NBME mock exam",
+       "text": "A 130-question timed mock built to the course blueprint, under Assessments."
       },
       {
        "tag": "fix",
-       "t": "Assessments menu lists each exam once instead of every form"
+       "title": "Assessments menu",
+       "text": "The menu lists each exam once instead of every single form."
       },
       {
        "tag": "fix",
-       "t": "Assessments tab labels were unreadable in both themes"
+       "title": "Assessments tab labels",
+       "text": "The selected tab and form were unreadable in both light and dark mode."
       }
      ]
     }
