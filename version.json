@@ -1,6 +1,42 @@
 {
- "v": "2026-12-12a",
+ "v": "2026-12-15a",
  "notes": [
+  {
+   "v": "2026-12-15a",
+   "date": "Dec 15, 2026",
+   "groups": [
+    {
+     "name": "Questions",
+     "items": [
+      {
+       "tag": "new",
+       "t": "NBME question banks for CRS Anatomy, Histology and Embryology"
+      },
+      {
+       "tag": "new",
+       "t": "More questions in the CRS Respiratory Physiology NBME bank"
+      }
+     ]
+    },
+    {
+     "name": "Site",
+     "items": [
+      {
+       "tag": "new",
+       "t": "NBME mock exam, built to the course blueprint"
+      },
+      {
+       "tag": "fix",
+       "t": "Assessments menu lists each exam once instead of every form"
+      },
+      {
+       "tag": "fix",
+       "t": "Assessments tab labels were unreadable in both themes"
+      }
+     ]
+    }
+   ]
+  },
   {
    "v": "2026-12-12a",
    "date": "Dec 12, 2026",

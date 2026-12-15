@@ -51,6 +51,12 @@ personal emails, private student information or restricted material in it.
 - New questions, and all NBME-style questions, also get an "Explain" walk-through, including what may
   have led a student to each wrong choice.
 - Use slide figures (flowcharts, diagrams) in explanations; new figures must be clean of handwriting.
+- **Subject NBME banks in `nbme.js` (owner decision, Dec 2026).** Difficulty comes from the answer choices, not from length.
+  Write hard, multi-layer vignettes with genuinely hard distractors. Do not force a figure onto a question and do not pad the
+  explanation: short is fine when short is enough. The "Explain" walk-through is still required on every one. Choices may run
+  past five where the question is better for it (the site letters them A-J), so use six to eight when the extra near-misses
+  make the question harder. Most questions still have five: extended sets are the exception, not the house style.
+  The length-fairness and no-parentheses rules still apply at whatever the choice count is.
 
 ## Tags
 - **Professor sets are credited by surname** (owner decision, Dec 2026, reversing the earlier anonymisation): topics,

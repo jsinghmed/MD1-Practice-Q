@@ -1433,10 +1433,10 @@ button.dst:hover{background:var(--hover)}
 .mockban.ingrp{margin-left:10px}
 .astabs{display:flex;gap:4px;margin:0 0 14px;border-bottom:1px solid var(--res-line)}
 .astab{appearance:none;background:transparent;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:9px 15px;font:inherit;font-size:14px;font-weight:600;color:var(--res-sub);cursor:pointer}
-.astab:hover{color:var(--res-a)}
-.astab.on{color:var(--res-a);border-bottom-color:var(--res-a)}
+.astab:hover{color:var(--acc)}
+.astab.on{color:var(--acc);border-bottom-color:var(--acc)}
 .asforms{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 16px}
-.asforms .pchip.on{border-color:var(--res-a);color:var(--res-a);font-weight:600}.dgo2.ghost{background:transparent;border:1px solid var(--res-line);color:var(--res-t)}
+.asforms .pchip.on{border-color:var(--acc);color:var(--acc);font-weight:600}.dgo2.ghost{background:transparent;border:1px solid var(--res-line);color:var(--res-t)}
 .dban .dl{color:var(--res-sub);margin-bottom:6px}
 .dbt{font-size:19px;font-weight:650}.dbt span{font-size:14.5px;font-weight:400;color:var(--res-sub)}
 .dgo2{flex:none;background:var(--res-t);color:var(--res-a);border:none;font-weight:700;padding:10px 20px;border-radius:9px;font-size:14px}
@@ -1725,11 +1725,11 @@ html.exm-on, html.exm-on body{overflow:hidden}
 <script src="pomo.js?v=8"></script>
 <script src="genetics-blueprint.js?v=1"></script>
 <script src="pbmr.js?v=1"></script>
-<script src="mocks.js?v=7"></script>
+<script src="mocks.js?v=8"></script>
 <script src="crs-anatomy.js?v=5"></script>
 <script src="crs-biochem.js?v=15"></script>
 <script src="crs-physiology.js?v=32"></script>
-<script src="nbme.js?v=45"></script>
+<script src="nbme.js?v=46"></script>
 <script src="medlib.js?v=14"></script>
 <script src="medlib-topics.js?v=1"></script>
 <script src="xp-crs.js?v=1"></script>
@@ -3405,7 +3405,10 @@ function renderChaps(){
     + navRow('data-act="planner"'+hid, NVI.plan, "Study Planner", "", vw==="planner"||vw==="jjm")
     + (TOOL_GROUPS[S.course] ? navRow('data-act="toolshub"', NVI.tools, "Study Tools", "", vw==="toolshub" || TOOL_VIEWS.has(vw)) : "")
     + (!mocks.length ? "" : grp("as", NVI.list, "Assessments", inAS, asO,
-        mocks.map(m=>kid(`data-mockv="${esc(m.id)}"`, m.grp ? m.grp+" · "+(m.short||m.title) : m.title.replace(/^.*?(Version \w+|Form \w+)$/, "Mock Exam · $1"), vw==="assess" && S.mockV===m.id, "", "form")).join("")))
+        // One row per exam type, not per form. The forms live inside the page, so the sidebar
+        // stays short however many forms each exam grows.
+        mockGroups(mocks).map(g=>kid(`data-mockv="${esc(g.items[0].id)}"`, g.name,
+          vw==="assess" && g.items.some(x=>x.id===S.mockV), g.items.length>1?g.items.length:"", "form")).join("")))
     + navRow('data-act="anki"', NVI.cards, "Flashcards", (S.anki.length + S.fc.length)||"", vw==="anki")
     + navRow('data-act="notebook"'+hid, NVI.book, "My Notebook", "", vw==="notebook")
     + (mlAdmin() ? navRow('data-act="medlib"', NVS('<path d="M4 4h4v16H4zM10 4h4v16h-4z"/><path d="m16.5 4.6 3.8-1 3.2 15.5-3.8.9z"/>'), "Medical Library", "", vw==="medlib") : "")
@@ -5234,14 +5237,21 @@ function renderQBankOld(){
   showPage(h + `</div>`);
 }
 
+// Mock exams grouped by type (Formative, Summative, NBME), keeping the order they have in mocks.js.
+// The sidebar shows one row per group and the page shows one tab per group, so adding a form never
+// lengthens either list.
+function mockGroups(ms){
+  const out = [];
+  ms.forEach(x=>{ const n = x.grp || "Mock exam"; let g = out.find(y=>y.name===n); if (!g) out.push(g = {name:n, items:[]}); g.items.push(x); });
+  return out;
+}
 // Assessments: one mock exam at a time, picked from the menu.
 function renderAssess(){
   const ms = (window.JJ_MOCKS||[]).filter(m=>m.course===S.course);
   if (!ms.length) { showPage(`<div class="page dash2 asp"><div class="card dcard pempty big">No mock exams for ${esc(course().name)} yet.</div></div>`); return; }
   const m = ms.find(x=>x.id===S.mockV) || ms[0], ids = m.ids.filter(id=>byId[id]), mine = S.tests.filter(t=>t.mock===m.id);
-  // One tab per exam (Formative, Summative), then one chip per form inside it.
-  const gname = x => x.grp || "Mock exam", groups = [];
-  ms.forEach(x=>{ let g = groups.find(y=>y.name===gname(x)); if (!g) groups.push(g = {name:gname(x), items:[]}); g.items.push(x); });
+  // One tab per exam (Formative, Summative, NBME), then one chip per form inside it.
+  const gname = x => x.grp || "Mock exam", groups = mockGroups(ms);
   const cur = groups.find(g=>g.items.some(x=>x.id===m.id)) || groups[0];
   let h = `<div class="page dash2 asp">`;
   if (groups.length > 1) h += `<div class="astabs">` + groups.map(g=>
@@ -5249,7 +5259,9 @@ function renderAssess(){
   const label = x => x.short || (x.title.match(/(?:Form|Version) \w+$/) || [x.title])[0];
   if (cur.items.length > 1) h += `<div class="asforms">` + cur.items.map(x=>
     `<button class="pchip${x.id===m.id?" on":""}" data-mockv="${esc(x.id)}">${esc(label(x))}</button>`).join("") + `</div>`;
-  h += `<div class="card dcard asmock"><span class="wntag">${esc(gname(m).toUpperCase())}</span><h2 class="ash2">${esc(m.title)}</h2>
+  // The tab above already names the group, so the tag would be the third copy of the same word.
+  const tag = groups.length > 1 ? "" : `<span class="wntag">${esc(gname(m).toUpperCase())}</span>`;
+  h += `<div class="card dcard asmock">${tag}<h2 class="ash2">${esc(m.title)}</h2>
     <div class="asfacts"><div><b>${ids.length}</b><small>questions</small></div><div><b>${fmtTime(ids.length*m.per)}</b><small>timed</small></div><div><b>${m.parts.length}</b><small>subjects</small></div></div>
     <div class="asparts">${m.parts.map(p=>`<span class="pchip">${esc(p[0])} · ${p[1]}</span>`).join("")}</div>
     <p class="sub" style="margin:14px 0 18px">Runs like the real exam: timed, exam-style screen, and a score report at the end.</p>
@@ -7450,8 +7462,8 @@ window.JJ_STATS = function(st){
 // Welcome screen: shown every time the page loads.
 // ---- Updates: version.json says which version is live. When it's newer than this page, a card offers a refresh
 // (skips the logo intro). After a refresh to a new version, "What's new" lists every change since the last one seen.
-const JJ_VERSION = "2026-12-12a";
-const JJ_BUILD = "20261214125613";      // changes on every push, quiet ones included
+const JJ_VERSION = "2026-12-15a";
+const JJ_BUILD = "20261215181143";      // changes on every push, quiet ones included
 const UPD_ICON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>';
 let updLater = "";
 async function updFetch(){ const r = await fetch("version.json?t=" + Date.now(), {cache:"no-store"}); if (!r.ok) throw new Error(r.status); return r.json(); }

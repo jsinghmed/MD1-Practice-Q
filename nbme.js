@@ -12262,7 +12262,3832 @@ window.NBME_QUIZZES = [
 {"id": "ncr155", "t": "Lecture 20 · Regulation of Respiration", "s": "A 22-year-old man is found unresponsive in a garage with a running vehicle. He is intubated and mechanically ventilated. Before intubation his respiratory rate was 14/min. Arterial studies on room air showed pH 7.38, PCO2 37 mm Hg, PO2 96 mm Hg and oxygen saturation by pulse oximetry 98%. Carboxyhemoglobin is 42%. Which of the following best explains the absence of an increase in his respiratory rate before intubation?", "c": ["Carbon monoxide inhibits medullary chemosensitive neurons", "Peripheral chemoreceptors respond to arterial oxygen tension", "Carboxyhemoglobin shifts the oxyhemoglobin dissociation curve to the right", "Central chemoreceptors adapt to hypoxia within minutes", "Hypocapnia from the acute poisoning suppresses respiratory drive"], "a": 1, "e": "Carbon monoxide poisoning produces severe tissue hypoxia with a normal arterial PO2.\n\nCorrect Answer: Peripheral chemoreceptors respond to arterial oxygen tension. The carotid and aortic bodies respond to the partial pressure of oxygen dissolved in arterial plasma, and they increase firing substantially only below a PO2 of approximately 60 mm Hg. Gas exchange is unimpaired in carbon monoxide poisoning, so dissolved oxygen tension remains normal at 96 mm Hg even though oxygen content and delivery are severely reduced, because carbon monoxide occupies 42% of binding sites and shifts the dissociation curve leftward. These receptors are therefore not stimulated by carbon monoxide poisoning or by anemia, and because PCO2 is also normal there is no central stimulus. Pulse oximetry is unreliable here because it cannot distinguish carboxyhemoglobin from oxyhemoglobin, and co-oximetry is required.\n\nIncorrect Answers: Carbon monoxide poisoning does not act by inhibiting the medullary chemosensitive area or by causing hypocapnia, and his normal PCO2 excludes both. The dissociation curve shifts left rather than right. Central chemoreceptors sense CSF H+ generated from CO2 and cannot detect oxygen at all.\n\nEducational Objective: Recognize that peripheral chemoreceptors sense arterial oxygen tension rather than oxygen content, so carbon monoxide poisoning and anemia produce no hypoxic ventilatory drive.\n\nTakeaway: Peripheral chemoreceptors monitor PaO2, not oxygen content, so tissue hypoxia from carbon monoxide or anemia generates no hypoxic drive.", "w": ["His CO2 response was intact, as shown by a normal PCO2; the failure is absent sensor input rather than a poisoned center.", "", "Carbon monoxide shifts the curve to the left, impairing unloading and worsening rather than compensating for tissue hypoxia.", "Central chemoreceptors do not sense oxygen, and adaptation to hypercapnia requires 1 to 2 days.", "His PCO2 is 37 mm Hg, which is normal, so there is no hypocapnic suppression to invoke."], "fig": ["figs/crs/ror-co2-o2-curves"], "xp": {"ask": "The stem gives severe CO poisoning with a normal PO2, PCO2 and respiratory rate, and asks why he did not breathe faster. It is testing tension versus content.", "core": "His lungs were working, so oxygen still dissolved into his plasma normally. The carotid body only feels that dissolved pressure, and it read 96.\n\nThe disaster was on the hemoglobin, which was nearly half full of carbon monoxide and carrying almost nothing. No sensor anywhere measures how much is being carried.\n\nNormal tension, terrible content, silent alarm. The oximeter was fooled for the same reason.", "pick": ["CO is a toxin, so direct central poisoning is an appealing explanation.", "", "A curve shift is genuinely part of CO toxicity, but in the other direction.", "It borrows the real phenomenon of chemoreceptor adaptation and applies it to the wrong stimulus and timescale.", "Hypocapnia does suppress drive, but the stem's gas values exclude it."]}},
 {"id": "ncr156", "t": "Lecture 20 · Regulation of Respiration", "s": "A 26-year-old woman ascends to 4,000 m. Studies on day 1 show pH 7.48, PCO2 30 mm Hg, PO2 54 mm Hg and bicarbonate 22 mEq/L, with minute ventilation increased 25% above her sea level value. Studies on day 4 show pH 7.43, PCO2 26 mm Hg, PO2 57 mm Hg and bicarbonate 17 mEq/L, with minute ventilation increased 60% above her sea level value. Which of the following best explains the greater increase in ventilation on day 4?", "c": ["Increased erythropoietin raising hemoglobin concentration", "Increased red cell 2,3-bisphosphoglycerate", "Resetting of the medullary chemoreceptor carbon dioxide threshold", "Renal excretion of bicarbonate", "Increased carotid body sensitivity to hypoxia"], "a": 3, "e": "Her ventilation rises further between day 1 and day 4 while bicarbonate falls from 22 to 17 mEq/L.\n\nCorrect Answer: Renal excretion of bicarbonate. The immediate response to altitude is hypoxic stimulation of the carotid and aortic bodies once PO2 falls below about 60 mm Hg. The resulting hyperventilation produces respiratory alkalosis, and alkalosis inhibits ventilation, which is why the day 1 increase is only 25% and her pH is 7.48. Over 2 to 3 days the kidneys excrete bicarbonate, lowering plasma and CSF bicarbonate and returning pH toward normal. With the alkalotic brake removed, the persistent hypoxic stimulus can drive ventilation much further, giving the 60% increase and the lower PCO2 of 26 mm Hg on day 4.\n\nIncorrect Answers: Erythropoietin-driven polycythemia, increased 2,3-BPG, and increased capillary density and mitochondria improve oxygen delivery and utilization over days to weeks but do not increase ventilation. The medullary chemoreceptors are not reset; the chemical signal reaching them changes. Carotid body sensitivity is not the limiting step on day 1.\n\nEducational Objective: Identify renal bicarbonate excretion as the mechanism that removes the alkalotic brake and permits sustained hyperventilation at altitude.\n\nTakeaway: At altitude, respiratory alkalosis limits the initial hyperventilation until renal bicarbonate excretion over 2 to 3 days normalizes pH and releases the brake.", "w": ["A higher hemoglobin raises oxygen content rather than ventilatory drive, and that change takes weeks.", "This lowers hemoglobin affinity and improves tissue unloading; it does not alter ventilatory drive.", "The chemoreceptors are unchanged; what changes is the H+ signal reaching them after renal bicarbonate excretion.", "", "Carotid body output was already high on day 1; the limiting factor was the alkalotic brake rather than receptor sensitivity."], "fig": ["figs/crs/ror-central-key", "figs/crs/ror-co2-o2-curves"], "xp": {"ask": "The stem shows ventilation rising further from day 1 to day 4 with bicarbonate falling from 22 to 17. It is testing the renal phase of acclimatization.", "core": "Day 1 the thin air makes her breathe harder, but breathing hard washes out CO2 and turns her blood alkaline. Alkaline blood says stop. Two signals pulling against each other, so she only gets a 25 percent increase.\n\nOver the next few days the kidneys dump bicarbonate and the pH comes back to normal. The brake is released.\n\nNow the low oxygen can drive her properly: 60 percent. Watch the bicarbonate falling from 22 to 17; that is the kidney doing it.", "pick": ["Polycythemia is a genuine acclimatization step, so it feels like the expected answer.", "It is another real altitude adaptation, but it concerns unloading rather than drive.", "This is the most attractive distractor, because the net effect on sensing looks similar.", "", "The carotid body is central to altitude physiology, so raising its gain sounds reasonable."]}},
 {"id": "ncr157", "t": "Lecture 20 · Regulation of Respiration", "s": "A 19-year-old man is undergoing exercise testing. At a workload of 100 W his oxygen consumption is 1.5 L/min and his minute ventilation is 40 L/min, with pH 7.40, PCO2 39 mm Hg and PO2 98 mm Hg. Which of the following best explains the increase in ventilation at this workload?", "c": ["Increased arterial PCO2 stimulating medullary chemoreceptors", "Decreased arterial PO2 stimulating carotid bodies", "Lactic acidosis stimulating peripheral chemoreceptors", "Increased pulmonary stretch receptor activity", "Collateral motor cortex impulses and proprioceptive input"], "a": 4, "e": "His arterial blood gases are essentially identical to resting values despite a tripling of ventilation.\n\nCorrect Answer: Collateral motor cortex impulses and proprioceptive input. Moderate exercise raises ventilation in proportion to CO2 production so precisely that PO2, PCO2 and pH remain near resting values, which excludes every chemical sensor as the primary driver. The mechanism is feedforward: as the motor cortex activates exercising muscle, collateral impulses excite the brainstem respiratory centers, and proprioceptors in moving joints and muscles add reflex stimulation. Passive limb movement alone increases ventilation, confirming the neurogenic contribution. Chemical control provides fine tuning; only above the anaerobic threshold does lactic acidosis add peripheral chemoreceptor drive and raise ventilation out of proportion to oxygen consumption.\n\nIncorrect Answers: His normal PCO2, PO2 and pH exclude central chemoreceptor stimulation, hypoxic drive and lactic acidosis respectively. Pulmonary stretch receptors inhibit inspiration through the Hering-Breuer reflex rather than increasing ventilation.\n\nEducational Objective: Recognize exercise hyperpnea as a feedforward neurogenic response in which ventilation matches metabolic demand without a change in arterial blood gases.\n\nTakeaway: Exercise hyperpnea during moderate exercise is feedforward, driven by motor cortex collaterals and proprioceptors while blood gases remain normal.", "w": ["His PCO2 is 39 mm Hg, which is essentially his resting value, so there is no chemical error signal to act on.", "His PO2 is 98 mm Hg, far above the threshold of about 60 mm Hg at which these receptors begin to fire strongly.", "His pH is 7.40, indicating he is below the anaerobic threshold at this workload.", "Stretch receptors terminate inspiration above about 1.5 L of tidal volume and limit rather than drive ventilation.", ""], "fig": ["figs/crs/ror-neural-control"], "xp": {"ask": "The stem gives tripled ventilation with completely normal blood gases during moderate exercise, and asks the mechanism. It is testing feedforward control.", "core": "Read the gases first. Oxygen 98, CO2 39, pH 7.40. All resting values. So no chemical sensor has anything to complain about.\n\nYet his ventilation has tripled. The brain is not waiting for the blood to change; it sends a copy of the movement command to the respiratory centers, and the moving joints report in as well.\n\nVentilation is predicted, not corrected. Chemistry only takes over once lactate appears, higher up the workload.", "pick": ["CO2 is the usual controller of ventilation, so this is the reflex choice.", "Exercise feels like an oxygen problem, but the gas values exclude it.", "Lactate does drive ventilation in heavy exercise, which makes the timing the trap here.", "Tidal volume does rise in exercise, so this reflex becomes active, but as a brake.", ""]}},
-{"id": "ncr158", "t": "Lecture 20 · Regulation of Respiration", "s": "A 61-year-old man with a body mass index of 38 kg/m2 reports excessive daytime sleepiness. His wife reports loud snoring with repeated pauses in breathing, each ending with a gasp. During polysomnography, episodes of absent airflow lasting 15 to 40 seconds are recorded, during which rib cage and abdominal excursions continue and become progressively more vigorous. Which of the following is the most likely explanation for the absent airflow?", "c": ["Collapse of the pharyngeal airway", "Transient cessation of medullary respiratory output", "Blunting of the central chemoreceptor response to carbon dioxide", "Oscillation of the chemoreceptor feedback loop", "Reduced phrenic nerve conduction during sleep"], "a": 0, "e": "Airflow is absent while respiratory effort continues and intensifies, which distinguishes obstructive from central apnea.\n\nCorrect Answer: Collapse of the pharyngeal airway. In obstructive sleep apnea, respiratory drive and effort are preserved but the upper airway occludes. Sleep reduces pharyngeal dilator muscle tone, and in obesity the increased soft tissue load narrows the pharynx further, so the airway collapses during inspiration. Effort continues against the closed airway and increases as hypoxemia and hypercapnia accumulate, until arousal restores dilator tone and airflow resumes with the characteristic gasp. Central sleep apnea is the opposite: medullary output ceases, so there is neither airflow nor effort. Repeated cycles of desaturation and arousal cause sleep fragmentation with daytime somnolence, and sympathetic surges contribute to systemic and pulmonary hypertension.\n\nIncorrect Answers: Cessation of medullary output and reduced phrenic conduction would both abolish respiratory effort. Blunted central CO2 sensitivity produces continuous hypoventilation rather than repetitive obstructive events. Chemoreceptor feedback oscillation produces Cheyne-Stokes breathing with central apneas and waxing and waning tidal volumes.\n\nEducational Objective: Distinguish obstructive from central sleep apnea by the presence of continued respiratory effort during the apneic episode.\n\nTakeaway: Obstructive sleep apnea shows absent airflow with continued respiratory effort; central sleep apnea shows absent airflow with absent effort.", "w": ["", "Absent output abolishes respiratory effort, whereas his rib cage and abdominal excursions continue and intensify.", "Blunted CO2 sensitivity causes sustained hypoventilation rather than discrete apneas with preserved effort.", "Feedback instability produces crescendo and decrescendo tidal volumes with central apneas, not snoring with obstructed effort.", "Phrenic conduction is not impaired in sleep, and continued diaphragmatic excursion demonstrates that the nerve is functioning."], "fig": ["figs/crs/ror-centers"], "xp": {"ask": "The stem gives snoring apneas with continued and intensifying chest and abdominal excursion during polysomnography. It is testing obstructive versus central apnea.", "core": "One question splits the sleep apneas: during the pause, is he still trying?\n\nThe tracing says yes, and trying harder each second. So the brainstem is sending the order perfectly well and something downstream is blocking the air, which in an obese snorer is the throat collapsing once sleep relaxes the muscles holding it open.\n\nIf the effort tracing had been flat, it would be the central kind instead.", "pick": ["", "This is the other sleep apnea, and the apneas look identical on a saturation trace.", "Obesity hypoventilation is a real comorbidity, which makes this a plausible-sounding option.", "Periodic breathing is a genuine disordered pattern, but it does not fit this recording.", "It offers a neuromuscular explanation for absent airflow, but the effort tracing refutes it."]}}
+{"id": "ncr158", "t": "Lecture 20 · Regulation of Respiration", "s": "A 61-year-old man with a body mass index of 38 kg/m2 reports excessive daytime sleepiness. His wife reports loud snoring with repeated pauses in breathing, each ending with a gasp. During polysomnography, episodes of absent airflow lasting 15 to 40 seconds are recorded, during which rib cage and abdominal excursions continue and become progressively more vigorous. Which of the following is the most likely explanation for the absent airflow?", "c": ["Collapse of the pharyngeal airway", "Transient cessation of medullary respiratory output", "Blunting of the central chemoreceptor response to carbon dioxide", "Oscillation of the chemoreceptor feedback loop", "Reduced phrenic nerve conduction during sleep"], "a": 0, "e": "Airflow is absent while respiratory effort continues and intensifies, which distinguishes obstructive from central apnea.\n\nCorrect Answer: Collapse of the pharyngeal airway. In obstructive sleep apnea, respiratory drive and effort are preserved but the upper airway occludes. Sleep reduces pharyngeal dilator muscle tone, and in obesity the increased soft tissue load narrows the pharynx further, so the airway collapses during inspiration. Effort continues against the closed airway and increases as hypoxemia and hypercapnia accumulate, until arousal restores dilator tone and airflow resumes with the characteristic gasp. Central sleep apnea is the opposite: medullary output ceases, so there is neither airflow nor effort. Repeated cycles of desaturation and arousal cause sleep fragmentation with daytime somnolence, and sympathetic surges contribute to systemic and pulmonary hypertension.\n\nIncorrect Answers: Cessation of medullary output and reduced phrenic conduction would both abolish respiratory effort. Blunted central CO2 sensitivity produces continuous hypoventilation rather than repetitive obstructive events. Chemoreceptor feedback oscillation produces Cheyne-Stokes breathing with central apneas and waxing and waning tidal volumes.\n\nEducational Objective: Distinguish obstructive from central sleep apnea by the presence of continued respiratory effort during the apneic episode.\n\nTakeaway: Obstructive sleep apnea shows absent airflow with continued respiratory effort; central sleep apnea shows absent airflow with absent effort.", "w": ["", "Absent output abolishes respiratory effort, whereas his rib cage and abdominal excursions continue and intensify.", "Blunted CO2 sensitivity causes sustained hypoventilation rather than discrete apneas with preserved effort.", "Feedback instability produces crescendo and decrescendo tidal volumes with central apneas, not snoring with obstructed effort.", "Phrenic conduction is not impaired in sleep, and continued diaphragmatic excursion demonstrates that the nerve is functioning."], "fig": ["figs/crs/ror-centers"], "xp": {"ask": "The stem gives snoring apneas with continued and intensifying chest and abdominal excursion during polysomnography. It is testing obstructive versus central apnea.", "core": "One question splits the sleep apneas: during the pause, is he still trying?\n\nThe tracing says yes, and trying harder each second. So the brainstem is sending the order perfectly well and something downstream is blocking the air, which in an obese snorer is the throat collapsing once sleep relaxes the muscles holding it open.\n\nIf the effort tracing had been flat, it would be the central kind instead.", "pick": ["", "This is the other sleep apnea, and the apneas look identical on a saturation trace.", "Obesity hypoventilation is a real comorbidity, which makes this a plausible-sounding option.", "Periodic breathing is a genuine disordered pattern, but it does not fit this recording.", "It offers a neuromuscular explanation for absent airflow, but the effort tracing refutes it."]}},
+{
+ "t": "Lecture 20 · Ventilation–Perfusion Relationships",
+ "s": "A 58-year-old man becomes acutely breathless and hypoxaemic after hip surgery. His arterial oxygen tension is 52 mm Hg on room air with an increased alveolar-arterial gradient, and the hypoxaemia corrects almost completely with supplemental oxygen. Which of the following best explains his hypoxaemia?",
+ "c": [
+  "Impaired diffusion across a thickened membrane",
+  "Hypoventilation",
+  "Ventilation-perfusion mismatch",
+  "Right to left anatomical shunt",
+  "Reduced inspired oxygen tension"
+ ],
+ "a": 2,
+ "e": "Two features settle this. The alveolar-arterial gradient is increased, which rules out hypoventilation and low inspired oxygen, since both of those lower alveolar and arterial oxygen together and leave the gradient normal. And the hypoxaemia corrects with supplemental oxygen, which distinguishes mismatch from true shunt.\n\nIn ventilation-perfusion mismatch, poorly ventilated but perfused units lower arterial oxygen, but because those units still receive some ventilation, raising the inspired fraction raises their alveolar oxygen and corrects the hypoxaemia. In a true shunt, blood bypasses ventilated alveoli altogether, so added oxygen never reaches it and the hypoxaemia persists.\n\nPostoperative pulmonary embolism produces exactly this pattern, with high ratio units where perfusion is lost and low ratio units elsewhere.\n\nTakeaway: A raised A-a gradient that corrects with oxygen means mismatch, while one that does not correct means shunt.",
+ "w": [
+  "Diffusion impairment widens the gradient but is an unusual cause of acute postoperative hypoxaemia and corrects readily with oxygen as well.",
+  "Hypoventilation lowers arterial oxygen with a normal alveolar-arterial gradient, because alveolar oxygen falls too.",
+  "",
+  "A true shunt does not correct with supplemental oxygen, since the shunted blood never contacts alveolar gas.",
+  "A low inspired oxygen tension lowers both alveolar and arterial oxygen and leaves the gradient normal."
+ ],
+ "fig": [],
+ "xp": {
+  "ask": "The stem gives acute postoperative hypoxaemia with a wide A-a gradient that corrects on oxygen, and asks the mechanism. It is testing the algorithm for hypoxaemia.",
+  "core": "Work through two questions in order. First, is the alveolar-arterial gradient normal or wide? Hypoventilation and low inspired oxygen keep it normal, because alveolar oxygen falls in step with arterial. Everything else widens it. Second, does oxygen fix it? Ventilation-perfusion mismatch and diffusion impairment do, because the affected units still see inspired gas. A true shunt does not, because that blood never meets alveolar gas at all. Those two questions separate the five causes of hypoxaemia with very few data, and the stem supplies exactly the two pieces of information needed.",
+  "pick": [
+   "Diffusion impairment is tempting because it widens the gradient and corrects with oxygen. But it develops chronically rather than acutely.",
+   "Hypoventilation is tempting after surgery with opioids on board. But the gradient would be normal.",
+   "",
+   "A right to left shunt is the strongest distractor, because it also widens the gradient and can follow surgery. But shunted blood is not reached by supplemental oxygen, and this patient corrected.",
+   "Low inspired oxygen is tempting as a mechanical cause. But it leaves the gradient normal."
+  ]
+ }
+},
+{
+ "t": "Lecture 20 · Ventilation–Perfusion Relationships",
+ "s": "A patient lies supine. Compared with the uppermost regions of the lung, the dependent regions in this position have which of the following?",
+ "c": [
+  "Lower ratio with lower alveolar oxygen",
+  "Equal ventilation with greater perfusion only",
+  "Greater ventilation with no change in perfusion",
+  "Higher alveolar carbon dioxide with a higher ratio",
+  "Higher ventilation-perfusion ratio and higher alveolar oxygen tension"
+ ],
+ "a": 0,
+ "e": "Gravity affects perfusion more than ventilation. In the dependent part of the lung, whatever the posture, both ventilation and perfusion are greater than in the uppermost part, but perfusion increases proportionally more. The ventilation-perfusion ratio in dependent regions is therefore lower.\n\nA lower ratio means alveolar gas composition moves toward that of mixed venous blood, so alveolar oxygen tension is lower and alveolar carbon dioxide tension higher in dependent lung. In the uppermost regions the reverse applies, with a high ratio, high alveolar oxygen and low carbon dioxide, which is one reason reactivated tuberculosis favours the apices in the upright patient.\n\nThe principle is positional rather than fixed to the apex: supine, the posterior regions become dependent.\n\nTakeaway: Dependent lung has a lower ventilation-perfusion ratio, lower alveolar oxygen and higher alveolar carbon dioxide.",
+ "w": [
+  "",
+  "Ventilation is not equal between regions, as it too increases in dependent lung.",
+  "Perfusion changes markedly with gravity rather than remaining unchanged.",
+  "A higher carbon dioxide tension does occur in dependent lung, but it accompanies a lower ratio, not a higher one.",
+  "A higher ratio with higher alveolar oxygen describes the uppermost, not the dependent, regions."
+ ],
+ "fig": [],
+ "xp": {
+  "ask": "The stem asks how dependent lung differs from uppermost lung in a supine patient. It is testing regional ventilation-perfusion relationships and whether you tie them to gravity rather than to the apex.",
+  "core": "Both ventilation and perfusion increase toward the dependent lung, but perfusion increases more steeply, so the ratio falls going down and rises going up. Low ratio means alveolar gas is pulled toward mixed venous values: oxygen down, carbon dioxide up. High ratio means alveolar gas approaches inspired values: oxygen up, carbon dioxide down. Two cautions. The gradient follows gravity, not anatomy, so supine it runs front to back rather than top to bottom. And the regional differences explain clinical patterns, including apical reactivation tuberculosis in the upright patient and the oxygenation benefit of prone positioning.",
+  "pick": [
+   "",
+   "Equal ventilation with greater perfusion is tempting because perfusion dominates the gradient. But ventilation varies too.",
+   "Greater ventilation with unchanged perfusion is tempting if you recall that ventilation increases downward. But it understates the perfusion gradient.",
+   "Higher carbon dioxide with a higher ratio is tempting because the carbon dioxide statement is right. But it is paired with the wrong ratio.",
+   "A high ratio with high oxygen is the strongest distractor, because every element of it is true, just of the wrong region."
+  ]
+ }
+},
+{
+ "t": "Lecture 21 · Oxygen Transport & the Dissociation Curve",
+ "s": "A patient rescued from a house fire is alert with a normal arterial oxygen tension and a normal calculated oxygen saturation, yet appears unwell with a metabolic acidosis. Carboxyhaemoglobin is 28 percent. Which of the following best describes the effect of carbon monoxide on oxygen delivery?",
+ "c": [
+  "Reduced arterial oxygen tension with normal content",
+  "Increased oxygen content with impaired unloading",
+  "Reduced oxygen content with a right-shifted dissociation curve",
+  "Reduced oxygen content with a left-shifted dissociation curve",
+  "Normal oxygen content with reduced tissue extraction"
+ ],
+ "a": 3,
+ "e": "Carbon monoxide binds haemoglobin with roughly 200 to 250 times the affinity of oxygen, so it occupies binding sites and reduces the oxygen-carrying capacity of blood. Arterial oxygen content falls accordingly.\n\nIt does a second thing as well. Binding of carbon monoxide to one subunit increases the affinity of the remaining subunits for oxygen, shifting the dissociation curve to the left. Oxygen that is carried is therefore released less readily in the tissues, compounding the delivery problem and producing lactic acidosis.\n\nThe arterial oxygen tension stays normal, because dissolved oxygen is unaffected, and pulse oximetry is misleading because it cannot distinguish carboxyhaemoglobin from oxyhaemoglobin. Co-oximetry is needed, and treatment is high-flow oxygen to displace carbon monoxide.\n\nTakeaway: Carbon monoxide lowers oxygen content and shifts the curve left, so content and unloading both suffer while oxygen tension stays normal.",
+ "w": [
+  "Arterial oxygen tension is normal and content is reduced, which is the reverse of this option.",
+  "Oxygen content falls rather than rises, because carbon monoxide occupies the binding sites that oxygen would use.",
+  "A right shift would aid unloading, which is the opposite of what carbon monoxide does.",
+  "",
+  "Oxygen content is reduced rather than normal, because binding sites are occupied."
+ ],
+ "fig": [],
+ "xp": {
+  "ask": "The stem gives carbon monoxide poisoning with a normal oxygen tension and asks its effect on delivery. It is testing the difference between oxygen tension, saturation and content.",
+  "core": "Keep three quantities apart. Oxygen tension measures dissolved oxygen only, so carbon monoxide leaves it normal and a blood gas looks reassuring. Content depends on haemoglobin and how much of it carries oxygen, so content falls as carboxyhaemoglobin rises. And affinity determines unloading: carbon monoxide bound to one subunit raises the affinity of the others, shifting the curve left so that the remaining oxygen is held more tightly. The result is a patient with normal oxygen tension, falsely normal pulse oximetry, reduced delivery and lactic acidosis. Co-oximetry makes the diagnosis and high-flow oxygen shortens the half-life of carboxyhaemoglobin.",
+  "pick": [
+   "Reduced tension with normal content is tempting because hypoxaemia is expected in a sick patient. But the stem says tension is normal.",
+   "Increased content is tempting if you confuse affinity with capacity. But occupied sites can carry no oxygen.",
+   "A right shift with reduced content is the strongest distractor, because the content half is correct. But the shift goes the other way, which is what makes the poisoning so dangerous.",
+   "",
+   "Normal content with reduced extraction is tempting because it describes cyanide, where the tissue cannot use oxygen. But carbon monoxide reduces carriage."
+  ]
+ }
+},
+{
+ "t": "Lecture 19 · Mechanics of Breathing",
+ "s": "A patient has a disease that reduces lung compliance without affecting the airways. Compared with normal, which of the following sets of findings is most likely?",
+ "c": [
+  "Reduced FEV1, reduced FVC, reduced FEV1 to FVC ratio",
+  "Reduced FEV1 and FVC with a normal ratio",
+  "Normal FEV1, increased FVC, reduced ratio",
+  "Increased total lung capacity with increased residual volume",
+  "Normal compliance curve shifted upward and to the left"
+ ],
+ "a": 1,
+ "e": "Reduced compliance means a stiffer lung that requires greater pressure for a given volume change, which is the hallmark of restrictive disease such as pulmonary fibrosis.\n\nBoth the forced expiratory volume in one second and the forced vital capacity fall, because the lung cannot be filled normally. The ratio between them is preserved or even raised, because the stiff, elastic lung recoils briskly and airways are held open by increased radial traction, so what little volume is present is expelled quickly.\n\nTotal lung capacity, functional residual capacity and residual volume all fall, and the pressure-volume curve is shifted downward and to the right, flattened. Obstructive disease gives the opposite pattern, with a reduced ratio and increased lung volumes from air trapping.\n\nTakeaway: Restriction lowers FEV1 and FVC together and preserves or raises the ratio, with reduced lung volumes.",
+ "w": [
+  "A reduced ratio defines obstruction, where expiratory flow is limited out of proportion to volume.",
+  "",
+  "An increased forced vital capacity is not a feature of a stiff lung.",
+  "Increased total lung capacity and residual volume indicate air trapping in obstructive disease.",
+  "A curve shifted upward and to the left indicates increased compliance, as in emphysema."
+ ],
+ "fig": [],
+ "xp": {
+  "ask": "The stem specifies reduced compliance with normal airways and asks for the spirometric pattern. It is testing restriction against obstruction from first principles.",
+  "core": "Start from the definition. Compliance is the volume change per unit pressure change, so low compliance means a stiff lung that is hard to inflate. Volumes therefore fall across the board: total lung capacity, functional residual capacity, residual volume, and with them both FEV1 and FVC. The ratio is the discriminator. In restriction it is preserved or raised, because a stiff lung recoils hard and its airways are splinted open by radial traction, emptying quickly. In obstruction the ratio falls, because flow is limited while volumes are normal or increased by air trapping. Reading the ratio first tells you which family of disease you are in.",
+  "pick": [
+   "A reduced ratio with reduced volumes is the strongest distractor, because the volume changes are right. But the ratio is the one number that distinguishes restriction from obstruction.",
+   "",
+   "An increased FVC is tempting if you misread restriction as affecting only flow. But capacity is exactly what falls.",
+   "Increased total lung capacity and residual volume is tempting because it is a clean pattern to recognise. But that is hyperinflation in obstruction.",
+   "A curve shifted upward and to the left is tempting because compliance curves are the topic. But that direction means more compliant, not less."
+  ]
+ }
+},
+{
+ "t": "Lecture 22 · Control of Ventilation",
+ "s": "A patient with chronic hypercapnia is given high-concentration oxygen and becomes progressively more somnolent with a rising arterial carbon dioxide tension. Which of the following best explains the rise in carbon dioxide?",
+ "c": [
+  "Increased affinity of haemoglobin for carbon dioxide",
+  "Reduced sensitivity of the carotid bodies to carbon dioxide",
+  "Increased physiological dead space from bronchodilatation",
+  "Direct depression of the medullary chemoreceptors by oxygen",
+  "Release of hypoxic pulmonary vasoconstriction"
+ ],
+ "a": 4,
+ "e": "Oxygen-induced hypercapnia has more than one mechanism, and the largest contributor is worsening of ventilation-perfusion matching. In chronic lung disease, hypoxic pulmonary vasoconstriction diverts blood away from poorly ventilated regions. Giving high-concentration oxygen raises alveolar oxygen in those regions and releases that vasoconstriction, so perfusion returns to units that are poorly ventilated. Dead space ventilation effectively increases and carbon dioxide clearance falls.\n\nTwo further mechanisms contribute. The Haldane effect means oxygenated haemoglobin carries less carbon dioxide, so carbon dioxide is displaced into plasma and the measured tension rises. And loss of hypoxic drive reduces minute ventilation in some patients, although this is generally a smaller effect than was once taught.\n\nTakeaway: High-concentration oxygen raises carbon dioxide mainly by releasing hypoxic pulmonary vasoconstriction and worsening mismatch.",
+ "w": [
+  "Oxygenated haemoglobin carries less, not more, carbon dioxide, which is the Haldane effect.",
+  "The carotid bodies respond mainly to oxygen tension, and their carbon dioxide sensitivity is not the mechanism here.",
+  "Oxygen does not cause bronchodilatation, and dead space rises through perfusion changes rather than airway calibre.",
+  "Oxygen does not directly depress the central chemoreceptors, which respond to carbon dioxide and pH.",
+  ""
+ ],
+ "fig": [],
+ "xp": {
+  "ask": "The stem gives oxygen-induced hypercapnia and asks the mechanism. It is testing whether you can go beyond the simple hypoxic drive explanation.",
+  "core": "Three mechanisms operate, in order of importance. First and largest, release of hypoxic pulmonary vasoconstriction: in diseased lung that reflex has been diverting blood from badly ventilated units, and raising alveolar oxygen switches it off, returning perfusion to units that cannot clear carbon dioxide, so effective dead space rises. Second, the Haldane effect: oxygenated haemoglobin binds carbon dioxide less well, so carbon dioxide shifts into plasma and the arterial tension rises at unchanged production. Third, reduced hypoxic drive, which exists but contributes less than the traditional teaching implied. The practical conclusion is to titrate oxygen to a target saturation rather than withhold it.",
+  "pick": [
+   "Increased carbon dioxide affinity is tempting because the Haldane effect is genuinely involved. But the direction is reversed, oxygenation lowers carbon dioxide carriage.",
+   "Reduced carotid body carbon dioxide sensitivity is tempting because the carotid bodies are involved in oxygen sensing. But that is not the mechanism.",
+   "Increased dead space from bronchodilatation is tempting because dead space does rise. But the cause is redistributed perfusion, not wider airways.",
+   "Direct central depression by oxygen is tempting because the patient becomes somnolent. But the somnolence is from the hypercapnia, and oxygen does not act on the central chemoreceptors.",
+   ""
+  ]
+ }
+},
+{
+ "t": "Lecture 21 · Oxygen Transport & the Dissociation Curve",
+ "s": "During heavy exercise, skeletal muscle capillary blood has a lower pH, a higher carbon dioxide tension and a higher temperature than at rest. The effect of these changes on the oxyhaemoglobin dissociation curve serves which of the following purposes?",
+ "c": [
+  "Reduces the amount of carbon dioxide carried as bicarbonate",
+  "Increases haemoglobin affinity so more oxygen is loaded in the lung",
+  "Decreased affinity so oxygen unloads in tissue",
+  "Increases the oxygen-carrying capacity of each gram of haemoglobin",
+  "Raises arterial oxygen tension by increasing alveolar ventilation"
+ ],
+ "a": 2,
+ "e": "A fall in pH, a rise in carbon dioxide tension, a rise in temperature and a rise in 2,3-bisphosphoglycerate all shift the oxyhaemoglobin dissociation curve to the right. A right shift means reduced affinity at any given oxygen tension, so haemoglobin gives up oxygen more readily.\n\nThat is precisely what exercising muscle needs. The local conditions created by its own metabolism cause oxygen to be released where it is being consumed, while blood returning to the lung encounters the opposite conditions and loads oxygen efficiently again. The pH component is the Bohr effect.\n\nCarrying capacity is unchanged by a shift, since that depends on the haemoglobin concentration, and the amount of oxygen bound at full saturation per gram is fixed.\n\nTakeaway: Acidosis, hypercapnia, heat and 2,3-BPG shift the curve right, reducing affinity and improving tissue unloading.",
+ "w": [
+  "Carbon dioxide carriage as bicarbonate is governed by the Haldane effect rather than by the position of the oxygen curve.",
+  "Increased affinity is a left shift and would impair rather than assist tissue unloading.",
+  "",
+  "Carrying capacity depends on haemoglobin concentration and is not altered by a shift in the curve.",
+  "Alveolar ventilation is a separate matter and is not the mechanism by which the curve shifts."
+ ],
+ "fig": [],
+ "xp": {
+  "ask": "The stem lists the local conditions in exercising muscle and asks what the resulting curve shift accomplishes. It is testing the direction and purpose of the Bohr shift.",
+  "core": "Four factors shift the curve right: acidosis, hypercapnia, heat and 2,3-bisphosphoglycerate, which can be grouped as the conditions of hard-working tissue. A right shift lowers affinity, so at any given oxygen tension haemoglobin holds less and releases more. The elegance is that the tissue generates its own unloading signal, and that the signal reverses in the lung, where carbon dioxide is blown off, pH rises and temperature is lower, so loading is restored. Keep affinity separate from capacity: shifts change where oxygen is released, not how much the blood can carry, which depends on haemoglobin concentration.",
+  "pick": [
+   "Reduced bicarbonate carriage is tempting because carbon dioxide transport is involved. But that is the Haldane effect on the carbon dioxide curve.",
+   "Increased affinity for loading in the lung is the strongest distractor, because loading does matter and the lung conditions do raise affinity. But the stem describes tissue conditions, which do the opposite.",
+   "",
+   "Increased carrying capacity is tempting because more delivery sounds like more capacity. But capacity is set by haemoglobin concentration.",
+   "Raising arterial oxygen tension is tempting because exercise does increase ventilation. But that is unrelated to the curve's position."
+  ]
+ }
+}
+]
+},
+{
+ "course": "crs",
+ "subject": "Anatomy",
+ "name": "CRS Anatomy · NBME",
+ "prefix": "nca1",
+ "note": "NBME-style questions for the thorax anatomy lectures · grows each lecture",
+ "qs": [
+  {
+   "id": "nca11",
+   "t": "Lecture 1 · Introduction to Thorax & Intercostal Spaces",
+   "s": "A 24-year-old man is evaluated in the emergency department after a fall. The physician palpates the transverse ridge on the anterior chest wall where the manubrium meets the body of the sternum and uses it to begin counting ribs. The vertebral level of this ridge also marks the point at which the trachea divides. Which of the following structures is located at the same vertebral level as this landmark?",
+   "c": [
+    "Aortic hiatus of the diaphragm",
+    "Inferior border of the 4th rib",
+    "Bifurcation of the pulmonary trunk",
+    "Apex of the left ventricle",
+    "Origin of the brachiocephalic trunk"
+   ],
+   "a": 2,
+   "e": "The landmark described is the sternal angle, the angle of Louis, where the manubrium joins the sternal body. It lies at the level of the intervertebral disc between T4 and T5 and is the single most useful surface landmark in the thorax because so many structures line up with it.\n\nAt the T4 to T5 plane you find the costal cartilage of the 2nd rib articulating with the sternum, which is why counting ribs begins here, the bifurcation of the trachea into the main bronchi, the beginning and the end of the arch of the aorta, and the bifurcation of the pulmonary trunk into the right and left pulmonary arteries. The plane also separates the superior mediastinum above from the inferior mediastinum below.\n\nOf the choices offered, the bifurcation of the pulmonary trunk is the one that sits at this plane. The pulmonary trunk arises from the right ventricle, ascends within the pericardial sac, and divides at the concavity of the aortic arch, which is itself at T4 to T5.\n\nTakeaway: The sternal angle marks the T4 to T5 plane, where the 2nd costal cartilage, the tracheal bifurcation, both ends of the aortic arch and the pulmonary trunk bifurcation all lie.",
+   "w": [
+    "The aortic hiatus is at T12, far below the sternal angle, and transmits the aorta, thoracic duct and azygos vein.",
+    "The sternal angle is at the 2nd costal cartilage, not the 4th rib, which is two interspaces lower.",
+    "",
+    "The cardiac apex sits in the 5th intercostal space at the midclavicular line, well below the sternal angle.",
+    "The brachiocephalic trunk arises from the arch above the sternal angle plane, within the superior mediastinum."
+   ],
+   "fig": [],
+   "xp": {
+    "ask": "The stem describes the ridge where the manubrium meets the sternal body and notes that the trachea divides at that level, then asks which other structure lies at the same vertebral level. It is testing whether you can name the sternal angle from its description and recall the structures at the T4 to T5 plane.",
+    "core": "The sternal angle is a palpable transverse ridge on the front of the chest. Its value is that several deep structures line up behind it at the T4 to T5 disc. The list worth memorising is the 2nd costal cartilage, the tracheal bifurcation, the start and end of the aortic arch, the bifurcation of the pulmonary trunk, and the division between superior and inferior mediastinum. Questions rarely name the sternal angle outright. They describe it, or give you one item from the list and ask for another, so recognising the description is half the work.",
+    "pick": [
+     "The aortic hiatus is tempting because it is another named vertebral level. But it is T12, and the question is anchored at T4 to T5.",
+     "The 4th rib is tempting because the sternal angle is used for counting ribs. But it is the 2nd costal cartilage that meets the sternum there, and the 4th rib is two interspaces lower.",
+     "",
+     "The cardiac apex is tempting because it is a well-known surface landmark. But it lies in the 5th intercostal space, several levels below.",
+     "The brachiocephalic trunk is tempting because it comes off the arch, and the arch is on the list. But the branches leave the arch above the plane, inside the superior mediastinum."
+    ]
+   }
+  },
+  {
+   "id": "nca12",
+   "t": "Lecture 1 · Introduction to Thorax & Intercostal Spaces",
+   "s": "A 58-year-old woman with a large pleural effusion is scheduled for thoracocentesis. The physician plans to insert the needle in the posterior axillary line. To reduce the risk of injuring the structures that run in the costal groove, the needle should be passed at which of the following positions within the intercostal space?",
+   "c": [
+    "Immediately superior to the upper border of the lower rib",
+    "Immediately inferior to the lower border of the upper rib",
+    "Through the middle of the intercostal space",
+    "Directly through the periosteum of the lower rib",
+    "Immediately posterior to the angle of the upper rib"
+   ],
+   "a": 0,
+   "e": "The neurovascular bundle of each intercostal space runs in the costal groove on the inferior margin of the rib above, ordered from superior to inferior as vein, artery and nerve, remembered as VAN. Because the bundle hugs the lower border of the upper rib, anything introduced just beneath that rib is driven straight into it.\n\nThe safe route is therefore along the upper border of the rib below the space, where the groove and its contents are furthest away. The needle passes through skin, superficial fascia, the external and internal intercostal muscles and the innermost layer, then the parietal pleura, entering the pleural cavity below the level of the bundle.\n\nIn practice the site is also chosen low enough to reach dependent fluid but not so low as to cross the diaphragm into the liver or spleen, which is why the 7th to 9th interspaces in the posterior axillary line are used for fluid.\n\nTakeaway: Enter an intercostal space along the upper border of the lower rib, since the vein, artery and nerve run in the groove under the rib above.",
+   "w": [
+    "",
+    "This is precisely where the costal groove lies, so the needle would strike the intercostal vein, artery and nerve.",
+    "The collateral branches of the bundle run in the middle of the space, so this track is less safe than the upper border of the lower rib.",
+    "Driving a needle through periosteum is painful and does not enter the pleural cavity, and the main bundle is still at risk above.",
+    "The angle of the rib is a posterior bony feature, not a position within the space, and the bundle is still above."
+   ],
+   "fig": [],
+   "xp": {
+    "ask": "The stem sets up a thoracocentesis and asks where in the intercostal space the needle should go to spare the neurovascular bundle. It is testing whether you know where the bundle runs and can convert that into a safe approach.",
+    "core": "Each intercostal space has its vein, artery and nerve tucked into the costal groove on the undersurface of the rib above it, stacked VAN from top to bottom. So the danger zone in any space is the ceiling, immediately beneath the upper rib, and the safe zone is the floor, immediately above the lower rib. Smaller collateral branches do run along the top edge of the lower rib and across the middle of the space, which is why the needle is kept close to the bone rather than in mid-space.",
+    "pick": [
+     "",
+     "Just below the upper rib is tempting because it feels like the roomiest part of the space. But that is exactly where the groove and the bundle sit.",
+     "The middle of the space is tempting as a compromise. But collateral vessels cross there, and it offers no bony guide for the needle.",
+     "Through the periosteum is tempting if you picture sliding along bone. But periosteum is richly innervated and this track does not reach the pleural cavity.",
+     "Posterior to the rib angle is tempting because the bundle is most protected posteriorly. But this names a location along the rib, not a level within the space, and does not avoid the bundle."
+    ]
+   }
+  },
+  {
+   "id": "nca13",
+   "t": "Lecture 1 · Introduction to Thorax & Intercostal Spaces",
+   "s": "A 19-year-old man sustains a stab wound to the left chest and develops a hemopneumothorax. A chest tube is to be placed through the safe triangle. Which of the following sites is most appropriate for insertion?",
+   "c": [
+    "2nd intercostal space in the midclavicular line",
+    "4th intercostal space in the midsternal line",
+    "7th intercostal space in the midclavicular line",
+    "5th intercostal space in the midaxillary line",
+    "8th intercostal space in the posterior axillary line"
+   ],
+   "a": 3,
+   "e": "A chest tube for air, blood or both is placed into the safe triangle, bounded by the lateral border of pectoralis major, the lateral border of latissimus dorsi and a line drawn at the level of the nipple, with its apex in the axilla. In practice this means the 4th or 5th intercostal space in the midaxillary line.\n\nThis position is chosen for three reasons. The chest wall is thin here, so the tube passes easily. The long thoracic nerve and the internal thoracic artery are both avoided. The level is high enough that the diaphragm, and therefore the liver on the right and the spleen and stomach on the left, are not crossed even when the diaphragm rises during expiration.\n\nA needle placed in the 2nd interspace in the midclavicular line is used for the emergency decompression of a tension pneumothorax, not for a tube, and an interspace below the nipple line risks abdominal viscera.\n\nTakeaway: Chest tube goes in the safe triangle, the 4th to 5th intercostal space at the midaxillary line.",
+   "w": [
+    "This is the site for emergency needle decompression of a tension pneumothorax, not for chest tube insertion.",
+    "The midsternal line crosses bone and the internal thoracic vessels lie just lateral to the sternal edge, so no tube is placed here.",
+    "An interspace this low in the midclavicular line risks passing through the diaphragm into the liver or stomach.",
+    "",
+    "The posterior axillary line at this level is below the safe triangle and sits close to the diaphragm and long thoracic nerve territory."
+   ],
+   "fig": [],
+   "xp": {
+    "ask": "The stem gives a traumatic hemopneumothorax and asks for the chest tube site, naming the safe triangle. It is testing the surface anatomy of tube thoracostomy and the distinction between a tube and an emergency decompression needle.",
+    "core": "The safe triangle is the patch of thin chest wall in the axilla, bordered in front by pectoralis major, behind by latissimus dorsi and below by the nipple line. A tube put here enters the pleural cavity without crossing the internal thoracic artery, the long thoracic nerve, or the dome of the diaphragm. The practical landmark is the 4th or 5th intercostal space in the midaxillary line. Keep this separate from the 2nd interspace midclavicular needle, which is for immediately relieving a tension pneumothorax.",
+    "pick": [
+     "The 2nd interspace midclavicular is tempting because it is a genuinely used thoracic site. But it is for a decompression needle, not a tube.",
+     "The midsternal line is tempting because it is a familiar line. But it lies over the sternum itself and near the internal thoracic vessels.",
+     "The 7th interspace midclavicular is tempting because fluid collects low. But at the front the diaphragm and liver rise this high, so it risks abdominal injury.",
+     "",
+     "The 8th interspace posteriorly is tempting because it is used for draining fluid in some settings. But it sits outside the safe triangle and close to the diaphragm."
+    ]
+   }
+  },
+  {
+   "id": "nca14",
+   "t": "Lecture 1 · Introduction to Thorax & Intercostal Spaces",
+   "s": "A 71-year-old woman falls and fractures the left 7th rib. A chest radiograph shows the fracture with a small amount of fluid at the left costophrenic angle. Bleeding from which of the following vessels is the most likely source?",
+   "c": [
+    "Internal thoracic artery",
+    "Posterior intercostal artery",
+    "Perforating branch of the internal thoracic artery",
+    "Thoracoacromial artery",
+    "Musculophrenic artery"
+   ],
+   "a": 1,
+   "e": "A fractured rib bleeds from the vessels that run in its own costal groove. Each typical intercostal space is supplied by a posterior intercostal artery running in the groove with the intercostal vein above it and the nerve below, so a fracture fragment that is displaced inward lacerates this bundle.\n\nThe posterior intercostal arteries of spaces 3 through 11 arise from the descending thoracic aorta, so they carry systemic pressure and can bleed briskly into the pleural cavity, producing the hemothorax suggested here by fluid at the costophrenic angle. The upper two spaces are supplied instead by the supreme intercostal artery from the costocervical trunk.\n\nThe anterior intercostal arteries do supply the front of each space, arising from the internal thoracic artery above and its musculophrenic branch below, but a fracture at the lateral or posterior part of the 7th rib is far from those anterior anastomoses.\n\nTakeaway: Rib fractures bleed from the posterior intercostal artery in the costal groove, a branch of the thoracic aorta carrying systemic pressure.",
+   "w": [
+    "The internal thoracic artery runs just lateral to the sternal border and supplies the anterior ends of the upper spaces, away from this fracture.",
+    "",
+    "Perforating branches pass forward through the intercostal space to the breast and skin and do not lie in the costal groove.",
+    "The thoracoacromial artery supplies the pectoral region near the clavicle and has no relation to the 7th rib.",
+    "The musculophrenic artery supplies the anterior parts of the lower spaces and the diaphragm, not the costal groove at the fracture site."
+   ],
+   "fig": [],
+   "xp": {
+    "ask": "The stem gives a rib fracture with fluid at the costophrenic angle, which means blood in the pleural cavity, and asks for the bleeding vessel. It is testing which artery travels with the rib.",
+    "core": "The vessel at risk in any rib fracture is the one lying in that rib's costal groove, which is the posterior intercostal artery. For spaces 3 to 11 these come straight off the descending thoracic aorta, so the bleeding is arterial and at systemic pressure, and it drains into the pleural space as a hemothorax. The anterior intercostal arteries from the internal thoracic artery and its musculophrenic branch feed the same spaces from the front, but they are small and nowhere near a lateral or posterior fracture.",
+    "pick": [
+     "The internal thoracic artery is tempting because it does supply intercostal spaces. But it runs beside the sternum, and it is injured in sternal trauma or median sternotomy, not a lateral rib fracture.",
+     "",
+     "A perforating branch is tempting because it does arise in the intercostal space. But it runs forward to the surface, away from the groove where the fracture bites.",
+     "The thoracoacromial artery is tempting as another chest wall vessel. But it belongs to the pectoral region near the clavicle.",
+     "The musculophrenic artery is tempting because it supplies lower spaces. But it supplies their anterior ends, remote from a fracture in the costal groove."
+    ]
+   }
+  },
+  {
+   "id": "nca15",
+   "t": "Lecture 7 · Pleura, Trachea & Lungs",
+   "s": "A 63-year-old man with heart failure has a pleural effusion. An upright chest radiograph shows blunting of the costophrenic angle on the right. The fluid is collecting in a space that lies between the diaphragm and which of the following parts of the parietal pleura?",
+   "c": [
+    "Cervical pleura",
+    "Mediastinal pleura",
+    "Pulmonary pleura",
+    "Visceral pleura",
+    "Costal pleura"
+   ],
+   "a": 4,
+   "e": "The costodiaphragmatic recess is the deepest part of the pleural cavity and the first place fluid gathers in an upright patient. It is the slit where the costal pleura lining the inner surface of the ribs reflects onto the diaphragmatic pleura covering the diaphragm.\n\nIn quiet breathing the inferior border of the lung does not descend to the floor of this recess, so a potential space remains between the two layers of parietal pleura. Fluid obeying gravity fills it from below and obliterates the sharp costophrenic angle seen normally on a radiograph, producing the blunting described.\n\nThe recess is also why the lung and the pleural cavity have different lower limits. Remember the pleura extends about two ribs lower than the lung, roughly to rib 8 in the midclavicular line, rib 10 in the midaxillary line and rib 12 posteriorly, which matters when planning where to put a needle.\n\nTakeaway: Pleural fluid first collects in the costodiaphragmatic recess, between costal and diaphragmatic parietal pleura, blunting the costophrenic angle.",
+   "w": [
+    "The cervical pleura is the dome projecting above the 1st rib into the root of the neck, the highest part of the cavity, not the lowest.",
+    "The mediastinal pleura covers the lateral aspect of the mediastinum, and its junction with the diaphragm forms a much shallower recess.",
+    "Pulmonary pleura is not a part of the parietal layer, and the term usually refers to the visceral covering of the lung itself.",
+    "The visceral pleura covers the lung surface, so it is not one of the walls of a parietal recess.",
+    ""
+   ],
+   "fig": [],
+   "xp": {
+    "ask": "The stem gives a gravity-dependent effusion blunting the costophrenic angle and asks which part of the parietal pleura, with the diaphragm, bounds that space. It is testing the anatomy of the costodiaphragmatic recess.",
+    "core": "The parietal pleura is named for what it lines: costal against the ribs, diaphragmatic on the diaphragm, mediastinal on the mediastinum, and cervical as the dome over the lung apex. Where costal pleura turns onto diaphragmatic pleura there is a deep gutter, the costodiaphragmatic recess, which the lung only fills on deep inspiration. Because it is the lowest point of the cavity, small effusions settle there first and erase the normally sharp costophrenic angle on film.",
+    "pick": [
+     "The cervical pleura is tempting if you recall it as a named part of the parietal pleura. But it is the apex of the cavity, and fluid falls.",
+     "The mediastinal pleura is tempting because it also meets the diaphragm. But that junction is shallow and not where fluid first pools.",
+     "Pulmonary pleura is tempting as a plausible-sounding term. But it is not a subdivision of the parietal layer.",
+     "The visceral pleura is tempting because the effusion surrounds the lung. But a recess is formed where parietal pleura meets parietal pleura.",
+     ""
+    ]
+   }
+  },
+  {
+   "id": "nca16",
+   "t": "Lecture 7 · Pleura, Trachea & Lungs",
+   "s": "A 4-year-old boy is brought in after choking on a peanut while running. He coughed violently at the time and now has decreased breath sounds on one side. An aspirated object in an upright child is most likely to lodge in which of the following structures?",
+   "c": [
+    "Right main bronchus",
+    "Left main bronchus",
+    "Trachea just above the carina",
+    "Right middle lobe bronchus",
+    "Lingular bronchus"
+   ],
+   "a": 0,
+   "e": "The two main bronchi are not mirror images. The right main bronchus is wider, shorter and more vertical than the left, which is narrower, longer and more horizontal because it must pass beneath the arch of the aorta to reach the left hilum.\n\nAn object that gets past the larynx therefore tends to follow the straighter, wider path on the right. This is the reason aspiration pneumonia and aspirated foreign bodies favour the right lung, and the same geometry explains why an endotracheal tube advanced too far intubates the right main bronchus and leaves the left lung unventilated.\n\nWhich segment receives the object depends on posture at the time. Upright, the material tends to travel to the posterobasal segment of the right lower lobe; supine, it favours the posterior segment of the right upper lobe. The question specifies an upright child who was running, and the main bronchus itself is where a solid peanut most often lodges.\n\nTakeaway: The right main bronchus is wider, shorter and more vertical, so aspirated material goes right.",
+   "w": [
+    "",
+    "The left main bronchus is narrower, longer and more horizontal as it passes under the aortic arch, so it receives aspirated material less often.",
+    "The trachea above the carina is wide enough that a peanut rarely stops there, and complete tracheal obstruction would cause stridor and asphyxia rather than unilateral findings.",
+    "The right middle lobe bronchus is a smaller downstream branch and is not the first place a peanut comes to rest.",
+    "The lingular bronchus is a left-sided branch and is reached only after the less favoured left main bronchus."
+   ],
+   "fig": [],
+   "xp": {
+    "ask": "The stem is a classic paediatric aspiration and asks where the object lodges. It is testing the asymmetry of the main bronchi.",
+    "core": "Compared with the left, the right main bronchus is wider in calibre, shorter in length and set at a steeper, more vertical angle from the trachea. The left has to arch under the aorta, so it leaves the carina at a flatter angle. Gravity and airflow both favour the right, which is why aspirated food, vomit and misplaced endotracheal tubes all end up on the right. Posture decides the segment: upright sends material to the posterobasal segment of the right lower lobe, supine to the posterior segment of the right upper lobe.",
+    "pick": [
+     "",
+     "The left main bronchus is tempting if you only remember that the heart sits on the left. But its narrower calibre and horizontal course make it the less likely destination.",
+     "The trachea above the carina is tempting because the object must pass through it. But it does not usually lodge there, and total tracheal obstruction presents very differently.",
+     "The right middle lobe bronchus is tempting because the answer is on the right. But a peanut typically stops at the larger main bronchus first.",
+     "The lingular bronchus is tempting because the lingula is a memorable structure. But it is on the left, which is the wrong side."
+    ]
+   }
+  },
+  {
+   "id": "nca17",
+   "t": "Lecture 7 · Pleura, Trachea & Lungs",
+   "s": "During a right upper lobectomy the surgeon exposes the root of the right lung and identifies its contents before dividing them. At the right hilum, the pulmonary artery lies in which of the following positions relative to the main bronchus?",
+   "c": [
+    "Posterior",
+    "Inferior",
+    "Superior",
+    "Anterior",
+    "Within the bronchial wall"
+   ],
+   "a": 3,
+   "e": "The root of the lung is the collection of structures entering and leaving at the hilum: the main bronchus, the pulmonary artery, two pulmonary veins, bronchial vessels, lymphatics and the pulmonary plexus of nerves, all wrapped in a sleeve of pleura.\n\nThe arrangement differs between the two sides and is a favourite surgical point. On the right the pulmonary artery lies anterior to the main bronchus. On the left the pulmonary artery lies superior to the main bronchus, because it must hook over the bronchus after passing under the arch of the aorta. A useful mnemonic is RALS, right anterior, left superior.\n\nOn both sides the bronchus is the most posterior structure and the superior pulmonary vein is the most anterior and inferior, with the inferior pulmonary vein lowest at the hilum. Knowing the order matters when clamping, since dividing the artery when the surgeon intended the vein is catastrophic.\n\nTakeaway: RALS, the pulmonary artery is anterior to the bronchus on the right and superior to it on the left.",
+   "w": [
+    "The bronchus is the most posterior structure of the lung root, so the artery cannot be behind it.",
+    "The inferior position at the hilum is occupied by the inferior pulmonary vein, not the artery.",
+    "Superior describes the left hilum, where the artery hooks over the bronchus, not the right.",
+    "",
+    "The bronchial arteries run on and in the bronchial wall, but the pulmonary artery is a separate large vessel in the root."
+   ],
+   "fig": [],
+   "xp": {
+    "ask": "The stem puts you at the right hilum during a lobectomy and asks where the pulmonary artery sits relative to the bronchus. It is testing the side-specific arrangement of the lung root.",
+    "core": "At both hila the bronchus is the backmost structure and the pulmonary veins are the frontmost and lowest. What changes between sides is the artery. On the right it sits in front of the bronchus; on the left it has already climbed over the bronchus after passing beneath the aortic arch, so it sits above it. RALS captures it: Right Anterior, Left Superior. Surgeons rely on this because the order of structures determines what gets clamped first.",
+    "pick": [
+     "Posterior is tempting if you think of the artery as a deep structure. But the bronchus holds the posterior position at the hilum.",
+     "Inferior is tempting because the inferior pulmonary vein is a hilar structure. But that is the vein, not the artery.",
+     "Superior is tempting because it is true, only on the other side. This is the trap the RALS mnemonic exists to prevent.",
+     "",
+     "Within the bronchial wall is tempting because bronchial arteries really do travel there. But those are small nutrient vessels, not the pulmonary artery."
+    ]
+   }
+  },
+  {
+   "id": "nca18",
+   "t": "Lecture 7 · Pleura, Trachea & Lungs",
+   "s": "A 22-year-old tall, thin man develops sudden sharp right-sided chest pain and breathlessness. He is tachycardic and hypotensive, the right hemithorax is hyperresonant with absent breath sounds, and the trachea is deviated to the left. Which of the following best explains the hypotension?",
+   "c": [
+    "Rupture of the right pulmonary artery",
+    "Irritation of the visceral pleura by air",
+    "Reduced venous return to the heart",
+    "Blood loss into the right pleural cavity",
+    "Paralysis of the right hemidiaphragm"
+   ],
+   "a": 2,
+   "e": "The findings describe a tension pneumothorax. A breach in the pleura acts as a one-way valve, so air enters the pleural cavity during inspiration and cannot escape during expiration. Pressure in the affected hemithorax rises above atmospheric pressure.\n\nTwo consequences follow. The ipsilateral lung collapses, giving hyperresonance and absent breath sounds. More dangerously, the rising pressure pushes the mediastinum towards the opposite side, which is why the trachea is deviated away from the lesion. That shift kinks and compresses the superior and inferior venae cavae where they are tethered, so venous return to the right atrium falls, cardiac output falls, and the patient becomes hypotensive and shocked.\n\nThis is why a tension pneumothorax is treated immediately by needle decompression in the 2nd intercostal space in the midclavicular line, before any radiograph, followed by a chest tube. It is obstructive shock, not hypovolaemic shock.\n\nTakeaway: Tension pneumothorax kills by shifting the mediastinum and compressing the great veins, cutting venous return.",
+   "w": [
+    "Pulmonary artery rupture would cause massive haemothorax with a dull, not hyperresonant, hemithorax.",
+    "The visceral pleura carries no pain fibres, and pleural irritation does not cause hypotension.",
+    "",
+    "Blood in the pleural cavity would make the hemithorax dull to percussion and is not suggested by hyperresonance.",
+    "Diaphragmatic paralysis causes breathlessness and a raised hemidiaphragm but does not deviate the trachea or cause shock."
+   ],
+   "fig": [],
+   "xp": {
+    "ask": "The stem gives a hyperresonant silent hemithorax with contralateral tracheal deviation and shock, and asks for the mechanism of the hypotension. It is testing why a tension pneumothorax is lethal.",
+    "core": "In a simple pneumothorax air in the pleural space collapses the lung and the problem is oxygenation. In a tension pneumothorax the leak behaves like a valve, so pressure keeps climbing. Once intrapleural pressure exceeds atmospheric, the mediastinum is pushed to the other side, dragging and compressing the thin-walled venae cavae. Less blood returns to the heart, so stroke volume and cardiac output drop. The shock is obstructive and the trachea deviates away from the affected side, which distinguishes it from the pull towards the lesion seen in collapse from an obstructed bronchus.",
+    "pick": [
+     "Pulmonary artery rupture is tempting as a dramatic cause of shock. But it fills the chest with blood, which percusses dull.",
+     "Pleural irritation is tempting because the pain is pleuritic. But visceral pleura is insensate and pain does not drop the blood pressure like this.",
+     "",
+     "Blood loss is tempting because the patient is shocked. But hyperresonance tells you the cavity holds air, not blood.",
+     "Diaphragmatic paralysis is tempting as a cause of respiratory distress. But it neither shifts the trachea nor obstructs venous return."
+    ]
+   }
+  },
+  {
+   "id": "nca19",
+   "t": "Lecture 2 · Middle Mediastinum: Pericardium & Heart",
+   "s": "A 48-year-old man with metastatic lung cancer becomes hypotensive. His jugular venous pressure is raised, his heart sounds are muffled, and his blood pressure falls by 14 mm Hg during inspiration. Accumulation of fluid in which of the following spaces best accounts for these findings?",
+   "c": [
+    "Between the visceral and parietal pleura",
+    "Between the fibrous pericardium and the mediastinal pleura",
+    "Between the two layers of serous pericardium",
+    "Within the oblique pericardial sinus only",
+    "Between the endocardium and the myocardium"
+   ],
+   "a": 2,
+   "e": "Hypotension, raised jugular venous pressure and muffled heart sounds are Beck's triad, the classic presentation of cardiac tamponade, and the exaggerated inspiratory fall in blood pressure is pulsus paradoxus.\n\nThe pericardium has an outer tough fibrous layer and an inner serous layer. The serous layer has a parietal lamina lining the fibrous pericardium and a visceral lamina, the epicardium, adherent to the heart. The pericardial cavity is the potential space between those two serous laminae, and this is where an effusion collects.\n\nThe fibrous pericardium is inelastic, so fluid accumulating acutely cannot be accommodated. Pressure in the sac rises above the filling pressures of the thin-walled right atrium and right ventricle, which collapse in diastole. Filling falls, so venous pressure rises and cardiac output drops. Pericardiocentesis is performed through the infrasternal angle, directing the needle up and to the left towards the left shoulder.\n\nTakeaway: Tamponade is fluid in the pericardial cavity, between the parietal and visceral layers of serous pericardium, within an inelastic fibrous sac.",
+   "w": [
+    "Fluid between the pleural layers is a pleural effusion, which does not produce Beck's triad.",
+    "There is no true cavity between fibrous pericardium and mediastinal pleura, as the two are fused along the pericardium.",
+    "",
+    "The oblique sinus is only a cul-de-sac of the pericardial cavity behind the left atrium, and an effusion is not confined to it.",
+    "There is no fluid-containing space between endocardium and myocardium."
+   ],
+   "fig": [],
+   "xp": {
+    "ask": "The stem gives Beck's triad with pulsus paradoxus and asks which space is filling with fluid. It is testing the layered anatomy of the pericardium and where an effusion sits.",
+    "core": "Work outwards from the heart: endocardium, myocardium, then epicardium, which is the visceral layer of serous pericardium. Reflect that serous layer back on itself and it becomes the parietal layer, which is stuck to the inside of the fibrous pericardium. The gap between the two serous layers is the pericardial cavity. Because the fibrous pericardium cannot stretch acutely, even 100 to 200 mL arriving quickly raises pressure enough to collapse the right-sided chambers in diastole, producing high filling pressures with a low output.",
+    "pick": [
+     "The pleural space is tempting since effusions are common there. But a pleural effusion gives dullness and reduced breath sounds, not muffled heart sounds with a high JVP.",
+     "A space between fibrous pericardium and mediastinal pleura is tempting because the two are neighbours. But they are fused, leaving no cavity.",
+     "",
+     "The oblique sinus is tempting because it is a real pericardial space. But it is one recess of the cavity, and effusions are not restricted to it.",
+     "Between endocardium and myocardium is tempting if you are listing layers. But no potential space exists there."
+    ]
+   }
+  },
+  {
+   "id": "nca110",
+   "t": "Lecture 2 · Middle Mediastinum: Pericardium & Heart",
+   "s": "A 29-year-old woman has a mid-systolic click followed by a late systolic murmur. The murmur is heard best at the cardiac apex. The auscultation site that best transmits sound from the affected valve is located at which of the following positions?",
+   "c": [
+    "5th intercostal space at the midclavicular line",
+    "2nd intercostal space at the right sternal border",
+    "2nd intercostal space at the left sternal border",
+    "Lower left sternal border at the 4th intercostal space",
+    "Right 5th intercostal space at the midaxillary line"
+   ],
+   "a": 0,
+   "e": "A mid-systolic click with a late systolic murmur at the apex is mitral valve prolapse, so the valve in question is the mitral valve.\n\nThe four auscultation areas do not sit over their valves. Sound travels in the direction of blood flow, so each area lies downstream of its valve. The aortic area is the 2nd intercostal space at the right sternal border, the pulmonary area the 2nd intercostal space at the left sternal border, the tricuspid area the lower left sternal border at about the 4th or 5th space, and the mitral area the 5th intercostal space at the midclavicular line, which corresponds to the apex beat.\n\nThe anatomical mitral valve actually lies behind the sternum at the level of the 4th costal cartilage, well away from where it is best heard, which is exactly the point the question is probing.\n\nTakeaway: The mitral valve is auscultated at the apex, the 5th intercostal space in the midclavicular line, not over the valve itself.",
+   "w": [
+    "",
+    "This is the aortic area, used for aortic stenosis and sclerosis, not for a prolapsing mitral valve.",
+    "This is the pulmonary area, which transmits pulmonary valve and outflow sounds.",
+    "This is the tricuspid area, best for right-sided murmurs that increase with inspiration.",
+    "The midaxillary line on the right is not an auscultation area, although mitral murmurs may radiate to the left axilla."
+   ],
+   "fig": [],
+   "xp": {
+    "ask": "The stem describes mitral valve prolapse heard at the apex and asks for the surface position of that auscultation area. It is testing the four valve areas and the fact that they lie downstream of their valves.",
+    "core": "The heart valves are clustered behind the sternum within a few centimetres of each other, so listening directly over them would be useless. Instead each area is placed where that valve's jet carries the sound: aortic in the right 2nd space, pulmonary in the left 2nd space, tricuspid at the lower left sternal edge, and mitral at the apex in the left 5th space at the midclavicular line. A mid-systolic click with a late systolic murmur at the apex is the signature of mitral prolapse, so the apex is the area asked for.",
+    "pick": [
+     "",
+     "The right 2nd space is tempting because it is a major area. But it is aortic, and this murmur is mitral.",
+     "The left 2nd space is tempting for the same reason. But it transmits pulmonary valve sounds.",
+     "The lower left sternal border is tempting because it is close to the real position of the mitral valve. But it is the tricuspid area.",
+     "The right midaxillary line is tempting because mitral murmurs radiate to an axilla. But they radiate to the left axilla, and this is not a named area."
+    ]
+   }
+  },
+  {
+   "id": "nca111",
+   "t": "Lecture 4 · Coronary Arteries & Cardiac Nerves",
+   "s": "A 60-year-old man has crushing chest pain. The electrocardiogram shows ST elevation in leads V1 through V4, and echocardiography shows akinesis of the anterior wall of the left ventricle and the interventricular septum. Occlusion of which of the following vessels is most likely?",
+   "c": [
+    "Proximal right coronary artery",
+    "Anterior interventricular artery",
+    "Left circumflex artery",
+    "Posterior interventricular artery",
+    "First diagonal branch"
+   ],
+   "a": 1,
+   "e": "The anterior interventricular artery, known clinically as the left anterior descending or LAD, is the continuation of the left coronary artery into the anterior interventricular groove. It supplies the anterior wall of the left ventricle, the anterior two thirds of the interventricular septum and the apex.\n\nThat territory matches the findings exactly. Leads V1 to V4 look at the anterior wall and septum, and the echocardiographic akinesis follows the same distribution. Because this vessel feeds the largest mass of working myocardium, its occlusion causes the most common and most lethal myocardial infarction, which is why it is nicknamed the widow maker.\n\nThe other branches have distinct territories. The circumflex supplies the lateral wall, the right coronary artery the right ventricle and, in a right-dominant circulation, the inferior wall through the posterior interventricular artery.\n\nTakeaway: LAD occlusion infarcts the anterior left ventricular wall, the anterior septum and the apex, with ST elevation in V1 to V4.",
+   "w": [
+    "The right coronary artery supplies the right ventricle and inferior wall, giving changes in leads II, III and aVF.",
+    "",
+    "The circumflex artery supplies the lateral wall, producing changes in leads I, aVL, V5 and V6.",
+    "The posterior interventricular artery supplies the inferior wall and the posterior third of the septum, not the anterior wall.",
+    "A diagonal branch of the anterior interventricular artery supplies a strip of anterolateral wall, far too small for this territory."
+   ],
+   "fig": [],
+   "xp": {
+    "ask": "The stem pairs anteroseptal ECG changes with akinesis of the anterior wall and septum and asks which artery is blocked. It is testing coronary territories.",
+    "core": "Map each coronary branch to a wall. The anterior interventricular artery, the LAD, runs down the front groove and takes the anterior left ventricle, the anterior two thirds of the septum and the apex, which the chest leads V1 to V4 watch. The circumflex runs round the left side for the lateral wall, seen in I, aVL, V5 and V6. The right coronary artery runs in the right atrioventricular groove for the right ventricle, and in most people continues as the posterior interventricular artery for the inferior wall, seen in II, III and aVF. Matching the leads to the wall and the wall to the artery answers almost every infarct localisation question.",
+    "pick": [
+     "The right coronary artery is tempting because it is the dominant vessel in most people. But its territory is inferior and right-sided, not anteroseptal.",
+     "",
+     "The circumflex is tempting because it is also a left coronary branch. But it supplies the lateral wall, which would change different leads.",
+     "The posterior interventricular artery is tempting because it too runs in an interventricular groove and supplies septum. But it takes the posterior third, and the infarct here is anterior.",
+     "A diagonal branch is tempting because it comes off the LAD itself. But it feeds a narrow anterolateral strip, not the whole anterior wall and septum."
+    ]
+   }
+  },
+  {
+   "id": "nca112",
+   "t": "Lecture 4 · Coronary Arteries & Cardiac Nerves",
+   "s": "A 68-year-old man presents with an inferior myocardial infarction. His heart rate is 38 beats per minute and the electrocardiogram shows complete dissociation of P waves from QRS complexes. In most people, the artery supplying the structure responsible for this conduction failure is which of the following?",
+   "c": [
+    "Anterior interventricular artery",
+    "Circumflex artery",
+    "Left marginal artery",
+    "Right coronary artery",
+    "Internal thoracic artery"
+   ],
+   "a": 3,
+   "e": "Complete dissociation of P waves from QRS complexes is third degree atrioventricular block, which localises the lesion to the atrioventricular node or the conducting tissue just beyond it.\n\nIn about 80 to 90 percent of people the circulation is right dominant, meaning the posterior interventricular artery arises from the right coronary artery. In that arrangement the right coronary artery supplies the atrioventricular node through a small AV nodal branch, and it also supplies the sinoatrial node in roughly 60 percent of people. It is the artery of the inferior wall as well, which is why inferior infarcts and bradyarrhythmias so often travel together.\n\nThis pairing is the point of the question. An inferior infarct with heart block is a right coronary artery lesion until proven otherwise, and the bradycardia may be compounded by the vagal reflex that inferior wall ischaemia provokes.\n\nTakeaway: The right coronary artery supplies the AV node in most people, so inferior infarcts commonly cause heart block.",
+   "w": [
+    "The anterior interventricular artery supplies the anterior septum and bundle branches, so its occlusion causes bundle branch block rather than AV nodal block with an inferior infarct.",
+    "The circumflex supplies the AV node only in the minority who are left dominant, and its territory is the lateral wall.",
+    "The left marginal artery supplies the left cardiac border and has no role in nodal supply.",
+    "",
+    "The internal thoracic artery supplies the chest wall and is used as a graft, but it does not supply the conducting system."
+   ],
+   "fig": [],
+   "xp": {
+    "ask": "The stem gives an inferior infarct with complete heart block and asks which artery supplies the responsible structure in most people. It is testing the blood supply of the conducting system and coronary dominance.",
+    "core": "Dominance is defined by which artery gives off the posterior interventricular branch. Right dominance is usual, at roughly 80 to 90 percent, and in those hearts the right coronary artery supplies the inferior wall, the AV node, and the SA node in about 60 percent. So the same vessel whose occlusion infarcts the inferior wall also starves the AV node, which is why inferior infarction and bradyarrhythmia or AV block cluster together. In the left dominant minority the circumflex takes over the posterior interventricular artery and the AV nodal supply.",
+    "pick": [
+     "The anterior interventricular artery is tempting because it does supply conducting tissue. But it supplies the bundle branches in the anterior septum, so it causes bundle branch block with an anterior infarct.",
+     "The circumflex is tempting because it genuinely supplies the AV node in left dominant hearts. But the question asks what happens in most people.",
+     "The left marginal artery is tempting as a named coronary branch. But it has no nodal territory.",
+     "",
+     "The internal thoracic artery is tempting because of its role in bypass grafting. But it is a chest wall vessel, not a coronary."
+    ]
+   }
+  },
+  {
+   "id": "nca113",
+   "t": "Lecture 3 · Superior Mediastinum & Mediastinal Divisions",
+   "s": "A 55-year-old woman is found to have an aneurysm of the aortic arch. Angiography is performed to define the branches. Which of the following correctly gives the branches of the arch in order from proximal to distal?",
+   "c": [
+    "Brachiocephalic trunk, left common carotid artery, left subclavian artery",
+    "Left subclavian artery, left common carotid artery, brachiocephalic trunk",
+    "Right subclavian artery, right common carotid artery, left common carotid artery",
+    "Brachiocephalic trunk, left subclavian artery, left common carotid artery",
+    "Left common carotid artery, brachiocephalic trunk, left subclavian artery"
+   ],
+   "a": 0,
+   "e": "The arch of the aorta begins and ends at the level of the sternal angle, arching over the left main bronchus and the right pulmonary artery within the superior mediastinum. Three vessels leave its superior surface.\n\nIn order from proximal to distal these are the brachiocephalic trunk, the left common carotid artery and the left subclavian artery. The brachiocephalic trunk is the first and largest, and it divides behind the right sternoclavicular joint into the right common carotid and right subclavian arteries. That asymmetry is why there is no left brachiocephalic artery and why the right subclavian and right common carotid are not direct branches of the arch.\n\nThe asymmetry is embryological. The right arch vessels derive from the right fourth arch artery and right dorsal aorta, while the left subclavian comes from the left seventh intersegmental artery, and the left recurrent laryngeal nerve is caught under the ligamentum arteriosum at the distal arch as a result.\n\nTakeaway: Arch branches in order are brachiocephalic trunk, left common carotid, left subclavian.",
+   "w": [
+    "",
+    "This is the correct set of vessels listed in reverse order, from distal to proximal.",
+    "The right subclavian and right common carotid are branches of the brachiocephalic trunk, not of the arch.",
+    "The left common carotid arises before the left subclavian, so these two are transposed.",
+    "The brachiocephalic trunk is the first branch, so it cannot follow the left common carotid."
+   ],
+   "fig": [],
+   "xp": {
+    "ask": "The stem asks for the branches of the aortic arch in proximal to distal order. It is testing a list that must be known in sequence, not just as a set.",
+    "core": "The arch gives off three vessels from its top, in this order: brachiocephalic trunk, left common carotid, left subclavian. The right side is supplied indirectly, because the brachiocephalic trunk splits into the right common carotid and right subclavian behind the right sternoclavicular joint. There is no left brachiocephalic artery, since the left carotid and left subclavian come off the arch separately. Several distractors in questions like this use the right vessels or simply reverse the order, so read the direction asked for.",
+    "pick": [
+     "",
+     "The reversed list is tempting if you read quickly and recognise the three correct names. But the stem specifies proximal to distal.",
+     "The right-sided vessels are tempting because they are real arteries in the region. But they branch from the brachiocephalic trunk, one step downstream of the arch.",
+     "Swapping the left subclavian and left common carotid is tempting because both are left-sided arch branches. But the carotid comes first.",
+     "Putting the left common carotid first is tempting if you think of the carotids as most important. But the brachiocephalic trunk is the first and largest branch."
+    ]
+   }
+  },
+  {
+   "id": "nca114",
+   "t": "Lecture 3 · Superior Mediastinum & Mediastinal Divisions",
+   "s": "A 16-year-old boy is found to have hypertension in both arms with weak, delayed femoral pulses. A chest radiograph shows notching of the inferior borders of several ribs. The collateral vessels responsible for the rib notching are branches of which of the following arteries?",
+   "c": [
+    "Descending thoracic aorta",
+    "Pulmonary arteries",
+    "Internal thoracic arteries",
+    "Right and left bronchial arteries",
+    "Vertebral arteries"
+   ],
+   "a": 2,
+   "e": "Upper limb hypertension with weak and delayed femoral pulses, in a young patient with rib notching, is coarctation of the aorta, a narrowing of the aorta typically just distal to the origin of the left subclavian artery near the ligamentum arteriosum.\n\nBlood must reach the lower body by bypassing the narrowing. The route runs from the subclavian arteries into the internal thoracic arteries, then into the anterior intercostal arteries, and backwards through the posterior intercostal arteries into the descending thoracic aorta below the coarctation. The posterior intercostal arteries therefore carry high flow in the reverse direction, enlarge and become tortuous, and erode the costal grooves on the undersurfaces of the ribs. That erosion is the notching seen on film.\n\nThe question asks for the source of the collaterals, and the internal thoracic arteries are the link that feeds the enlarged intercostals, which is why they are also the vessels used to reconstruct the circulation surgically.\n\nTakeaway: In coarctation, internal thoracic to intercostal collaterals enlarge and notch the inferior rib borders.",
+   "w": [
+    "The descending aorta is the vessel being bypassed below the narrowing, and it receives the collateral flow rather than giving rise to it.",
+    "The pulmonary arteries carry deoxygenated blood to the lungs and take no part in systemic collateral flow.",
+    "",
+    "The bronchial arteries supply the airways and do not form a significant route around a coarctation.",
+    "The vertebral arteries supply the hindbrain and spinal cord and do not notch ribs."
+   ],
+   "fig": [],
+   "xp": {
+    "ask": "The stem gives coarctation with rib notching and asks which artery gives rise to the collateral vessels responsible. It is testing the collateral pathway rather than the diagnosis.",
+    "core": "In coarctation the aorta is pinched, classically just beyond the left subclavian near the ligamentum arteriosum, so the arms are hypertensive and the legs are underperfused with delayed pulses. Blood finds its way round through the subclavian arteries into the internal thoracic arteries, then along the anterior intercostal arteries, and backwards up the posterior intercostal arteries into the aorta beyond the narrowing. Carrying that unusual load, the posterior intercostals dilate and scallop the inferior rib margins, which is the notching. The internal thoracic artery is the feeder that makes this possible.",
+    "pick": [
+     "The descending aorta is tempting because the collaterals end there. But the question asks for their source, and the aorta below the lesion is the destination.",
+     "The pulmonary arteries are tempting because they are great vessels in the same region. But they belong to the pulmonary circuit.",
+     "",
+     "The bronchial arteries are tempting because they are systemic branches inside the thorax. But they supply airways and do not enlarge to bypass a coarctation.",
+     "The vertebral arteries are tempting because they arise from the subclavian, like the internal thoracic. But they run to the brain, not along the ribs."
+    ]
+   }
+  },
+  {
+   "id": "nca115",
+   "t": "Lecture 5 · Posterior Mediastinum, Esophagus & Thoracic Duct",
+   "s": "Two weeks after a difficult oesophagectomy, a 61-year-old man develops a large left pleural effusion. Aspiration yields milky fluid rich in triglycerides. Injury to a structure that drains at which of the following sites is the most likely cause?",
+   "c": [
+    "Right brachiocephalic vein",
+    "Azygos vein",
+    "Left venous angle",
+    "Superior vena cava",
+    "Left pulmonary vein"
+   ],
+   "a": 2,
+   "e": "Milky, triglyceride-rich pleural fluid is chyle, and its presence in the pleural cavity is a chylothorax. The only structure in the thorax carrying chyle in that volume is the thoracic duct, which is vulnerable during oesophageal surgery because it runs with the oesophagus in the posterior mediastinum.\n\nThe thoracic duct begins at the cisterna chyli at about L1, enters the thorax through the aortic hiatus at T12, ascends to the right of the midline, then crosses to the left at about T5 and continues upward to empty into the left venous angle, the junction of the left subclavian and left internal jugular veins.\n\nThat crossover explains the side of the effusion. Injury below T5 gives a right-sided chylothorax, injury above T5 a left-sided one, as here. The duct drains lymph from the whole body except the right upper quadrant, which is handled by the right lymphatic duct emptying into the right venous angle.\n\nTakeaway: The thoracic duct ends at the left venous angle, so injury above T5 produces a left chylothorax.",
+   "w": [
+    "The right brachiocephalic vein receives the right lymphatic duct region, not the thoracic duct, and the effusion here is on the left.",
+    "The azygos vein drains the posterior chest wall into the superior vena cava and carries blood, not chyle.",
+    "",
+    "The superior vena cava receives the brachiocephalic veins but is not the direct termination of the thoracic duct.",
+    "The pulmonary veins return oxygenated blood from the lungs and have no lymphatic connection."
+   ],
+   "fig": [],
+   "xp": {
+    "ask": "The stem gives a milky, triglyceride-rich pleural effusion after oesophageal surgery and asks where the injured structure drains. It is testing the course and termination of the thoracic duct.",
+    "core": "Chyle means thoracic duct. The duct starts at the cisterna chyli around L1, passes the diaphragm at T12 through the aortic hiatus alongside the aorta and azygos vein, runs up on the right side of the vertebral column, crosses to the left at roughly T5, and drains into the left venous angle where the left subclavian and left internal jugular veins meet. It drains everything except the right head and neck, right arm and right thorax, which go to the right lymphatic duct. Because of the T5 crossover, the level of injury predicts the side of the chylothorax.",
+    "pick": [
+     "The right brachiocephalic vein is tempting because the right lymphatic duct ends nearby. But that duct drains only the right upper quadrant, and this effusion is left-sided.",
+     "The azygos vein is tempting because it travels with the thoracic duct in the posterior mediastinum. But it is a vein carrying blood.",
+     "",
+     "The superior vena cava is tempting because it is the final common venous channel. But the duct joins at the venous angle, upstream of it.",
+     "The left pulmonary vein is tempting because the problem is left-sided and in the chest. But pulmonary veins carry blood from the lungs."
+    ]
+   }
+  },
+  {
+   "id": "nca116",
+   "t": "Lecture 8 · Diaphragm",
+   "s": "A 54-year-old woman has reflux symptoms and is found to have a hiatal hernia. The structure that has herniated passes through an opening in the diaphragm at which of the following vertebral levels?",
+   "c": [
+    "T8",
+    "T10",
+    "T12",
+    "L1",
+    "T6"
+   ],
+   "a": 1,
+   "e": "The diaphragm has three major openings at three different vertebral levels, and the numbers are among the most reliably tested facts in thoracic anatomy.\n\nThe caval opening lies at T8 within the central tendon and transmits the inferior vena cava and the right phrenic nerve. The oesophageal hiatus lies at T10 in the muscular right crus and transmits the oesophagus and the anterior and posterior vagal trunks. The aortic hiatus lies at T12 behind the median arcuate ligament and transmits the aorta, the thoracic duct and the azygos vein.\n\nA hiatal hernia is a herniation of the stomach through the oesophageal hiatus, so T10 is the level. The counting mnemonic is that the number of letters matches the level: vena cava has eight letters for T8, oesophagus has ten for T10, and aortic hiatus is at T12. Note also that the aortic hiatus is strictly behind the diaphragm rather than through it, which is why aortic flow is unaffected by diaphragmatic contraction.\n\nTakeaway: Caval opening T8, oesophageal hiatus T10, aortic hiatus T12.",
+   "w": [
+    "T8 is the caval opening, transmitting the inferior vena cava and right phrenic nerve.",
+    "",
+    "T12 is the aortic hiatus, transmitting the aorta, thoracic duct and azygos vein.",
+    "L1 is the level of the cisterna chyli and the transpyloric plane, not a diaphragmatic opening.",
+    "T6 is above all three openings and corresponds to no major diaphragmatic hiatus."
+   ],
+   "fig": [],
+   "xp": {
+    "ask": "The stem gives a hiatal hernia and asks for the vertebral level of the opening involved. It is testing the three diaphragmatic apertures and their levels.",
+    "core": "Three openings, three levels. T8 is the caval opening in the central tendon, carrying the inferior vena cava and the right phrenic nerve, and because it is in tendon it is held open and widens on inspiration. T10 is the oesophageal hiatus in the right crus, carrying the oesophagus and both vagal trunks, and because it is in muscle it is pinched by contraction, which helps prevent reflux. T12 is the aortic hiatus behind the median arcuate ligament, carrying the aorta, thoracic duct and azygos vein. A hiatal hernia is stomach pushing up through the T10 hiatus.",
+    "pick": [
+     "T8 is tempting because it is a genuine diaphragmatic level. But it belongs to the inferior vena cava.",
+     "",
+     "T12 is tempting as another real opening. But that is the aortic hiatus.",
+     "L1 is tempting because the cisterna chyli and transpyloric plane sit there. But no diaphragmatic opening is at L1.",
+     "T6 is tempting as a plausible mid-thoracic number. But it corresponds to no major hiatus."
+    ]
+   }
+  },
+  {
+   "id": "nca117",
+   "t": "Lecture 6 · CVS Clinicals & Chest Radiology",
+   "s": "A 46-year-old man with a left lower lobe pneumonia complains of pain at the tip of his left shoulder. Examination of the shoulder is normal. Irritation of which of the following structures best explains the location of his pain?",
+   "c": [
+    "Phrenic nerve",
+    "Vagus nerve",
+    "Left recurrent laryngeal nerve",
+    "Intercostobrachial nerve",
+    "Sympathetic trunk"
+   ],
+   "a": 0,
+   "e": "Pain felt at the tip of the shoulder from a process in the chest or upper abdomen is the classic referred pain of phrenic nerve irritation. The phrenic nerve arises from the ventral rami of C3, C4 and C5, summarised as C3, 4, 5 keeps the diaphragm alive.\n\nThe nerve supplies motor fibres to the whole diaphragm and sensory fibres to the central part of the diaphragmatic pleura and peritoneum, the mediastinal pleura and the fibrous pericardium. Because the central nervous system interprets afferents arriving at C3 to C5 as coming from the dermatomes of those segments, which clothe the shoulder tip and supraclavicular region, the pain is referred there.\n\nThis is why diaphragmatic irritation from basal pneumonia, pleurisy, subphrenic abscess, splenic rupture or blood under the diaphragm all present with shoulder tip pain and a normal shoulder examination. The periphery of the diaphragm is supplied instead by the lower intercostal nerves, so irritation there refers to the chest wall or abdominal wall.\n\nTakeaway: Phrenic nerve C3 to C5 refers diaphragmatic irritation to the shoulder tip.",
+   "w": [
+    "",
+    "The vagus carries parasympathetic and visceral afferent fibres whose referred pain is poorly localised and not felt at the shoulder tip.",
+    "The left recurrent laryngeal nerve supplies laryngeal muscles, and its compression causes hoarseness rather than shoulder pain.",
+    "The intercostobrachial nerve from T2 supplies the medial arm and axilla, not the shoulder tip.",
+    "The sympathetic trunk carries cardiac pain to T1 to T4 dermatomes, referred to the chest and medial arm."
+   ],
+   "fig": [],
+   "xp": {
+    "ask": "The stem gives basal pneumonia with shoulder tip pain and a normal shoulder, and asks which structure explains it. It is testing referred pain through the phrenic nerve.",
+    "core": "The phrenic nerve comes from C3, C4 and C5. It is the sole motor supply to the diaphragm and also carries sensation from the central diaphragmatic pleura and peritoneum, the mediastinal pleura and the fibrous pericardium. When any of those are irritated, the brain refers the signal to the skin supplied by the same segments, which covers the shoulder tip and the supraclavicular fossa. So blood, pus or inflammation under or beside the diaphragm shows up as shoulder pain with a normal shoulder. The outer rim of the diaphragm is different, being supplied by lower intercostal nerves and referring locally.",
+    "pick": [
+     "",
+     "The vagus is tempting because it is the other great nerve of the thorax. But its visceral afferents give vague, deep discomfort, not shoulder tip pain.",
+     "The left recurrent laryngeal nerve is tempting because it is a left-sided thoracic nerve. But it produces hoarseness when compressed.",
+     "The intercostobrachial nerve is tempting because it links chest and arm. But it supplies the medial arm and axilla.",
+     "The sympathetic trunk is tempting because it carries cardiac pain. But that refers to the chest and medial arm, matching angina rather than this."
+    ]
+   }
+  },
+  {
+   "id": "nca118",
+   "t": "Lecture 6 · CVS Clinicals & Chest Radiology",
+   "s": "A 70-year-old man with a left hilar bronchogenic carcinoma develops a hoarse voice. Laryngoscopy shows paralysis of the left vocal cord. The tumour is most likely compressing a nerve as it hooks around which of the following structures?",
+   "c": [
+    "Right subclavian artery",
+    "Ligamentum arteriosum",
+    "Left main bronchus",
+    "Oesophagus",
+    "Left brachiocephalic vein"
+   ],
+   "a": 1,
+   "e": "Hoarseness with a paralysed left vocal cord in a patient with a left hilar tumour points to compression of the left recurrent laryngeal nerve, a branch of the vagus that supplies all the intrinsic muscles of the larynx except cricothyroid.\n\nThe two recurrent laryngeal nerves have different courses because of how the embryonic aortic arches regress. On the right the nerve hooks under the right subclavian artery, the derivative of the fourth arch, high in the root of the neck. On the left it is dragged down into the thorax, looping under the arch of the aorta immediately lateral to the ligamentum arteriosum, the remnant of the sixth arch and the ductus arteriosus, before ascending in the tracheo-oesophageal groove.\n\nThat intrathoracic course is why only the left nerve is at risk from lung cancer at the hilum, an aortic arch aneurysm or an enlarged left atrium. The question specifies the left cord, so the ligamentum arteriosum is the structure it hooks around.\n\nTakeaway: The left recurrent laryngeal nerve loops under the aortic arch at the ligamentum arteriosum, so left hilar tumours cause hoarseness.",
+   "w": [
+    "The right subclavian artery is the hook for the right recurrent laryngeal nerve, which would paralyse the right cord.",
+    "",
+    "The left main bronchus is crossed by the nerve's parent vagus, but the recurrent laryngeal nerve does not hook around it.",
+    "The oesophagus is accompanied by the nerve in the tracheo-oesophageal groove, but the nerve does not loop around it.",
+    "The left brachiocephalic vein lies anterior in the superior mediastinum and is not related to the recurrent laryngeal loop."
+   ],
+   "fig": [],
+   "xp": {
+    "ask": "The stem gives left vocal cord paralysis with a left hilar tumour and asks what the affected nerve hooks around. It is testing the asymmetric course of the recurrent laryngeal nerves.",
+    "core": "Both recurrent laryngeal nerves branch from the vagus and return upward to the larynx, but they turn at different places because of aortic arch development. The right nerve turns under the right subclavian artery in the neck. The left nerve is pulled into the chest and turns under the aortic arch just lateral to the ligamentum arteriosum, then climbs in the groove between trachea and oesophagus. Only the left one spends time in the thorax, so left hilar cancers, aortic arch aneurysms and left atrial enlargement cause hoarseness, while the right is affected by neck pathology.",
+    "pick": [
+     "The right subclavian artery is tempting because it genuinely is a recurrent laryngeal hook. But it belongs to the right nerve and the right cord.",
+     "",
+     "The left main bronchus is tempting because the tumour is at the left hilum. But the nerve does not loop around the bronchus.",
+     "The oesophagus is tempting because the nerve ascends beside it. But running alongside is not hooking around.",
+     "The left brachiocephalic vein is tempting as a left-sided mediastinal structure. But it lies anteriorly and has no relation to the loop."
+    ]
+   }
+  },
+{
+ "id": "nca119",
+ "t": "Lecture 1 · Introduction to Thorax & Intercostal Spaces",
+ "s": "A 31-year-old man is stabbed in the left 4th intercostal space 2 cm lateral to the sternal border. He is hypotensive with distended neck veins. A thoracotomy finds brisk arterial bleeding from the chest wall itself, and the pericardial sac is tense. Which of the following vessels was most likely lacerated?",
+ "c": [
+  "Left musculophrenic artery",
+  "Left superior epigastric artery",
+  "Left pericardiacophrenic artery",
+  "Left supreme intercostal artery",
+  "Left posterior intercostal artery",
+  "Left internal thoracic artery"
+ ],
+ "a": 5,
+ "e": "The internal thoracic artery descends about 1 cm lateral to the sternal border, deep to the costal cartilages and anterior to the transversus thoracis, from the 1st to the 6th intercostal space. A parasternal wound in the 4th space passes straight through it, and because it arises from the subclavian artery the bleeding is at systemic pressure. The artery also sends branches into the pericardium, so a wound here readily produces a haemopericardium and the tamponade physiology described.\n\nTakeaway: A parasternal stab wound hits the internal thoracic artery, which runs a finger's breadth lateral to the sternal edge.",
+ "w": [
+  "The musculophrenic artery is a terminal branch running along the costal margin, well below the 4th space.",
+  "The superior epigastric artery is the other terminal branch and enters the rectus sheath in the abdomen.",
+  "The pericardiacophrenic artery runs with the phrenic nerve on the pericardium, not in the chest wall.",
+  "The supreme intercostal artery supplies only the first two spaces from the costocervical trunk.",
+  "The posterior intercostal artery lies in the costal groove posteriorly and laterally, not beside the sternum.",
+  ""
+ ],
+ "fig": [],
+ "xp": {
+  "ask": "The stem gives a parasternal stab, chest wall arterial bleeding and a tense pericardium, and asks which vessel was cut. It is testing where the internal thoracic artery runs and what it supplies.",
+  "core": "The internal thoracic artery comes off the subclavian, runs down about a centimetre lateral to the sternal border behind the costal cartilages, and ends at the 6th space by splitting into the superior epigastric and musculophrenic arteries. Along the way it gives anterior intercostal branches and the pericardiacophrenic artery. Two facts make it the answer here: its position matches the wound exactly, and its pericardial branches explain the blood in the sac.",
+  "pick": [
+   "The musculophrenic artery is tempting as a branch of the right vessel. But it runs along the costal margin, much lower than the 4th space.",
+   "The superior epigastric artery is tempting for the same reason. But it has already left the thorax for the rectus sheath.",
+   "The pericardiacophrenic artery is tempting because the pericardium is involved. But it is a small vessel on the pericardial surface, not in the chest wall where the bleeding was found.",
+   "The supreme intercostal artery is tempting as a named intercostal supply. But it reaches only the 1st and 2nd spaces.",
+   "The posterior intercostal artery is tempting because it is the usual bleeder in chest trauma. But it travels in the costal groove around the side and back, not at the sternal edge.",
+   ""
+  ]
+ }
+},
+{
+ "id": "nca120",
+ "t": "Lecture 7 · Pleura, Trachea & Lungs",
+ "s": "A 64-year-old smoker has a mass at the apex of the right lung. He has a drooping right eyelid, a constricted right pupil and no sweating on the right side of his face, together with pain radiating down the medial side of the right forearm. Invasion of which of the following best accounts for the eye and sweating findings?",
+ "c": [
+  "Right subclavian artery",
+  "Right phrenic nerve",
+  "Right vagus nerve",
+  "Right recurrent laryngeal nerve",
+  "Lower trunk of the brachial plexus",
+  "Cervical sympathetic trunk"
+ ],
+ "a": 5,
+ "e": "Ptosis, miosis and anhidrosis together are Horner syndrome, which follows interruption of the sympathetic supply to the head. At the lung apex the cervical sympathetic trunk and its inferior cervical or stellate ganglion lie against the neck of the first rib, directly behind the pleural dome, so an apical tumour reaches it early.\n\nThe forearm pain is a separate finding from invasion of the lower trunk of the brachial plexus, which carries C8 and T1 and supplies the medial forearm. Together the two make up a Pancoast tumour, and the question separates them deliberately.\n\nTakeaway: Apical lung tumour plus Horner syndrome means invasion of the cervical sympathetic chain, not the brachial plexus.",
+ "w": [
+  "Subclavian artery invasion causes arm ischaemia and a blood pressure difference, not ptosis and miosis.",
+  "Phrenic nerve injury paralyses the hemidiaphragm and causes breathlessness, not pupillary or sweating changes.",
+  "Vagal injury affects the viscera and can cause hoarseness through its branches, but not Horner syndrome.",
+  "Recurrent laryngeal injury causes hoarseness from vocal cord paralysis with no effect on the eye.",
+  "The lower trunk explains the medial forearm pain in this patient, but it carries no sympathetic fibres to the face.",
+  ""
+ ],
+ "fig": [],
+ "xp": {
+  "ask": "The stem gives an apical lung mass with Horner syndrome plus medial forearm pain, and asks specifically what explains the eye and sweating findings. It is testing whether you can split a Pancoast tumour into its two separate nerve injuries.",
+  "core": "Sympathetic fibres to the head leave the cord at T1, ascend the cervical sympathetic chain and synapse in the superior cervical ganglion before following the carotid arteries to the eye and face. Cut that pathway anywhere and you get ptosis from loss of the superior tarsal muscle, miosis from unopposed constriction, and anhidrosis from loss of sweating. The chain sits on the neck of the first rib right behind the pleural dome, so apical tumours invade it. The lower trunk of the brachial plexus is its neighbour, which is why the same tumour also gives C8 and T1 pain down the medial arm and forearm. Two structures, two syndromes.",
+  "pick": [
+   "The subclavian artery is tempting because it lies at the apex too. But vascular invasion gives ischaemic symptoms.",
+   "The phrenic nerve is tempting because it does pass through the thoracic inlet. But its injury is diaphragmatic.",
+   "The vagus is tempting as the other great nerve at the inlet. But it carries parasympathetic fibres, and Horner syndrome is sympathetic.",
+   "The recurrent laryngeal nerve is tempting in any lung cancer question. But it produces hoarseness.",
+   "The lower trunk is the strongest distractor, because it is genuinely invaded in this patient and explains the forearm pain. But the question asks about the eye and sweating, which are sympathetic.",
+   ""
+  ]
+ }
+},
+{
+ "id": "nca121",
+ "t": "Lecture 2 · Middle Mediastinum: Pericardium & Heart",
+ "s": "A 52-year-old woman with long-standing rheumatic mitral stenosis develops difficulty swallowing solids. A barium swallow shows a smooth indentation on the anterior wall of the oesophagus at the level of the carina. Enlargement of which of the following chambers best explains this finding?",
+ "c": [
+  "Left atrium",
+  "Pulmonary trunk",
+  "Right atrium",
+  "Right ventricle",
+  "Left ventricle"
+ ],
+ "a": 0,
+ "e": "The left atrium is the most posterior chamber of the heart and lies directly in front of the oesophagus, separated from it only by the oblique pericardial sinus and pericardium. Mitral stenosis raises left atrial pressure chronically, and the chamber dilates backwards against the oesophagus, producing the smooth anterior indentation on a barium swallow and dysphagia.\n\nThe same anatomy is why a transoesophageal echocardiogram gives such clear views of the mitral valve and left atrial appendage, and why left atrial enlargement can also stretch the left recurrent laryngeal nerve and cause hoarseness.\n\nTakeaway: The left atrium is the most posterior chamber, so its enlargement indents the oesophagus.",
+ "w": [
+  "",
+  "The pulmonary trunk lies anteriorly in the middle mediastinum and does not contact the oesophagus.",
+  "The right atrium forms the right border of the heart on a frontal film and lies well to the right of the oesophagus.",
+  "The right ventricle is the most anterior chamber and sits against the sternum.",
+  "The left ventricle forms the left border and the apex, and enlarges towards the left chest wall rather than backwards."
+ ],
+ "fig": [],
+ "xp": {
+  "ask": "The stem gives mitral stenosis with dysphagia and an anterior oesophageal indentation, and asks which chamber enlarged. It is testing the front-to-back order of the cardiac chambers.",
+  "core": "Learn the chambers by depth rather than by name. The right ventricle is the most anterior and sits behind the sternum, which is why it is the chamber injured in blunt sternal trauma and entered in a subxiphoid pericardiocentesis. The left atrium is the most posterior and rests against the oesophagus. So anything that raises left atrial pressure for years, mitral stenosis above all, pushes the atrium backwards into the oesophagus and causes dysphagia. The relationship runs both ways and is the basis of transoesophageal echo.",
+  "pick": [
+   "",
+   "The pulmonary trunk is tempting because it does dilate in mitral stenosis. But it is an anterior structure.",
+   "The right atrium is tempting because it is also an atrium and it does enlarge in other diseases. But it lies to the right, forming the right cardiac border.",
+   "The right ventricle is tempting because it dilates in pulmonary hypertension, which mitral stenosis eventually causes. But it is the front chamber, not the back one.",
+   "The left ventricle is tempting as the chamber downstream of the mitral valve. But in mitral stenosis the ventricle is underfilled, and it enlarges leftward, not backward."
+  ]
+ }
+},
+{
+ "id": "nca122",
+ "t": "Lecture 5 · Posterior Mediastinum, Esophagus & Thoracic Duct",
+ "s": "A 38-year-old man sustains a crush injury and a chest radiograph shows a right-sided pleural effusion. Aspiration yields chyle. Compared with the patient who develops a left-sided chylothorax, the injury in this man is most likely located at which of the following levels?",
+ "c": [
+  "Above the level of T4",
+  "Above the level of T5",
+  "At the level of the jugulosubclavian junction",
+  "Below the level of T5",
+  "At the level of T1"
+ ],
+ "a": 3,
+ "e": "The thoracic duct enters the thorax at T12 through the aortic hiatus and first ascends on the right side of the vertebral column, between the aorta and the azygos vein. At about T5 it crosses the midline to the left and continues upward to drain at the left venous angle.\n\nTherefore the side of a chylothorax reports the level of the injury. Damage below the crossover, while the duct is still on the right, gives a right-sided chylothorax. Damage above the crossover, once the duct has moved left, gives a left-sided chylothorax. This man's right-sided effusion places the injury below T5.\n\nTakeaway: Thoracic duct injury below T5 gives a right chylothorax, above T5 a left chylothorax.",
+ "w": [
+  "Above T4 the duct has already crossed to the left, so injury there gives a left-sided chylothorax.",
+  "Above T5 is on the left side of the crossover and would produce a left-sided effusion.",
+  "The jugulosubclavian junction is the duct's termination on the left and is far above the crossover.",
+  "",
+  "At T1 the duct lies in the neck on the left, so injury there drains to the left or into the neck."
+ ],
+ "fig": [],
+ "xp": {
+  "ask": "The stem gives a right-sided chylothorax and asks how the level of injury compares with one producing a left-sided chylothorax. It is testing the T5 crossover of the thoracic duct.",
+  "core": "The duct does not run straight up one side. It begins at the cisterna chyli around L1, passes the diaphragm at T12 through the aortic hiatus with the aorta and azygos vein, ascends on the right of the vertebral bodies, then angles across the midline at roughly T5 and finishes at the left venous angle. The practical consequence is a simple rule: low injury leaks on the right, high injury leaks on the left. Oesophageal surgery in the upper chest therefore tends to give left chylothorax, while lower thoracic or diaphragmatic trauma gives right.",
+  "pick": [
+   "Above T4 is tempting because it is a real landmark level. But it is above the crossover, so the leak would be left-sided.",
+   "Above T5 is tempting because T5 is the number to remember. But the stem's right-sided effusion means below it, not above.",
+   "The jugulosubclavian junction is tempting because that is where the duct ends. But an injury there is as high as the duct goes and is on the left.",
+   "",
+   "T1 is tempting as another specific vertebral level. But by T1 the duct is well over on the left."
+  ]
+ }
+},
+{
+ "id": "nca123",
+ "t": "Lecture 8 · Diaphragm",
+ "s": "A 27-year-old man is struck in the abdomen in a motor vehicle collision. A chest radiograph shows bowel gas in the left hemithorax and the nasogastric tube tip above the diaphragm. Traumatic rupture of the diaphragm occurs far more often on the left than the right for which of the following reasons?",
+ "c": [
+  "The left crus is shorter than the right crus",
+  "The oesophageal hiatus weakens the left dome",
+  "The left hemidiaphragm sits higher at rest",
+  "The left hemidiaphragm has a larger central tendon",
+  "The liver supports the right hemidiaphragm"
+ ],
+ "a": 4,
+ "e": "The right hemidiaphragm is buttressed from below by the bulk of the liver, which spreads a sudden rise in abdominal pressure over a wide area and physically supports the dome. On the left there is only the stomach and spleen, so a blow transmits force to a comparatively unsupported diaphragm, which tears. Around 75 to 90 percent of traumatic ruptures are left-sided.\n\nOnce torn, abdominal contents herniate into the chest, giving the bowel gas and the nasogastric tube above the diaphragm seen here.\n\nTakeaway: Diaphragmatic rupture is usually left-sided because the liver protects the right hemidiaphragm.",
+ "w": [
+  "The right crus is in fact the longer and stronger of the two, which does not make the left dome rupture.",
+  "The oesophageal hiatus is a site of hiatal herniation, but it lies in the right crus and is not the mechanism of traumatic rupture.",
+  "It is the right hemidiaphragm that sits higher at rest, pushed up by the liver.",
+  "The central tendon is a single shared structure and is not larger on the left.",
+  ""
+ ],
+ "fig": [],
+ "xp": {
+  "ask": "The stem gives a left-sided traumatic diaphragmatic rupture with herniated bowel and asks why the left side is affected so much more often. It is testing the relations of the diaphragm rather than a list.",
+  "core": "The two hemidiaphragms differ in what sits under them. Under the right dome is the liver, a large solid organ that acts as a shock absorber and a buttress, so a sudden surge of intra-abdominal pressure is spread out and the dome holds. Under the left dome are the stomach and spleen, which offer no such support, so the same force concentrates on the muscle and it ruptures. That is why most traumatic ruptures and most post-traumatic diaphragmatic hernias are left-sided, and why the stomach or colon is what you see in the chest.",
+  "pick": [
+   "Crus length is tempting because the crura really are asymmetric. But the right crus is the longer one, and the crura are not where traumatic tears occur.",
+   "The oesophageal hiatus is tempting because hernias happen there. But that is hiatal herniation, a different mechanism, and the hiatus lies in the right crus.",
+   "A higher left hemidiaphragm is tempting because the domes do sit at different heights. But it is the right that is higher, raised by the liver.",
+   "A larger central tendon on the left is tempting because the tendon is genuinely a weaker non-contractile area. But the tendon is a single shared structure, not side-specific.",
+   ""
+  ]
+ }
+},
+{
+ "id": "nca124",
+ "t": "Lecture 6 · CVS Clinicals & Chest Radiology",
+ "s": "A 58-year-old man has a bronchogenic carcinoma invading the superior mediastinum. He has facial swelling, dilated veins over the anterior chest wall and headache worsened by bending forward. Blood returning from the head and upper limbs reaches the right atrium chiefly through which of the following routes in this situation?",
+ "c": [
+  "Vertebral venous plexus to the sigmoid sinus",
+  "Azygos to hemiazygos to the inferior vena cava",
+  "Lateral thoracic to thoracoepigastric to femoral veins",
+  "Pulmonary veins to the left atrium",
+  "Internal thoracic to superior epigastric to external iliac veins"
+ ],
+ "a": 2,
+ "e": "The findings are superior vena cava obstruction. Once the cava is blocked, venous blood from the head, neck and upper limbs must reach the right atrium by routes that bypass it and end in the inferior vena cava.\n\nThe most visible of these is the superficial thoracoepigastric pathway: the lateral thoracic vein connects with the thoracoepigastric vein and then the superficial epigastric vein, draining into the femoral and so into the inferior vena cava. These subcutaneous channels dilate and are the distended chest wall veins described. A deeper route runs through the internal thoracic and superior epigastric veins to the external iliac, and the azygos system contributes depending on whether the obstruction is above or below the azygos arch.\n\nTakeaway: In superior vena cava obstruction, collateral blood reaches the inferior vena cava through dilated thoracoepigastric chest wall veins.",
+ "w": [
+  "The vertebral venous plexus communicates with intracranial sinuses but carries blood into, not away from, the obstructed territory.",
+  "Hemiazygos blood drains into the azygos vein and then the superior vena cava, so this route is blocked rather than bypassing the obstruction.",
+  "",
+  "Pulmonary veins carry oxygenated blood from the lungs to the left atrium and are not a systemic collateral.",
+  "This deep route does exist, but it does not produce the visible distended surface veins and is not the chief pathway."
+ ],
+ "fig": [],
+ "xp": {
+  "ask": "The stem gives superior vena cava obstruction and asks which collateral route carries blood back to the right atrium. It is testing systemic venous anastomoses rather than the diagnosis.",
+  "core": "Blocking the superior vena cava means upper body blood has to find its way to the inferior vena cava. The route that shows on examination is superficial: lateral thoracic vein into thoracoepigastric vein into superficial epigastric vein into femoral vein, which is why engorged veins appear over the chest and flank. Deeper alternatives run via internal thoracic and superior epigastric veins to the external iliac, and via the vertebral plexus. Whether the azygos system helps depends on the level: obstruction above the azygos arch lets azygos blood still drain into the cava, while obstruction below it forces reversed azygos flow.",
+  "pick": [
+   "The vertebral plexus is tempting because it does communicate widely. But it feeds the obstructed territory rather than draining it onward.",
+   "Hemiazygos to inferior vena cava is tempting because the azygos system is the classic caval anastomosis. But hemiazygos drains into azygos and then into the blocked cava, so the direction is wrong.",
+   "",
+   "Pulmonary veins are tempting because they return blood to the heart. But they belong to the pulmonary circuit and carry no systemic collateral flow.",
+   "The internal thoracic to superior epigastric route is the strongest distractor, because it is a genuine collateral. But it is deep and does not explain the visible chest wall veins the stem describes."
+  ]
+ }
+},
+{
+ "id": "nca125",
+ "t": "Lecture 2 · Middle Mediastinum: Pericardium & Heart",
+ "s": "A 60-year-old woman with a malignant pericardial effusion undergoes pericardiocentesis through the infrasternal angle, with the needle directed superiorly and to the left towards the left shoulder. Which of the following structures is most likely to be injured if the needle is instead angled too far laterally to the right?",
+ "c": [
+  "Inferior epigastric artery",
+  "Left pericardiacophrenic vessels",
+  "Left internal thoracic artery",
+  "Right costodiaphragmatic recess",
+  "Left lung lingula"
+ ],
+ "a": 3,
+ "e": "The subxiphoid approach is chosen because the bare area of the pericardium lies in contact with the posterior surface of the xiphisternum and the diaphragm without intervening pleura, so a needle passed through the infrasternal angle and aimed up towards the left shoulder reaches the sac without crossing a pleural cavity.\n\nStray from that line and the protection is lost. Angling too far to the right carries the needle into the right costodiaphragmatic recess, puncturing pleura and lung and risking a pneumothorax, while angling too far laterally on the left enters the left recess. Staying close to the costal margin also keeps the needle away from the internal thoracic artery and its superior epigastric continuation.\n\nTakeaway: Pericardiocentesis is subxiphoid and aimed at the left shoulder because that path avoids the pleural recesses.",
+ "w": [
+  "The inferior epigastric artery arises from the external iliac low in the abdominal wall, far from this puncture site.",
+  "The pericardiacophrenic vessels run with the phrenic nerve on the left side of the pericardium, away from a rightward needle.",
+  "The internal thoracic artery runs beside the sternum and is avoided by keeping the needle in the infrasternal angle, not by lateral angulation to the right.",
+  "",
+  "The lingula lies on the left, so it is at risk from leftward rather than rightward deviation."
+ ],
+ "fig": [],
+ "xp": {
+  "ask": "The stem describes a correctly aimed subxiphoid pericardiocentesis and asks what gets hit if the needle strays to the right. It is testing why the subxiphoid route is safe and what borders it.",
+  "core": "The pericardium has a bare area behind the xiphoid process where no pleura intervenes between it and the chest wall, so a needle entering at the infrasternal angle and travelling up and to the left reaches pericardial fluid without opening a pleural cavity. The costodiaphragmatic recesses sit on either side of that corridor. Deviate right and the needle enters the right recess; deviate left and it enters the left. Either way the complication is pneumothorax, which is why the angle and direction are specified so precisely.",
+  "pick": [
+   "The inferior epigastric artery is tempting because the entry is near the abdominal wall. But it arises low, near the inguinal region.",
+   "The pericardiacophrenic vessels are tempting because they lie on the pericardium itself. But they are a left-sided relation, and the question asks about deviation to the right.",
+   "The internal thoracic artery is tempting because it is a real hazard in anterior chest punctures. But it is avoided by the entry point rather than by the direction of travel, and it lies beside the sternum.",
+   "",
+   "The lingula is tempting because the needle is aimed towards the left. But the question asks about deviation to the right."
+  ]
+ }
+},
+{
+ "id": "nca126",
+ "t": "Lecture 3 · Superior Mediastinum & Mediastinal Divisions",
+ "s": "During a mediastinal dissection a nerve is traced along the lateral surface of the fibrous pericardium, passing anterior to the root of the lung, accompanied by small vessels. A second nerve is traced posterior to the root of the lung on the same side. Which of the following correctly identifies the two nerves?",
+ "c": [
+  "Both are branches of the vagus",
+  "Anterior is sympathetic trunk and posterior is vagus",
+  "Anterior is phrenic and posterior is the greater splanchnic nerve",
+  "Anterior is vagus and posterior is phrenic",
+  "Anterior is phrenic and posterior is vagus"
+ ],
+ "a": 4,
+ "e": "The relationship to the lung root separates the two great nerves of the mediastinum and is a standard surgical landmark. The phrenic nerve descends on the lateral surface of the fibrous pericardium, anterior to the root of the lung, accompanied by the pericardiacophrenic vessels. The vagus nerve passes posterior to the root of the lung, where it breaks up into the pulmonary plexus before re-forming as the oesophageal plexus on the oesophagus.\n\nThe memory hook is that the phrenic is in front because it is heading for the diaphragm along the pericardium, while the vagus goes behind because it is heading for the oesophagus and abdomen.\n\nTakeaway: Phrenic passes anterior to the lung root on the pericardium, vagus passes posterior to it.",
+ "w": [
+  "The phrenic nerve arises from cervical ventral rami C3 to C5, not from the vagus.",
+  "The sympathetic trunk lies on the heads of the ribs well posteriorly and never runs on the pericardium.",
+  "The greater splanchnic nerve arises from the sympathetic trunk at T5 to T9 and runs to the abdomen, not around the lung root.",
+  "This reverses the two, and reversal is the commonest error in identifying them at the lung root.",
+  ""
+ ],
+ "fig": [],
+ "xp": {
+  "ask": "The stem describes one nerve on the pericardium in front of the lung root and another behind it, and asks to name them. It is testing the single most useful relation for telling the phrenic from the vagus.",
+  "core": "Both nerves pass the lung root, on opposite sides of it. The phrenic nerve, from C3, C4 and C5, runs down on the fibrous pericardium with the pericardiacophrenic vessels, in front of the root, on its way to the diaphragm. The vagus runs behind the root, giving the pulmonary plexus there, then continues onto the oesophagus as the oesophageal plexus and into the abdomen. Think of their destinations: the phrenic hugs the pericardium forward to the diaphragm, the vagus slips behind to reach the gut. Surgeons use this to identify and protect the phrenic before clamping hilar structures.",
+  "pick": [
+   "Both being vagal is tempting because the vagus does branch extensively in the mediastinum. But the phrenic has a cervical somatic origin.",
+   "The sympathetic trunk is tempting as a third longitudinal nerve in the thorax. But it lies far posteriorly on the rib heads.",
+   "The greater splanchnic nerve is tempting because it is a posterior mediastinal nerve. But it runs obliquely to the diaphragm towards the coeliac ganglion, not around the lung root.",
+   "Reversing the two is tempting because both nerves genuinely pass the lung root and the stem gives no other clue. But the accompanying small vessels, the pericardiacophrenic vessels, mark the anterior nerve as the phrenic.",
+   ""
+  ]
+ }
+},
+{
+ "id": "nca127",
+ "t": "Lecture 4 · Coronary Arteries & Cardiac Nerves",
+ "s": "A 55-year-old man has an occlusion of the circumflex artery proximal to the origin of the posterior interventricular artery. Echocardiography shows akinesis of the lateral and inferior walls of the left ventricle, and the electrocardiogram shows complete heart block. Which of the following best explains this combination of findings?",
+ "c": [
+  "A left dominant coronary circulation",
+  "Co-dominant circulation with a septal perforator occlusion",
+  "Occlusion of the left main coronary artery",
+  "Anomalous origin of the circumflex from the right sinus",
+  "Occlusion of a dominant right coronary artery"
+ ],
+ "a": 0,
+ "e": "Dominance is defined by which vessel gives rise to the posterior interventricular artery. In the 80 to 90 percent of people who are right dominant it comes from the right coronary artery, which therefore also supplies the atrioventricular node and the inferior wall. In the roughly 10 percent who are left dominant, the circumflex artery continues as the posterior interventricular artery and takes on those territories itself.\n\nThat is exactly what this patient's findings describe. A single circumflex occlusion has knocked out the lateral wall, which the circumflex always supplies, and the inferior wall plus the atrioventricular node, which it supplies only when dominant. One lesion explaining all three findings requires left dominance.\n\nTakeaway: In a left dominant circulation the circumflex supplies the posterior interventricular artery, the inferior wall and the AV node.",
+ "w": [
+  "",
+  "A septal perforator arises from the anterior interventricular artery and supplies septum, not the lateral and inferior walls.",
+  "Left main occlusion would also infarct the anterior wall and septum, which are not involved here.",
+  "An anomalous circumflex origin alters the vessel's course but does not by itself give it the inferior wall and the AV node.",
+  "A dominant right coronary artery would not be affected by a circumflex occlusion, so it cannot explain the lateral wall akinesis."
+ ],
+ "fig": [],
+ "xp": {
+  "ask": "The stem gives lateral plus inferior akinesis and heart block from a single circumflex lesion, and asks what explains it. It is testing coronary dominance as a concept rather than a statistic.",
+  "core": "The circumflex always supplies the lateral wall. The inferior wall and the AV node usually belong to the right coronary artery, through the posterior interventricular branch. So when one circumflex occlusion produces lateral akinesis, inferior akinesis and AV block together, the posterior interventricular artery must be arising from the circumflex rather than the right coronary artery. That is the definition of left dominance, which occurs in roughly one person in ten. Reasoning from territory back to anatomy, rather than quoting the usual pattern, is what the question wants.",
+  "pick": [
+   "",
+   "A septal perforator occlusion is tempting because septal branches do supply conducting tissue. But they come off the anterior interventricular artery and serve the septum.",
+   "Left main occlusion is tempting because it would certainly involve the circumflex. But it would add anterior and septal infarction, which the echo does not show.",
+   "An anomalous circumflex origin is tempting as a real coronary variant. But origin and dominance are different things, and an anomalous origin alone does not extend its territory.",
+   "A dominant right coronary artery is tempting because it is the usual pattern and it does supply the inferior wall and AV node. But the occluded vessel here is the circumflex, so a right-sided dominant vessel would be untouched."
+  ]
+ }
+},
+{
+ "id": "nca128",
+ "t": "Lecture 7 · Pleura, Trachea & Lungs",
+ "s": "An intoxicated 44-year-old man is found lying on his back after vomiting. Two days later he has fever and a cavitating lesion on chest radiograph. The lesion is most likely located in which of the following segments?",
+ "c": [
+  "Anterior segment of the right upper lobe",
+  "Posterobasal segment of the right lower lobe",
+  "Apical segment of the right lower lobe",
+  "Lateral segment of the right middle lobe",
+  "Lingular segment of the left upper lobe",
+  "Posterior segment of the right upper lobe"
+ ],
+ "a": 5,
+ "e": "Aspirated material follows gravity along the right bronchial tree, which is wider, shorter and more vertical than the left. Which segment it reaches depends on the position of the patient at the time of aspiration.\n\nSupine, as here, the dependent segments are those that face backwards in the upper part of the lung, so material settles in the posterior segment of the right upper lobe, or in the apical segment of the right lower lobe which lies just below it. Upright or sitting, the dependent segment is instead the posterobasal segment of the right lower lobe. The stem specifies a man found lying on his back, which selects the posterior segment of the right upper lobe.\n\nTakeaway: Supine aspiration goes to the posterior segment of the right upper lobe, upright aspiration to the posterobasal segment of the right lower lobe.",
+ "w": [
+  "The anterior segment faces forward and is non-dependent in a supine patient.",
+  "The posterobasal segment is the answer for an upright patient, not a supine one.",
+  "The apical segment of the lower lobe is a recognised site in supine aspiration, but the posterior segment of the upper lobe is the classic answer and sits higher in the dependent path.",
+  "The middle lobe is not a dependent segment in either posture.",
+  "The lingula is on the left, which receives aspirated material less often.",
+  ""
+ ],
+ "fig": [],
+ "xp": {
+  "ask": "The stem gives aspiration in a supine patient with a later cavitating lesion, and asks for the segment. It is testing the posture rule for aspiration, layered on top of the right-sided preference.",
+  "core": "Two steps. First, side: the right main bronchus is wider, shorter and more vertical, so aspirated material goes right. Second, segment, which depends on posture. Lying supine, the backward-facing segments are lowest, so material lands in the posterior segment of the right upper lobe or the apical segment of the right lower lobe. Sitting or standing, the lowest point is the base, so it lands in the posterobasal segment of the right lower lobe. The stem always tells you the position, and the distractor set is built from the other posture.",
+  "pick": [
+   "The anterior segment is tempting because it is in the right upper lobe. But supine it faces upward and is non-dependent.",
+   "The posterobasal segment is the strongest distractor, because it is the correct answer for the upright patient. The stem says he was found on his back.",
+   "The apical segment of the right lower lobe is tempting and is genuinely a supine aspiration site. But the posterior segment of the upper lobe is the classic single best answer here.",
+   "The middle lobe is tempting because it is on the right. But it is not dependent in either posture.",
+   "The lingula is tempting as the left-sided counterpart of the middle lobe. But aspiration favours the right.",
+   ""
+  ]
+ }
+},
+{
+ "id": "nca129",
+ "t": "Lecture 6 · CVS Clinicals & Chest Radiology",
+ "s": "A posteroanterior chest radiograph of a healthy adult is reviewed. Which of the following structures forms the right border of the cardiac silhouette?",
+ "c": [
+  "Right ventricle",
+  "Right atrium",
+  "Superior vena cava only",
+  "Ascending aorta",
+  "Right pulmonary artery"
+ ],
+ "a": 1,
+ "e": "On a frontal chest film the cardiac borders are formed by whichever structure is most lateral at that level, not by the chamber you might expect. The right border is formed by the right atrium, with the superior vena cava above it and the inferior vena cava at its lowest point.\n\nThe left border is formed from above downwards by the aortic arch as the aortic knuckle, the pulmonary trunk, the left atrial appendage and then the left ventricle, which forms the apex. The right ventricle, although the most anterior chamber, forms the inferior border against the diaphragm and appears on neither side, which is why right ventricular enlargement is hard to judge on a frontal film.\n\nTakeaway: Right border is right atrium, left border ends in the left ventricle at the apex, and the right ventricle forms the inferior border.",
+ "w": [
+  "The right ventricle is the most anterior chamber and forms the inferior border, not the right border.",
+  "",
+  "The superior vena cava contributes to the upper right margin but does not form the border as a whole.",
+  "The ascending aorta lies centrally and only becomes a right border structure when aneurysmal.",
+  "The right pulmonary artery runs horizontally into the hilum and is not a border-forming structure."
+ ],
+ "fig": [],
+ "xp": {
+  "ask": "The stem asks which structure forms the right cardiac border on a frontal film. It is testing radiographic anatomy, where border-forming structure and chamber position come apart.",
+  "core": "A border on a radiograph belongs to whatever sticks out furthest at that level. Right side, top to bottom: superior vena cava, then right atrium, then a short inferior vena cava segment. Left side, top to bottom: aortic knuckle, pulmonary trunk, left atrial appendage, left ventricle to the apex. The right ventricle sits directly behind the sternum, so on a frontal view it is projected over the middle of the heart and forms the inferior border against the diaphragm rather than either side. This is why a dilated right ventricle shows as a lifted apex or a filled retrosternal space rather than as a wide right border.",
+  "pick": [
+   "The right ventricle is the strongest distractor, because the name suggests the right border. But its anterior position puts it on the inferior border instead.",
+   "",
+   "The superior vena cava only is tempting because the cava genuinely contributes to the upper right margin. But the right atrium forms most of the border.",
+   "The ascending aorta is tempting because it ascends to the right of the midline. But it is projected centrally unless dilated.",
+   "The right pulmonary artery is tempting as a large right-sided vessel. But it runs transversely into the hilum and forms no border."
+  ]
+ }
+},
+{
+ "id": "nca130",
+ "t": "Lecture 2 · Middle Mediastinum: Pericardium & Heart",
+ "s": "During cardiac surgery the surgeon passes a finger behind the ascending aorta and pulmonary trunk and in front of the superior vena cava, then places a clamp around both arterial trunks together. The passage used is which of the following?",
+ "c": [
+  "Coronary sulcus",
+  "Oblique sinus of the pericardium",
+  "Costomediastinal recess",
+  "Transverse pericardial sinus",
+  "Pericardial bare area"
+ ],
+ "a": 3,
+ "e": "The transverse pericardial sinus is the passage that forms when the serous pericardium reflects around the arterial outflow tracts separately from the venous inflow. It lies behind the ascending aorta and pulmonary trunk and in front of the superior vena cava and the atria.\n\nBecause a single clamp or ligature passed through it encircles both great arterial trunks at once, the sinus is used routinely when the heart is placed on cardiopulmonary bypass. The oblique pericardial sinus, by contrast, is a blind cul-de-sac behind the left atrium bounded by the reflections around the pulmonary veins and inferior vena cava, and nothing passes through it.\n\nTakeaway: The transverse sinus lies behind the aorta and pulmonary trunk, so one clamp through it encircles both arterial outflows.",
+ "w": [
+  "The coronary sulcus is the external groove between atria and ventricles carrying the coronary vessels.",
+  "The oblique sinus is a blind recess behind the left atrium, closed at its upper end, so no instrument can pass through it.",
+  "The costomediastinal recess is a pleural, not a pericardial, space where costal and mediastinal pleura meet.",
+  "",
+  "The bare area is where pericardium contacts the chest wall without pleura and is the route for pericardiocentesis, not a passage behind the great vessels."
+ ],
+ "fig": [],
+ "xp": {
+  "ask": "The stem describes passing an instrument behind the two great arteries and in front of the superior vena cava, and asks what that passage is. It is testing the two pericardial sinuses and how they differ.",
+  "core": "The serous pericardium wraps the great vessels in two groups: the arteries, aorta and pulmonary trunk, in one sleeve, and the veins, the cavae and pulmonary veins, in another. The gap between the two sleeves is the transverse sinus, a true tunnel running from one side of the heart to the other behind the arteries and in front of the veins and atria. Surgeons thread a snare through it to clamp both outflows at once. The oblique sinus is different in kind: it is a dead end behind the left atrium, formed by the reflection around the pulmonary veins, and nothing passes through it.",
+  "pick": [
+   "The coronary sulcus is tempting because it is a pericardial-surface landmark. But it is an external groove, not a space to pass through.",
+   "The oblique sinus is the strongest distractor, since it is the other named pericardial sinus. But it is blind-ended behind the left atrium and admits nothing.",
+   "The costomediastinal recess is tempting because it is also a potential space in the chest. But it belongs to the pleura.",
+   "",
+   "The bare area is tempting because it is a real pericardial feature with a clinical use. But that use is the subxiphoid needle, not a retro-arterial passage."
+  ]
+ }
+},
+{
+ "id": "nca131",
+ "t": "Lecture 3 · Superior Mediastinum & Mediastinal Divisions",
+ "s": "A 48-year-old man has an aortic dissection that begins distal to the origin of the left common carotid artery. The systolic blood pressure is 160 mm Hg in the right arm and 105 mm Hg in the left arm. Compromise of which of the following best explains the difference?",
+ "c": [
+  "Brachiocephalic trunk",
+  "Left common carotid artery",
+  "Left subclavian artery",
+  "Right subclavian artery",
+  "Left vertebral artery"
+ ],
+ "a": 2,
+ "e": "Blood pressure in an arm depends on the subclavian artery feeding it. The right subclavian arises from the brachiocephalic trunk, the first branch of the arch, while the left subclavian arises directly from the arch as the third and most distal branch.\n\nA dissection beginning distal to the left common carotid therefore involves the origin of the left subclavian artery while sparing both the brachiocephalic trunk and the left common carotid. Flow into the left arm falls, so the left arm pressure is lower, producing the interarm difference. An interarm gradient of more than 20 mm Hg is one of the classic clinical clues to dissection, and which arm is affected tells you where the flap sits.\n\nTakeaway: The left arm is supplied by the left subclavian straight off the arch, so a distal arch dissection lowers left arm pressure.",
+ "w": [
+  "The brachiocephalic trunk arises proximal to the dissection described, and its involvement would lower the right arm pressure instead.",
+  "The left common carotid supplies the head and its compromise causes neurological signs, not an arm pressure difference.",
+  "",
+  "The right subclavian arises from the brachiocephalic trunk, which is proximal to this dissection and unaffected.",
+  "The left vertebral artery arises from the left subclavian and supplies the hindbrain, so its compromise causes posterior circulation symptoms."
+ ],
+ "fig": [],
+ "xp": {
+  "ask": "The stem gives a dissection starting beyond the left common carotid and a lower left arm pressure, and asks which vessel is compromised. It is testing the order of the arch branches applied to a clinical sign.",
+  "core": "Three branches leave the arch in order: brachiocephalic trunk, left common carotid, left subclavian. The brachiocephalic splits into the right common carotid and right subclavian, so the right arm is supplied two steps from the arch while the left arm is supplied directly by the third branch. Now place the dissection. Starting distal to the left common carotid means it has passed the first two branches and reaches the left subclavian origin, so the left arm loses pressure. Had the flap started proximally in the ascending aorta, the right arm or both arms would be affected. The side of the pressure drop maps onto the branch involved.",
+  "pick": [
+   "The brachiocephalic trunk is tempting because it is the first branch and a classic site of involvement. But it lies proximal to this dissection, and it would drop the right arm pressure.",
+   "The left common carotid is tempting because the stem names it. But it is named as the landmark the dissection starts beyond, so it is spared, and carotid compromise gives stroke rather than a pressure gradient.",
+   "",
+   "The right subclavian is tempting because the question is about arms. But it comes off the brachiecephalic trunk upstream of the lesion, and its loss would lower the right arm pressure.",
+   "The left vertebral artery is tempting because it is a left-sided branch in the region. But it supplies the brain, not the arm."
+  ]
+ }
+},
+{
+ "id": "nca132",
+ "t": "Lecture 4 · Coronary Arteries & Cardiac Nerves",
+ "s": "A 62-year-old man has an inferior myocardial infarction and develops severe bradycardia with hypotension. He is also nauseated and sweating profusely out of proportion to his haemodynamic state. Stimulation of afferent fibres travelling in which of the following best explains the nausea and bradycardia?",
+ "c": [
+  "Cardiac branches of the sympathetic trunk",
+  "Phrenic nerve",
+  "Intercostal nerves T1 to T4",
+  "Greater splanchnic nerve",
+  "Vagus nerve"
+ ],
+ "a": 4,
+ "e": "The inferior and posterior walls of the left ventricle are richly supplied with vagal afferent endings. Ischaemia there triggers the Bezold-Jarisch reflex, in which vagal afferents drive a reflex increase in parasympathetic outflow and a withdrawal of sympathetic tone. The result is bradycardia, hypotension, nausea and vomiting, which is why inferior infarcts so often present with prominent vagal symptoms and why atropine is the drug used for the bradycardia.\n\nPain from cardiac ischaemia travels by a different route, along sympathetic cardiac afferents entering the cord at T1 to T4, which is why anginal pain is referred to the chest, the medial arm and the jaw.\n\nTakeaway: Inferior wall ischaemia stimulates vagal afferents, producing reflex bradycardia, hypotension and nausea.",
+ "w": [
+  "Sympathetic cardiac afferents carry ischaemic pain and refer it to the chest and arm, and their stimulation would raise rather than lower the heart rate.",
+  "The phrenic nerve carries sensation from the pericardium and refers to the shoulder tip, not nausea with bradycardia.",
+  "Intercostal nerves carry somatic sensation from the chest wall and are not involved in this reflex.",
+  "The greater splanchnic nerve carries abdominal visceral afferents from T5 to T9 and has no cardiac territory.",
+  ""
+ ],
+ "fig": [],
+ "xp": {
+  "ask": "The stem gives an inferior infarct with bradycardia, hypotension and disproportionate nausea and sweating, and asks which afferents explain it. It is testing the two separate afferent pathways from the heart.",
+  "core": "The heart sends information to the central nervous system by two routes with different jobs. Sympathetic cardiac afferents run with the cardiac nerves into the T1 to T4 segments and carry ischaemic pain, which is referred to the chest, medial arm and jaw. Vagal afferents, concentrated on the inferior and posterior walls, carry reflex information, and when stimulated by ischaemia they produce the Bezold-Jarisch reflex: parasympathetic outflow rises, sympathetic outflow falls, and the patient becomes bradycardic, hypotensive and nauseated. So an inferior infarct can be bradycardic for two reasons at once, this reflex and right coronary artery supply to the AV node.",
+  "pick": [
+   "Sympathetic cardiac branches are the strongest distractor, since they really do carry cardiac afferents. But those convey pain and are associated with tachycardia, not with reflex bradycardia and vomiting.",
+   "The phrenic nerve is tempting because it innervates the pericardium. But its referred pain is shoulder tip.",
+   "Intercostal nerves are tempting because the pain is felt in the chest. But they are somatic nerves of the chest wall.",
+   "The greater splanchnic nerve is tempting because nausea suggests the gut. But it carries afferents from abdominal viscera, not the heart.",
+   ""
+  ]
+ }
+},
+{
+ "id": "nca133",
+ "t": "Lecture 7 · Pleura, Trachea & Lungs",
+ "s": "A 70-year-old man has a tumour obstructing the left main bronchus. A chest radiograph shows a uniformly opaque left hemithorax with the trachea deviated to the left. Which of the following best explains the direction of tracheal deviation?",
+ "c": [
+  "Raised pressure in the left pleural cavity",
+  "Resorption of air with lung collapse",
+  "Fluid filling the left pleural cavity",
+  "Paralysis of the left hemidiaphragm",
+  "Compensatory hyperinflation of the left lung"
+ ],
+ "a": 1,
+ "e": "A complete bronchial obstruction stops air entering the lung beyond it. Gas already in the alveoli is absorbed into the blood and is not replaced, so the lung collapses. Collapse reduces the volume of that hemithorax, and the mediastinum and trachea are pulled towards the airless side, which is why the trachea deviates to the left here. The opaque hemithorax is the airless lung itself.\n\nThis is the opposite of a tension pneumothorax or a large effusion, where pressure or volume in the pleural cavity pushes the mediastinum away from the lesion. The direction of tracheal shift is therefore the quickest way to separate collapse from a space-occupying process.\n\nTakeaway: Collapse pulls the trachea towards the lesion, while pneumothorax and effusion push it away.",
+ "w": [
+  "Raised pleural pressure would push the trachea to the opposite side, as happens in a tension pneumothorax.",
+  "",
+  "A large effusion also pushes the mediastinum away from the opaque side rather than pulling it towards it.",
+  "Diaphragmatic paralysis raises the hemidiaphragm but does not opacify the hemithorax or shift the trachea.",
+  "Hyperinflation increases volume and would displace the trachea to the opposite side."
+ ],
+ "fig": [],
+ "xp": {
+  "ask": "The stem gives an opaque hemithorax with the trachea pulled towards the lesion and asks why. It is testing the pull-versus-push rule for mediastinal shift.",
+  "core": "An opaque hemithorax has two broad causes, and the trachea tells them apart. If the lung has collapsed, usually from a blocked bronchus with resorption of the trapped gas, that side loses volume and everything mobile is drawn into the space, so the trachea deviates towards the white side. If instead the whiteness is fluid or the hemithorax is under pressure from air, volume is added and the mediastinum is pushed away from the white side. Same film, opposite shift, so always read the trachea before deciding.",
+  "pick": [
+   "Raised pleural pressure is tempting because tension pneumothorax is the classic cause of tracheal deviation. But it pushes, and this trachea is pulled.",
+   "",
+   "Fluid in the pleural cavity is the strongest distractor, because a massive effusion also gives a uniformly white hemithorax. But it would shift the trachea to the right.",
+   "Diaphragmatic paralysis is tempting since the tumour could involve the phrenic nerve. But it does not whiten the whole hemithorax.",
+   "Hyperinflation is tempting because obstruction can trap air in some settings. But a complete obstruction with resorption causes collapse, and hyperinflation would push the trachea away."
+  ]
+ }
+},
+{
+ "id": "nca134",
+ "t": "Lecture 1 · Introduction to Thorax & Intercostal Spaces",
+ "s": "A 34-year-old man is kicked in the left flank and fractures the 11th and 12th ribs posteriorly. He has haematuria but a normal chest radiograph with no pneumothorax. The absence of thoracic injury despite these fractures is best explained by which of the following features of these ribs?",
+ "c": [
+  "They lack a costal groove and carry no neurovascular bundle",
+  "They articulate with two vertebral bodies rather than one",
+  "They are composed largely of cartilage rather than bone",
+  "They articulate with the sternum through a shared costal cartilage",
+  "They end in abdominal wall muscle below the pleura"
+ ],
+ "a": 4,
+ "e": "The 11th and 12th ribs are the floating ribs. Unlike the true ribs, which reach the sternum by their own costal cartilage, and the false ribs, which reach it through the cartilage of the rib above, the floating ribs have no anterior attachment at all and end in the muscle of the posterior abdominal wall.\n\nTheir position also sits below the line of the pleural reflection, which runs to rib 12 only at the vertebral column and lies well above these ribs laterally. A fracture here therefore tends to injure the kidney, which lies directly deep to them, while sparing the pleura and lung. That is why the haematuria matters more than the chest film in this patient.\n\nTakeaway: Ribs 11 and 12 are floating, lie below the pleura laterally, and their fracture threatens the kidney rather than the lung.",
+ "w": [
+  "Floating ribs do have a costal groove and intercostal neurovascular structures, though they are small.",
+  "Articulation with two vertebral bodies is typical of ribs 2 to 9, whereas ribs 11 and 12 articulate with a single body each.",
+  "Ribs are bone with a cartilaginous anterior end, and the floating ribs are not largely cartilaginous.",
+  "Reaching the sternum through a shared cartilage describes ribs 8 to 10, the false ribs, not the floating ribs.",
+  ""
+ ],
+ "fig": [],
+ "xp": {
+  "ask": "The stem gives low posterior rib fractures with haematuria and a clean chest film, and asks what about those ribs explains the pattern. It is testing rib classification used to predict which organ is injured.",
+  "core": "Ribs come in three groups. True ribs, 1 to 7, join the sternum by their own costal cartilage. False ribs, 8 to 10, join the cartilage of the rib above. Floating ribs, 11 and 12, have no anterior attachment and simply end in the abdominal wall muscles. Because the pleural cavity extends only to about rib 10 in the midaxillary line and reaches rib 12 only at the vertebral column, fractures of the floating ribs usually miss the pleura. What lies under them is the kidney, so haematuria is the finding to look for, and the clean chest film is expected rather than reassuring.",
+  "pick": [
+   "Lacking a costal groove is tempting because it would neatly explain no bleeding. But these ribs do carry a small bundle.",
+   "Articulation with two vertebral bodies is tempting because it sounds like a structural explanation. But it is the typical ribs that do this, and it says nothing about pleural injury.",
+   "Being largely cartilaginous is tempting if you imagine floating ribs as soft. But they are ossified like the rest.",
+   "A shared costal cartilage is tempting because it is a real rib classification fact. But it defines the false ribs, 8 to 10.",
+   ""
+  ]
+ }
+},
+{
+ "id": "nca135",
+ "t": "Lecture 1 · Introduction to Thorax & Intercostal Spaces",
+ "s": "A 24-year-old man has a complete spinal cord transection at C6 following a diving accident. He breathes spontaneously but cannot cough effectively or produce a forced expiration. Loss of function in which of the following muscle groups best accounts for his inability to generate a forceful expiration?",
+ "c": [
+  "Diaphragm and its crura",
+  "External intercostal muscles",
+  "Anterior and middle scalenes",
+  "Internal intercostal muscles",
+  "Sternocleidomastoid muscles"
+ ],
+ "a": 3,
+ "e": "Quiet expiration is passive, driven by elastic recoil, but a forced expiration or a cough needs active muscular effort from the internal and innermost intercostal muscles together with the abdominal wall. Their fibres run downward and backward, so contraction pulls the ribs down and reduces thoracic volume.\n\nA C6 transection spares the phrenic nerve, which arises from C3 to C5, so the diaphragm still works and the patient breathes. But the intercostal nerves are segmental thoracic nerves arising below the lesion, so both the intercostals and the abdominal muscles are paralysed. The result is preserved tidal breathing with a weak cough and no effective forced expiration, which is why these patients are prone to retained secretions and pneumonia.\n\nTakeaway: Internal and innermost intercostals with the abdominal muscles drive forced expiration, and they are lost in a mid-cervical cord injury that spares the diaphragm.",
+ "w": [
+  "The diaphragm and its crura are the main inspiratory muscles and are spared here, since the phrenic nerve arises above the lesion.",
+  "External intercostals elevate the ribs and act in inspiration rather than forced expiration.",
+  "The anterior and middle scalenes are accessory muscles of inspiration that elevate the upper two ribs.",
+  "",
+  "Sternocleidomastoid is an accessory inspiratory muscle supplied by the accessory nerve, and it is preserved."
+ ],
+ "fig": [],
+ "xp": {
+  "ask": "The stem gives a C6 cord injury with preserved breathing but no effective cough, and asks which muscles were lost. It is testing intercostal muscle actions combined with the segmental levels of their nerve supply.",
+  "core": "Separate the muscles by action and by nerve root. External intercostals run downward and forward and elevate the ribs in inspiration. Internal and innermost intercostals run downward and backward and depress the ribs in forced expiration, assisted by the abdominal wall. Now add the levels. The diaphragm is phrenic, C3 to C5, so a C6 lesion spares it and the patient breathes. Every intercostal nerve arises in the thoracic cord, below the lesion, so all the intercostals and abdominal muscles are paralysed. Breathing is preserved while coughing is not, which is the clinical signature of this level.",
+  "pick": [
+   "The diaphragm is tempting because it is the muscle of breathing. But it is spared at C6, which is exactly why he breathes at all.",
+   "External intercostals are tempting because they are intercostal muscles and they are indeed paralysed here. But their action is inspiratory, so losing them does not explain a weak expiration.",
+   "The scalenes are tempting because they are respiratory accessory muscles. But they assist inspiration and are partly innervated above the lesion.",
+   "",
+   "Sternocleidomastoid is tempting as an accessory muscle. But it is cranial nerve supplied and inspiratory."
+  ]
+ }
+},
+{
+ "id": "nca136",
+ "t": "Lecture 7 · Pleura, Trachea & Lungs",
+ "s": "A thoracic surgeon plans to remove a single bronchopulmonary segment containing a small tumour, preserving the rest of the lobe. Which of the following structures runs between adjacent segments rather than within one, and therefore marks the plane of resection?",
+ "c": [
+  "Bronchial artery branches",
+  "Visceral pleura",
+  "Segmental bronchus",
+  "Segmental branch of the pulmonary artery",
+  "Pulmonary vein tributaries"
+ ],
+ "a": 4,
+ "e": "A bronchopulmonary segment is the portion of a lobe supplied by one segmental bronchus and its accompanying segmental pulmonary artery, which travel together in the centre of the segment. Because each segment has its own air supply and its own arterial supply, it can be removed without devascularising its neighbours.\n\nThe venous drainage is arranged differently. Pulmonary vein tributaries lie in the connective tissue septa between segments, draining the adjacent surfaces of two segments at once. The surgeon therefore identifies and follows the intersegmental veins to define the plane and divides the bronchus and artery centrally.\n\nTakeaway: Bronchus and artery are intrasegmental and central, veins are intersegmental and mark the resection plane.",
+ "w": [
+  "Bronchial arteries travel along the bronchial tree centrally and supply the airway walls.",
+  "The visceral pleura covers the outer surface of the lung and does not pass between segments.",
+  "The segmental bronchus runs in the centre of its own segment and is divided, not followed as a plane.",
+  "The segmental artery accompanies the bronchus centrally within the segment.",
+  ""
+ ],
+ "fig": [],
+ "xp": {
+  "ask": "The stem describes a segmentectomy and asks which structure lies between segments and defines the plane. It is testing the internal architecture of a bronchopulmonary segment.",
+  "core": "Picture each segment as a pyramid with its apex at the hilum. Running into the apex and down the middle are the segmental bronchus and the segmental pulmonary artery, paired and intrasegmental, which is why a segment is a functionally independent unit that can be taken out on its own. The pulmonary veins do not follow that pattern: their tributaries sit in the septa at the boundaries, collecting from both neighbouring segments. In the operating theatre that difference is the whole technique, divide bronchus and artery at the centre, follow the veins to find the edge.",
+  "pick": [
+   "Bronchial artery branches are tempting because they are a separate vascular system in the lung. But they follow the airways centrally.",
+   "The visceral pleura is tempting because it is a boundary. But it bounds the whole lung surface, not individual segments.",
+   "The segmental bronchus is tempting because it is what defines the segment. But defining it is not the same as bounding it, and it runs centrally.",
+   "The segmental artery is tempting because it pairs with the bronchus. But that pairing is precisely why it is central rather than peripheral.",
+   ""
+  ]
+ }
+},
+{
+ "id": "nca137",
+ "t": "Lecture 2 · Middle Mediastinum: Pericardium & Heart",
+ "s": "A 76-year-old man has exertional syncope and a harsh crescendo-decrescendo systolic murmur that radiates to both carotid arteries. The murmur is loudest at the 2nd intercostal space at the right sternal border. The valve responsible lies immediately posterior to which of the following?",
+ "c": [
+  "Left 3rd costal cartilage",
+  "Right 2nd costal cartilage",
+  "Left half of the sternum at the 4th costal cartilage",
+  "Sternum at the 3rd intercostal space",
+  "Right 4th costal cartilage"
+ ],
+ "a": 3,
+ "e": "The clinical picture is aortic stenosis, so the valve in question is the aortic valve. The point of this question is that the surface marking of a valve and the area where it is best heard are different places.\n\nAnatomically the aortic valve lies behind the sternum at the level of the 3rd intercostal space, just to the left of the midline, deep to the sternum rather than beside it. The pulmonary valve sits above and to its left behind the left 3rd costal cartilage, the mitral valve behind the left half of the sternum at the 4th costal cartilage, and the tricuspid valve behind the sternum at the 4th and 5th spaces. Because sound follows the jet of blood, the aortic valve is nonetheless auscultated well away from this position, in the right 2nd space, which the stem supplies as the clue to identity rather than to location.\n\nTakeaway: The aortic valve lies behind the sternum at the 3rd intercostal space but is heard in the right 2nd space.",
+ "w": [
+  "The left 3rd costal cartilage overlies the pulmonary valve, which sits above and to the left of the aortic valve.",
+  "The right 2nd costal cartilage is near the aortic auscultation area, not the anatomical position of the valve.",
+  "The left half of the sternum at the 4th costal cartilage overlies the mitral valve.",
+  "",
+  "The right 4th costal cartilage corresponds to no valve position and lies lateral to the sternal border."
+ ],
+ "fig": [],
+ "xp": {
+  "ask": "The stem gives aortic stenosis heard in the right 2nd space and asks where the valve itself lies. It is testing the deliberate gap between anatomical valve position and auscultation area.",
+  "core": "All four valves sit close together behind the sternum in an oblique line. Pulmonary is highest and most to the left, behind the left 3rd costal cartilage. Aortic is just below and to its right, behind the sternum at the 3rd intercostal space. Mitral is behind the left half of the sternum at the 4th costal cartilage, and tricuspid behind the sternum at the 4th and 5th spaces. The auscultation areas are elsewhere entirely because sound travels downstream with the blood. A question that gives you the auscultation area is handing you the valve's identity, then asking for something different, so read which one it wants.",
+  "pick": [
+   "The left 3rd costal cartilage is tempting because it is a genuine valve position. But it belongs to the pulmonary valve.",
+   "The right 2nd costal cartilage is the strongest distractor, because the stem has just told you the murmur is loudest there. But that is where it is heard, not where it is.",
+   "The left half of the sternum at the 4th cartilage is tempting as another valve position. But that is the mitral valve.",
+   "",
+   "The right 4th costal cartilage is tempting as a plausible-sounding landmark. But no valve lies there."
+  ]
+ }
+},
+{
+ "id": "nca138",
+ "t": "Lecture 3 · Superior Mediastinum & Mediastinal Divisions",
+ "s": "A 2-day-old infant has a continuous machinery murmur and bounding pulses. Echocardiography confirms a vessel connecting the proximal left pulmonary artery to the aorta. In an adult, the fibrous remnant of this vessel is most closely related to which of the following nerves?",
+ "c": [
+  "Left phrenic nerve",
+  "Left vagus nerve trunk",
+  "Left recurrent laryngeal nerve",
+  "Left greater splanchnic nerve",
+  "Left thoracic sympathetic trunk"
+ ],
+ "a": 2,
+ "e": "The vessel described is a patent ductus arteriosus, which in the adult becomes the ligamentum arteriosum, running from the origin of the left pulmonary artery to the inferior surface of the aortic arch.\n\nThe left recurrent laryngeal nerve hooks under the arch immediately lateral to that ligament before ascending in the tracheo-oesophageal groove. The relationship is a developmental one: the nerve was originally caught under the sixth aortic arch, which on the left persists as the ductus and then the ligamentum, dragging the nerve down into the thorax as the heart descended. On the right the sixth arch regresses, so the nerve stays high and hooks under the right subclavian artery instead.\n\nThis is why ligating a patent ductus risks a hoarse voice, and why the same nerve is affected by aortic arch aneurysms and left hilar tumours.\n\nTakeaway: The ligamentum arteriosum is the remnant of the ductus, and the left recurrent laryngeal nerve hooks right beside it.",
+ "w": [
+  "The left phrenic nerve runs anteriorly on the pericardium, in front of the lung root and away from the ligament.",
+  "The vagal trunk crosses the arch lateral to the ligament, but it is the recurrent branch that hooks around it.",
+  "",
+  "The greater splanchnic nerve arises from the sympathetic trunk at T5 to T9 and runs to the abdomen.",
+  "The thoracic sympathetic trunk lies posteriorly on the heads of the ribs, far from the aortic arch."
+ ],
+ "fig": [],
+ "xp": {
+  "ask": "The stem describes a patent ductus arteriosus and asks which nerve relates to its adult remnant. It is testing the ligamentum arteriosum and the embryological reason the left recurrent laryngeal nerve sits where it does.",
+  "core": "The ductus arteriosus is a sixth aortic arch derivative joining the left pulmonary artery to the aortic arch. After birth it closes and becomes the ligamentum arteriosum. The left recurrent laryngeal nerve was hooked beneath that sixth arch in the embryo, so as the heart descended into the chest it was pulled down with it and now loops under the aortic arch immediately lateral to the ligament before climbing back to the larynx. The right nerve escaped because the right sixth arch regressed, leaving it to hook under the fourth arch derivative, the right subclavian artery, in the neck. One developmental fact explains the whole asymmetry and the clinical risks around it.",
+  "pick": [
+   "The left phrenic nerve is tempting because it is the other great left-sided nerve crossing the arch. But it runs in front of the lung root on the pericardium.",
+   "The vagus trunk is tempting because the recurrent nerve is its branch and it does cross the arch. But the structure that hooks around the ligament is the recurrent branch specifically.",
+   "",
+   "The greater splanchnic nerve is tempting as a thoracic nerve. But it runs obliquely down to the abdomen from the mid thoracic sympathetic trunk.",
+   "The sympathetic trunk is tempting as a longitudinal thoracic nerve. But it lies posteriorly against the rib heads."
+  ]
+ }
+},
+{
+ "id": "nca139",
+ "t": "Lecture 4 · Coronary Arteries & Cardiac Nerves",
+ "s": "A 66-year-old woman with an inferior myocardial infarction develops a sinus rate of 42 beats per minute with normal P wave morphology and a constant PR interval. In the majority of people, the artery supplying the structure generating this rhythm arises from which of the following?",
+ "c": [
+  "Posterior interventricular artery",
+  "Left main coronary artery",
+  "Anterior interventricular artery",
+  "Left circumflex artery",
+  "Right coronary artery"
+ ],
+ "a": 4,
+ "e": "Normal P wave morphology with a constant PR interval places the problem at the sinoatrial node rather than in atrioventricular conduction, so the rhythm is a sinus bradycardia.\n\nThe sinoatrial nodal artery arises from the right coronary artery in roughly 60 percent of people and from the left circumflex artery in the remaining 40 percent. Since the right coronary artery is also the artery of the inferior wall in the right dominant majority, an inferior infarct and sinus bradycardia commonly occur together. The right coronary artery supplies the atrioventricular node as well in most people, which is why inferior infarcts cause the full range of bradyarrhythmias.\n\nTakeaway: The SA nodal artery comes from the right coronary artery in about 60 percent of people, which is why inferior infarcts cause sinus bradycardia.",
+ "w": [
+  "The posterior interventricular artery supplies the inferior wall and posterior septum but does not give the SA nodal branch.",
+  "The left main artery divides almost immediately into the anterior interventricular and circumflex arteries and supplies no node directly.",
+  "The anterior interventricular artery supplies the anterior wall and septum and gives no nodal branch.",
+  "The circumflex supplies the SA node in about 40 percent of people, so it is not the majority answer.",
+  ""
+ ],
+ "fig": [],
+ "xp": {
+  "ask": "The stem gives a sinus bradycardia in an inferior infarct and asks which artery supplies the structure responsible in most people. It is testing the blood supply of the SA node and separating it from AV nodal disease.",
+  "core": "First localise the rhythm. Normal P waves with a fixed PR interval means the atria are being depolarised normally from above and conduction to the ventricles is intact, so the slow rate is coming from the sinoatrial node itself. Then recall its supply: the SA nodal artery comes from the right coronary artery in about 60 percent of people and the circumflex in about 40 percent. The AV node comes from the right coronary artery in the right dominant majority. Because the right coronary artery is also the inferior wall artery, inferior infarction is the classic setting for both sinus bradycardia and AV block, sometimes compounded by the vagal Bezold-Jarisch reflex.",
+  "pick": [
+   "The posterior interventricular artery is tempting because it is the inferior wall vessel and this is an inferior infarct. But it does not give the SA nodal branch.",
+   "The left main is tempting as the parent of the left-sided arteries. But it is a very short trunk that supplies nothing directly.",
+   "The anterior interventricular artery is tempting because it supplies conducting tissue in the septum. But that is the bundle branches, not the SA node.",
+   "The circumflex is tempting because it genuinely supplies the SA node in a substantial minority. But the question asks for the majority.",
+   ""
+  ]
+ }
+},
+{
+ "id": "nca140",
+ "t": "Lecture 4 · Coronary Arteries & Cardiac Nerves",
+ "s": "During placement of a pacing lead, a catheter passed from the right atrium enters a wide venous channel in the posterior atrioventricular groove. Contrast injection shows it draining the great, middle and small cardiac veins. The orifice through which the catheter entered the atrium is located in which of the following positions?",
+ "c": [
+  "Between the openings of the superior and inferior venae cavae",
+  "Between the inferior vena cava and the tricuspid orifice",
+  "Within the fossa ovalis",
+  "At the apex of the right atrial appendage",
+  "In the anterior wall superior to the tricuspid orifice"
+ ],
+ "a": 1,
+ "e": "The channel described is the coronary sinus, which lies in the posterior part of the coronary sulcus and receives the great, middle and small cardiac veins, carrying most of the venous drainage of the heart wall.\n\nIts opening into the right atrium lies in the posteroinferior wall, between the orifice of the inferior vena cava and the tricuspid valve orifice, guarded by the rudimentary valve of the coronary sinus. That position is what an operator uses to cannulate the sinus when placing a left ventricular pacing lead for cardiac resynchronisation.\n\nThe remaining cardiac venous drainage reaches the chambers directly through the small anterior cardiac veins and the smallest cardiac veins, which is why occluding the coronary sinus does not stop all venous return from the myocardium.\n\nTakeaway: The coronary sinus opens into the right atrium between the inferior vena cava and the tricuspid orifice.",
+ "w": [
+  "Between the two caval openings lies the interatrial septum and the sinus venarum, not the coronary sinus orifice.",
+  "",
+  "The fossa ovalis is the remnant of the foramen ovale on the interatrial septum and is not a venous orifice.",
+  "The right atrial appendage is a blind muscular pouch and contains no venous opening.",
+  "The anterior wall above the tricuspid orifice holds no major venous opening and is close to the AV node and conducting tissue."
+ ],
+ "fig": [],
+ "xp": {
+  "ask": "The stem describes cannulating a wide channel in the posterior atrioventricular groove that receives the main cardiac veins, and asks where its atrial opening lies. It is testing the coronary sinus and the internal landmarks of the right atrium.",
+  "core": "The coronary sinus is the main collecting vein of the heart, lying in the posterior coronary sulcus and taking the great cardiac vein from the anterior interventricular groove, the middle cardiac vein from the posterior groove, and the small cardiac vein. It empties into the right atrium low and behind, between the inferior vena caval orifice and the tricuspid orifice. Knowing the right atrial landmarks in order matters for catheter work: superior vena cava above, inferior vena cava below, coronary sinus between the inferior cava and the valve, the fossa ovalis on the septum, and the triangle of Koch bounded by the sinus orifice, the septal cusp and the tendon of Todaro, with the AV node inside it.",
+  "pick": [
+   "Between the caval openings is tempting because both cavae are right atrial inflows. But that region is the smooth sinus venarum and the septum.",
+   "",
+   "The fossa ovalis is tempting because it is the best-known right atrial landmark. But it is a septal depression, not an orifice.",
+   "The atrial appendage is tempting because catheters do lodge there. But it is a blind pouch.",
+   "The anterior wall above the tricuspid orifice is tempting because it is near the valve. But no venous channel opens there."
+  ]
+ }
+},
+{
+ "id": "nca141",
+ "t": "Lecture 7 · Pleura, Trachea & Lungs",
+ "s": "An emergency tracheostomy is performed through the 2nd to 4th tracheal rings in the midline of the neck. Which of the following structures most often has to be divided or retracted to reach the trachea at this level?",
+ "c": [
+  "Thyroid isthmus",
+  "Left brachiocephalic vein",
+  "Oesophagus",
+  "Thyroid cartilage",
+  "Cricothyroid ligament"
+ ],
+ "a": 0,
+ "e": "The isthmus of the thyroid gland lies across the front of the trachea at the level of the 2nd, 3rd and 4th tracheal rings. A tracheostomy at that level therefore encounters it directly, and it is either retracted or divided between ligatures to expose the trachea.\n\nOther structures in the midline here include the inferior thyroid veins descending in front of the trachea and, in about 10 percent of people, a thyroid ima artery arising from the brachiocephalic trunk or aortic arch, both of which are sources of bleeding. In children the left brachiocephalic vein can rise above the jugular notch and is at risk if the dissection goes too low.\n\nA cricothyroidotomy is a different operation, made through the cricothyroid ligament above the isthmus, which is why it is quicker in an airway emergency.\n\nTakeaway: The thyroid isthmus crosses tracheal rings 2 to 4 and is divided or retracted in a tracheostomy.",
+ "w": [
+  "",
+  "The left brachiocephalic vein is a hazard only if the dissection extends low, particularly in children, and is not routinely encountered.",
+  "The oesophagus lies behind the trachea and is injured only if the posterior wall is breached.",
+  "The thyroid cartilage lies above the cricoid and is not in the path of a tracheostomy at this level.",
+  "The cricothyroid ligament is the route for a cricothyroidotomy, above the isthmus and above the tracheal rings."
+ ],
+ "fig": [],
+ "xp": {
+  "ask": "The stem specifies a tracheostomy through rings 2 to 4 and asks what must be divided or retracted. It is testing the midline layers of the neck at that precise level.",
+  "core": "Work down the midline. Skin, superficial fascia with the anterior jugular veins, investing fascia, then the strap muscles, which are separated rather than cut. Behind them is the pretracheal fascia and the thyroid gland, whose isthmus lies squarely across rings 2 to 4. That is why a tracheostomy at this level deals with the isthmus, and why the inferior thyroid veins and the occasional thyroid ima artery are the bleeding risks. Compare this with cricothyroidotomy, which enters higher through the cricothyroid ligament, above the gland entirely, and is therefore the faster emergency route.",
+  "pick": [
+   "",
+   "The left brachiocephalic vein is tempting because it is a real hazard in paediatric tracheostomy. But it is encountered only with a low dissection.",
+   "The oesophagus is tempting because it is immediately behind. But reaching it means having gone through the trachea.",
+   "The thyroid cartilage is tempting because it is the most palpable laryngeal landmark. But it sits above the cricoid and the tracheal rings.",
+   "The cricothyroid ligament is the strongest distractor, since it is genuinely incised in an emergency airway. But that is a cricothyroidotomy, at a higher level."
+  ]
+ }
+},
+{
+ "id": "nca142",
+ "t": "Lecture 5 · Posterior Mediastinum, Esophagus & Thoracic Duct",
+ "s": "A vein is traced ascending on the right side of the vertebral bodies in the posterior mediastinum. At the level of the 4th thoracic vertebra it arches forward over the root of the right lung to end in a larger vein. Which of the following does it join?",
+ "c": [
+  "Right subclavian vein",
+  "Inferior vena cava",
+  "Right internal jugular vein",
+  "Right brachiocephalic vein",
+  "Superior vena cava"
+ ],
+ "a": 4,
+ "e": "The vessel is the azygos vein. It begins in the abdomen from the ascending lumbar vein and the right subcostal vein, enters the thorax through the aortic hiatus, and ascends on the right side of the vertebral bodies, receiving the right posterior intercostal veins, the hemiazygos and accessory hemiazygos veins, and oesophageal and bronchial tributaries.\n\nAt about T4 it arches forward over the root of the right lung, forming the arch of the azygos vein, and drains into the posterior aspect of the superior vena cava just before that vessel enters the pericardium. That arch is a visible landmark at bronchoscopy and on a chest radiograph, and the level of its entry matters in superior vena caval obstruction, because a block above the arch still allows azygos drainage while a block below it forces reversed flow.\n\nTakeaway: The azygos vein arches over the right lung root at T4 and drains into the superior vena cava.",
+ "w": [
+  "The right subclavian vein drains the upper limb and joins the internal jugular to form the brachiocephalic vein.",
+  "The inferior vena cava is the origin of part of the azygos system in the abdomen, not its termination in the chest.",
+  "The internal jugular vein drains the head and neck and lies far above the azygos arch.",
+  "The right brachiocephalic vein is formed higher, by the union of the right subclavian and internal jugular veins.",
+  ""
+ ],
+ "fig": [],
+ "xp": {
+  "ask": "The stem describes a vein ascending on the right of the vertebral bodies that arches over the right lung root at T4, and asks what it joins. It is testing recognition of the azygos vein from its course.",
+  "core": "Three features identify the azygos vein: it runs vertically on the right side of the thoracic vertebral bodies, it collects the posterior intercostal veins and the hemiazygos system from the left, and it arches forward over the right lung root at about T4 to enter the superior vena cava. It links the inferior and superior caval systems, which is why it becomes a major collateral when either cava is obstructed. Whether it helps in superior vena caval obstruction depends on whether the block is above or below the arch.",
+  "pick": [
+   "The right subclavian vein is tempting as another right-sided tributary. But it belongs to the upper limb.",
+   "The inferior vena cava is tempting because the azygos system does communicate with it. But that connection is at its lower end in the abdomen.",
+   "The internal jugular vein is tempting as a major vein emptying into the same system. But it drains the head and joins much higher.",
+   "The right brachiocephalic vein is tempting because it is a large right-sided vein in the superior mediastinum. But it lies higher and is formed by the subclavian and jugular veins.",
+   ""
+  ]
+ }
+},
+{
+ "id": "nca143",
+ "t": "Lecture 6 · CVS Clinicals & Chest Radiology",
+ "s": "A posteroanterior chest radiograph is reviewed before reporting. The medial end of the right clavicle is 3 cm from the midline of the vertebral spinous processes while the left is 1 cm away. Which of the following conclusions is most appropriate?",
+ "c": [
+  "The film is taken in expiration",
+  "There is a right-sided pleural effusion",
+  "The film is adequately penetrated",
+  "The patient is rotated to the left",
+  "There is volume loss in the right lung"
+ ],
+ "a": 3,
+ "e": "Rotation is assessed on a frontal film by comparing the distance from the medial end of each clavicle to the spinous processes of the vertebrae. On a well-centred film those two distances are equal. If one clavicle is further from the midline, the patient is rotated so that the side of the clavicle that has moved away from the spinous processes has come forward.\n\nHere the right clavicle is further away, so the right side has rotated anteriorly, which is to say the patient is turned towards the left. Recognising rotation matters because it distorts the mediastinum and the cardiac silhouette, can mimic cardiomegaly or mediastinal widening, and makes apparent differences in lung transradiancy that may be mistaken for disease.\n\nPenetration, inspiration and the presence of effusion are judged by separate criteria: visibility of the thoracic spine behind the heart, the number of ribs visible above the diaphragm, and blunting of the costophrenic angles.\n\nTakeaway: Unequal clavicle to spinous process distances mean rotation, with the far clavicle on the side that has come forward.",
+ "w": [
+  "An expiratory film is identified by fewer than about nine posterior ribs above the diaphragm and an apparently widened mediastinum.",
+  "An effusion is identified by blunting of the costophrenic angle and a meniscus, not by clavicle asymmetry.",
+  "Penetration is judged by whether the vertebral bodies are visible through the cardiac shadow, not by clavicle position.",
+  "",
+  "Volume loss would be shown by crowded ribs, a raised hemidiaphragm and mediastinal shift towards the abnormal side."
+ ],
+ "fig": [],
+ "xp": {
+  "ask": "The stem gives unequal clavicle to spinous process distances on a frontal film and asks what to conclude. It is testing the technical adequacy checks that precede interpretation.",
+  "core": "Before reading any chest film, check rotation, inspiration and penetration, because each can fake disease. Rotation is measured by the distance from each medial clavicle to the spinous processes; equal means centred. If the right clavicle is further from the midline, the right side has swung forward, which is rotation to the left. Inspiration is judged by counting posterior ribs above the diaphragm, with about nine or ten expected. Penetration is judged by seeing the lower thoracic vertebrae through the heart. A rotated film shifts the mediastinum and makes one lung look blacker, which is exactly the appearance that gets misreported as effusion or pneumothorax.",
+  "pick": [
+   "An expiratory film is tempting as another technical fault. But that is judged by rib counting.",
+   "A pleural effusion is tempting because rotation alters apparent lung density. But an effusion blunts the costophrenic angle.",
+   "Adequate penetration is tempting because it is one of the standard adequacy checks. But it is assessed on the spine behind the heart.",
+   "",
+   "Volume loss is tempting because rotation can make one lung look different. But volume loss has its own signs, including a shifted mediastinum and raised hemidiaphragm."
+  ]
+ }
+},
+{
+ "id": "nca144",
+ "t": "Lecture 7 · Pleura, Trachea & Lungs",
+ "s": "A 68-year-old man with a squamous cell carcinoma of the left main bronchus is staged. Lymph from the tumour drains first to nodes at the hilum, then to nodes at the tracheal bifurcation, and then along the trachea. Lymph from these tracheal nodes on the left side finally reaches the venous system through which of the following?",
+ "c": [
+  "Right lymphatic duct",
+  "Left bronchomediastinal trunk",
+  "Cisterna chyli",
+  "Thoracic duct at the level of T5",
+  "Right bronchomediastinal trunk"
+ ],
+ "a": 1,
+ "e": "Pulmonary lymph drains in sequence from pulmonary nodes within the lung, to bronchopulmonary nodes at the hilum, to the inferior and superior tracheobronchial nodes around the carina, and then to the paratracheal nodes.\n\nFrom the paratracheal nodes the lymph is collected into a bronchomediastinal trunk on each side. The left bronchomediastinal trunk usually joins the thoracic duct near its termination at the left venous angle, while the right trunk usually joins the right lymphatic duct or opens independently into the right venous angle. The question specifies the left side, so the answer is the bronchomediastinal trunk draining into the thoracic duct.\n\nThis sequence is also why carcinoma of the lung can present with a palpable left supraclavicular node, since that is where the thoracic duct ends.\n\nTakeaway: Lung lymph passes hilar to tracheobronchial to paratracheal nodes, then by a bronchomediastinal trunk, on the left into the thoracic duct.",
+ "w": [
+  "The right lymphatic duct serves the right upper quadrant of the body, not the left side of the trachea.",
+  "",
+  "The cisterna chyli lies in the abdomen at about L1 and receives intestinal and lumbar trunks.",
+  "The thoracic duct does cross the midline at T5, but lymph from these nodes joins it near its termination rather than at that crossover.",
+  "The right bronchomediastinal trunk drains the right side, so it is the wrong side for this tumour."
+ ],
+ "fig": [],
+ "xp": {
+  "ask": "The stem traces lymph from a left bronchial tumour up the nodal chain and asks how it finally reaches the veins on the left. It is testing the lymphatic drainage of the lung and the asymmetry of the terminal trunks.",
+  "core": "The nodal sequence is worth knowing in order: intrapulmonary nodes, bronchopulmonary nodes at the hilum, tracheobronchial nodes at the carina, paratracheal nodes along the trachea. From there a bronchomediastinal trunk carries the lymph on each side. The two sides end differently, as everywhere in the lymphatic system: on the left the trunk joins the thoracic duct close to the left venous angle, while on the right it joins the right lymphatic duct or empties straight into the right venous angle. Because the thoracic duct ends in the left supraclavicular region, thoracic and abdominal cancers can announce themselves as a left supraclavicular node.",
+  "pick": [
+   "The right lymphatic duct is tempting because it is the other named terminal duct. But it drains the right head, neck, arm and thorax.",
+   "",
+   "The cisterna chyli is tempting because it is part of the same system. But it sits in the abdomen, upstream of the thoracic duct.",
+   "The thoracic duct at T5 is the strongest distractor, because the duct is the correct destination and T5 is a real landmark on it. But the trunk joins near the duct's termination, not at the crossover.",
+   "The right bronchomediastinal trunk is tempting because the trunk is the right structure. But the tumour is on the left."
+  ]
+ }
+},
+{
+ "id": "nca145",
+ "t": "Lecture 5 · Posterior Mediastinum, Esophagus & Thoracic Duct",
+ "s": "A 70-year-old man has progressive dysphagia, first for solids and later for liquids. Endoscopy shows a tumour 25 cm from the incisor teeth. At this distance the oesophagus is most likely being narrowed by its relation to which of the following?",
+ "c": [
+  "Cricopharyngeus muscle of the pharynx",
+  "Aortic arch and left main bronchus",
+  "Oesophageal hiatus of the diaphragm",
+  "Enlarged left atrium",
+  "Thoracic duct and azygos vein"
+ ],
+ "a": 1,
+ "e": "The oesophagus has three normal constrictions, and their distances from the incisor teeth are the way they are identified endoscopically. The first is at its origin, about 15 cm, where the cricopharyngeus forms the upper oesophageal sphincter. The second is about 22 to 27 cm, where the arch of the aorta crosses it and, just below, the left main bronchus crosses as well. The third is at the oesophageal hiatus in the diaphragm, about 38 to 40 cm.\n\nA lesion at 25 cm therefore sits at the aortic and bronchial constriction. These constrictions matter clinically because they are where swallowed foreign bodies lodge, where corrosive strictures form, and where carcinoma most often arises.\n\nTakeaway: Oesophageal constrictions sit at about 15 cm for cricopharyngeus, 22 to 27 cm for the aortic arch and left main bronchus, and 38 to 40 cm for the hiatus.",
+ "w": [
+  "Cricopharyngeus produces the constriction at about 15 cm, at the pharyngo-oesophageal junction.",
+  "",
+  "The oesophageal hiatus of the diaphragm narrows the oesophagus at about 38 to 40 cm from the incisors.",
+  "An enlarged left atrium indents the oesophagus but is not one of the three normal constrictions.",
+  "The thoracic duct and azygos vein run alongside the oesophagus but do not compress it."
+ ],
+ "fig": [],
+ "xp": {
+  "ask": "The stem gives an oesophageal tumour at 25 cm from the incisors and asks which relation narrows the oesophagus there. It is testing the three constrictions by their measured distances.",
+  "core": "Three constrictions, three distances. At roughly 15 cm, cricopharyngeus at the pharyngo-oesophageal junction. At roughly 22 to 27 cm, the aortic arch crossing from the left and the left main bronchus just below it. At roughly 38 to 40 cm, the diaphragmatic hiatus. The numbers are what make endoscopic reports interpretable, and the sites are clinically important because foreign bodies stick, strictures form and tumours cluster there. The left atrium is a relation of the oesophagus too, but it is not a normal constriction, which is the distinction the distractors test.",
+  "pick": [
+   "Cricopharyngeus is tempting because it is the first and best known constriction. But it is at about 15 cm, not 25 cm.",
+   "",
+   "The hiatus is tempting because dysphagia often suggests a lower lesion. But it is at about 38 to 40 cm.",
+   "An enlarged left atrium is the strongest distractor, since it really does lie against the oesophagus and can indent it. But it is not one of the normal constrictions, and nothing here suggests atrial enlargement.",
+   "The thoracic duct is tempting because it travels with the oesophagus. But it is a thin-walled lymphatic that compresses nothing."
+  ]
+ }
+},
+{
+ "id": "nca146",
+ "t": "Lecture 8 · Diaphragm",
+ "s": "A 58-year-old woman has heartburn and regurgitation. A barium study shows the gastro-oesophageal junction and a portion of the gastric cardia lying above the diaphragm, with the stomach in line with the oesophagus. Which of the following best describes this abnormality?",
+ "c": [
+  "Congenital posterolateral diaphragmatic hernia",
+  "Herniation through the caval opening at T8",
+  "Herniation through the sternocostal triangle",
+  "Paraoesophageal hernia with the junction in normal position",
+  "Sliding hiatal hernia through the oesophageal hiatus"
+ ],
+ "a": 4,
+ "e": "A sliding hiatal hernia is the common type, making up about 95 percent of hiatal hernias. The gastro-oesophageal junction itself slides upward through the oesophageal hiatus so that the junction and a portion of the cardia lie above the diaphragm, with the stomach remaining in line with the oesophagus, exactly as described.\n\nBecause the junction has moved above the diaphragm, the pinching action of the right crus on the oesophagus is lost and reflux is the typical symptom. In the much less common paraoesophageal or rolling hernia, the junction stays below the diaphragm while the fundus herniates alongside the oesophagus, so reflux is less prominent but strangulation is a real risk.\n\nTakeaway: Sliding hiatal hernia moves the gastro-oesophageal junction above the diaphragm and causes reflux, while a paraoesophageal hernia leaves the junction in place.",
+ "w": [
+  "A congenital posterolateral hernia through the foramen of Bochdalek presents in infancy with bowel in the chest and respiratory distress.",
+  "The caval opening transmits the inferior vena cava within the central tendon and is not a site of gastric herniation.",
+  "Herniation through the sternocostal triangle is a Morgagni hernia, an anterior defect usually containing omentum or colon.",
+  "A paraoesophageal hernia by definition leaves the gastro-oesophageal junction below the diaphragm, which contradicts the imaging here.",
+  ""
+ ],
+ "fig": [],
+ "xp": {
+  "ask": "The stem gives a barium study with the gastro-oesophageal junction above the diaphragm and the stomach in line with the oesophagus, and asks for the diagnosis. It is testing the distinction between the two kinds of hiatal hernia.",
+  "core": "The whole distinction rests on where the gastro-oesophageal junction sits. In a sliding hernia the junction itself migrates up through the oesophageal hiatus, dragging the cardia with it, so the stomach stays in line with the oesophagus, the crural pinch is lost, and reflux dominates. That is about 95 percent of cases. In a paraoesophageal or rolling hernia the junction stays anchored below the diaphragm while the fundus rolls up beside the oesophagus, so reflux is less of a feature but the herniated portion can twist or strangulate. The congenital hernias, Bochdalek posterolaterally and Morgagni anteriorly, are different lesions entirely and present in infancy or incidentally.",
+  "pick": [
+   "A Bochdalek hernia is tempting as a named diaphragmatic hernia. But it is congenital, posterolateral and presents in the newborn.",
+   "The caval opening is tempting because it is a real diaphragmatic aperture. But it lies in the central tendon and transmits the inferior vena cava.",
+   "A Morgagni hernia is tempting as another named defect. But it is anterior and does not involve the hiatus.",
+   "A paraoesophageal hernia is the strongest distractor, because it is the other hiatal hernia and the stem is clearly describing a hernia at the hiatus. But its defining feature is a junction that stays below the diaphragm.",
+   ""
+  ]
+ }
+},
+{
+ "id": "nca147",
+ "t": "Lecture 2 · Middle Mediastinum: Pericardium & Heart",
+ "s": "A 20-year-old man is struck in the chest by a baseball travelling at high speed and sustains a cardiac contusion. The chamber lying immediately behind the body of the sternum, and therefore most often injured in blunt anterior chest trauma, is which of the following?",
+ "c": [
+  "Right ventricle",
+  "Right atrium",
+  "Pulmonary trunk",
+  "Left atrium",
+  "Left ventricle"
+ ],
+ "a": 0,
+ "e": "The heart is rotated so that the right ventricle faces forwards. It forms most of the sternocostal surface, lying directly behind the body of the sternum and the left parasternal costal cartilages, which makes it the chamber most often contused in blunt anterior chest trauma.\n\nThe same relationship explains several other things. The right ventricle is the chamber entered by a subxiphoid pericardiocentesis needle if it is advanced too far, it is the chamber at risk in sternal fractures, and it is the chamber that an anterior stab wound reaches first.\n\nThe other chambers lie away from the front: the left atrium is the most posterior, abutting the oesophagus, the left ventricle forms the left border and the apex, and the right atrium forms the right border.\n\nTakeaway: The right ventricle is the most anterior chamber and the one injured in blunt anterior chest trauma.",
+ "w": [
+  "",
+  "The right atrium forms the right border of the heart and lies to the right of the sternum.",
+  "The pulmonary trunk is a great vessel arising from the right ventricle, not a chamber.",
+  "The left atrium is the most posterior chamber and lies against the oesophagus.",
+  "The left ventricle forms the left border and apex rather than the sternocostal surface."
+ ],
+ "fig": [],
+ "xp": {
+  "ask": "The stem gives blunt anterior chest trauma with cardiac contusion and asks which chamber lies behind the sternum. It is testing the orientation of the heart in the chest.",
+  "core": "The heart sits obliquely, rotated so that right-sided structures face forward and left-sided structures face back. The right ventricle is the most anterior chamber and makes up most of the surface against the sternum and left costal cartilages. The left atrium is the most posterior, which is why it indents the oesophagus when enlarged. The left ventricle is lateral and forms the apex, the right atrium forms the right border. This single arrangement answers a whole family of questions: blunt trauma and sternal fracture injure the right ventricle, mitral stenosis causes dysphagia through the left atrium, and the apex beat reflects the left ventricle.",
+  "pick": [
+   "",
+   "The right atrium is tempting because it is also a right-sided chamber. But it forms the right border, not the anterior surface.",
+   "The pulmonary trunk is tempting because it is anterior too. But it is a vessel, and the question asks for a chamber.",
+   "The left atrium is tempting because it is a commonly asked chamber. But it is at the opposite extreme, the most posterior.",
+   "The left ventricle is tempting because it is the thickest and most clinically discussed chamber. But it lies to the left and forms the apex."
+  ]
+ }
+},
+{
+ "id": "nca148",
+ "t": "Lecture 3 · Superior Mediastinum & Mediastinal Divisions",
+ "s": "A mediastinal mass is found on computed tomography lying behind the manubrium and in front of the aortic arch and its branches, above the plane of the sternal angle. A mass in this location in a young adult is most likely to arise from which of the following?",
+ "c": [
+  "Oesophagus",
+  "Descending thoracic aorta",
+  "Thymus",
+  "Sympathetic chain",
+  "Left atrium"
+ ],
+ "a": 2,
+ "e": "The plane of the sternal angle, at T4 to T5, divides the superior mediastinum above from the inferior mediastinum below, and the inferior mediastinum is further divided into anterior, middle and posterior parts.\n\nThe region described, behind the manubrium and in front of the great vessels, is the anterior portion of the superior mediastinum continuous with the anterior mediastinum. In a young adult the thymus is the structure that occupies it, and thymoma, thymic hyperplasia and lymphoma are the lesions found there. The classic list for anterior mediastinal masses is the four Ts, thymoma, thyroid, teratoma and terrible lymphoma.\n\nThe posterior mediastinum, by contrast, contains the oesophagus, descending aorta, thoracic duct, azygos system and sympathetic chains, so masses there are neurogenic tumours, oesophageal lesions and aortic pathology.\n\nTakeaway: Anterior and superior mediastinal masses come from the thymus, thyroid, germ cells or lymph nodes.",
+ "w": [
+  "The oesophagus lies posteriorly, behind the trachea and the great vessels.",
+  "The descending thoracic aorta is a posterior mediastinal structure below the arch.",
+  "",
+  "The sympathetic chain lies posteriorly on the rib heads and gives rise to posterior neurogenic tumours.",
+  "The left atrium is in the middle mediastinum, within the pericardium and below the sternal angle plane."
+ ],
+ "fig": [],
+ "xp": {
+  "ask": "The stem places a mass behind the manubrium and in front of the aortic arch in a young adult, and asks its likely origin. It is testing mediastinal compartments used to narrow a differential.",
+  "core": "Divide the mediastinum at the sternal angle plane. Above is the superior mediastinum, holding the arch and its branches, trachea, oesophagus, thymic remnant and thoracic duct. Below, the anterior compartment lies in front of the pericardium, the middle compartment is the pericardium and its contents, and the posterior compartment lies behind. Location then predicts pathology. Anteriorly and superiorly in front of the great vessels, think thymoma, thyroid, teratoma and lymphoma. In the middle, think pericardial and vascular lesions and nodal disease. Posteriorly, think neurogenic tumours from the sympathetic chain and intercostal nerves, along with oesophageal and aortic disease.",
+  "pick": [
+   "The oesophagus is tempting because it does pass through the superior mediastinum. But it lies behind the trachea and great vessels, not in front of them.",
+   "The descending aorta is tempting as a great vessel. But it lies posteriorly and below the arch.",
+   "",
+   "The sympathetic chain is tempting because neurogenic tumours are a classic mediastinal mass. But they are posterior.",
+   "The left atrium is tempting because the heart is central. But it is in the middle mediastinum, below this plane."
+  ]
+ }
+},
+{
+ "id": "nca149",
+ "t": "Lecture 7 · Pleura, Trachea & Lungs",
+ "s": "A patient with chronic bronchiectasis has a large haemoptysis. Bronchial artery embolisation is planned. The vessels to be embolised most commonly arise from which of the following?",
+ "c": [
+  "Internal thoracic artery",
+  "Pulmonary arteries at the hilum",
+  "Subclavian artery",
+  "Pulmonary trunk",
+  "Descending thoracic aorta"
+ ],
+ "a": 4,
+ "e": "The lungs have two blood supplies. The pulmonary arteries carry deoxygenated blood for gas exchange, while the bronchial arteries carry oxygenated blood at systemic pressure to nourish the bronchi, the walls of the pulmonary vessels and the visceral pleura.\n\nThe bronchial arteries usually arise directly from the descending thoracic aorta, with one on the right commonly arising from the third posterior intercostal artery and two on the left arising from the aorta itself. Because they are systemic vessels, bleeding from them is brisk, which is why the great majority of large haemoptyses come from the bronchial rather than the pulmonary circulation, and why they are the target of embolisation.\n\nVenous drainage is also dual. Bronchial veins from the larger airways drain into the azygos and hemiazygos systems, while blood from the smaller airways returns through pulmonary veins, contributing to the normal physiological shunt.\n\nTakeaway: Bronchial arteries arise from the descending thoracic aorta, carry systemic pressure, and cause most large haemoptyses.",
+ "w": [
+  "The internal thoracic artery supplies the anterior chest wall and pericardium, not the bronchial tree.",
+  "The pulmonary arteries supply the alveolar capillary bed rather than the airway walls, and bleed at low pressure.",
+  "The subclavian artery supplies the upper limb and neck, and reaches the thorax only through branches to the chest wall.",
+  "The pulmonary trunk carries deoxygenated blood to the lungs for gas exchange and gives no bronchial branches.",
+  ""
+ ],
+ "fig": [],
+ "xp": {
+  "ask": "The stem gives a large haemoptysis treated by bronchial artery embolisation and asks where those arteries arise. It is testing the dual blood supply of the lung and why the systemic half matters clinically.",
+  "core": "Keep the two circulations apart. The pulmonary arteries bring deoxygenated blood from the right ventricle to the alveoli at low pressure, around a fifth of systemic. The bronchial arteries are systemic branches of the descending thoracic aorta that nourish the airway walls, the vessel walls and the visceral pleura at full arterial pressure. That pressure difference is the clinical point: a bronchial artery eroded by bronchiectasis, tuberculosis or tumour bleeds heavily, so it accounts for most massive haemoptysis and is the vessel embolised. Their drainage is split too, with the large airways returning to the azygos system and the small ones into pulmonary veins as part of the normal shunt.",
+  "pick": [
+   "The internal thoracic artery is tempting because it is a systemic artery inside the chest. But it supplies the chest wall and pericardium.",
+   "The pulmonary arteries at the hilum are tempting because they enter the lung alongside the bronchi. But they supply alveoli at low pressure, which is why they rarely cause massive bleeding.",
+   "The subclavian artery is tempting because some bronchial supply variants come from nearby branches. But it is not the usual origin.",
+   "The pulmonary trunk is tempting because it is the main artery to the lungs. But it belongs to the gas exchange circulation.",
+   ""
+  ]
+ }
+}
+]
+},
+{
+ "course": "crs",
+ "subject": "Embryology",
+ "name": "CRS Embryology · NBME",
+ "prefix": "nce1",
+ "note": "NBME-style questions for the cardiovascular and respiratory embryology guide · grows each lecture",
+ "qs": [
+  {
+   "id": "nce11",
+   "t": "Heart Tube & Sinus Venosus",
+   "s": "During echocardiography of a newborn the smooth-walled posterior portion of the right atrium is distinguished from its trabeculated anterior portion. The smooth portion is derived from which of the following?",
+   "c": [
+    "Right sinus venosus horn",
+    "Left sinus venosus horn",
+    "Primitive atrium and auricle",
+    "Right common cardinal vein",
+    "Bulbus cordis and conus"
+   ],
+   "a": 0,
+   "e": "The right atrium is built from two sources, and the boundary between them persists in the adult. The right horn of the sinus venosus is absorbed into the atrium and becomes its smooth posterior wall, the sinus venarum, which receives the venae cavae and the coronary sinus. The primitive atrium remains as the trabeculated anterior part, including the right auricle.\n\nThe junction of the two is marked internally by the crista terminalis and externally by the sulcus terminalis. The left horn of the sinus venosus has a quite different fate: it regresses to become the coronary sinus.\n\nTakeaway: Right horn of sinus venosus becomes the smooth sinus venarum, primitive atrium becomes the trabeculated part, and the crista terminalis is the join.",
+   "w": [
+    "",
+    "The left sinus venosus horn regresses and becomes the coronary sinus rather than atrial wall.",
+    "The primitive atrium becomes the trabeculated anterior part and the auricle, not the smooth posterior part.",
+    "The right common cardinal vein contributes to the superior vena cava, not to the atrial wall itself.",
+    "The bulbus cordis and its conus contribute to the outflow tracts rather than to the atrial wall."
+   ],
+   "fig": [],
+   "xp": {
+    "ask": "The stem contrasts the smooth posterior and trabeculated anterior parts of the right atrium and asks the origin of the smooth part. It is testing the dual origin of the atria.",
+    "core": "Both atria end up with a smooth part and a rough part, and in both the smooth part comes from absorbed venous tissue. On the right, the right horn of the sinus venosus is taken into the wall as the sinus venarum, leaving the primitive atrium as the trabeculated auricle, with the crista terminalis between them. On the left, the absorbed pulmonary veins give the smooth part. The left horn of the sinus venosus has nothing to do with wall at all: it shrinks down to the coronary sinus.",
+    "pick": [
+     "",
+     "The left horn is tempting because it is the obvious partner of the right horn. But its fate is the coronary sinus.",
+     "The primitive atrium is tempting because it is literally the embryonic atrium. But it supplies the rough part.",
+     "The right common cardinal vein is tempting because it is a right-sided venous structure absorbed in this region. But it becomes part of the superior vena cava.",
+     "The bulbus cordis is tempting as a heart tube segment. But it belongs to the outflow end."
+    ]
+   }
+  },
+  {
+   "id": "nce12",
+   "t": "Heart Tube & Sinus Venosus",
+   "s": "A 48-year-old man undergoing pacemaker implantation is found to have a markedly dilated coronary sinus, and contrast injected into the left arm enters the right atrium through it. Failure of which of the following to regress best explains this finding?",
+   "c": [
+    "Right anterior cardinal vein",
+    "Left anterior cardinal vein",
+    "Left posterior cardinal vein",
+    "Right common cardinal vein",
+    "Left vitelline vein"
+   ],
+   "a": 1,
+   "e": "The superior vena cava forms from the right common cardinal vein and the right anterior cardinal vein. On the left, the anterior cardinal vein normally regresses once a cross-connection to the right side forms, and that cross-connection becomes the left brachiocephalic vein.\n\nIf the left anterior cardinal vein instead persists, a second, left-sided superior vena cava results. It drains downward into the coronary sinus, which dilates to accommodate the extra flow. This is the commonest thoracic venous anomaly and is usually found incidentally during line or lead placement, exactly as described here.\n\nTakeaway: A persistent left anterior cardinal vein gives a left superior vena cava draining into a dilated coronary sinus.",
+   "w": [
+    "The right anterior cardinal vein normally persists as part of the superior vena cava, so its persistence is not an anomaly.",
+    "",
+    "The left posterior cardinal vein regresses and contributes only small remnants, not a caval channel.",
+    "The right common cardinal vein normally persists as part of the superior vena cava.",
+    "The vitelline veins form the portal system and part of the inferior vena cava, not a thoracic cava."
+   ],
+   "fig": [],
+   "xp": {
+    "ask": "The stem gives a dilated coronary sinus receiving contrast from the left arm and asks which embryonic vein failed to regress. It is testing the cardinal vein system.",
+    "core": "The cardinal veins drain the body wall. Each side has an anterior and a posterior cardinal vein joining as a common cardinal vein that empties into its sinus horn. The right side persists: right common cardinal plus right anterior cardinal become the superior vena cava. The left side normally breaks up, with a cross-connection becoming the left brachiocephalic vein and the medial half of the left common cardinal contributing to the coronary sinus. When the left anterior cardinal vein fails to regress, it stays as a left superior vena cava that empties into the coronary sinus, which is why the sinus is dilated and why left arm contrast arrives through it.",
+    "pick": [
+     "The right anterior cardinal vein is tempting because it is the mirror image. But it is meant to persist, as part of the superior vena cava.",
+     "",
+     "The left posterior cardinal vein is tempting as another left-sided vein that regresses. But its remnants are small and it does not form a cava.",
+     "The right common cardinal vein is tempting for the same reason as the right anterior. But its persistence is normal.",
+     "The left vitelline vein is tempting because vitelline veins do regress asymmetrically. But they belong to the portal and hepatic system."
+    ]
+   }
+  },
+  {
+   "id": "nce13",
+   "t": "Atrial Septation",
+   "s": "An otherwise well 3-year-old girl has a wide fixed splitting of the second heart sound and a systolic murmur. Echocardiography shows a defect in the middle of the interatrial septum at the site of the fossa ovalis, with normal atrioventricular valves. Which of the following best explains this defect?",
+   "c": [
+    "Failure of the pulmonary veins to be absorbed",
+    "Failure of the septum primum to fuse with the endocardial cushions",
+    "Excessive resorption of the septum primum",
+    "Failure of the muscular interventricular septum to grow",
+    "Absence of the septum secundum with an intact septum primum"
+   ],
+   "a": 2,
+   "e": "The septum primum grows down from the roof of the common atrium towards the endocardial cushions. The gap beneath its free edge is the foramen primum, which closes when the septum primum fuses with the cushions. Before that happens, programmed resorption in the upper part of the septum primum creates the foramen secundum, so that right to left shunting can continue.\n\nIf that resorption is excessive, the septum primum is left too short to cover the foramen ovale once the septum secundum grows down beside it. The result is an ostium secundum defect, situated centrally at the fossa ovalis with normal atrioventricular valves, which is the commonest atrial septal defect and matches this presentation.\n\nTakeaway: Ostium secundum defect comes from excessive resorption of the septum primum and sits centrally at the fossa ovalis.",
+   "w": [
+    "Failure of pulmonary vein absorption affects the smooth wall of the left atrium and causes anomalous venous drainage, not a septal defect.",
+    "Failure of the septum primum to fuse with the cushions gives an ostium primum defect, low in the septum and usually with atrioventricular valve abnormalities.",
+    "",
+    "Failure of the muscular interventricular septum produces a ventricular, not an atrial, septal defect.",
+    "Absence of the septum secundum alone is rare and would not produce a defect localised at the fossa ovalis in this way."
+   ],
+   "fig": [],
+   "xp": {
+    "ask": "The stem gives a central atrial septal defect at the fossa ovalis with normal atrioventricular valves and asks the mechanism. It is testing the two-septum, two-foramen sequence of atrial septation.",
+    "core": "Follow the order. Septum primum descends from the roof, leaving the foramen primum below it. Resorption high in the septum primum opens the foramen secundum before the foramen primum closes by fusion with the endocardial cushions, so the shunt is never interrupted. Septum secundum then grows down on the right of the septum primum, leaving the foramen ovale, which the flap of septum primum covers from the left. Each defect maps onto one step: too much resorption gives a secundum defect at the centre, failure of fusion with the cushions gives a primum defect low down with valve involvement, and a flap that simply never seals after birth is a patent foramen ovale.",
+    "pick": [
+     "Failure of pulmonary vein absorption is tempting because it affects the left atrium. But it causes anomalous drainage rather than a hole in the septum.",
+     "Failure of fusion with the cushions is the strongest distractor, because it is the other classic septum primum error. But that produces a low primum defect with atrioventricular valve abnormalities, and the valves here are normal.",
+     "",
+     "Failure of the muscular interventricular septum is tempting because septation errors sound alike. But it is a ventricular defect.",
+     "Absence of the septum secundum is tempting because the defect sits where the foramen ovale is. But the septum secundum is present in a secundum defect, and the shortfall is in the primum."
+    ]
+   }
+  },
+  {
+   "id": "nce14",
+   "t": "Atrial Septation",
+   "s": "A newborn with Down syndrome has a holosystolic murmur, and echocardiography shows a single common atrioventricular valve with a defect in the lower interatrial septum continuous with a defect in the upper interventricular septum. Faulty development of which of the following best explains all of these findings?",
+   "c": [
+    "Right venous valve",
+    "Septum secundum",
+    "Trunco-conal swellings",
+    "Endocardial cushions",
+    "Muscular interventricular septum"
+   ],
+   "a": 3,
+   "e": "The endocardial cushions grow towards each other in the atrioventricular canal and fuse to form the septum intermedium. That single structure does three jobs: it divides the common atrioventricular canal into separate right and left orifices, it closes the foramen primum by fusing with the septum primum, and it contributes the membranous part of the interventricular septum by meeting the muscular septum from below.\n\nWhen the cushions fail, all three jobs fail together. The result is an atrioventricular septal defect, with a common atrioventricular valve, a low atrial defect and a high ventricular defect in continuity, which is the lesion strongly associated with trisomy 21.\n\nTakeaway: Endocardial cushions divide the AV canal, close the foramen primum and complete the membranous interventricular septum, so their failure produces an AV septal defect.",
+   "w": [
+    "The right venous valve becomes the crista terminalis and the valves of the inferior vena cava and coronary sinus.",
+    "The septum secundum forms the thick limb of the atrial septum around the foramen ovale and has no role in the atrioventricular valves.",
+    "The trunco-conal swellings divide the outflow tract and give lesions such as tetralogy of Fallot and transposition.",
+    "",
+    "The muscular interventricular septum grows up from the ventricular floor and its failure gives an isolated muscular defect."
+   ],
+   "fig": [],
+   "xp": {
+    "ask": "The stem gives a common atrioventricular valve with contiguous atrial and ventricular defects in a child with Down syndrome, and asks what failed. It is testing the several roles of the endocardial cushions.",
+    "core": "The endocardial cushions sit in the middle of the developing heart, at the crossroads of the atrial septum, the ventricular septum and the atrioventricular valves. Fusing, they become the septum intermedium and split the single atrioventricular canal into two orifices, they provide the surface that the septum primum fuses with to close the foramen primum, and they close the last gap in the interventricular septum as the membranous part. A single embryological failure therefore produces a lesion spanning all three regions, which is why an atrioventricular septal defect looks like several defects at once and why it is the classic cardiac lesion of trisomy 21.",
+    "pick": [
+     "The right venous valve is tempting as another septation-related structure. But it forms the crista terminalis and venous valves.",
+     "The septum secundum is tempting because the atrial septum is involved. But it builds the rim of the foramen ovale and would not disturb the valves.",
+     "The trunco-conal swellings are tempting because they also derive from migrating cells and cause well-known defects. But their territory is the outflow tract.",
+     "",
+     "The muscular interventricular septum is tempting because there is a ventricular defect. But an isolated muscular defect would not involve the atrial septum or the valves."
+    ]
+   }
+  },
+  {
+   "id": "nce15",
+   "t": "Outflow Tract & Great Vessels",
+   "s": "A newborn is cyanotic from birth. Echocardiography shows a single large vessel arising from the base of the heart overriding a ventricular septal defect and giving rise to both the coronary arteries and the pulmonary arteries. Failure of which of the following best explains this?",
+   "c": [
+    "Resorption of the septum primum",
+    "Regression of the right dorsal aorta",
+    "Absorption of the sinus venosus",
+    "Fusion of the endocardial cushions",
+    "Formation of the spiral septum"
+   ],
+   "a": 4,
+   "e": "The outflow tract is divided by the trunco-conal swellings, which fuse into the spiral aorticopulmonary septum and separate the truncus arteriosus into the aorta and the pulmonary trunk. The same swellings complete the membranous interventricular septum and contribute to the semilunar valves.\n\nIf the septum fails to form at all, the truncus never divides and a single arterial trunk arises from the heart, giving off coronary, pulmonary and systemic branches, always accompanied by a ventricular septal defect because the membranous septum is also incomplete. This is persistent truncus arteriosus. If the septum forms but fails to spiral, the result instead is transposition of the great arteries.\n\nTakeaway: No aorticopulmonary septum gives persistent truncus arteriosus, while a septum that fails to spiral gives transposition.",
+   "w": [
+    "Resorption of the septum primum relates to atrial septation and produces an ostium secundum defect.",
+    "Regression of the right dorsal aorta is a normal event, and its persistence causes vascular ring anomalies instead.",
+    "Absorption of the sinus venosus builds the smooth right atrial wall and has no role in the outflow tract.",
+    "Endocardial cushion failure gives an atrioventricular septal defect with a common valve, not a single arterial trunk.",
+    ""
+   ],
+   "fig": [],
+   "xp": {
+    "ask": "The stem describes a single arterial trunk over a ventricular septal defect and asks what failed. It is testing the aorticopulmonary septum and the family of conotruncal lesions.",
+    "core": "One structure, several diseases. The trunco-conal swellings fuse into a spiral septum that divides the common outflow into aorta and pulmonary trunk, finishes the membranous interventricular septum and forms the semilunar valves. Read the defects off the failure mode. No septum at all means the trunk never divides, giving persistent truncus arteriosus with an obligatory ventricular septal defect. A septum that forms straight instead of spiralling gives transposition, with the aorta off the right ventricle. Unequal division gives tetralogy of Fallot, with a narrow pulmonary outflow, an overriding aorta, a ventricular septal defect and consequent right ventricular hypertrophy. Neural crest cells drive all of it.",
+    "pick": [
+     "Resorption of the septum primum is tempting as another septation step. But it concerns the atria.",
+     "Regression of the right dorsal aorta is tempting because it is a real asymmetry in arterial development. But it does not affect outflow division.",
+     "Absorption of the sinus venosus is tempting as a major remodelling event. But it is venous.",
+     "Endocardial cushion fusion is tempting because a ventricular septal defect is present. But cushion failure centres on the atrioventricular valves.",
+     ""
+    ]
+   }
+  },
+  {
+   "id": "nce16",
+   "t": "Outflow Tract & Great Vessels",
+   "s": "A 9-month-old boy has episodes in which he becomes deeply cyanotic and then squats, after which he improves. Echocardiography shows pulmonary stenosis, right ventricular hypertrophy, a ventricular septal defect and an aorta that overrides the septum. Abnormal migration of which of the following cell populations is the underlying cause?",
+   "c": [
+    "Neural crest cells",
+    "Splanchnic mesoderm",
+    "Intermediate mesoderm",
+    "Primordial germ cells",
+    "Paraxial mesoderm"
+   ],
+   "a": 0,
+   "e": "Tetralogy of Fallot comprises pulmonary stenosis, right ventricular hypertrophy, a ventricular septal defect and an overriding aorta. All four follow from one event: incomplete migration of neural crest cells into the outflow tract, so that the trunco-conal swellings and the spiral septum form badly.\n\nThe septum then divides the outflow unequally, giving a narrow pulmonary outflow and a wide aortic one that sits over the septal defect. The right ventricle hypertrophies because it is working against the stenosis, which makes it the one feature that is a consequence rather than a primary malformation.\n\nNeural crest involvement is also why conotruncal anomalies cluster with other neural crest problems in DiGeorge syndrome.\n\nTakeaway: Tetralogy of Fallot follows incomplete neural crest migration producing a maldivided outflow tract.",
+   "w": [
+    "",
+    "Splanchnic mesoderm forms the heart tube and myocardium itself, but it does not septate the outflow.",
+    "Intermediate mesoderm forms the urogenital system and contributes nothing to the cardiac outflow tract.",
+    "Primordial germ cells migrate to the gonads and take no part in cardiac development.",
+    "Paraxial mesoderm forms somites and gives rise to the axial skeleton and skeletal muscle."
+   ],
+   "fig": [],
+   "xp": {
+    "ask": "The stem gives the four features of tetralogy of Fallot with hypercyanotic spells and asks which cells migrated abnormally. It is testing the neural crest contribution to the outflow tract.",
+    "core": "Neural crest cells migrate from the hindbrain into the pharyngeal arches and the cardiac outflow tract, where they populate the trunco-conal swellings that fuse into the spiral septum. Migrate incompletely and the septum divides the outflow unevenly: a narrow pulmonary side, a wide aorta that straddles an unfinished membranous septum, and a right ventricle that thickens in response. That is all four parts of the tetralogy from one defect. The same cell population explains why these lesions appear alongside thymic and parathyroid failure in DiGeorge syndrome, since all are neural crest derivatives of the pharyngeal apparatus.",
+    "pick": [
+     "",
+     "Splanchnic mesoderm is the strongest distractor, since it genuinely forms the heart tube and myocardium. But the outflow septation is a neural crest job.",
+     "Intermediate mesoderm is tempting as a named mesodermal division. But it is urogenital.",
+     "Primordial germ cells are tempting because they are a famously migratory population. But they go to the gonads.",
+     "Paraxial mesoderm is tempting because mesoderm builds most of the heart. But paraxial mesoderm makes somites."
+    ]
+   }
+  },
+  {
+   "id": "nce17",
+   "t": "Aortic Arch Derivatives",
+   "s": "During development a bud arises from the third arch artery on each side. The artery formed from this bud is which of the following?",
+   "c": [
+    "Internal carotid artery",
+    "External carotid artery",
+    "Common carotid artery",
+    "Maxillary artery",
+    "Stapedial artery"
+   ],
+   "a": 1,
+   "e": "The third arch artery gives rise to the common carotid artery and the proximal part of the internal carotid artery, with the rest of the internal carotid coming from the dorsal aorta above it. The external carotid artery is different: it grows as a bud from the third arch artery.\n\nThe drawing of this is deliberately confusing, because the internal carotid appears to run laterally and the external medially, so the fact worth holding onto is simply that the bud becomes the external carotid.\n\nThe first and second arches leave only remnants, the maxillary artery from the first and the stapedial artery from the second, in alphabetical order to match their numbers.\n\nTakeaway: The external carotid artery arises as a bud from the third arch artery.",
+   "w": [
+    "The internal carotid comes from the third arch artery itself and the dorsal aorta above it, not from the bud.",
+    "",
+    "The common carotid is formed from the third arch artery proper.",
+    "The maxillary artery is the remnant of the first arch artery.",
+    "The stapedial artery is the remnant of the second arch artery."
+   ],
+   "fig": [],
+   "xp": {
+    "ask": "The stem asks which artery forms from the bud off the third arch artery. It is testing a specific detail of arch derivatives that is easy to invert.",
+    "core": "Keep the third arch straight. The arch artery itself becomes the common carotid and continues as the proximal internal carotid, which is completed by the dorsal aorta beyond it. The external carotid is an outgrowth, a bud, from that arch artery. Because the internal carotid appears to take the outer path in most diagrams while the external appears to go inward, the geometry misleads, so learn the sentence rather than the picture: the bud is the external carotid. Around it, arch one leaves the maxillary artery, arch two leaves the stapedial artery, arch five disappears, arch four on the left becomes part of the aortic arch and on the right the right subclavian, and arch six becomes the pulmonary arteries with the left distal part persisting as the ductus arteriosus.",
+    "pick": [
+     "The internal carotid is the strongest distractor, because it is the other carotid and it does come from the third arch region. But it comes from the arch artery and the dorsal aorta, not the bud.",
+     "",
+     "The common carotid is tempting because it is the main third arch derivative. But it is the arch artery itself.",
+     "The maxillary artery is tempting as a named arch remnant. But it belongs to the first arch.",
+     "The stapedial artery is tempting for the same reason. But it belongs to the second arch."
+    ]
+   }
+  },
+  {
+   "id": "nce18",
+   "t": "Aortic Arch Derivatives",
+   "s": "A newborn has a vascular ring causing stridor, and imaging shows an aberrant right subclavian artery arising as the last branch of the aortic arch and passing behind the oesophagus. Abnormal persistence or regression involving which of the following best explains the course of this vessel?",
+   "c": [
+    "Third pharyngeal arch artery",
+    "Left fourth arch artery",
+    "Right fourth arch artery",
+    "Right sixth arch artery",
+    "Left sixth arch artery"
+   ],
+   "a": 2,
+   "e": "Normally the right fourth arch artery becomes the proximal right subclavian artery, which is why the right subclavian arises from the brachiocephalic trunk rather than from the arch itself. The right dorsal aorta beyond it regresses.\n\nIf instead the right fourth arch regresses and the distal right dorsal aorta persists, the right subclavian artery arises from the descending aorta as the most distal arch branch and must cross the midline behind the oesophagus to reach the right arm. That retro-oesophageal course is what produces dysphagia lusoria and, with other anomalies, a vascular ring.\n\nTakeaway: The right fourth arch artery normally becomes the proximal right subclavian, and its abnormal regression gives an aberrant retro-oesophageal right subclavian artery.",
+   "w": [
+    "The third pharyngeal arch artery forms the carotid system and has no role in subclavian development.",
+    "The left fourth arch artery becomes part of the arch of the aorta, and its loss would affect the arch itself rather than the subclavian.",
+    "",
+    "The right sixth arch artery gives the right pulmonary artery and its distal part normally degenerates.",
+    "The left sixth arch artery gives the left pulmonary artery and persists distally as the ductus arteriosus."
+   ],
+   "fig": [],
+   "xp": {
+    "ask": "The stem gives an aberrant right subclavian artery arising distally and running behind the oesophagus, and asks which arch is involved. It is testing arch four asymmetry.",
+    "core": "The fourth arches are the systemic pair, and they do different things on each side. On the left, arch four becomes part of the arch of the aorta. On the right, arch four becomes the proximal right subclavian artery, with the rest of that vessel coming from the right dorsal aorta and the seventh intersegmental artery, and the right dorsal aorta beyond the subclavian regressing. Swap those events, so the fourth arch regresses and the distal dorsal aorta stays, and the right subclavian ends up arising from the descending aorta and crossing behind the oesophagus to reach the arm, which compresses the oesophagus and causes dysphagia lusoria.",
+    "pick": [
+     "The third arch is tempting as the neighbouring arch. But it builds the carotids.",
+     "The left fourth arch is tempting because it is the other half of the same pair. But it makes the aortic arch itself.",
+     "",
+     "The right sixth arch is tempting because right-sided regression is a theme here. But it concerns the pulmonary artery.",
+     "The left sixth arch is tempting because the ductus arteriosus is part of many vascular rings. But it is not what carries the subclavian."
+    ]
+   }
+  },
+  {
+   "id": "nce19",
+   "t": "Fetal Circulation",
+   "s": "In a normal fetus, the most highly oxygenated blood returning from the placenta bypasses the hepatic sinusoids and reaches the inferior vena cava directly. The structure permitting this becomes which of the following after birth?",
+   "c": [
+    "Medial umbilical ligament",
+    "Fossa ovalis",
+    "Ligamentum teres hepatis",
+    "Ligamentum venosum",
+    "Ligamentum arteriosum"
+   ],
+   "a": 3,
+   "e": "Oxygenated blood returns from the placenta in the left umbilical vein. Most of it is shunted past the liver through the ductus venosus into the inferior vena cava, so that well-oxygenated blood reaches the heart quickly.\n\nAfter birth the ductus venosus closes and becomes the ligamentum venosum. The left umbilical vein itself becomes the ligamentum teres hepatis in the free edge of the falciform ligament, the ductus arteriosus becomes the ligamentum arteriosum, the umbilical arteries become the medial umbilical ligaments, and the foramen ovale becomes the fossa ovalis. The question specifies the liver bypass, which is the ductus venosus.\n\nTakeaway: Ductus venosus becomes the ligamentum venosum, while the umbilical vein becomes the ligamentum teres.",
+   "w": [
+    "The medial umbilical ligaments are the remnants of the umbilical arteries.",
+    "The fossa ovalis is the remnant of the foramen ovale in the interatrial septum.",
+    "The ligamentum teres is the remnant of the left umbilical vein itself, which carries blood to the liver rather than bypassing it.",
+    "",
+    "The ligamentum arteriosum is the remnant of the ductus arteriosus between the pulmonary artery and the aorta."
+   ],
+   "fig": [],
+   "xp": {
+    "ask": "The stem describes the fetal shunt that bypasses the liver and asks what it becomes after birth. It is testing the fetal shunts and their adult remnants.",
+    "core": "There are three fetal shunts and each has an adult remnant, plus the vessels themselves. Ductus venosus bypasses the liver and becomes the ligamentum venosum. Foramen ovale bypasses the lungs at atrial level and becomes the fossa ovalis. Ductus arteriosus bypasses the lungs at arterial level and becomes the ligamentum arteriosum. The left umbilical vein that brings the oxygenated blood becomes the ligamentum teres hepatis, and the umbilical arteries become the medial umbilical ligaments. Questions here hinge on reading which structure is described, since the vein and its shunt are adjacent and their remnants are easily swapped.",
+    "pick": [
+     "The medial umbilical ligament is tempting as another umbilical remnant. But it comes from the arteries.",
+     "The fossa ovalis is tempting as the best-known remnant. But it is the atrial shunt.",
+     "The ligamentum teres is the strongest distractor, because the umbilical vein is the source of the blood in the stem. But the vein is not the bypass channel.",
+     "",
+     "The ligamentum arteriosum is tempting as another ductus. But that one bypasses the lungs, not the liver."
+    ]
+   }
+  },
+  {
+   "id": "nce110",
+   "t": "Fetal Circulation",
+   "s": "A term newborn has differential cyanosis, with normal oxygen saturations in the right hand and reduced saturations in both feet. A continuous murmur is audible below the left clavicle. Which of the following best explains the pattern of cyanosis?",
+   "c": [
+    "Left to right shunting through a ventricular septal defect",
+    "Obstruction of the aortic arch proximal to the brachiocephalic trunk",
+    "Transposition of the great arteries with an intact septum",
+    "Right to left shunting across a patent foramen ovale",
+    "Right to left shunting through a patent ductus arteriosus"
+   ],
+   "a": 4,
+   "e": "The ductus arteriosus joins the pulmonary trunk to the aorta just distal to the origin of the left subclavian artery. Blood crossing right to left through it therefore enters the aorta beyond all three arch branches.\n\nThat anatomy produces differential cyanosis. The head and the right arm receive blood from the arch proximal to the duct and stay pink, while the lower body receives the desaturated ductal blood and becomes cyanotic, so the right hand reads higher than the feet. Right to left ductal flow of this kind occurs when pulmonary vascular resistance stays high, as in persistent pulmonary hypertension of the newborn.\n\nShunting at atrial or ventricular level mixes before the aorta and so produces uniform rather than differential cyanosis.\n\nTakeaway: The duct enters the aorta distal to the left subclavian, so right to left ductal flow makes the lower body cyanotic and the right arm pink.",
+   "w": [
+    "A left to right shunt delivers oxygenated blood to the lungs and does not cause cyanosis.",
+    "Obstruction proximal to the brachiocephalic trunk would affect the right arm as well as the legs.",
+    "Transposition with an intact septum causes profound uniform cyanosis, and if anything reversed differential cyanosis.",
+    "An atrial shunt mixes blood before it reaches the aorta, so cyanosis would be uniform rather than confined to the legs.",
+    ""
+   ],
+   "fig": [],
+   "xp": {
+    "ask": "The stem gives a pink right hand with blue feet and a continuous murmur, and asks the mechanism. It is testing where the ductus arteriosus joins the aorta relative to the arch branches.",
+    "core": "The key fact is the insertion point: the duct enters the aorta just beyond the left subclavian artery, so anything crossing it right to left is delivered only to the descending aorta. The brachiocephalic trunk, left common carotid and left subclavian have already left the arch upstream, so head and right arm stay well oxygenated while the lower body does not. Measure the right hand against a foot and you can tell ductal shunting from mixing at atrial or ventricular level, where the blood is blended before it is distributed and the cyanosis is therefore uniform. In transposition with a duct, the pattern can even reverse, with the legs pinker than the right arm.",
+    "pick": [
+     "A left to right ventricular shunt is tempting because ventricular septal defects are common. But that direction does not desaturate systemic blood.",
+     "Arch obstruction proximal to the brachiocephalic trunk is tempting because coarctation affects the lower body. But that position would take the right arm down too.",
+     "Transposition is tempting as a cause of severe neonatal cyanosis. But it is uniform or reversed, not this pattern.",
+     "An atrial right to left shunt is the strongest distractor, because it also produces cyanosis with a structurally normal aorta. But mixing happens before the aorta, so it cannot be regional.",
+     ""
+    ]
+   }
+  },
+  {
+   "id": "nce111",
+   "t": "Respiratory Development",
+   "s": "A newborn has excessive drooling and coughs and becomes cyanotic with the first feed. A nasogastric tube coils in the upper chest, and the abdomen is distended with gas. Incomplete development of which of the following best explains these findings?",
+   "c": [
+    "Tracheo-oesophageal septum",
+    "Laryngotracheal diverticulum",
+    "Pericardio-pleural membrane",
+    "Septum transversum",
+    "Pleuroperitoneal membrane"
+   ],
+   "a": 0,
+   "e": "The respiratory system begins as the laryngotracheal diverticulum, an outgrowth of foregut endoderm. Longitudinal tracheo-oesophageal folds grow towards each other and fuse as the tracheo-oesophageal septum, dividing the foregut into the trachea in front and the oesophagus behind.\n\nIncomplete septation leaves a communication between the two tubes. In the commonest form the upper oesophagus ends blindly, so saliva and feeds cannot pass and the nasogastric tube coils, while a fistula connects the lower oesophagus to the trachea, which lets swallowed air reach the stomach and gives the distended gas-filled abdomen described.\n\nTakeaway: Oesophageal atresia with tracheo-oesophageal fistula results from incomplete formation of the tracheo-oesophageal septum.",
+   "w": [
+    "",
+    "The laryngotracheal diverticulum is the origin of the whole respiratory tree, and its failure would mean absent airways rather than a fistula.",
+    "The pericardio-pleural membrane separates the pericardial from the pleural cavities and does not involve the foregut.",
+    "The septum transversum contributes the central tendon of the diaphragm and the liver.",
+    "Pleuroperitoneal membrane failure gives a Bochdalek diaphragmatic hernia with bowel in the chest and respiratory distress."
+   ],
+   "fig": [],
+   "xp": {
+    "ask": "The stem gives a coiled nasogastric tube with a gas-filled abdomen and feeding-related cyanosis, and asks what developed incompletely. It is testing foregut septation.",
+    "core": "The respiratory tract buds off the foregut as the laryngotracheal diverticulum, then has to be separated from the gut tube. Tracheo-oesophageal folds rise on each side and fuse into the tracheo-oesophageal septum, dividing the common tube into ventral trachea and dorsal oesophagus. Partial fusion leaves a fistula. The two clinical clues identify the subtype: a tube that will not pass means the upper oesophagus is a blind pouch, and a gas-filled abdomen means air is reaching the stomach through a fistula from the trachea to the distal oesophagus, which is by far the commonest arrangement.",
+    "pick": [
+     "",
+     "The laryngotracheal diverticulum is the strongest distractor, because it is the correct embryonic origin of the airway. But the problem here is separation, not formation.",
+     "The pericardio-pleural membrane is tempting as another partition. But it lies between serous cavities.",
+     "The septum transversum is tempting as a major embryonic partition. But it builds diaphragm and liver.",
+     "The pleuroperitoneal membrane is tempting because its failure also gives a newborn with respiratory distress. But the hallmark there is bowel in the chest, not a coiled feeding tube."
+    ]
+   }
+  },
+  {
+   "id": "nce112",
+   "t": "Respiratory Development",
+   "s": "An infant born at 23 weeks of gestation develops severe respiratory distress requiring surfactant replacement. Production of surfactant normally begins in which of the following stages of lung maturation?",
+   "c": [
+    "Canalicular period",
+    "Terminal sac period",
+    "Alveolar period",
+    "Embryonic period",
+    "Pseudoglandular period"
+   ],
+   "a": 1,
+   "e": "Lung maturation passes through four stages in order: pseudoglandular, canalicular, terminal sac and alveolar. The mnemonic Please Call The Ambulance keeps the order.\n\nSurfactant production begins in the third of these, the terminal sac period, when type II pneumocytes differentiate and thin-walled terminal sacs come into close contact with capillaries. That is why viability improves sharply around this stage and why an infant delivered before it is established needs exogenous surfactant.\n\nIn the pseudoglandular period the lung resembles a gland and respiration is impossible. In the canalicular period the lumina widen and vascularisation increases, so some gas exchange becomes possible towards its end. The alveolar period continues well after birth.\n\nTakeaway: Surfactant appears in the terminal sac period, the third stage of lung maturation.",
+   "w": [
+    "The canalicular period brings wider lumina and more capillaries, with respiration just becoming possible at its end, but surfactant comes later.",
+    "",
+    "The alveolar period is the final stage, continuing after birth, by which time surfactant is already being produced.",
+    "The embryonic period covers the earliest budding of the laryngotracheal diverticulum, long before surfactant.",
+    "In the pseudoglandular period the lung is a branching glandular structure with no capacity for gas exchange or surfactant."
+   ],
+   "fig": [],
+   "xp": {
+    "ask": "The stem gives extreme prematurity needing surfactant and asks when surfactant production begins. It is testing the four stages of lung maturation in order.",
+    "core": "Four stages, in this sequence: pseudoglandular, when the lung looks like a gland and no exchange is possible; canalicular, when lumina widen and capillaries move closer so that survival becomes just conceivable at its end; terminal sac, when type II pneumocytes appear and surfactant production begins, which is the step that makes survival realistic; and alveolar, which continues after birth as alveoli multiply. Anchoring surfactant to stage three is what the question turns on, and the distractors are the stages either side of it.",
+    "pick": [
+     "The canalicular period is the strongest distractor, because respiration first becomes marginally possible at its end and the timing overlaps the edge of viability. But surfactant belongs to the next stage.",
+     "",
+     "The alveolar period is tempting because that is when alveoli proper appear. But surfactant precedes it.",
+     "The embryonic period is tempting because it is a real developmental period. But it is far too early.",
+     "The pseudoglandular period is tempting as the first named stage. But the lung cannot exchange gas at all then."
+    ]
+   }
+  },
+  {
+   "id": "nce113",
+   "t": "Diaphragm Development",
+   "s": "A newborn has severe respiratory distress, a scaphoid abdomen and bowel sounds audible in the left chest. Chest radiograph shows bowel loops in the left hemithorax with mediastinal shift to the right. Failure of which of the following to close is the cause?",
+   "c": [
+    "Body wall mesoderm",
+    "Septum transversum",
+    "Pleuroperitoneal membrane",
+    "Mesoesophagus",
+    "Pericardio-pleural membrane"
+   ],
+   "a": 2,
+   "e": "The diaphragm is assembled from four sources: the septum transversum, the pleuroperitoneal membranes, the mesoesophagus and mesoderm of the body wall. The pleuroperitoneal membranes are the ones that separate the pleural cavities from the peritoneal cavity, and they are the most important for closing the diaphragm.\n\nFailure of a pleuroperitoneal membrane to close leaves a posterolateral defect, the foramen of Bochdalek, through which abdominal viscera herniate into the chest. This happens on the left in the great majority of cases. The herniated bowel compresses the developing lung, so the baby presents with respiratory distress and pulmonary hypoplasia, a scaphoid abdomen because the viscera are in the chest, and mediastinal shift away from the affected side.\n\nTakeaway: A posterolateral Bochdalek hernia is failure of the pleuroperitoneal membrane, usually on the left, with pulmonary hypoplasia.",
+   "w": [
+    "Body wall mesoderm contributes the peripheral muscular rim, and a defect there gives a different, anterior hernia.",
+    "The septum transversum becomes the central tendon, and its failure does not produce a posterolateral defect.",
+    "",
+    "The mesoesophagus contributes the crura around the oesophagus rather than the posterolateral diaphragm.",
+    "The pericardio-pleural membrane separates pericardial from pleural cavities and does not contribute to the diaphragm."
+   ],
+   "fig": [],
+   "xp": {
+    "ask": "The stem gives a newborn with bowel in the left chest, a scaphoid abdomen and mediastinal shift, and asks what failed to close. It is testing the four sources of the diaphragm and which one fails in a Bochdalek hernia.",
+    "core": "Four contributors build the diaphragm. The septum transversum gives the central tendon. The pleuroperitoneal membranes close the communication between pleural and peritoneal cavities and are the critical ones. The mesoesophagus provides muscle around the oesophagus and the crura. Body wall mesoderm supplies the peripheral muscular rim. Only the pleuroperitoneal membrane failure produces the classic posterolateral Bochdalek defect, left-sided in most cases, and the consequence that matters clinically is not the hernia itself but the pulmonary hypoplasia caused by a lung that had no room to grow.",
+    "pick": [
+     "Body wall mesoderm is tempting because it is genuinely one of the four sources. But its defects are peripheral and anterior.",
+     "The septum transversum is tempting because it is the best-known diaphragmatic source. But it forms the central tendon, and its problems are not posterolateral.",
+     "",
+     "The mesoesophagus is tempting because hiatal pathology involves the crura. But that is a different region and a different lesion.",
+     "The pericardio-pleural membrane is tempting because it sounds like its pleuroperitoneal counterpart. But it partitions the pericardium from the pleura and never contributes to the diaphragm."
+    ]
+   }
+  },
+  {
+   "id": "nce114",
+   "t": "Heart Tube & Sinus Venosus",
+   "s": "A catheter in the right atrium is advanced along a ridge that runs from the opening of the superior vena cava to the opening of the inferior vena cava, separating the smooth and trabeculated portions of the chamber. This ridge is derived from which of the following?",
+   "c": [
+    "Left horn of the sinus venosus",
+    "Septum secundum",
+    "Left venous valve",
+    "Right venous valve",
+    "Septum spurium"
+   ],
+   "a": 3,
+   "e": "As the right horn of the sinus venosus is absorbed into the right atrium, its opening is flanked by right and left venous valves. The left venous valve and the septum spurium fuse with the developing atrial septum. The right venous valve has three fates, running from above downwards: its upper part becomes the crista terminalis, and the lower parts become the valve of the inferior vena cava and the valve of the coronary sinus.\n\nThe crista terminalis is the ridge described, marking the junction between the smooth sinus venarum behind and the trabeculated primitive atrium in front, and it is an important landmark in electrophysiology because it is a site of origin for atrial tachycardias.\n\nTakeaway: The right venous valve gives the crista terminalis plus the valves of the inferior vena cava and coronary sinus.",
+   "w": [
+    "The left horn of the sinus venosus becomes the coronary sinus, not an atrial ridge.",
+    "The septum secundum forms the thick limb of the interatrial septum around the foramen ovale.",
+    "The left venous valve fuses with the atrial septum and leaves no distinct adult structure in the atrial wall.",
+    "",
+    "The septum spurium is a transient ridge that largely disappears and fuses with the septum secundum region."
+   ],
+   "fig": [],
+   "xp": {
+    "ask": "The stem describes the ridge between the caval openings dividing smooth from trabeculated right atrium, and asks its origin. It is testing the venous valves.",
+    "core": "When the sinus venosus is taken into the right atrium, its mouth is guarded by two flaps. The left venous valve, with the septum spurium, becomes incorporated into the atrial septum and leaves nothing distinctive behind. The right venous valve divides in three: the top becomes the crista terminalis, the ridge between the smooth sinus venarum and the trabeculated auricle, while the lower portions persist as the valve of the inferior vena cava and the valve of the coronary sinus. Note that the crista is a demarcating ridge rather than a valve, which is the detail most often misremembered.",
+    "pick": [
+     "The left horn of the sinus venosus is tempting because sinus venosus absorption is the process involved. But the left horn becomes the coronary sinus.",
+     "The septum secundum is tempting as a major atrial structure. But it is septal, not part of the free wall.",
+     "The left venous valve is the strongest distractor, because it is the paired structure and it is absorbed in the same region. But it joins the septum and leaves no wall ridge.",
+     "",
+     "The septum spurium is tempting because it is a genuine embryonic ridge nearby. But it is transient."
+    ]
+   }
+  },
+  {
+   "id": "nce115",
+   "t": "Aortic Arch Derivatives",
+   "s": "A 14-year-old boy has upper limb hypertension, weak femoral pulses and rib notching. The narrowing of his aorta lies just distal to the left subclavian artery, at the point where a fetal vessel derived from which of the following inserted?",
+   "c": [
+    "Left dorsal aorta",
+    "Right fourth arch artery",
+    "Left fourth arch artery",
+    "Right sixth arch artery",
+    "Left sixth arch artery"
+   ],
+   "a": 4,
+   "e": "Coarctation of the aorta classically narrows the aorta in the region where the ductus arteriosus joins it, just distal to the origin of the left subclavian artery. The ductus arteriosus is the persisting distal part of the left sixth arch artery, beyond the origin of the pulmonic bud.\n\nAfter birth the duct constricts, and in the juxtaductal form of coarctation that contraction extends into the aortic wall, narrowing it. The clinical result is hypertension in the arms, weak and delayed femoral pulses, and collateral flow through internal thoracic and intercostal arteries that notches the inferior borders of the ribs.\n\nOn the right, the sixth arch beyond the pulmonic bud degenerates, which is why there is no right-sided duct and no right-sided equivalent of this lesion.\n\nTakeaway: The ductus arteriosus is the distal left sixth arch artery, and coarctation sits at its aortic insertion.",
+   "w": [
+    "The left dorsal aorta contributes to the descending aorta rather than to the ductus.",
+    "The right fourth arch artery becomes the proximal right subclavian artery.",
+    "The left fourth arch artery becomes part of the arch of the aorta proximal to this point.",
+    "The right sixth arch artery gives the right pulmonary artery, and its distal part degenerates.",
+    ""
+   ],
+   "fig": [],
+   "xp": {
+    "ask": "The stem gives juxtaductal coarctation and asks which arch artery gave rise to the vessel inserting at that point. It is testing the sixth arch and its asymmetry.",
+    "core": "The sixth arch arteries are the pulmonary pair. A pulmonic bud arises from each and becomes that side's pulmonary artery. What happens beyond the bud differs: on the right the arch degenerates, on the left it persists through fetal life as the ductus arteriosus connecting the pulmonary artery to the aorta. That persistence explains three things at once: the left recurrent laryngeal nerve hooking under the arch beside the ligamentum arteriosum, patent ductus arteriosus as a left-sided lesion, and coarctation sitting just distal to the left subclavian where the duct inserts.",
+    "pick": [
+     "The left dorsal aorta is tempting because it contributes to the descending aorta at this level. But it is not the inserting vessel.",
+     "The right fourth arch is tempting as another systemic derivative. But it becomes the right subclavian.",
+     "The left fourth arch is tempting because it forms the arch of the aorta where the narrowing is. But the vessel inserting there is the duct, from arch six.",
+     "The right sixth arch is tempting because it is the same arch on the other side. But its distal portion degenerates, which is why there is no right-sided duct.",
+     ""
+    ]
+   }
+  },
+{
+ "id": "nce116",
+ "t": "Atrial Septation",
+ "s": "A healthy 29-year-old woman is found to have a small right to left shunt during a Valsalva manoeuvre on bubble study, with an otherwise structurally normal heart. Incomplete postnatal sealing of which of the following is the most likely explanation?",
+ "c": [
+  "Flap of the septum primum against the septum secundum",
+  "Fusion of the endocardial cushions in the atrioventricular canal",
+  "Muscular interventricular septum against the septum intermedium",
+  "Left venous valve against the atrial septum",
+  "Pulmonary veins against the left atrial wall"
+ ],
+ "a": 0,
+ "e": "The foramen ovale is the gap left by the septum secundum as it grows down on the right side of the septum primum. The thin lower portion of the septum primum lies against it on the left and acts as a one-way flap, opening when right atrial pressure exceeds left atrial pressure in fetal life.\n\nAt birth pulmonary blood flow rises, left atrial pressure exceeds right, and the flap is held shut. It fuses anatomically in most people over the first year, but in around a quarter it never seals, leaving a patent foramen ovale. The defect is only unmasked when right atrial pressure transiently exceeds left, as during a Valsalva manoeuvre or a cough, which is the mechanism behind paradoxical embolism.\n\nTakeaway: A patent foramen ovale is an unsealed septum primum flap, shunting only when right atrial pressure transiently rises.",
+ "w": [
+  "",
+  "Failure of endocardial cushion fusion produces an atrioventricular septal defect with abnormal valves, not an intermittent shunt in a normal heart.",
+  "Failure at the interventricular septum gives a membranous ventricular septal defect with a continuous left to right shunt.",
+  "The left venous valve normally fuses with the atrial septum and leaves no shunt pathway.",
+  "Failure of pulmonary vein incorporation causes anomalous pulmonary venous drainage rather than a flap valve shunt."
+ ],
+ "fig": [],
+ "xp": {
+  "ask": "The stem gives a shunt that appears only on Valsalva in a structurally normal heart, and asks what failed to seal. It is testing the mechanics of the foramen ovale flap.",
+  "core": "The atrial septum ends up as two overlapping sheets. Septum secundum is the thick one on the right with a hole in it, the foramen ovale. Septum primum is the thin one on the left, and its lower part lies across that hole as a flap. Fetal pressure is higher on the right, so the flap swings open and blood crosses. After birth the pressures reverse and the flap is pressed shut, fusing in most people. When it does not fuse, nothing shunts under normal conditions, but any manoeuvre that raises right atrial pressure above left opens it again, which is why a bubble study is done with Valsalva and why a leg clot can reach the brain.",
+  "pick": [
+   "",
+   "Endocardial cushion fusion is tempting because it is a major septation step. But its failure gives a structurally abnormal heart with valve disease.",
+   "The interventricular septum is tempting because septal defects sound alike. But that defect shunts continuously and at ventricular level.",
+   "The left venous valve is tempting because it lies in the same region. But it is absorbed into the septum.",
+   "Pulmonary vein incorporation is tempting because it shapes the left atrium. But its failure is a drainage anomaly."
+  ]
+ }
+},
+{
+ "id": "nce117",
+ "t": "Ventricular Septation",
+ "s": "A 4-week-old infant has a harsh holosystolic murmur at the lower left sternal border. Echocardiography shows a defect in the superior portion of the interventricular septum immediately below the aortic valve, with normal great artery connections. This defect reflects failure of fusion between the muscular septum and which of the following?",
+ "c": [
+  "Septum secundum",
+  "Septum intermedium",
+  "Right venous valve",
+  "Septum spurium",
+  "Septum primum"
+ ],
+ "a": 1,
+ "e": "The interventricular septum has two parts. The muscular part grows upward from the floor of the common ventricle as the chambers expand, but it stops short of the atrioventricular canal, leaving the interventricular foramen.\n\nThat foramen is closed by the membranous part, which forms from the septum intermedium, the fused endocardial cushions, together with a contribution from the trunco-conal swellings. Because the membranous septum is the last piece to close and is assembled from several sources, it is the commonest site of a ventricular septal defect, sitting high in the septum just beneath the aortic valve exactly as described.\n\nTakeaway: The membranous interventricular septum comes from the septum intermedium and the trunco-conal swellings, and is the commonest site of a ventricular septal defect.",
+ "w": [
+  "The septum secundum forms the rim of the foramen ovale in the atrial septum.",
+  "",
+  "The right venous valve becomes the crista terminalis and the venous valves of the right atrium.",
+  "The septum spurium is a transient atrial ridge that largely disappears.",
+  "The septum primum is part of the atrial septum and plays no role in ventricular septation."
+ ],
+ "fig": [],
+ "xp": {
+  "ask": "The stem localises a ventricular septal defect high in the septum under the aortic valve and asks what the muscular septum failed to fuse with. It is testing how the interventricular septum is completed.",
+  "core": "Two pieces, assembled from opposite directions. The muscular septum rises from the ventricular floor but never reaches the atrioventricular canal on its own, leaving the interventricular foramen at the top. The septum intermedium, formed by the fused endocardial cushions, comes down to meet it and provides the membranous part, with help from the trunco-conal swellings that are dividing the outflow just above. That multi-source, last-to-close junction is why membranous defects are the commonest ventricular septal defects, why they sit just under the aortic valve, and why they appear as part of tetralogy of Fallot when the outflow swellings themselves are at fault.",
+  "pick": [
+   "The septum secundum is tempting for the same reason. But it too is atrial.",
+   "",
+   "The right venous valve is tempting as another embryonic partition. But its derivatives are in the right atrium.",
+   "The septum spurium is tempting because the name suggests a false or incomplete septum. But it is a transient atrial structure.",
+   "The septum primum is tempting because its name is the most familiar septum in cardiac embryology. But it is atrial."
+  ]
+ }
+},
+{
+ "id": "nce118",
+ "t": "Outflow Tract & Great Vessels",
+ "s": "A newborn is deeply cyanotic within hours of birth and improves only after prostaglandin is started. Echocardiography shows the aorta arising from the right ventricle and the pulmonary trunk from the left ventricle, with an intact interventricular septum. Which of the following best explains this arrangement?",
+ "c": [
+  "Persistence of the right dorsal aorta",
+  "Absent aorticopulmonary septum",
+  "Septum that formed without spiralling",
+  "Unequal division of the truncus arteriosus",
+  "Failure of the endocardial cushions to fuse"
+ ],
+ "a": 2,
+ "e": "The trunco-conal swellings normally fuse into a septum that follows a spiral course as it divides the outflow tract, which is what brings the aorta into continuity with the left ventricle and the pulmonary trunk with the right.\n\nIf the septum forms but runs straight rather than spiralling, the two vessels are still separated but connect to the wrong ventricles, producing transposition of the great arteries. The systemic and pulmonary circulations then run in parallel rather than in series, which is incompatible with life unless they mix, so survival depends on a patent foramen ovale or duct and prostaglandin is given to keep the duct open.\n\nComplete absence of the septum instead gives persistent truncus arteriosus, and unequal division gives tetralogy of Fallot.\n\nTakeaway: Transposition is an aorticopulmonary septum that forms but fails to spiral, leaving the circulations in parallel.",
+ "w": [
+  "Persistence of the right dorsal aorta causes a double aortic arch and vascular ring, not ventriculoarterial discordance.",
+  "An absent septum gives persistent truncus arteriosus, a single vessel rather than two misconnected ones.",
+  "",
+  "Unequal division gives tetralogy of Fallot, with pulmonary stenosis and an overriding aorta rather than complete transposition.",
+  "Endocardial cushion failure gives an atrioventricular septal defect, and the septum here is intact."
+ ],
+ "fig": [],
+ "xp": {
+  "ask": "The stem gives ventriculoarterial discordance with an intact septum and prostaglandin dependence, and asks the mechanism. It is testing the three ways outflow septation fails.",
+  "core": "One septum, three failure modes, three diseases. Absent: the truncus never divides, so a single trunk arises over a ventricular septal defect, which is persistent truncus arteriosus. Present but unspiralled: the vessels separate but attach to the wrong ventricles, which is transposition, and because the circulations then run in parallel the baby depends on mixing through the foramen ovale or duct, hence prostaglandin. Present but unequal: one outflow is narrow and the other overrides the septum, which is tetralogy of Fallot. Reading which of the three the stem describes is the whole task.",
+  "pick": [
+   "Persistence of the right dorsal aorta is tempting as an arterial anomaly. But it causes a vascular ring.",
+   "An absent septum is tempting because it is the most extreme failure. But that produces one vessel, and the stem clearly describes two.",
+   "",
+   "Unequal division is the strongest distractor, since it is also a septation error producing cyanosis. But it gives stenosis and an overriding aorta, not complete discordance.",
+   "Endocardial cushion failure is tempting because septation is involved. But the septum is intact here and the valves are normal."
+  ]
+ }
+},
+{
+ "id": "nce119",
+ "t": "Venous Development",
+ "s": "During development the liver sinusoids are formed around a network derived from paired veins that also give rise to the portal vein. These veins are which of the following?",
+ "c": [
+  "Posterior cardinal veins",
+  "Supracardinal veins",
+  "Umbilical veins",
+  "Vitelline veins",
+  "Anterior cardinal veins"
+ ],
+ "a": 3,
+ "e": "The vitelline veins return blood from the yolk sac. As they pass the developing liver they break up into a plexus around the hepatic cords, and that plexus becomes the hepatic sinusoids. The parts of the vitelline veins that persist around the duodenum anastomose and remodel into the portal vein, superior mesenteric and splenic veins.\n\nThe umbilical veins carry oxygenated blood from the placenta. The right umbilical vein disappears and the left persists, delivering blood into the liver and, through the ductus venosus, straight to the inferior vena cava.\n\nThe cardinal veins are a separate system draining the body wall, and they give rise to the superior vena cava, the coronary sinus, the azygos system and parts of the inferior vena cava.\n\nTakeaway: Vitelline veins give the hepatic sinusoids and the portal system, umbilical veins bring placental blood, cardinal veins drain the body wall.",
+ "w": [
+  "The posterior cardinal veins drain the body wall and contribute to parts of the inferior vena cava and the azygos system.",
+  "The supracardinal veins contribute to the azygos system and the infrarenal inferior vena cava.",
+  "The umbilical veins carry placental blood, and the left one persists as the ligamentum teres rather than forming the portal vein.",
+  "",
+  "The anterior cardinal veins drain the head and contribute to the superior vena cava and brachiocephalic veins."
+ ],
+ "fig": [],
+ "xp": {
+  "ask": "The stem describes paired veins that form the hepatic sinusoids and the portal vein, and asks which they are. It is testing the three embryonic venous systems.",
+  "core": "Three sets of veins reach the embryonic heart, and each has a territory. Vitelline veins drain the yolk sac and gut, so they end up as the portal system and, where they cross the liver, the hepatic sinusoids. Umbilical veins come from the placenta, and only the left survives, bringing oxygenated blood to the liver and through the ductus venosus to the inferior vena cava, becoming the ligamentum teres afterwards. Cardinal veins drain the body wall and give the superior vena cava, coronary sinus, azygos system and parts of the inferior vena cava. Assigning the structure in the question to the right system answers most venous development items.",
+  "pick": [
+   "Posterior cardinal veins are tempting because they contribute to the inferior vena cava, which is in the same region. But they are body wall veins.",
+   "Supracardinal veins are tempting as another caval contributor. But they are also body wall veins and appear later.",
+   "Umbilical veins are the strongest distractor, because they too pass through the liver and are famous for it. But they deliver placental blood and do not build the portal system.",
+   "",
+   "Anterior cardinal veins are tempting as a major embryonic vein. But they drain the head."
+  ]
+ }
+},
+{
+ "id": "nce120",
+ "t": "Venous Development",
+ "s": "A 23-year-old man has a computed tomogram showing the azygos vein draining into the superior vena cava and a normal inferior vena cava. The upper part of the left azygos line of veins normally persists as which of the following?",
+ "c": [
+  "Left superior intercostal vein",
+  "Oblique vein of the left atrium",
+  "Left brachiocephalic vein",
+  "Hemiazygos vein",
+  "Accessory hemiazygos vein"
+ ],
+ "a": 4,
+ "e": "Azygos veins form on both sides alongside the cardinal veins and are interconnected. Because the left horn of the sinus venosus regresses to become the coronary sinus, the left side of the venous system breaks up, and the left azygos vein divides into two parts.\n\nThe upper part persists as the accessory hemiazygos vein and the lower part as the hemiazygos vein. Both cross the midline to join the right azygos vein, which ascends and drains into the superior vena cava.\n\nTakeaway: The left azygos vein splits into the accessory hemiazygos above and the hemiazygos below, both draining into the right azygos and so into the superior vena cava.",
+ "w": [
+  "The left superior intercostal vein drains the upper left intercostal spaces into the left brachiocephalic vein and is a separate channel.",
+  "The oblique vein of the left atrium derives from the lateral half of the left common cardinal vein.",
+  "The left brachiocephalic vein forms from a cross-connection between the anterior cardinal veins.",
+  "The hemiazygos vein is the lower part of the left azygos line, not the upper part.",
+  ""
+ ],
+ "fig": [],
+ "xp": {
+  "ask": "The stem asks what the upper part of the left azygos line becomes. It is testing the asymmetric fate of the azygos system.",
+  "core": "The azygos system starts symmetrical and ends one-sided, because the left side of the venous drainage regresses along with the left sinus horn. On the right the azygos vein persists whole and drains into the superior vena cava after arching over the right lung root. On the left it fragments into two: accessory hemiazygos above and hemiazygos below, both of which cross the vertebral column to reach the right azygos. Remembering that the accessory one is the upper is the point here, and remembering that everything ends in the superior vena cava is the point the guide stars.",
+  "pick": [
+   "The left superior intercostal vein is tempting because it drains left intercostal spaces. But it is a separate vessel joining the brachiocephalic vein.",
+   "The oblique vein of the left atrium is tempting as another left-sided remnant. But it comes from the left common cardinal vein.",
+   "The left brachiocephalic vein is tempting because it too results from left-sided remodelling. But it comes from an anterior cardinal cross-connection.",
+   "The hemiazygos vein is the strongest distractor, because it is the other half of the same split. But it is the lower portion.",
+   ""
+  ]
+ }
+},
+{
+ "id": "nce121",
+ "t": "Aortic Arch Derivatives",
+ "s": "A child has a vascular ring, and imaging shows a double aortic arch encircling the trachea and oesophagus. Failure of which of the following normal developmental events best explains this?",
+ "c": [
+  "Regression of the right dorsal aorta",
+  "Regression of the fifth arch arteries",
+  "Regression of the second arch arteries",
+  "Regression of the left sixth arch artery",
+  "Regression of the left dorsal aorta"
+ ],
+ "a": 0,
+ "e": "Both dorsal aortae are present early, connected to the aortic sac by the arch arteries. Because the definitive aorta inclines to the left, the right dorsal aorta normally regresses distal to the origin of the right subclavian artery, leaving a single left-sided arch.\n\nIf the right dorsal aorta persists alongside the left, both arches remain and encircle the trachea and oesophagus. The resulting vascular ring compresses the airway and the oesophagus, so the child presents with stridor and feeding difficulty, which is exactly the lesion described.\n\nTakeaway: A double aortic arch is persistence of the right dorsal aorta that should have regressed.",
+ "w": [
+  "",
+  "The fifth arch arteries regress completely in everyone and leave no derivatives, so this has no bearing on a vascular ring.",
+  "The second arch arteries leave the stapedial artery and are unrelated to arch laterality.",
+  "The left sixth arch artery persists distally as the ductus arteriosus, and its regression would simply mean no duct.",
+  "The left dorsal aorta normally persists as part of the descending aorta, so its regression is not the normal event."
+ ],
+ "fig": [],
+ "xp": {
+  "ask": "The stem gives a double aortic arch and asks which normal regression failed. It is testing why the adult arch is left-sided.",
+  "core": "Early on the plan is symmetrical: an aortic sac feeding paired dorsal aortae through paired arch arteries. The asymmetry of the adult comes from selective regression. The right dorsal aorta disappears beyond the right subclavian origin, leaving a left arch, a left descending aorta, and a right subclavian that arises from the brachiocephalic trunk. When the right dorsal aorta persists instead, both arches survive and form a complete ring around the trachea and oesophagus, giving stridor and dysphagia in infancy. Related rings come from the same family of errors, including the aberrant right subclavian with a left ligamentum arteriosum.",
+  "pick": [
+   "",
+   "Regression of the fifth arches is tempting because they do regress. But that happens in everyone and leaves nothing behind.",
+   "Regression of the second arches is tempting as another regression event. But it concerns the stapedial artery in the head.",
+   "Regression of the left sixth arch is tempting because it is a famous asymmetry. But that part persists as the duct, and losing it would not create a ring.",
+   "Regression of the left dorsal aorta is tempting because it is the mirror statement. But the left one is meant to stay."
+  ]
+ }
+},
+{
+ "id": "nce122",
+ "t": "Respiratory Development",
+ "s": "A 26-week premature infant survives with intensive support. At the stage of lung development reached at this gestation, gas exchange is just becoming possible because of which of the following changes?",
+ "c": [
+  "Branching of the lung buds into lobar bronchi",
+  "Widening of lumina with capillaries close by",
+  "Appearance of mature alveoli with thin septa",
+  "Differentiation of type I pneumocytes into type II pneumocytes",
+  "Separation of the trachea from the oesophagus"
+ ],
+ "a": 1,
+ "e": "The canalicular period runs from about the 16th to the 26th week. During it the terminal bronchioles divide into respiratory bronchioles, the airway lumina widen, and the surrounding tissue becomes richly vascularised so that capillaries come into close contact with the airway walls.\n\nThat proximity is what makes gas exchange marginally possible towards the end of this period, which is why survival at the edge of viability begins here. It is still precarious, because surfactant production belongs to the next stage, the terminal sac period, so these infants typically need surfactant replacement.\n\nTakeaway: In the canalicular period the lumina widen and capillaries move close, so gas exchange first becomes possible, but surfactant comes in the terminal sac period.",
+ "w": [
+  "Lobar bronchus formation occurs very early in the embryonic and pseudoglandular periods, long before gas exchange is possible.",
+  "",
+  "Mature alveoli with thin septa belong to the alveolar period, which continues after birth.",
+  "Type II pneumocytes arise from the primitive epithelium and give rise to type I cells, not the other way round.",
+  "Tracheo-oesophageal separation happens in the embryonic period and is unrelated to the onset of gas exchange."
+ ],
+ "fig": [],
+ "xp": {
+  "ask": "The stem gives survival at 26 weeks and asks what change makes gas exchange possible at that stage. It is testing what actually happens in the canalicular period.",
+  "core": "Attach a function to each stage rather than only a name. Pseudoglandular, roughly weeks 5 to 16: the lung is a branching gland and respiration is impossible. Canalicular, weeks 16 to 26: lumina widen, respiratory bronchioles appear, and capillaries come close enough that exchange is marginally possible by its end, which is why viability begins around 24 to 26 weeks. Terminal sac, week 26 to birth: thin-walled sacs and the onset of surfactant from type II pneumocytes, so survival becomes realistic. Alveolar, late fetal to childhood: alveolar multiplication. The question here sits on the canalicular to terminal sac boundary, which is where the clinically important facts cluster.",
+  "pick": [
+   "Lobar branching is tempting because branching is the dominant theme early on. But it happens far too early to permit exchange.",
+   "",
+   "Mature thin-septum alveoli are tempting because that is what adult exchange requires. But they come later, in the alveolar period.",
+   "Type I differentiating into type II is tempting because both cell types are central. But the direction is reversed, type II gives rise to type I.",
+   "Tracheo-oesophageal separation is tempting as a major respiratory milestone. But it is an early embryonic event."
+  ]
+ }
+},
+{
+ "id": "nce123",
+ "t": "Respiratory Development",
+ "s": "A newborn with a left posterolateral diaphragmatic hernia has severe respiratory failure that persists after the hernia is surgically repaired. Which of the following best explains the ongoing respiratory failure?",
+ "c": [
+  "Paralysis of the hemidiaphragm",
+  "Persistent defect in the diaphragm",
+  "Pulmonary hypoplasia",
+  "Absence of surfactant production",
+  "Tracheo-oesophageal fistula"
+ ],
+ "a": 2,
+ "e": "In a Bochdalek hernia the pleuroperitoneal membrane fails to close, and abdominal viscera occupy the chest from early in development. The growing lung on that side therefore has no space, and the mediastinal shift restricts the other lung as well.\n\nThe lungs are consequently hypoplastic, with fewer airway generations, fewer alveoli and a reduced, abnormally muscularised pulmonary vascular bed. Repairing the diaphragm returns the viscera to the abdomen but does not create lung tissue, so respiratory failure and pulmonary hypertension continue afterwards. Pulmonary hypoplasia, not the hole itself, is what determines survival.\n\nTakeaway: The lethal problem in congenital diaphragmatic hernia is pulmonary hypoplasia, which surgery cannot reverse.",
+ "w": [
+  "The hemidiaphragm is deficient rather than paralysed, and its repair does not address the lungs.",
+  "The defect has been repaired, and the hole itself was never the limiting problem.",
+  "",
+  "Surfactant deficiency is a problem of prematurity, and this infant is term with a structural lung deficit.",
+  "A tracheo-oesophageal fistula is a separate foregut anomaly and is not implied by this presentation."
+ ],
+ "fig": [],
+ "xp": {
+  "ask": "The stem asks why respiratory failure persists after a diaphragmatic hernia is repaired. It is testing the consequence of the hernia rather than the hernia itself.",
+  "core": "Timing is everything. The pleuroperitoneal membrane should close early, while the lungs are still branching. When it does not, bowel fills the hemithorax during the period the lung should be growing, so that lung ends up with fewer airway divisions, fewer alveoli and a small, thick-walled pulmonary vascular bed, and the shifted mediastinum compromises the other side too. Surgery can put the viscera back but cannot grow a lung, so the outcome is set by how hypoplastic the lungs are and by the pulmonary hypertension that follows. That is why these babies are stabilised before operation rather than operated on urgently.",
+  "pick": [
+   "Diaphragmatic paralysis is tempting because the diaphragm is the organ at fault. But the muscle is absent in part, not denervated.",
+   "A persistent defect is tempting because surgical failure is always possible. But the stem says it was repaired, and the hole was not the main problem anyway.",
+   "",
+   "Absent surfactant is tempting because it is the classic newborn respiratory failure. But that belongs to prematurity.",
+   "A tracheo-oesophageal fistula is tempting as a coexisting anomaly. But nothing in the stem points to it."
+  ]
+ }
+},
+{
+ "id": "nce124",
+ "t": "Diaphragm Development",
+ "s": "The diaphragm receives its motor supply from the phrenic nerve, which arises from the ventral rami of C3 to C5 even though the muscle lies at the thoracoabdominal junction. This arrangement is best explained by which of the following?",
+ "c": [
+  "Innervation of the diaphragm by the lower intercostal nerves in early development",
+  "Fusion of the pleuroperitoneal membranes at the cervical level",
+  "Derivation of the diaphragm from the neural crest",
+  "Migration of myoblasts from the cervical somites with the septum transversum",
+  "Ascent of the diaphragm from the pelvis during the fetal period"
+ ],
+ "a": 3,
+ "e": "The septum transversum first appears opposite the cervical somites, at around the level of C3 to C5, and muscle cells migrate into it from those somites, bringing their nerve supply with them.\n\nAs the embryo grows and the heart and lungs expand, the septum transversum is carried caudally to the thoracoabdominal junction, but the nerve fibres have already made their connections and are dragged along, giving the phrenic nerve its long course down through the thorax. This is why a muscle in the floor of the chest answers to cervical roots, and why C3, 4 and 5 keeps the diaphragm alive.\n\nThe sensory supply follows the same logic, with the phrenic carrying sensation from the central diaphragm and referring it to the C3 to C5 dermatomes at the shoulder tip.\n\nTakeaway: The diaphragm is innervated from C3 to C5 because its muscle came from cervical somites and descended with the septum transversum.",
+ "w": [
+  "The lower intercostal nerves supply only the peripheral rim of the adult diaphragm and were never its main supply.",
+  "The pleuroperitoneal membranes fuse at the thoracoabdominal junction rather than in the neck.",
+  "The diaphragm is a skeletal muscle of mesodermal origin, not a neural crest derivative.",
+  "",
+  "The diaphragm descends from a cervical position, not an ascent from the pelvis."
+ ],
+ "fig": [],
+ "xp": {
+  "ask": "The stem asks why a muscle at the bottom of the thorax is innervated from the neck. It is testing the developmental descent of the septum transversum.",
+  "core": "Nerve supply records where a muscle started, not where it ended. The septum transversum forms opposite the C3 to C5 somites, and myoblasts move into it from there, bringing branches of those ventral rami. Growth of the heart and lungs then pushes the whole structure down to the thoracoabdominal junction, stretching the nerve into the long phrenic course through the mediastinum. Two clinical consequences follow: a cervical cord injury above C3 abolishes diaphragmatic breathing, and irritation of the central diaphragm refers pain to the C3 to C5 dermatomes at the shoulder tip.",
+  "pick": [
+   "Early intercostal innervation is tempting because those nerves do supply the periphery in the adult. But they were never the primary supply.",
+   "Cervical fusion of the pleuroperitoneal membranes is tempting because it combines two correct facts. But that fusion happens low, at the thoracoabdominal junction.",
+   "A neural crest origin is tempting because the crest explains much of head and outflow development. But skeletal muscle comes from mesoderm.",
+   "",
+   "An ascent from the pelvis is tempting because the diaphragm does move relative to the body. But the movement is a descent from the neck."
+  ]
+ }
+},
+{
+ "id": "nce125",
+ "t": "Heart Tube & Sinus Venosus",
+ "s": "During normal development the heart tube folds so that the outflow end moves ventrally and to the right and the inflow end moves dorsally and to the left. Failure of this process, resulting in the apex pointing to the right with normal abdominal situs, is best described as which of the following?",
+ "c": [
+  "Levocardia with situs inversus",
+  "Dextroposition from a right lung mass",
+  "Mesocardia",
+  "Situs inversus totalis",
+  "Dextrocardia with situs solitus"
+ ],
+ "a": 4,
+ "e": "The straight heart tube undergoes looping between the third and fourth weeks. Normal looping is to the right, a dextral or D-loop, which carries the bulbus cordis and the outflow ventrally and to the right while the primitive atrium moves dorsally and to the left, eventually placing the apex on the left.\n\nIf the tube loops to the left instead, the apex points to the right. When that happens in a child whose abdominal organs are normally arranged, the condition is dextrocardia with situs solitus, which carries a high incidence of associated structural cardiac defects, unlike mirror-image situs inversus totalis in which the heart is simply part of a wholly reversed body plan.\n\nDextroposition is different again: the heart is pushed to the right by something else, so looping was normal.\n\nTakeaway: Abnormal leftward looping gives dextrocardia, and with normal abdominal situs it carries a high risk of associated cardiac defects.",
+ "w": [
+  "Levocardia with situs inversus is the reverse combination, a left-sided heart with reversed abdominal organs.",
+  "Dextroposition means the heart is displaced to the right by an external cause, with normal looping.",
+  "Mesocardia places the heart in the midline rather than to the right.",
+  "Situs inversus totalis is a complete mirror image of thoracic and abdominal organs, whereas the abdomen here is normal.",
+  ""
+ ],
+ "fig": [],
+ "xp": {
+  "ask": "The stem describes failed cardiac looping with a right-pointing apex and a normal abdomen, and asks for the term. It is testing looping and the vocabulary of cardiac position.",
+  "core": "Separate two questions: which way did the heart loop, and how are the other organs arranged. Normal looping is to the right, which puts the apex on the left. Loop the other way and the apex points right, which is true dextrocardia. Now add situs. If the abdominal organs are also mirrored, the whole body plan is reversed and the heart is usually structurally normal, as in situs inversus totalis, classically with Kartagener syndrome. If the abdomen is normal while the heart is reversed, the two systems are discordant and serious structural defects are common. And if the heart is merely pushed rightward by a mass or collapse, that is dextroposition, with normal looping.",
+  "pick": [
+   "Levocardia with situs inversus is tempting as the complementary mismatch. But the apex here points right.",
+   "Dextroposition is tempting because the heart is on the right. But that term means displacement by something else, and the stem specifies a looping failure.",
+   "Mesocardia is tempting as another positional term. But it describes a midline heart.",
+   "Situs inversus totalis is the strongest distractor, because dextrocardia is its best-known feature. But it requires the abdomen to be mirrored too, and here it is not.",
+   ""
+  ]
+ }
+},
+{
+ "id": "nce126",
+ "t": "Fetal Circulation",
+ "s": "Immediately after birth the ductus arteriosus begins to constrict. Which of the following changes is the principal stimulus for this closure?",
+ "c": [
+  "Rising oxygen with falling prostaglandin E2",
+  "Rise in circulating prostaglandin E2 with a fall in oxygen tension",
+  "Fall in pulmonary vascular resistance alone",
+  "Closure of the foramen ovale",
+  "Loss of placental blood flow through the umbilical vein"
+ ],
+ "a": 0,
+ "e": "In fetal life the duct is held open by low arterial oxygen tension and by circulating prostaglandin E2, much of which is produced by the placenta and cleared by the lungs.\n\nAt birth two things change together. Ventilation raises arterial oxygen tension, which constricts ductal smooth muscle, and loss of the placenta plus increased pulmonary clearance causes prostaglandin E2 levels to fall, removing the dilating influence. The duct therefore constricts functionally within the first day or two and closes anatomically over the following weeks to become the ligamentum arteriosum.\n\nThis pharmacology is used directly. Indometacin or ibuprofen inhibit prostaglandin synthesis and close a persistent duct, while prostaglandin E1 is infused to keep the duct open in duct-dependent lesions such as transposition.\n\nTakeaway: Rising oxygen and falling prostaglandin E2 close the duct, which is why prostaglandin keeps it open and indometacin shuts it.",
+ "w": [
+  "",
+  "This is the fetal state that maintains ductal patency rather than the stimulus for its closure.",
+  "Falling pulmonary vascular resistance redirects flow and helps close the foramen ovale, but it is not the stimulus acting on ductal muscle.",
+  "The foramen ovale closes by a pressure change across the atrial septum and does not drive ductal constriction.",
+  "Loss of umbilical flow contributes to falling prostaglandin levels but does not by itself explain ductal constriction."
+ ],
+ "fig": [],
+ "xp": {
+  "ask": "The stem asks what stimulates ductal closure after birth. It is testing the two influences that keep the duct open in fetal life.",
+  "core": "The duct stays open before birth for two reasons: oxygen tension is low, and prostaglandin E2 is high, largely from the placenta and poorly cleared because pulmonary flow is small. Birth reverses both. The first breaths raise arterial oxygen, which directly constricts the ductal muscle, and the placenta is gone while the now well-perfused lungs clear prostaglandin, so its level falls. Functional closure follows within a day or two, anatomical closure over weeks, leaving the ligamentum arteriosum. The therapeutic corollary is worth holding: block prostaglandin synthesis to close a duct, infuse prostaglandin to keep one open when the circulation depends on it.",
+  "pick": [
+   "",
+   "The fetal combination is the strongest distractor, because every element of it is a true statement about the duct. But it describes why the duct is open, not why it shuts.",
+   "Falling pulmonary vascular resistance is tempting because it is a real and important postnatal change. But its main effect is on the atrial pressures and the foramen ovale.",
+   "Closure of the foramen ovale is tempting because the two shunts close around the same time. But one does not cause the other.",
+   "Loss of umbilical flow is tempting because it is part of the prostaglandin story. But on its own it is incomplete."
+  ]
+ }
+},
+{
+ "id": "nce127",
+ "t": "Outflow Tract & Great Vessels",
+ "s": "A newborn has a cardiac defect, hypocalcaemic seizures and recurrent infections, and imaging shows an absent thymus. The cardiac lesion in this infant is most likely to involve which of the following regions?",
+ "c": [
+  "Atrial septum near the fossa ovalis",
+  "Outflow tract and aortic arch",
+  "Atrioventricular valve leaflets",
+  "Pulmonary venous connections",
+  "Coronary sinus and its valve"
+ ],
+ "a": 1,
+ "e": "Absent thymus with hypoparathyroid hypocalcaemia and a cardiac defect is DiGeorge syndrome, caused by a 22q11 deletion affecting the development of the third and fourth pharyngeal pouches and arches.\n\nNeural crest cells populate the pharyngeal apparatus and also migrate into the cardiac outflow tract, where they form the trunco-conal swellings and the aorticopulmonary septum. One cell population therefore links the thymus, the parathyroid glands and the great vessels, so the cardiac lesions in this syndrome are conotruncal and arch anomalies: tetralogy of Fallot, persistent truncus arteriosus, interrupted aortic arch and arch vessel anomalies.\n\nTakeaway: DiGeorge syndrome is a neural crest and pharyngeal pouch disorder, so its cardiac lesions are conotruncal and aortic arch defects.",
+ "w": [
+  "Defects near the fossa ovalis arise from septum primum and secundum errors and are not characteristic of this syndrome.",
+  "",
+  "Atrioventricular valve leaflet lesions come from endocardial cushion failure, the hallmark of trisomy 21 rather than 22q11 deletion.",
+  "Anomalous pulmonary venous connections reflect failed incorporation of the pulmonary veins and are not typical here.",
+  "Coronary sinus anomalies reflect left-sided cardinal vein persistence and are unrelated to pharyngeal pouch development."
+ ],
+ "fig": [],
+ "xp": {
+  "ask": "The stem gives absent thymus, hypocalcaemia and a cardiac defect, and asks which cardiac region is involved. It is testing the shared neural crest origin of the pharyngeal apparatus and the outflow tract.",
+  "core": "Trace it to one cell population. Neural crest cells migrate into the pharyngeal arches and pouches, where they are needed for the thymus from the third pouch and the parathyroids from the third and fourth, and the same cells migrate into the cardiac outflow tract to build the trunco-conal swellings and the spiral septum. A 22q11 deletion disrupts that migration, so the thymus and parathyroids fail and the outflow tract and arch are malformed together. The predictable cardiac lesions are therefore conotruncal: tetralogy of Fallot, truncus arteriosus, interrupted arch. Pairing a syndrome with the embryonic tissue it damages is faster than memorising lists of associations.",
+  "pick": [
+   "The atrial septum is tempting because septal defects are the commonest congenital lesions overall. But they are not neural crest lesions.",
+   "",
+   "Atrioventricular valves are the strongest distractor, because cushion defects are the classic syndromic cardiac lesion. But that association is with trisomy 21.",
+   "Pulmonary veins are tempting as a developmental cardiac anomaly. But their incorporation is unrelated to the pharyngeal apparatus.",
+   "The coronary sinus is tempting as another embryologically derived structure. But it arises from the venous system."
+  ]
+ }
+},
+{
+ "id": "nce128",
+ "t": "Respiratory Development",
+ "s": "Surfactant is produced by cells that also serve as the progenitors for the cells lining most of the alveolar surface. These secretory cells are best identified by which of the following features?",
+ "c": [
+  "Alveolar macrophages laden with surfactant",
+  "Flat cells covering about 95 percent of the alveolar surface",
+  "Cuboidal cells containing lamellar bodies",
+  "Ciliated columnar cells with mucous granules",
+  "Club cells of the terminal bronchiole"
+ ],
+ "a": 2,
+ "e": "Type II pneumocytes are cuboidal cells that occupy a small fraction of the alveolar surface but make up a large proportion of alveolar cells by number. Their cytoplasm contains lamellar bodies, the storage organelles for surfactant, which is secreted to lower surface tension and prevent alveolar collapse at end expiration.\n\nThey are also the stem cells of the alveolus, dividing to replace themselves and to generate type I pneumocytes after injury. Type I pneumocytes are the flat cells that cover about 95 percent of the surface and across which gas diffuses, but they cannot divide.\n\nSurfactant production begins in the terminal sac period, which is why infants born before it is established develop respiratory distress syndrome.\n\nTakeaway: Type II pneumocytes are cuboidal, contain lamellar bodies, make surfactant and regenerate type I cells.",
+ "w": [
+  "Alveolar macrophages clear debris and surfactant but do not produce it.",
+  "Flat cells covering most of the surface are type I pneumocytes, which perform gas exchange and cannot divide.",
+  "",
+  "Ciliated columnar cells with mucous granules line the conducting airways rather than the alveoli.",
+  "Club cells secrete a protective proteinaceous fluid and act as progenitors in bronchioles, not in alveoli."
+ ],
+ "fig": [],
+ "xp": {
+  "ask": "The stem describes a cell that both makes surfactant and acts as a progenitor, and asks how to identify it. It is testing the two alveolar cell types and their division of labour.",
+  "core": "Two cells line the alveolus. Type I pneumocytes are flat, cover about 95 percent of the surface, form the thin side of the blood gas barrier, and cannot divide. Type II pneumocytes are cuboidal, far more numerous but covering little area, and they do two jobs: they synthesise and store surfactant in lamellar bodies, and they are the alveolar stem cell, proliferating after injury to restore both their own population and the type I lining. Lamellar bodies are the morphological giveaway, and their appearance marks the terminal sac period when surfactant production begins.",
+  "pick": [
+   "Alveolar macrophages are tempting because they are full of surfactant. But they are consuming it, not making it.",
+   "Flat cells covering most of the surface are the strongest distractor, because they are the other alveolar cell and the statement about them is true. But they do not make surfactant and cannot divide.",
+   "",
+   "Ciliated columnar cells with mucous granules are tempting because they are respiratory epithelium. But they belong to the conducting airways.",
+   "Club cells are tempting because they are secretory and do act as progenitors. But their territory is the bronchiole."
+  ]
+ }
+},
+{
+ "id": "nce129",
+ "t": "Venous Development",
+ "s": "A 52-year-old woman is found incidentally to have interruption of the inferior vena cava below the hepatic veins, with blood returning to the heart through a dilated azygos vein. This pattern reflects failure of which of the following to develop normally?",
+ "c": [
+  "Right common cardinal vein",
+  "Left umbilical vein",
+  "Paired posterior cardinal veins",
+  "Hepatic segment of the cava",
+  "Supracardinal veins"
+ ],
+ "a": 3,
+ "e": "The inferior vena cava is assembled from several sources in sequence. Its hepatic segment derives from the right vitelline vein and the hepatic sinusoids, the prerenal segment from the subcardinal system, the renal segment from a subcardinal to supracardinal anastomosis, and the postrenal segment from the right supracardinal vein.\n\nWhen the hepatic segment fails to form, the lower body cannot drain directly into the right atrium through the cava. Blood instead passes through the azygos system, which enlarges markedly and carries it to the superior vena cava, while the hepatic veins drain separately into the right atrium. This azygos continuation is usually asymptomatic and found incidentally, but it matters for catheter procedures and is associated with heterotaxy syndromes.\n\nTakeaway: Absence of the hepatic segment of the inferior vena cava gives azygos continuation, with hepatic veins draining separately.",
+ "w": [
+  "The right common cardinal vein contributes to the superior vena cava rather than the inferior.",
+  "The left umbilical vein carries placental blood and becomes the ligamentum teres.",
+  "The paired posterior cardinal veins contribute mainly the iliac confluence and largely regress, so their failure does not give this pattern.",
+  "",
+  "The supracardinal veins form the postrenal segment of the inferior vena cava and the azygos system, which is intact and indeed enlarged here."
+ ],
+ "fig": [],
+ "xp": {
+  "ask": "The stem gives an interrupted inferior vena cava with azygos continuation and asks which component failed. It is testing the segmental assembly of the inferior vena cava.",
+  "core": "The inferior vena cava is a composite, built in segments from different embryonic veins: hepatic from the right vitelline vein and hepatic sinusoids, prerenal from the subcardinal veins, renal from a subcardinal to supracardinal anastomosis, and postrenal from the right supracardinal vein. Because it is assembled rather than grown as one tube, each junction can fail. Losing the hepatic segment leaves the lower body without a direct route to the right atrium, so the azygos system, which is itself a supracardinal derivative and connects to the superior vena cava, takes over and dilates. Hepatic venous blood still reaches the atrium directly, which is the clue in the stem.",
+  "pick": [
+   "The right common cardinal vein is tempting because it is a major caval contributor. But its contribution is to the superior vena cava.",
+   "The left umbilical vein is tempting because it passes the liver region. But it carries placental blood and leaves a ligament.",
+   "The posterior cardinal veins are tempting as an early caval system. But they largely regress and contribute mainly to the iliac veins.",
+   "",
+   "The supracardinal veins are the strongest distractor, because they form both part of the cava and the azygos system. But the azygos is clearly working here, so they developed."
+  ]
+ }
+},
+{
+ "id": "nce130",
+ "t": "Atrial Septation",
+ "s": "A 62-year-old man with a lifelong murmur has right atrial and right ventricular enlargement and a defect low in the interatrial septum adjacent to the atrioventricular valves, with a cleft in the anterior leaflet of the mitral valve. This lesion is best explained by which of the following?",
+ "c": [
+  "Failure of the septum secundum to grow",
+  "Failure of the sinus venosus to be incorporated",
+  "Persistence of the left venous valve",
+  "Excessive resorption of the septum primum",
+  "Failure of primum to fuse with the cushions"
+ ],
+ "a": 4,
+ "e": "The septum primum must fuse with the septum intermedium, the fused endocardial cushions, to close the foramen primum. If it fails to do so, a defect persists low in the atrial septum immediately above the atrioventricular valves, which is an ostium primum defect.\n\nBecause the endocardial cushions also form the medial parts of the atrioventricular valves, this lesion is typically accompanied by a cleft in the anterior mitral leaflet, exactly as described, and it sits at the mild end of the spectrum of atrioventricular septal defects. A secundum defect, by contrast, sits centrally at the fossa ovalis and leaves the valves normal.\n\nTakeaway: An ostium primum defect is failure of septum primum to fuse with the cushions, sits low in the septum, and comes with a cleft mitral leaflet.",
+ "w": [
+  "Failure of the septum secundum would not localise a defect low beside the atrioventricular valves or involve the mitral leaflet.",
+  "Failure of sinus venosus incorporation gives a sinus venosus defect high in the septum near the superior vena cava, often with anomalous pulmonary venous return.",
+  "Persistence of the left venous valve may produce a cor triatriatum dexter but not a primum defect with a cleft valve.",
+  "Excessive resorption produces an ostium secundum defect in the middle of the septum with normal valves.",
+  ""
+ ],
+ "fig": [],
+ "xp": {
+  "ask": "The stem gives a low atrial septal defect with a cleft mitral leaflet and asks the mechanism. It is testing how the position of an atrial defect reveals which step failed.",
+  "core": "Position maps to mechanism. High near the superior vena cava means a sinus venosus defect, from failed incorporation of the sinus venosus, often with anomalous pulmonary veins. Central at the fossa ovalis means an ostium secundum defect, from excessive resorption of the septum primum, with normal valves. Low, next to the atrioventricular valves, means an ostium primum defect, from the septum primum failing to fuse with the endocardial cushions, and because those cushions also build the medial leaflets you get a cleft anterior mitral leaflet with it. The valve finding in the stem is what separates primum from secundum.",
+  "pick": [
+   "Failure of the septum secundum is tempting because it is the other atrial septum. But it would not give a low defect with a cleft valve.",
+   "Failure of sinus venosus incorporation is tempting as a genuine type of atrial septal defect. But it sits high in the septum.",
+   "Persistence of the left venous valve is tempting as another venous valve anomaly. But it gives a divided right atrium.",
+   "Excessive resorption is the strongest distractor, because it is the commonest atrial septal defect. But it produces a central defect with structurally normal valves.",
+   ""
+  ]
+ }
+}
+]
+},
+{
+ "course": "crs",
+ "subject": "Histology",
+ "name": "CRS Histology · NBME",
+ "prefix": "nch1",
+ "note": "NBME-style questions for the histology review slides · grows each lecture",
+ "qs": [
+  {
+   "id": "nch11",
+   "t": "Muscle",
+   "s": "A biopsy shows branching striated fibres with one or two central nuclei, a pale perinuclear zone, and dark step-like lines crossing the fibres at intervals. The step-like lines contain a component that allows ions and small molecules to pass directly between adjacent cells. That component is which of the following?",
+   "c": [
+    "Gap junction",
+    "Zonula occludens",
+    "Hemidesmosome",
+    "Fascia adherens",
+    "Desmosome"
+   ],
+   "a": 0,
+   "e": "The description is cardiac muscle, identified by branching striated fibres, central nuclei and intercalated discs. The disc has three components, each with a different job. The fascia adherens anchors actin filaments of adjacent sarcomeres, the desmosome or macula adherens binds intermediate filaments and holds the cells together against mechanical stress, and the gap junction allows ions to flow directly from cell to cell.\n\nIt is the gap junction that makes the myocardium a functional syncytium, so that depolarisation spreads without a chemical synapse at each cell boundary.\n\nTakeaway: Intercalated discs contain fascia adherens for actin anchoring, desmosomes for mechanical strength and gap junctions for electrical coupling.",
+   "w": [
+    "",
+    "Zonula occludens are tight junctions that seal paracellular space and are not a component of the intercalated disc.",
+    "Hemidesmosomes anchor epithelial cells to basement membrane and are not found between cardiac myocytes.",
+    "The fascia adherens anchors actin filaments of the terminal sarcomeres and transmits force, but does not conduct ions.",
+    "The desmosome binds intermediate filaments and resists mechanical separation without permitting ionic flow."
+   ],
+   "fig": [],
+   "xp": {
+    "ask": "The stem describes cardiac muscle and asks which part of the intercalated disc permits direct ionic coupling. It is testing the three components of the disc.",
+    "core": "The intercalated disc is not one structure but three, and each maps to a function. Fascia adherens: anchors actin, transmits contractile force between cells. Desmosome: anchors intermediate filaments, provides mechanical strength. Gap junction: connexon channels allowing ions and small molecules through, which is what lets the ventricle behave as one electrical unit. The transverse parts of the disc hold the adhering junctions and the longitudinal parts hold most of the gap junctions, which is why conduction is faster along the fibre than across it.",
+    "pick": [
+     "",
+     "Zonula occludens are tempting because tight junctions are a junction type. But they belong to epithelia.",
+     "Hemidesmosomes are tempting as another anchoring junction. But they attach cells to basement membrane.",
+     "The fascia adherens is tempting because it is the largest component of the disc. But adhesion and force transmission are not conduction.",
+     "The desmosome is tempting because it is the best-known junction by name. But it is purely mechanical."
+    ]
+   }
+  },
+  {
+   "id": "nch12",
+   "t": "Muscle",
+   "s": "A section through the wall of a hollow organ shows spindle-shaped cells with tapering ends arranged in a staggered fashion, each with a single central elongated nucleus and uniform pink cytoplasm, with no cross-striations. Contraction of these cells differs from skeletal muscle in which of the following ways?",
+   "c": [
+    "Calcium binds troponin C to move tropomyosin",
+    "Calcium binds calmodulin to activate myosin light chain kinase",
+    "Depolarisation is conducted through transverse tubules to triads",
+    "Contraction requires acetylcholine at a motor end plate",
+    "Actin and myosin are arranged in sarcomeres with Z discs"
+   ],
+   "a": 1,
+   "e": "Spindle cells with tapering ends, a single central cigar-shaped nucleus and no striations are smooth muscle.\n\nSmooth muscle lacks troponin. Instead, calcium entering the cell binds calmodulin, and the calcium-calmodulin complex activates myosin light chain kinase, which phosphorylates the regulatory light chain of myosin and allows cross-bridge cycling. Relaxation depends on myosin light chain phosphatase, which is why the balance between kinase and phosphatase sets smooth muscle tone and why nitric oxide, acting through cyclic GMP, produces relaxation.\n\nSkeletal and cardiac muscle instead regulate contraction at the thin filament, where calcium binds troponin C and tropomyosin moves off the myosin binding sites.\n\nTakeaway: Smooth muscle uses calcium-calmodulin and myosin light chain kinase, not troponin.",
+   "w": [
+    "Troponin C regulation is the skeletal and cardiac mechanism, and smooth muscle has no troponin.",
+    "",
+    "Transverse tubules forming triads are a skeletal muscle arrangement, while smooth muscle uses caveolae.",
+    "Acetylcholine at a motor end plate drives skeletal muscle, whereas smooth muscle is autonomically and hormonally controlled.",
+    "Sarcomeres with Z discs are the striated arrangement, and their absence is why smooth muscle looks unstriated."
+   ],
+   "fig": [],
+   "xp": {
+    "ask": "The stem describes smooth muscle on the slide and asks how its contraction differs from skeletal muscle. It is testing the regulatory difference behind the histological appearance.",
+    "core": "The absence of striations on the slide reflects the absence of sarcomeres, and that in turn reflects a different regulatory system. Skeletal and cardiac muscle regulate at the thin filament: calcium binds troponin C, tropomyosin shifts, cross-bridges form. Smooth muscle regulates at the thick filament: calcium binds calmodulin, the complex activates myosin light chain kinase, and phosphorylation of the myosin light chain permits cycling, with myosin light chain phosphatase reversing it. Dense bodies replace Z discs, caveolae replace transverse tubules, and tone can be sustained cheaply through the latch state.",
+    "pick": [
+     "Troponin C is the strongest distractor, because it is the mechanism most students recall first. But it is exactly the one smooth muscle lacks.",
+     "",
+     "Transverse tubules and triads are tempting because excitation-contraction coupling is the topic. But that architecture is skeletal.",
+     "A motor end plate is tempting because neural control is involved in both. But smooth muscle has diffuse varicosities and autonomic control.",
+     "Sarcomeres with Z discs are tempting because contraction needs actin and myosin in both. But smooth muscle arranges them obliquely with dense bodies."
+    ]
+   }
+  },
+  {
+   "id": "nch13",
+   "t": "Arteries",
+   "s": "Two arteries are compared on a slide. The first has many dark wavy lamellae distributed through its media. The second has one crisp wavy internal elastic lamina and a thick layer of smooth muscle. A patient with a mutation in fibrillin-1 is most likely to develop pathology in the vessel with which of the following features?",
+   "c": [
+    "A discontinuous basement membrane",
+    "One crisp internal elastic lamina with thick smooth muscle",
+    "Many elastic lamellae through the media",
+    "An adventitia thicker than the media",
+    "Fenestrated endothelium with diaphragms"
+   ],
+   "a": 2,
+   "e": "The two vessels are a muscular artery, recognised by its single prominent internal elastic lamina and thick muscular media, and an elastic artery, recognised by the many concentric elastic lamellae within the media.\n\nFibrillin-1 is the scaffold protein of elastic microfibrils, so its mutation in Marfan syndrome weakens tissues richest in elastin. That is the elastic arteries, above all the aorta, where the result is cystic medial degeneration with loss and fragmentation of elastic lamellae. The consequences are aortic root dilatation, aortic regurgitation and dissection.\n\nTakeaway: Many elastic lamellae in the media identify an elastic artery, and fibrillin-1 mutation damages exactly that tissue.",
+   "w": [
+    "A discontinuous basement membrane describes a sinusoidal capillary.",
+    "A single internal elastic lamina with thick muscle describes a muscular artery, which has comparatively little elastin to lose.",
+    "",
+    "An adventitia thicker than the media describes a large vein rather than an artery.",
+    "Fenestrated endothelium with diaphragms is a capillary feature, not an arterial one."
+   ],
+   "fig": [],
+   "xp": {
+    "ask": "The stem contrasts elastic and muscular arteries on the slide, then asks which one a fibrillin-1 mutation damages. It is testing the identification plus the protein composition behind it.",
+    "core": "Identify first. Many dark wavy lamellae spread through the media means elastic artery, which is the aorta and its great branches, built to store energy in systole and release it in diastole. One crisp internal elastic lamina with a thick muscular media means muscular artery, built to distribute blood and regulate flow. Then connect composition to disease: fibrillin-1 forms the microfibrillar scaffold on which elastin is laid down, so Marfan syndrome strikes the elastin-rich aorta, giving cystic medial degeneration, root dilatation and dissection. The slide feature and the molecular defect are two views of the same fact.",
+    "pick": [
+     "A discontinuous basement membrane is tempting for the same reason. But it describes sinusoids.",
+     "A single internal elastic lamina with thick muscle is the strongest distractor, because it is a correct description of the other vessel on the slide. But muscular arteries are not elastin-rich.",
+     "",
+     "An adventitia thicker than the media is tempting as a wall-layer comparison. But that identifies a vein.",
+     "Fenestrated endothelium with diaphragms is tempting as a vascular feature. But it belongs to capillaries."
+    ]
+   }
+  },
+  {
+   "id": "nch14",
+   "t": "Capillaries",
+   "s": "An investigator studies a capillary bed in which the endothelium is unbroken, the basement membrane is continuous, and the endothelial cells are joined by extensive tight junctions, with the abluminal surface invested by cellular processes. This arrangement is characteristic of which of the following sites?",
+   "c": [
+    "Renal glomerulus",
+    "Hepatic sinusoid",
+    "Intestinal villus",
+    "Cerebral cortex",
+    "Bone marrow"
+   ],
+   "a": 3,
+   "e": "Capillaries come in three types. Continuous capillaries have an unbroken endothelium and a continuous basement membrane, fenestrated capillaries have pores, and sinusoidal capillaries have large gaps and a discontinuous basement membrane.\n\nThe blood brain barrier is the strictest form of continuous capillary. Its endothelial cells are sealed by extensive tight junctions, the basement membrane is continuous, and astrocyte foot processes invest the outer surface, which is the cellular investment described. Transport is therefore transcellular and selective rather than paracellular.\n\nThe glomerulus is fenestrated without diaphragms and has a thick basement membrane, while the liver sinusoid is the loosest of all, with large fenestrations and a discontinuous basement membrane.\n\nTakeaway: Blood brain barrier equals continuous capillary plus tight junctions plus astrocyte foot processes.",
+   "w": [
+    "The glomerulus has fenestrations without diaphragms and a thick basement membrane, which is the opposite of a sealed continuous capillary.",
+    "The hepatic sinusoid has large gaps and a discontinuous basement membrane, allowing plasma proteins through.",
+    "Intestinal villus capillaries are fenestrated to permit rapid absorption of nutrients.",
+    "",
+    "Bone marrow capillaries are sinusoidal, which is how newly formed blood cells enter the circulation."
+   ],
+   "fig": [],
+   "xp": {
+    "ask": "The stem describes a sealed continuous capillary invested by cellular processes and asks where it is found. It is testing the three capillary types by the site that exemplifies each.",
+    "core": "Three types, each with signature sites. Continuous: unbroken endothelium, continuous basement membrane, found in muscle, skin, lung and, in its tightest form, the central nervous system, where tight junctions plus astrocyte end feet make the blood brain barrier. Fenestrated: pores in the endothelium, found where rapid exchange is needed, such as gut mucosa, endocrine glands and the kidney, with the glomerulus special in having fenestrae without diaphragms and a thick basement membrane. Sinusoidal: wide gaps and discontinuous basement membrane, in liver, spleen and bone marrow, where whole cells and large proteins must cross. Matching the description to the site is usually the fastest route to the answer.",
+    "pick": [
+     "The glomerulus is the strongest distractor, because it is the most discussed capillary bed of all. But it is fenestrated, not continuous.",
+     "The hepatic sinusoid is tempting as a named special capillary. But it is the leakiest type.",
+     "The intestinal villus is tempting because absorption needs close contact with blood. But that calls for fenestrae.",
+     "",
+     "Bone marrow is tempting because the investment of the vessel brings cells to mind. But marrow capillaries are sinusoidal."
+    ]
+   }
+  },
+  {
+   "id": "nch15",
+   "t": "Veins",
+   "s": "A slide shows two vessels side by side. In the smaller one the media is the thickest layer. In the larger one the adventitia is the thickest layer and contains longitudinally arranged smooth muscle bundles. The larger vessel is best identified as which of the following?",
+   "c": [
+    "Elastic artery",
+    "Lymphatic vessel",
+    "Arteriole",
+    "Muscular artery",
+    "Large vein"
+   ],
+   "a": 4,
+   "e": "Deciding artery from vein on a slide is a matter of which layer dominates. In an artery the tunica media is the thickest layer, which is why arteries keep a round, patent profile in section. In a large vein the tunica adventitia is the thickest layer, and in the largest veins, such as the portal vein and the venae cavae, that adventitia contains longitudinal bundles of smooth muscle.\n\nVeins also tend to appear collapsed or irregular with a larger lumen relative to their wall thickness, and the wall layers are less distinctly demarcated.\n\nTakeaway: Artery means a thick media, large vein means a thick adventitia with longitudinal smooth muscle.",
+   "w": [
+    "An elastic artery is dominated by elastic lamellae within a thick media.",
+    "Lymphatic vessels have very thin walls without a substantial muscular adventitia.",
+    "Arterioles are small vessels with one or two layers of smooth muscle and a comparatively large wall to lumen ratio.",
+    "A muscular artery has its media as the thickest layer, not its adventitia.",
+    ""
+   ],
+   "fig": [],
+   "xp": {
+    "ask": "The stem contrasts a thick-media vessel with a thick-adventitia vessel containing longitudinal muscle and asks to identify the latter. It is testing the single most reliable slide discriminator between artery and vein.",
+    "core": "Do not rely on lumen shape or size alone, since fixation collapses veins unpredictably. Go to the layers. Arteries: media thickest, with elastic lamellae if elastic and dense circular smooth muscle with a prominent internal elastic lamina if muscular. Large veins: adventitia thickest, loosely organised, and carrying longitudinal smooth muscle bundles that are not seen in arteries. Vasa vasorum also penetrate more deeply in veins because venous blood is poorly oxygenated. Identify the dominant layer first, then confirm with the elastic laminae.",
+    "pick": [
+     "An elastic artery is tempting because it is also a large vessel. But its bulk is in the media.",
+     "A lymphatic vessel is tempting because lymphatics accompany vessels. But their walls are thin.",
+     "An arteriole is tempting as the small vessel in the pair. But arterioles are far smaller and media dominated.",
+     "A muscular artery is tempting because the thick smooth muscle in the answer vessel sounds arterial. But that muscle is in the adventitia and runs longitudinally.",
+     ""
+    ]
+   }
+  },
+  {
+   "id": "nch16",
+   "t": "Cardiovascular Pathology",
+   "s": "A 58-year-old man with poorly controlled hypertension and diabetes has a renal biopsy. Small arterioles show homogeneous pink acellular thickening of the entire wall with narrowing of the lumen. Which of the following best describes this change?",
+   "c": [
+    "Hyaline arteriolosclerosis",
+    "Hyperplastic arteriolosclerosis",
+    "Mönckeberg medial calcific sclerosis",
+    "Fibrinoid necrosis of the media",
+    "Atherosclerotic plaque of the intima"
+   ],
+   "a": 0,
+   "e": "Hypertension damages arterioles rather than large vessels, and it does so through the whole wall rather than the intima alone. In hyaline arteriolosclerosis, plasma proteins leak into the vessel wall and smooth muscle cells make excess matrix, producing homogeneous pink acellular thickening of the entire arteriolar wall with luminal narrowing. It is characteristic of benign hypertension and of diabetes, where hyperglycaemia drives the same protein leakage.\n\nHyperplastic arteriolosclerosis is the counterpart in malignant hypertension, where concentric laminated smooth muscle proliferation produces an onion-skin appearance, often with fibrinoid necrosis.\n\nAtherosclerosis is an intimal disease of large and medium arteries, and Mönckeberg sclerosis is harmless medial calcification that does not narrow the lumen.\n\nTakeaway: Hypertension and diabetes thicken the whole arteriolar wall with pink hyaline material, while malignant hypertension gives onion-skin hyperplasia.",
+   "w": [
+    "",
+    "Hyperplastic arteriolosclerosis gives concentric onion-skin layers of proliferating smooth muscle and belongs to malignant hypertension.",
+    "Mönckeberg sclerosis is calcification of the media of medium-sized arteries that does not encroach on the lumen.",
+    "Fibrinoid necrosis accompanies malignant hypertension and shows bright eosinophilic necrotic wall with inflammation rather than bland hyaline thickening.",
+    "Atherosclerosis affects the intima of large and medium arteries, not the whole wall of arterioles."
+   ],
+   "fig": [],
+   "xp": {
+    "ask": "The stem gives homogeneous pink thickening of the entire arteriolar wall in a hypertensive diabetic and asks what it is. It is testing which vessel and which layer each vascular disease attacks.",
+    "core": "Sort vascular disease by vessel size and by layer. Atherosclerosis: large and medium arteries, intima, plaque. Hypertension: arterioles, whole wall, and in two forms. Benign hypertension and diabetes give hyaline arteriolosclerosis, a bland acellular pink thickening from leaked plasma proteins and excess matrix. Malignant hypertension gives hyperplastic arteriolosclerosis, concentric onion-skin smooth muscle proliferation, often with fibrinoid necrosis. Mönckeberg medial calcific sclerosis: media of medium arteries, calcified, clinically harmless because the lumen is spared. Naming the layer narrows the answer before you look at anything else.",
+    "pick": [
+     "",
+     "Hyperplastic arteriolosclerosis is the strongest distractor, since it affects the same vessels in the same disease. But it is cellular and laminated, and the stem says acellular and homogeneous.",
+     "Mönckeberg sclerosis is tempting as another arterial wall change. But it calcifies the media of larger arteries and spares the lumen.",
+     "Fibrinoid necrosis is tempting because it accompanies severe hypertension. But it is necrotic and inflamed rather than bland.",
+     "Atherosclerosis is tempting because the patient has every risk factor for it. But it is an intimal disease of larger vessels."
+    ]
+   }
+  },
+  {
+   "id": "nch17",
+   "t": "Cardiovascular Pathology",
+   "s": "During the development of an atherosclerotic plaque, platelet-derived growth factor causes a population of cells to migrate from one layer of the vessel wall into another, where they proliferate and synthesise the fibrous cap. These cells originate in which of the following?",
+   "c": [
+    "Intima",
+    "Media",
+    "Adventitia",
+    "Endothelium",
+    "Circulating monocyte pool"
+   ],
+   "a": 1,
+   "e": "Atherosclerosis begins with endothelial injury, after which low density lipoprotein enters the intima and is oxidised. Monocytes follow, become macrophages and ingest the lipid to become foam cells, which make up the fatty streak.\n\nThe next step converts a fatty streak into a plaque. Platelet-derived growth factor, released by platelets, macrophages and endothelium, recruits smooth muscle cells out of the media and into the intima, where they proliferate and lay down collagen and other matrix. That matrix forms the fibrous cap, and its thickness determines whether a plaque stays stable or ruptures.\n\nTakeaway: The fibrous cap is made by smooth muscle cells that migrate from the media into the intima under the influence of PDGF.",
+   "w": [
+    "The intima is where the cells end up and where the plaque forms, not where they come from.",
+    "",
+    "The adventitia carries vasa vasorum and nerves and is not the source of plaque smooth muscle.",
+    "Endothelium releases growth factors and is injured first, but it does not become the smooth muscle of the cap.",
+    "Monocytes become the foam cells of the fatty streak, not the collagen-producing cells of the cap."
+   ],
+   "fig": [],
+   "xp": {
+    "ask": "The stem describes PDGF driving cells from one wall layer to another to build the fibrous cap, and asks where they start. It is testing the sequence of atherogenesis.",
+    "core": "Follow the steps in order. Endothelial injury from hypertension, smoking, diabetes or high LDL. LDL enters the intima and is oxidised. Monocytes enter, become macrophages, eat lipid and become foam cells, giving the fatty streak. PDGF then pulls smooth muscle cells from the media into the intima, where they proliferate and secrete collagen, producing the fibrous cap over a lipid core. Each cell in that story has a fixed address, so questions usually turn on keeping the macrophage-derived foam cells separate from the media-derived smooth muscle cells.",
+    "pick": [
+     "The intima is the strongest distractor, because everything in a plaque ends up there. But the question asks for the origin, not the destination.",
+     "",
+     "The adventitia is tempting as the remaining wall layer. But it contributes vasa vasorum and nerves.",
+     "The endothelium is tempting because it starts the process. But injured endothelium signals rather than transforms.",
+     "The circulating monocyte pool is tempting because those cells genuinely invade the intima. But they become foam cells, not cap-forming cells."
+    ]
+   }
+  },
+  {
+   "id": "nch18",
+   "t": "Anemia",
+   "s": "A 64-year-old man has fatigue. His haemoglobin is low, the mean corpuscular volume is 71 fL, and a stool test is positive for occult blood. Which of the following best explains the red cell size in this patient?",
+   "c": [
+    "Destruction of marrow stem cells",
+    "Impaired DNA synthesis in erythroid precursors",
+    "Reduced haemoglobin production",
+    "Loss of whole blood with preserved cell size",
+    "Autoantibody-mediated membrane removal"
+   ],
+   "a": 2,
+   "e": "A mean corpuscular volume below 80 fL defines a microcytic anaemia, and the mechanism common to the microcytic causes is reduced haemoglobin production. Precursors continue to divide while cytoplasmic haemoglobin accumulates too slowly, so the cells undergo extra divisions and end up small and pale.\n\nChronic slow bleeding from the gastrointestinal tract depletes iron stores, which is why occult blood in an older adult with microcytosis points to iron deficiency from a bleeding lesion and prompts a search for colonic cancer.\n\nImpaired DNA synthesis is the opposite situation and gives a macrocytic anaemia, because the cytoplasm matures while nuclear division lags.\n\nTakeaway: Microcytic means too little haemoglobin per cell, macrocytic means impaired DNA synthesis.",
+   "w": [
+    "Destruction of marrow stem cells gives aplastic anaemia, which is normocytic with pancytopenia and low reticulocytes.",
+    "Impaired DNA synthesis causes macrocytic anaemia, as in B12 or folate deficiency, with a mean corpuscular volume above 100 fL.",
+    "",
+    "Acute whole blood loss gives a normocytic anaemia because the cells lost are of normal size.",
+    "Autoantibody-mediated membrane removal produces spherocytes with a normocytic picture rather than microcytosis."
+   ],
+   "fig": [],
+   "xp": {
+    "ask": "The stem gives microcytic anaemia with occult blood and asks what explains the small cells. It is testing the mechanism behind each red cell size class rather than the diagnosis.",
+    "core": "Classify by size and then by mechanism. Microcytic, under 80 fL: haemoglobin production is the limiting step, as in iron deficiency, thalassaemia, anaemia of chronic disease when advanced, lead poisoning and sideroblastic anaemia. Precursors keep dividing while waiting for haemoglobin, so cells come out small. Macrocytic, over 100 fL: DNA synthesis is the limiting step, as in B12 and folate deficiency, so the cytoplasm outgrows the nucleus. Normocytic, 80 to 100: either blood loss or haemolysis with high reticulocytes, or production failure with low reticulocytes. Reading the index first and the cause second keeps these straight.",
+    "pick": [
+     "Destruction of marrow stem cells is tempting as a cause of severe anaemia. But aplastic anaemia is normocytic.",
+     "Impaired DNA synthesis is the strongest distractor, because it is the other great mechanism of anaemia. But it enlarges cells rather than shrinking them.",
+     "",
+     "Loss of whole blood is tempting because this patient is bleeding. But acute loss is normocytic, and it is the resulting iron deficiency, not the loss itself, that makes the cells small.",
+     "Autoantibody-mediated membrane removal is tempting as a cause of abnormal cells. But it gives spherocytes."
+    ]
+   }
+  },
+  {
+   "id": "nch19",
+   "t": "Anemia",
+   "s": "A 29-year-old woman has fatigue and jaundice. Her haemoglobin is low with a normal mean corpuscular volume, the reticulocyte count is raised, and a blood film shows numerous microspherocytes. The cells responsible for producing these abnormal red cells are located chiefly in which of the following?",
+   "c": [
+    "Lymph node germinal centres",
+    "Pulmonary capillary bed",
+    "Bone marrow sinusoids",
+    "Splenic red pulp",
+    "Hepatic portal tracts"
+   ],
+   "a": 3,
+   "e": "A normocytic anaemia with a high reticulocyte count and microspherocytes on the film indicates haemolysis, and in an adult with jaundice the usual cause is warm autoimmune haemolytic anaemia.\n\nImmunoglobulin G coats the red cell surface, and macrophages of the splenic red pulp recognise the bound antibody through Fc receptors. Rather than destroying the whole cell at once, the macrophage removes a portion of the membrane. The cell loses surface area but keeps its volume, so it becomes a sphere, which is why spherocytes have lost their central pallor and have a raised mean corpuscular haemoglobin concentration. Repeated passage through the spleen eventually traps and destroys them.\n\nTakeaway: Splenic macrophages nibble antibody-coated membrane, converting red cells into microspherocytes.",
+   "w": [
+    "Germinal centre cells generate the antibody but do not remove red cell membrane.",
+    "The pulmonary capillary bed plays no role in red cell destruction.",
+    "Marrow sinusoidal macrophages handle senescent cells and iron recycling but are not the site of spherocyte formation.",
+    "",
+    "Kupffer cells in the liver clear heavily opsonised and complement-coated cells, typically in cold agglutinin disease, rather than producing spherocytes."
+   ],
+   "fig": [],
+   "xp": {
+    "ask": "The stem gives haemolytic anaemia with microspherocytes and asks where the responsible cells live. It is testing how spherocytes are made.",
+    "core": "A spherocyte is a red cell that has lost membrane but not contents. In warm autoimmune haemolytic anaemia, immunoglobulin G coats the cell and splenic red pulp macrophages grip the antibody through Fc receptors and shear away a piece of membrane as the cell squeezes through the cords. Surface area falls while volume stays, so the biconcave disc becomes a sphere, losing central pallor and gaining a high mean corpuscular haemoglobin concentration. Less deformable, these cells are trapped on later passes and destroyed. Hereditary spherocytosis produces the same shape by a different route, a cytoskeletal defect, and is also cleared by the spleen, which is why splenectomy helps in both.",
+    "pick": [
+     "Germinal centres are tempting because the autoantibody comes from B cells. But making the antibody is not the same as removing membrane.",
+     "The pulmonary capillary bed is tempting because every red cell passes through it. But it has no clearance role.",
+     "Bone marrow sinusoids are tempting because macrophages there do clear red cells. But spherocyte formation is a splenic process.",
+     "",
+     "Hepatic portal tracts are tempting because Kupffer cells clear blood cells too. But they act mainly on complement-coated cells in cold agglutinin disease."
+    ]
+   }
+  },
+  {
+   "id": "nch110",
+   "t": "Leukocytes",
+   "s": "A peripheral blood film is examined. One cell has a nucleus of three to five lobes with pale lavender cytoplasm and fine granules. A second has a bilobed nucleus with coarse bright orange-red granules. A third is the largest cell present, with a kidney-shaped nucleus and abundant grey-blue cytoplasm. In a healthy adult, the cells of the first type make up approximately what proportion of circulating leukocytes?",
+   "c": [
+    "Less than 1 percent",
+    "1 to 4 percent",
+    "2 to 8 percent",
+    "20 to 40 percent",
+    "50 to 70 percent"
+   ],
+   "a": 4,
+   "e": "The three cells described are a neutrophil, an eosinophil and a monocyte. The neutrophil is identified by its three to five lobes and fine, pale granules, the eosinophil by its bilobed nucleus and coarse orange-red granules, and the monocyte by being the largest leukocyte with a kidney-shaped nucleus.\n\nIn a normal adult differential the order of abundance is neutrophils 50 to 70 percent, lymphocytes 20 to 40 percent, monocytes 2 to 8 percent, eosinophils 1 to 4 percent and basophils under 1 percent. The mnemonic Never Let Monkeys Eat Bananas keeps them in descending order.\n\nTakeaway: Neutrophils are the most numerous circulating leukocyte at 50 to 70 percent.",
+   "w": [
+    "Less than 1 percent is the basophil proportion, the rarest circulating leukocyte.",
+    "1 to 4 percent is the eosinophil proportion, which is the second cell described rather than the first.",
+    "2 to 8 percent is the monocyte proportion, which matches the third cell described.",
+    "20 to 40 percent is the lymphocyte proportion, and no lymphocyte is described here.",
+    ""
+   ],
+   "fig": [],
+   "xp": {
+    "ask": "The stem describes three leukocytes on a film and asks the normal proportion of the first. It is testing identification and the differential count together.",
+    "core": "Identify by nucleus and granules. Neutrophil: three to five lobes, fine pale granules. Eosinophil: bilobed, coarse orange-red granules. Basophil: granules so dense they obscure the nucleus. Lymphocyte: round dense nucleus filling the cell with a thin rim of blue cytoplasm, about the size of a red cell. Monocyte: largest, kidney-shaped nucleus, abundant grey-blue cytoplasm. Then the counts in descending order, Never Let Monkeys Eat Bananas: neutrophils 50 to 70, lymphocytes 20 to 40, monocytes 2 to 8, eosinophils 1 to 4, basophils under 1. Because the stem describes several cells, the trap is to attach the right number to the wrong cell.",
+    "pick": [
+     "Less than 1 percent is tempting as the remaining value. But that is the basophil.",
+     "1 to 4 percent is tempting because it is a genuine value from the differential, belonging to the eosinophil described second.",
+     "2 to 8 percent is tempting for the same reason, belonging to the monocyte described third.",
+     "20 to 40 percent is tempting as the second commonest group. But that is the lymphocyte, which is not described.",
+     ""
+    ]
+   }
+  },
+  {
+   "id": "nch111",
+   "t": "Platelets",
+   "s": "A patient with a bleeding tendency has a normal platelet count but prolonged bleeding time, and platelets fail to adhere to exposed subendothelial collagen. Which of the following interactions is most likely defective?",
+   "c": [
+    "Glycoprotein Ib binding von Willebrand",
+    "Thromboxane A2 acting on its receptor",
+    "ADP acting on P2Y12 receptors",
+    "Thrombin cleaving fibrinogen to fibrin",
+    "Glycoprotein IIb/IIIa binding fibrinogen"
+   ],
+   "a": 0,
+   "e": "Platelet function has an ordered sequence, and adhesion comes first. Platelets stick to exposed subendothelial collagen through von Willebrand factor, which bridges the collagen to platelet glycoprotein Ib. A defect at this step, as in Bernard-Soulier syndrome, prevents adhesion despite a normal count, giving a long bleeding time.\n\nActivation follows, with release of thromboxane A2 and ADP, which recruit further platelets. Aggregation comes last, when glycoprotein IIb/IIIa binds fibrinogen to link platelets to one another, and its deficiency in Glanzmann thrombasthenia impairs aggregation rather than adhesion.\n\nTakeaway: Adhesion is glycoprotein Ib to von Willebrand factor, aggregation is glycoprotein IIb/IIIa to fibrinogen.",
+   "w": [
+    "",
+    "Thromboxane A2 amplifies activation and recruitment after adhesion has occurred.",
+    "ADP acting on P2Y12 receptors also amplifies activation rather than mediating initial adhesion.",
+    "Thrombin cleaving fibrinogen belongs to the coagulation cascade rather than platelet adhesion.",
+    "Glycoprotein IIb/IIIa mediates aggregation between platelets rather than adhesion to the vessel wall."
+   ],
+   "fig": [],
+   "xp": {
+    "ask": "The stem gives failure of platelet adhesion to collagen with a normal count, and asks which interaction is defective. It is testing the order of adhesion, activation and aggregation.",
+    "core": "Three steps, three molecular pairs. Adhesion: von Willebrand factor bridges subendothelial collagen to platelet glycoprotein Ib, which is the step lost in Bernard-Soulier syndrome and in von Willebrand disease. Activation: shape change and release of thromboxane A2 and ADP, which recruit more platelets and are the targets of aspirin and clopidogrel respectively. Aggregation: glycoprotein IIb/IIIa binds fibrinogen, cross-linking platelets, which is the step lost in Glanzmann thrombasthenia and blocked by abciximab. The stem names which step failed, so the work is matching the step to its receptor and ligand.",
+    "pick": [
+     "",
+     "Thromboxane A2 is tempting because aspirin causes a bleeding tendency this way. But it acts after adhesion.",
+     "ADP and P2Y12 are tempting for the same reason. But they amplify rather than initiate.",
+     "Thrombin cleaving fibrinogen is tempting because clot formation is the end point. But that is secondary haemostasis.",
+     "Glycoprotein IIb/IIIa is the strongest distractor, because it is the other great platelet receptor and its deficiency also causes bleeding with a normal count. But it joins platelets to each other, not to the wall."
+    ]
+   }
+  },
+  {
+   "id": "nch112",
+   "t": "Hematopoiesis",
+   "s": "A 61-year-old man with cirrhosis has a platelet count of 62,000 per microlitre with a normal haemoglobin and white cell count, and his bone marrow shows reduced megakaryocytes. Deficiency of a hormone produced by which of the following organs best explains this finding?",
+   "c": [
+    "Kidney",
+    "Liver",
+    "Spleen",
+    "Bone marrow stroma",
+    "Thymus"
+   ],
+   "a": 1,
+   "e": "Megakaryocyte production depends on thrombopoietin, which is produced mainly by the liver. In cirrhosis, hepatic synthetic function falls and thrombopoietin levels drop, so megakaryocyte numbers and platelet production fall with them.\n\nThis is one of two reasons cirrhotic patients are thrombocytopenic. The other is splenic sequestration from portal hypertension, in which an enlarged spleen pools platelets, but that mechanism does not reduce marrow megakaryocytes. The reduced megakaryocyte count in the stem points to the production side rather than the sequestration side.\n\nThe parallel hormone for red cells is erythropoietin, which comes from the kidney, which is why chronic kidney disease causes anaemia.\n\nTakeaway: Thrombopoietin comes from the liver, erythropoietin from the kidney.",
+   "w": [
+    "The kidney produces erythropoietin, which drives red cell rather than platelet production.",
+    "",
+    "The spleen sequesters platelets in portal hypertension, but sequestration does not reduce marrow megakaryocytes.",
+    "Marrow stroma supplies the niche and local factors but is not the source of thrombopoietin.",
+    "The thymus supports T lymphocyte maturation and produces no haematopoietic growth factor of this kind."
+   ],
+   "fig": [],
+   "xp": {
+    "ask": "The stem gives isolated thrombocytopenia with reduced megakaryocytes in cirrhosis and asks which organ's hormone is lacking. It is testing the sources of the haematopoietic growth factors.",
+    "core": "Two hormones, two organs, and they are commonly swapped. Erythropoietin is made by peritubular interstitial cells of the kidney in response to hypoxia, so renal failure causes anaemia. Thrombopoietin is made constitutively by the liver, so liver failure causes thrombocytopenia with few megakaryocytes. In cirrhosis both mechanisms for a low platelet count exist, reduced thrombopoietin and splenic sequestration from portal hypertension, and the marrow tells them apart: few megakaryocytes points to production failure, normal or increased megakaryocytes with splenomegaly points to sequestration.",
+    "pick": [
+     "The kidney is the strongest distractor, because it is the organ most firmly linked to a haematopoietic hormone. But that hormone is erythropoietin.",
+     "",
+     "The spleen is tempting because it is genuinely involved in cirrhotic thrombocytopenia. But it traps platelets rather than producing a hormone, and it would not lower megakaryocyte numbers.",
+     "Marrow stroma is tempting because megakaryocytes live there. But the niche is not the hormone source.",
+     "The thymus is tempting as a haematopoietic organ. But its role is lymphoid maturation."
+    ]
+   }
+  },
+  {
+   "id": "nch113",
+   "t": "Hematopoiesis",
+   "s": "During erythroid maturation the cytoplasm changes from deep blue to grey and finally to pink, while the nucleus condenses and is extruded. The change in cytoplasmic colour is best explained by which of the following?",
+   "c": [
+    "Loss of the Golgi apparatus",
+    "Increasing membrane sialic acid content",
+    "Loss of ribosomes as haemoglobin fills the cell",
+    "Progressive accumulation of iron in mitochondria",
+    "Condensation of nuclear chromatin"
+   ],
+   "a": 2,
+   "e": "Early erythroid precursors are packed with ribosomes for haemoglobin synthesis, and ribosomal RNA is intensely basophilic, so the cytoplasm stains deep blue. As maturation proceeds, haemoglobin accumulates and is strongly eosinophilic while ribosomes are progressively lost, so the cytoplasm passes through a grey polychromatophilic stage and ends pink in the mature red cell.\n\nThe reticulocyte is the last stage still containing residual ribosomal RNA, which is what a supravital stain precipitates as the reticular network, and that residual RNA is why reticulocytes appear slightly blue and slightly large on a routine film.\n\nTakeaway: Blue to pink reflects ribosomes being replaced by haemoglobin, and the reticulocyte is the last stage with residual RNA.",
+   "w": [
+    "Loss of the Golgi apparatus occurs during maturation but is not the basis of the colour change.",
+    "Membrane sialic acid affects cell surface charge rather than cytoplasmic staining.",
+    "",
+    "Iron accumulation in mitochondria produces ring sideroblasts in sideroblastic anaemia and is not part of normal maturation.",
+    "Nuclear condensation happens in parallel but affects the nucleus rather than cytoplasmic staining."
+   ],
+   "fig": [],
+   "xp": {
+    "ask": "The stem describes the cytoplasmic colour change through erythroid maturation and asks what causes it. It is testing what the stain is actually reporting.",
+    "core": "The colour on a Romanowsky stain tracks two molecules in opposite directions. Ribosomal RNA is acidic, binds basic dye and appears blue, and it is abundant in the early precursors that are busy making globin. Haemoglobin is basic, binds acid dye and appears pink, and it accumulates steadily. So the sequence proerythroblast, basophilic erythroblast, polychromatophilic erythroblast, orthochromatophilic erythroblast, reticulocyte, red cell is a progressive handover from RNA to haemoglobin. The reticulocyte retains just enough RNA to be shown up by a supravital stain, which is why the reticulocyte count is the practical measure of marrow output.",
+    "pick": [
+     "Loss of the Golgi is tempting as part of the general simplification of the cell. But it does not drive staining.",
+     "Membrane sialic acid is tempting as a red cell surface fact. But it concerns charge, not colour.",
+     "",
+     "Iron in mitochondria is tempting because iron is central to erythropoiesis. But perinuclear iron granules mean sideroblastic anaemia, not normal maturation.",
+     "Nuclear condensation is tempting because it happens at the same time. But the question is specifically about the cytoplasm."
+    ]
+   }
+  },
+  {
+   "id": "nch114",
+   "t": "Anemia",
+   "s": "A 24-year-old woman has pancytopenia. The reticulocyte count is very low, and a marrow biopsy shows a markedly hypocellular space occupied largely by fat. Which of the following best explains the findings?",
+   "c": [
+    "Clonal proliferation with a JAK2 mutation",
+    "Ineffective erythropoiesis from B12 deficiency",
+    "Replacement of marrow by fibrous tissue",
+    "Destruction or failure of marrow stem cells",
+    "Peripheral destruction of mature cells"
+   ],
+   "a": 3,
+   "e": "Pancytopenia with a very low reticulocyte count tells you the marrow is not producing, and a hypocellular biopsy replaced by fat confirms it. This is aplastic anaemia, in which haematopoietic stem cells are destroyed or fail, most often from drugs, chemicals, radiation, viruses or an immune mechanism, with many cases idiopathic.\n\nThe key contrast is with peripheral destruction, where the marrow is busy and the reticulocyte count is high, and with myelofibrosis, where the marrow is replaced by fibrous tissue and the film shows teardrop cells. Polycythaemia vera with a JAK2 mutation is the opposite picture entirely, a hypercellular marrow with raised counts.\n\nTakeaway: Aplastic anaemia is pancytopenia with low reticulocytes and a fatty, hypocellular marrow.",
+   "w": [
+    "A JAK2 mutation drives a hypercellular marrow with increased cell production, the opposite of this picture.",
+    "B12 deficiency gives a hypercellular marrow with megaloblastic precursors rather than a fatty, empty one.",
+    "Fibrous replacement describes myelofibrosis, where the biopsy shows fibrosis and the film shows teardrop cells.",
+    "",
+    "Peripheral destruction raises the reticulocyte count and leaves the marrow hypercellular as it compensates."
+   ],
+   "fig": [],
+   "xp": {
+    "ask": "The stem gives pancytopenia with low reticulocytes and a fatty marrow, and asks the mechanism. It is testing how to read marrow cellularity against the reticulocyte count.",
+    "core": "Two numbers settle most of these. The reticulocyte count says whether the marrow is trying: high means peripheral loss or destruction, low means production failure. The marrow cellularity says why production failed: hypocellular and fatty means the stem cells are gone, as in aplastic anaemia; hypercellular means the cells are there but failing to mature, as in megaloblastic anaemia or myelodysplasia; fibrotic means the space has been taken over, as in myelofibrosis; and hypercellular with raised peripheral counts means a proliferative disorder such as polycythaemia vera with its JAK2 mutation. Pair the two findings before naming the disease.",
+    "pick": [
+     "A JAK2 mutation is tempting because it is a famous marrow lesion. But it increases production.",
+     "B12 deficiency is tempting because it can cause pancytopenia with low reticulocytes. But its marrow is crowded with megaloblasts, not empty.",
+     "Fibrous replacement is tempting as another cause of marrow failure. But the biopsy here shows fat, and teardrop cells are absent.",
+     "",
+     "Peripheral destruction is tempting because the counts are low. But then reticulocytes would be high."
+    ]
+   }
+  },
+  {
+   "id": "nch115",
+   "t": "Cardiovascular Pathology",
+   "s": "A histological section of a cardiac valve is examined. The valve leaflet is best described as a fold of which of the following?",
+   "c": [
+    "Tunica adventitia",
+    "Epicardium",
+    "Endocardial cushion remnant with myocardium",
+    "Tunica media",
+    "Tunica intima"
+   ],
+   "a": 4,
+   "e": "A cardiac valve leaflet is a fold of endocardium, which is the cardiac equivalent of the tunica intima, consisting of endothelium over a thin layer of connective tissue with a central fibrous core.\n\nThe practical consequence of being an intimal structure is that valves have no blood vessels of their own, receiving nutrition by diffusion from the blood they sit in. That avascularity explains why valves heal poorly, why they are a target for haematogenous infection in endocarditis, and why inflammation of the valve tends to produce fibrosis and scarring rather than a vascularised healing response.\n\nTakeaway: Valves are folds of the intima, so they are avascular and nourished by diffusion.",
+   "w": [
+    "The adventitia is the outer connective tissue layer and does not extend into valves.",
+    "The epicardium is the outer covering of the heart, equivalent to the adventitia and visceral pericardium.",
+    "Valves derive in part from endocardial cushions but contain no myocardium in the mature leaflet.",
+    "The media is the muscular layer of vessels and the myocardium of the heart, and it does not form valve leaflets.",
+    ""
+   ],
+   "fig": [],
+   "xp": {
+    "ask": "The stem asks which layer a valve leaflet is a fold of. It is testing the equivalence between the layers of a vessel and the layers of the heart.",
+    "core": "Map the heart onto a vessel. Endocardium corresponds to the tunica intima, myocardium to the tunica media, epicardium to the tunica adventitia and visceral pericardium. Valves are folds of endocardium, so they are intimal structures with a fibrous core and no vessels of their own. Avascularity is the clinically useful half of this fact: it explains diffusion-dependent nutrition, poor healing, scarring after rheumatic inflammation, and vulnerability to organisms arriving in the bloodstream.",
+    "pick": [
+     "The adventitia is tempting as the remaining vessel layer. But it lies on the outside.",
+     "The epicardium is tempting as a cardiac layer. But it is the outer covering.",
+     "An endocardial cushion remnant with myocardium is tempting because the cushions really do form the valves in development. But the mature leaflet contains no myocardium.",
+     "The media is tempting because valves must withstand pressure and look substantial. But that is muscle, and valves have none.",
+     ""
+    ]
+   }
+  },
+{
+ "id": "nch116",
+ "t": "Trachea",
+ "s": "A section of the trachea shows pseudostratified ciliated columnar epithelium with goblet cells over a thick basement membrane, seromucous glands in the submucosa, and C-shaped rings of a cartilage type whose perichondrium stains strongly. The posterior gap in each ring is bridged by which of the following?",
+ "c": [
+  "Dense regular collagen only",
+  "Skeletal muscle of the oesophagus",
+  "Hyaline cartilage completing the ring",
+  "Elastic cartilage and striated muscle",
+  "Smooth muscle and fibroelastic tissue"
+ ],
+ "a": 4,
+ "e": "The tracheal wall has four layers: mucosa with pseudostratified ciliated columnar epithelium and goblet cells over a thick basement membrane, submucosa with seromucous glands, a cartilaginous layer of 16 to 20 C-shaped hyaline rings, and adventitia.\n\nThe rings are incomplete posteriorly, where the trachea faces the oesophagus. That gap is closed by the trachealis, a band of smooth muscle, together with fibroelastic tissue. The arrangement keeps the airway permanently patent in front while letting the posterior wall yield as a bolus passes down the oesophagus, and trachealis contraction during coughing narrows the lumen to raise expiratory velocity.\n\nTakeaway: Tracheal rings are incomplete posteriorly and bridged by the trachealis smooth muscle with fibroelastic tissue.",
+ "w": [
+  "Fibroelastic tissue is present but the defining component of the posterior wall is smooth muscle.",
+  "Oesophageal skeletal muscle lies behind the trachea but does not form part of the tracheal wall.",
+  "The rings are deliberately incomplete, and completing them would prevent the oesophagus from expanding.",
+  "The trachea contains hyaline rather than elastic cartilage, and the bridging muscle is smooth, not striated.",
+  ""
+ ],
+ "fig": [],
+ "xp": {
+  "ask": "The stem describes tracheal histology and asks what bridges the posterior gap in the rings. It is testing why the rings are C-shaped rather than closed.",
+  "core": "Four layers in the trachea: mucosa, submucosa with seromucous glands, cartilage, adventitia. The cartilage is hyaline and arranged as 16 to 20 C-shaped rings open at the back. The opening exists because the oesophagus lies immediately behind and must be able to bulge forward as food passes. Closing that gap is the trachealis, smooth muscle plus fibroelastic tissue, which also contracts during coughing to narrow the lumen and increase airflow velocity. So the shape of the cartilage is explained by the neighbour behind it.",
+  "pick": [
+   "Dense regular collagen only is tempting because fibroelastic tissue is genuinely present. But omitting the smooth muscle misses the functional component.",
+   "Oesophageal skeletal muscle is tempting because the oesophagus is the structure behind. But it is a separate organ.",
+   "A complete hyaline ring is tempting because rings sound circular. But completeness would defeat the purpose of the gap.",
+   "Elastic cartilage with striated muscle is tempting because both tissues exist in the airway region. But the trachea uses hyaline cartilage and smooth muscle.",
+   ""
+  ]
+ }
+},
+{
+ "id": "nch117",
+ "t": "Bronchi and Bronchioles",
+ "s": "Two airways are compared. The first has pseudostratified ciliated columnar epithelium with goblet cells and irregular plates of hyaline cartilage. The second has simple ciliated cuboidal epithelium, a prominent ring of smooth muscle, folded mucosa, and no cartilage or glands. The second airway is best identified as which of the following?",
+ "c": [
+  "Trachea",
+  "Respiratory bronchiole",
+  "Segmental bronchus",
+  "Bronchiole",
+  "Alveolar duct"
+ ],
+ "a": 3,
+ "e": "Cartilage is the dividing line between bronchi and bronchioles. A bronchus retains irregular plates of hyaline cartilage, pseudostratified ciliated columnar epithelium with goblet cells, and submucosal glands. Once an airway falls below about one millimetre and loses its cartilage and glands, it is a bronchiole.\n\nA bronchiole has simple columnar to cuboidal ciliated epithelium, few or no goblet cells, a relatively prominent ring of smooth muscle and a characteristically folded mucosa in section. That proportionally large smooth muscle layer with no cartilage to splint the lumen is why bronchioles collapse in asthma.\n\nA respiratory bronchiole differs again, having alveoli budding from its wall so that it participates in gas exchange.\n\nTakeaway: Cartilage plates and goblet cells mean bronchus, while no cartilage with a prominent muscle ring means bronchiole.",
+ "w": [
+  "The trachea has complete C-shaped rings rather than no cartilage at all.",
+  "A respiratory bronchiole has alveolar outpouchings interrupting its wall, which the stem does not describe.",
+  "A segmental bronchus is the first airway described, with cartilage plates and goblet cells.",
+  "",
+  "An alveolar duct is a thin-walled passage lined by alveoli with only knobs of smooth muscle at its openings."
+ ],
+ "fig": [],
+ "xp": {
+  "ask": "The stem contrasts a cartilage-bearing airway with a cartilage-free one and asks to identify the latter. It is testing the histological gradient down the airway.",
+  "core": "Going from trachea to alveolus, several features change together: cartilage goes from complete rings to irregular plates to none, glands and goblet cells disappear, epithelium steps down from pseudostratified ciliated columnar to simple columnar to cuboidal and finally to squamous, and the proportion of smooth muscle and elastic fibres rises. A bronchiole is defined by having lost cartilage and glands while keeping cilia and a prominent muscle ring. The next step, the respiratory bronchiole, is defined by alveoli appearing in its wall, which is where conduction ends and exchange begins.",
+  "pick": [
+   "The trachea is tempting because it is the reference airway. But it has the most cartilage of all.",
+   "A respiratory bronchiole is tempting because it is also cartilage-free with cuboidal epithelium. But its wall is interrupted by alveoli.",
+   "A segmental bronchus is tempting because it is a small airway. But it still has cartilage plates, which is the first airway in the stem.",
+   "",
+   "An alveolar duct is tempting as a cartilage-free airway. But it is lined by alveoli and has no continuous epithelium or muscle ring."
+  ]
+ }
+},
+{
+ "id": "nch118",
+ "t": "Bronchi and Bronchioles",
+ "s": "A dome-shaped non-ciliated cell is identified bulging into the lumen of a terminal bronchiole. Which of the following is the principal function of this cell?",
+ "c": [
+  "Secreting mucin granules into the lumen",
+  "Beating mucus toward the pharynx",
+  "Protective secretion and progenitor role",
+  "Producing surfactant stored in lamellar bodies",
+  "Sensing airway stretch as a mechanoreceptor"
+ ],
+ "a": 2,
+ "e": "The dome-shaped non-ciliated cell projecting into a bronchiolar lumen is the club cell, formerly the Clara cell. It secretes a watery proteinaceous fluid containing club cell secretory protein and surfactant-associated proteins, which protects the bronchiolar lining, reduces surface tension in small airways and has anti-inflammatory activity. Its cytochrome P450 enzymes detoxify inhaled substances, and it acts as the progenitor cell of the bronchiolar epithelium, dividing to replace both itself and ciliated cells.\n\nGoblet cells, which secrete mucin, have disappeared by this level, which is deliberate: goblet cells vanish before cilia do, so mucus is never produced in airways that lack the ciliated apparatus to clear it.\n\nTakeaway: Club cells are the non-ciliated secretory and progenitor cells of the bronchiole, replacing goblet cells at that level.",
+ "w": [
+  "Mucin secretion is the goblet cell function, and goblet cells are absent at the terminal bronchiole.",
+  "Beating mucus is the function of ciliated cells, and the cell described is specifically non-ciliated.",
+  "",
+  "Surfactant with lamellar bodies is the product of type II pneumocytes in the alveolus.",
+  "Mechanoreceptor function belongs to sensory nerve endings rather than to this epithelial cell."
+ ],
+ "fig": [],
+ "xp": {
+  "ask": "The stem identifies a dome-shaped non-ciliated bronchiolar cell and asks its function. It is testing the club cell and the airway gradient that makes it necessary.",
+  "core": "As the airway narrows, goblet cells disappear before cilia do, because mucus in an airway with no ciliary escalator would simply pool and obstruct. Something still has to protect the bronchiolar surface, and that is the club cell: dome-shaped, non-ciliated, secreting a watery proteinaceous fluid with surfactant-associated and anti-inflammatory components, carrying cytochrome P450 for detoxification, and serving as the stem cell that regenerates bronchiolar epithelium after injury. Keep its product distinct from mucin above it and from alveolar surfactant below it.",
+  "pick": [
+   "Mucin secretion is tempting because goblet cells are the familiar secretory airway cell. But they are gone by this level.",
+   "Beating mucus is tempting because clearance is the dominant airway function. But the stem specifies the cell has no cilia.",
+   "",
+   "Surfactant in lamellar bodies is the strongest distractor, because club cells do secrete surfactant-associated proteins. But lamellar bodies and true surfactant belong to type II pneumocytes.",
+   "Mechanoreceptor function is tempting because airway tone is regulated. But that is a neural role."
+  ]
+ }
+},
+{
+ "id": "nch119",
+ "t": "Trachea",
+ "s": "In the respiratory epithelium of the trachea, a short cell rests on the basement membrane without reaching the lumen. Which of the following best describes the role of this cell?",
+ "c": [
+  "Mucus secretion into the airway lumen",
+  "Stem cell for the epithelium",
+  "Hormone secretion into the bloodstream",
+  "Antigen presentation to T lymphocytes",
+  "Ciliary coordination of neighbouring cells"
+ ],
+ "a": 1,
+ "e": "Respiratory epithelium is pseudostratified, meaning every cell sits on the basement membrane but not all reach the lumen, which is why the nuclei lie at different levels and the epithelium looks falsely stratified.\n\nFive cell types are described in it. Ciliated cells are the most numerous and sweep the mucus blanket upward. Goblet cells secrete mucin. Basal cells are short, do not reach the lumen, and are the stem cells that regenerate the other types. Brush cells with microvilli have a sensory role. Small granule or neuroendocrine cells release local mediators.\n\nThe cell described is the basal cell, and the fact that it is the progenitor explains why chronic irritation such as smoking can drive squamous metaplasia from this compartment.\n\nTakeaway: Basal cells are the short, non-luminal stem cells of respiratory epithelium.",
+ "w": [
+  "Mucus secretion is the goblet cell role, and goblet cells do reach the lumen.",
+  "",
+  "Hormone secretion into the blood is not the role of these cells, and small granule cells act locally.",
+  "Antigen presentation is performed by dendritic cells, which are not a structural part of the epithelium.",
+  "Ciliary coordination occurs between ciliated cells themselves rather than through a separate basal cell."
+ ],
+ "fig": [],
+ "xp": {
+  "ask": "The stem describes a short cell on the basement membrane that does not reach the lumen, and asks its role. It is testing the five cell types of respiratory epithelium and what pseudostratified means.",
+  "core": "Pseudostratified means all cells touch the basement membrane but only some reach the surface, so nuclei sit at staggered heights. The five types: ciliated columnar cells, the most numerous, moving mucus; goblet cells, secreting mucin; basal cells, short and non-luminal, the stem cell compartment; brush cells, with microvilli and a sensory function; and small granule neuroendocrine cells, releasing local mediators. A question that stresses a cell not reaching the lumen is pointing at the basal cell, and its progenitor role is also the link to squamous metaplasia in smokers.",
+  "pick": [
+   "Mucus secretion is tempting because goblet cells are the best-known non-ciliated cell. But they open onto the lumen.",
+   "",
+   "Hormone secretion is tempting because neuroendocrine cells exist here. But their mediators act locally.",
+   "Antigen presentation is tempting because airways are immunologically active. But that is a dendritic cell function.",
+   "Ciliary coordination is tempting as an airway-specific job. But it does not require a dedicated basal cell."
+  ]
+ }
+},
+{
+ "id": "nch120",
+ "t": "Alveoli",
+ "s": "An electron micrograph of the alveolar wall shows a cell covering a large expanse of surface with extremely attenuated cytoplasm, forming part of a barrier only a fraction of a micrometre thick. After alveolar injury, which of the following cells restores this lining?",
+ "c": [
+  "Type II pneumocytes proliferate",
+  "Alveolar macrophages transform into lining cells",
+  "Club cells migrate from the bronchioles",
+  "Fibroblasts of the interstitium differentiate",
+  "The attenuated cell divides to replace itself"
+ ],
+ "a": 0,
+ "e": "The cell described is the type I pneumocyte, a squamous cell covering about 95 percent of the alveolar surface and forming the thin side of the blood gas barrier together with a fused basement membrane and the capillary endothelium.\n\nType I pneumocytes are terminally differentiated and cannot divide. Repair therefore depends on type II pneumocytes, which are cuboidal, sit at the septal corners, store surfactant in lamellar bodies, and act as the alveolar stem cell. After injury they proliferate and some differentiate into new type I cells.\n\nThis is why diffuse alveolar damage is followed by a proliferative phase of cuboidal cells lining the alveoli, and why severe or repeated injury ends in fibrosis when repair is overwhelmed.\n\nTakeaway: Type I pneumocytes cover the surface but cannot divide, so type II pneumocytes repair the alveolus.",
+ "w": [
+  "",
+  "Alveolar macrophages are phagocytes of monocyte origin and do not become lining epithelium.",
+  "Club cells are progenitors within the bronchiole and do not repopulate the alveolar surface in this way.",
+  "Interstitial fibroblasts lay down matrix and drive fibrosis rather than restoring epithelium.",
+  "Type I pneumocytes are terminally differentiated and cannot proliferate."
+ ],
+ "fig": [],
+ "xp": {
+  "ask": "The stem describes the type I pneumocyte and asks which cell restores the lining after injury. It is testing the division of labour between the two pneumocytes.",
+  "core": "Type I: squamous, about 95 percent of the surface, the thin half of the blood gas barrier, joined by tight junctions, and incapable of division. Type II: cuboidal, at the corners of the septum, numerous but covering little area, lamellar bodies full of surfactant, and the alveolar stem cell. The consequence is that every alveolar injury is repaired from the type II compartment, which proliferates and then differentiates into type I cells. Clinically this is the proliferative phase after diffuse alveolar damage, and when the injury outruns the repair, fibroblasts fill the space instead and fibrosis follows.",
+  "pick": [
+   "",
+   "Macrophage transformation is tempting because macrophages are abundant in alveoli. But they are haematopoietic phagocytes.",
+   "Club cell migration is tempting because club cells are genuine progenitors. But their territory is the bronchiole.",
+   "Fibroblast differentiation is tempting because fibroblasts do respond to injury. But they produce matrix, not epithelium.",
+   "Self-replacement by the attenuated cell is the strongest distractor, because it is the simplest assumption. But type I cells cannot divide, which is the whole point."
+  ]
+ }
+},
+{
+ "id": "nch121",
+ "t": "Alveoli",
+ "s": "A goblet cell in respiratory epithelium appears pale and empty on a routine haematoxylin and eosin section, resembling a wine glass with a basal nucleus. When a different stain is applied, the apical region becomes bright magenta. Which of the following best explains this staining result?",
+ "c": [
+  "Keratin filaments bind acidic dye strongly",
+  "Elastic fibres are demonstrated by orcein",
+  "Iron in the cytoplasm gives a Prussian blue reaction",
+  "Lipid in the apical cytoplasm is dissolved by alcohol",
+  "Mucin is carbohydrate-rich and PAS reactive"
+ ],
+ "a": 4,
+ "e": "Goblet cells store mucin, a carbohydrate-rich glycoprotein. On routine haematoxylin and eosin processing the mucin is largely washed out, leaving a pale empty-looking apical cup with the nucleus pushed to the base, which is the wine-glass appearance.\n\nThe periodic acid-Schiff reaction oxidises the sugar rings of the glycoprotein to aldehydes, which then react with Schiff reagent to give a bright magenta colour. That is why PAS is the stain used to demonstrate mucin, basement membranes, glycogen and fungal walls, all of which are carbohydrate-rich.\n\nTakeaway: Mucin is a glycoprotein, so it washes out on H and E and stains bright magenta with PAS.",
+ "w": [
+  "Keratin is a protein and is not demonstrated by this reaction.",
+  "Orcein demonstrates elastic fibres and has nothing to do with the goblet cell contents.",
+  "Prussian blue demonstrates ferric iron and gives a blue rather than magenta colour.",
+  "Lipid is removed in processing but goblet cells store glycoprotein, not lipid, and lipid would not turn magenta.",
+  ""
+ ],
+ "fig": [],
+ "xp": {
+  "ask": "The stem contrasts the empty goblet cell on H and E with bright magenta apical staining on another stain, and asks why. It is testing what PAS detects and why mucin looks absent on routine sections.",
+  "core": "Two facts explain the whole appearance. Mucin is a glycoprotein with abundant carbohydrate, and it is mostly extracted during routine processing, so on H and E the goblet cell looks like an empty cup with a flattened basal nucleus. The periodic acid-Schiff reaction works precisely on carbohydrate: periodic acid oxidises adjacent hydroxyl groups to aldehydes, and Schiff reagent turns those aldehydes magenta. The same chemistry is why PAS highlights basement membranes, glycogen and fungal cell walls, and why a diastase-digested control distinguishes glycogen from other PAS-positive material.",
+  "pick": [
+   "Keratin binding acidic dye is tempting because keratin is prominent in some epithelia. But it is protein and not PAS-positive.",
+   "Orcein for elastic fibres is tempting as a named special stain. But it targets a different tissue component.",
+   "Prussian blue is tempting as another well-known special stain. But it detects iron and stains blue.",
+   "Lipid dissolution is the strongest distractor, because something genuinely is lost during processing. But the lost material is glycoprotein, and lipid does not react this way.",
+   ""
+  ]
+ }
+},
+{
+ "id": "nch122",
+ "t": "Respiratory Pathology",
+ "s": "A 35-year-old lifelong non-smoker has progressive breathlessness. Imaging shows emphysema most marked in the lower lobes, and liver function tests are abnormal. Which of the following best explains the pulmonary findings?",
+ "c": [
+  "Failure of surfactant production by type II pneumocytes",
+  "Destruction of elastic tissue by eosinophil granule proteins",
+  "Excess neutrophil elastase with normal antiprotease activity",
+  "Deficiency of an antiprotease normally made by the liver",
+  "Smoking-related oxidative inactivation of antiprotease"
+ ],
+ "a": 3,
+ "e": "Emphysema results from an imbalance between elastase and antielastase in the lung. Neutrophils and macrophages release elastase, and alpha-1 antitrypsin, synthesised in the liver, normally neutralises it. When that protection is lost, elastic tissue in alveolar walls is digested and airspaces enlarge.\n\nAlpha-1 antitrypsin deficiency produces exactly the picture described: emphysema in a young non-smoker, distributed in the lower lobes rather than the upper, with liver disease because the misfolded protein accumulates in hepatocytes as PAS-positive, diastase-resistant globules.\n\nSmoking causes the far commoner form, which is centriacinar and upper lobe predominant, by oxidising and inactivating alpha-1 antitrypsin and by recruiting more neutrophils.\n\nTakeaway: Lower lobe panacinar emphysema in a young non-smoker with liver disease is alpha-1 antitrypsin deficiency.",
+ "w": [
+  "Surfactant failure causes neonatal respiratory distress rather than adult emphysema.",
+  "Eosinophil granule proteins damage airway epithelium in asthma and do not produce emphysema.",
+  "An excess of elastase with intact antiprotease activity does not match a non-smoker with liver disease.",
+  "",
+  "Oxidative inactivation by smoking is the mechanism of the common upper lobe centriacinar form, and this patient has never smoked."
+ ],
+ "fig": [],
+ "xp": {
+  "ask": "The stem gives lower lobe emphysema in a young non-smoker with abnormal liver tests, and asks the mechanism. It is testing the protease-antiprotease balance and the two routes to breaking it.",
+  "core": "One balance, two ways to tip it. Neutrophil and macrophage elastase digests elastic tissue, and alpha-1 antitrypsin from the liver restrains it. Smoking tips the balance by recruiting neutrophils and by oxidising antitrypsin, giving centriacinar emphysema worst in the upper lobes. Inherited alpha-1 antitrypsin deficiency tips it by removing the brake, giving panacinar emphysema worst in the lower lobes, in younger patients, with liver disease from misfolded protein retained in hepatocytes as PAS-positive diastase-resistant globules. The stem's three clues, age, non-smoker and liver, point to the second.",
+  "pick": [
+   "Surfactant failure is tempting as a lung protein problem. But that is neonatal.",
+   "Eosinophil granule proteins are tempting as a cause of airway destruction. But they belong to asthma.",
+   "Excess elastase with normal antiprotease is tempting because elastase is the destructive agent. But in that case the lung would be protected.",
+   "",
+   "Smoking-related oxidation is the strongest distractor, because it is by far the commonest mechanism of emphysema. But the stem explicitly excludes smoking and gives the wrong lobar distribution for it."
+  ]
+ }
+},
+{
+ "id": "nch123",
+ "t": "Respiratory Pathology",
+ "s": "A 32-year-old woman with long-standing asthma produces large volumes of tenacious mucus during exacerbations. The mucus is produced chiefly by structures located at which of the following levels of the airway?",
+ "c": [
+  "Alveolar sacs",
+  "Terminal bronchioles",
+  "Tertiary bronchi",
+  "Respiratory bronchioles",
+  "Alveolar ducts"
+ ],
+ "a": 2,
+ "e": "Mucus comes from goblet cells in the epithelium and from seromucous glands in the submucosa, and both are confined to the airways that still have cartilage. The tertiary or segmental bronchi are the most distal level with a substantial population of goblet cells and submucosal glands, so they are the main source of the mucus in chronic asthma.\n\nBeyond that level goblet cells disappear, and bronchioles have neither glands nor cartilage. That arrangement is deliberate, because mucus in an airway without an effective ciliary escalator would obstruct it. In chronic asthma, goblet cell hyperplasia and gland hypertrophy at bronchial level increase production, and mucus plugs then lodge in the small airways.\n\nTakeaway: Mucus is produced by goblet cells and submucosal glands down to the tertiary bronchi, not by bronchioles.",
+ "w": [
+  "Alveolar sacs are the terminal exchange compartment and secrete surfactant rather than mucus.",
+  "Terminal bronchioles have few or no goblet cells and no submucosal glands.",
+  "",
+  "Respiratory bronchioles are gas-exchanging airways without mucus-secreting apparatus.",
+  "Alveolar ducts are lined by alveoli and have no goblet cells."
+ ],
+ "fig": [],
+ "xp": {
+  "ask": "The stem asks where the mucus of chronic asthma is produced. It is testing where the mucus-secreting apparatus stops along the airway.",
+  "core": "The mucus apparatus is tied to cartilage. Goblet cells in the epithelium and seromucous glands in the submucosa persist as long as the airway has cartilage, which is down to the tertiary or segmental bronchi, and then taper off. Bronchioles have no cartilage, no glands and few or no goblet cells, and the reason is functional: goblet cells disappear before cilia do, so mucus is never generated in an airway with no escalator to clear it. In asthma the bronchial goblet cells and glands increase in number and size, and the excess mucus is then carried distally and plugs the small airways.",
+  "pick": [
+   "Alveolar sacs are tempting because they are full of secretion. But that secretion is surfactant.",
+   "Terminal bronchioles are the strongest distractor, because plugging is most damaging there and they are often pictured full of mucus. But they receive it rather than make it.",
+   "",
+   "Respiratory bronchioles are tempting as small airways involved in disease. But they are exchange surfaces.",
+   "Alveolar ducts are tempting for the same reason. But they are lined by alveoli."
+  ]
+ }
+},
+{
+ "id": "nch124",
+ "t": "Respiratory Pathology",
+ "s": "A newborn delivered at 34 weeks develops tachypnoea, grunting and intercostal recession within hours, and a chest radiograph shows a diffuse ground-glass pattern. The substance that is deficient has which of the following direct effects when present in normal amounts?",
+ "c": [
+  "Increases alveolar surface tension to keep alveoli open",
+  "Reduces alveolar surface tension and prevents collapse",
+  "Dilates bronchioles by relaxing smooth muscle",
+  "Prevents fluid absorption from the alveolar space",
+  "Neutralises neutrophil elastase in the alveolar wall"
+ ],
+ "a": 1,
+ "e": "The infant has respiratory distress syndrome from surfactant deficiency. Surfactant is produced by type II pneumocytes, stored in lamellar bodies, and its main component is dipalmitoylphosphatidylcholine.\n\nSurfactant molecules interpose themselves between water molecules at the air-liquid interface and lower surface tension. By the law of Laplace, pressure in a sphere is proportional to surface tension and inversely proportional to radius, so without surfactant small alveoli collapse into larger ones and the lung becomes stiff and atelectatic. Lowering surface tension also increases compliance and reduces the work of breathing, and it opposes the tendency for fluid to be drawn into the airspace.\n\nSurfactant production begins in the terminal sac period, which is why delivery before about 34 to 36 weeks risks this syndrome.\n\nTakeaway: Surfactant lowers alveolar surface tension, raising compliance and preventing collapse of small alveoli.",
+ "w": [
+  "Raising surface tension would promote rather than prevent collapse, which is the opposite of surfactant action.",
+  "",
+  "Bronchiolar dilatation is produced by smooth muscle relaxation, not by a surface-active agent.",
+  "Surfactant opposes fluid entry into the alveolus but it does not block absorption of alveolar fluid.",
+  "Neutralising elastase is the role of alpha-1 antitrypsin, not surfactant."
+ ],
+ "fig": [],
+ "xp": {
+  "ask": "The stem gives neonatal respiratory distress at 34 weeks and asks what the deficient substance normally does. It is testing surfactant's mechanism rather than its identity.",
+  "core": "Surfactant is made by type II pneumocytes, stored in lamellar bodies, and composed largely of dipalmitoylphosphatidylcholine. It works at the air-liquid interface by getting between water molecules and reducing their cohesion, which lowers surface tension. Two consequences follow from Laplace's law. Compliance rises, so less work is needed to inflate the lung. And small alveoli no longer generate higher collapsing pressure than large ones, so they stay open instead of emptying into their neighbours. Production begins in the terminal sac period, which fixes the gestational threshold for respiratory distress syndrome and explains why antenatal steroids are given to accelerate it.",
+  "pick": [
+   "Increasing surface tension is tempting if you half-remember that surfactant stabilises alveoli and reason that tension holds them open. But tension is what collapses them.",
+   "",
+   "Bronchodilatation is tempting because the baby is in respiratory distress. But surfactant is not a smooth muscle agent.",
+   "Preventing fluid absorption is tempting because surfactant does affect alveolar fluid balance. But it opposes fluid entry rather than blocking clearance.",
+   "Neutralising elastase is tempting as another protective alveolar protein function. But that is alpha-1 antitrypsin."
+  ]
+ }
+},
+{
+ "id": "nch125",
+ "t": "Hematopoiesis",
+ "s": "A 58-year-old man has a haemoglobin of 19.5 g/dL, a raised white cell count and a platelet count of 580,000 per microlitre. The bone marrow is hypercellular with proliferation of erythroid, megakaryocytic and myeloid lines, and serum erythropoietin is low. Which of the following is most likely responsible?",
+ "c": [
+  "JAK2 gene mutation",
+  "Chronic hypoxaemia from lung disease",
+  "Thrombopoietin excess from the liver",
+  "Loss of marrow stem cells",
+  "Erythropoietin-secreting renal tumour"
+ ],
+ "a": 0,
+ "e": "A raised haemoglobin with raised white cells and platelets, a hypercellular marrow involving all three lines, and a low erythropoietin together indicate polycythaemia vera.\n\nThe disease is driven by an activating mutation in JAK2, a tyrosine kinase in the erythropoietin receptor signalling pathway. The mutation makes progenitors behave as though the receptor were occupied even when it is not, so proliferation continues independently of erythropoietin, and feedback drives the hormone level down.\n\nThat low erythropoietin is the discriminating feature. Secondary polycythaemia, whether from hypoxaemia or from an erythropoietin-secreting tumour, raises the hormone and affects the red cell line alone, leaving white cells and platelets normal.\n\nTakeaway: Polycythaemia vera is a JAK2-driven panmyelosis with a low erythropoietin, unlike secondary polycythaemia.",
+ "w": [
+  "",
+  "Chronic hypoxaemia raises erythropoietin and causes an isolated secondary polycythaemia.",
+  "Thrombopoietin excess would raise platelets without producing erythrocytosis or leukocytosis.",
+  "Loss of marrow stem cells produces aplastic anaemia with pancytopenia, the opposite picture.",
+  "An erythropoietin-secreting tumour raises the hormone level and increases red cells alone."
+ ],
+ "fig": [],
+ "xp": {
+  "ask": "The stem gives erythrocytosis with leukocytosis and thrombocytosis, a hypercellular marrow and a low erythropoietin, and asks the cause. It is testing primary versus secondary polycythaemia.",
+  "core": "Two questions separate these. How many lineages are raised, and what is the erythropoietin doing. Polycythaemia vera is a clonal stem cell disease driven by an activating JAK2 mutation, so all three myeloid lineages expand, the marrow is hypercellular, and because the growth is receptor-independent the erythropoietin level is suppressed by feedback. Secondary polycythaemia, from hypoxaemia, high altitude, carbon monoxide or an erythropoietin-secreting tumour, is a response to a signal, so the hormone is high and only the red cell line responds. Panmyelosis plus a low hormone is the signature in the stem.",
+  "pick": [
+   "",
+   "Chronic hypoxaemia is the strongest distractor, since it is the commonest cause of a high haemoglobin overall. But the erythropoietin would be high and the platelets and white cells normal.",
+   "Thrombopoietin excess is tempting because the platelets are up. But it would not raise the haemoglobin.",
+   "Loss of marrow stem cells is tempting as a marrow disorder. But it gives pancytopenia.",
+   "An erythropoietin-secreting tumour is tempting because it causes a high haemoglobin. But it raises the hormone and spares the other lineages."
+  ]
+ }
+},
+{
+ "id": "nch126",
+ "t": "Capillaries",
+ "s": "A capillary bed is examined in which the endothelium has pores closed by thin diaphragms and the basement membrane is continuous. This arrangement is most consistent with which of the following locations?",
+ "c": [
+  "Cerebral white matter",
+  "Splenic red pulp",
+  "Cardiac muscle",
+  "Renal glomerulus",
+  "Intestinal mucosa"
+ ],
+ "a": 4,
+ "e": "Fenestrated capillaries have pores through the endothelial cytoplasm. In most sites those pores are bridged by thin diaphragms and the basement membrane remains continuous, which permits rapid movement of water and small solutes while holding back plasma proteins. Such capillaries are found where rapid exchange is needed, including the intestinal mucosa, endocrine glands and the choroid plexus.\n\nThe renal glomerulus is the important exception, having fenestrae without diaphragms together with a thickened basement membrane, an arrangement suited to filtration.\n\nContinuous capillaries, as in brain and muscle, have no pores at all, and sinusoids, as in spleen, liver and marrow, have large gaps and a discontinuous basement membrane.\n\nTakeaway: Fenestrated with diaphragms means gut and endocrine tissue, while the glomerulus is fenestrated without diaphragms.",
+ "w": [
+  "Cerebral vessels are continuous capillaries with tight junctions and no fenestrations.",
+  "Splenic red pulp has sinusoids with wide gaps and a discontinuous basement membrane.",
+  "Loss of marrow stem cells produces aplastic anaemia with pancytopenia, which is the opposite of this hypercellular picture.",
+  "The glomerulus has fenestrae lacking diaphragms and a thick basement membrane, which is the exception to the usual pattern.",
+  ""
+ ],
+ "fig": [],
+ "xp": {
+  "ask": "The stem specifies fenestrae with diaphragms and a continuous basement membrane, and asks the location. It is testing the subtypes within fenestrated capillaries.",
+  "core": "Fenestrated capillaries are not all alike, and the distinction is examinable. The usual form has pores spanned by thin diaphragms over an intact basement membrane, and it is found where rapid solute exchange matters without protein loss: intestinal mucosa, endocrine glands, choroid plexus, ciliary body. The glomerular form lacks diaphragms and sits on a thickened basement membrane, because its job is bulk filtration with size and charge selectivity provided by the membrane and podocyte slits instead. Reading whether the stem mentions diaphragms therefore decides between the gut and the kidney.",
+  "pick": [
+   "Cerebral white matter is tempting because capillary specialisation is a brain theme. But those are continuous with tight junctions.",
+   "Splenic red pulp is tempting as another specialised bed. But it is sinusoidal.",
+   "Cardiac muscle is tempting because its metabolic demand is high. But demand is met by density of continuous capillaries, not by pores.",
+   "The glomerulus is the strongest distractor, because it is the fenestrated capillary everyone thinks of first. But its fenestrae have no diaphragms and its basement membrane is thick.",
+   ""
+  ]
+ }
+},
+{
+ "id": "nch127",
+ "t": "Respiratory Pathology",
+ "s": "A 63-year-old long-term smoker has a prolonged expiratory phase, decreased breath sounds and a barrel-shaped chest. A lung specimen shows permanent enlargement of airspaces with destruction of alveolar walls, most marked in the upper lobes and centred on the respiratory bronchioles. Which of the following best accounts for the distribution of this damage?",
+ "c": [
+  "Eosinophilic inflammation of the bronchial wall",
+  "Impaired mucociliary clearance in the trachea",
+  "Inherited deficiency of alpha-1 antitrypsin",
+  "Intestinal mucosa",
+  "Failure of club cell detoxification in terminal bronchioles"
+ ],
+ "a": 3,
+ "e": "Centriacinar emphysema, centred on the respiratory bronchioles and worst in the upper lobes, is the pattern produced by smoking. Inhaled smoke is deposited preferentially in the proximal part of the acinus, where it recruits neutrophils and macrophages and stimulates release of elastase, while oxidants in the smoke inactivate alpha-1 antitrypsin locally. The protease-antiprotease balance therefore tips in the proximal acinus, and that is where airspaces enlarge and walls are destroyed.\n\nAlpha-1 antitrypsin deficiency gives the contrasting pattern, panacinar emphysema affecting the whole acinus uniformly and worst in the lower lobes, because the deficiency is systemic rather than regional.\n\nTakeaway: Smoking gives upper lobe centriacinar emphysema, whereas alpha-1 antitrypsin deficiency gives lower lobe panacinar emphysema.",
+ "w": [
+  "Eosinophilic bronchial inflammation describes asthma, which causes reversible obstruction without wall destruction.",
+  "Impaired tracheal mucociliary clearance contributes to chronic bronchitis rather than to emphysematous wall destruction.",
+  "Alpha-1 antitrypsin deficiency produces panacinar lower lobe disease rather than this upper lobe centriacinar pattern.",
+  "",
+  "Club cell detoxification is impaired by smoke, but that does not explain the acinar distribution of wall destruction."
+ ],
+ "fig": [],
+ "xp": {
+  "ask": "The stem gives upper lobe centriacinar emphysema in a smoker and asks what accounts for the distribution. It is testing why the two forms of emphysema sit where they do.",
+  "core": "Both forms destroy alveolar walls through elastase, but for different reasons and therefore in different places. Smoking delivers its insult regionally: particles settle in the proximal acinus, neutrophils and macrophages gather there, elastase is released and smoke oxidants inactivate antitrypsin locally, so destruction is centriacinar and upper lobe predominant. Alpha-1 antitrypsin deficiency removes the brake everywhere, and because the lower lobes receive more blood flow and therefore more circulating neutrophils, disease is panacinar and lower lobe predominant. Distribution is thus a clue to mechanism, not an incidental detail.",
+  "pick": [
+   "Eosinophilic inflammation is tempting as a smoking-adjacent airway disease. But it describes asthma and spares the walls.",
+   "Impaired tracheal clearance is tempting because smokers have it. But it produces chronic bronchitis.",
+   "Alpha-1 antitrypsin deficiency is the strongest distractor, because it causes emphysema by the same final pathway. But its distribution is the mirror image of what the stem describes.",
+   "",
+   "Club cell failure is tempting because smoke does impair their detoxifying function. But that does not explain where walls are destroyed."
+  ]
+ }
+},
+{
+ "id": "nch128",
+ "t": "Bronchi and Bronchioles",
+ "s": "Moving from the trachea toward the alveoli, which of the following correctly describes the changes in the airway wall?",
+ "c": [
+  "Elastic fibres decrease while glands persist to the alveolar duct",
+  "Cartilage decreases while goblet cells increase",
+  "Smoke deposition in proximal acini",
+  "Smooth muscle decreases while cartilage persists as plates",
+  "Epithelium becomes taller and more stratified"
+ ],
+ "a": 2,
+ "e": "Several features change together along the airway, and they move in a consistent direction. Cartilage goes from complete C-shaped rings in the trachea, to irregular plates in the bronchi, to none in the bronchioles. Submucosal glands and goblet cells also diminish and then disappear. At the same time, the proportion of smooth muscle and of elastic fibres in the wall increases, so that the small airways are relatively muscular and elastic rather than rigid.\n\nThe epithelium simplifies rather than becoming taller, stepping from pseudostratified ciliated columnar to simple columnar, then cuboidal, and finally the squamous lining of the alveolus.\n\nTakeaway: Down the airway cartilage, glands and goblet cells fall while smooth muscle and elastic fibres rise, and the epithelium simplifies.",
+ "w": [
+  "Elastic fibres increase, and glands are confined to the cartilaginous airways.",
+  "Goblet cells decrease rather than increase, disappearing before the cilia do.",
+  "",
+  "Smooth muscle increases proportionally and cartilage disappears entirely at bronchiolar level.",
+  "The epithelium becomes lower and simpler, not taller or more stratified."
+ ],
+ "fig": [],
+ "xp": {
+  "ask": "The stem asks for the direction of change in the airway wall from trachea to alveolus. It is testing the whole gradient at once rather than one level.",
+  "core": "Hold the gradient as two lists moving in opposite directions. Falling: cartilage, from rings to plates to none; submucosal glands; goblet cells; and the height and complexity of the epithelium, which steps down from pseudostratified ciliated columnar to simple cuboidal and finally squamous. Rising, as a proportion of the wall: smooth muscle and elastic fibres. The functional consequences follow directly. Loss of cartilage means the small airways depend on radial traction and are liable to collapse, which is the basis of obstruction in asthma and emphysema, and goblet cells disappearing before cilia means mucus is never produced where it could not be cleared.",
+  "pick": [
+   "Elastic fibres decreasing is tempting if you associate elastin with the great vessels only. But the lung is highly elastic, and that elastin is what emphysema destroys.",
+   "Cartilage down with goblet cells up is tempting because the first half is right, and a part-true option is the easiest to accept. But goblet cells fall too.",
+   "",
+   "Smooth muscle decreasing is tempting if you picture the thick muscular trachea. But proportionally the muscle becomes more prominent as the wall thins.",
+   "A taller, more stratified epithelium is tempting if you expect specialisation to increase. But gas exchange requires the thinnest possible lining."
+  ]
+ }
+},
+{
+ "id": "nch129",
+ "t": "Leukocytes",
+ "s": "A blood film shows a cell whose round, densely stained nucleus fills almost the entire cell, leaving only a thin rim of sky-blue cytoplasm, and whose diameter is about the same as a neighbouring red cell. Which of the following functions is performed by this cell type?",
+ "c": [
+  "Phagocytosis of bacteria using lysosomal granules",
+  "Antibody production and cell-mediated immunity",
+  "Release of histamine during immediate hypersensitivity",
+  "Defence against helminths using major basic protein",
+  "Differentiation into tissue macrophages"
+ ],
+ "a": 1,
+ "e": "A cell the size of a red cell, with a round dense nucleus filling it and only a thin rim of blue cytoplasm, is a small lymphocyte.\n\nLymphocytes are the agranulocytes responsible for adaptive immunity. B cells differentiate into plasma cells and produce antibody, T cells provide cell-mediated immunity, and natural killer cells kill virus-infected and tumour cells. Their morphology on a routine film does not distinguish these subsets, which is why immunophenotyping is needed.\n\nThe monocyte is the other agranulocyte and is quite different in appearance: the largest leukocyte, with a kidney-shaped nucleus and abundant grey-blue cytoplasm, and it is the cell that leaves the blood to become a tissue macrophage.\n\nTakeaway: A dense round nucleus filling a red-cell-sized cell with a thin blue rim is a lymphocyte, the cell of adaptive immunity.",
+ "w": [
+  "Phagocytosis with lysosomal granules describes the neutrophil, which has a multilobed nucleus.",
+  "",
+  "Histamine release in immediate hypersensitivity is the basophil and mast cell role.",
+  "Major basic protein against helminths is the eosinophil function.",
+  "Differentiation into tissue macrophages is the monocyte role, and monocytes are the largest leukocyte with a kidney-shaped nucleus."
+ ],
+ "fig": [],
+ "xp": {
+  "ask": "The stem describes a small lymphocyte by size and nuclear appearance and asks its function. It is testing identification first and function second.",
+  "core": "Use three features to place a leukocyte: size relative to a red cell, nuclear shape, and granules. Lymphocyte: about red cell size, round dense nucleus filling the cell, thin rim of blue cytoplasm, no granules, and responsible for adaptive immunity through B, T and natural killer subsets. Monocyte: the largest, kidney-shaped nucleus, plentiful grey-blue cytoplasm, becomes the tissue macrophage. Neutrophil: multilobed, fine granules, phagocytosis. Eosinophil: bilobed, coarse orange-red granules, parasites and allergy. Basophil: granules obscuring the nucleus, histamine. Because the two agranulocytes are often confused, the question hinges on size and nuclear shape.",
+  "pick": [
+   "Neutrophil phagocytosis is tempting because it is the commonest leukocyte. But its nucleus is multilobed.",
+   "",
+   "Basophil histamine release is tempting as a distinctive function. But the granules would obscure the nucleus.",
+   "Eosinophil major basic protein is tempting for the same reason. But that cell is bilobed with coarse granules.",
+   "Monocyte differentiation is the strongest distractor, because it is the other agranulocyte. But monocytes are the largest leukocyte with a kidney-shaped nucleus, not red cell sized."
+  ]
+ }
+},
+{
+ "id": "nch130",
+ "t": "Respiratory Pathology",
+ "s": "A specimen of lung from a patient who died of diffuse alveolar damage shows alveoli lined by eosinophilic membranes composed of plasma protein and necrotic cell debris, with interstitial oedema. The epithelial cells that have been lost from the alveolar surface are which of the following?",
+ "c": [
+  "Type I pneumocytes",
+  "Club cells",
+  "Alveolar macrophages",
+  "Ciliated columnar cells",
+  "Type II pneumocytes"
+ ],
+ "a": 0,
+ "e": "Diffuse alveolar damage, the pathological substrate of acute respiratory distress syndrome, begins with injury to the alveolar capillary barrier. The type I pneumocyte, which covers about 95 percent of the surface with extremely thin cytoplasm, is the most vulnerable element and is lost first.\n\nOnce the lining is denuded, protein-rich fluid leaks into the airspace and, together with necrotic debris, forms the hyaline membranes described. Because type I cells cannot divide, repair depends on type II pneumocytes proliferating and then differentiating, which is seen as a cuboidal lining in the proliferative phase.\n\nSurfactant is also lost because type II cells are damaged and the surfactant present is inactivated by plasma proteins, which is why these lungs are stiff and collapse-prone.\n\nTakeaway: Diffuse alveolar damage destroys type I pneumocytes, and hyaline membranes form on the denuded surface.",
+ "w": [
+  "",
+  "Club cells line the bronchioles rather than the alveoli, so they are not the cells lost from the alveolar surface.",
+  "Alveolar macrophages participate in the inflammation but are not the lost lining cells.",
+  "Ciliated columnar cells belong to the conducting airways and are not present on the alveolar surface.",
+  "Type II pneumocytes are more resistant and are the cells that proliferate to repair the injury."
+ ],
+ "fig": [],
+ "xp": {
+  "ask": "The stem describes hyaline membranes in diffuse alveolar damage and asks which epithelial cells were lost. It is testing which alveolar cell is vulnerable and which is the repair compartment.",
+  "core": "The alveolar surface is almost entirely type I pneumocyte, a cell so attenuated that it has little capacity to withstand injury and no capacity to divide. Any severe alveolar insult therefore strips the type I lining first, leaving a denuded basement membrane across which protein-rich exudate leaks to form hyaline membranes with necrotic debris. Type II pneumocytes are sturdier and are the stem cell, so the healing phase shows a cuboidal lining as they proliferate and differentiate into new type I cells. Surfactant falls both because type II cells are injured and because plasma proteins inactivate what remains, which is why compliance drops.",
+  "pick": [
+   "",
+   "Club cells are tempting as a vulnerable airway cell. But they are bronchiolar.",
+   "Alveolar macrophages are tempting because inflammation is central. But they are not lining cells.",
+   "Ciliated columnar cells are tempting as respiratory epithelium. But they are not present in alveoli.",
+   "Type II pneumocytes are the strongest distractor, because they are certainly involved and surfactant is lost. But they are the repair cell, not the cell stripped from the surface."
+  ]
+ }
+}
 ]
 }
 ];
