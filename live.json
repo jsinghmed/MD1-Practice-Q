@@ -2,21 +2,17 @@
  "about": "Live status for the SAMS office, written by tests/live_status.py. Public: no names, emails or keys.",
  "work": {
   "qbank": {
-   "task": "Fix answer submit",
+   "task": "CRS NBME banks and blueprint mock",
    "steps": [
     {
-     "t": "2026-12-14T12:56:09Z",
-     "text": "Found the cause: countTry was scoped inside sDefaults, so submit threw before saving"
-    },
-    {
-     "t": "2026-12-14T12:56:34Z",
-     "text": "Answer submit fixed and pushed; answers save and the explanation shows again"
+     "t": "2026-12-15T18:11:24Z",
+     "text": "Built anatomy, histology and embryology NBME banks and the blueprint mock"
     }
    ],
-   "robot": "Mechanic",
-   "state": "done",
-   "step": "Answer submit fixed and pushed; answers save and the explanation shows again",
-   "t": "2026-12-14T12:56:34Z"
+   "robot": "Builder",
+   "state": "working",
+   "step": "Built anatomy, histology and embryology NBME banks and the blueprint mock",
+   "t": "2026-12-15T18:11:24Z"
   },
   "sams": {
    "task": "SAMS routine",
@@ -58,14 +54,6 @@
   }
  },
  "feed": [
-  {
-   "t": "2026-12-09T00:47:49Z",
-   "desk": "usmle",
-   "robot": "Mechanic",
-   "state": "done",
-   "task": "USMLE load speed",
-   "text": "USMLE load sped up"
-  },
   {
    "t": "2026-12-09T00:50:31Z",
    "desk": "usmle",
@@ -537,7 +525,15 @@
    "state": "done",
    "task": "SAMS routine",
    "text": "Routine finished: checks green, no open messages"
+  },
+  {
+   "t": "2026-12-15T18:11:24Z",
+   "desk": "qbank",
+   "robot": "Builder",
+   "state": "working",
+   "task": "CRS NBME banks and blueprint mock",
+   "text": "Built anatomy, histology and embryology NBME banks and the blueprint mock"
   }
  ],
- "updated": "2026-12-15T08:42:06Z"
+ "updated": "2026-12-15T18:11:24Z"
 }
