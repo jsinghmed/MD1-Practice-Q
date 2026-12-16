@@ -372,6 +372,24 @@ def main():
                 issue("syntax", os.path.basename(f) + ": animation time step can go negative (wrap it in Math.max(0, ...))")
         try: json.load(open(os.path.join(ROOT, "version.json"), encoding="utf-8"))["v"]
         except Exception: issue("syntax", "version.json is not valid")
+        # NBME question ids are positional (prefix + position) unless the question carries its own
+        # "id". ncr1 holds legacy ncp1### ids from when respiratory was split out of cardiovascular,
+        # so a plain append to ncp1 silently lands on an id ncr1 already uses, and the two questions
+        # then share one saved answer. Any collision across banks must fail here.
+        try:
+            nb = open(os.path.join(ROOT, "nbme.js"), encoding="utf-8").read()
+            seen = {}
+            for m in re.finditer(r'"prefix":\s*"([a-z0-9]+)"', nb):
+                pass
+            import subprocess as _sp
+            out = _sp.run(["node", "-e", """
+global.window={}; require('./nbme.js');
+const u={}; for (const b of window.NBME_QUIZZES) b.qs.forEach((q,i)=>{const id=q.id||(b.prefix+(i+1)); (u[id]=u[id]||[]).push(b.prefix);});
+console.log(JSON.stringify(Object.entries(u).filter(([,v])=>v.length>1)));
+"""], capture_output=True, text=True, cwd=ROOT)
+            for qid, banks in json.loads(out.stdout or "[]"):
+                issue("questions", "nbme.js: question id %s is used by %s - saved answers would be shared" % (qid, "/".join(banks)))
+        except Exception: pass
         # The "What's new" card reads group["h"] and item["title"]/item["text"]. Any other key name
         # renders as UNDEFINED with blank rows, which is what happened on 2026-12-15.
         try:
