@@ -32,36 +32,20 @@
    "t": "2026-12-15T08:42:06Z"
   },
   "usmle": {
-   "task": "Add Amboss question to USMLE bank",
+   "task": "Fix slow big-set load and Back button",
    "steps": [
     {
-     "t": "2026-12-12T02:05:54Z",
-     "text": "Reading how chips and sets are built"
-    },
-    {
-     "t": "2026-12-12T02:07:13Z",
-     "text": "Running checks"
-    },
-    {
-     "t": "2026-12-12T02:09:33Z",
-     "text": "Amboss question added on Lecture 13"
+     "t": "2026-12-16T04:26:11Z",
+     "text": "Running syntax check"
     }
    ],
-   "robot": "Librarian",
-   "state": "done",
-   "step": "Amboss question added on Lecture 13",
-   "t": "2026-12-12T02:09:33Z"
+   "robot": "Mechanic",
+   "state": "working",
+   "step": "Running syntax check",
+   "t": "2026-12-16T04:26:11Z"
   }
  },
  "feed": [
-  {
-   "t": "2026-12-09T00:55:43Z",
-   "desk": "usmle",
-   "robot": "Mechanic",
-   "state": "working",
-   "task": "USMLE fast loading",
-   "text": "Verified chips-first loader, pushing"
-  },
   {
    "t": "2026-12-09T00:57:07Z",
    "desk": "usmle",
@@ -533,7 +517,15 @@
    "state": "working",
    "task": "Add JVP waveform question",
    "text": "Added the JVP waveform question to the cardiovascular NBME bank with both figures"
+  },
+  {
+   "t": "2026-12-16T04:26:11Z",
+   "desk": "usmle",
+   "robot": "Mechanic",
+   "state": "working",
+   "task": "Fix slow big-set load and Back button",
+   "text": "Running syntax check"
   }
  ],
- "updated": "2026-12-16T03:51:46Z"
+ "updated": "2026-12-16T04:26:11Z"
 }
