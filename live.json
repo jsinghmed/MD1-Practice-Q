@@ -2,21 +2,17 @@
  "about": "Live status for the SAMS office, written by tests/live_status.py. Public: no names, emails or keys.",
  "work": {
   "qbank": {
-   "task": "CRS NBME banks and blueprint mock",
+   "task": "Add JVP waveform question",
    "steps": [
     {
-     "t": "2026-12-15T18:11:24Z",
-     "text": "Built anatomy, histology and embryology NBME banks and the blueprint mock"
-    },
-    {
-     "t": "2026-12-15T18:12:36Z",
-     "text": "Three CRS NBME banks, respiratory top-up and the 130-question blueprint mock are live"
+     "t": "2026-12-16T03:51:46Z",
+     "text": "Added the JVP waveform question to the cardiovascular NBME bank with both figures"
     }
    ],
-   "robot": "Builder",
-   "state": "done",
-   "step": "Three CRS NBME banks, respiratory top-up and the 130-question blueprint mock are live",
-   "t": "2026-12-15T18:12:36Z"
+   "robot": "Librarian",
+   "state": "working",
+   "step": "Added the JVP waveform question to the cardiovascular NBME bank with both figures",
+   "t": "2026-12-16T03:51:46Z"
   },
   "sams": {
    "task": "SAMS routine",
@@ -58,14 +54,6 @@
   }
  },
  "feed": [
-  {
-   "t": "2026-12-09T00:52:40Z",
-   "desk": "usmle",
-   "robot": "Mechanic",
-   "state": "working",
-   "task": "USMLE load speed",
-   "text": "Cutting pictures and explanations into small pieces so a chip only loads what it needs"
-  },
   {
    "t": "2026-12-09T00:55:43Z",
    "desk": "usmle",
@@ -537,7 +525,15 @@
    "state": "done",
    "task": "CRS NBME banks and blueprint mock",
    "text": "Three CRS NBME banks, respiratory top-up and the 130-question blueprint mock are live"
+  },
+  {
+   "t": "2026-12-16T03:51:46Z",
+   "desk": "qbank",
+   "robot": "Librarian",
+   "state": "working",
+   "task": "Add JVP waveform question",
+   "text": "Added the JVP waveform question to the cardiovascular NBME bank with both figures"
   }
  ],
- "updated": "2026-12-15T18:12:36Z"
+ "updated": "2026-12-16T03:51:46Z"
 }
