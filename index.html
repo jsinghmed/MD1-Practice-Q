@@ -3238,27 +3238,40 @@ function usmLoadUI(on, msg, retry){
   if (!el) { el = document.createElement("div"); el.id = "usmLoad"; el.className = "splash usmload"; el.setAttribute("role","status");
     const lg = document.getElementById("spLogo"), c = lg ? lg.cloneNode(true) : null; if (c) { c.removeAttribute("id"); el.appendChild(c); }
     const st = document.createElement("div"); st.className = "spstat"; st.id = "usmLoadStat"; el.appendChild(st);
-    const b = document.createElement("button"); b.className = "btn"; b.id = "usmLoadBack"; b.textContent = "Back"; b.style.cssText = "margin-top:18px"; b.onclick = ()=>{ USMLE_GATE = null; IMG_GATE = null; usmLoadUI(false); try { setView("home"); renderAll(); } catch(e) {} }; el.appendChild(b);
+    const b = document.createElement("button"); b.className = "btn"; b.id = "usmLoadBack"; b.textContent = "Back"; b.style.cssText = "margin-top:18px"; b.onclick = ()=>{ USMLE_GATE = null; IMG_GATE = null; usmLoadUI(false); view = (S.course === "usmle") ? "qbank" : "home"; try { renderAll(); } catch(e) {} }; el.appendChild(b);
     document.body.appendChild(el); }
   el.classList.remove("out"); el.style.display = "";
   const st = document.getElementById("usmLoadStat"); st.innerHTML = msg; st.onclick = retry || null; st.style.cursor = retry ? "pointer" : "";
 }
-let USMLE_GATE = null;
+let USMLE_GATE = null, USMLE_PF = false;
+const USMLE_WIN = 10, USMLE_AHEAD = 20, USMLE_BIG = 24;
+// A big selection (for example every UWorld question) does not wait for all of its pieces: the loading screen covers the questions you are about to see,
+// and the next few are fetched quietly one piece at a time behind it. Small sets still load completely first.
+function usmlePrefetch(keys){
+  if (USMLE_PF || !keys.length) return; USMLE_PF = true;
+  (async()=>{ for (const k of keys) { if (USMLE_GATE) break; const [kind, a, n] = k.split(":"); try { await usmleShard(kind, kind === "d" ? a : +a, +n); } catch(e) {} } USMLE_PF = false; })();
+}
 function usmleGate(){
   const c = chap(); if (!c || !c.ids || c._usOK) return false;
   const first = c.ids[0]; if (!first || !/^us[a-z]/.test(first)) { c._usOK = true; return false; }
   const coreNeeded = USMLE_CORE !== 2 && c.ids.some(id=>/^us[a-z]/.test(id) && !byId[id]);
-  const keys = coreNeeded ? [] : usmleNeed(c.ids);
-  if (!coreNeeded && !keys.length) { c._usOK = true; return false; }
-  if (USMLE_GATE === c.key) return true;
-  USMLE_GATE = c.key; usmLoadUI(true, "Loading questions&hellip;");
+  let sub = null;                                  // the slice of questions this screen must have, or null for all of them
+  if (!coreNeeded) {
+    if (c._big === undefined) c._big = usmleNeed(c.ids).length > USMLE_BIG;
+    if (c._big) { const p = pos(); sub = c.ids.slice(p, p + USMLE_WIN); usmlePrefetch(usmleNeed(c.ids.slice(p + USMLE_WIN, p + USMLE_WIN + USMLE_AHEAD))); }
+  }
+  const keys = coreNeeded ? [] : usmleNeed(sub || c.ids);
+  if (!coreNeeded && !keys.length) { if (!c._big) c._usOK = true; return false; }
+  const gk = c.key + (sub ? "@" + pos() : "");
+  if (USMLE_GATE === gk) return true;
+  USMLE_GATE = gk; usmLoadUI(true, "Loading questions&hellip;");
   const run = async()=>{
     if (USMLE_CORE !== 2) { for (let i=0; i<600 && USMLE_CORE !== 2 && USMLE_CORE !== 3; i++) await new Promise(r=>setTimeout(r,100)); }
-    const ks = usmleNeed(c.ids);
-    await usmleLoadShards(ks, (d,n)=>{ if (USMLE_GATE === c.key) usmLoadUI(true, "Loading questions&hellip; " + Math.round(d*100/n) + "%"); });
+    const ks = usmleNeed(sub || c.ids);
+    await usmleLoadShards(ks, (d,n)=>{ if (USMLE_GATE === gk) usmLoadUI(true, "Loading questions&hellip; " + Math.round(d*100/n) + "%"); });
   };
-  run().then(()=>{ if (USMLE_GATE !== c.key) return; USMLE_GATE = null; usmLoadUI(false); renderAll(); },
-    e=>{ if (USMLE_GATE !== c.key) return; usmLoadUI(true, "Couldn&rsquo;t load these questions. Tap here to try again.", ()=>{ USMLE_GATE = null; renderAll(); }); });
+  run().then(()=>{ if (USMLE_GATE !== gk) return; USMLE_GATE = null; usmLoadUI(false); renderAll(); },
+    e=>{ if (USMLE_GATE !== gk) return; usmLoadUI(true, "Couldn&rsquo;t load these questions. Tap here to try again.", ()=>{ USMLE_GATE = null; renderAll(); }); });
   return true;
 }
 async function usmleGet(f, key){
@@ -4915,7 +4928,7 @@ function genBlueprintCard(){
     <table class="rec"><thead><tr><th>Blueprint topic</th><th>Questions</th><th>Answered</th><th>Your accuracy</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 const _renderQBank0 = renderQBank;
-renderQBank = function(){ _renderQBank0(); if (S.course==="usmle" && S.usmSet) { const pg = document.querySelector("#main .page"); if (pg) pg.insertAdjacentHTML("afterbegin", `<div style="margin:0 0 10px"><button class="pbtn" data-usmset="">&larr; All question sets</button> <b style="margin-left:8px">${S.usmSet==="nbme"?"Mehlman":S.usmSet==="forms"?"NBME":"UWorld"}</b></div>`); } };
+renderQBank = function(){ _renderQBank0(); if (S.course==="usmle" && S.usmSet) { const pg = document.querySelector("#main .page"); if (pg) pg.insertAdjacentHTML("afterbegin", `<div style="margin:0 0 10px"><button class="pbtn" data-usmset="">&larr; All question sets</button> <b style="margin-left:8px">${S.usmSet==="nbme"?"Mehlman":S.usmSet==="forms"?"NBME":S.usmSet==="amboss"?"Amboss":"UWorld"}</b></div>`); } };
 function idStats(ids){ let done = 0, ok = 0, bad = 0; ids.forEach(id=>{ const q = byId[id]; if (!q || !answered(q,S)) return; done++; if (status(q,S)==="ok") ok++; else bad++; }); return {n:ids.length, done, ok, bad}; }
 function qbBar(st){ return `<span class="qbbar"><i class="ok" style="width:${st.n?st.ok*100/st.n:0}%"></i><i class="bad" style="width:${st.n?st.bad*100/st.n:0}%"></i></span>`; }
 // ---------- QBank: one page to pick subjects, lectures, topics and filters, then start (USMLE-style) ----------

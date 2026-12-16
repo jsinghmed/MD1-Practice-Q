@@ -346,6 +346,9 @@ def main():
             if not os.path.exists(os.path.join(ROOT, src_attr)): issue("syntax", "index.html loads " + src_attr + ", which is not in the repo")
         # Questions ever answered must survive a reset and a sync (owner decision, Dec 2026)
         idx0 = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
+        # the USMLE loading screen's Back button must work, and a big selection must load in windows, not every piece at once
+        if re.search(r"usmLoadBack[^\n]*setView\(", idx0): issue("syntax", "index.html: the loading screen's Back button calls setView, which is not a global function; Back would leave the page half-switched")
+        if "USMLE_WIN" not in idx0 or "usmlePrefetch" not in idx0: issue("syntax", "index.html: the USMLE loading gate no longer loads big selections in windows; Start on a whole bank would download every piece")
         if "countTry" not in idx0: issue("syntax", "index.html: countTry is gone; the admin answered count will fall on a reset")
         # countTry must be declared at the top level. Nested inside sDefaults() it is scoped to that
         # function, so submit() throws after writing the answer and never saves or redraws the card.
