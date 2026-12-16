@@ -10632,6 +10632,42 @@ window.NBME_QUIZZES = [
    "Area 5 is tempting because the y descent is the component that disappears in cardiac tamponade, which is a commonly tested waveform change. But tamponade is not what this patient has."
   ]
  }
+},
+{
+ "id": "ncp1149",
+ "t": "Lecture 13 · Heart Sounds & Murmurs",
+ "s": "A 27-year-old man comes to the physician because of a 2-month history of palpitations and shortness of breath on exertion. He has no history of serious illness. He does not smoke or use illicit drugs. His pulse is 90/min, respirations are 18/min, and blood pressure is 140/40 mm Hg. Cardiac examination shows a murmur along the left sternal border. A phonocardiogram of the murmur is shown. Which of the following additional findings is most likely in this patient?",
+ "img": "figs/crs/ncp1-pcg-ar.jpg",
+ "c": [
+  "Concentric left ventricular hypertrophy with a small cavity",
+  "Pulsus parvus et tardus on carotid palpation",
+  "Fixed splitting of the second heart sound",
+  "Increased left ventricular end-diastolic volume",
+  "An opening snap following the second heart sound",
+  "Increased systemic vascular resistance"
+ ],
+ "a": 3,
+ "e": "A blood pressure of 140/40 mm Hg is a pulse pressure of 100 mm Hg, and the phonocardiogram shows a murmur that begins immediately after the second heart sound and fades through diastole. An early diastolic decrescendo murmur at the left sternal border with a wide pulse pressure is chronic aortic regurgitation, which in a 27-year-old most often reflects a bicuspid valve or a connective tissue disorder.\n\nIn aortic regurgitation the left ventricle receives its normal filling from the left atrium plus the volume that leaks back across the incompetent aortic valve during each diastole. End-diastolic volume therefore rises, and the ventricle responds to that chronic volume overload with eccentric hypertrophy, adding sarcomeres in series so the cavity enlarges while the wall stays relatively thin.\n\nThe dilated ventricle ejects a large stroke volume, which drives the systolic pressure up, while the regurgitant leak and the dilated peripheral arterioles drop the diastolic pressure. That combination is what produces the wide pulse pressure and the bounding peripheral signs. Because the ventricle has time to adapt, patients stay compensated for years and present, as here, with palpitations from the forceful beat and exertional dyspnoea.\n\nTakeaway: Chronic aortic regurgitation is a volume-overload lesion, so the left ventricle dilates and end-diastolic volume rises.",
+ "w": [
+  "Concentric hypertrophy with a small cavity is the response to pressure overload in aortic stenosis or hypertension, whereas volume overload dilates the ventricle.",
+  "A slow-rising, low-volume carotid pulse is the hallmark of aortic stenosis and is the opposite of the bounding pulse produced by a wide pulse pressure.",
+  "Fixed splitting of the second heart sound indicates an atrial septal defect, which gives a systolic flow murmur rather than a diastolic one.",
+  "",
+  "An opening snap follows the second sound in mitral stenosis, whose diastolic murmur is a low-pitched rumble at the apex rather than a decrescendo at the sternal border.",
+  "Systemic vascular resistance falls in chronic aortic regurgitation as the arterioles dilate to accommodate the large stroke volume, which is why afterload reduction helps."
+ ],
+ "xp": {
+  "ask": "The stem pairs a wide pulse pressure with an early diastolic decrescendo murmur on the phonocardiogram and asks for another expected finding. It is testing whether you can name the lesion from the tracing and then predict what chronic volume overload does to the ventricle.",
+  "core": "Read the phonocardiogram first: the murmur starts at the second heart sound and tapers through diastole, which places it in early diastole at the left sternal border. Add the pulse pressure of 100 mm Hg and the lesion is chronic aortic regurgitation. Then reason from the loading condition rather than recalling a list. Volume overload, as in aortic or mitral regurgitation, stretches the ventricle and produces eccentric hypertrophy with a raised end-diastolic volume. Pressure overload, as in aortic stenosis or hypertension, produces concentric hypertrophy with a thickened wall and a small cavity. Deciding which overload you are looking at answers most valve questions of this shape.",
+  "pick": [
+   "Concentric hypertrophy with a small cavity is the strongest distractor, because aortic valve disease is involved and hypertrophy is expected. But stenosis loads the ventricle with pressure and regurgitation loads it with volume, and the two remodel in opposite directions.",
+   "Pulsus parvus et tardus is tempting for the same reason, since it is the classic carotid finding of aortic valve disease. But it belongs to stenosis, and this patient's wide pulse pressure predicts a bounding, rapidly collapsing pulse instead.",
+   "Fixed splitting is tempting because it is a memorable auscultatory sign and the murmur here is at the left sternal border. But it points to an atrial septal defect, which murmurs in systole.",
+   "",
+   "An opening snap is tempting because it is a diastolic finding and this is a diastolic murmur. But it belongs to mitral stenosis, whose murmur is a rumble at the apex after the snap, not a decrescendo starting at the second sound.",
+   "Increased systemic vascular resistance is tempting if you reason that a leaking valve should prompt vasoconstriction to maintain pressure. But the periphery dilates to accept the large stroke volume, which is part of why the diastolic pressure is so low."
+  ]
+ }
 }
 ]
 },
