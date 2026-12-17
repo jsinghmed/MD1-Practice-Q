@@ -82,6 +82,8 @@ main{max-width:1440px}
 .cap,.panel,#builder .bank,.testcard,#build{background:white;border-radius:12px;border:1px solid #d5dae1;box-shadow:0 3px 8px #1525410c;padding:22px}
 .cap{text-align:center;margin-bottom:25px}
 .cap span,#builder .primary{background:#2c71b5;color:white;border:0;padding:9px 22px;border-radius:24px}
+@media(min-width:760px){#banks>.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#builder #renalBank,#builder #mskBank{border-left:5px solid #248579}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
 #builder .bank,.metric,.resumeLine,.testRow{display:flex;align-items:center;justify-content:space-between;gap:14px;text-align:left;flex-wrap:wrap}
 #builder .bank{color:#22354b;text-decoration:none;min-height:172px}
@@ -201,16 +203,18 @@ body:has(#exam:not([hidden])) .pomopanel{top:auto!important;bottom:75px}
 <div class="cap"><strong>USMLE</strong>　<span>Step 1</span></div>
 <h1>Question Banks</h1>
 <div class="tiles">
-<button id="mehl" class="bank"><span><b>Mehlman</b><span id="bankTotals"></span><strong>Open dashboard →</strong></span><span id="dial"></span></button>
+<button id="mehl" class="bank"><span><b>Mehlman CRS</b><span id="bankTotals"></span><strong>Open dashboard →</strong></span><span id="dial"></span></button>
 <button hidden class="bank" id="uwTile"><span><b>UWorld</b>Step 1 · Private CRS<strong>Open bank →</strong></span></button>
+<button hidden type="button" class="bank" id="renalBank"><span><b>Mehlman Renal</b>MD4 · 174 questions · 12 topics<strong>Choose topics →</strong></span></button>
+<button hidden type="button" class="bank" id="mskBank"><span><b>Mehlman Musculoskeletal</b>MD4 · 69 questions · 5 topics<strong>Choose topics →</strong></span></button>
 </div><section hidden id="uwPanel" class="card"></section>
-<h2>Mehlman · Step 1 QBank</h2>
+<h2>Mehlman CRS · Step 1 QBank</h2>
 <div class="quick"><button id="recent">Previous tests</button><button id="lookup">Find a question</button><button id="make">Create test</button></div>
 <div id="continueBank"></div>
-<details hidden id="sharePanel" class="panel"><summary>Manage CRS student access</summary>
-<p>Grant the current CRS set, including related questions and images. Access is separate from the full bank. Use Update CRS set for an existing student. It preserves their local history and adds newly aligned material. Leave this page open until confirmation.</p>
+<details hidden id="sharePanel" class="panel"><summary>Manage student access</summary>
+<p>MD4 grants include Renal and Musculoskeletal only. Grant CRS only assigns the current CRS set, including related questions and images. Access is separate from the full bank. Use Update CRS set for an existing student. It preserves their local history and adds newly aligned material. Leave this page open until confirmation.</p>
 <label>Approved student email <input type="email" id="recipient" required autocomplete="off"></label>
-<div class="row"><button id="checkScope">Check access</button><button class="primary" id="assign">Grant CRS only</button><button id="refreshScope">Update CRS set</button><button id="withdraw">Revoke CRS access</button></div>
+<div class="row"><button id="grant4">Grant MD4 only</button><button id="checkScope">Check access</button><button class="primary" id="assign">Grant CRS only</button><button id="refreshScope">Update CRS set</button><button id="withdraw">Revoke assigned access</button></div>
 <p id="autoStatus" role="status"></p><p id="shareStatus" role="status"></p></details>
 </div>
 <div id="desk" hidden>
@@ -479,7 +483,37 @@ function uwMount(r,k,g){
  }
 }
 
+const md4Code=new URLSearchParams(globalThis.location?.search||'').get('md4')
+const md4=md4Code==='renal'?'Renal':md4Code==='msk'?'Musculoskeletal':''
+const mdTarget='2ff552b24e7550826ce74c2bcdf2b514630c7fafcc347da9aacb4030f29a7c3b'
+const product4='usmle.md4.rms406'
+function setupMD(list){
+ page='build'
+ $('#switchBank').onclick=()=>location.assign('./usmle-crs.html')
+ $('#desk nav b').textContent='Mehlman · MD4 '+md4
+ $('#home h1').textContent='MD4 · '+md4
+ $('#build h2').textContent=md4+' exam practice'
+ $('#build h1').textContent='Build a '+md4+' block'
+ $('#build p').textContent='Filter by RMS406 session or choose individual topics below. Session names follow the class schedule.'
+ $('#build h1 + small + p').textContent='Shared questions appear once. Original Mehlman questions and explanations.'
+ $('#extended').parentElement.hidden=true
+ $('#subject').setAttribute('aria-label','RMS406 schedule session')
+ $('#term').placeholder='Question ID or topic'
+ $('#testName').placeholder=md4+' review'
+ $('#sync').textContent=list.length+' topics · '+new Set(list.flatMap(x=>x.ids)).size+' questions'
+}
+async function md4List(bank,code=md4Code){
+ const data={"version": 2026121719, "iv": "+Dse84Vj/dX/aKF+", "body": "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"}
+ const raw=await crypto.subtle.decrypt({name:'AES-GCM',iv:unpack(data.iv),additionalData:enc.encode('jj-crs:'+data.version)},await feedKey(bank),unpack(data.body))
+ const index=JSON.parse(new TextDecoder().decode(raw)),topics=index[code]
+ const ready=new Set(bank.filter(x=>!x.question_image_missing&&!x.explanation_image_missing).map(x=>x.id))
+ return Object.entries(topics).map(([label,ids])=>{
+ if(!ids.length||ids.some(id=>!ready.has(id)))throw Error()
+ return {label,ids,subject:index.courses[Number(label.split(' ')[0])-1]}
+ })
+}
 function reset(){
+ for(const id of ['#renalBank','#mskBank'])$(id).hidden=true
  $('#uwTile').hidden=true;$('#uwTile').onclick=null;$('#uwPanel').hidden=true;$('#uwPanel').replaceChildren()
  grantStop?.();grantStop=null;$('#autoStatus').textContent='';scopeOwner=false
  $('#recipient').value='';$('#shareStatus').textContent='';$('#sharePanel').hidden=true;$('#sharePanel').open=false
@@ -518,6 +552,7 @@ async function forget(){
 }
 $('#forget').onclick=forget
 async function enter(u,auto=true){
+ if(md4)$('form h1').textContent='MD4 · '+md4
  reset();const g=generation
  try{
  if(!u?.emailVerified||!u.email)return
@@ -530,6 +565,7 @@ async function enter(u,auto=true){
  uid=u.uid
  watch=doc.onSnapshot(s=>{if(valid(g)&&!s.metadata.fromCache&&!approved(s))reset()},()=>{if(g===generation)reset()})
  scopeOwner=owner
+ if(md4&&!owner&&await hash(u.email.toLowerCase())!==mdTarget){$('#status').textContent='MD4 practice is restricted to owners.';return}
  if(!owner){if(auto)await openStudent(u,g);else $('#status').textContent='Locked. Reload to check access.';return}
  let saved=null
  try{saved=await device(uid,'get')}catch{}
@@ -573,7 +609,7 @@ async function openFeed(data,ctx){
 }
 function showList(list){
  const subject=$('#subject'),old=subject.value
- groups=list;subject.replaceChildren();subject.add(new Option('All CRS subjects',''))
+ groups=list;subject.replaceChildren();subject.add(new Option(md4?'All RMS406 sessions':'All CRS subjects',''))
  const subjects=new Set(groups.map(x=>x.subject))
  for(const s of subjects)subject.add(new Option(s,s))
  subject.value=subjects.has(old)||old===''?old:''
@@ -604,7 +640,7 @@ async function privateAdditions(ctx){
  }finally{clearTimeout(stop)}
 }
 async function refreshList(ctx=channel,force=false){
- if(!ctx||ctx.student||ctx!==channel||ctx.busy||!valid(ctx.g)||(!force&&Date.now()-ctx.last<30000))return
+ if(md4||!ctx||ctx.student||ctx!==channel||ctx.busy||!valid(ctx.g)||(!force&&Date.now()-ctx.last<30000))return
  ctx.busy=true;ctx.last=Date.now()
  const ctl=new AbortController(),timeout=setTimeout(()=>ctl.abort(),9000)
  try{
@@ -671,18 +707,25 @@ $('form').onsubmit=async e=>{
  secret=new Uint8Array(await read(r,'ownerKey',access,false))
  const k=await aes(secret),bank=await read(r,'index',k)
  if(!valid(g))return
- const list=await startFeed(secret,bank,g)
+ const list=md4?await md4List(bank):await startFeed(secret,bank,g)
  if(!valid(g))return
  if(remember&&raw){
  try{await device(uid,'put',access);if(valid(g))$('#forget').hidden=false}catch{if(valid(g))alert('This browser could not save access. Practice is available for this session.')}
  }
  if(!valid(g))return
- await recover(secret,g,list);const uw=await uwKey(secret);if(!valid(g))return;activate(k,r,list);uwMount(r,uw,g)
+ await recover(secret,g,list)
+ if(!valid(g))return
+ if(md4){
+ setupMD(list)
+ activate(k,r,list);return
+ }
+ $('#renalBank').hidden=$('#mskBank').hidden=false
+ const uw=await uwKey(secret);if(!valid(g))return;activate(k,r,list);uwMount(r,uw,g)
  }catch{if(valid(g))$('#status').textContent='Unable to open. Check your connection and JJ-USMLE.key, then retry.'}
  finally{raw?.fill(0);secret?.fill(0);if(valid(g))$('#unlock').disabled=false}
 }
 let journal=null,blocks=[],active='',writing=Promise.resolve()
-const slot=()=> 'jj-crs-blocks-v1-'+uid
+const slot=()=> (md4?'jj-md4-'+md4Code+'-blocks-v1-':'jj-crs-blocks-v1-')+uid
 function stats(){
  const seen=new Map(),marked=new Set()
  for(const b of blocks){
@@ -702,7 +745,7 @@ function matches(id,{seen,marked},mode=$('#filter').value){
 }
 async function recover(secret,g,list){
  const seed=await crypto.subtle.importKey('raw',secret,'HKDF',false,['deriveKey'])
- const cipher=await crypto.subtle.deriveKey({name:'HKDF',hash:'SHA-256',salt:enc.encode(uid),info:enc.encode('JJ private blocks v1')},seed,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])
+ const cipher=await crypto.subtle.deriveKey({name:'HKDF',hash:'SHA-256',salt:enc.encode(uid),info:enc.encode(md4?'JJ MD4 '+md4Code+' blocks v1':'JJ private blocks v1')},seed,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])
  if(!valid(g))return
  try{
  const raw=localStorage.getItem(slot())
@@ -851,7 +894,7 @@ function historyList(){
  listLectures();route('build')
  });btn.disabled=!n
  }
- add(quick,'small','Quick practice uses your related-set preference in Create test.')
+ if(!md4)add(quick,'small','Quick practice uses your related-set preference in Create test.')
  const sub=$('#subjects');sub.replaceChildren()
  for(const subject of new Set(groups.map(g=>g.subject))){
  const items=[...new Set(groups.filter(g=>g.subject===subject).flatMap(g=>g.ids))]
@@ -870,7 +913,7 @@ function historyList(){
 }
 function eligible(x){return $('#extended').checked||!x.label.endsWith(' · Related')}
 $('#extended').onchange=()=>{for(const x of groups)if(!eligible(x))chosen.delete(x.label);listLectures();historyList()}
-const studySets=[
+const studySets=md4?[[md4+' mixed',40,()=>true]]:[
  ['Mixed CRS',40,()=>true],
  ['Thoracic anatomy',20,(s,n)=>s==='Anatomy'],
  ['ECG & rhythm',10,(s,n)=>s==='Physiology'&&[9,10].includes(n)],
@@ -896,7 +939,7 @@ function applyStudySet([title,limit,match]){
  $('#testName').value=title
  $('#practiceMode').value='timed'
  listLectures();historyList()
- $('#presetStatus').textContent=count?title+' · '+count+' questions · '+count*1.5+' min. Core lectures only. Adjust your settings below before starting.':'No assigned core questions in this set.'
+ $('#presetStatus').textContent=md4?title+' · '+count+' questions':count?title+' · '+count+' questions · '+count*1.5+' min. Core lectures only. Adjust your settings below before starting.':'No assigned core questions in this set.'
 }
 for(const item of studySets)control($('#studySets'),item[0],()=>applyStudySet(item))
 function selected(){const st=stats();return [...new Set(groups.filter(x=>eligible(x)&&chosen.has(x.label)).flatMap(x=>x.ids))].filter(id=>matches(id,st))}
@@ -906,11 +949,11 @@ function listLectures(){
  const st=stats(),box=$('#lectures');box.replaceChildren()
  for(const x of visible()){
  const b=add(box,'button',x.label+'  ('+x.ids.filter(id=>matches(id,st)).length+')')
- b.className='lecture';b.setAttribute('aria-pressed',String(chosen.has(x.label)));b.classList.toggle('active',chosen.has(x.label))
+ if(md4){const desc=add(b,'small',x.subject);desc.style.display='block';desc.style.marginTop='4px'}b.className='lecture';b.setAttribute('aria-pressed',String(chosen.has(x.label)));b.classList.toggle('active',chosen.has(x.label))
  b.onclick=()=>{if(chosen.has(x.label))chosen.delete(x.label);else chosen.add(x.label);listLectures()}
  }
  const n=selected().length
- $('#count').textContent=chosen.size+' lectures selected · '+n+' unique questions · '+new Set(groups.filter(eligible).flatMap(x=>x.ids).filter(id=>matches(id,st))).size+' in this pool'
+ $('#count').textContent=chosen.size+(md4?' topics selected · ':' lectures selected · ')+n+' unique questions · '+new Set(groups.filter(eligible).flatMap(x=>x.ids).filter(id=>matches(id,st))).size+' in this pool'
  $('#start').disabled=!n
 }
 function builder(){
@@ -1037,7 +1080,7 @@ $('#review').onclick=()=>{
  pool.forEach((id,i)=>control(p,(i+1)+' '+(flags.has(id)?'⚑ ':'')+(answers.has(id)?answers.get(id).correct?'✓':'×':'○'),()=>{pos=i;if(narrow())$('#exam').classList.toggle('fold',true);draw()}))
 }
 $('#labs').onclick=()=>{
- const p=pane('Lab Values · CRS'),search=add(p,'input','');search.placeholder='Find a test';search.type='search'
+ const p=pane('Lab Values · '+(md4||'CRS')),search=add(p,'input','');search.placeholder='Find a test';search.type='search'
  const table=add(p,'table','')
  const values=[['Arterial pH','7.35–7.45'],['PaCO₂','33–45 mm Hg'],['PaO₂ (room air)','75–105 mm Hg'],['Sodium','136–146 mEq/L'],['Potassium','3.5–5.0 mEq/L'],['Chloride','95–105 mEq/L'],['Bicarbonate','22–28 mEq/L'],['Calcium','8.4–10.2 mg/dL'],['Magnesium','1.5–2.0 mEq/L'],['Albumin','3.5–5.5 g/dL'],['Glucose (fasting)','70–110 mg/dL'],['Urea nitrogen','7–18 mg/dL'],['Creatinine','0.6–1.2 mg/dL'],['Hemoglobin (M / F)','13.5–17.5 / 12–16 g/dL'],['Hematocrit (M / F)','41–53 / 36–46%'],['WBC','4,500–11,000/mm³'],['Platelets','150,000–400,000/mm³'],['MCV','80–100 fL'],['PT','11–15 s'],['aPTT','25–40 s']]
  search.oninput=()=>{table.replaceChildren();for(const row of values)if(row[0].toLowerCase().includes(search.value.toLowerCase())){const tr=add(table,'tr','');for(const v of row)add(tr,'td',v)}}
@@ -1142,7 +1185,7 @@ async function draw(){
  a.replaceChildren();a.scrollTop=$('#panes').scrollTop=0
  $('#qid').textContent='Question Id: '+id
  const links=lectureLinks(id),guide=add(a,'details','');guide.className='windsor'
- add(guide,'summary',lectureSummary(links)||'Lecture unavailable')
+ add(guide,'summary',lectureSummary(links)||(md4?'Topic unavailable':'Lecture unavailable'))
  for(const label of links)add(guide,'div',label)
  const stem=add(a,'p','');stemText(stem,x.question,id)
  for(const im of x.question_images)image(a,im,v,g)
@@ -1165,7 +1208,7 @@ async function draw(){
  for(const im of x.explanation_images)image(reason,im,v,g)
  for(const label of links){
  const entry=add($('#classification'),'div',label)
- add(entry,'small','Windsor CRS lecture match')
+ add(entry,'small',md4?'MD4 '+md4+' topic':'Windsor CRS lecture match')
  }
  for(const name of ['subject','system','topic']){const field=add($('#classification'),'div',x[name]||'');add(field,'small',name)}
  nav()
@@ -1203,10 +1246,10 @@ async function sealPart(k,id,raw){
 }
 function activate(k,r,list){
  key=k;ref=r;groups=list;$('form').reset();$('form').hidden=true;$('#lock').hidden=false;$('#status').textContent=''
- $('#sharePanel').hidden=!scopeOwner
- $('#subject').add(new Option('All CRS subjects',''))
+ $('#sharePanel').hidden=!!md4||!scopeOwner
+ $('#subject').add(new Option(md4?'All RMS406 sessions':'All CRS subjects',''))
  for(const s of new Set(groups.map(x=>x.subject)))$('#subject').add(new Option(s,s))
- $('#subject').value='Anatomy';builder();touch();if(scopeOwner)void syncAssigned(channel)
+ $('#subject').value=md4?'':'Anatomy';builder();touch();if(scopeOwner&&!md4)void syncAssigned(channel)
 }
 function scopedFolder(root,prefix){
  const ids=new Set()
@@ -1255,11 +1298,22 @@ async function openStudent(u,g){
  const {folder:r,data,k}=await locateScope(db.child('v1'),value.key,u.uid)
  if(!valid(g))return
  if(data.recipient!==u.uid||data.kind!=='crs1')throw Error()
- const list=parseList(JSON.stringify(data.mapping),data.bank)
+ const is4=data.product===product4
+ if(is4){
+ if(await hash(value.email)!==mdTarget||!valid(g))return close()
+ if(!md4){
+ $('#status').replaceChildren()
+ for(const [code,title] of [['renal','Mehlman Renal'],['msk','Mehlman Musculoskeletal']])control($('#status'),title,()=>location.assign('./usmle-crs.html?md4='+code))
+ return
+ }
+ }else if(md4||data.product&&data.product!==crsProduct.id)return close()
+ const list=is4?data.topics[md4Code]:parseList(JSON.stringify(data.mapping),data.bank)
+ if(is4&&(!list?.length||list.some(t=>t.ids.some(id=>!data.bank.some(x=>x.id===id)))))return close()
  await recover(secret,g,list)
  if(!valid(g))return
  channel={bank:data.bank,g,student:true}
  $('#sync').textContent='Assigned CRS lectures · '+data.bank.length+' questions'
+ if(is4)setupMD(list)
  activate(k,r,list)
  const node=r.child('index'),ctx=channel
  let last=JSON.stringify(data),seq=0
@@ -1270,6 +1324,7 @@ async function openStudent(u,g){
  try{
  const changed=await read({child:()=>({get:async()=>snapshot})},'index',k)
  if(!valid(g)||channel!==ctx||seq!==serial||JSON.stringify(changed)===last)return
+ if(is4)return close()
  if(changed.recipient!==u.uid||changed.kind!=='crs1'||changed.product&&changed.product!==crsProduct.id)throw Error()
  const next=parseList(JSON.stringify(changed.mapping),changed.bank)
  const allowed=new Set(next.flatMap(x=>x.ids))
@@ -1287,7 +1342,7 @@ async function openStudent(u,g){
  grantStop=()=>{stopIndex?.();grant.off?.('value',receive)}
  grant.on('value',receive,close)
 }
-async function copyScope(source,sourceKey,dest,target,list,bank,check,notify,prior=null){
+async function copyScope(source,sourceKey,dest,target,list,bank,check,notify,prior=null,topics=null){
  const raw=prior?unpack(prior.token):crypto.getRandomValues(new Uint8Array(32))
  const token=b64bytes(raw)
  const k=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['encrypt'])
@@ -1326,8 +1381,8 @@ async function copyScope(source,sourceKey,dest,target,list,bank,check,notify,pri
  try{
  await batch((prior?prior.plan.added:[...ids]).map(id=>'q'+id),true)
  await batch([...images].filter(id=>!knownAssets.has(id)),false)
- notify('Saving encrypted CRS index')
- const payload=JSON.stringify({kind:crsProduct.format,product:crsProduct.id,revision:channel.privateVersion||channel.version,recipient:target,mapping,bank:subset,assets:[...images]})
+ notify('Saving encrypted index')
+ const payload=JSON.stringify({kind:crsProduct.format,product:topics?product4:crsProduct.id,topics:topics||undefined,revision:channel.privateVersion||channel.version,recipient:target,mapping,bank:subset,assets:[...images]})
  const compressed=await new Response(new Blob([payload]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer()
  const box=await sealPart(k,'index',compressed)
  check()
@@ -1336,7 +1391,7 @@ async function copyScope(source,sourceKey,dest,target,list,bank,check,notify,pri
  check()
  await folder.update({...pending,index:box})
  }else await folder.child('index').set(box)
- notify('Verifying saved CRS index')
+ notify('Verifying encrypted index')
  const verify=await read(folder,'index',await aes(unpack(token)))
  if(verify.recipient!==target||verify.bank.length!==ids.size)throw Error()
  return {token,folder}
@@ -1387,6 +1442,7 @@ async function syncAssigned(ctx){
  }finally{ctx.syncing=false}
 }
 async function scopedAction(revoke,action='grant',auto=null){
+ if(md4)return
  const email=auto?auto.grant.email:$('#recipient').value.trim().toLowerCase(),g=generation
  const check=()=>{if((auto&&!auto.current())||!valid(g)||!key||!scopeOwner||!channel?.version)throw Error()}
  let stage='Checking owner session'
@@ -1395,7 +1451,11 @@ async function scopedAction(revoke,action='grant',auto=null){
  $('#checkScope').disabled=$('#refreshScope').disabled=$('#assign').disabled=$('#withdraw').disabled=true
  try{
  check()
- if(owners.has(await hash(email)))throw Error()
+ const target=await hash(email),is4=target===mdTarget
+ if(owners.has(target))throw Error()
+ if(is4&&auto)return 'same'
+ if(action==='md4'&&!is4){notify('This email is not approved for MD4.');return}
+ if(is4&&!revoke&&!['md4','check'].includes(action)){notify('Use Grant MD4 only for this account.');return}
  const users=app.firestore().collection('users')
  notify('Looking up student account')
  const matches=await users.where('email','==',email).get({source:'server'})
@@ -1413,6 +1473,9 @@ async function scopedAction(revoke,action='grant',auto=null){
  notify('Checking previously assigned bank')
  const {folder,data}=await locateScope(db.child('v1'),current.key,id)
  check()
+ if(data.product===product4&&!revoke){notify('MD4 only confirmed · '+data.bank.length+' questions');return}
+ if(is4&&!revoke){notify('Different existing grant. No changes made.');return}
+ if(auto&&data.product===product4)return 'same'
  if(!revoke){
  if(auto&&(data.revision>channel.privateVersion||!data.bank.length))return
  const list=groups,plan=scopePlan(data,list,channel.bank)
@@ -1436,33 +1499,35 @@ async function scopedAction(revoke,action='grant',auto=null){
  notify('Updated '+email+' to '+plan.total+' CRS questions.')
  return 'updated'
  }
- notify('Revoking CRS access')
+ notify('Revoking assigned access')
  const result=await grant.transaction(old=>old?.key===current.key&&old.email===email?null:undefined)
  if(!result.committed)throw Error()
- notify('CRS access revoked.')
+ notify('Assigned access revoked.')
  try{await folder.remove([...data.bank.map(x=>'q'+x.id),...(data.assets||[])])}catch{notify('Access revoked. Encrypted copy cleanup pending.')}
  return
  }
- if(auto||revoke||action!=='grant'){notify('No matching grant.');return}
+ if(auto||revoke||!['grant','md4'].includes(action)){notify('No matching grant.');return}
  async function approvedRecipient(){
  notify('Verifying student approval')
  const snap=await users.doc(id).get({source:'server'})
  check()
- if(!approved(snap)||(auto&&snap.data().approved!==true)||snap.data().email?.toLowerCase()!==email)throw Object.assign(Error(),{code:'not-approved'})
+ if(!approved(snap)||((auto||is4)&&snap.data().approved!==true)||snap.data().email?.toLowerCase()!==email)throw Object.assign(Error(),{code:'not-approved'})
  }
  await approvedRecipient()
- const list=groups,version=channel.version
- const copy=await copyScope(ref,key,db.child('v1'),id,list,channel.bank,check,notify)
+ const list=groups,version=channel.version,bank=channel.bank
+ const topics=is4?{renal:await md4List(bank,'renal'),msk:await md4List(bank,'msk')}:null
+ check()
+ const copy=await copyScope(ref,key,db.child('v1'),id,topics?[...topics.renal,...topics.msk]:list,bank,check,notify,null,topics)
  try{await approvedRecipient();if(channel.version!==version||groups!==list)throw Error()}
  catch(e){await copy.folder.remove().catch(()=>{});throw e}
  check()
- notify('Registering CRS access')
+ notify('Registering access')
  const result=await grant.transaction(old=>old==null&&valid(g)&&scopeOwner?{email,key:copy.token}:undefined)
  if(!result.committed){await copy.folder.remove().catch(()=>{});throw Error()}
  notify('Confirming grant with Firebase')
  const saved=(await grant.get()).val()
  if(saved?.email!==email||saved.key!==copy.token)throw Error()
- notify('CRS access confirmed for '+email+'. Use the direct USMLE link.')
+ notify((is4?'MD4 only confirmed for ':'CRS access confirmed for ')+email+'. Use the direct USMLE link.')
  }catch(e){
  const code=String(e?.code||'').toLowerCase().replaceAll('_','-')
  const reason=code==='not-approved'?'Student approval or account details changed.':code.includes('permission-denied')?'Firebase denied this operation.':code.includes('unavailable')||code.includes('network')?'Connection unavailable.':e?.name==='OperationError'?'Encrypted record could not be verified.':'Unable to verify this step.'
@@ -1472,6 +1537,7 @@ async function scopedAction(revoke,action='grant',auto=null){
 }
 $('#checkScope').onclick=()=>scopedAction(false,'check')
 $('#refreshScope').onclick=()=>scopedAction(false,'refresh')
+$('#grant4').onclick=()=>scopedAction(false,'md4')
 $('#assign').onclick=()=>scopedAction(false)
 $('#withdraw').onclick=()=>scopedAction(true)
 
@@ -1493,4 +1559,8 @@ async function changeModule(e){
 $('#md1Switch').onchange=changeModule
 $('#examSwitch').onchange=changeModule
 auth?.onAuthStateChanged(u=>enter(u))
+
+$('#renalBank').onclick=()=>location.assign('./usmle-crs.html?md4=renal')
+
+$('#mskBank').onclick=()=>location.assign('./usmle-crs.html?md4=msk')
 </script></html>
