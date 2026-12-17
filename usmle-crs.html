@@ -189,6 +189,10 @@ body:has(#exam:not([hidden])) .pomopanel{top:auto!important;bottom:75px}
 #bottom{gap:10px}
 @media(max-width:820px){#bottom{flex-wrap:wrap;gap:4px}#bottom .pomopill{padding:4px}#bottom .moduleSwitch{font-size:12px;padding:5px;max-width:88px}#bottom button{padding-inline:5px}body:has(#exam:not([hidden])) .pomopanel{bottom:106px;max-height:calc(100dvh - 120px)}body>header{gap:7px}body>header .moduleSwitch{font-size:13px}}
 @media(max-width:480px){body>header .jjTitle span:last-child{display:none}body>header a{font-size:12px}#bottom .pomopill .pt{display:none}}
+.uwFigure{display:block;max-width:100%;max-height:42vh;margin:12px auto;cursor:zoom-in;object-fit:contain}
+.uwTable{display:block;overflow:auto;max-width:100%}.uwTable td{padding:5px 10px;border:1px solid #95aaba}
+.uwOption{display:inline-block;max-width:90%;vertical-align:top;text-align:left}.uwOption>span:last-child{margin-bottom:0!important}
+#uwPanel summary{cursor:pointer;font-weight:bold}#uwPanel input{max-width:100%}
 </style>
 <header><b class="jjTitle"><span class="jjWordmark" role="img" aria-label="JJ QBank"></span><span>USMLE</span></b><span class="pomoSlot uslot"></span><select class="moduleSwitch" id="md1Switch" aria-label="Switch MD1 module"><option value="">Modules ▾</option><optgroup label="MD1"><option value="crs">CRS</option><option value="fbs">FBS</option><option value="msk">MSK</option><option value="gen">Genetics</option><option value="eth">Ethics</option><option value="pbmr">PBMR</option></optgroup></select><a href="./" aria-label="JJ QBank home">Home</a><button id="forget" hidden>Forget this browser</button><button id="lock" hidden>Lock</button></header>
 <main><small id="saved" role="status"></small><div id="status" role="status">Checking access…</div>
@@ -204,10 +208,10 @@ body:has(#exam:not([hidden])) .pomopanel{top:auto!important;bottom:75px}
 <h1>Question Banks</h1>
 <div class="tiles">
 <button id="mehl" class="bank"><span><b>Mehlman CRS</b><span id="bankTotals"></span><strong>Open dashboard →</strong></span><span id="dial"></span></button>
-<button hidden class="bank" id="uwTile"><span><b>UWorld</b>Step 1 · Private CRS<strong>Open bank →</strong></span></button>
+<button hidden class="bank" id="uwTile"><span><b>UWorld</b>Step 1 · Private CRS<strong>Open dashboard →</strong></span></button>
 <button hidden type="button" class="bank" id="renalBank"><span><b>Mehlman Renal</b>MD4 · 174 questions · 12 topics<strong>Choose topics →</strong></span></button>
 <button hidden type="button" class="bank" id="mskBank"><span><b>Mehlman Musculoskeletal</b>MD4 · 69 questions · 5 topics<strong>Choose topics →</strong></span></button>
-</div><section hidden id="uwPanel" class="card"></section>
+</div><details hidden id="uwPanel" class="panel"></details>
 <h2>Mehlman CRS · Step 1 QBank</h2>
 <div class="quick"><button id="recent">Previous tests</button><button id="lookup">Find a question</button><button id="make">Create test</button></div>
 <div id="continueBank"></div>
@@ -221,7 +225,7 @@ body:has(#exam:not([hidden])) .pomopanel{top:auto!important;bottom:75px}
 <nav aria-label="Mehlman dashboard"><strong class="brand"><span class="jjWordmark" role="img" aria-label="JJ QBank"></span></strong><button id="switchBank">‹　Question Banks</button><b>Mehlman<br>Step 1 QBank</b>
 <button id="goHome">Dashboard</button><button id="goBuild">Create test</button><button id="goPast">Previous tests</button><button id="goPerf">Performance</button><button id="goFind">Search</button></nav>
 <div class="workspace">
-<section id="home"><h1>Dashboard</h1><div id="metrics" class="tiles"></div><div id="continueHome"></div>
+<section id="home"><h1>Dashboard</h1><p hidden id="uwSummary"></p><div id="metrics" class="tiles"></div><div id="continueHome"></div>
 <div class="panel"><h2>Quick practice</h2><div class="quick" id="quick"></div></div>
 <h2>Recent tests</h2><div id="last"></div></section>
 <section id="past" hidden><h1>Previous tests</h1>
@@ -426,15 +430,49 @@ async function uwReceive(pair,check,apply){
  }finally{clearTimeout(stop)}
 }
 
-function uwMount(r,k,g){
- const tile=$('#uwTile'),panel=$('#uwPanel')
- let turn=0
- const guard=()=>{if(!valid(g)||!scopeOwner||!key||ref!==r)throw Error()}
- tile.hidden=false
- tile.onclick=()=>{
-  guard();panel.hidden=!panel.hidden;panel.replaceChildren();const t=++turn
-  if(panel.hidden)return
-  const check=()=>{guard();if(t!==turn)throw Error()}
+const uwMode=new URLSearchParams(globalThis.location?.search||'').get('bank')==='uworld'&&!new URLSearchParams(globalThis.location?.search||'').has('md4')
+let uwSession=null
+const uwLetter=i=>String.fromCharCode(65+i)
+async function examRecord(id){
+ if(!uwMode)return read(ref,'q'+id,key)
+ const {vault,k,rows,check}=uwSession
+ check()
+ const row=rows.get(id)
+ const q=await read(vault,row.part,k)
+ if(q.uid!==row.uid||await hash(JSON.stringify(q))!==row.digest)throw Error()
+ uwValidate(q);check()
+ return {id,answer:uwLetter(q.correct),options:Object.fromEntries(q.options.map((v,i)=>[uwLetter(i),v])),question:q.stem,explanation:q.explanation,question_images:[],explanation_images:[],topic:q.lectures.join(' / '),system:'CRS',subject:row.lectures[0].split(' ')[0]}
+}
+function uwRender(p,blocks,id){
+ blocks.forEach((part,n)=>{
+ if(typeof part==='string'){
+ for(const [j,t] of part.split('\n\n').entries()){
+ if(!t.trim())continue
+ if(!t.includes('\t')){
+ const para=add(p,'span','');para.style.display='block';para.style.whiteSpace='pre-wrap';para.style.marginBottom='0.55em'
+ if(id)stemText(para,t,id+'-'+n+'-'+j);else para.textContent=t
+ }else{
+ const wrap=add(p,'span','');wrap.className='uwTable'
+ const table=add(wrap,'table','')
+ for(const line of t.trim().split('\n')){const tr=add(table,'tr','');for(const cell of line.split('\t'))add(tr,'td',cell)}
+ }
+ }
+ }else{
+ const img=add(p,'img','');img.className='uwFigure';img.alt=part.alt;img.src=part.image;img.tabIndex=0
+ img.onclick=e=>{e.stopPropagation();const z=$('dialog img');z.src=img.src;z.style.width='min(84vw, 960px)';$('dialog').showModal()}
+ img.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();img.click()}}
+ }
+ })
+}
+async function uwOpen(secret,g){
+ const k=await uwKey(secret)
+ const check=()=>{if(!scopeOwner||!valid(g))throw Error()}
+ check()
+ const panel=$('#uwPanel')
+ $('#status').textContent='Opening UWorld…'
+ panel.replaceChildren()
+ const summary=add(panel,'summary','Pairing and optional file import')
+ panel.hidden=false
   add(panel,'h2','UWorld · Private CRS')
   add(panel,'p','Pair once for automatic updates on this browser. File import is optional.')
   const status=add(panel,'p','Opening private browser storage…'),file=add(panel,'input',''),body=add(panel,'div','')
@@ -471,88 +509,60 @@ function uwMount(r,k,g){
     const vault=uwLocalVault(uid,check)
     check()
     const rows=await uwImportAll(vault,k,check,batch,(n,total)=>{status.textContent=n+' of '+total+' records processed.'})
-    check();status.textContent=rows.length+' verified questions · Choose a lecture or import a verified batch.'
-    if(!rows.length)return
-    const jump=add(body,'select','')
-    jump.setAttribute('aria-label','Go to question')
-    const filter=add(body,'select',''),view=add(body,'div','')
-    filter.setAttribute('aria-label','UWorld lecture')
-    add(filter,'option','All lectures').value=''
-    for(const l of [...new Set(rows.flatMap(x=>x.lectures))].sort())add(filter,'option',l).value=l
-    let seq=0
-    async function show(i){
-     const s=++seq
-     try{
-      check();view.replaceChildren()
-      const list=rows.filter(x=>!filter.value||x.lectures.includes(filter.value)),row=list[i]
-      if(i===0){
-       jump.replaceChildren()
-       list.forEach((x,j)=>add(jump,'option','Question '+(j+1)+' · '+x.uid.split(':').pop()).value=String(j))
-      }
-      jump.value=String(i)
-      const q=await read(vault,row.part,k)
-      if(await hash(JSON.stringify(q))!==row.digest)throw Error()
-      uwValidate(q);check();if(s!==seq)return
-      add(view,'h3',(i+1)+' / '+list.length+' · '+q.lectures.join(' · '))
-      function render(p,a){
-       for(const b of a)if(typeof b==='string'){for(const para of b.split('\n\n')){
-        if(!para.includes('\t')){add(p,'p',para).style.whiteSpace='pre-wrap';continue}
-        const box=add(p,'div','');box.style.overflow='auto';const table=add(box,'table','')
-        for(const row of para.split('\n')){const tr=add(table,'tr','');for(const v of row.split('\t'))add(tr,'td',v).style.padding='6px'}
-       }}
-       else{
-        const img=add(p,'img','');img.src=b.image;img.alt=b.alt;img.style.maxWidth='100%';img.style.cursor='zoom-in'
-        img.onclick=e=>{e.stopPropagation();check();const z=$('dialog img');z.src=b.image;z.style.width='min(84vw, 960px)';$('dialog').showModal()}
-       }
-      }
-      render(view,q.stem)
-      const answerSlot='uw1_answer-'+await hash(q.uid)
-      const prior=(await vault.child(answerSlot).get()).val()
-      let pick=prior?await read(vault,answerSlot,k):-1
-      check();if(s!==seq)return
-      const buttons=q.options.map((a,n)=>{
-       const line=add(view,'div','');line.style.marginBottom='12px'
-       const btn=add(line,'button',String.fromCharCode(65+n)+'. Select');render(line,a)
-       line.onclick=e=>{if(e.target!==btn&&!btn.disabled)btn.click()}
-       btn.onclick=()=>{pick=n;buttons.forEach((b,j)=>b.style.outline=j===n?'3px solid #2878bb':'');submit.disabled=false}
-       return btn
-      })
-      const submit=add(view,'button','Submit answer'),why=add(view,'section','')
-      submit.disabled=true
-      const explain=()=>{check();submit.disabled=true;buttons.forEach(b=>b.disabled=true)
-       add(why,'h3',(pick===q.correct?'Correct':'Incorrect')+' · Answer '+String.fromCharCode(65+q.correct));render(why,q.explanation)}
-      submit.onclick=async()=>{
-       if(pick<0)return
-       explain()
-       try{await vault.child(answerSlot).set(await uwPack(k,answerSlot,pick))}
-       catch{add(why,'small','Could not save this answer.')}
-      }
-      if(pick>=0){
-       explain()
-       buttons[pick].style.outline='3px solid #2878bb'
-       add(why,'button','Try again').onclick=async()=>{try{check();await vault.child(answerSlot).set(await uwPack(k,answerSlot,-1));check();if(seq===s)await show(i)}catch{fail()}}
-      }
-      if(i)add(view,'button','Previous').onclick=()=>show(i-1)
-      if(i+1<list.length)add(view,'button','Next').onclick=()=>show(i+1)
-     }catch{if(s===seq)fail()}
-    }
-    jump.onchange=()=>show(Number(jump.value));filter.onchange=()=>show(0);await show(0)
-   }catch(e){if(remote)throw e;fail()}finally{file.value='';file.disabled=false}
+   }finally{file.disabled=false}
   }
-  file.onchange=()=>load(file.files[0])
-  return (async()=>{await load()
-  try{
-   pair=await uwPair(vault,k,check)
-   if(!pair)return
+ file.onchange=async()=>{try{await load(file.files[0]);check();location.reload()}catch{fail()}}
+ try{
+  pair=await uwPair(vault,k,check)
+  if(pair){
    pairBtn.textContent='Copy public pairing code'
-   info.textContent='Checking paired updates…'
-   file.disabled=pairBtn.disabled=true
+   $('#status').textContent='Checking encrypted UWorld updates…'
    info.textContent=await uwReceive({...pair,vault},check,batch=>load(null,batch))
-  }catch{info.textContent='Updates unavailable. Reopen UWorld to retry.';await load()}
-  finally{file.disabled=pairBtn.disabled=false}})()
+  }
+ }catch{check();info.textContent='Updates unavailable. Showing saved questions.'}
+ const all=await uwStore(vault,k,check)
+ check()
+ const rows=new Map(),byLecture=new Map()
+ for(const row of all){
+  const id=row.uid.split(':').pop()
+  rows.set(id,row)
+  for(const label of row.lectures){
+   if(!byLecture.has(label))byLecture.set(label,{label,subject:label.split(' ')[0],ids:[]})
+   byLecture.get(label).ids.push(id)
+  }
  }
+ const list=[...byLecture.values()].sort((a,b)=>a.label.localeCompare(b.label,'en',{numeric:true}))
+ await recover(secret,g,list);check()
+ uwSession={rows,vault,k,check}
+ if(journal&&!blocks.some(b=>b.id==='uw-legacy')){
+ const saved=[]
+ for(const [id,row] of rows){
+ const address='uw1_answer-'+await hash(row.uid)
+ if(!(await vault.child(address).get()).val())continue
+ const pick=await read(vault,address,k)
+ if(!Number.isInteger(pick)||pick<0)continue
+ const q=await examRecord(id)
+ saved.push([id,{letter:uwLetter(pick),correct:uwLetter(pick)===q.answer,time:0}])
+ }
+ check()
+ if(saved.length)blocks.push({id:'uw-legacy',name:'Earlier UWorld practice',created:Date.now(),time:Date.now(),pool:saved.map(x=>x[0]),answers:saved,drafts:saved.map(([i,a])=>[i,a.letter]),flags:[],spent:[],pos:0,seconds:0,deadline:0})
+ }
+ check()
+ page='home'
+ $('#desk nav').setAttribute('aria-label','UWorld dashboard')
+ $('#switchBank').onclick=()=>location.assign('./usmle-crs.html')
+ $('#desk nav b').textContent='UWorld · Step 1'
+ $('#home h1').textContent='UWorld · CRS'
+ $('#past a').hidden=true
+ $('#build p').textContent='Choose a timed UWorld set or select individual lectures below.'
+ $('#build h1 + small + p').textContent='Choose one or more lectures. Shared questions appear once.'
+ $('#extended').parentElement.hidden=true
+ $('#home').append(panel);panel.open=!rows.size
+ $('#uwSummary').hidden=false
+ $('#uwSummary').textContent=rows.size+' questions · '+list.length+' lectures · '+info.textContent
+ $('#sync').textContent=$('#uwSummary').textContent
+ activate(k,vault,list)
 }
-
 const md4Code=new URLSearchParams(globalThis.location?.search||'').get('md4')
 const md4=md4Code==='renal'?'Renal':md4Code==='msk'?'Musculoskeletal':''
 const mdTarget='2ff552b24e7550826ce74c2bcdf2b514630c7fafcc347da9aacb4030f29a7c3b'
@@ -583,6 +593,7 @@ async function md4List(bank,code=md4Code){
  })
 }
 function reset(){
+ uwSession=null
  for(const id of ['#renalBank','#mskBank'])$(id).hidden=true
  $('#uwTile').hidden=true;$('#uwTile').onclick=null;$('#uwPanel').hidden=true;$('#uwPanel').replaceChildren()
  grantStop?.();grantStop=null;$('#autoStatus').textContent='';scopeOwner=false
@@ -635,6 +646,7 @@ async function enter(u,auto=true){
  uid=u.uid
  watch=doc.onSnapshot(s=>{if(valid(g)&&!s.metadata.fromCache&&!approved(s))reset()},()=>{if(g===generation)reset()})
  scopeOwner=owner
+ if(uwMode&&!owner){$("#status").textContent="Owner access required.";return}
  if(md4&&!owner&&await hash(u.email.toLowerCase())!==mdTarget){$('#status').textContent='MD4 practice is restricted to owners.';return}
  if(!owner){if(auto)await openStudent(u,g);else $('#status').textContent='Locked. Reload to check access.';return}
  let saved=null
@@ -775,6 +787,10 @@ $('form').onsubmit=async e=>{
  const r=(await database()).child('v1')
  if(!valid(g))return
  secret=new Uint8Array(await read(r,'ownerKey',access,false))
+ if(uwMode){
+ if(remember&&raw)await device(uid,'put',access)
+ await uwOpen(secret,g);return
+ }
  const k=await aes(secret),bank=await read(r,'index',k)
  if(!valid(g))return
  const list=md4?await md4List(bank):await startFeed(secret,bank,g)
@@ -790,12 +806,12 @@ $('form').onsubmit=async e=>{
  activate(k,r,list);return
  }
  $('#renalBank').hidden=$('#mskBank').hidden=false
- const uw=await uwKey(secret);if(!valid(g))return;activate(k,r,list);uwMount(r,uw,g)
+ activate(k,r,list);$('#uwTile').hidden=false;$('#uwTile').onclick=()=>location.assign('./usmle-crs.html?bank=uworld')
  }catch{if(valid(g))$('#status').textContent='Unable to open. Check your connection and JJ-USMLE.key, then retry.'}
  finally{raw?.fill(0);secret?.fill(0);if(valid(g))$('#unlock').disabled=false}
 }
 let journal=null,blocks=[],active='',writing=Promise.resolve()
-const slot=()=> (md4?'jj-md4-'+md4Code+'-blocks-v1-':'jj-crs-blocks-v1-')+uid
+const slot=()=> (uwMode?'jj-uw-blocks-v1-':md4?'jj-md4-'+md4Code+'-blocks-v1-':'jj-crs-blocks-v1-')+uid
 function stats(){
  const seen=new Map(),marked=new Set()
  for(const b of blocks){
@@ -815,7 +831,7 @@ function matches(id,{seen,marked},mode=$('#filter').value){
 }
 async function recover(secret,g,list){
  const seed=await crypto.subtle.importKey('raw',secret,'HKDF',false,['deriveKey'])
- const cipher=await crypto.subtle.deriveKey({name:'HKDF',hash:'SHA-256',salt:enc.encode(uid),info:enc.encode(md4?'JJ MD4 '+md4Code+' blocks v1':'JJ private blocks v1')},seed,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])
+ const cipher=await crypto.subtle.deriveKey({name:'HKDF',hash:'SHA-256',salt:enc.encode(uid),info:enc.encode(uwMode?'JJ UWorld blocks v1':md4?'JJ MD4 '+md4Code+' blocks v1':'JJ private blocks v1')},seed,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])
  if(!valid(g))return
  try{
  const raw=localStorage.getItem(slot())
@@ -948,7 +964,7 @@ function historyList(){
  const row=add(p,'div','');row.className='metric';meter(row,pct,label);add(row,'p',lines.join('\n'))
  }
  tile('Your score',used?Math.round(100*right/used):null,'Correct',[right+' correct',used-right+' incorrect',marked.size+' marked'])
- tile('QBank usage',usage,'Used',[used+' used',unused+' unused',total+' total including related'])
+ tile('QBank usage',usage,'Used',[used+' used',unused+' unused',total+(uwMode?' total':' total including related')])
  for(const id of ['#continueBank','#continueHome']){
  const p=$(id);p.replaceChildren()
  const b=blocks.find(x=>x.answers.length<x.pool.length)
@@ -964,7 +980,7 @@ function historyList(){
  listLectures();route('build')
  });btn.disabled=!n
  }
- if(!md4)add(quick,'small','Quick practice uses your related-set preference in Create test.')
+ if(!md4)if(!uwMode)add(quick,'small','Quick practice uses your related-set preference in Create test.')
  const sub=$('#subjects');sub.replaceChildren()
  for(const subject of new Set(groups.map(g=>g.subject))){
  const items=[...new Set(groups.filter(g=>g.subject===subject).flatMap(g=>g.ids))]
@@ -1000,7 +1016,7 @@ function applyStudySet([title,limit,match]){
  $('#filter').value='all'
  $('#extended').checked=false
  for(const g of groups){
- const n=Number(g.label.match(/Lecture (\d+)/)?.[1])
+ const n=Number(g.label.match(/ (\d+) ·/)?.[1])
  if(eligible(g)&&match(g.subject,n))chosen.add(g.label)
  }
  const count=Math.min(limit,selected().length)
@@ -1073,7 +1089,7 @@ async function finishTimed(){
  for(let n=0;n<ids.length;n+=6){
  if(!current())return
  await Promise.all(ids.slice(n,n+6).map(async id=>{
- const x=await read(ref,'q'+id,key)
+ const x=await examRecord(id)
  if(x.id!==id||!Object.hasOwn(x.options,x.answer))throw Error()
  const letter=drafts.get(id)||''
  results.set(id,{letter,correct:letter===x.answer,omitted:!letter,time:Date.now()})
@@ -1173,7 +1189,7 @@ $('#calc').onclick=()=>{
  }
 }
 function stemText(p,text,id){
- renderMarks=()=>{
+ const renderMarks=()=>{
  p.replaceChildren();let cursor=0
  for(const pair of marks.get(id)||[]){
  const [s,e]=pair;add(p,'span',text.slice(cursor,s))
@@ -1249,7 +1265,7 @@ async function draw(){
  const id=pool[pos],v=epoch,g=generation,a=$('article')
  a.textContent='Loading question…'
  try{
- const x=await read(ref,'q'+id,key)
+ const x=await examRecord(id)
  if(v!==epoch||!valid(g))return
  if(x.id!==id||!Object.hasOwn(x.options,x.answer))throw Error()
  a.replaceChildren();a.scrollTop=$('#panes').scrollTop=0
@@ -1257,7 +1273,7 @@ async function draw(){
  const links=lectureLinks(id),guide=add(a,'details','');guide.className='windsor'
  add(guide,'summary',lectureSummary(links)||(md4?'Topic unavailable':'Lecture unavailable'))
  for(const label of links)add(guide,'div',label)
- const stem=add(a,'p','');stemText(stem,x.question,id)
+ if(uwMode)uwRender(a,x.question,id);else{const stem=add(a,'p','');stemText(stem,x.question,id)}
  for(const im of x.question_images)image(a,im,v,g)
  const options=add(a,'div','');options.className='options'
  const choices=new Map(),cuts=crossed.get(id)||new Set();crossed.set(id,cuts)
@@ -1274,7 +1290,7 @@ async function draw(){
  const box=add(a,'div','');box.className='result';add(box,'b',!letter?'Omitted':correct?'Correct':'Incorrect').className=correct?'':'miss'
  add(box,'span','Correct answer · '+x.answer);add(box,'span','Your answer · '+(letter||'—'));add(box,'span',fmt(spent.get(id)||0))
  $('#explain').hidden=$('#divider').hidden=false;$('#panes').classList.toggle('split',true);$('#explain').scrollTop=0
- const reason=$('#reasonText');reason.textContent=x.explanation
+ const reason=$('#reasonText');if(uwMode){reason.replaceChildren();uwRender(reason,x.explanation)}else reason.textContent=x.explanation
  for(const im of x.explanation_images)image(reason,im,v,g)
  for(const label of links){
  const entry=add($('#classification'),'div',label)
@@ -1286,8 +1302,8 @@ async function draw(){
  }
  for(const [l,value] of Object.entries(x.options)){
  const row=add(options,'div','');row.className='answerrow'
- const b=control(row,l+'.  '+value,()=>{if(locked()||answers.has(id))return;cuts.delete(l);drafts.set(id,l);checkpoint();paint()})
- b.className='choice';b.setAttribute('data-answer',l);choices.set(l,b)
+ const b=control(row,l+'.  '+(uwMode?'':value),()=>{if(locked()||answers.has(id))return;cuts.delete(l);drafts.set(id,l);checkpoint();paint()})
+ if(uwMode){const text=add(b,'span','');text.className='uwOption';uwRender(text,value)}b.className='choice';b.setAttribute('data-answer',l);choices.set(l,b)
  const strike=control(row,'ab',()=>{if(locked()||answers.has(id))return;if(drafts.get(id)===l)drafts.delete(id);if(cuts.has(l))cuts.delete(l);else cuts.add(l);checkpoint();paint()})
  strike.className='strike';strike.setAttribute('aria-label','Strike out '+l)
  b.oncontextmenu=e=>{e.preventDefault();strike.click()}
@@ -1316,10 +1332,10 @@ async function sealPart(k,id,raw){
 }
 function activate(k,r,list){
  key=k;ref=r;groups=list;$('form').reset();$('form').hidden=true;$('#lock').hidden=false;$('#status').textContent=''
- $('#sharePanel').hidden=!!md4||!scopeOwner
+ $('#sharePanel').hidden=uwMode||!!md4||!scopeOwner
  $('#subject').add(new Option(md4?'All RMS406 sessions':'All CRS subjects',''))
  for(const s of new Set(groups.map(x=>x.subject)))$('#subject').add(new Option(s,s))
- $('#subject').value=md4?'':'Anatomy';builder();touch();if(scopeOwner&&!md4)void syncAssigned(channel)
+ $('#subject').value=md4||uwMode?'':'Anatomy';builder();touch();if(scopeOwner&&!md4&&!uwMode)void syncAssigned(channel)
 }
 function scopedFolder(root,prefix){
  const ids=new Set()
@@ -1512,7 +1528,7 @@ async function syncAssigned(ctx){
  }finally{ctx.syncing=false}
 }
 async function scopedAction(revoke,action='grant',auto=null){
- if(md4)return
+ if(uwMode||md4)return
  const email=auto?auto.grant.email:$('#recipient').value.trim().toLowerCase(),g=generation
  const check=()=>{if((auto&&!auto.current())||!valid(g)||!key||!scopeOwner||!channel?.version)throw Error()}
  let stage='Checking owner session'
