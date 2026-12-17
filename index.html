@@ -2829,6 +2829,8 @@ function renderGuides(){
     <div class="dstrip"><div class="dst"><b class="${td&&tok*100/td>=70?"g":""}">${td?Math.round(tok*100/td)+"%":"—"}</b><span>Correct</span></div><div class="dst"><b>${td}<small> / ${tq}</small></b><span>Answered</span></div><div class="dst"><b>${secs.length}</b><span>Quizzes</span></div><div class="dst"><b>${tests.length}</b><span>Quizzes taken</span></div><div class="dst"><b>${guides.length}</b><span>Study guides</span></div></div>`;
   if (secs.length) {
     h += nbBuilderHTML();
+    if(co.id==="crs"&&SEC_BY_PFX.nce1?.items.filter(q=>q.src==="jj-emb14").length===10)
+      h += '<div class="nba"><button class="btn" data-jjemb14>Embryology · Lectures 1 &amp; 4 · 10 originals</button></div>';
     h += `<div class="h3">Quizzes by subject</div>` + nbmeCards(secs);
     if (tests.length) h += `<div class="h3" style="margin-top:22px">Your NBME quizzes</div><div class="nbtests">` + tests.slice(0,8).map(t=>`<button class="dtr" data-go="test:${t.id}"><span>${esc(t.name)}</span><em>${t.mode==="timed"&&!t.finished?"in progress":t.finished?testLabel(t):testLabel(t)+" done"}</em></button>`).join("") + `</div>`;
   } else h += `<div class="h3">NBME-style quizzes</div><div class="emptybox"><p>No NBME-style quizzes for ${esc(co.name)} yet.</p></div>`;
@@ -3003,6 +3005,7 @@ document.addEventListener("click", e=>{
   if (view!=="guides") return;
   const t = e.target, g = sel => t.closest && t.closest(sel);
   let b;
+  if (g("[data-jjemb14]") && S.course==="crs"){ const ids=SEC_BY_PFX.nce1.items.filter(q=>q.src==="jj-emb14").map(q=>q.id); if(ids.length===10)nbStart(ids,NB.mode,NB.scr,"CRS Embryology · Lectures 1 & 4 · JJ QBank originals"); return; }
   if ((b = g("[data-nbstart]"))) { nbModal = b.dataset.nbstart; NB.m = {pool:"all", mode:NB.mode, scr:NB.scr}; e.stopPropagation(); nbRerender(); return; }
   if ((b = g("[data-nbclose]")) && (t===b || b.classList.contains("nbx") || t.closest(".nbx"))) { nbModal = null; e.stopPropagation(); nbRerender(); return; }
   if ((b = g("[data-nbsec]"))) { const k = b.dataset.nbsec; NB.secs[k] = !NB.secs[k]; nbSave(); e.stopPropagation(); nbRerender(); return; }
@@ -3109,6 +3112,45 @@ async function ethLoad(u){
   } catch(e) { ethErr = String(e && e.message || e); }
   finally { ethBusy = false; if (S.course==="eth") renderAll(); }
 }
+// CRS NBME originals use a separate document under the existing approved-reader rules.
+function mergeEmbryologySet(rows){
+  const sec=SEC_BY_PFX.nce1, chapter=STATIC_BY_KEY["nce1:all"];
+  if(!sec?.nbme||sec.course!=="crs"||sec.subject!=="Embryology"||!chapter||!Array.isArray(rows)||rows.length!==10) throw Error("Invalid CRS set");
+  const items=rows.map(([lec,unit,s,c,a,e],i)=>{
+    if(lec!==(i<5?1:4)||!Number.isInteger(unit)||!Array.isArray(c)||c.length!==5||!Number.isInteger(a)||a<0||a>=5||![s,e,...c].every(v=>typeof v==="string"&&v.trim()))throw Error("Invalid original");
+    return {id:"nce1jj"+String(i+1).padStart(2,"0"),course:"crs",sec:sec.name,pfx:sec.prefix,nbme:true,num:sec.items.length+i+1,src:"jj-emb14",t:"Embryology · Lecture "+lec+" · JJ QBank",s,c,a,e:e+"\n\nJJ QBank original · Embryology lecture "+lec+" · Guide §"+unit,fig:[]};
+  });
+  if(items.every(q=>byId[q.id]?.src==="jj-emb14"))return;
+  if(items.some(q=>byId[q.id])||new Set([...sec.items,...items].map(q=>q.s.trim())).size!==sec.items.length+10)throw Error("Duplicate CRS original");
+  for(const q of items){sec.items.push(q);sec.qs.push(q);Q.push(q);byId[q.id]=q;chapter.ids.push(q.id)}
+}
+function clearEmbryologySet(){
+  const sec=SEC_BY_PFX.nce1, chapter=STATIC_BY_KEY["nce1:all"];
+  if(!sec||!chapter)return;
+  for(const list of [chapter.ids,sec.items,sec.qs,Q]){
+    for(let i=list.length-1;i>=0;i--){
+      const row=typeof list[i]==="string"?byId[list[i]]:list[i];
+      if(row?.src==="jj-emb14"){if(list===Q)delete byId[row.id];list.splice(i,1)}
+    }
+  }
+}
+(function watchEmbryologySet(){
+  if(!window.firebase?.apps?.length||!firebase.auth||!firebase.firestore){setTimeout(watchEmbryologySet,800);return}
+  let stop,version=0;
+  firebase.auth().onAuthStateChanged(user=>{
+    const token=++version;
+    stop?.();stop=null;clearEmbryologySet();
+    const refresh=()=>{if(S.course==="crs"&&view==="guides")nbRerender()};
+    if(!user){refresh();return}
+    const remove=()=>{if(token===version){clearEmbryologySet();refresh()}};
+    stop=firebase.firestore().collection("ethics").doc("crsEmbNBME14").onSnapshot({includeMetadataChanges:true},snap=>{
+      if(token!==version||snap.metadata.fromCache||firebase.auth().currentUser?.uid!==user.uid)return;
+      if(!snap.exists)return remove();
+      try{mergeEmbryologySet(JSON.parse(snap.data().s))}catch{return remove()}
+      refresh();
+    },remove);
+  });
+})();
 (function ethWatch(){
   if (!(window.firebase && firebase.apps && firebase.apps.length && firebase.auth)) { setTimeout(ethWatch, 500); return; }
   firebase.auth().onAuthStateChanged(u=>{ if (u) ethLoad(u); else { ethErr = "signin"; if (S.course==="eth") renderAll(); } });
