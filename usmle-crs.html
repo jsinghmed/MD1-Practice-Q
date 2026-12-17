@@ -321,7 +321,7 @@ function device(id,operation,value){
 async function forget(){
  const id=uid;if(!id)return
  reset()
- try{await device(id,'delete');localStorage.removeItem('jj-crs-lectures-1-'+id);localStorage.removeItem('jj-crs-lectures-1-'+id+'-feed');await enter(auth.currentUser,false)}
+ try{await device(id,'delete');localStorage.removeItem('jj-crs-lectures-1-'+id);localStorage.removeItem('jj-crs-lectures-1-'+id+'-feed');localStorage.removeItem('jj-crs-lectures-1-'+id+'-feed-private');await enter(auth.currentUser,false)}
  catch{$('#status').textContent='Could not confirm removal. Clear this site’s storage on this browser.'}
 }
 $('#forget').onclick=forget
@@ -388,6 +388,29 @@ function showList(list){
  for(const label of chosen)if(!groups.some(x=>x.label===label))chosen.delete(label)
  listLectures();historyList()
 }
+async function privateAdditions(ctx){
+ if(ctx.version!==2026121707||ctx.student||!ctx.list||!valid(ctx.g)||ctx!==channel)return
+ const r=(await database()).child('v1').child('crsAdditions')
+ let stop
+ try{
+ let cached=false,value
+ try{value=await Promise.race([r.get().then(s=>s.val()),new Promise((_,reject)=>{stop=setTimeout(reject,4000)})])}catch{cached=true;value=localStorage.getItem(ctx.slot+"-private");if(!value)throw Error()}
+ if(!value&&!ctx.privateVersion)return
+ if(typeof value!=='string'||value.length>190000)throw Error()
+ const [v,iv,body,...rest]=value.split('.'),version=Number(v)
+ if(rest.length||version<=ctx.version||version<(ctx.privateVersion||0))throw Error()
+ if(version===ctx.privateVersion){if(cached)throw Error();return}
+ const extra=await openFeed({version,iv,body},ctx)
+ if(!valid(ctx.g)||ctx!==channel)return
+ const merged=new Map(ctx.list.map(x=>[x.label,x.ids]))
+ for(const x of extra)merged.set(x.label,[...new Set([...(merged.get(x.label)||[]),...x.ids])])
+ const next=parseList(JSON.stringify(Object.fromEntries(merged)),ctx.bank)
+ ctx.list=next;ctx.privateVersion=version
+ if(!cached)try{localStorage.setItem(ctx.slot+"-private",value)}catch{}
+ if(key)showList(next)
+ if(cached)throw Error()
+ }finally{clearTimeout(stop)}
+}
 async function refreshList(ctx=channel,force=false){
  if(!ctx||ctx.student||ctx!==channel||ctx.busy||!valid(ctx.g)||(!force&&Date.now()-ctx.last<30000))return
  ctx.busy=true;ctx.last=Date.now()
@@ -404,6 +427,7 @@ async function refreshList(ctx=channel,force=false){
  try{localStorage.setItem(ctx.slot,JSON.stringify(data))}catch{}
  if(key)showList(list)
  }
+ await privateAdditions(ctx)
  if(valid(ctx.g)&&channel===ctx)$('#sync').textContent='Lecture list up to date · '+new Set(ctx.list.flatMap(x=>x.ids)).size+' questions'
  }catch{
  if(valid(ctx.g)&&channel===ctx)$('#sync').textContent='Update unavailable. Keeping the saved list and retrying automatically.'
