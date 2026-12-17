@@ -7698,5 +7698,45 @@ setTimeout(function(){
  document.addEventListener("keydown",function(e){if(e.key!=="\\"||e.metaKey||e.ctrlKey||e.altKey)return;var a=document.activeElement;if(a&&(a.tagName==="INPUT"||a.tagName==="TEXTAREA"||a.isContentEditable))return;e.preventDefault();set(!app.classList.contains("sidecol"));});
 })();
 </script>
+<script type="module">
+// Isolated owner launch. No changes to course IDs or saved course state.
+const owners=new Set(['c7d9153f9ae648f1a03e67afba7a14247d17f3247e86ffd802d96ef6012a724c','871e1dd00a0338f65c3546f7f02f960f094b52ca1bc5d27166067487e1037f55'])
+const enc=new TextEncoder()
+const hash=async s=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',enc.encode(s)))].map(b=>b.toString(16).padStart(2,'0')).join('')
+let enabled=false,version=0
+function renderPrivateEntry(){
+ for(const [target,selector,cls] of [['#ctabs','[data-course="crs"]','ctab mrow main'],['#cpick .cpk-mods','[data-pcourse="crs"]','cpk-mod']]){
+  const parent=document.querySelector(target)
+  if(!parent)continue
+  const current=parent.querySelector('[data-private-crs]')
+  if(!enabled||!parent.querySelector(selector)){current?.remove();continue}
+  if(current)continue
+  const b=document.createElement('button')
+  b.type='button';b.className=cls;b.dataset.privateCrs='1'
+  b.innerHTML=target==='#ctabs'?'<span class="mr1"><b>USMLE</b><small>Private CRS practice</small></span><span class="mr2"><small>Step 1</small></span>':'<b>USMLE</b><span>Private CRS practice</span><small>Step 1</small>'
+  b.onclick=e=>{e.stopPropagation();location.assign('./usmle-crs.html')}
+  parent.append(b)
+ }
+}
+const observer=new MutationObserver(changes=>{
+ if(changes.some(m=>m.target.id==='ctabs'||m.target.id==='cpick'||[...m.addedNodes].some(n=>n.id==='cpick')))renderPrivateEntry()
+})
+function attachPrivateEntry(){
+ if(!window.firebase?.apps?.length||!firebase.auth){setTimeout(attachPrivateEntry,800);return}
+ const auth=firebase.auth()
+ auth.onAuthStateChanged(async u=>{
+  const v=++version
+  enabled=false;observer.disconnect();renderPrivateEntry()
+  try{
+   if(!u?.emailVerified||!u.email||!owners.has(await hash(u.email.toLowerCase())))return
+   const t=await u.getIdTokenResult()
+   if(v!==version||auth.currentUser?.uid!==u.uid||t.signInProvider!=='google.com'||t.claims.email_verified!==true)return
+   enabled=true;renderPrivateEntry()
+   observer.observe(document.body,{childList:true,subtree:true})
+  }catch{}
+ })
+}
+attachPrivateEntry()
+</script>
 </body>
 </html>
