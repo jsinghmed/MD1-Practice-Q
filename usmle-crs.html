@@ -208,9 +208,9 @@ body:has(#exam:not([hidden])) .pomopanel{top:auto!important;bottom:75px}
 <div class="quick"><button id="recent">Previous tests</button><button id="lookup">Find a question</button><button id="make">Create test</button></div>
 <div id="continueBank"></div>
 <details hidden id="sharePanel" class="panel"><summary>Manage CRS student access</summary>
-<p>Grant the current CRS set, including related questions and images. Access is separate from the full bank. Leave this page open until confirmation.</p>
+<p>Grant the current CRS set, including related questions and images. Access is separate from the full bank. Use Update CRS set for an existing student. It preserves their local history and adds newly aligned material. Leave this page open until confirmation.</p>
 <label>Approved student email <input type="email" id="recipient" required autocomplete="off"></label>
-<div class="row"><button class="primary" id="assign">Grant CRS only</button><button id="withdraw">Revoke CRS access</button></div>
+<div class="row"><button id="checkScope">Check access</button><button class="primary" id="assign">Grant CRS only</button><button id="refreshScope">Update CRS set</button><button id="withdraw">Revoke CRS access</button></div>
 <p id="shareStatus" role="status"></p></details>
 </div>
 <div id="desk" hidden>
@@ -291,7 +291,7 @@ function clearItem(){
 function reset(){
  grantStop?.();grantStop=null;scopeOwner=false
  $('#recipient').value='';$('#shareStatus').textContent='';$('#sharePanel').hidden=true;$('#sharePanel').open=false
- $('#assign').disabled=$('#withdraw').disabled=false
+ $('#checkScope').disabled=$('#refreshScope').disabled=$('#assign').disabled=$('#withdraw').disabled=false
  page='banks';activeName='';for(const id of ['#testName','#testQuery','#testState'])$(id).value='';$('#term').value='';$('#outcome').value=''
  for(const id of ['#metrics','#bankTotals','#dial','#last','#hits','#continueBank','#continueHome','#quick','#subjects'])$(id).replaceChildren()
  journal=null;blocks=[];active='';$('#history').replaceChildren();$('#filter').value='all';$('#saved').textContent=''
@@ -1043,8 +1043,8 @@ async function openStudent(u,g){
  grantStop=()=>grant.off?.('value',receive)
  grant.on('value',receive,close)
 }
-async function copyScope(source,sourceKey,dest,target,list,bank,check,notify){
- const raw=crypto.getRandomValues(new Uint8Array(32))
+async function copyScope(source,sourceKey,dest,target,list,bank,check,notify,prior=null){
+ const raw=prior?unpack(prior.token):crypto.getRandomValues(new Uint8Array(32))
  const token=b64bytes(raw)
  const k=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['encrypt'])
  raw.fill(0)
@@ -1053,7 +1053,9 @@ async function copyScope(source,sourceKey,dest,target,list,bank,check,notify){
  const ids=new Set(list.flatMap(x=>x.ids))
  const subset=bank.filter(x=>ids.has(x.id)).map(({id,subject,system,topic})=>({id,subject,system,topic}))
  if(!ids.size||subset.length!==ids.size||ids.size>=bank.length)throw Error()
- const images=new Set()
+ const knownAssets=new Set(prior?.data.assets||[])
+ const images=new Set(knownAssets)
+ const pending={}
  async function batch(names,question){
  for(let n=0;n<names.length;n+=8){
  check()
@@ -1074,30 +1076,45 @@ async function copyScope(source,sourceKey,dest,target,list,bank,check,notify){
  }))
  check()
  notify('Saving encrypted '+batchName)
- await folder.update(data)
+ if(prior)Object.assign(pending,data);else await folder.update(data)
  }
  }
  try{
- await batch([...ids].map(id=>'q'+id),true)
- await batch([...images],false)
+ await batch((prior?prior.plan.added:[...ids]).map(id=>'q'+id),true)
+ await batch([...images].filter(id=>!knownAssets.has(id)),false)
  notify('Saving encrypted CRS index')
- const payload=JSON.stringify({kind:'crs1',recipient:target,mapping,bank:subset,assets:[...images]})
+ const payload=JSON.stringify({kind:crsProduct.format,product:crsProduct.id,revision:channel.privateVersion||channel.version,recipient:target,mapping,bank:subset,assets:[...images]})
  const compressed=await new Response(new Blob([payload]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer()
  const box=await sealPart(k,'index',compressed)
- check();await folder.child('index').set(box)
+ check()
+ if(prior){
+ await prior.verify()
+ check()
+ await folder.update({...pending,index:box})
+ }else await folder.child('index').set(box)
  notify('Verifying saved CRS index')
  const verify=await read(folder,'index',await aes(unpack(token)))
  if(verify.recipient!==target||verify.bank.length!==ids.size)throw Error()
  return {token,folder}
- }catch(e){try{await folder.remove()}catch{}throw e}
+ }catch(e){if(!prior)try{await folder.remove()}catch{}throw e}
 }
-async function scopedAction(revoke){
+// A product identifies the study collection independently of how access was granted.
+const crsProduct=Object.freeze({id:'usmle.crs.mehlman',format:'crs1'})
+function scopePlan(existing,list,bank){
+ const old=new Set(existing.bank.map(x=>x.id))
+ const mapping=Object.fromEntries(list.map(x=>[x.label,x.ids]))
+ const ids=new Set(list.flatMap(x=>x.ids))
+ if(existing.kind!==crsProduct.format||existing.product&&existing.product!==crsProduct.id||
+ !ids.size||ids.size>=bank.length||[...old].some(id=>!ids.has(id)))throw Error()
+ return {mapping,added:[...ids].filter(id=>!old.has(id)),total:ids.size}
+}
+async function scopedAction(revoke,action='grant'){
  const email=$('#recipient').value.trim().toLowerCase(),g=generation
  const check=()=>{if(!valid(g)||!key||!scopeOwner||!channel?.version)throw Error()}
  let stage='Checking owner session'
  const notify=text=>{stage=text;if(valid(g))$('#shareStatus').textContent=text}
  if(!email||!$('#recipient').reportValidity())return
- $('#assign').disabled=$('#withdraw').disabled=true
+ $('#checkScope').disabled=$('#refreshScope').disabled=$('#assign').disabled=$('#withdraw').disabled=true
  try{
  check()
  if(owners.has(await hash(email)))throw Error()
@@ -1117,7 +1134,28 @@ async function scopedAction(revoke){
  notify('Checking previously assigned bank')
  const {folder,data}=await locateScope(db.child('v1'),current.key,id)
  check()
- if(!revoke){notify('CRS access confirmed for '+email+' · '+data.bank.length+' questions. No duplicate created.');return}
+ if(!revoke){
+ const list=groups,plan=scopePlan(data,list,channel.bank)
+ const summary='CRS access confirmed for '+email+' · '+data.bank.length+' questions. '
+ const changed=JSON.stringify(plan.mapping)!==JSON.stringify(data.mapping)
+ if(action!=='refresh'||(!changed&&!plan.added.length)){
+ notify(summary+(plan.added.length?plan.added.length+' new questions available.':changed?'Lecture assignments can be updated.':'Up to date.'));return
+ }
+ if(!folder.child||!(await db.child('v1').child((await scopePath(current.key))+'_index').get()).val())throw Error()
+ const verify=async()=>{
+ await approvedRecipient()
+ const latest=(await grant.get()).val()
+ check()
+ if(latest?.key!==current.key||latest.email!==email||list!==groups)throw Error()
+ const live=await read(folder,'index',await aes(unpack(current.key)))
+ if(JSON.stringify(live)!==JSON.stringify(data))throw Error()
+ }
+ await verify()
+ await copyScope(ref,key,db.child('v1'),id,list,channel.bank,check,notify,{token:current.key,data,plan,verify})
+ check()
+ notify('Updated '+email+' to '+plan.total+' CRS questions. Reopen the module to see changes.')
+ return
+ }
  notify('Revoking CRS access')
  const result=await grant.transaction(old=>old?.key===current.key&&old.email===email?null:undefined)
  if(!result.committed)throw Error()
@@ -1125,7 +1163,7 @@ async function scopedAction(revoke){
  try{await folder.remove([...data.bank.map(x=>'q'+x.id),...(data.assets||[])])}catch{notify('Access revoked. Encrypted copy cleanup pending.')}
  return
  }
- if(revoke){notify('No matching grant.');return}
+ if(revoke||action!=='grant'){notify('No matching grant.');return}
  async function approvedRecipient(){
  notify('Verifying student approval')
  const snap=await users.doc(id).get({source:'server'})
@@ -1135,7 +1173,7 @@ async function scopedAction(revoke){
  await approvedRecipient()
  const list=groups,version=channel.version
  const copy=await copyScope(ref,key,db.child('v1'),id,list,channel.bank,check,notify)
- try{await approvedRecipient();if(channel.version!==version)throw Error()}
+ try{await approvedRecipient();if(channel.version!==version||groups!==list)throw Error()}
  catch(e){await copy.folder.remove().catch(()=>{});throw e}
  check()
  notify('Registering CRS access')
@@ -1150,8 +1188,10 @@ async function scopedAction(revoke){
  const reason=code==='not-approved'?'Student approval or account details changed.':code.includes('permission-denied')?'Firebase denied this operation.':code.includes('unavailable')||code.includes('network')?'Connection unavailable.':e?.name==='OperationError'?'Encrypted record could not be verified.':'Unable to verify this step.'
  notify(stage+' — '+reason+' Access update unconfirmed.')
  }
- finally{if(valid(g))$('#assign').disabled=$('#withdraw').disabled=false}
+ finally{if(valid(g))$('#checkScope').disabled=$('#refreshScope').disabled=$('#assign').disabled=$('#withdraw').disabled=false}
 }
+$('#checkScope').onclick=()=>scopedAction(false,'check')
+$('#refreshScope').onclick=()=>scopedAction(false,'refresh')
 $('#assign').onclick=()=>scopedAction(false)
 $('#withdraw').onclick=()=>scopedAction(true)
 
