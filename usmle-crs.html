@@ -114,6 +114,13 @@ main{max-width:1440px}
 #builder progress{accent-color:#2872b6;width:100%}
 #builder #lectures{max-height:43vh}
 @media(max-width:800px){#desk{display:block}#desk nav{display:flex;overflow:auto;padding:7px}#desk nav b{display:none}#desk nav button{white-space:nowrap;width:auto;padding:10px;font-size:14px}main{padding:7px}#banks{padding:4px}#builder .panel,#build{padding:14px}body>header{font-size:14px}.meter{width:84px;height:84px}.meter strong{width:72px;height:72px;font-size:15px}}
+#desk .brand{display:block;padding:10px 14px;color:white;font-size:21px;letter-spacing:-.5px;white-space:nowrap}
+#exam .windsor{border-left:3px solid var(--accent);padding:8px 12px;margin:0 0 16px;background:var(--paper);font-size:14px;line-height:1.5}
+.windsor summary{cursor:pointer;font-weight:600}
+.windsor div{margin:6px 0}
+#builder .testcard details button{display:block;width:100%;white-space:normal;text-align:left}
+#classification>div{overflow-wrap:anywhere;max-width:100%}
+@media(max-width:800px){#desk .brand{font-size:15px}}
 </style>
 <header><b>JJ QBank　 /　 USMLE</b><a href="./">Back to QBank</a><button id="forget" hidden>Forget this browser</button><button id="lock" hidden>Lock</button></header>
 <main><small id="saved" role="status"></small><div id="status" role="status">Checking access…</div>
@@ -123,7 +130,7 @@ main{max-width:1440px}
 <label><input type="checkbox" id="trust"> Remember access for this account on this private browser. Anyone with this signed-in profile can reopen practice.</label><button class="primary" id="unlock">Open question banks</button></form>
 <section id="builder" hidden>
 <div id="banks">
-<div class="cap"><strong>USMLE</strong>　<span>Step 1</span></div>
+<div class="cap"><strong>JJ QBank　/　USMLE</strong>　<span>Step 1</span></div>
 <h1>Question Banks</h1>
 <div class="tiles">
 <button id="mehl" class="bank"><span><b>Mehlman</b><span id="bankTotals"></span><strong>Open dashboard →</strong></span><span id="dial"></span></button>
@@ -134,7 +141,7 @@ main{max-width:1440px}
 <div id="continueBank"></div>
 </div>
 <div id="desk" hidden>
-<nav aria-label="Mehlman dashboard"><button id="switchBank">‹　Question Banks</button><b>Mehlman<br>Step 1 QBank</b>
+<nav aria-label="Mehlman dashboard"><strong class="brand">JJ QBank</strong><button id="switchBank">‹　Question Banks</button><b>Mehlman<br>Step 1 QBank</b>
 <button id="goHome">Dashboard</button><button id="goBuild">Create test</button><button id="goPast">Previous tests</button><button id="goPerf">Performance</button><button id="goFind">Search</button></nav>
 <div class="workspace">
 <section id="home"><h1>Dashboard</h1><div id="metrics" class="tiles"></div><div id="continueHome"></div>
@@ -445,6 +452,12 @@ function resume(b,index){
  if(index!==undefined)pos=index
  draw()
 }
+function lectureLinks(id){
+ return groups.filter(g=>g.ids.includes(id)).map(g=>g.label)
+}
+function lectureSummary(labels){
+ return labels.map(label=>label.split(' · ').slice(0,2).join(' · ')+(label.endsWith(' · Related')?' (Related)':'')).join(' / ')
+}
 function testTitle(b){
  return 'Test '+(blocks.length-blocks.filter(x=>x.created>b.created).length)+(b.name?' · '+b.name:'')
 }
@@ -461,7 +474,8 @@ function testCard(parent,b){
  b.pool.forEach((id,i)=>{
  const a=result.get(id),btn=control(d,(i+1)+(b.flags.includes(id)?' ⚑':'')+' · #'+id,()=>resume(b,i))
  btn.className=a?(a.correct?'pass':'miss'):''
- btn.title=a?(a.correct?'Correct':'Incorrect'):'Unanswered'
+ btn.title=(a?(a.correct?'Correct':'Incorrect'):'Unanswered')+' · '+lectureLinks(id).join(' / ')
+ add(btn,'small',lectureSummary(lectureLinks(id)))
  })
 }
 function searchPast(){
@@ -481,7 +495,8 @@ function searchPast(){
  if(term&&!( /^\d+$/.test(term)?id===term:[x?.topic,x?.system,...(labels.get(id)||[])].join(' ').toLowerCase().includes(term)))return
  count++
  const btn=control(h,testTitle(b)+' · Q'+(i+1)+' · #'+id+' · '+state+(marked?' ⚑':''),()=>resume(b,i))
- add(btn,'small',x?.topic||labels.get(id)?.[0]||'Step 1')
+ if(x?.topic)add(btn,'small',x.topic)
+ for(const label of labels.get(id)||[])add(btn,'small',label)
  })
  }
  total.textContent=count?count+' results':'No matching questions in your saved tests.'
@@ -739,6 +754,9 @@ async function draw(){
  if(x.id!==id||!Object.hasOwn(x.options,x.answer))throw Error()
  a.replaceChildren();a.scrollTop=$('#panes').scrollTop=0
  $('#qid').textContent='Question Id: '+id
+ const links=lectureLinks(id),guide=add(a,'details','');guide.className='windsor'
+ add(guide,'summary',lectureSummary(links)||'Lecture unavailable')
+ for(const label of links)add(guide,'div',label)
  const stem=add(a,'p','');stemText(stem,x.question,id)
  for(const im of x.question_images)image(a,im,v,g)
  const options=add(a,'div','');options.className='options'
@@ -758,6 +776,10 @@ async function draw(){
  $('#explain').hidden=$('#divider').hidden=false;$('#panes').classList.toggle('split',true);$('#explain').scrollTop=0
  const reason=$('#reasonText');reason.textContent=x.explanation
  for(const im of x.explanation_images)image(reason,im,v,g)
+ for(const label of links){
+ const entry=add($('#classification'),'div',label)
+ add(entry,'small','Windsor CRS lecture match')
+ }
  for(const name of ['subject','system','topic']){const field=add($('#classification'),'div',x[name]||'');add(field,'small',name)}
  nav()
  if(narrow()&&v===epoch)box.scrollIntoView({block:'start'})
