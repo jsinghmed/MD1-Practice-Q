@@ -15,8 +15,8 @@ export async function mount(auth,ownerHash,host,endpoint=''){
  root.innerHTML=`<style>
  *{box-sizing:border-box}section{font:16px/1.55 system-ui;padding:clamp(14px,3vw,32px)}header,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between;margin-bottom:20px}h2,h3,p{margin:0 0 12px}small{color:#49647a}button,input,select{font:inherit;border:1px solid #bdcbd6;border-radius:8px;padding:9px;background:white;color:inherit;max-width:100%;min-width:0}select,input{flex:1 1 155px}button{cursor:pointer}button:hover{border-color:#087a78}button:disabled{cursor:default;opacity:.65}button.primary{background:#056663;color:white;border-color:#056663}label{display:block;margin-bottom:16px}article,form{background:white;padding:20px;border-radius:12px;margin:18px 0}form{max-width:580px;margin:auto}p{white-space:pre-wrap;overflow-wrap:anywhere}img{display:block;max-width:100%;height:auto;margin:12px auto}button.choice{display:block;text-align:left;width:100%;margin:8px 0;white-space:pre-wrap}button.right{background:#d4f6ec;border-color:#19805c}button.wrong{background:#ffe5df;border-color:#af4634}strong{color:#096863}.warning{color:#a43925}[hidden]{display:none!important}
  </style><section><header><div><small>JJ QBANK / PRIVATE STUDY</small><h2>USMLE</h2></div><button id="close">Lock & close</button></header>
- <form><h3>Mehlman · Step 1</h3><label id="parts">Choose all four encrypted vault ZIPs together<br><input type="file" multiple accept=".zip" id="files"></label><label>Choose your separate key file<br><input type="file" id="key" required></label><button class="primary" id="unlock">Unlock</button><p role="status" id="status"></p></form>
- <div id="study" hidden><div class="row"><select aria-label="Subject" id="subject"></select><select aria-label="System" id="system"></select><select aria-label="Topic" id="topic"></select></div>
+ <form><h3>Mehlman · Step 1</h3><p id="saved" role="status"></p><button hidden id="forget" type="button">Remove saved vault</button><label id="parts">First use · Select all four USMLE-Vault ZIPs together, without extracting them.<br><input type="file" multiple accept=".zip" id="files"></label><label id="rememberRow"><input id="remember" type="checkbox" checked> Save encrypted files on this device (about 1 GB). Leave unchecked on shared devices.</label><label>Choose your separate key file<br><input type="file" id="key" required></label><button class="primary" id="unlock">Unlock</button><p role="status" id="status"></p></form>
+ <div id="study" hidden><p id="notice" role="status"></p><div class="row"><select aria-label="Subject" id="subject"></select><select aria-label="System" id="system"></select><select aria-label="Topic" id="topic"></select></div>
  <div class="row" style="margin-top:10px"><input type="search" id="search" placeholder="Search text or #ID"><select aria-label="Image status" id="mode"><option>Practice · hide missing prompts</option><option>All questions</option><option>Missing images</option></select><button id="shuffle">Shuffle</button></div>
  <article></article><div class="row"><button id="prev">Previous</button><small id="count"></small><button id="next" class="primary">Next</button></div></div></section>`
  const $=s=>root.querySelector(s),el=(p,t,x)=>{let a=document.createElement(t);a.textContent=x;p.append(a);return a}
@@ -25,10 +25,51 @@ export async function mount(auth,ownerHash,host,endpoint=''){
  function lock(){session++;clearTimeout(timer);clear();key=null;rows=[];pool=[];files.clear();$('form').reset();$('#status').textContent='';$('#study').hidden=true;$('form').hidden=false;$('#search').value='';$('#mode').selectedIndex=0;for(let a of filters)a.replaceChildren();$('#count').textContent='';if(dialog.open)dialog.close()}
  function reset(){clearTimeout(timer);if(dialog.open)timer=setTimeout(lock,600000)}
  const filters=['#subject','#system','#topic'].map($)
- dialog.oncancel=lock;$('#close').onclick=lock;launch.onclick=()=>{if(valid()){dialog.showModal();reset()}}
+ dialog.oncancel=lock;$('#close').onclick=lock;launch.onclick=()=>{if(valid()){dialog.showModal();reset();checkLocal()}}
  dialog.addEventListener('pointerdown',reset);dialog.addEventListener('keydown',reset);window.addEventListener('pagehide',lock)
  auth.onAuthStateChanged(()=>{if(!valid()){lock();dialog.remove();launch.remove()}})
- $('#parts').hidden=!!endpoint
+ // Store only the encrypted volumes, never the key or decrypted records.
+ async function vaultCache(op,volumes){
+  const db=await new Promise((resolve,reject)=>{
+   const request=indexedDB.open('jj-usmle-encrypted-v1',1)
+   request.onupgradeneeded=()=>request.result.createObjectStore('vault')
+   request.onerror=request.onblocked=()=>reject(Error('Unavailable'))
+   request.onsuccess=()=>resolve(request.result)
+  })
+  try{
+   return await new Promise((resolve,reject)=>{
+    const tx=db.transaction('vault',op==='read'?'readonly':'readwrite')
+    const store=tx.objectStore('vault')
+    const req=op==='read'?store.get('step1'):op==='delete'?store.delete('step1'):store.put(volumes,'step1')
+    tx.oncomplete=()=>resolve(req.result)
+    tx.onabort=tx.onerror=()=>reject(Error('Storage unavailable'))
+   })
+  }finally{db.close()}
+ }
+
+ let local=false
+ function localState(ready,message){
+  local=ready
+  $('#saved').textContent=message
+  $('#forget').hidden=!ready
+  $('#parts').hidden=$('#rememberRow').hidden=!!endpoint||ready
+ }
+ async function checkLocal(){
+  const ver=session
+  localState(false,endpoint?'':'Checking this browser…')
+  if(endpoint)return
+  $('#unlock').disabled=true
+  try{
+   const saved=await vaultCache('read')
+   if(ver===session)localState(saved?.length===4,saved?.length===4?'Encrypted vault saved in this browser. Select your key to unlock.':'Only encrypted ZIPs are saved. Your key is never stored.')
+  }catch{if(ver===session)localState(false,'Browser storage unavailable. You can still open the ZIPs for this session.')}
+  finally{if(ver===session)$('#unlock').disabled=false}
+ }
+ $('#forget').onclick=async()=>{
+  if(!valid()||!confirm('Remove the encrypted copy from this browser? You will need the four ZIPs again.'))return
+  try{await vaultCache('delete');localState(false,'Saved copy removed. Your original files are unchanged.')}
+  catch{$('#saved').textContent='Could not remove the saved copy. Try again.'}
+ }
  async function addZip(f,target){
   const view=async(a,b)=>new DataView(await f.slice(a,b).arrayBuffer())
   const end=await view(-22);if(end.getUint32(0,true)!==0x06054b50)throw Error()
@@ -49,17 +90,34 @@ export async function mount(auth,ownerHash,host,endpoint=''){
   return crypto.subtle.decrypt({name:'AES-GCM',iv:raw.slice(0,12),additionalData:enc.encode(id)},k,raw.slice(12))
  }
  $('form').onsubmit=async e=>{
-  e.preventDefault();const ver=++session;$('#unlock').disabled=true;$('#status').textContent='Checking access and decrypting…'
+  e.preventDefault();const ver=++session;$('#unlock').disabled=true;$('#forget').disabled=true;$('#status').textContent='Checking access and decrypting…'
   try{
    await identity();let map=new Map()
-   if(!endpoint){for(const f of $('#files').files)await addZip(f,map);if(map.size!==1836)throw Error()}
+   const imported=!endpoint&&!local
+   const volumes=endpoint?[]:local?await vaultCache('read'):Array.from($('#files').files)
+   if(!endpoint){
+    if(volumes?.length!==4)throw Error()
+    for(const f of volumes)await addZip(f,map)
+    if(map.size!==1836||!map.has('bank'))throw Error()
+   }
    let kfile=$('#key').files[0];if(kfile.size!==43)throw Error()
    const bytes=Uint8Array.from(atob((await kfile.text()).replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))
    const k=await crypto.subtle.importKey('raw',bytes,'AES-GCM',false,['decrypt']);bytes.fill(0)
    let bank=JSON.parse(new TextDecoder().decode(await read('bank',k,map)))
    if(ver!==session||!valid()||!dialog.open)return
+   let note=''
+   if(imported&&$('#remember').checked){
+    $('#status').textContent='Saving encrypted files in this browser. Keep this window open…'
+    try{
+     const blobs=volumes.map(f=>f.slice(0,f.size))
+     await vaultCache('write',blobs)
+     note='Encrypted vault saved. Next time, select only your key.'
+    }catch{note='Session only. Browser storage was unavailable or full. Keep all four ZIPs.'}
+   }
+   if(ver!==session||!valid()||!dialog.open)return
+   $('#notice').textContent=note
    files=map;key=k;rows=bank;$('form').reset();$('form').hidden=true;$('#study').hidden=false;filter(0)
-  }catch{if(ver===session)$('#status').textContent='Unable to unlock. Check your account, vault files and key.'}finally{$('#unlock').disabled=false}
+  }catch{if(ver===session)$('#status').textContent='Unable to unlock. Check your account, vault files and key.'}finally{$('#unlock').disabled=false;$('#forget').disabled=false}
  }
  function filter(start){
   let a=rows
