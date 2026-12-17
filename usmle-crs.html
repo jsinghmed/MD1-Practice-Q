@@ -1,0 +1,249 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>JJ QBank | CRS practice</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef3f8;color:#17304b;font:16px/1.55 system-ui}header,footer,.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}header,footer{background:#183a60;color:white;padding:12px 4%;justify-content:space-between}a{color:inherit}main{max-width:1120px;margin:auto;padding:16px}h1{font-size:24px;margin:0}small{display:block;color:#526881}button,select,input{font:inherit;padding:9px 12px;background:white;border:1px solid #abc0d3;color:#183a60;border-radius:6px;max-width:100%}button{cursor:pointer}button:hover{border-color:#008377}button:disabled{opacity:.6;cursor:default}.primary,.active{color:white;background:#006c68}form,article,#builder{padding:clamp(14px,3vw,28px);background:white;border-radius:10px;margin:12px 0}form{max-width:570px;margin:8vh auto}label{display:block;margin:14px 0}input[type=file]{display:block;width:100%}#lectures{max-height:34vh;overflow:auto}.lecture{width:100%;text-align:left;margin:3px 0}.choice{display:block;text-align:left;white-space:pre-wrap;margin:8px 0;width:100%}.right{background:#d9f5eb;border-color:#18876e}.wrong{background:#ffe8e5;border-color:#be6756}p{white-space:pre-wrap;overflow-wrap:anywhere}img{max-width:100%;cursor:zoom-in;display:block;margin:12px auto}dialog{max-width:96vw;max-height:95vh}dialog img{max-width:none;cursor:zoom-out}#rail{display:flex;gap:5px;flex-wrap:wrap;max-height:100px;overflow:auto;margin:10px 0}#rail button{min-width:42px;padding:6px}#rail [aria-current=true]{border:2px solid #133b73;font-weight:bold}#rail .flag{box-shadow:inset 0 4px #e7a318}footer{border-radius:8px}[hidden]{display:none!important}article{min-height:250px}#reason{border-top:3px solid #08796d;margin-top:20px}
+</style>
+<header><b>JJ QBank　 /　 USMLE</b><a href="./">Back to QBank</a><button id="forget" hidden>Forget this browser</button><button id="lock" hidden>Lock</button></header>
+<main><div id="status" role="status">Checking access…</div>
+<form hidden><h1>CRS · Private practice</h1>
+<label>Local unlock file<input id="key" type="file" required></label>
+<label>Private CRS lecture list <span id="saved"></span><input id="map" type="file" accept=".json"></label>
+<small>Your original file is never uploaded. The lecture list is saved encrypted in this browser. Replace it here when a new batch arrives.</small>
+<label><input type="checkbox" id="trust"> Remember access for this account on this private browser. Anyone with this signed-in profile can reopen practice.</label><button class="primary" id="unlock">Open lectures</button></form>
+<section id="builder" hidden><h1>Build a CRS block</h1><p>Choose one or more lectures. Shared questions appear once. Matches include study guide material and remain provisional.</p>
+<div class="row"><select id="subject" aria-label="Windsor subject"></select><button id="all">Select visible</button><button id="none">Clear all</button></div>
+<div id="lectures"></div><p id="count"></p><div class="row"><label>Questions <input type="number" min="1" max="150" value="40" id="size" style="width:90px"></label><label><input type="checkbox" checked id="shuffle"> Shuffle</label><button class="primary" id="start">Start tutor block</button><button id="resume" hidden>Resume block</button></div></section>
+<section id="exam" hidden><div class="row"><button id="back">Lectures</button><b id="position"></b><button id="flag">Flag</button><span id="score"></span></div><div id="rail"></div><article></article><footer><button id="prev">Previous</button><span id="progress"></span><button id="next">Next</button></footer></section>
+<dialog><button id="close">Close figure</button><img alt="Enlarged figure"></dialog></main>
+<script src="firebase-config.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script type="module">
+const url='https://jj-qbank-default-rtdb.firebaseio.com'
+const owners=new Set(['c7d9153f9ae648f1a03e67afba7a14247d17f3247e86ffd802d96ef6012a724c','871e1dd00a0338f65c3546f7f02f960f094b52ca1bc5d27166067487e1037f55'])
+const enc=new TextEncoder()
+const hash=async s=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',enc.encode(s)))].map(b=>b.toString(16).padStart(2,'0')).join('')
+const unpack=str=>Uint8Array.from(atob(str),c=>c.charCodeAt(0))
+const aes=raw=>crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt'])
+async function read(ref,id,key,json=true){
+ const value=(await ref.child(id).get()).val()
+ if(typeof value!=='string')throw Error('Unavailable')
+ const b=unpack(value)
+ const raw=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12),additionalData:enc.encode(id)},key,b.slice(12))
+ return json?new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).json():raw
+}
+let sdk
+async function database(){
+ if(!firebase.database){
+  if(!sdk)sdk=new Promise((ok,no)=>{let s=document.createElement('script');s.src='https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js';s.onload=ok;s.onerror=no;document.head.append(s)})
+  await sdk
+ }
+ return firebase.app().database(url).ref('usmle')
+}
+const $=s=>document.querySelector(s),add=(p,t,v)=>{const e=document.createElement(t);e.textContent=v;p.append(e);return e}
+const app=firebase.initializeApp(window.JJ_FIREBASE),auth=app.auth()
+let trusted=null;let generation=0,epoch=0,uid='',ref,key,groups=[],pool=[],pos=0,urls=[],timer,watch
+const chosen=new Set(),answers=new Map(),flags=new Set()
+const valid=g=>g===generation&&uid&&auth.currentUser?.uid===uid&&auth.currentUser.emailVerified
+const cache=()=>'jj-crs-lectures-1-'+uid
+function clearItem(){
+ epoch++;$('dialog').close();$('dialog img').removeAttribute('src')
+ urls.forEach(u=>URL.revokeObjectURL(u));urls=[];$('article').replaceChildren()
+}
+function reset(){
+ generation++;watch?.();watch=null;clearTimeout(timer);clearItem()
+ uid='';ref=key=null;groups=[];pool=[];chosen.clear();answers.clear();flags.clear()
+ for(const s of ['#lectures','#rail','#subject','#progress','#position','#score','#count','#saved'])$(s).replaceChildren()
+ $('#key').required=true;$('#trust').disabled=false;$('#forget').hidden=true;trusted=null;for(const s of ['#builder','#exam','#lock','form','#resume'])$(s).hidden=true
+ $('form').reset();$('#unlock').disabled=false;$('#status').textContent='Access required. Sign in at JJ QBank with an approved owner account.'
+}
+function approved(s){return s.exists&&!s.metadata.fromCache&&!s.data().blocked&&s.data().approved!==false}
+function device(id,operation,value){
+ return new Promise((resolve,reject)=>{
+ const opening=indexedDB.open('jj-private-crs',1)
+ opening.onupgradeneeded=()=>opening.result.createObjectStore('devices')
+ opening.onerror=opening.onblocked=()=>reject(Error())
+ opening.onsuccess=()=>{
+ const db=opening.result,tx=db.transaction('devices',operation==='get'?'readonly':'readwrite')
+ const store=tx.objectStore('devices')
+ const req=operation==='put'?store.put(value,id):store[operation](id)
+ tx.oncomplete=()=>{db.close();resolve(req.result)}
+ tx.onabort=()=>{db.close();reject(Error())}
+ }
+ })
+}
+async function forget(){
+ const id=uid;if(!id)return
+ reset()
+ try{await device(id,'delete');localStorage.removeItem('jj-crs-lectures-1-'+id);await enter(auth.currentUser,false)}
+ catch{$('#status').textContent='Could not confirm removal. Clear this site’s storage on this browser.'}
+}
+$('#forget').onclick=forget
+async function enter(u,auto=true){
+ reset();const g=generation
+ try{
+ if(!u?.emailVerified||!u.email||!owners.has(await hash(u.email.toLowerCase())))return
+ const t=await u.getIdTokenResult()
+ if(t.signInProvider!=='google.com'||t.claims.email_verified!==true)return
+ const doc=app.firestore().collection('users').doc(u.uid)
+ const snap=await doc.get({source:'server'})
+ if(!approved(snap)||g!==generation||auth.currentUser?.uid!==u.uid)return
+ uid=u.uid
+ watch=doc.onSnapshot(s=>{if(valid(g)&&!s.metadata.fromCache&&!approved(s))reset()},()=>{if(g===generation)reset()})
+ let saved=null
+ try{saved=await device(uid,'get')}catch{}
+ if(!valid(g))return
+ trusted=saved||null;$('#key').required=!trusted;$('#forget').hidden=!trusted
+ $('#trust').checked=!!trusted;$('#trust').disabled=!!trusted
+ $('form').hidden=false;$('#status').textContent=trusted?'Browser paired. Key file optional.':''
+ let cached=false;try{cached=!!localStorage.getItem(cache())}catch{}
+ $('#map').required=!cached;$('#saved').textContent=cached?'· saved, replacement optional':'· required on first use'
+ if(auto&&trusted&&cached)$('form').requestSubmit()
+ }catch{if(g===generation)reset()}
+}
+function parseList(text,bank){
+ const obj=JSON.parse(text),known=new Set(bank.filter(x=>!x.question_image_missing&&!x.explanation_image_missing).map(x=>x.id))
+ if(!obj||Array.isArray(obj)||typeof obj!=='object')throw Error()
+ const entries=Object.entries(obj)
+ if(!entries.length||entries.length>120)throw Error()
+ return entries.map(([label,ids])=>{
+ if(!/^(Anatomy|Histology|Embryology|Biochemistry|Physiology) · Lecture [0-9]+ · .+/.test(label)||label.length>180||!Array.isArray(ids)||!ids.length||ids.some(i=>typeof i!=='string'||!/^\d+$/.test(i)||!known.has(i)))throw Error()
+ return {label,subject:label.split(' · ')[0],ids:[...new Set(ids)]}
+ })
+}
+async function localList(secret,file,bank,g){
+ const seed=await crypto.subtle.importKey('raw',secret,'HKDF',false,['deriveKey'])
+ const k=await crypto.subtle.deriveKey({name:'HKDF',hash:'SHA-256',salt:enc.encode(uid),info:enc.encode('JJ private lecture cache v1')},seed,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])
+ if(!valid(g))throw Error()
+ if(!file){
+ const a=JSON.parse(localStorage.getItem(cache()))
+ return parseList(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:unpack(a.iv)},k,unpack(a.body))),bank)
+ }
+ if(file.size>100000)throw Error()
+ const text=await file.text(),list=parseList(text,bank),iv=crypto.getRandomValues(new Uint8Array(12))
+ const bytes=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},k,enc.encode(text)))
+ if(valid(g))try{localStorage.setItem(cache(),JSON.stringify({iv:btoa(String.fromCharCode(...iv)),body:btoa(Array.from(bytes,x=>String.fromCharCode(x)).join(''))}))}catch{}
+ return list
+}
+$('form').onsubmit=async e=>{
+ e.preventDefault();const g=generation;if(!valid(g)||$('#unlock').disabled)return
+ $('#unlock').disabled=true;let raw,secret
+ try{
+ const f=$('#key').files[0],file=$('#map').files[0]
+ $('#status').textContent='Opening encrypted index…'
+ if(!trusted&&f?.size!==43)throw Error()
+ if(f)
+ raw=unpack((await f.text()).replace(/-/g,'+').replace(/_/g,'/'))
+ const access=raw?await aes(raw):trusted,remember=$('#trust').checked
+ const r=(await database()).child('v1')
+ if(!valid(g))return
+ secret=new Uint8Array(await read(r,'ownerKey',access,false))
+ const k=await aes(secret),bank=await read(r,'index',k)
+ if(!valid(g))return
+ const list=await localList(secret,file,bank,g)
+ if(!valid(g))return
+ if(remember&&raw){
+ try{await device(uid,'put',access);if(valid(g))$('#forget').hidden=false}catch{if(valid(g))alert('This browser could not save access. Practice is available for this session.')}
+ }
+ if(!valid(g))return
+ key=k;ref=r;groups=list;$('form').reset();$('form').hidden=true;$('#lock').hidden=false;$('#status').textContent=''
+ $('#subject').add(new Option('All CRS subjects',''))
+ for(const s of new Set(groups.map(x=>x.subject)))$('#subject').add(new Option(s,s))
+ $('#subject').value='Anatomy';builder();touch()
+ }catch{if(valid(g))$('#status').textContent='Unable to open. Check your connection, JJ-USMLE.key and private lecture JSON. Reselect both files if needed.'}
+ finally{raw?.fill(0);secret?.fill(0);if(valid(g))$('#unlock').disabled=false}
+}
+function selected(){return [...new Set(groups.filter(x=>chosen.has(x.label)).flatMap(x=>x.ids))]}
+function visible(){return groups.filter(g=>!$('#subject').value||g.subject===$('#subject').value)}
+function listLectures(){
+ const box=$('#lectures');box.replaceChildren()
+ for(const x of visible()){
+ const b=add(box,'button',x.label+'  ('+x.ids.length+')')
+ b.className='lecture';b.setAttribute('aria-pressed',String(chosen.has(x.label)));b.classList.toggle('active',chosen.has(x.label))
+ b.onclick=()=>{if(chosen.has(x.label))chosen.delete(x.label);else chosen.add(x.label);listLectures()}
+ }
+ const n=selected().length
+ $('#count').textContent=chosen.size+' lectures selected · '+n+' unique questions · '+new Set(groups.flatMap(x=>x.ids)).size+' available'
+ $('#start').disabled=!n
+}
+function builder(){
+ clearItem();$('#exam').hidden=true;$('#builder').hidden=false;$('#resume').hidden=!pool.length
+ listLectures();window.scrollTo(0,0)
+}
+$('#subject').onchange=listLectures
+$('#all').onclick=()=>{for(const g of visible())chosen.add(g.label);listLectures()}
+$('#none').onclick=()=>{chosen.clear();listLectures()}
+$('#start').onclick=()=>{
+ const ids=selected()
+ if(!key||!ids.length||!$('#size').reportValidity())return
+ if(answers.size&&!confirm('Start a new block and clear this session’s responses?'))return
+ if($('#shuffle').checked)for(let i=ids.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]]}
+ pool=ids.slice(0,Number($('#size').value)||40);pos=0;answers.clear();flags.clear();draw()
+}
+$('#resume').onclick=()=>draw();$('#back').onclick=builder
+$('#next').onclick=()=>{if(pos+1<pool.length){pos++;draw()}}
+$('#prev').onclick=()=>{if(pos){pos--;draw()}}
+$('#flag').onclick=()=>{const id=pool[pos];if(flags.has(id))flags.delete(id);else flags.add(id);nav()}
+function nav(){
+ const rail=$('#rail');rail.replaceChildren()
+ pool.forEach((id,i)=>{
+ const b=add(rail,'button',String(i+1))
+ b.onclick=()=>{pos=i;draw()};b.setAttribute('aria-current',String(i===pos))
+ if(answers.has(id))b.className=answers.get(id).correct?'right':'wrong'
+ if(flags.has(id))b.classList.add('flag')
+ if(i===pos)rail.scrollTop=b.offsetTop-rail.offsetTop
+ })
+ $('#position').textContent='Question '+(pos+1)+' of '+pool.length
+ $('#progress').textContent=answers.size+' answered · '+flags.size+' flagged'
+ $('#score').textContent=[...answers.values()].filter(a=>a.correct).length+' correct'
+ $('#flag').textContent=flags.has(pool[pos])?'Unflag':'Flag'
+ $('#prev').disabled=!pos;$('#next').disabled=pos+1>=pool.length
+}
+async function image(p,im,v,g){
+ const box=add(p,'div','Loading figure…')
+ try{
+ if(!im.asset)throw Error()
+ const data=await read(ref,'i'+im.asset,key,false)
+ if(v!==epoch||!valid(g))return
+ const url=URL.createObjectURL(new Blob([data]));urls.push(url);box.replaceChildren()
+ const img=add(box,'img','');img.alt='Embedded figure · click to enlarge';img.src=url
+ img.onerror=()=>{box.textContent='Figure unavailable.'}
+ img.onclick=()=>{$('dialog img').src=url;$('dialog').showModal()}
+ }catch{box.textContent='Figure unavailable.'}
+}
+$('#close').onclick=$('dialog img').onclick=()=>$('dialog').close()
+async function draw(){
+ if(!key||!pool[pos])return
+ clearItem();$('#builder').hidden=true;$('#exam').hidden=false;nav();window.scrollTo(0,0)
+ const id=pool[pos],v=epoch,g=generation,a=$('article')
+ a.textContent='Loading question…'
+ try{
+ const x=await read(ref,'q'+id,key)
+ if(v!==epoch||!valid(g))return
+ if(x.id!==id||!Object.hasOwn(x.options,x.answer))throw Error()
+ a.replaceChildren();add(a,'small','Mehlman · #'+id);add(a,'p',x.question)
+ for(const im of x.question_images)image(a,im,v,g)
+ const choices=new Map()
+ function reveal(letter){
+ if(v!==epoch||!valid(g))return
+ answers.set(id,{letter,correct:letter===x.answer})
+ for(const [l,b] of choices){b.onclick=null;if(l===x.answer)b.classList.add('right');else if(l===letter)b.classList.add('wrong')}
+ const reason=add(a,'div','');reason.id='reason'
+ add(reason,'h3',(letter===x.answer?'Correct':'Incorrect')+' · Answer '+x.answer)
+ add(reason,'p',x.explanation)
+ for(const im of x.explanation_images)image(reason,im,v,g)
+ nav()
+ }
+ for(const [l,value] of Object.entries(x.options)){
+ const b=add(a,'button',l+'. '+value);b.className='choice';choices.set(l,b);b.onclick=()=>reveal(l)
+ }
+ if(answers.has(id))reveal(answers.get(id).letter)
+ }catch{if(v===epoch){a.textContent='Question unavailable. ';add(a,'button','Retry').onclick=draw}}
+}
+function touch(){clearTimeout(timer);if(key)timer=setTimeout(()=>enter(auth.currentUser,false),600000)}
+for(const e of ['pointerdown','keydown','scroll'])window.addEventListener(e,touch)
+$('#lock').onclick=()=>enter(auth.currentUser,false)
+window.addEventListener('pagehide',reset)
+window.addEventListener('pageshow',e=>{if(e.persisted)enter(auth.currentUser,false)})
+auth.onAuthStateChanged(u=>enter(u))
+</script></html>
