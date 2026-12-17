@@ -1974,7 +1974,7 @@ window.JJ_APPLY = str => {
   try { const n = JSON.parse(str); if (!n || !(n.v >= 3)) return false;
     Object.keys(S).forEach(k=>delete S[k]); Object.assign(S, n); sDefaults();
     S.course = COURSE_BY_ID[S.course] ? S.course : "msk"; S.curBy ??= {};
-    renderAll(); return true;
+    renderAll(); if (jjMD1Route) applyMD1Route(); return true;
   } catch(e) { return false; }
 };
 if (JJ_FRESH) S.needPick = true;
@@ -7454,7 +7454,17 @@ function showPicker(yr){
   };
   const f = el.querySelector("button"); if (f) setTimeout(()=>f.focus(), 0);
 }
-if (S.needPick) showPicker();
+// A direct MD1 switch from the private Step 1 dashboard.
+const jjMD1Route = location.hash.match(/^#md1-(fbs|crs|msk|gen|eth|pbmr)$/)?.[1];
+function applyMD1Route(){
+  if (!jjMD1Route || COURSE_BY_ID[jjMD1Route]?.year!=="MD1") return;
+  delete S.needPick;
+  $("cpick")?.remove();
+  switchCourse(jjMD1Route);
+  history.replaceState(null,"",location.pathname+location.search);
+}
+if (jjMD1Route) applyMD1Route();
+else if (S.needPick) showPicker();
 // Progress summary used by sign-in sync / the admin page (computed from any saved state).
 window.JJ_STATS = function(st){
   st = st || S; const s = {ans: st.ans || {}};
@@ -7728,7 +7738,9 @@ function attachPrivateEntry(){
   const v=++version
   enabled=false;observer.disconnect();renderPrivateEntry()
   try{
-   if(!u?.emailVerified||!u.email||!owners.has(await hash(u.email.toLowerCase())))return
+   if(!u?.emailVerified||!u.email)return
+   const owner=owners.has(await hash(u.email.toLowerCase()))
+   if(!owner&&localStorage.getItem('jj-crs-tile-'+u.uid)!=='1')return
    const t=await u.getIdTokenResult()
    if(v!==version||auth.currentUser?.uid!==u.uid||t.signInProvider!=='google.com'||t.claims.email_verified!==true)return
    enabled=true;renderPrivateEntry()
