@@ -381,6 +381,51 @@ function uwParse(text){
  return a
 }
 
+const uwCurve={name:'ECDH',namedCurve:'P-256'}
+async function uwPair(vault,k,check,create=false){
+ const id='uw1_pair',node=vault.child(id)
+ const old=await node.get()
+ if(!old.val()){
+  if(!create)return null
+  const keys=await crypto.subtle.generateKey(uwCurve,true,['deriveKey'])
+  const jwk=await crypto.subtle.exportKey('jwk',keys.privateKey)
+  const sealed=await uwPack(k,id,jwk)
+  check();await node.transaction(v=>v==null?sealed:undefined)
+ }
+ const jwk=await read(vault,id,k)
+ const privateKey=await crypto.subtle.importKey('jwk',jwk,uwCurve,false,['deriveKey'])
+ check()
+ return {privateKey,code:'JJ1.'+jwk.x+'.'+jwk.y}
+}
+async function uwReceive(pair,check,apply){
+ const name=await hash(pair.code)
+ const ctrl=new AbortController(),stop=setTimeout(()=>ctrl.abort(),90000)
+ try{
+ const get=async path=>{check();return fetch('./uw-feed/'+name+'/'+path,{cache:'no-store',credentials:'omit',redirect:'error',signal:ctrl.signal})}
+ const res=await get('index.json')
+ if(res.status===404)return 'Waiting for the first paired batch.'
+ if(!res.ok)throw Error()
+ const files=await res.json()
+ if(!Array.isArray(files)||files.length>100)throw Error()
+ for(const f of files){
+  if(!/^[a-f0-9]{64}$/.test(f))throw Error()
+  const slot='uw1_seen-'+f
+  if((await pair.vault.child(slot).get()).val())continue
+  const resp=await get(f+'.bin')
+  if(!resp.ok)throw Error()
+  const bytes=new Uint8Array(await resp.arrayBuffer())
+  if(bytes.length>64000000)throw Error()
+  const pub=await crypto.subtle.importKey('raw',bytes.slice(0,65),uwCurve,false,[])
+  const cipher=await crypto.subtle.deriveKey({name:'ECDH',public:pub},pair.privateKey,{name:'AES-GCM',length:256},false,['decrypt'])
+  const raw=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(65,77),additionalData:enc.encode(pair.code)},cipher,bytes.slice(77))
+  const batch=await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).json()
+  check();await apply(batch);check()
+  await pair.vault.child(slot).set('done')
+ }
+ return 'Paired updates checked.'
+ }finally{clearTimeout(stop)}
+}
+
 function uwMount(r,k,g){
  const tile=$('#uwTile'),panel=$('#uwPanel')
  let turn=0
@@ -391,15 +436,30 @@ function uwMount(r,k,g){
   if(panel.hidden)return
   const check=()=>{guard();if(t!==turn)throw Error()}
   add(panel,'h2','UWorld · Private CRS')
-  add(panel,'p','Choose a JJQBank UWorld practice HTML file once. Questions are encrypted for this account on this browser. Keep your original file as a backup.')
+  add(panel,'p','Pair once for automatic updates on this browser. File import is optional.')
   const status=add(panel,'p','Opening private browser storage…'),file=add(panel,'input',''),body=add(panel,'div','')
   file.type='file';file.accept='.json,.html';file.setAttribute('aria-label','Import verified UWorld CRS JSON')
   const fail=()=>{status.textContent='Could not load this batch. Check browser storage and the JJQBank file. Reopen the bank to see any saved batches.'}
-  async function load(f){
+  const pairBtn=add(panel,'button','Pair this browser'),info=add(panel,'p',''),field=add(panel,'input','')
+  field.hidden=true;field.readOnly=true;field.style.width='100%';field.setAttribute('aria-label','Public pairing code')
+  const vault=uwLocalVault(uid,check)
+  let pair
+  pairBtn.onclick=async()=>{
+   pairBtn.disabled=true
+   try{
+    pair=await uwPair(vault,k,check,true);check()
+    field.value=pair.code;field.hidden=false
+    info.textContent='Public pairing code. Share only this JJ1 code with your bank publisher. Reopen UWorld after publication.'
+    pairBtn.textContent='Copy public pairing code'
+    try{await navigator.clipboard.writeText(pair.code);info.textContent+=' Copied.'}catch{field.select()}
+   }catch{info.textContent='Could not pair this browser. Check local storage.'}
+   finally{pairBtn.disabled=false}
+  }
+  async function load(f,remote){
    file.disabled=true;body.replaceChildren();if(f)status.textContent='Checking private batch…'
    try{
     if(f&&f.size>64000000)throw Error()
-    const batch=f?uwParse(await f.text()):[]
+    const batch=remote||(f?uwParse(await f.text()):[])
     if(!Array.isArray(batch)||batch.length>200)throw Error()
     for(const q of batch){
      uwValidate(q)
@@ -477,9 +537,19 @@ function uwMount(r,k,g){
      }catch{if(s===seq)fail()}
     }
     jump.onchange=()=>show(Number(jump.value));filter.onchange=()=>show(0);await show(0)
-   }catch{fail()}finally{file.value='';file.disabled=false}
+   }catch(e){if(remote)throw e;fail()}finally{file.value='';file.disabled=false}
   }
-  file.onchange=()=>load(file.files[0]);return load()
+  file.onchange=()=>load(file.files[0])
+  return (async()=>{await load()
+  try{
+   pair=await uwPair(vault,k,check)
+   if(!pair)return
+   pairBtn.textContent='Copy public pairing code'
+   info.textContent='Checking paired updates…'
+   file.disabled=pairBtn.disabled=true
+   info.textContent=await uwReceive({...pair,vault},check,batch=>load(null,batch))
+  }catch{info.textContent='Updates unavailable. Reopen UWorld to retry.';await load()}
+  finally{file.disabled=pairBtn.disabled=false}})()
  }
 }
 
