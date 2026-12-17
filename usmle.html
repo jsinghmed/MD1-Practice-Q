@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>JJ QBank · Private study</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff5fa;font:16px/1.55 system-ui;color:#163650}
+nav{display:flex;align-items:center;justify-content:space-between;padding:18px 5%;background:#163650;color:white}
+nav a{color:white;text-decoration:none}main{max-width:590px;margin:12vh auto;background:white;padding:clamp(22px,5vw,44px);border-radius:18px;box-shadow:0 8px 28px #1f4a6612}
+h1{font-size:28px;line-height:1.2}p{color:#436377}button{font:inherit;cursor:pointer;color:white;border:0;background:#056663;padding:11px 20px;border-radius:9px}
+#launch button{font-weight:700;width:100%}small{color:#07726c;font-weight:650;letter-spacing:.12em}a{color:#08675f}
+</style></head>
+<body><nav><strong>JJ QBank</strong><a href="./">Back to QBank</a></nav>
+<main><small>PRIVATE STUDY</small><h1 id="heading">Checking access…</h1>
+<p id="message" role="status">Use the same Google account you use for JJ QBank.</p>
+<div id="launch"></div><p><a href="./">Open JJ QBank</a></p></main>
+<script src="firebase-config.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script type="module">
+import {mount} from './usmle-online.js?v=1'
+const host=document.querySelector('#launch')
+function say(h,m){document.querySelector('#heading').textContent=h;document.querySelector('#message').textContent=m}
+function locked(){say('Access required','Sign in to JJ QBank with the Google account your administrator approved, then return here.')}
+const show=()=>{if(host.querySelector('button:not([hidden])'))say('Your bank is ready','Open your study bank below.');else locked()}
+new MutationObserver(show).observe(host,{childList:true,attributes:true,subtree:true,attributeFilter:['hidden']})
+if(!window.firebase||!window.JJ_FIREBASE)locked()
+else{
+ const app=firebase.initializeApp(window.JJ_FIREBASE),auth=app.auth()
+ auth.onAuthStateChanged(async u=>{
+  host.replaceChildren()
+  if(!u?.emailVerified)return locked()
+  try{
+   const snap=await app.firestore().collection('users').doc(u.uid).get({source:'server'})
+   if(!snap.exists||snap.data().blocked||snap.data().approved===false||auth.currentUser?.uid!==u.uid)return locked()
+   await mount(auth,host);show()
+  }catch{locked()}
+ })
+}
+</script></body></html>
