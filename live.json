@@ -24,12 +24,16 @@
     {
      "t": "2026-12-17T08:42:16Z",
      "text": "Fixing import page script error, running syntax group"
+    },
+    {
+     "t": "2026-12-17T08:42:54Z",
+     "text": "Fixed import page script error; checks running on GitHub"
     }
    ],
    "robot": "Bug Catcher",
-   "state": "working",
-   "step": "Fixing import page script error, running syntax group",
-   "t": "2026-12-17T08:42:16Z"
+   "state": "done",
+   "step": "Fixed import page script error; checks running on GitHub",
+   "t": "2026-12-17T08:42:54Z"
   },
   "usmle": {
    "task": "Fix slow big-set load and Back button",
@@ -50,14 +54,6 @@
   }
  },
  "feed": [
-  {
-   "t": "2026-12-09T13:53:53Z",
-   "desk": "qbank",
-   "robot": "Mechanic",
-   "state": "done",
-   "task": "Planner sync merge fix",
-   "text": "Planner sync fix is live; blocks and ticks survive a second device"
-  },
   {
    "t": "2026-12-09T15:29:23Z",
    "desk": "qbank",
@@ -529,7 +525,15 @@
    "state": "working",
    "task": "SAMS routine",
    "text": "Fixing import page script error, running syntax group"
+  },
+  {
+   "t": "2026-12-17T08:42:54Z",
+   "desk": "sams",
+   "robot": "Bug Catcher",
+   "state": "done",
+   "task": "SAMS routine",
+   "text": "Fixed import page script error; checks running on GitHub"
   }
  ],
- "updated": "2026-12-17T08:42:16Z"
+ "updated": "2026-12-17T08:42:54Z"
 }
