@@ -1,0 +1,34 @@
+<!doctype html><meta charset="utf-8"><title>JJQBank · USMLE provisioning</title>
+<style>body{margin:5%;font:17px system-ui;color:#153249}button,input{padding:12px;margin:6px}pre{white-space:pre-wrap}</style>
+<h1>JJQBank · Encrypted bank import</h1><p id="state">Checking access…</p><section hidden><input type="file" multiple accept=".json"><button>Import verified volumes</button></section><pre></pre>
+<script src="firebase-config.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+const hashes=["13b85034d73834005616e53980231dfa1a5c4835e23a635f76c7150950444d03","613be7ebe309424d806ad04fe77d62265763361716612796217833b964147af7","ccbebac93631bc9fd69d2c9c214e540a97943fde40fbadb55db308eb6342f931","edb80cd9470a2aadb4e37dc223fe72a44e134cd2452c925a03e9c80ae11f52ad","03c80ef926fb0e5d7019959d845f1f2899330af714a82ffb602586a2bd354ead","f7c618e81b7659e7d918fe0c2d762598d7007680607bf1562528bcdfc8412465","e76e9e0bbe5b1eb63fd86a845c5564dc4f5307c64fcc9bde03602f1724ddcd7f","a3c3bf018e23f36efa530b4a27d5d77bf5274f9ae73595fb41782bde4e465bd3","1c23dbbef3140c4aaaa977a26ac3dc9917321f932a6d86332c75b41c5cee1283","0d3e9c4f019500511d8f8639854f1de5a7bbe42305201790a609660aeca10da6","9e448ec4a11450d804e75f04da4f2326a25829f6961182e8ad68d4461315bf91","641e1b2ab89e6678fe402c05683de878fedb0430e5448fbd939a08deb9c52124","39ec69700ed8d9a47ee9bd35e61f3ecf4a63dc0e268f11db181a502c7bb70d93","41a57a6e919dbdad74d35a344c751ba712c066c731128a660aa943a3199bddf9","2806370eb6b17ee87f8b64144c20726ee79f08d64e3957ae6d3748c1ae5b026d","cd0b4cd091ed5fa998ce76796227e3e52a7da17dce36d3b806324f699e495cf1","9fd60d1918d73258c3936745bb1519c73f2f1f3dc32a35c8c2eada7ed6830327","38dd6ff5d9b0579ccd8dd0a54bb0d63538d0cf3a34d8e21f8fdefa6639952e5e","eaa80a9f2a0cc13e5066b2dc351c10943eb805818930e2fe4059920fd9e76c3d","bac7e345fd4f98294b7cda68be5d6deed55cccdcb0caea971535aec4b9a384bb","c399c11f112e0f350103b67a84968930e34327c5d4b176dbaea8dc9a3f5dd0d0","fc117414d425eae27a62eb957b80a4f6cd78915ae8c4e0167acab0451b2586fe","61269c9af19128ed8aaeb1a6407967601b587e61a3b9fcba971580deff602c11","b589c8cdaa7dd75dd4f3bdeb2060eeed337a176e37f410c06b9c470e51f26dd4","6c6c76abe9fff158735e78366bc9c211aaefadb02b58d824c2f66eba4ec69e0f","4734d9210e34f303a9eeeb0f498e3edf14e00ae1c3316c5221dcdfd0fd3a9ef2","091a6768f46cd1b28683c7bcf49c573c5423ee2dc300305bdf3a1ede6a3c093e","3389318cc9e7266423651c5b5716c218f06a80864630e43c79c446e1e2a25328","29357fedfa2c3f970926949105c3796de14024ea1760a96bffceb2f61b8defdf","54fc02599666bb1fb59f8e0d7b3d4db4f5fbc1751270b61026cd244568184a77","1e1520446e73aa04199f44c72db2264bb65fbab10b6632a0990fe022b4ca1844","4f189935be82bc060af6277fdfbe6e77c7ff0c67d4d0bd54c966adb568d881a4","44e2aa7601bbe334b74136cbd97364a5087b980fa9e1b874c269aa5fb9d7cd0d","643b40337843fc4f967e06eea29746110f030d6e7db50acfd5726d73dfaafd6d","469f872373bec58f291c21a820381eb59726240eb8336d54eec2ef051c331d56","a863bfc0a7b73203690f94952fd1de9df84d3c8fa5c3561b14da84a27b10ff03","d0a05712377a068b2131faf2b6863dacdff23932ecdd0835e11837e00abbab63"],section=document.querySelector('section'),statusEl=document.querySelector('p'),log=document.querySelector('pre')
+const app=firebase.initializeApp({...window.JJ_FIREBASE,databaseURL:'https://jj-qbank-default-rtdb.firebaseio.com'})
+const db=app.database(),root=db.ref('usmle/v1')
+app.auth().onAuthStateChanged(async u=>{
+ section.hidden=true
+ try{
+ if(!u?.emailVerified)throw Error()
+ const result=await root.child('ownerKey').get()
+ statusEl.textContent=result.exists()?'Owner verified · Bank initialized':'Owner verified · Ready for encrypted import'
+ section.hidden=false
+ }catch{statusEl.textContent='Owner sign-in required'}
+})
+document.querySelector('button').onclick=async function(){
+ this.disabled=true
+ try{
+ for(let file of Array.from(document.querySelector('input').files).sort((a,b)=>a.name.localeCompare(b.name))){
+ let hash=[...new Uint8Array(await crypto.subtle.digest('SHA-256',await file.arrayBuffer()))].map(b=>b.toString(16).padStart(2,'0')).join('')
+ if(!hashes.includes(hash))throw Error('Unexpected file')
+ let data=JSON.parse(await file.text())
+ statusEl.textContent='Writing '+file.name
+ await root.update(data)
+ log.textContent+=file.name+' · '+Object.keys(data).length+' records saved\n'
+ }
+ statusEl.textContent='Import complete'
+ }catch(e){statusEl.textContent='Import error '+e.message}
+ finally{this.disabled=false}
+}
+</script>
