@@ -138,9 +138,11 @@ body>header{background:#0f2236;padding-block:8px}
 </style>
 <header><b class="jjTitle"><span class="jjWordmark" role="img" aria-label="JJ QBank"></span><span>USMLE</span></b><a href="./">Back to QBank</a><button id="forget" hidden>Forget this browser</button><button id="lock" hidden>Lock</button></header>
 <main><small id="saved" role="status"></small><div id="status" role="status">Checking access…</div>
-<form hidden><h1>CRS · Private practice</h1>
-<label>Local unlock file<input id="key" type="file" required></label>
-<small>Your key file stays on this device. Lectures update automatically after unlock.</small>
+<form hidden autocomplete="off"><h1>CRS · Private practice</h1>
+<label>Paste unlock key<input type="password" id="localPaste" autocomplete="new-password" spellcheck="false" autocapitalize="none" autocorrect="off" placeholder="Paste the contents of JJ-USMLE.key" style="display:block;width:100%;margin-top:6px"></label>
+<small>Open JJ-USMLE.key in a text editor and copy the 43 characters. The field clears when you submit.</small>
+<label>Or choose your key file<input id="key" type="file"></label>
+<small>Either method unlocks this browser locally. Use only one.</small>
 <label><input type="checkbox" id="trust"> Remember access for this account on this private browser. Anyone with this signed-in profile can reopen practice.</label><button class="primary" id="unlock">Open question banks</button></form>
 <section id="builder" hidden>
 <div id="banks">
@@ -245,7 +247,7 @@ function reset(){
  channel=null;$('#sync').textContent='';generation++;watch?.();watch=null;clearTimeout(timer);clearItem()
  uid='';ref=key=null;groups=[];pool=[];chosen.clear();answers.clear();flags.clear()
  for(const s of ['#lectures','#rail','#subject','#progress','#position','#score','#count'])$(s).replaceChildren()
- $('#key').required=true;$('#trust').disabled=false;$('#forget').hidden=true;trusted=null;for(const s of ['#builder','#exam','#lock','form','#resume'])$(s).hidden=true
+ $('#localPaste').value='';$('#trust').disabled=false;$('#forget').hidden=true;trusted=null;for(const s of ['#builder','#exam','#lock','form','#resume'])$(s).hidden=true
  $('form').reset();$('#unlock').disabled=false;$('#status').textContent='Access required. Sign in at JJ QBank with an approved account.'
 }
 function approved(s){return s.exists&&!s.metadata.fromCache&&!s.data().blocked&&s.data().approved!==false}
@@ -287,9 +289,9 @@ async function enter(u,auto=true){
  let saved=null
  try{saved=await device(uid,'get')}catch{}
  if(!valid(g))return
- trusted=saved||null;$('#key').required=!trusted;$('#forget').hidden=!trusted
+ trusted=saved||null;$('#forget').hidden=!trusted
  $('#trust').checked=!!trusted;$('#trust').disabled=!!trusted
- $('form').hidden=false;$('#status').textContent=trusted?'Browser paired. Key file optional.':''
+ $('form').hidden=false;$('#status').textContent=trusted?'Browser paired. Key optional.':''
  if(auto&&trusted)$('form').requestSubmit()
  }catch{if(g===generation)reset()}
 }
@@ -371,15 +373,28 @@ async function startFeed(secret,bank,g){
 window.addEventListener('focus',()=>{if(key)refreshList()})
 window.addEventListener('visibilitychange',()=>{if(key&&!document.hidden)refreshList()})
 setInterval(()=>{if(key&&!document.hidden)refreshList()},120000)
+$('#localPaste').oninput=()=>{if($('#localPaste').value)$('#key').value=''}
+$('#key').onchange=()=>{if($('#key').files.length)$('#localPaste').value=''}
 $('form').onsubmit=async e=>{
  e.preventDefault();const g=generation;if(!scopeOwner||!valid(g)||$('#unlock').disabled)return
  $('#unlock').disabled=true;let raw,secret
  try{
  const f=$('#key').files[0]
+ let input=$('#localPaste').value.trim()
+ $('#localPaste').value=''
+ $('#key').value=''
+ if(!input&&f&&f.size<=128)input=(await f.text()).trim()
+ if(!valid(g))return
+ if(input||f||!trusted){
+ if(!/^[a-zA-Z0-9_+/-]{43}=?$/.test(input)){
+ $('#status').textContent='Paste the 43-character key from inside JJ-USMLE.key or choose the file.'
+ return
+ }
+ raw=unpack(input.replace(/-/g,'+').replace(/_/g,'/'))
+ input=''
+ if(raw.length!==32)throw Error()
+ }
  $('#status').textContent='Opening encrypted index…'
- if(!trusted&&f?.size!==43)throw Error()
- if(f)
- raw=unpack((await f.text()).replace(/-/g,'+').replace(/_/g,'/'))
  const access=raw?await aes(raw):trusted,remember=$('#trust').checked
  const r=(await database()).child('v1')
  if(!valid(g))return
