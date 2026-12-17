@@ -73,7 +73,7 @@ dialog{padding:10px;border:0;border-radius:10px}dialog #close{position:sticky;to
 <label>Local unlock file<input id="key" type="file" required></label>
 <small>Your key file stays on this device. Lectures update automatically after unlock.</small>
 <label><input type="checkbox" id="trust"> Remember access for this account on this private browser. Anyone with this signed-in profile can reopen practice.</label><button class="primary" id="unlock">Open lectures</button></form>
-<section id="builder" hidden><h1>Build a CRS block</h1><small id="sync" role="status"></small><p>Choose one or more lectures. Shared questions appear once. Matches include study guides and remain provisional. Embryology 4 uses related ductus cases.</p>
+<section id="builder" hidden><h1>Build a CRS block</h1><small id="sync" role="status"></small><p>Choose one or more lectures. Shared questions appear once. Original USMLE difficulty. The default pool prioritizes the tested mechanism in your lectures or guides. Some lectures have only related practice.</p><label><input type="checkbox" id="extended"> Show separate related sets that may need outside knowledge</label><p hidden></p>
 <div class="row"><select id="subject" aria-label="Windsor subject"></select><button id="all">Select visible</button><button id="none">Clear all</button></div>
 <div id="lectures"></div><p id="count"></p><div class="row"><label>Questions <input type="number" min="1" max="400" value="40" id="size" style="width:90px"></label><label><input type="checkbox" checked id="shuffle"> Shuffle</label><button class="primary" id="start">Start tutor block</button><button id="resume" hidden>Resume block</button></div></section>
 <section id="exam" hidden>
@@ -130,6 +130,7 @@ function clearItem(){
  urls.forEach(u=>URL.revokeObjectURL(u));urls=[];$('article').replaceChildren()
 }
 function reset(){
+ $('#extended').checked=false
  fresh()
  channel=null;$('#sync').textContent='';generation++;watch?.();watch=null;clearTimeout(timer);clearItem()
  uid='';ref=key=null;groups=[];pool=[];chosen.clear();answers.clear();flags.clear()
@@ -285,8 +286,10 @@ $('form').onsubmit=async e=>{
  }catch{if(valid(g))$('#status').textContent='Unable to open. Check your connection and JJ-USMLE.key, then retry.'}
  finally{raw?.fill(0);secret?.fill(0);if(valid(g))$('#unlock').disabled=false}
 }
-function selected(){return [...new Set(groups.filter(x=>chosen.has(x.label)).flatMap(x=>x.ids))]}
-function visible(){return groups.filter(g=>!$('#subject').value||g.subject===$('#subject').value)}
+function eligible(x){return $('#extended').checked||!x.label.endsWith(' · Related')}
+$('#extended').onchange=()=>{for(const x of groups)if(!eligible(x))chosen.delete(x.label);listLectures()}
+function selected(){return [...new Set(groups.filter(x=>eligible(x)&&chosen.has(x.label)).flatMap(x=>x.ids))]}
+function visible(){return groups.filter(g=>eligible(g)&&(!$('#subject').value||g.subject===$('#subject').value))}
 function listLectures(){
  const box=$('#lectures');box.replaceChildren()
  for(const x of visible()){
@@ -295,7 +298,7 @@ function listLectures(){
  b.onclick=()=>{if(chosen.has(x.label))chosen.delete(x.label);else chosen.add(x.label);listLectures()}
  }
  const n=selected().length
- $('#count').textContent=chosen.size+' lectures selected · '+n+' unique questions · '+new Set(groups.flatMap(x=>x.ids)).size+' available'
+ $('#count').textContent=chosen.size+' lectures selected · '+n+' unique questions · '+new Set(groups.filter(eligible).flatMap(x=>x.ids)).size+' in this pool'
  $('#start').disabled=!n
 }
 function builder(){
