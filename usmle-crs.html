@@ -211,7 +211,7 @@ body:has(#exam:not([hidden])) .pomopanel{top:auto!important;bottom:75px}
 <p>Grant the current CRS set, including related questions and images. Access is separate from the full bank. Use Update CRS set for an existing student. It preserves their local history and adds newly aligned material. Leave this page open until confirmation.</p>
 <label>Approved student email <input type="email" id="recipient" required autocomplete="off"></label>
 <div class="row"><button id="checkScope">Check access</button><button class="primary" id="assign">Grant CRS only</button><button id="refreshScope">Update CRS set</button><button id="withdraw">Revoke CRS access</button></div>
-<p id="shareStatus" role="status"></p></details>
+<p id="autoStatus" role="status"></p><p id="shareStatus" role="status"></p></details>
 </div>
 <div id="desk" hidden>
 <nav aria-label="Mehlman dashboard"><strong class="brand"><span class="jjWordmark" role="img" aria-label="JJ QBank"></span></strong><button id="switchBank">‹　Question Banks</button><b>Mehlman<br>Step 1 QBank</b>
@@ -289,7 +289,7 @@ function clearItem(){
  urls.forEach(u=>URL.revokeObjectURL(u));urls=[];$('article').replaceChildren()
 }
 function reset(){
- grantStop?.();grantStop=null;scopeOwner=false
+ grantStop?.();grantStop=null;$('#autoStatus').textContent='';scopeOwner=false
  $('#recipient').value='';$('#shareStatus').textContent='';$('#sharePanel').hidden=true;$('#sharePanel').open=false
  $('#checkScope').disabled=$('#refreshScope').disabled=$('#assign').disabled=$('#withdraw').disabled=false
  page='banks';activeName='';for(const id of ['#testName','#testQuery','#testState'])$(id).value='';$('#term').value='';$('#outcome').value=''
@@ -428,6 +428,7 @@ async function refreshList(ctx=channel,force=false){
  if(key)showList(list)
  }
  await privateAdditions(ctx)
+ if(key&&ctx===channel)void syncAssigned(ctx)
  if(valid(ctx.g)&&channel===ctx)$('#sync').textContent='Lecture list up to date · '+new Set(ctx.list.flatMap(x=>x.ids)).size+' questions'
  }catch{
  if(valid(ctx.g)&&channel===ctx)$('#sync').textContent='Update unavailable. Keeping the saved list and retrying automatically.'
@@ -1013,7 +1014,7 @@ function activate(k,r,list){
  $('#sharePanel').hidden=!scopeOwner
  $('#subject').add(new Option('All CRS subjects',''))
  for(const s of new Set(groups.map(x=>x.subject)))$('#subject').add(new Option(s,s))
- $('#subject').value='Anatomy';builder();touch()
+ $('#subject').value='Anatomy';builder();touch();if(scopeOwner)void syncAssigned(channel)
 }
 function scopedFolder(root,prefix){
  const ids=new Set()
@@ -1048,7 +1049,7 @@ async function openStudent(u,g){
  const db=await database()
  if(!valid(g))return
  const grant=db.child('grants/'+u.uid)
- let opening=false,identity=null
+ let opening=false,identity=null,stopIndex=null
  const close=()=>{if(valid(g)){try{localStorage.removeItem('jj-crs-tile-'+u.uid)}catch{}reset()}}
  const receive=async snap=>{
  if(!valid(g))return
@@ -1068,10 +1069,30 @@ async function openStudent(u,g){
  channel={bank:data.bank,g,student:true}
  $('#sync').textContent='Assigned CRS lectures · '+data.bank.length+' questions'
  activate(k,r,list)
+ const node=r.child('index'),ctx=channel
+ let last=JSON.stringify(data),seq=0
+ const update=async snapshot=>{
+ const serial=++seq
+ if(!valid(g)||channel!==ctx)return
+ if(!snapshot.val())return close()
+ try{
+ const changed=await read({child:()=>({get:async()=>snapshot})},'index',k)
+ if(!valid(g)||channel!==ctx||seq!==serial||JSON.stringify(changed)===last)return
+ if(changed.recipient!==u.uid||changed.kind!=='crs1'||changed.product&&changed.product!==crsProduct.id)throw Error()
+ const next=parseList(JSON.stringify(changed.mapping),changed.bank)
+ const allowed=new Set(next.flatMap(x=>x.ids))
+ if(ctx.bank.some(x=>!allowed.has(x.id)))throw Error()
+ ctx.bank=changed.bank;last=JSON.stringify(changed)
+ showList(next)
+ $('#sync').textContent='Assigned CRS lectures · '+allowed.size+' questions'
+ }catch{if(valid(g)&&ctx===channel)$('#sync').textContent='Could not verify update. Reopen the module to retry.'}
+ }
+ stopIndex=()=>node.off?.('value',update)
+ node.on?.('value',update,close)
  try{localStorage.setItem('jj-crs-tile-'+u.uid,'1')}catch{}
  }catch{close()}finally{secret?.fill(0)}
  }
- grantStop=()=>grant.off?.('value',receive)
+ grantStop=()=>{stopIndex?.();grant.off?.('value',receive)}
  grant.on('value',receive,close)
 }
 async function copyScope(source,sourceKey,dest,target,list,bank,check,notify,prior=null){
@@ -1139,12 +1160,46 @@ function scopePlan(existing,list,bank){
  !ids.size||ids.size>=bank.length||[...old].some(id=>!ids.has(id)))throw Error()
  return {mapping,added:[...ids].filter(id=>!old.has(id)),total:ids.size}
 }
-async function scopedAction(revoke,action='grant'){
- const email=$('#recipient').value.trim().toLowerCase(),g=generation
- const check=()=>{if(!valid(g)||!key||!scopeOwner||!channel?.version)throw Error()}
+async function syncAssigned(ctx){
+ if(!ctx||!key||!scopeOwner||ctx.student||!ctx.privateVersion||ctx!==channel||!valid(ctx.g)||ctx.syncing||ctx.synced===ctx.privateVersion||ctx.list!==groups)return
+ const version=ctx.privateVersion,list=groups
+ const current=()=>channel===ctx&&valid(ctx.g)&&scopeOwner&&key&&groups===list&&version===ctx.privateVersion
+ if(ctx.nextAttempt>Date.now()||$('#assign').disabled)return
+ ctx.syncing=true
+ const state=$('#autoStatus')
+ state.textContent='Checking assigned CRS sets…'
+ let updated=0,failed=0
+ try{
+ const db=await database()
+ const grants=(await db.child('grants').get()).val()||{}
+ for(const [id,grant] of Object.entries(grants)){
+ if(!current())return
+ if(!grant?.key||!grant.email||id===uid||!/^[-a-zA-Z0-9_]{1,128}$/.test(id))continue
+ try{
+ const prefix=await scopePath(grant.key)
+ if(!current())return
+ // A legacy full-bank grant has no per-recipient CRS index.
+ if(!(await db.child('v1').child(prefix+'_index').get()).val())continue
+ if(!current())return
+ const result=await scopedAction(false,'refresh',{id,grant,current})
+ if(!result)failed++
+ else if(result==='updated')updated++
+ }catch{failed++}
+ }
+ if(!current())return
+ if(failed)throw Error()
+ ctx.synced=version
+ state.textContent=updated?'Updated '+updated+' assigned CRS set(s).':'Assigned CRS sets checked.'
+ }catch{
+ if(current()){ctx.nextAttempt=Date.now()+90000;state.textContent='Student sync incomplete. Retrying while unlocked.'}
+ }finally{ctx.syncing=false}
+}
+async function scopedAction(revoke,action='grant',auto=null){
+ const email=auto?auto.grant.email:$('#recipient').value.trim().toLowerCase(),g=generation
+ const check=()=>{if((auto&&!auto.current())||!valid(g)||!key||!scopeOwner||!channel?.version)throw Error()}
  let stage='Checking owner session'
- const notify=text=>{stage=text;if(valid(g))$('#shareStatus').textContent=text}
- if(!email||!$('#recipient').reportValidity())return
+ const notify=text=>{stage=text;if(!auto&&valid(g))$('#shareStatus').textContent=text}
+ if(!email||(!auto&&!$('#recipient').reportValidity())||$('#assign').disabled)return
  $('#checkScope').disabled=$('#refreshScope').disabled=$('#assign').disabled=$('#withdraw').disabled=true
  try{
  check()
@@ -1160,17 +1215,19 @@ async function scopedAction(revoke,action='grant'){
  notify('Checking existing USMLE access')
  const current=(await grant.get()).val()
  check()
+ if(auto&&(auto.id!==id||current?.key!==auto.grant.key||action!=='refresh'||revoke))return
  if(current){
  if(!current.key||current.email!==email){notify('Existing grant does not match. No changes made.');return}
  notify('Checking previously assigned bank')
  const {folder,data}=await locateScope(db.child('v1'),current.key,id)
  check()
  if(!revoke){
+ if(auto&&(data.revision>channel.privateVersion||!data.bank.length))return
  const list=groups,plan=scopePlan(data,list,channel.bank)
  const summary='CRS access confirmed for '+email+' · '+data.bank.length+' questions. '
  const changed=JSON.stringify(plan.mapping)!==JSON.stringify(data.mapping)
  if(action!=='refresh'||(!changed&&!plan.added.length)){
- notify(summary+(plan.added.length?plan.added.length+' new questions available.':changed?'Lecture assignments can be updated.':'Up to date.'));return
+ notify(summary+(plan.added.length?plan.added.length+' new questions available.':changed?'Lecture assignments can be updated.':'Up to date.'));return 'same'
  }
  if(!folder.child||!(await db.child('v1').child((await scopePath(current.key))+'_index').get()).val())throw Error()
  const verify=async()=>{
@@ -1184,8 +1241,8 @@ async function scopedAction(revoke,action='grant'){
  await verify()
  await copyScope(ref,key,db.child('v1'),id,list,channel.bank,check,notify,{token:current.key,data,plan,verify})
  check()
- notify('Updated '+email+' to '+plan.total+' CRS questions. Reopen the module to see changes.')
- return
+ notify('Updated '+email+' to '+plan.total+' CRS questions.')
+ return 'updated'
  }
  notify('Revoking CRS access')
  const result=await grant.transaction(old=>old?.key===current.key&&old.email===email?null:undefined)
@@ -1194,12 +1251,12 @@ async function scopedAction(revoke,action='grant'){
  try{await folder.remove([...data.bank.map(x=>'q'+x.id),...(data.assets||[])])}catch{notify('Access revoked. Encrypted copy cleanup pending.')}
  return
  }
- if(revoke||action!=='grant'){notify('No matching grant.');return}
+ if(auto||revoke||action!=='grant'){notify('No matching grant.');return}
  async function approvedRecipient(){
  notify('Verifying student approval')
  const snap=await users.doc(id).get({source:'server'})
  check()
- if(!approved(snap)||snap.data().email?.toLowerCase()!==email)throw Object.assign(Error(),{code:'not-approved'})
+ if(!approved(snap)||(auto&&snap.data().approved!==true)||snap.data().email?.toLowerCase()!==email)throw Object.assign(Error(),{code:'not-approved'})
  }
  await approvedRecipient()
  const list=groups,version=channel.version
