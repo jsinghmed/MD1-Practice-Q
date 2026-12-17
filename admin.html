@@ -90,9 +90,10 @@ tr.det td{background:#fafbfc;white-space:normal}
       if (!ADMINS.includes((u.email||"").toLowerCase())) { msg(`<p><b>${esc(u.email)}</b> isn't an admin account.</p><button id="so">Use a different account</button>`); document.getElementById("so").onclick = ()=>auth.signOut(); return; }
       if (u.emailVerified && auth.currentUser === u && !window.jjUsmleOwner) {
         window.jjUsmleOwner = u.uid;
-        import("./usmle-viewer.js?v=d117f3d").then(({mount}) => mount(auth,
-          "c7d9153f9ae648f1a03e67afba7a14247d17f3247e86ffd802d96ef6012a724c",
-          document.querySelector("header"))).catch(() => { window.jjUsmleOwner = null; });
+        import("./usmle-viewer.js?v=d117f3d").then(({mount}) => {
+          const owners = ["c7d9153f9ae648f1a03e67afba7a14247d17f3247e86ffd802d96ef6012a724c","871e1dd00a0338f65c3546f7f02f960f094b52ca1bc5d27166067487e1037f55"];
+          return Promise.all(owners.map(hash => mount(auth, hash, document.querySelector("header"))));
+        }).catch(() => { window.jjUsmleOwner = null; });
       }
       msg("Loading users…");
       db.collection("classStats").doc("v1").get().then(d=>{ CLS = d.exists ? d.data() : {}; if (users.length) render(); }).catch(()=>{ CLS = {}; });
