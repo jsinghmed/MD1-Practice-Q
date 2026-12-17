@@ -858,6 +858,35 @@ function activate(k,r,list){
  for(const s of new Set(groups.map(x=>x.subject)))$('#subject').add(new Option(s,s))
  $('#subject').value='Anatomy';builder();touch()
 }
+function scopedFolder(root,prefix){
+ const ids=new Set()
+ function path(id){
+ if(!/^(index|q[0-9]+|i[-a-zA-Z0-9_]+)$/.test(id))throw Error()
+ return prefix+'_'+id
+ }
+ return {
+ child(id){return root.child(path(id))},
+ async update(data){
+ const changes={}
+ for(const [id,v] of Object.entries(data)){changes[path(id)]=v;ids.add(id)}
+ await root.update(changes)
+ },
+ async remove(extra=[]){
+ const changes={}
+ for(const id of [...ids,...extra,'index'])changes[path(id)]=null
+ await root.update(changes)
+ }
+ }
+}
+async function locateScope(root,token,recipient){
+ const prefix=await scopePath(token),k=await aes(unpack(token))
+ let folder=scopedFolder(root,prefix)
+ const exists=(await folder.child('index').get()).val()
+ if(exists==null)folder=root.child(prefix)
+ const data=await read(folder,'index',k)
+ if(data.kind!=='crs1'||data.recipient!==recipient)throw Error()
+ return {folder,data,k}
+}
 async function openStudent(u,g){
  const db=await database()
  if(!valid(g))return
@@ -873,8 +902,7 @@ async function openStudent(u,g){
  let secret
  try{
  secret=unpack(value.key)
- const r=db.child('v1').child(await scopePath(value.key)),k=await aes(secret)
- const data=await read(r,'index',k)
+ const {folder:r,data,k}=await locateScope(db.child('v1'),value.key,u.uid)
  if(!valid(g))return
  if(data.recipient!==u.uid||data.kind!=='crs1')throw Error()
  const list=parseList(JSON.stringify(data.mapping),data.bank)
@@ -893,7 +921,7 @@ async function copyScope(source,sourceKey,dest,target,list,bank,check,notify){
  const token=b64bytes(raw)
  const k=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['encrypt'])
  raw.fill(0)
- const path=await scopePath(token),folder=dest.child(path)
+ const path=await scopePath(token),folder=scopedFolder(dest,path)
  const mapping=Object.fromEntries(list.map(x=>[x.label,x.ids]))
  const ids=new Set(list.flatMap(x=>x.ids))
  const subset=bank.filter(x=>ids.has(x.id)).map(({id,subject,system,topic})=>({id,subject,system,topic}))
@@ -902,7 +930,8 @@ async function copyScope(source,sourceKey,dest,target,list,bank,check,notify){
  async function batch(names,question){
  for(let n=0;n<names.length;n+=8){
  check()
- notify((question?'Questions ':'Images ')+n+' / '+names.length)
+ const batchName=(question?'questions ':'images ')+(n+1)+'–'+Math.min(n+8,names.length)+' of '+names.length
+ notify('Reading '+batchName)
  const data={}
  await Promise.all(names.slice(n,n+8).map(async id=>{
  const bytes=await read(source,id,sourceKey,false)
@@ -917,16 +946,19 @@ async function copyScope(source,sourceKey,dest,target,list,bank,check,notify){
  data[id]=await sealPart(k,id,bytes)
  }))
  check()
+ notify('Saving encrypted '+batchName)
  await folder.update(data)
  }
  }
  try{
  await batch([...ids].map(id=>'q'+id),true)
  await batch([...images],false)
- const payload=JSON.stringify({kind:'crs1',recipient:target,mapping,bank:subset})
+ notify('Saving encrypted CRS index')
+ const payload=JSON.stringify({kind:'crs1',recipient:target,mapping,bank:subset,assets:[...images]})
  const compressed=await new Response(new Blob([payload]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer()
  const box=await sealPart(k,'index',compressed)
  check();await folder.child('index').set(box)
+ notify('Verifying saved CRS index')
  const verify=await read(folder,'index',await aes(unpack(token)))
  if(verify.recipient!==target||verify.bank.length!==ids.size)throw Error()
  return {token,folder}
@@ -935,36 +967,43 @@ async function copyScope(source,sourceKey,dest,target,list,bank,check,notify){
 async function scopedAction(revoke){
  const email=$('#recipient').value.trim().toLowerCase(),g=generation
  const check=()=>{if(!valid(g)||!key||!scopeOwner||!channel?.version)throw Error()}
- const notify=text=>{if(valid(g))$('#shareStatus').textContent=text}
+ let stage='Checking owner session'
+ const notify=text=>{stage=text;if(valid(g))$('#shareStatus').textContent=text}
  if(!email||!$('#recipient').reportValidity())return
  $('#assign').disabled=$('#withdraw').disabled=true
  try{
  check()
  if(owners.has(await hash(email)))throw Error()
  const users=app.firestore().collection('users')
+ notify('Looking up student account')
  const matches=await users.where('email','==',email).get({source:'server'})
  check()
  if(matches.docs.length!==1){notify('No unique account found. The student must first sign in to JJ QBank.');return}
  const doc=matches.docs[0],id=doc.id
  if(!/^[-a-zA-Z0-9_]{1,128}$/.test(id)||id===uid)throw Error()
  const db=await database(),grant=db.child('grants/'+id)
+ notify('Checking existing USMLE access')
  const current=(await grant.get()).val()
  check()
- if(revoke){
- if(!current?.key||current.email!==email){notify('No matching grant.');return}
- const folder=db.child('v1').child(await scopePath(current.key))
- const proof=await read(folder,'index',await aes(unpack(current.key)))
- if(proof.kind!=='crs1'||proof.recipient!==id)throw Error()
+ if(current){
+ if(!current.key||current.email!==email){notify('Existing grant does not match. No changes made.');return}
+ notify('Checking previously assigned bank')
+ const {folder,data}=await locateScope(db.child('v1'),current.key,id)
  check()
+ if(!revoke){notify('CRS access confirmed for '+email+' · '+data.bank.length+' questions. No duplicate created.');return}
+ notify('Revoking CRS access')
  const result=await grant.transaction(old=>old?.key===current.key&&old.email===email?null:undefined)
  if(!result.committed)throw Error()
- notify('CRS access revoked.');await folder.remove().catch(()=>{});return
+ notify('CRS access revoked.')
+ try{await folder.remove([...data.bank.map(x=>'q'+x.id),...(data.assets||[])])}catch{notify('Access revoked. Encrypted copy cleanup pending.')}
+ return
  }
- if(current){notify('An existing USMLE grant was left unchanged.');return}
+ if(revoke){notify('No matching grant.');return}
  async function approvedRecipient(){
+ notify('Verifying student approval')
  const snap=await users.doc(id).get({source:'server'})
  check()
- if(!approved(snap)||snap.data().email?.toLowerCase()!==email)throw Error()
+ if(!approved(snap)||snap.data().email?.toLowerCase()!==email)throw Object.assign(Error(),{code:'not-approved'})
  }
  await approvedRecipient()
  const list=groups,version=channel.version
@@ -972,12 +1011,18 @@ async function scopedAction(revoke){
  try{await approvedRecipient();if(channel.version!==version)throw Error()}
  catch(e){await copy.folder.remove().catch(()=>{});throw e}
  check()
+ notify('Registering CRS access')
  const result=await grant.transaction(old=>old==null&&valid(g)&&scopeOwner?{email,key:copy.token}:undefined)
  if(!result.committed){await copy.folder.remove().catch(()=>{});throw Error()}
+ notify('Confirming grant with Firebase')
  const saved=(await grant.get()).val()
  if(saved?.email!==email||saved.key!==copy.token)throw Error()
  notify('CRS access confirmed for '+email+'. Use the direct USMLE link.')
- }catch{notify('Could not confirm the update. Check account approval and Firebase permissions.')}
+ }catch(e){
+ const code=String(e?.code||'').toLowerCase().replaceAll('_','-')
+ const reason=code==='not-approved'?'Student approval or account details changed.':code.includes('permission-denied')?'Firebase denied this operation.':code.includes('unavailable')||code.includes('network')?'Connection unavailable.':e?.name==='OperationError'?'Encrypted record could not be verified.':'Unable to verify this step.'
+ notify(stage+' — '+reason+' Access update unconfirmed.')
+ }
  finally{if(valid(g))$('#assign').disabled=$('#withdraw').disabled=false}
 }
 $('#assign').onclick=()=>scopedAction(false)
