@@ -6,10 +6,9 @@
 <main><div id="status" role="status">Checking access…</div>
 <form hidden><h1>CRS · Private practice</h1>
 <label>Local unlock file<input id="key" type="file" required></label>
-<label>Private CRS lecture list <span id="saved"></span><input id="map" type="file" accept=".json"></label>
-<small>Your original file is never uploaded. The lecture list is saved encrypted in this browser. Replace it here when a new batch arrives.</small>
+<small>Your key file stays on this device. Lectures update automatically after unlock.</small>
 <label><input type="checkbox" id="trust"> Remember access for this account on this private browser. Anyone with this signed-in profile can reopen practice.</label><button class="primary" id="unlock">Open lectures</button></form>
-<section id="builder" hidden><h1>Build a CRS block</h1><p>Choose one or more lectures. Shared questions appear once. Matches include study guide material and remain provisional.</p>
+<section id="builder" hidden><h1>Build a CRS block</h1><small id="sync" role="status"></small><p>Choose one or more lectures. Shared questions appear once. Matches include study guide material and remain provisional.</p>
 <div class="row"><select id="subject" aria-label="Windsor subject"></select><button id="all">Select visible</button><button id="none">Clear all</button></div>
 <div id="lectures"></div><p id="count"></p><div class="row"><label>Questions <input type="number" min="1" max="150" value="40" id="size" style="width:90px"></label><label><input type="checkbox" checked id="shuffle"> Shuffle</label><button class="primary" id="start">Start tutor block</button><button id="resume" hidden>Resume block</button></div></section>
 <section id="exam" hidden><div class="row"><button id="back">Lectures</button><b id="position"></b><button id="flag">Flag</button><span id="score"></span></div><div id="rail"></div><article></article><footer><button id="prev">Previous</button><span id="progress"></span><button id="next">Next</button></footer></section>
@@ -51,9 +50,9 @@ function clearItem(){
  urls.forEach(u=>URL.revokeObjectURL(u));urls=[];$('article').replaceChildren()
 }
 function reset(){
- generation++;watch?.();watch=null;clearTimeout(timer);clearItem()
+ channel=null;$('#sync').textContent='';generation++;watch?.();watch=null;clearTimeout(timer);clearItem()
  uid='';ref=key=null;groups=[];pool=[];chosen.clear();answers.clear();flags.clear()
- for(const s of ['#lectures','#rail','#subject','#progress','#position','#score','#count','#saved'])$(s).replaceChildren()
+ for(const s of ['#lectures','#rail','#subject','#progress','#position','#score','#count'])$(s).replaceChildren()
  $('#key').required=true;$('#trust').disabled=false;$('#forget').hidden=true;trusted=null;for(const s of ['#builder','#exam','#lock','form','#resume'])$(s).hidden=true
  $('form').reset();$('#unlock').disabled=false;$('#status').textContent='Access required. Sign in at JJ QBank with an approved owner account.'
 }
@@ -75,7 +74,7 @@ function device(id,operation,value){
 async function forget(){
  const id=uid;if(!id)return
  reset()
- try{await device(id,'delete');localStorage.removeItem('jj-crs-lectures-1-'+id);await enter(auth.currentUser,false)}
+ try{await device(id,'delete');localStorage.removeItem('jj-crs-lectures-1-'+id);localStorage.removeItem('jj-crs-lectures-1-'+id+'-feed');await enter(auth.currentUser,false)}
  catch{$('#status').textContent='Could not confirm removal. Clear this site’s storage on this browser.'}
 }
 $('#forget').onclick=forget
@@ -96,9 +95,7 @@ async function enter(u,auto=true){
  trusted=saved||null;$('#key').required=!trusted;$('#forget').hidden=!trusted
  $('#trust').checked=!!trusted;$('#trust').disabled=!!trusted
  $('form').hidden=false;$('#status').textContent=trusted?'Browser paired. Key file optional.':''
- let cached=false;try{cached=!!localStorage.getItem(cache())}catch{}
- $('#map').required=!cached;$('#saved').textContent=cached?'· saved, replacement optional':'· required on first use'
- if(auto&&trusted&&cached)$('form').requestSubmit()
+ if(auto&&trusted)$('form').requestSubmit()
  }catch{if(g===generation)reset()}
 }
 function parseList(text,bank){
@@ -119,17 +116,71 @@ async function localList(secret,file,bank,g){
  const a=JSON.parse(localStorage.getItem(cache()))
  return parseList(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:unpack(a.iv)},k,unpack(a.body))),bank)
  }
- if(file.size>100000)throw Error()
- const text=await file.text(),list=parseList(text,bank),iv=crypto.getRandomValues(new Uint8Array(12))
- const bytes=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},k,enc.encode(text)))
- if(valid(g))try{localStorage.setItem(cache(),JSON.stringify({iv:btoa(String.fromCharCode(...iv)),body:btoa(Array.from(bytes,x=>String.fromCharCode(x)).join(''))}))}catch{}
- return list
+ throw Error()
 }
+let channel=null
+async function feedKey(bank){
+ const fields=bank.map(x=>[x.id,x.subject,x.system,x.topic]).sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0)
+ const digest=await crypto.subtle.digest('SHA-256',enc.encode('jj-crs-index-v1\n'+JSON.stringify(fields)))
+ return aes(digest)
+}
+async function openFeed(data,ctx){
+ if(!Number.isSafeInteger(data.version)||data.version<1||typeof data.body!=='string'||data.body.length>180000)throw Error()
+ const raw=await crypto.subtle.decrypt({name:'AES-GCM',iv:unpack(data.iv),additionalData:enc.encode('jj-crs:'+data.version)},ctx.cipher,unpack(data.body))
+ return parseList(new TextDecoder().decode(raw),ctx.bank)
+}
+function showList(list){
+ const subject=$('#subject'),old=subject.value
+ groups=list;subject.replaceChildren();subject.add(new Option('All CRS subjects',''))
+ const subjects=new Set(groups.map(x=>x.subject))
+ for(const s of subjects)subject.add(new Option(s,s))
+ subject.value=subjects.has(old)||old===''?old:''
+ for(const label of chosen)if(!groups.some(x=>x.label===label))chosen.delete(label)
+ listLectures()
+}
+async function refreshList(ctx=channel,force=false){
+ if(!ctx||ctx!==channel||ctx.busy||!valid(ctx.g)||(!force&&Date.now()-ctx.last<30000))return
+ ctx.busy=true;ctx.last=Date.now()
+ const ctl=new AbortController(),timeout=setTimeout(()=>ctl.abort(),9000)
+ try{
+ const response=await fetch('./crs-lecture-feed.json',{cache:'no-store',credentials:'omit',signal:ctl.signal})
+ if(!response.ok)throw Error()
+ const data=await response.json()
+ if(data.version<ctx.version)throw Error()
+ if(data.version>ctx.version){
+ const list=await openFeed(data,ctx)
+ if(!valid(ctx.g)||ctx!==channel)return
+ ctx.version=data.version;ctx.list=list
+ try{localStorage.setItem(ctx.slot,JSON.stringify(data))}catch{}
+ if(key)showList(list)
+ }
+ if(valid(ctx.g)&&channel===ctx)$('#sync').textContent='Lecture list up to date · '+new Set(ctx.list.flatMap(x=>x.ids)).size+' questions'
+ }catch{
+ if(valid(ctx.g)&&channel===ctx)$('#sync').textContent='Update unavailable. Keeping the saved list and retrying automatically.'
+ }finally{clearTimeout(timeout);ctx.busy=false}
+}
+async function startFeed(secret,bank,g){
+ const cipher=await feedKey(bank)
+ if(!valid(g))throw Error()
+ const ctx={cipher,bank,g,version:0,last:0,slot:cache()+'-feed'}
+ try{
+ const data=JSON.parse(localStorage.getItem(ctx.slot))
+ ctx.list=await openFeed(data,ctx);ctx.version=data.version
+ }catch{try{ctx.list=await localList(secret,null,bank,g)}catch{}}
+ if(!valid(g))throw Error()
+ channel=ctx
+ await refreshList(ctx,true)
+ if(!ctx.list||!valid(g)||channel!==ctx){if(channel===ctx)channel=null;throw Error()}
+ return ctx.list
+}
+window.addEventListener('focus',()=>{if(key)refreshList()})
+window.addEventListener('visibilitychange',()=>{if(key&&!document.hidden)refreshList()})
+setInterval(()=>{if(key&&!document.hidden)refreshList()},120000)
 $('form').onsubmit=async e=>{
  e.preventDefault();const g=generation;if(!valid(g)||$('#unlock').disabled)return
  $('#unlock').disabled=true;let raw,secret
  try{
- const f=$('#key').files[0],file=$('#map').files[0]
+ const f=$('#key').files[0]
  $('#status').textContent='Opening encrypted index…'
  if(!trusted&&f?.size!==43)throw Error()
  if(f)
@@ -140,7 +191,7 @@ $('form').onsubmit=async e=>{
  secret=new Uint8Array(await read(r,'ownerKey',access,false))
  const k=await aes(secret),bank=await read(r,'index',k)
  if(!valid(g))return
- const list=await localList(secret,file,bank,g)
+ const list=await startFeed(secret,bank,g)
  if(!valid(g))return
  if(remember&&raw){
  try{await device(uid,'put',access);if(valid(g))$('#forget').hidden=false}catch{if(valid(g))alert('This browser could not save access. Practice is available for this session.')}
@@ -150,7 +201,7 @@ $('form').onsubmit=async e=>{
  $('#subject').add(new Option('All CRS subjects',''))
  for(const s of new Set(groups.map(x=>x.subject)))$('#subject').add(new Option(s,s))
  $('#subject').value='Anatomy';builder();touch()
- }catch{if(valid(g))$('#status').textContent='Unable to open. Check your connection, JJ-USMLE.key and private lecture JSON. Reselect both files if needed.'}
+ }catch{if(valid(g))$('#status').textContent='Unable to open. Check your connection and JJ-USMLE.key, then retry.'}
  finally{raw?.fill(0);secret?.fill(0);if(valid(g))$('#unlock').disabled=false}
 }
 function selected(){return [...new Set(groups.filter(x=>chosen.has(x.label)).flatMap(x=>x.ids))]}
@@ -167,6 +218,7 @@ function listLectures(){
  $('#start').disabled=!n
 }
 function builder(){
+ if(key)refreshList()
  clearItem();$('#exam').hidden=true;$('#builder').hidden=false;$('#resume').hidden=!pool.length
  listLectures();window.scrollTo(0,0)
 }
