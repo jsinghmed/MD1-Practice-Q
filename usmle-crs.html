@@ -135,8 +135,60 @@ body>header{background:#0f2236;padding-block:8px}
 #bottom{padding-block:4px;font-size:12px}
 @media(max-width:820px){#desk .brand .jjWordmark{width:94px}#desk .brand{padding:5px 8px}#blockName .jjWordmark{width:80px}#bottom .modeLabel{display:none}#bottom{font-size:11px}.jjTitle .jjWordmark{width:120px}.jjTitle{gap:9px}.jjTitle>span:last-child{padding-left:9px;font-size:12px}}
 @media(max-width:390px){.jjTitle>span:last-child{display:none}#bottom button{padding-inline:5px!important}}
+
+#pomoYT{position:fixed;left:-10000px;top:0;width:200px;height:200px;overflow:hidden;pointer-events:none}
+.pomoSlot{display:inline-flex;align-items:center}
+.pomopill{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:16px;border:1.5px solid var(--line2);background:var(--card);color:var(--text);font:inherit;font-size:13px;font-weight:600;cursor:pointer;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pomopill.run{border-color:#1f4e79;color:#1f4e79}
+:root:not([data-theme="light"]) .pomopill.run{border-color:#7fb0e0;color:#a9cbef}
+.pomopill.brk.run{border-color:#2e9d5b;color:#2e9d5b}
+.pomopill .pn{display:inline-flex;animation:pmpulse 1.6s ease-in-out infinite}
+@keyframes pmpulse{50%{opacity:.35}}
+.uslot .pomopill{background:transparent;border-color:rgba(255,255,255,.55);color:#fff;height:34px;margin:0 6px}
+.uslot .pomopill.run,.uslot .pomopill.brk.run{border-color:#fff;color:#fff}
+.pomopanel{position:fixed;z-index:9000;width:320px;background:var(--card);color:var(--text);border:1px solid var(--line2);border-radius:12px;padding:16px;box-shadow:0 12px 32px rgba(0,0,0,.18);font-size:13px;font-family:inherit}
+.pomomodes{display:flex;gap:4px;margin-bottom:12px}
+.pomomodes button,.pomoctl button,.pmform button,.pomofoot button,.pmchips button{font:inherit;font-size:12.5px;border:1px solid var(--line2);background:none;color:var(--text);border-radius:7px;padding:6px 10px;cursor:pointer}
+.pomomodes button{flex:1}
+.pomomodes button.on,.pomoctl .pgo,.pmchips button.on{background:#1f4e79;border-color:#1f4e79;color:#fff}
+.pomobig{text-align:center;font-size:46px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:1px;line-height:1.1}
+.pomoadj{display:flex;align-items:center;justify-content:center;gap:10px}
+.pomoadj .pomobig{flex:0 1 auto;min-width:132px}
+.pomoadj button{font:inherit;font-size:12.5px;font-variant-numeric:tabular-nums;border:1px solid var(--line2);background:none;color:var(--text);border-radius:999px;width:38px;height:30px;cursor:pointer;flex:none;opacity:.75}
+.pomoadj button:hover{opacity:1;border-color:#1f4e79}
+.pomolab{text-align:center;color:var(--muted);font-size:12px;margin:2px 0 12px}
+.pomoctl{display:flex;gap:8px;justify-content:center;margin-bottom:14px}
+.pomoctl .pgo{padding:6px 24px}
+.pomomus{border-top:1px solid var(--line2);padding-top:12px}
+.pmh{display:flex;align-items:center;gap:7px;margin-bottom:8px} .pmh b{font-weight:600}
+.pmsw{margin-left:auto;font-size:12px;color:var(--muted);display:flex;align-items:center;gap:4px}
+.pmnow{display:flex;align-items:center;gap:10px;background:rgba(127,127,127,.09);border-radius:8px;padding:8px 10px}
+.pmnow>div:first-child{flex:1;min-width:0} .pmbtns{display:flex;align-items:center;gap:6px;flex:none} .pmbtn.pmsk{width:28px;height:28px;background:transparent;color:inherit;border:1px solid rgba(127,127,127,.35);display:grid;place-items:center;padding:0} .pmbtn.pmsk:hover{border-color:#1f4e79;color:#1f4e79}
+.pmseek{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums} .pmseek span{min-width:36px} .pmseek span:last-child{text-align:right} #pmSeek{flex:1;margin:0;accent-color:#1f4e79} #pmSeek:disabled{opacity:.45} .pmt{font-weight:600} .pms{font-size:12px;color:var(--muted)} .pmerr{color:var(--red)}
+.pmbtn{width:34px;height:34px;border-radius:50%;border:none;background:#1f4e79;color:#fff;font-size:12px;cursor:pointer;flex:none}
+.pmvolr{display:flex;align-items:center;gap:8px;margin:10px 0 6px;color:var(--muted)} #pmVol{flex:1;width:auto;margin:0}
+.pmchips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px} .pmchips button{border-radius:14px;padding:4px 10px;font-size:12px}
+.pmpick{margin-bottom:8px} .pmpick select{width:100%;font:inherit;font-size:12.5px;padding:6px 8px;border:1px solid var(--line2);border-radius:7px;background:var(--card);color:var(--text);cursor:pointer}
+.pmform{display:flex;gap:6px} .pmform input{flex:1;min-width:0;font:inherit;font-size:12.5px;padding:6px 8px;border:1px solid var(--line2);border-radius:7px;background:transparent;color:var(--text)}
+.pomofoot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line2);margin-top:12px;padding-top:10px;font-size:12px;color:var(--muted)} .pomofoot b{color:var(--text)}
+.pomolens{display:grid;gap:6px;margin-top:8px;font-size:12.5px} .pomolens input{width:56px;font:inherit;padding:3px 6px;border:1px solid var(--line2);border-radius:6px;background:transparent;color:var(--text);margin:0 4px}
+@media (max-width:700px){ .pomopill .pt{display:none} }
+
+
+
+body{--card:white;--line2:#ccd5e0;--text:#22354b;--muted:#526881;--red:#ad3429}
+body>header a{margin-left:0}
+body>header .pomoSlot{margin-left:auto}
+.moduleSwitch{background:#ffffff14;color:white;border-color:#ffffff80;cursor:pointer;padding:6px 10px;font-size:14px}
+.moduleSwitch option,.moduleSwitch optgroup{background:white;color:#183a60}
+.pomopanel{max-width:calc(100vw - 16px);max-height:calc(100dvh - 90px);overflow:auto}
+#bottom .pomopill{display:inline-flex;align-items:center;border:1px solid #ffffff90;border-radius:18px;padding:4px 10px;color:white}
+body:has(#exam:not([hidden])) .pomopanel{top:auto!important;bottom:75px}
+#bottom{gap:10px}
+@media(max-width:820px){#bottom{flex-wrap:wrap;gap:4px}#bottom .pomopill{padding:4px}#bottom .moduleSwitch{font-size:12px;padding:5px;max-width:88px}#bottom button{padding-inline:5px}body:has(#exam:not([hidden])) .pomopanel{bottom:106px;max-height:calc(100dvh - 120px)}body>header{gap:7px}body>header .moduleSwitch{font-size:13px}}
+@media(max-width:480px){body>header .jjTitle span:last-child{display:none}body>header a{font-size:12px}#bottom .pomopill .pt{display:none}}
 </style>
-<header><b class="jjTitle"><span class="jjWordmark" role="img" aria-label="JJ QBank"></span><span>USMLE</span></b><a href="./">Back to QBank</a><button id="forget" hidden>Forget this browser</button><button id="lock" hidden>Lock</button></header>
+<header><b class="jjTitle"><span class="jjWordmark" role="img" aria-label="JJ QBank"></span><span>USMLE</span></b><span class="pomoSlot uslot"></span><select class="moduleSwitch" id="md1Switch" aria-label="Switch MD1 module"><option value="">Modules ▾</option><optgroup label="MD1"><option value="crs">CRS</option><option value="fbs">FBS</option><option value="msk">MSK</option><option value="gen">Genetics</option><option value="eth">Ethics</option><option value="pbmr">PBMR</option></optgroup></select><a href="./" aria-label="JJ QBank home">Home</a><button id="forget" hidden>Forget this browser</button><button id="lock" hidden>Lock</button></header>
 <main><small id="saved" role="status"></small><div id="status" role="status">Checking access…</div>
 <form hidden autocomplete="off"><h1>CRS · Private practice</h1>
 <label>Paste unlock key<input type="password" id="localPaste" autocomplete="new-password" spellcheck="false" autocapitalize="none" autocorrect="off" placeholder="Paste the contents of JJ-USMLE.key" style="display:block;width:100%;margin-top:6px"></label>
@@ -191,9 +243,10 @@ body>header{background:#0f2236;padding-block:8px}
 </div></div>
 <div id="panes"><article></article><div id="divider" title="Drag to resize" hidden></div><section id="explain" hidden><div class="tab"><b>Explanation</b></div><div id="reasonText"></div><div id="classification"></div></section></div>
 <div id="tray" hidden><button id="dismiss" aria-label="Close tool">×</button><div id="tool"></div></div>
-<div id="bottom"><div><b id="blockName"><span class="jjWordmark" role="img" aria-label="JJ QBank"></span></b><span class="modeLabel">Step 1 · Tutor　</span><span id="clock">00:00:00</span></div><div id="stats"><span id="progress"></span> · <span id="score"></span></div><button id="review">Review</button><button id="back">◼　Back</button></div>
+<div id="bottom"><div><b id="blockName"><span class="jjWordmark" role="img" aria-label="JJ QBank"></span></b><span class="modeLabel">Step 1 · Tutor　</span><span id="clock">00:00:00</span></div><span class="pomoSlot uslot"></span><select class="moduleSwitch" id="examSwitch" aria-label="Switch MD1 module"><option value="">Modules ▾</option><optgroup label="MD1"><option value="crs">CRS</option><option value="fbs">FBS</option><option value="msk">MSK</option><option value="gen">Genetics</option><option value="eth">Ethics</option><option value="pbmr">PBMR</option></optgroup></select><div id="stats"><span id="progress"></span> · <span id="score"></span></div><button id="review">Review</button><button id="back">◼　Back</button></div>
 </div></section>
 <dialog><div style="position:sticky;left:0;top:0;width:fit-content"><button id="close">Close figure</button> <button id="reduce" aria-label="Zoom out">−</button> <button id="magnify" aria-label="Zoom in">+</button></div><img alt="Enlarged figure"></dialog></main>
+<script src="pomo.js?v=8"></script>
 <script src="firebase-config.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -730,7 +783,7 @@ function stemText(p,text,id){
  }
 }
 window.addEventListener('keydown',e=>{
- if(!key||$('#exam').hidden||$('dialog').open||e.altKey||e.metaKey||e.ctrlKey)return
+ if(e.target.closest?.('.pomopanel,.pomopill')||!key||$('#exam').hidden||$('dialog').open||e.altKey||e.metaKey||e.ctrlKey)return
  if(e.key==='Escape'){dismiss();return}
  if(!$('#tray').hidden||e.target.matches('input,select,textarea'))return
  const k=e.key.toUpperCase()
@@ -892,7 +945,7 @@ async function openStudent(u,g){
  if(!valid(g))return
  const grant=db.child('grants/'+u.uid)
  let opening=false,identity=null
- const close=()=>{if(valid(g))reset()}
+ const close=()=>{if(valid(g)){try{localStorage.removeItem('jj-crs-tile-'+u.uid)}catch{}reset()}}
  const receive=async snap=>{
  if(!valid(g))return
  const value=snap.val()
@@ -911,6 +964,7 @@ async function openStudent(u,g){
  channel={bank:data.bank,g,student:true}
  $('#sync').textContent='Assigned CRS lectures · '+data.bank.length+' questions'
  activate(k,r,list)
+ try{localStorage.setItem('jj-crs-tile-'+u.uid,'1')}catch{}
  }catch{close()}finally{secret?.fill(0)}
  }
  grantStop=()=>grant.off?.('value',receive)
@@ -1028,5 +1082,22 @@ async function scopedAction(revoke){
 $('#assign').onclick=()=>scopedAction(false)
 $('#withdraw').onclick=()=>scopedAction(true)
 
+async function changeModule(e){
+ const control=e.target,id=control.value
+ control.value=''
+ if(!['fbs','msk','crs','eth','gen','pbmr'].includes(id))return
+ const g=generation
+ if(key&&active){
+ if(!journal){alert('This block cannot be saved. Stay on this page to keep your answers.');return}
+ checkpoint()
+ await writing
+ if(!valid(g))return
+ if($('#saved').textContent!=='Saved on this browser'){alert('Wait for your block to finish saving before switching modules.');return}
+ }
+ try{sessionStorage.setItem('jj-skip-splash','1')}catch{}
+ location.assign('./#md1-'+id)
+}
+$('#md1Switch').onchange=changeModule
+$('#examSwitch').onchange=changeModule
 auth?.onAuthStateChanged(u=>enter(u))
 </script></html>
