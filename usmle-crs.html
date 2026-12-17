@@ -202,8 +202,8 @@ body:has(#exam:not([hidden])) .pomopanel{top:auto!important;bottom:75px}
 <h1>Question Banks</h1>
 <div class="tiles">
 <button id="mehl" class="bank"><span><b>Mehlman</b><span id="bankTotals"></span><strong>Open dashboard →</strong></span><span id="dial"></span></button>
-<a class="bank" href="https://coursology-qbank.com/qbanks/usmle1/dashboard/previous-tests" target="_blank" rel="noopener noreferrer"><span><b>UWorld</b>Step 1 · Coursology<br>Separate sign-in may be required<strong>Previous tests ↗</strong></span></a>
-</div>
+<button hidden class="bank" id="uwTile"><span><b>UWorld</b>Step 1 · Private CRS<strong>Open bank →</strong></span></button>
+</div><section hidden id="uwPanel" class="card"></section>
 <h2>Mehlman · Step 1 QBank</h2>
 <div class="quick"><button id="recent">Previous tests</button><button id="lookup">Find a question</button><button id="make">Create test</button></div>
 <div id="continueBank"></div>
@@ -288,7 +288,199 @@ function clearItem(){
  epoch++;$('dialog').close();$('dialog img').removeAttribute('src')
  urls.forEach(u=>URL.revokeObjectURL(u));urls=[];$('article').replaceChildren()
 }
+async function uwKey(secret){
+ const seed=await crypto.subtle.importKey('raw',secret,'HKDF',false,['deriveKey'])
+ return crypto.subtle.deriveKey({name:'HKDF',hash:'SHA-256',salt:enc.encode('jjqbank/owner'),info:enc.encode('uworld/step1/v1')},seed,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])
+}
+function uwValidate(q){
+ const str=x=>typeof x==='string'&&x.trim().length>0
+ const blocks=a=>Array.isArray(a)&&a.some(str)&&a.every(b=>str(b)||(b&&typeof b.image==='string'&&/^data:image\/(png|jpeg|webp|gif);base64,[A-Za-z0-9+/]+=*$/.test(b.image)&&str(b.alt)))
+ if(typeof q.uid!=='string'||!/^coursology:uworld:step1:[0-9]+$/.test(q.uid)||q.review!=='verified-crs'||!Array.isArray(q.lectures)||!q.lectures.length||!q.lectures.every(str)||!blocks(q.stem)||!blocks(q.explanation)||!Array.isArray(q.options)||q.options.length<2||!q.options.every(blocks)||!Number.isInteger(q.correct)||!q.options[q.correct])throw Error('Invalid record')
+}
+async function uwPack(k,id,obj){
+ const raw=await new Response(new Blob([JSON.stringify(obj)]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer()
+ const out=await sealPart(k,id,raw)
+ if(out.length>8000000)throw Error('Oversize')
+ return out
+}
+async function uwStore(r,k,guard,batch=[]){
+ const id='uw1_catalog',root=r.child(id),old=(await root.get()).val()
+ const rows=old==null?[]:await read({child:()=>({get:()=>({val:()=>old})})},id,k)
+ if(!Array.isArray(rows)||batch.length>40)throw Error()
+ const pending=[]
+ for(const q of batch){
+  uwValidate(q)
+  const digest=await hash(JSON.stringify(q)),prior=rows.find(x=>x.uid===q.uid)
+  if(prior){if(prior.digest!==digest)throw Error('ID conflict');continue}
+  const part='uw1_'+crypto.randomUUID()
+  pending.push([part,await uwPack(k,part,q)])
+  rows.push({part,digest,uid:q.uid,lectures:q.lectures})
+ }
+ if(pending.length){
+  const next=await uwPack(k,id,rows)
+  for(const [part,value] of pending){
+   guard();await r.child(part).set(value)
+   if((await r.child(part).get()).val()!==value)throw Error()
+  }
+  guard()
+  const result=await root.transaction(v=>{guard();return v===old?next:undefined},undefined,false)
+  if(!result.committed)throw Error('Reload catalog')
+ }
+ guard();return rows
+}
+async function uwImportAll(r,k,check,batch,progress){
+ if(!Array.isArray(batch)||batch.length>200)throw Error('Invalid bundle')
+ const seen=new Set()
+ for(const q of batch){
+  uwValidate(q)
+  if(seen.has(q.uid))throw Error('Duplicate ID')
+  seen.add(q.uid)
+ }
+ check()
+ let rows=await uwStore(r,k,check)
+ for(const q of batch){
+  const prior=rows.find(x=>x.uid===q.uid)
+  if(prior&&prior.digest!==await hash(JSON.stringify(q)))throw Error('ID conflict')
+ }
+ for(let i=0;i<batch.length;i+=40){
+  check()
+  rows=await uwStore(r,k,check,batch.slice(i,i+40))
+  progress(Math.min(batch.length,i+40),batch.length)
+ }
+ return rows
+}
+function uwLocalVault(id,check){
+ const prefix='jj-uw-private-v1:'+id+':'
+ return {child(name){
+  if(!/^uw1_[a-z0-9-]+$/.test(name))throw Error()
+  const slot=prefix+name
+  return {
+   async get(){check();const value=await device(slot,'get');check();return {val:()=>value??null}},
+   async set(value){check();await device(slot,'put',value);check()},
+   async transaction(change){
+    if(!window.navigator?.locks)throw Error('Browser locks unavailable')
+    return window.navigator.locks.request(prefix+name,async()=>{
+     const before=(await this.get()).val(),after=change(before)
+     if(after===undefined)return {committed:false}
+     await this.set(after)
+     return {committed:true}
+    })
+   }
+  }
+ }}
+}
+function uwParse(text){
+ const start='const all=',end=', $=s=>document.querySelector'
+ const pos=text.indexOf(start),stop=text.indexOf(end,pos)
+ const a=JSON.parse(text.trimStart().startsWith('[')?text:pos>=0&&stop>pos?text.slice(pos+start.length,stop):'null')
+ if(!Array.isArray(a)||!a.length||a.length>200)throw Error()
+ return a
+}
+
+function uwMount(r,k,g){
+ const tile=$('#uwTile'),panel=$('#uwPanel')
+ let turn=0
+ const guard=()=>{if(!valid(g)||!scopeOwner||!key||ref!==r)throw Error()}
+ tile.hidden=false
+ tile.onclick=()=>{
+  guard();panel.hidden=!panel.hidden;panel.replaceChildren();const t=++turn
+  if(panel.hidden)return
+  const check=()=>{guard();if(t!==turn)throw Error()}
+  add(panel,'h2','UWorld · Private CRS')
+  add(panel,'p','Choose a JJQBank UWorld practice HTML file once. Questions are encrypted for this account on this browser. Keep your original file as a backup.')
+  const status=add(panel,'p','Opening private browser storage…'),file=add(panel,'input',''),body=add(panel,'div','')
+  file.type='file';file.accept='.json,.html';file.setAttribute('aria-label','Import verified UWorld CRS JSON')
+  const fail=()=>{status.textContent='Could not load this batch. Check browser storage and the JJQBank file. Reopen the bank to see any saved batches.'}
+  async function load(f){
+   file.disabled=true;body.replaceChildren();if(f)status.textContent='Checking private batch…'
+   try{
+    if(f&&f.size>64000000)throw Error()
+    const batch=f?uwParse(await f.text()):[]
+    if(!Array.isArray(batch)||batch.length>200)throw Error()
+    for(const q of batch){
+     uwValidate(q)
+     for(const b of [...q.stem,...q.options.flat(),...q.explanation])if(b.image){
+      const img=new Image();img.src=b.image;await img.decode()
+     }
+    }
+    check()
+    const vault=uwLocalVault(uid,check)
+    check()
+    const rows=await uwImportAll(vault,k,check,batch,(n,total)=>{status.textContent=n+' of '+total+' records processed.'})
+    check();status.textContent=rows.length+' verified questions · Choose a lecture or import a verified batch.'
+    if(!rows.length)return
+    const jump=add(body,'select','')
+    jump.setAttribute('aria-label','Go to question')
+    const filter=add(body,'select',''),view=add(body,'div','')
+    filter.setAttribute('aria-label','UWorld lecture')
+    add(filter,'option','All lectures').value=''
+    for(const l of [...new Set(rows.flatMap(x=>x.lectures))].sort())add(filter,'option',l).value=l
+    let seq=0
+    async function show(i){
+     const s=++seq
+     try{
+      check();view.replaceChildren()
+      const list=rows.filter(x=>!filter.value||x.lectures.includes(filter.value)),row=list[i]
+      if(i===0){
+       jump.replaceChildren()
+       list.forEach((x,j)=>add(jump,'option','Question '+(j+1)+' · '+x.uid.split(':').pop()).value=String(j))
+      }
+      jump.value=String(i)
+      const q=await read(vault,row.part,k)
+      if(await hash(JSON.stringify(q))!==row.digest)throw Error()
+      uwValidate(q);check();if(s!==seq)return
+      add(view,'h3',(i+1)+' / '+list.length+' · '+q.lectures.join(' · '))
+      function render(p,a){
+       for(const b of a)if(typeof b==='string'){for(const para of b.split('\n\n')){
+        if(!para.includes('\t')){add(p,'p',para).style.whiteSpace='pre-wrap';continue}
+        const box=add(p,'div','');box.style.overflow='auto';const table=add(box,'table','')
+        for(const row of para.split('\n')){const tr=add(table,'tr','');for(const v of row.split('\t'))add(tr,'td',v).style.padding='6px'}
+       }}
+       else{
+        const img=add(p,'img','');img.src=b.image;img.alt=b.alt;img.style.maxWidth='100%';img.style.cursor='zoom-in'
+        img.onclick=e=>{e.stopPropagation();check();const z=$('dialog img');z.src=b.image;z.style.width='min(84vw, 960px)';$('dialog').showModal()}
+       }
+      }
+      render(view,q.stem)
+      const answerSlot='uw1_answer-'+await hash(q.uid)
+      const prior=(await vault.child(answerSlot).get()).val()
+      let pick=prior?await read(vault,answerSlot,k):-1
+      check();if(s!==seq)return
+      const buttons=q.options.map((a,n)=>{
+       const line=add(view,'div','');line.style.marginBottom='12px'
+       const btn=add(line,'button',String.fromCharCode(65+n)+'. Select');render(line,a)
+       line.onclick=e=>{if(e.target!==btn&&!btn.disabled)btn.click()}
+       btn.onclick=()=>{pick=n;buttons.forEach((b,j)=>b.style.outline=j===n?'3px solid #2878bb':'');submit.disabled=false}
+       return btn
+      })
+      const submit=add(view,'button','Submit answer'),why=add(view,'section','')
+      submit.disabled=true
+      const explain=()=>{check();submit.disabled=true;buttons.forEach(b=>b.disabled=true)
+       add(why,'h3',(pick===q.correct?'Correct':'Incorrect')+' · Answer '+String.fromCharCode(65+q.correct));render(why,q.explanation)}
+      submit.onclick=async()=>{
+       if(pick<0)return
+       explain()
+       try{await vault.child(answerSlot).set(await uwPack(k,answerSlot,pick))}
+       catch{add(why,'small','Could not save this answer.')}
+      }
+      if(pick>=0){
+       explain()
+       buttons[pick].style.outline='3px solid #2878bb'
+       add(why,'button','Try again').onclick=async()=>{try{check();await vault.child(answerSlot).set(await uwPack(k,answerSlot,-1));check();if(seq===s)await show(i)}catch{fail()}}
+      }
+      if(i)add(view,'button','Previous').onclick=()=>show(i-1)
+      if(i+1<list.length)add(view,'button','Next').onclick=()=>show(i+1)
+     }catch{if(s===seq)fail()}
+    }
+    jump.onchange=()=>show(Number(jump.value));filter.onchange=()=>show(0);await show(0)
+   }catch{fail()}finally{file.value='';file.disabled=false}
+  }
+  file.onchange=()=>load(file.files[0]);return load()
+ }
+}
+
 function reset(){
+ $('#uwTile').hidden=true;$('#uwTile').onclick=null;$('#uwPanel').hidden=true;$('#uwPanel').replaceChildren()
  grantStop?.();grantStop=null;$('#autoStatus').textContent='';scopeOwner=false
  $('#recipient').value='';$('#shareStatus').textContent='';$('#sharePanel').hidden=true;$('#sharePanel').open=false
  $('#checkScope').disabled=$('#refreshScope').disabled=$('#assign').disabled=$('#withdraw').disabled=false
@@ -485,7 +677,7 @@ $('form').onsubmit=async e=>{
  try{await device(uid,'put',access);if(valid(g))$('#forget').hidden=false}catch{if(valid(g))alert('This browser could not save access. Practice is available for this session.')}
  }
  if(!valid(g))return
- await recover(secret,g,list);if(!valid(g))return;activate(k,r,list)
+ await recover(secret,g,list);const uw=await uwKey(secret);if(!valid(g))return;activate(k,r,list);uwMount(r,uw,g)
  }catch{if(valid(g))$('#status').textContent='Unable to open. Check your connection and JJ-USMLE.key, then retry.'}
  finally{raw?.fill(0);secret?.fill(0);if(valid(g))$('#unlock').disabled=false}
 }
