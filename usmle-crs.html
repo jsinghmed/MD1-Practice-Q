@@ -153,6 +153,11 @@ body>header{background:#0f2236;padding-block:8px}
 <h2>Mehlman · Step 1 QBank</h2>
 <div class="quick"><button id="recent">Previous tests</button><button id="lookup">Find a question</button><button id="make">Create test</button></div>
 <div id="continueBank"></div>
+<details hidden id="sharePanel" class="panel"><summary>Manage CRS student access</summary>
+<p>Grant the current CRS set, including related questions and images. Access is separate from the full bank. Leave this page open until confirmation.</p>
+<label>Approved student email <input type="email" id="recipient" required autocomplete="off"></label>
+<div class="row"><button class="primary" id="assign">Grant CRS only</button><button id="withdraw">Revoke CRS access</button></div>
+<p id="shareStatus" role="status"></p></details>
 </div>
 <div id="desk" hidden>
 <nav aria-label="Mehlman dashboard"><strong class="brand"><span class="jjWordmark" role="img" aria-label="JJ QBank"></span></strong><button id="switchBank">‹　Question Banks</button><b>Mehlman<br>Step 1 QBank</b>
@@ -229,6 +234,9 @@ function clearItem(){
  urls.forEach(u=>URL.revokeObjectURL(u));urls=[];$('article').replaceChildren()
 }
 function reset(){
+ grantStop?.();grantStop=null;scopeOwner=false
+ $('#recipient').value='';$('#shareStatus').textContent='';$('#sharePanel').hidden=true;$('#sharePanel').open=false
+ $('#assign').disabled=$('#withdraw').disabled=false
  page='banks';activeName='';for(const id of ['#testName','#testQuery','#testState'])$(id).value='';$('#term').value='';$('#outcome').value=''
  for(const id of ['#metrics','#bankTotals','#dial','#last','#hits','#continueBank','#continueHome','#quick','#subjects'])$(id).replaceChildren()
  journal=null;blocks=[];active='';$('#history').replaceChildren();$('#filter').value='all';$('#saved').textContent=''
@@ -238,7 +246,7 @@ function reset(){
  uid='';ref=key=null;groups=[];pool=[];chosen.clear();answers.clear();flags.clear()
  for(const s of ['#lectures','#rail','#subject','#progress','#position','#score','#count'])$(s).replaceChildren()
  $('#key').required=true;$('#trust').disabled=false;$('#forget').hidden=true;trusted=null;for(const s of ['#builder','#exam','#lock','form','#resume'])$(s).hidden=true
- $('form').reset();$('#unlock').disabled=false;$('#status').textContent='Access required. Sign in at JJ QBank with an approved owner account.'
+ $('form').reset();$('#unlock').disabled=false;$('#status').textContent='Access required. Sign in at JJ QBank with an approved account.'
 }
 function approved(s){return s.exists&&!s.metadata.fromCache&&!s.data().blocked&&s.data().approved!==false}
 function device(id,operation,value){
@@ -265,7 +273,8 @@ $('#forget').onclick=forget
 async function enter(u,auto=true){
  reset();const g=generation
  try{
- if(!u?.emailVerified||!u.email||!owners.has(await hash(u.email.toLowerCase())))return
+ if(!u?.emailVerified||!u.email)return
+ const owner=owners.has(await hash(u.email.toLowerCase()))
  const t=await u.getIdTokenResult()
  if(t.signInProvider!=='google.com'||t.claims.email_verified!==true)return
  const doc=app.firestore().collection('users').doc(u.uid)
@@ -273,6 +282,8 @@ async function enter(u,auto=true){
  if(!approved(snap)||g!==generation||auth.currentUser?.uid!==u.uid)return
  uid=u.uid
  watch=doc.onSnapshot(s=>{if(valid(g)&&!s.metadata.fromCache&&!approved(s))reset()},()=>{if(g===generation)reset()})
+ scopeOwner=owner
+ if(!owner){if(auto)await openStudent(u,g);else $('#status').textContent='Locked. Reload to check access.';return}
  let saved=null
  try{saved=await device(uid,'get')}catch{}
  if(!valid(g))return
@@ -323,7 +334,7 @@ function showList(list){
  listLectures();historyList()
 }
 async function refreshList(ctx=channel,force=false){
- if(!ctx||ctx!==channel||ctx.busy||!valid(ctx.g)||(!force&&Date.now()-ctx.last<30000))return
+ if(!ctx||ctx.student||ctx!==channel||ctx.busy||!valid(ctx.g)||(!force&&Date.now()-ctx.last<30000))return
  ctx.busy=true;ctx.last=Date.now()
  const ctl=new AbortController(),timeout=setTimeout(()=>ctl.abort(),9000)
  try{
@@ -361,7 +372,7 @@ window.addEventListener('focus',()=>{if(key)refreshList()})
 window.addEventListener('visibilitychange',()=>{if(key&&!document.hidden)refreshList()})
 setInterval(()=>{if(key&&!document.hidden)refreshList()},120000)
 $('form').onsubmit=async e=>{
- e.preventDefault();const g=generation;if(!valid(g)||$('#unlock').disabled)return
+ e.preventDefault();const g=generation;if(!scopeOwner||!valid(g)||$('#unlock').disabled)return
  $('#unlock').disabled=true;let raw,secret
  try{
  const f=$('#key').files[0]
@@ -381,10 +392,7 @@ $('form').onsubmit=async e=>{
  try{await device(uid,'put',access);if(valid(g))$('#forget').hidden=false}catch{if(valid(g))alert('This browser could not save access. Practice is available for this session.')}
  }
  if(!valid(g))return
- await recover(secret,g,list);if(!valid(g))return;key=k;ref=r;groups=list;$('form').reset();$('form').hidden=true;$('#lock').hidden=false;$('#status').textContent=''
- $('#subject').add(new Option('All CRS subjects',''))
- for(const s of new Set(groups.map(x=>x.subject)))$('#subject').add(new Option(s,s))
- $('#subject').value='Anatomy';builder();touch()
+ await recover(secret,g,list);if(!valid(g))return;activate(k,r,list)
  }catch{if(valid(g))$('#status').textContent='Unable to open. Check your connection and JJ-USMLE.key, then retry.'}
  finally{raw?.fill(0);secret?.fill(0);if(valid(g))$('#unlock').disabled=false}
 }
@@ -815,5 +823,150 @@ for(const e of ['pointerdown','keydown','scroll'])window.addEventListener(e,touc
 $('#lock').onclick=()=>enter(auth.currentUser,false)
 window.addEventListener('pagehide',reset)
 window.addEventListener('pageshow',e=>{if(e.persisted&&auth)enter(auth.currentUser,false)})
+let grantStop=null,scopeOwner=false
+const scopePath=async value=>'crs1_'+await hash('jj-crs-1/'+value)
+const b64bytes=bytes=>{
+ let result=''
+ for(let i=0;i<bytes.length;i+=8192)result+=String.fromCharCode(...bytes.subarray(i,i+8192))
+ return btoa(result)
+}
+async function sealPart(k,id,raw){
+ const iv=crypto.getRandomValues(new Uint8Array(12))
+ const payload=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:enc.encode(id)},k,raw)
+ const out=new Uint8Array(payload.byteLength+12);out.set(iv);out.set(new Uint8Array(payload),12)
+ return b64bytes(out)
+}
+function activate(k,r,list){
+ key=k;ref=r;groups=list;$('form').reset();$('form').hidden=true;$('#lock').hidden=false;$('#status').textContent=''
+ $('#sharePanel').hidden=!scopeOwner
+ $('#subject').add(new Option('All CRS subjects',''))
+ for(const s of new Set(groups.map(x=>x.subject)))$('#subject').add(new Option(s,s))
+ $('#subject').value='Anatomy';builder();touch()
+}
+async function openStudent(u,g){
+ const db=await database()
+ if(!valid(g))return
+ const grant=db.child('grants/'+u.uid)
+ let opening=false,identity=null
+ const close=()=>{if(valid(g))reset()}
+ const receive=async snap=>{
+ if(!valid(g))return
+ const value=snap.val()
+ if(!value?.key||value.email!==u.email.toLowerCase())return close()
+ if(opening){if(value.key!==identity)close();return}
+ opening=true;identity=value.key
+ let secret
+ try{
+ secret=unpack(value.key)
+ const r=db.child('v1').child(await scopePath(value.key)),k=await aes(secret)
+ const data=await read(r,'index',k)
+ if(!valid(g))return
+ if(data.recipient!==u.uid||data.kind!=='crs1')throw Error()
+ const list=parseList(JSON.stringify(data.mapping),data.bank)
+ await recover(secret,g,list)
+ if(!valid(g))return
+ channel={bank:data.bank,g,student:true}
+ $('#sync').textContent='Assigned CRS lectures · '+data.bank.length+' questions'
+ activate(k,r,list)
+ }catch{close()}finally{secret?.fill(0)}
+ }
+ grantStop=()=>grant.off?.('value',receive)
+ grant.on('value',receive,close)
+}
+async function copyScope(source,sourceKey,dest,target,list,bank,check,notify){
+ const raw=crypto.getRandomValues(new Uint8Array(32))
+ const token=b64bytes(raw)
+ const k=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['encrypt'])
+ raw.fill(0)
+ const path=await scopePath(token),folder=dest.child(path)
+ const mapping=Object.fromEntries(list.map(x=>[x.label,x.ids]))
+ const ids=new Set(list.flatMap(x=>x.ids))
+ const subset=bank.filter(x=>ids.has(x.id)).map(({id,subject,system,topic})=>({id,subject,system,topic}))
+ if(!ids.size||subset.length!==ids.size||ids.size>=bank.length)throw Error()
+ const images=new Set()
+ async function batch(names,question){
+ for(let n=0;n<names.length;n+=8){
+ check()
+ notify((question?'Questions ':'Images ')+n+' / '+names.length)
+ const data={}
+ await Promise.all(names.slice(n,n+8).map(async id=>{
+ const bytes=await read(source,id,sourceKey,false)
+ if(question){
+ const item=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).json()
+ if('q'+item.id!==id)throw Error()
+ for(const im of [...item.question_images,...item.explanation_images]){
+ if(!im.asset||!/^[-a-zA-Z0-9_]+$/.test(im.asset))throw Error()
+ images.add('i'+im.asset)
+ }
+ }
+ data[id]=await sealPart(k,id,bytes)
+ }))
+ check()
+ await folder.update(data)
+ }
+ }
+ try{
+ await batch([...ids].map(id=>'q'+id),true)
+ await batch([...images],false)
+ const payload=JSON.stringify({kind:'crs1',recipient:target,mapping,bank:subset})
+ const compressed=await new Response(new Blob([payload]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer()
+ const box=await sealPart(k,'index',compressed)
+ check();await folder.child('index').set(box)
+ const verify=await read(folder,'index',await aes(unpack(token)))
+ if(verify.recipient!==target||verify.bank.length!==ids.size)throw Error()
+ return {token,folder}
+ }catch(e){try{await folder.remove()}catch{}throw e}
+}
+async function scopedAction(revoke){
+ const email=$('#recipient').value.trim().toLowerCase(),g=generation
+ const check=()=>{if(!valid(g)||!key||!scopeOwner||!channel?.version)throw Error()}
+ const notify=text=>{if(valid(g))$('#shareStatus').textContent=text}
+ if(!email||!$('#recipient').reportValidity())return
+ $('#assign').disabled=$('#withdraw').disabled=true
+ try{
+ check()
+ if(owners.has(await hash(email)))throw Error()
+ const users=app.firestore().collection('users')
+ const matches=await users.where('email','==',email).get({source:'server'})
+ check()
+ if(matches.docs.length!==1){notify('No unique account found. The student must first sign in to JJ QBank.');return}
+ const doc=matches.docs[0],id=doc.id
+ if(!/^[-a-zA-Z0-9_]{1,128}$/.test(id)||id===uid)throw Error()
+ const db=await database(),grant=db.child('grants/'+id)
+ const current=(await grant.get()).val()
+ check()
+ if(revoke){
+ if(!current?.key||current.email!==email){notify('No matching grant.');return}
+ const folder=db.child('v1').child(await scopePath(current.key))
+ const proof=await read(folder,'index',await aes(unpack(current.key)))
+ if(proof.kind!=='crs1'||proof.recipient!==id)throw Error()
+ check()
+ const result=await grant.transaction(old=>old?.key===current.key&&old.email===email?null:undefined)
+ if(!result.committed)throw Error()
+ notify('CRS access revoked.');await folder.remove().catch(()=>{});return
+ }
+ if(current){notify('An existing USMLE grant was left unchanged.');return}
+ async function approvedRecipient(){
+ const snap=await users.doc(id).get({source:'server'})
+ check()
+ if(!approved(snap)||snap.data().email?.toLowerCase()!==email)throw Error()
+ }
+ await approvedRecipient()
+ const list=groups,version=channel.version
+ const copy=await copyScope(ref,key,db.child('v1'),id,list,channel.bank,check,notify)
+ try{await approvedRecipient();if(channel.version!==version)throw Error()}
+ catch(e){await copy.folder.remove().catch(()=>{});throw e}
+ check()
+ const result=await grant.transaction(old=>old==null&&valid(g)&&scopeOwner?{email,key:copy.token}:undefined)
+ if(!result.committed){await copy.folder.remove().catch(()=>{});throw Error()}
+ const saved=(await grant.get()).val()
+ if(saved?.email!==email||saved.key!==copy.token)throw Error()
+ notify('CRS access confirmed for '+email+'. Use the direct USMLE link.')
+ }catch{notify('Could not confirm the update. Check account approval and Firebase permissions.')}
+ finally{if(valid(g))$('#assign').disabled=$('#withdraw').disabled=false}
+}
+$('#assign').onclick=()=>scopedAction(false)
+$('#withdraw').onclick=()=>scopedAction(true)
+
 auth?.onAuthStateChanged(u=>enter(u))
 </script></html>
