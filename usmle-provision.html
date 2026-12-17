@@ -1,6 +1,6 @@
 <!doctype html><meta charset="utf-8"><title>JJQBank · USMLE provisioning</title>
 <style>body{margin:5%;font:17px system-ui;color:#153249}button,input{padding:12px;margin:6px}pre{white-space:pre-wrap}</style>
-<h1>JJQBank · Encrypted bank import</h1><p id="state">Checking access…</p><section hidden><input type="file" multiple accept=".json"><button>Import verified volumes</button></section><pre></pre>
+<h1>JJQBank · Encrypted bank import · 90ab26d3</h1><p id="state">Checking access…</p><section hidden><input type="file" multiple accept=".json"><button>Import verified volumes</button></section><pre></pre>
 <script src="firebase-config.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script>
@@ -17,12 +17,13 @@ app.auth().onAuthStateChanged(async u=>{
  section.hidden=false
  }catch{statusEl.textContent='Owner sign-in required'}
 })
+document.querySelector('input').onchange=e=>statusEl.textContent=e.target.files.length+' encrypted files selected, '+Array.from(e.target.files).reduce((n,f)=>n+f.size,0)+' bytes'
 document.querySelector('button').onclick=async function(){
  this.disabled=true
  try{
  for(let file of Array.from(document.querySelector('input').files).sort((a,b)=>a.name.localeCompare(b.name))){
  let hash=[...new Uint8Array(await crypto.subtle.digest('SHA-256',await file.arrayBuffer()))].map(b=>b.toString(16).padStart(2,'0')).join('')
- if(!hashes.includes(hash))throw Error('Unexpected file')
+ if(!hashes.includes(hash))throw Error('Unexpected file '+file.size+' '+hash.slice(0,12))
  let data=JSON.parse(await file.text())
  statusEl.textContent='Writing '+file.name
  await root.update(data)
