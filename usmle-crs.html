@@ -226,7 +226,7 @@ body:has(#exam:not([hidden])) .pomopanel{top:auto!important;bottom:75px}
 <div class="row"><label>Find a test <input type="search" id="testQuery" placeholder="Name or test number"></label><label>Status <select id="testState"><option value="">All tests</option><option value="open">In progress</option><option value="done">Completed</option><option value="marked">With marked questions</option></select></label></div><div id="history"></div></section>
 <section id="perf" hidden><h1>Performance</h1><p>Latest submitted answer per question. Shared questions count once within each subject.</p><div id="subjects"></div></section>
 <section id="find" hidden><h1>Search previous questions</h1><label>Question ID, topic, system or lecture<input id="term" type="search" placeholder="Search your tests"></label><select id="outcome" aria-label="Question result"><option value="">All results</option><option>Incorrect</option><option>Correct</option><option>Marked</option><option>Unanswered</option></select><div id="hits"></div></section>
-<section id="build" hidden><label>Test name (optional) <input id="testName" maxlength="60" placeholder="e.g. Cardiac anatomy"></label>
+<section id="build" hidden><section class="panel"><h2>CRS exam practice</h2><p>Pick a timed set of original Mehlman questions. You can switch to Tutor or change the lectures before starting.</p><div class="row" id="studySets"></div><p role="status" id="presetStatus"></p></section><label>Test name (optional) <input id="testName" maxlength="60" placeholder="e.g. Cardiac anatomy"></label>
 <h1>Build a CRS block</h1><small id="sync" role="status"></small><p>Choose one or more lectures. Shared questions appear once. Original USMLE difficulty. The default pool prioritizes the tested mechanism in your lectures or guides. Some lectures have only related practice.</p><label><input type="checkbox" id="extended"> Show separate related sets that may need outside knowledge</label><p hidden></p>
 <div class="row"><select id="subject" aria-label="Windsor subject"></select><button id="all">Select visible</button><button id="none">Clear all</button></div>
 <label>Question status <select id="filter"><option value="all">All questions</option><option value="unused">Unused</option><option value="incorrect">Incorrect on latest attempt</option><option value="marked">Marked in any block</option><option value="answered">Previously answered</option></select></label><div id="lectures"></div><p id="count"></p><div class="row"><label>Mode <select id="practiceMode"><option value="tutor">Tutor · immediate feedback</option><option value="timed">Timed · 90 sec per question</option></select></label><label>Questions <input type="number" min="1" max="400" value="40" id="size" style="width:90px"></label><label><input type="checkbox" checked id="shuffle"> Shuffle</label><button class="primary" id="start">Start block</button><button id="resume" hidden>Resume block</button></div><small>Timed blocks keep counting down after exit. Review to finish early. Encrypted on this browser for this login. Use one study tab. Notes and highlights stay in this session.</small></section></div></div></section>
@@ -298,7 +298,7 @@ function reset(){
  $('#extended').checked=false
  fresh()
  channel=null;$('#sync').textContent='';generation++;watch?.();watch=null;clearTimeout(timer);clearItem()
- uid='';ref=key=null;groups=[];pool=[];chosen.clear();answers.clear();flags.clear()
+ uid='';$('#testName').value='';$('#practiceMode').value='tutor';ref=key=null;groups=[];pool=[];chosen.clear();answers.clear();flags.clear()
  for(const s of ['#lectures','#rail','#subject','#progress','#position','#score','#count'])$(s).replaceChildren()
  $('#localPaste').value='';$('#trust').disabled=false;$('#forget').hidden=true;trusted=null;for(const s of ['#builder','#exam','#lock','form','#resume'])$(s).hidden=true
  $('form').reset();$('#unlock').disabled=false;$('#status').textContent='Access required. Sign in at JJ QBank with an approved account.'
@@ -677,9 +677,39 @@ function historyList(){
 }
 function eligible(x){return $('#extended').checked||!x.label.endsWith(' · Related')}
 $('#extended').onchange=()=>{for(const x of groups)if(!eligible(x))chosen.delete(x.label);listLectures();historyList()}
+const studySets=[
+ ['Mixed CRS',40,()=>true],
+ ['Thoracic anatomy',20,(s,n)=>s==='Anatomy'],
+ ['ECG & rhythm',10,(s,n)=>s==='Physiology'&&[9,10].includes(n)],
+ ['Cardiac mechanics',20,(s,n)=>s==='Physiology'&&[4,5,6,7,8,11,13].includes(n)],
+ ['Respiratory',20,(s,n)=>s==='Physiology'&&n>=16||s==='Histology'&&[7,8].includes(n)||s==='Anatomy'&&[7,8].includes(n)],
+ ['Cardiac development',15,(s,n)=>s==='Embryology'&&[1,2,3,4,5,8].includes(n)],
+ ['Blood & hemostasis',15,(s,n)=>s==='Physiology'&&[14,15].includes(n)||s==='Biochemistry'&&n===8||s==='Histology'&&[5,6].includes(n)],
+ ['Metabolism',15,(s,n)=>s==='Biochemistry'&&n!==8]
+]
+function applyStudySet([title,limit,match]){
+ if(!key)return
+ chosen.clear()
+ $('#subject').value=''
+ $('#filter').value='all'
+ $('#extended').checked=false
+ for(const g of groups){
+ const n=Number(g.label.match(/Lecture (\d+)/)?.[1])
+ if(eligible(g)&&match(g.subject,n))chosen.add(g.label)
+ }
+ const count=Math.min(limit,selected().length)
+ $('#size').value=String(count||limit)
+ $('#shuffle').checked=true
+ $('#testName').value=title
+ $('#practiceMode').value='timed'
+ listLectures();historyList()
+ $('#presetStatus').textContent=count?title+' · '+count+' questions · '+count*1.5+' min. Core lectures only. Adjust your settings below before starting.':'No assigned core questions in this set.'
+}
+for(const item of studySets)control($('#studySets'),item[0],()=>applyStudySet(item))
 function selected(){const st=stats();return [...new Set(groups.filter(x=>eligible(x)&&chosen.has(x.label)).flatMap(x=>x.ids))].filter(id=>matches(id,st))}
 function visible(){return groups.filter(g=>eligible(g)&&(!$('#subject').value||g.subject===$('#subject').value))}
 function listLectures(){
+ $('#presetStatus').textContent=''
  const st=stats(),box=$('#lectures');box.replaceChildren()
  for(const x of visible()){
  const b=add(box,'button',x.label+'  ('+x.ids.filter(id=>matches(id,st)).length+')')
@@ -695,6 +725,7 @@ function builder(){
  clearItem();$('#exam').hidden=true;$('#builder').hidden=false;$('#resume').hidden=!pool.length
  historyList();listLectures();route(page)
 }
+for(const id of ['size','practiceMode','testName','shuffle'])$('#'+id).oninput=()=>{$('#presetStatus').textContent=''}
 $('#filter').onchange=listLectures;$('#subject').onchange=listLectures
 $('#all').onclick=()=>{for(const g of visible())chosen.add(g.label);listLectures()}
 $('#none').onclick=()=>{chosen.clear();listLectures()}
