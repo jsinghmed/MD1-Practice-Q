@@ -1588,10 +1588,17 @@ window.addEventListener('keydown',e=>{
  if(e.key==='Escape'){dismiss();return}
  if(!$('#tray').hidden||e.target.matches('input,select,textarea'))return
  const k=e.key.toUpperCase()
- if(k==='ENTER'&&e.target.matches('button'))return
+ if(k==='ENTER'){
+   if(e.isComposing||e.target.isContentEditable)return
+   const focused=e.target.closest?.('button')
+   if(focused&&!focused.matches('[data-answer][aria-pressed="true"],button.submit'))return
+   if(!submitAction||!drafts.has(pool[pos]))return
+   e.preventDefault()
+   if(!e.repeat)submitAction()
+   return
+ }
  const b=/^[A-J]$/.test(k)?document.querySelector('[data-answer="'+k+'"]'):null
- if(b&&!answers.has(pool[pos]))b.click()
- else if(k==='ENTER')submitAction?.()
+ if(b&&!answers.has(pool[pos])){b.click();b.focus({preventScroll:true})}
  else if(k==='ARROWRIGHT')$('#next').click()
  else if(k==='ARROWLEFT')$('#prev').click()
  else if(k==='M')$('#marker').click()
@@ -1653,7 +1660,7 @@ async function draw(){
  for(const im of x.question_images)image(a,im,v,g)
  const options=add(a,'div','');options.className='options'
  const choices=new Map(),cuts=crossed.get(id)||new Set();crossed.set(id,cuts)
- const submit=control(a,'Submit',()=>submitAction?.());submit.className='submit'
+ const submit=control(a,'Submit ↵',()=>submitAction?.());submit.className='submit'
  function paint(){
  for(const [l,b] of choices){b.classList.toggle('selected',l===drafts.get(id));b.classList.toggle('crossed',cuts.has(l));b.setAttribute('aria-pressed',String(l===drafts.get(id)))}
  submit.disabled=!drafts.has(id);if(timed()){submit.hidden=true;nav()}
