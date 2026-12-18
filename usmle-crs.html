@@ -1,4 +1,5 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>JJ QBank | USMLE Step 1</title>
+<link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js">
 <link rel="icon" href="favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#0f2236">
@@ -193,15 +194,32 @@ body:has(#exam:not([hidden])) .pomopanel{top:auto!important;bottom:75px}
 .uwTable{display:block;overflow:auto;max-width:100%}.uwTable td{padding:5px 10px;border:1px solid #95aaba}
 .uwOption{display:inline-block;max-width:90%;vertical-align:top;text-align:left}.uwOption>span:last-child{margin-bottom:0!important}
 #uwPanel summary{cursor:pointer;font-weight:bold}#uwPanel input{max-width:100%}
+/* The access form is opt-in, including when a remembered session fails. */
+#keyForm:not([data-manual]){display:none!important}
+#accessPanel{margin:clamp(40px,13vh,140px) auto 24px;text-align:center;max-width:440px;padding:0 12px}
+#accessPanel .jjWordmark{width:166px}
+#accessBrand{display:inline-block;background:#0f2236;padding:14px 22px;border-radius:14px;vertical-align:top}
+#accessPanel #status{margin:18px auto;color:#364f67;line-height:1.5}
+#accessPanel button{margin:4px}
+#accessPanel[aria-busy="true"]{animation:jjAppear .15s .18s both}
+#accessPanel[aria-busy="true"] #accessBrand:after{content:"";display:block;height:3px;margin:10px 0 0;background:linear-gradient(90deg,#204458,#50d9c9,#204458);background-size:200% 100%;animation:jjSlide 1.25s linear infinite;border-radius:3px}
+@keyframes jjSlide{to{background-position:-200% 0}}
+@keyframes jjAppear{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){#accessPanel[aria-busy="true"],#accessPanel[aria-busy="true"] #accessBrand:after{animation:none}}
 </style>
 <header><b class="jjTitle"><span class="jjWordmark" role="img" aria-label="JJ QBank"></span><span>USMLE</span></b><span class="pomoSlot uslot"></span><select class="moduleSwitch" id="md1Switch" aria-label="Switch MD1 module"><option value="">Modules ▾</option><optgroup label="MD1"><option value="crs">CRS</option><option value="fbs">FBS</option><option value="msk">MSK</option><option value="gen">Genetics</option><option value="eth">Ethics</option><option value="pbmr">PBMR</option></optgroup></select><a href="./" aria-label="JJ QBank home">Home</a><button id="forget" hidden>Forget this browser</button><button id="lock" hidden>Lock</button></header>
-<main><small id="saved" role="status"></small><div id="status" role="status">Checking access…</div>
-<form hidden autocomplete="off"><h1>CRS · Private practice</h1>
-<label>Paste unlock key<input type="password" id="localPaste" autocomplete="new-password" spellcheck="false" autocapitalize="none" autocorrect="off" placeholder="Paste the contents of JJ-USMLE.key" style="display:block;width:100%;margin-top:6px"></label>
+<main><small id="saved" role="status"></small><section id="accessPanel" aria-busy="true" aria-label="USMLE">
+<div id="accessBrand"><span class="jjWordmark" role="img" aria-label="JJ QBank"></span></div>
+<div id="status" role="status">Opening USMLE…</div>
+<button id="retryAccess" type="button" class="primary" hidden>Retry</button>
+<button id="manualAccess" type="button" hidden>Use a key</button>
+</section>
+<form id="keyForm" hidden inert autocomplete="off"><h1>CRS · Private practice</h1>
+<div role="alert" id="keyError"></div><label>Paste unlock key<input type="password" id="localPaste" autocomplete="new-password" spellcheck="false" autocapitalize="none" autocorrect="off" placeholder="Paste the contents of JJ-USMLE.key" style="display:block;width:100%;margin-top:6px"></label>
 <small>Open JJ-USMLE.key in a text editor and copy the 43 characters. The field clears when you submit.</small>
 <label>Or choose your key file<input id="key" type="file"></label>
 <small>Either method unlocks this browser locally. Use only one.</small>
-<label><input type="checkbox" id="trust"> Remember access for this account on this private browser. Anyone with this signed-in profile can reopen practice.</label><button class="primary" id="unlock">Open question banks</button></form>
+<label><input type="checkbox" id="trust"> Remember access for this account on this private browser. Anyone with this signed-in profile can reopen practice.</label><button class="primary" id="unlock">Open question banks</button> <button type="button" id="cancelKey">Cancel</button></form>
 <section id="builder" hidden>
 <div id="banks">
 <div class="cap"><strong>USMLE</strong>　<span>Step 1</span></div>
@@ -291,7 +309,11 @@ body:has(#exam:not([hidden])) .pomopanel{top:auto!important;bottom:75px}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script type="module">
-function bankNavigate(url){if(window.JJEmbedded)location.replace(url);else location.assign(url)}
+function bankNavigate(url){
+ const next=new URL(url,location.href)
+ next.searchParams.set('ui','step1-3')
+ if(window.JJEmbedded)location.replace(next.href);else location.assign(next.href)
+}
 const url='https://jj-qbank-default-rtdb.firebaseio.com'
 const owners=new Set(['c7d9153f9ae648f1a03e67afba7a14247d17f3247e86ffd802d96ef6012a724c','871e1dd00a0338f65c3546f7f02f960f094b52ca1bc5d27166067487e1037f55'])
 const enc=new TextEncoder()
@@ -308,15 +330,36 @@ async function read(ref,id,key,json=true){
 let sdk
 async function database(){
  if(!firebase.database){
-  if(!sdk)sdk=new Promise((ok,no)=>{let s=document.createElement('script');s.src='https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js';s.onload=ok;s.onerror=no;document.head.append(s)})
+  if(!sdk)sdk=new Promise((ok,no)=>{let s=document.createElement('script');s.src='https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js';s.onload=ok;s.onerror=()=>{sdk=null;no(Error())};document.head.append(s)})
   await sdk
  }
  return firebase.app().database(url).ref('usmle')
 }
 const $=s=>document.querySelector(s),add=(p,t,v)=>{const e=document.createElement(t);e.textContent=v;p.append(e);return e}
+let recoveryTimer
+function accessView(message='',action='',manual=false,busy=false){
+ clearTimeout(recoveryTimer)
+ const form=$('#keyForm')
+ form.hidden=true;form.inert=true;form.removeAttribute('data-manual')
+ $('#keyError').textContent=''
+ $('#accessPanel').hidden=!message
+ $('#accessPanel').setAttribute('aria-busy',String(busy))
+ $('#status').textContent=message
+ $('#retryAccess').hidden=!action
+ $('#retryAccess').textContent=action
+ $('#manualAccess').hidden=!manual
+}
+function pending(){
+ accessView('Opening USMLE…','',false,true)
+ recoveryTimer=setTimeout(()=>{
+   $('#status').textContent='Still opening USMLE. You can wait or retry.'
+   $('#accessPanel').setAttribute('aria-busy','false')
+   $('#retryAccess').hidden=false
+ },15000)
+}
 let app,auth
 try{app=firebase.initializeApp(window.JJ_FIREBASE);auth=app.auth()}catch{
- $('#status').textContent='Sign-in services could not load. Check your connection and try again. '
+ accessView('Sign-in services could not load. Check your connection and try again. ')
  add($('#status'),'button','Retry').onclick=()=>location.reload()
 }
 let trusted=null;let generation=0,epoch=0,uid='',ref,key,groups=[],pool=[],pos=0,urls=[],timer,watch
@@ -548,7 +591,7 @@ async function uwOpen(secret,g){
   pair=await uwPair(vault,k,check)
   if(pair){
    pairBtn.textContent='Copy public pairing code'
-   $('#status').textContent='Checking encrypted UWorld updates…'
+   $('#status').textContent='Opening UWorld…'
    info.textContent=await uwReceive({...pair,vault},check,batch=>load(null,batch))
   }
  }catch{check();info.textContent='Updates unavailable. Showing saved questions.'}
@@ -625,7 +668,7 @@ async function md4List(bank,code=md4Code){
  })
 }
 function reset(){
- window.JJDashboardReady=null
+ window.JJDashboardReady=null;window.JJOnShow=null
  uwSession=null
  for(const id of ['#renalBank','#mskBank'])$(id).hidden=true
  $('#uwTile').hidden=true;$('#uwTile').onclick=null;$('#uwPanel').hidden=true;$('#uwPanel').replaceChildren()
@@ -641,7 +684,7 @@ function reset(){
  uid='';$('#testName').value='';$('#practiceMode').value='tutor';ref=key=null;groups=[];pool=[];chosen.clear();answers.clear();flags.clear()
  for(const s of ['#lectures','#rail','#subject','#progress','#position','#score','#count'])$(s).replaceChildren()
  $('#localPaste').value='';$('#trust').disabled=false;$('#forget').hidden=true;trusted=null;for(const s of ['#builder','#exam','#lock','form','#resume'])$(s).hidden=true
- $('form').reset();$('#unlock').disabled=false;$('#status').textContent='Access required. Sign in at JJ QBank with an approved account.'
+ $('#keyForm').reset();$('#unlock').disabled=false;accessView('Sign in at JJ QBank with an approved account.')
 }
 function approved(s){return s.exists&&!s.metadata.fromCache&&!s.data().blocked&&s.data().approved!==false}
 function device(id,operation,value){
@@ -662,34 +705,58 @@ async function forget(){
  const id=uid;if(!id)return
  reset()
  try{await device(id,'delete');localStorage.removeItem('jj-crs-lectures-1-'+id);localStorage.removeItem('jj-crs-lectures-1-'+id+'-feed');localStorage.removeItem('jj-crs-lectures-1-'+id+'-feed-private');await enter(auth.currentUser,false)}
- catch{$('#status').textContent='Could not confirm removal. Clear this site’s storage on this browser.'}
+ catch{accessView('Could not confirm removal. Clear this site’s storage on this browser.')}
 }
 $('#forget').onclick=forget
+function offerAccess(){
+ if(trusted)accessView('USMLE is locked.','Continue',true)
+ else accessView('Set up USMLE on this browser.','',true)
+}
+$('#manualAccess').onclick=()=>{
+ if(!scopeOwner||!valid(generation)||$('#manualAccess').hidden)return
+ accessView()
+ const form=$('#keyForm')
+ form.dataset.manual='1';form.inert=false;form.hidden=false
+ $('#localPaste').focus()
+}
+$('#cancelKey').onclick=()=>{
+ if($('#unlock').disabled)return
+ $('#localPaste').value='';$('#key').value=''
+ offerAccess()
+}
+$('#retryAccess').onclick=()=>{explicitLock=false;return enter(auth.currentUser)}
 async function enter(u,auto=true){
- if(md4)$('form h1').textContent='MD4 · '+md4
+ if(md4)$('#keyForm h1').textContent='MD4 · '+md4
  reset();const g=generation
- try{
  if(!u?.emailVerified||!u.email)return
+ pending()
+ try{
  const owner=owners.has(await hash(u.email.toLowerCase()))
  const t=await u.getIdTokenResult()
- if(t.signInProvider!=='google.com'||t.claims.email_verified!==true)return
+ if(g!==generation)return
+ if(t.signInProvider!=='google.com'||t.claims.email_verified!==true)return reset()
  const doc=app.firestore().collection('users').doc(u.uid)
  const snap=await doc.get({source:'server'})
- if(!approved(snap)||g!==generation||auth.currentUser?.uid!==u.uid)return
+ if(g!==generation)return
+ if(!approved(snap)||auth.currentUser?.uid!==u.uid)return reset()
  uid=u.uid
  watch=doc.onSnapshot(s=>{if(valid(g)&&!s.metadata.fromCache&&!approved(s))reset()},()=>{if(g===generation)reset()})
  scopeOwner=owner
- if(uwMode&&!owner){$("#status").textContent="Owner access required.";return}
- if(md4&&!owner&&await hash(u.email.toLowerCase())!==mdTarget){$('#status').textContent='MD4 practice is restricted to owners.';return}
- if(!owner){if(auto)await openStudent(u,g);else $('#status').textContent='Locked. Reload to check access.';return}
- let saved=null
- try{saved=await device(uid,'get')}catch{}
+ if(uwMode&&!owner)return accessView('Owner access required.')
+ if(md4&&!owner&&await hash(u.email.toLowerCase())!==mdTarget){if(valid(g))accessView('MD4 practice is restricted to owners.');return}
+ if(!valid(g))return
+ if(!owner){if(auto)await openStudent(u,g);else accessView('USMLE is locked.','Continue');return}
+ let saved
+ try{saved=await device(uid,'get')}catch{
+   if(valid(g))accessView('Could not read saved access on this browser.','Retry',true)
+   return
+ }
  if(!valid(g))return
  trusted=saved||null;$('#forget').hidden=!trusted
  $('#trust').checked=!!trusted;$('#trust').disabled=!!trusted
- $('form').hidden=!!(auto&&trusted);$('#status').textContent=auto&&trusted?'Opening USMLE…':trusted?'Browser paired. Key optional.':''
- if(auto&&trusted)$('form').requestSubmit()
- }catch{if(g===generation)reset()}
+ if(auto&&trusted)await openBank(true)
+ else offerAccess()
+ }catch{if(g===generation){reset();accessView('Could not check your account. Check your connection and try again.','Retry')}}
 }
 function parseList(text,bank){
  const obj=JSON.parse(text),known=new Set(bank.filter(x=>!x.question_image_missing&&!x.explanation_image_missing).map(x=>x.id))
@@ -793,33 +860,38 @@ async function startFeed(secret,bank,g){
 }
 window.addEventListener('focus',()=>{if(key)refreshList()})
 window.addEventListener('visibilitychange',()=>{if(key&&!document.hidden)refreshList()})
-setInterval(()=>{if(key&&!document.hidden)refreshList()},120000)
+setInterval(()=>{if(key&&!document.hidden&&(!window.JJEmbedded||window.JJEmbedded.owns(window)))refreshList()},120000)
 $('#localPaste').oninput=()=>{if($('#localPaste').value)$('#key').value=''}
 $('#key').onchange=()=>{if($('#key').files.length)$('#localPaste').value=''}
-$('form').onsubmit=async e=>{
- e.preventDefault();const g=generation;if(!scopeOwner||!valid(g)||$('#unlock').disabled)return
+$('#keyForm').onsubmit=e=>{
+ e.preventDefault()
+ if(!e.currentTarget.hidden&&e.currentTarget.dataset.manual==='1')void openBank(false)
+}
+async function openBank(automatic){
+ const g=generation;if(!scopeOwner||!valid(g)||$('#unlock').disabled)return
  $('#unlock').disabled=true;let raw,secret
  try{
- const f=$('#key').files[0]
- let input=$('#localPaste').value.trim()
+ const f=automatic?null:$('#key').files[0]
+ let input=automatic?'':$('#localPaste').value.trim()
  $('#localPaste').value=''
  $('#key').value=''
  if(!input&&f&&f.size<=128)input=(await f.text()).trim()
  if(!valid(g))return
- if(input||f||!trusted){
+ if(!automatic){
  if(!/^[a-zA-Z0-9_+/-]{43}=?$/.test(input)){
- $('#status').textContent='Paste the 43-character key from inside JJ-USMLE.key or choose the file.'
+ $('#keyError').textContent='Paste the 43-character key from inside JJ-USMLE.key or choose the file.'
  return
  }
  raw=unpack(input.replace(/-/g,'+').replace(/_/g,'/'))
  input=''
  if(raw.length!==32)throw Error()
  }
- $('#status').textContent='Opening USMLE…'
+ pending()
  const access=raw?await aes(raw):trusted,remember=$('#trust').checked
  const r=(await database()).child('v1')
  if(!valid(g))return
  secret=new Uint8Array(await read(r,'ownerKey',access,false))
+ if(!valid(g))return
  if(uwMode){
  if(remember&&raw){await device(uid,'put',access);if(!valid(g))return;$('#forget').hidden=false}
  await uwOpen(secret,g);return
@@ -840,7 +912,10 @@ $('form').onsubmit=async e=>{
  }
  $('#renalBank').hidden=$('#mskBank').hidden=false
  activate(k,r,list);$('#uwTile').hidden=false;$('#uwTile').onclick=()=>bankNavigate('./usmle-crs.html?bank=uworld')
- }catch{if(valid(g)){$('form').hidden=false;$('#status').textContent='Unable to open. Check your connection and JJ-USMLE.key, then retry.'}}
+ }catch{if(valid(g)){
+   if(automatic)accessView('Could not open USMLE with saved access. Check your connection and try again.','Retry',true)
+   else accessView('Could not open USMLE. Check your key and connection.',trusted?'Retry':'',true)
+ }}
  finally{raw?.fill(0);secret?.fill(0);if(valid(g))$('#unlock').disabled=false}
 }
 let journal=null,blocks=[],active='',writing=Promise.resolve()
@@ -1153,6 +1228,8 @@ function clearExam(){
 }
 setInterval(()=>{
  if(!key||$('#exam').hidden||document.hidden||!pool[pos])return
+ // CSS-hidden frames are still visible to the Page Visibility API.
+ if(window.JJEmbedded&&!window.JJEmbedded.owns(window))return
  if(expired()){if(!failed)finishTimed();return}
  ++seconds;updateClock();if(seconds%15===0)checkpoint()
  const id=pool[pos];if(!answers.has(id))spent.set(id,(spent.get(id)||0)+1)
@@ -1345,11 +1422,19 @@ async function draw(){
  if(answers.has(id))reveal(answers.get(id).letter)
  }catch{if(v===epoch){a.textContent='Question unavailable. ';add(a,'button','Retry').onclick=draw}}
 }
-function touch(){clearTimeout(timer);if(key)timer=setTimeout(()=>enter(auth.currentUser,false),600000)}
+let idleUntil=0,explicitLock=false
+function touch(){
+ clearTimeout(timer)
+ if(key){
+   idleUntil=Date.now()+600000
+   timer=setTimeout(lockBank,600000)
+ }
+}
 for(const e of ['pointerdown','keydown','scroll'])window.addEventListener(e,touch)
-$('#lock').onclick=()=>enter(auth.currentUser,false)
+function lockBank(){explicitLock=true;return enter(auth.currentUser,false)}
+$('#lock').onclick=lockBank
 window.addEventListener('pagehide',reset)
-window.addEventListener('pageshow',e=>{if(e.persisted&&auth)enter(auth.currentUser,false)})
+window.addEventListener('pageshow',e=>{if(e.persisted&&auth)enter(auth.currentUser,!explicitLock)})
 let grantStop=null,scopeOwner=false
 const scopePath=async value=>'crs1_'+await hash('jj-crs-1/'+value)
 const b64bytes=bytes=>{
@@ -1364,9 +1449,23 @@ async function sealPart(k,id,raw){
  return b64bytes(out)
 }
 function activate(k,r,list){
+ explicitLock=false
  const session=generation
- window.JJDashboardReady=account=>!!(account===uid&&valid(session)&&key&&$('#exam').hidden&&!$('#builder').hidden&&!$('#forget').hidden)
- key=k;ref=r;groups=list;$('form').reset();$('form').hidden=true;$('#lock').hidden=false;$('#status').textContent=''
+ window.JJDashboardReady=account=>{
+   if(!key||account!==uid||!valid(session)||Date.now()>=idleUntil)return false
+   if(scopeOwner&&$('#forget').hidden)return false
+   if(!$('#exam').hidden)return !!(active&&journal&&!grading&&$('#saved').textContent==='Saved on this browser')
+   return !$('#builder').hidden
+ }
+ window.JJOnShow=()=>{
+   if(!valid(session)||!key)return
+   touch()
+   if(!$('#exam').hidden){
+     updateClock()
+     if(expired()&&!failed)void finishTimed()
+   }
+ }
+ key=k;ref=r;groups=list;$('#keyForm').reset();accessView();$('#lock').hidden=false
  $('#sharePanel').hidden=uwMode||!!md4||!scopeOwner
  $('#subject').add(new Option(md4?'All RMS406 sessions':'All CRS subjects',''))
  for(const s of new Set(groups.map(x=>x.subject)))$('#subject').add(new Option(s,s))
@@ -1423,7 +1522,7 @@ async function openStudent(u,g){
  if(is4){
  if(await hash(value.email)!==mdTarget||!valid(g))return close()
  if(!md4){
- $('#status').replaceChildren()
+ accessView('Choose your MD4 bank.')
  for(const [code,title] of [['renal','Mehlman Renal'],['msk','Mehlman Musculoskeletal']])control($('#status'),title,()=>bankNavigate('./usmle-crs.html?md4='+code))
  return
  }
@@ -1674,8 +1773,8 @@ async function changeModule(e){
  if(!valid(g))return
  if($('#saved').textContent!=='Saved on this browser'){alert('Wait for your block to finish saving before switching modules.');return}
  }
- try{sessionStorage.setItem('jj-skip-splash','1')}catch{}
  if(window.JJEmbedded)return window.JJEmbedded.leave(window,id)
+ try{sessionStorage.setItem('jj-skip-splash','1')}catch{}
  location.assign('./#md1-'+id)
 }
 $('#md1Switch').onchange=changeModule
