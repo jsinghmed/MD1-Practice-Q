@@ -7768,7 +7768,14 @@ const enc=new TextEncoder()
 const hash=async s=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',enc.encode(s)))].map(b=>b.toString(16).padStart(2,'0')).join('')
 let enabled=false,version=0
 // The main document owns Pomodoro, including its existing YouTube player.
-let privateFrame=null,previousFocus=null
+let privateFrame=null,previousFocus=null,parked=null
+function discardDashboard(){
+ parked?.remove()
+ parked=null
+}
+function ready(f){
+ try{return !!(enabled&&f?.contentWindow?.JJDashboardReady?.(firebase.auth().currentUser?.uid))}catch{return false}
+}
 function dismissMusic(){
  const panel=document.querySelector('.pomopanel')
  if(panel)document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}))
@@ -7777,7 +7784,11 @@ function leavePrivate(id){
  if(!privateFrame)return
  dismissMusic()
  const f=privateFrame;privateFrame=null
- f.remove()
+ if(ready(f)){
+   parked=f
+   f.style.display='none'
+   f.inert=true
+ }else f.remove()
  document.documentElement.classList.remove('jjStudy')
  document.getElementById('app').inert=false
  if(history.state?.jjStudy)history.replaceState(null,'',location.pathname+location.search)
@@ -7789,13 +7800,20 @@ function openPrivate(push=true){
  if(!enabled||privateFrame)return
  previousFocus=document.activeElement
  dismissMusic()
- const f=document.createElement('iframe')
- f.id='jjStudyFrame';f.title='JJ QBank • USMLE'
- f.src='./usmle-crs.html'
+ if(!ready(parked))discardDashboard()
+ const f=parked||document.createElement('iframe')
+ if(parked){
+   parked=null
+   f.style.display=''
+   f.inert=false
+ }else{
+   f.id='jjStudyFrame';f.title='JJ QBank • USMLE'
+   f.src='./usmle-crs.html'
+ }
  privateFrame=f
  document.documentElement.classList.add('jjStudy')
  document.getElementById('app').inert=true
- document.body.appendChild(f)
+ if(!f.isConnected)document.body.appendChild(f)
  if(push)history.pushState({jjStudy:true},'','#usmle')
  f.focus()
 }
@@ -7887,7 +7905,7 @@ function attachPrivateEntry(){
  const auth=firebase.auth()
  auth.onAuthStateChanged(async u=>{
   const v=++version
-  leavePrivate();enabled=false;renderPrivateEntry()
+  enabled=false;discardDashboard();leavePrivate();renderPrivateEntry()
   try{
    if(!u?.emailVerified||!u.email)return
    const owner=owners.has(await hash(u.email.toLowerCase()))
