@@ -215,8 +215,75 @@ body:has(#exam:not([hidden])) .pomopanel{top:auto!important;bottom:75px}
 #abFigure{padding:2px 16px 16px;background:#f1f6fa;border-radius:12px}#abFigure button{font-size:13px}#abScroll{overflow:auto}#abScroll svg{display:block;width:100%;max-width:550px;margin:12px auto}#abScroll.large svg{width:165%;max-width:none}
 #abSlider{display:block;width:100%;accent-color:#007e78;padding:0}#abResult{font-weight:bold;color:#006b66}#abFigure summary{cursor:pointer;margin-top:10px}
 @media(max-width:690px){.abGrid{grid-template-columns:minmax(0,1fr)}#abTopics{display:flex;overflow:auto;gap:5px}#abTopics button{min-width:160px;font-size:14px}#abPreview{padding:0}}
+/* Study workspace */
+body{background:#f3f6f9;color:#172e45;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body>header{gap:16px;min-height:68px;padding:10px clamp(14px,4vw,70px)}
+body>header a{font-size:14px;color:#e6f0fa;text-decoration:none;font-weight:500}
+body>header a:hover{text-decoration:underline}
+body>header .moduleSwitch{border-color:#ffffff40;border-radius:9px;min-height:38px}
+#studySettings{position:relative}
+#studySettings:not(:has(button:not([hidden]))){display:none}
+#studySettings summary{display:grid;place-items:center;width:39px;height:39px;cursor:pointer;border-radius:50%;color:#dbe9f2;list-style:none}
+#studySettings summary::-webkit-details-marker{display:none}
+#studySettings[open] summary,#studySettings summary:hover{background:#ffffff1f;color:white}
+#studySettings>div{position:absolute;right:0;top:calc(100% + 12px);z-index:9;width:min(266px,90vw);padding:16px;background:white;color:#182f47;border:1px solid #d7e2ec;border-radius:14px;box-shadow:0 14px 42px #102a4629}
+#studySettings small{margin-bottom:12px}
+#studySettings button{display:block;background:white;border:0;border-top:1px solid #edf1f5;border-radius:0;font-size:14px;text-align:left;width:100%;padding:11px 0}
+#studySettings button:hover{color:#006d68;background:#f2f8fa}
+#studySettings #forget{color:#aa3434}
+:focus-visible{outline:3px solid #39aba4;outline-offset:3px}
+main{max-width:1210px;padding:clamp(12px,2.5vw,32px)}
+#saved:empty,#saved[data-ok]{display:none}
+#saved:not(:empty){color:#605231;background:#fff6d9;padding:8px 12px;border-radius:8px}
+#banks{padding:0;max-width:1080px}
+#builder h1{font-weight:700;letter-spacing:-.035em;font-size:clamp(24px,3vw,32px);line-height:1.2}
+#builder h2{letter-spacing:-.02em;font-size:19px}
+.bankKicker{font-size:12px;color:#08716d;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+#builder .bank,.panel,.testcard,#build,.testRow,.resumeLine,.abCard{border:1px solid #dbe4ec;border-radius:15px;box-shadow:0 2px 4px #142c4506}
+#builder .bank{padding:22px 24px;min-height:168px;font-size:14px;color:#536981;align-items:center;position:relative;overflow:hidden}
+#builder .bank b{font-size:21px;line-height:1.3;color:#162e45;letter-spacing:-.025em}
+#builder .bank>span>strong{font-size:14px;color:#006f69;font-weight:600;margin:18px 0 0}
+#builder #mehl{background:linear-gradient(115deg,#12304b,#18566a);border:0;color:#d6ebf4}
+#builder #mehl b{color:#fff}
+#builder #mehl>span>strong{color:#92eee0}
+#builder #renalBank,#builder #mskBank{border-left:1px solid #dbe4ec;min-height:144px}
+#builder .bank:hover{border-color:#7fbebc;box-shadow:0 6px 16px #15345410}
+#builder #abTile{width:100%;min-height:0;margin-top:16px;background:#eaf5f4;border-color:#cde6e4;padding:14px 22px}
+#abTile>span{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px;width:100%}
+#builder #abTile b{font-size:16px;margin:0}
+#builder #abTile strong{margin:0 0 0 auto}
+#banks>.tiles:has(#uwTile[hidden]){grid-template-columns:1fr}
+#builder .primary,#builder #make{border-radius:9px;background:#006e69;color:white;border:1px solid #006e69;padding:10px 18px}
+#builder .primary:hover,#builder #make:hover{background:#005a56}
+#builder button,#builder select,#builder input:not([type=checkbox]){font-size:14px;border-radius:9px}
+#builder input,#builder progress{accent-color:#007b75}
+#builder .quick{gap:10px}
+#builder .quick button:not(.primary):not(#make){border-color:#cad8e5;color:#204663}
+#sharePanel{margin-top:28px;padding:15px 20px;background:transparent;box-shadow:none;font-size:14px}
+#builder #sharePanel summary{color:#4d6379;font-weight:600}
+#desk{background:#edf2f6;border-radius:16px}
+#desk nav{background:#122e46}
+#desk nav button{font-weight:500;color:#dae9f3;border-radius:8px;margin-bottom:4px}
+#desk nav button:hover,#desk nav button[aria-current=true]{background:#21516a;color:#fff;box-shadow:inset 3px 0 #62d6c7}
+#desk nav b{margin:0 0 12px;padding:12px 14px 18px}
+#desk .brand{display:none}
+.workspace p,#build label{font-size:14px;line-height:1.6}
+.workspace .panel>h2:first-child{margin-top:0!important}
+#builder #build>.panel{background:#f2f8fa;box-shadow:none;margin-bottom:18px}
+#builder #build>h1{margin:0 0 6px}
+#builder #lectures{padding-right:5px}
+#builder .lecture{padding:12px;border-color:#dae3ea}
+#builder .lecture[aria-pressed=true]{background:#e4f5f1;color:#005b56;border-color:#58afa6}
+#exam{--blue:#143752;--accent:#0a8d85}
+#toolbar,#bottom{font-variant-numeric:tabular-nums}
+#toolbar button,#bottom button{border-radius:6px}
+#toolbar button:hover,#bottom button:hover{background:#ffffff18}
+#exam #rail button[aria-current=true]{box-shadow:inset 4px 0 #00877e}
+@media(max-width:800px){#desk nav button{flex:none;width:auto;white-space:nowrap;margin:0;padding:11px 13px}#desk nav{overflow-x:auto}#desk nav b{display:none}#builder .bank{padding:18px}body>header{gap:9px}}
+@media(max-width:600px){body>header{padding:9px 12px;min-height:56px;gap:6px}body>header .jjWordmark{width:100px}body>header .jjTitle span:last-child{display:none}body>header .moduleSwitch{max-width:87px;font-size:12px;padding:5px}body>header a{font-size:12px}#studySettings summary{width:32px}#builder #abTile strong{margin-left:0}#builder .bank{min-height:140px}#builder .meter{width:72px;height:72px}#builder .meter strong{width:61px;height:61px;font-size:14px}#builder .meter small{font-size:11px}#builder .quick button{flex:auto}#builder .panel,#builder #build{padding:14px}}
+@media(max-width:430px){body>header .pomoSlot{margin-left:auto}body>header .pomopill{padding:4px 6px;font-size:12px}body>header .jjWordmark{width:82px}body>header .moduleSwitch{margin-left:0}#studySettings>div{position:fixed;top:56px;right:10px}}
 </style>
-<header><b class="jjTitle"><span class="jjWordmark" role="img" aria-label="JJ QBank"></span><span>USMLE</span></b><span class="pomoSlot uslot"></span><select class="moduleSwitch" id="md1Switch" aria-label="Switch MD1 module"><option value="">Modules ▾</option><optgroup label="MD1"><option value="crs">CRS</option><option value="fbs">FBS</option><option value="msk">MSK</option><option value="gen">Genetics</option><option value="eth">Ethics</option><option value="pbmr">PBMR</option></optgroup></select><a href="./" aria-label="JJ QBank home">Home</a><button id="forget" hidden>Forget this browser</button><button id="lock" hidden>Lock</button></header>
+<header><b class="jjTitle"><span class="jjWordmark" role="img" aria-label="JJ QBank"></span><span>USMLE</span></b><span class="pomoSlot uslot"></span><select class="moduleSwitch" id="md1Switch" aria-label="Switch MD1 module"><option value="">Modules ▾</option><optgroup label="MD1"><option value="crs">CRS</option><option value="fbs">FBS</option><option value="msk">MSK</option><option value="gen">Genetics</option><option value="eth">Ethics</option><option value="pbmr">PBMR</option></optgroup></select><a href="./" aria-label="JJ QBank home">Home</a><details id="studySettings"><summary aria-label="Study settings" title="Study settings"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4l.7 2.7 2 .9 2.6-1.3 2.2 3.6-2 2v4.2l2 2-2.2 3.6-2.6-1.3-2 .9L14 22h-4l-.7-2.7-2-.9-2.6 1.3-2.2-3.6 2-2V9.9l-2-2 2.2-3.6 2.6 1.3 2-.9Z"/><circle cx="12" cy="12" r="3.5"/></svg></summary><div><b>Study settings</b><small>Session &amp; browser access</small><button type="button" id="lock" hidden>Lock USMLE</button><button type="button" id="forget" hidden>Forget this browser</button></div></details></header>
 <main><small id="saved" role="status"></small><section id="accessPanel" aria-busy="true" aria-label="USMLE">
 <div id="accessBrand"><span class="jjWordmark" role="img" aria-label="JJ QBank"></span></div>
 <div id="status" role="status">Opening USMLE…</div>
@@ -253,16 +320,16 @@ body:has(#exam:not([hidden])) .pomopanel{top:auto!important;bottom:75px}
 </div><div class="abBar"><button id="abPrev">Previous</button><button id="abNext" class="primary">Next</button></div>
 </div></div></section>
 <div id="banks">
-<div class="cap"><strong>USMLE</strong>　<span>Step 1</span></div>
-<h1>Question Banks</h1>
+<div class="bankKicker">USMLE · Step 1</div><h1>Question banks</h1>
 <div class="tiles">
 <button id="mehl" class="bank"><span><b>Mehlman CRS</b><span id="bankTotals"></span><strong>Open dashboard →</strong></span><span id="dial"></span></button>
-<button hidden class="bank" id="uwTile"><span><b>UWorld</b>Step 1 · Private CRS<strong>Open dashboard →</strong></span></button>
-<button hidden type="button" class="bank" id="abTile"><span><b>AMBOSS</b>CRS · Owner preview<strong>Explore interactive figure →</strong></span></button>
+<button hidden class="bank" id="uwTile"><span><b>UWorld</b>Cardiovascular &amp; respiratory<strong>Open dashboard →</strong></span></button>
 <button hidden type="button" class="bank" id="renalBank"><span><b>Mehlman Renal</b>MD4 · 174 questions · 12 topics<strong>Choose topics →</strong></span></button>
 <button hidden type="button" class="bank" id="mskBank"><span><b>Mehlman Musculoskeletal</b>MD4 · 69 questions · 5 topics<strong>Choose topics →</strong></span></button>
-</div><details hidden id="uwPanel" class="panel"></details>
-<h2>Mehlman CRS · Step 1 QBank</h2>
+</div>
+<button hidden type="button" class="bank" id="abTile"><span><b>AMBOSS</b>CRS · Preview<strong>Explore interactive figure →</strong></span></button>
+<details hidden id="uwPanel" class="panel"></details>
+<h2>Mehlman CRS</h2>
 <div class="quick"><button id="recent">Previous tests</button><button id="lookup">Find a question</button><button id="make">Create test</button></div>
 <div id="continueBank"></div>
 <details hidden id="sharePanel" class="panel"><summary>Manage student access</summary>
@@ -743,6 +810,7 @@ function initAmbossPreview(){
 }
 initAmbossPreview()
 function reset(){
+ settings.open=false
  $('#abPreview').hidden=$('#abTile').hidden=true
  window.JJDashboardReady=null;window.JJOnShow=null
  uwSession=null
@@ -783,7 +851,11 @@ async function forget(){
  try{await device(id,'delete');localStorage.removeItem('jj-crs-lectures-1-'+id);localStorage.removeItem('jj-crs-lectures-1-'+id+'-feed');localStorage.removeItem('jj-crs-lectures-1-'+id+'-feed-private');await enter(auth.currentUser,false)}
  catch{accessView('Could not confirm removal. Clear this site’s storage on this browser.')}
 }
-$('#forget').onclick=forget
+const settings=$('#studySettings')
+document.addEventListener('click',e=>{if(!settings.contains(e.target)||e.target.closest('button'))settings.open=false})
+document.addEventListener('keydown',e=>{if(settings.open&&e.key==='Escape'){settings.open=false;settings.querySelector('summary').focus()}})
+$('#forget').onclick=()=>{if(confirm('Remove saved USMLE access from this browser? You will need your key to pair it again.'))return forget()}
+new MutationObserver(()=>$('#saved').toggleAttribute('data-ok',$('#saved').textContent==='Saved on this browser')).observe($('#saved'),{childList:true,characterData:true,subtree:true})
 function offerAccess(){
  if(trusted)accessView('USMLE is locked.','Continue',true)
  else accessView('Set up USMLE on this browser.','',true)
