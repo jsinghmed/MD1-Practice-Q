@@ -625,6 +625,7 @@ async function md4List(bank,code=md4Code){
  })
 }
 function reset(){
+ window.JJDashboardReady=null
  uwSession=null
  for(const id of ['#renalBank','#mskBank'])$(id).hidden=true
  $('#uwTile').hidden=true;$('#uwTile').onclick=null;$('#uwPanel').hidden=true;$('#uwPanel').replaceChildren()
@@ -686,7 +687,7 @@ async function enter(u,auto=true){
  if(!valid(g))return
  trusted=saved||null;$('#forget').hidden=!trusted
  $('#trust').checked=!!trusted;$('#trust').disabled=!!trusted
- $('form').hidden=false;$('#status').textContent=trusted?'Browser paired. Key optional.':''
+ $('form').hidden=!!(auto&&trusted);$('#status').textContent=auto&&trusted?'Opening USMLE…':trusted?'Browser paired. Key optional.':''
  if(auto&&trusted)$('form').requestSubmit()
  }catch{if(g===generation)reset()}
 }
@@ -814,13 +815,13 @@ $('form').onsubmit=async e=>{
  input=''
  if(raw.length!==32)throw Error()
  }
- $('#status').textContent='Opening encrypted index…'
+ $('#status').textContent='Opening USMLE…'
  const access=raw?await aes(raw):trusted,remember=$('#trust').checked
  const r=(await database()).child('v1')
  if(!valid(g))return
  secret=new Uint8Array(await read(r,'ownerKey',access,false))
  if(uwMode){
- if(remember&&raw)await device(uid,'put',access)
+ if(remember&&raw){await device(uid,'put',access);if(!valid(g))return;$('#forget').hidden=false}
  await uwOpen(secret,g);return
  }
  const k=await aes(secret),bank=await read(r,'index',k)
@@ -839,7 +840,7 @@ $('form').onsubmit=async e=>{
  }
  $('#renalBank').hidden=$('#mskBank').hidden=false
  activate(k,r,list);$('#uwTile').hidden=false;$('#uwTile').onclick=()=>bankNavigate('./usmle-crs.html?bank=uworld')
- }catch{if(valid(g))$('#status').textContent='Unable to open. Check your connection and JJ-USMLE.key, then retry.'}
+ }catch{if(valid(g)){$('form').hidden=false;$('#status').textContent='Unable to open. Check your connection and JJ-USMLE.key, then retry.'}}
  finally{raw?.fill(0);secret?.fill(0);if(valid(g))$('#unlock').disabled=false}
 }
 let journal=null,blocks=[],active='',writing=Promise.resolve()
@@ -1363,6 +1364,8 @@ async function sealPart(k,id,raw){
  return b64bytes(out)
 }
 function activate(k,r,list){
+ const session=generation
+ window.JJDashboardReady=account=>!!(account===uid&&valid(session)&&key&&$('#exam').hidden&&!$('#builder').hidden&&!$('#forget').hidden)
  key=k;ref=r;groups=list;$('form').reset();$('form').hidden=true;$('#lock').hidden=false;$('#status').textContent=''
  $('#sharePanel').hidden=uwMode||!!md4||!scopeOwner
  $('#subject').add(new Option(md4?'All RMS406 sessions':'All CRS subjects',''))
