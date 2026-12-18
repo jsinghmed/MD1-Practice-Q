@@ -1663,7 +1663,7 @@ html.jjStudy #cpick{display:none}
   <div class="spstat" id="spStat" role="status"></div>
   <button class="enter" id="splashEnter" aria-label="Enter JJ QBank" title="Enter"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
 </div>
-<script>try{if(sessionStorage.getItem("jj-skip-splash")==="1")document.getElementById("splash").style.display="none";}catch(e){}</script>
+<script>try{if(sessionStorage.getItem("jj-skip-splash")==="1"||(location.hash==="#usmle"&&sessionStorage.getItem("jj-entered")==="1"))document.getElementById("splash").style.display="none";}catch(e){}</script>
 <script>(function(){var w=document.getElementById("spLogo");if(!w)return;var t=w.querySelector(".sp-tx"),c=t.cloneNode();c.className="sp-ic";c.alt="";c.setAttribute("aria-hidden","true");w.insertBefore(c,t);if(!(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches))setTimeout(function(){w.classList.add("beat")},2300);})();</script>
 <div class="app" id="app">
   <aside class="side" id="side">
@@ -7539,7 +7539,7 @@ window.JJ_STATS = function(st){
 // ---- Updates: version.json says which version is live. When it's newer than this page, a card offers a refresh
 // (skips the logo intro). After a refresh to a new version, "What's new" lists every change since the last one seen.
 const JJ_VERSION = "2026-12-15a";
-const JJ_BUILD = "20261217043629";      // changes on every push, quiet ones included
+const JJ_BUILD = "20261218005803";      // changes on every push, quiet ones included
 const UPD_ICON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>';
 let updLater = "";
 async function updFetch(){ const r = await fetch("version.json?t=" + Date.now(), {cache:"no-store"}); if (!r.ok) throw new Error(r.status); return r.json(); }
@@ -7676,7 +7676,7 @@ function playIntro(){
   try { window.JJ_LOGO = sp.querySelector("img").src; } catch(e) {}
   try { seen = sessionStorage.getItem("jj-entered")==="1"; } catch(e) {}
   // After sign-in loads your synced progress, the page reloads once — skip the logo that time.
-  try { if (sessionStorage.getItem("jj-skip-splash")==="1") { sessionStorage.removeItem("jj-skip-splash"); sp.remove(); return; } } catch(e) {}
+  try { if (sessionStorage.getItem("jj-skip-splash")==="1" || (seen && location.hash==="#usmle")) { sessionStorage.removeItem("jj-skip-splash"); sp.remove(); return; } } catch(e) {}
   document.documentElement.style.overflow = "hidden";
   const enter = ()=>{
     if (!sp.isConnected || sp.classList.contains("out")) return;
@@ -7768,7 +7768,14 @@ const enc=new TextEncoder()
 const hash=async s=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',enc.encode(s)))].map(b=>b.toString(16).padStart(2,'0')).join('')
 let enabled=false,version=0
 // The main document owns Pomodoro, including its existing YouTube player.
+const studyURL='./usmle-crs.html?ui=step1-3'
 let privateFrame=null,previousFocus=null,parked=null
+function prefetchStudy(){
+ if(!enabled||parked||privateFrame||document.getElementById('jjStudyHint')||navigator.connection?.saveData)return
+ const hint=document.createElement('link')
+ hint.id='jjStudyHint';hint.rel='prefetch';hint.href=studyURL
+ document.head.appendChild(hint)
+}
 function discardDashboard(){
  parked?.remove()
  parked=null
@@ -7808,12 +7815,23 @@ function openPrivate(push=true){
    f.inert=false
  }else{
    f.id='jjStudyFrame';f.title='JJ QBank • USMLE'
-   f.src='./usmle-crs.html'
+   f.src=studyURL
+   if(window.JJ_LOGO){
+     f.style.backgroundImage='url("'+window.JJ_LOGO+'")'
+     f.style.backgroundColor='#0f2236'
+     f.style.backgroundRepeat='no-repeat'
+     f.style.backgroundPosition='center'
+     f.style.backgroundSize='min(48vw,220px) auto'
+     f.addEventListener('load',()=>{f.style.backgroundImage='';f.style.backgroundColor=''}, {once:true})
+   }
  }
  privateFrame=f
  document.documentElement.classList.add('jjStudy')
  document.getElementById('app').inert=true
+ const menu=document.getElementById('modPop')
+ if(menu)menu.hidden=true
  if(!f.isConnected)document.body.appendChild(f)
+ else f.contentWindow.JJOnShow?.()
  if(push)history.pushState({jjStudy:true},'','#usmle')
  f.focus()
 }
@@ -7893,6 +7911,7 @@ function renderPrivateEntry(){
   b.type='button';b.className=cls;b.dataset.privateCrs=enabled?'1':'soon'
   b.innerHTML=target==='#ctabs'?'<span class="mr1"><b>USMLE</b><small>Private CRS practice</small></span><span class="mr2"><small>Step 1</small></span>':'<b>USMLE</b><span>Private CRS practice</span><small>Step 1</small>'
   if(!enabled)b.innerHTML=target==='#ctabs'?'<span class="mr1"><b>USMLE</b><small>Step 1 question bank</small></span><span class="mr2"><small>Coming soon</small></span>':'<b>USMLE</b><span>Step 1 question bank</span><small>Coming soon</small>'
+  if(enabled)b.onpointerenter=b.onfocus=prefetchStudy
   b.onclick=e=>{e.stopPropagation();enabled?openPrivate():previewModule()}
   parent.querySelector(selector).after(b)
  }
@@ -7915,7 +7934,7 @@ function attachPrivateEntry(){
    if(privateFrame?.tagName==='DIV')leavePrivate()
    enabled=true;renderPrivateEntry()
    if(location.hash==='#usmle')openPrivate(false)
-
+   else prefetchStudy()
   }catch{}
  })
 }
