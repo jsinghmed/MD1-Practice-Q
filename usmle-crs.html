@@ -282,6 +282,56 @@ main{max-width:1210px;padding:clamp(12px,2.5vw,32px)}
 @media(max-width:800px){#desk nav button{flex:none;width:auto;white-space:nowrap;margin:0;padding:11px 13px}#desk nav{overflow-x:auto}#desk nav b{display:none}#builder .bank{padding:18px}body>header{gap:9px}}
 @media(max-width:600px){body>header{padding:9px 12px;min-height:56px;gap:6px}body>header .jjWordmark{width:100px}body>header .jjTitle span:last-child{display:none}body>header .moduleSwitch{max-width:87px;font-size:12px;padding:5px}body>header a{font-size:12px}#studySettings summary{width:32px}#builder #abTile strong{margin-left:0}#builder .bank{min-height:140px}#builder .meter{width:72px;height:72px}#builder .meter strong{width:61px;height:61px;font-size:14px}#builder .meter small{font-size:11px}#builder .quick button{flex:auto}#builder .panel,#builder #build{padding:14px}}
 @media(max-width:430px){body>header .pomoSlot{margin-left:auto}body>header .pomopill{padding:4px 6px;font-size:12px}body>header .jjWordmark{width:82px}body>header .moduleSwitch{margin-left:0}#studySettings>div{position:fixed;top:56px;right:10px}}
+/* Shared bank workspace */
+#desk{background:#f3f6f9;overflow:visible}
+#desk nav{border-radius:15px;align-self:start;position:sticky;top:14px}
+#desk .workspace{padding:6px 0 24px clamp(16px,2.5vw,32px)}
+#desk #build{background:none;padding:0;box-shadow:none;border:0}
+#desk .workspace h2{margin-top:0}
+#desk .workspace>.bankKicker{margin:0 0 8px}
+#desk .workspace .panel,#desk .workspace .testcard{padding:20px;background:white}
+#desk .workspace .testRow{border:0;box-shadow:none}
+#desk #metrics{grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}
+#desk .workspace select,#desk .workspace input:not([type=checkbox]){border:1px solid #cbd8e3;color:#163651;padding:10px 12px;min-height:42px;background:white}
+#desk #templates{padding:14px 20px}
+#desk #templates summary{font-weight:600;color:#006e69}
+#desk #templates button{border:1px solid #cedeeb;color:#214969;padding:8px 12px;margin:0}
+#desk #templates button:hover{background:#ecf8f6}
+#presetStatus:empty,#sync:empty{display:none}
+#desk #build h2{font-size:18px;margin:0 0 14px}
+.fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 110px;gap:14px;align-items:end}
+.fields.filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+#desk #build label{font-weight:600;font-size:13px;margin:0;color:#38536b}
+.fields select,.fields input:not([type=checkbox]){display:block;width:100%;margin-top:5px;min-width:0}
+#desk #build .inlineOpt{font-weight:500;display:flex;align-items:center;gap:8px;min-height:40px}
+.inlineOpt input{width:16px;height:16px;margin:0}
+.pickBar{display:flex;gap:8px;align-items:center;margin:12px 0;flex-wrap:wrap}
+#desk .pickBar button{font-size:13px;padding:7px 11px;border-color:#d2dfe9}
+#desk #onlyChosen{margin-left:auto}
+#desk #onlyChosen[aria-pressed=true]{background:#13516a;color:white}
+#desk #lectures{padding:0;max-height:clamp(265px,46vh,530px);border:1px solid #dce6ed;border-radius:12px;overflow:auto;scroll-padding-top:38px}
+#lectures p{padding:6px 16px;color:#526881}
+.lectureGroup{position:sticky;top:0;background:#edf3f8;color:#3f5971;font-size:12px;font-weight:700;letter-spacing:.05em;padding:9px 16px;z-index:1}
+#desk #lectures .lecture{display:grid;align-items:center;grid-template-columns:20px 1fr auto;gap:13px;margin:0;padding:12px 16px;border:0;border-bottom:1px solid #e5edf3;border-radius:0;line-height:1.38;color:#193852;font-weight:600}
+#desk #lectures .lecture:hover{background:#f2f9fa}
+#desk #lectures .lecture[aria-pressed=true]{background:#e5f5f2;color:#065953;box-shadow:inset 3px 0 #007d74}
+.lectureName{display:flex;flex-direction:column;overflow-wrap:anywhere}
+#desk .lectureName small{order:-1;font-weight:500;font-size:12px;margin-bottom:2px}
+.tick{display:grid;place-items:center;border-radius:5px;height:19px;width:19px;border:1px solid #a8bfce;background:white}
+[aria-pressed=true] .tick{background:#00776e;color:white;border-color:#00776e}
+.qBadge{background:#edf3f8;color:#315572;font-size:12px;min-width:34px;text-align:center;font-variant-numeric:tabular-nums;padding:4px 9px;border-radius:16px}
+[aria-pressed=true] .qBadge{background:white;color:#00776e}
+#sync{margin-top:12px}
+.launch{position:sticky;bottom:10px;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#112e47;padding:16px 20px;margin:16px 0 12px;color:white;border-radius:14px;box-shadow:0 5px 16px #142d451c}
+#desk .launch small{color:#c9dbe8}
+#desk .launch #start{background:#7de1cd;color:#093d40;font-weight:700;border:0}
+#desk .launch #start:hover{background:#9bead9}
+#desk .launch #start:disabled{opacity:.6}
+#desk .testNote{line-height:1.65}
+@media(max-width:1000px){.fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:800px){#desk nav{position:static;max-width:100%;border-radius:12px}#desk .workspace{padding:16px 0}#desk{min-width:0}}
+@media(max-width:600px){#desk .workspace .panel,#desk #templates{padding:14px}.fields,.fields.filters{grid-template-columns:1fr;gap:10px}#desk #onlyChosen{margin:0}#desk #lectures .lecture{gap:9px;padding:11px}#desk .launch{padding:13px;bottom:4px;gap:8px}#desk .launch .row{width:100%}#desk #start{flex:1}#desk .workspace select,#desk .workspace input:not([type=checkbox]){font-size:16px}}
+@media(max-height:580px){#desk .launch{position:static}}#build :is(button,input,select){scroll-margin-bottom:145px}
 </style>
 <header><b class="jjTitle"><span class="jjWordmark" role="img" aria-label="JJ QBank"></span><span>USMLE</span></b><span class="pomoSlot uslot"></span><select class="moduleSwitch" id="md1Switch" aria-label="Switch MD1 module"><option value="">Modules ▾</option><optgroup label="MD1"><option value="crs">CRS</option><option value="fbs">FBS</option><option value="msk">MSK</option><option value="gen">Genetics</option><option value="eth">Ethics</option><option value="pbmr">PBMR</option></optgroup></select><a href="./" aria-label="JJ QBank home">Home</a><details id="studySettings"><summary aria-label="Study settings" title="Study settings"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4l.7 2.7 2 .9 2.6-1.3 2.2 3.6-2 2v4.2l2 2-2.2 3.6-2.6-1.3-2 .9L14 22h-4l-.7-2.7-2-.9-2.6 1.3-2.2-3.6 2-2V9.9l-2-2 2.2-3.6 2.6 1.3 2-.9Z"/><circle cx="12" cy="12" r="3.5"/></svg></summary><div><b>Study settings</b><small>Session &amp; browser access</small><button type="button" id="lock" hidden>Lock USMLE</button><button type="button" id="forget" hidden>Forget this browser</button></div></details></header>
 <main><small id="saved" role="status"></small><section id="accessPanel" aria-busy="true" aria-label="USMLE">
@@ -341,7 +391,7 @@ main{max-width:1210px;padding:clamp(12px,2.5vw,32px)}
 <div id="desk" hidden>
 <nav aria-label="Mehlman dashboard"><strong class="brand"><span class="jjWordmark" role="img" aria-label="JJ QBank"></span></strong><button id="switchBank">‹　Question Banks</button><b>Mehlman<br>Step 1 QBank</b>
 <button id="goHome">Dashboard</button><button id="goBuild">Create test</button><button id="goPast">Previous tests</button><button id="goPerf">Performance</button><button id="goFind">Search</button></nav>
-<div class="workspace">
+<div class="workspace"><div class="bankKicker" id="bankContext"></div>
 <section id="home"><h1>Dashboard</h1><p hidden id="uwSummary"></p><div id="metrics" class="tiles"></div><div id="continueHome"></div>
 <div class="panel"><h2>Quick practice</h2><div class="quick" id="quick"></div></div>
 <h2>Recent tests</h2><div id="last"></div></section>
@@ -351,10 +401,24 @@ main{max-width:1210px;padding:clamp(12px,2.5vw,32px)}
 <div class="row"><label>Find a test <input type="search" id="testQuery" placeholder="Name or test number"></label><label>Status <select id="testState"><option value="">All tests</option><option value="open">In progress</option><option value="done">Completed</option><option value="marked">With marked questions</option></select></label></div><div id="history"></div></section>
 <section id="perf" hidden><h1>Performance</h1><p>Latest submitted answer per question. Shared questions count once within each subject.</p><div id="subjects"></div></section>
 <section id="find" hidden><h1>Search previous questions</h1><label>Question ID, topic, system or lecture<input id="term" type="search" placeholder="Search your tests"></label><select id="outcome" aria-label="Question result"><option value="">All results</option><option>Incorrect</option><option>Correct</option><option>Marked</option><option>Unanswered</option></select><div id="hits"></div></section>
-<section id="build" hidden><section class="panel"><h2>CRS exam practice</h2><p>Pick a timed set of original Mehlman questions. You can switch to Tutor or change the lectures before starting.</p><div class="row" id="studySets"></div><p role="status" id="presetStatus"></p></section><label>Test name (optional) <input id="testName" maxlength="60" placeholder="e.g. Cardiac anatomy"></label>
-<h1>Build a CRS block</h1><small id="sync" role="status"></small><p>Choose one or more lectures. Shared questions appear once. Original USMLE difficulty. The default pool prioritizes the tested mechanism in your lectures or guides. Some lectures have only related practice.</p><label><input type="checkbox" id="extended"> Show separate related sets that may need outside knowledge</label><p hidden></p>
-<div class="row"><select id="subject" aria-label="Windsor subject"></select><button id="all">Select visible</button><button id="none">Clear all</button></div>
-<label>Question status <select id="filter"><option value="all">All questions</option><option value="unused">Unused</option><option value="incorrect">Incorrect on latest attempt</option><option value="marked">Marked in any block</option><option value="answered">Previously answered</option></select></label><div id="lectures"></div><p id="count"></p><div class="row"><label>Mode <select id="practiceMode"><option value="tutor">Tutor · immediate feedback</option><option value="timed">Timed · 90 sec per question</option></select></label><label>Questions <input type="number" min="1" max="400" value="40" id="size" style="width:90px"></label><label><input type="checkbox" checked id="shuffle"> Shuffle</label><button class="primary" id="start">Start block</button><button id="resume" hidden>Resume block</button></div><small>Timed blocks keep counting down after exit. Review to finish early. Encrypted on this browser for this login. Use one study tab. Notes and highlights stay in this session.</small></section></div></div></section>
+<section id="build" hidden>
+<h1>Create test</h1>
+<details id="templates" class="panel"><summary>Quick sets</summary><p id="templateHelp">Choose a timed set, then adjust the selection or switch to tutor mode.</p><div class="row" id="studySets"></div><p role="status" id="presetStatus"></p></details>
+<section class="panel setup"><h2>Test settings</h2><div class="fields">
+<label>Test name <input id="testName" maxlength="60" placeholder="Optional"></label>
+<label>Mode <select id="practiceMode"><option value="tutor">Tutor · immediate feedback</option><option value="timed">Timed · 90 sec per question</option></select></label>
+<label>Questions <input type="number" min="1" max="400" value="40" id="size"></label>
+<label>Question status <select id="filter"><option value="all">All questions</option><option value="unused">Unused</option><option value="incorrect">Incorrect on latest attempt</option><option value="marked">Marked in any block</option><option value="answered">Previously answered</option></select></label>
+<label class="inlineOpt"><input type="checkbox" checked id="shuffle"> Shuffle questions</label>
+</div></section>
+<section class="panel choose"><h2 id="chooseTitle">Select lectures</h2>
+<div class="fields filters"><label id="subjectBox"><span id="subjectCaption">Subject</span><select id="subject" aria-label="Windsor subject"></select></label>
+<label>Search <input type="search" id="lectureQuery" placeholder="Lecture name or number"></label></div>
+<label class="inlineOpt"><input type="checkbox" id="extended"> Include related sets beyond core lecture content</label>
+<div class="pickBar"><button id="all">Select visible</button><button id="none">Clear all</button><button id="onlyChosen" aria-pressed="false">Selected only</button></div>
+<div id="lectures"></div><small id="sync" role="status"></small></section>
+<div class="launch"><div><b id="planned"></b><small id="count" role="status"></small></div><div class="row"><button id="resume" hidden>Resume block</button><button class="primary" id="start">Start test →</button></div></div>
+<small class="testNote">Shared questions count once. Timed tests continue after exit. Use one study tab. Notes and highlights last for this session.</small></section></div></div></section>
 <section id="exam" hidden>
 <nav id="sidebar"><button id="collapse" aria-label="Hide questions sidebar">←</button><div id="rail"></div></nav>
 <div id="stage">
@@ -728,8 +792,8 @@ async function uwOpen(secret,g){
  $('#desk nav b').textContent='UWorld · Step 1'
  $('#home h1').textContent='UWorld · CRS'
  $('#past a').hidden=true
- $('#build p').textContent='Choose a timed UWorld set or select individual lectures below.'
- $('#build h1 + small + p').textContent='Choose one or more lectures. Shared questions appear once.'
+ $('#templateHelp').textContent='Choose a timed UWorld set or select individual lectures below.'
+
  $('#extended').parentElement.hidden=true
  $('#home').append(panel);panel.open=!rows.size
  $('#uwSummary').hidden=false
@@ -746,10 +810,10 @@ function setupMD(list){
  $('#switchBank').onclick=()=>bankNavigate('./usmle-crs.html')
  $('#desk nav b').textContent='Mehlman · MD4 '+md4
  $('#home h1').textContent='MD4 · '+md4
- $('#build h2').textContent=md4+' exam practice'
- $('#build h1').textContent='Build a '+md4+' block'
- $('#build p').textContent='Filter by RMS406 session or choose individual topics below. Session names follow the class schedule.'
- $('#build h1 + small + p').textContent='Shared questions appear once. Original Mehlman questions and explanations.'
+ $('#chooseTitle').textContent='Select topics';$('#subjectCaption').textContent='Session';$('#lectureQuery').placeholder='Topic or session'
+ $('#templates summary').textContent=md4+' quick sets'
+ $('#templateHelp').textContent='Filter by RMS406 session or choose individual topics below. Session names follow the class schedule.'
+
  $('#extended').parentElement.hidden=true
  $('#subject').setAttribute('aria-label','RMS406 schedule session')
  $('#term').placeholder='Question ID or topic'
@@ -810,6 +874,7 @@ function initAmbossPreview(){
 }
 initAmbossPreview()
 function reset(){
+ clearPicker()
  settings.open=false
  $('#abPreview').hidden=$('#abTile').hidden=true
  window.JJDashboardReady=null;window.JJOnShow=null
@@ -1122,6 +1187,7 @@ const views=['home','build','past','perf','find']
 let page='banks',activeName=''
 function route(name){
  if(!key)return
+ $('#bankContext').textContent=md4?'Mehlman · MD4 · '+md4:(uwMode?'UWorld':'Mehlman')+' · Step 1 · CRS'
  page=name
  $('#banks').hidden=name!=='banks';$('#desk').hidden=name==='banks'
  for(const v of views){
@@ -1231,7 +1297,7 @@ function historyList(){
  for(const [mode,label] of [['unused','Unused',unused],['incorrect','Incorrect',used-right],['marked','Marked',marked.size],['answered','Answered',used]]){
  const n=[...available].filter(i=>matches(i,{seen,marked},mode)).length
  const btn=control(quick,label+' · '+n,()=>{
- $('#filter').value=mode;$('#subject').value='';chosen.clear()
+ clearPicker();$('#filter').value=mode;$('#subject').value='';chosen.clear()
  for(const g of groups)if(eligible(g)&&g.ids.some(i=>matches(i,{seen,marked})))chosen.add(g.label)
  listLectures();route('build')
  });btn.disabled=!n
@@ -1267,6 +1333,7 @@ const studySets=md4?[[md4+' mixed',40,()=>true]]:[
 ]
 function applyStudySet([title,limit,match]){
  if(!key)return
+ clearPicker()
  chosen.clear()
  $('#subject').value=''
  $('#filter').value='all'
@@ -1281,32 +1348,83 @@ function applyStudySet([title,limit,match]){
  $('#testName').value=title
  $('#practiceMode').value='timed'
  listLectures();historyList()
+ $('#templates').open=true
  $('#presetStatus').textContent=md4?title+' · '+count+' questions':count?title+' · '+count+' questions · '+count*1.5+' min. Core lectures only. Adjust your settings below before starting.':'No assigned core questions in this set.'
 }
 for(const item of studySets)control($('#studySets'),item[0],()=>applyStudySet(item))
 function selected(){const st=stats();return [...new Set(groups.filter(x=>eligible(x)&&chosen.has(x.label)).flatMap(x=>x.ids))].filter(id=>matches(id,st))}
-function visible(){return groups.filter(g=>eligible(g)&&(!$('#subject').value||g.subject===$('#subject').value))}
+function clearPicker(){
+ $('#lectureQuery').value=''
+ $('#onlyChosen').setAttribute('aria-pressed','false')
+ $('#templates').open=false
+}
+function pickedOnly(){return $('#onlyChosen').getAttribute('aria-pressed')==='true'}
+function visible(){
+ const q=$('#lectureQuery').value.trim().toLowerCase()
+ return groups.filter(g=>eligible(g)&&(!pickedOnly()||chosen.has(g.label))&&(!$('#subject').value||g.subject===$('#subject').value)&&
+ (g.subject+' '+g.label).toLowerCase().includes(q))
+}
+function plan(){
+ const n=selected().length,limit=Number($('#size').value)
+ const amount=Number.isInteger(limit)&&limit>0&&limit<=400?Math.min(limit,n):0
+ const timed=$('#practiceMode').value==='timed'
+ $('#planned').textContent=amount?amount+' question'+(amount===1?'':'s')+(timed?' · '+amount*1.5+' min':' · Tutor'):(n?'Enter 1–400 questions':chosen.size?'No matching questions':md4?'Choose a topic':'Choose a lecture')
+ const shown=new Set(visible().map(x=>x.label))
+ const outside=[...chosen].filter(l=>!shown.has(l)).length
+ $('#count').textContent=chosen.size+' selected'+(outside?' ('+outside+' hidden by filters)':'')+' · '+n+' unique available'
+ $('#start').disabled=!amount
+}
 function listLectures(){
  $('#presetStatus').textContent=''
- const st=stats(),box=$('#lectures');box.replaceChildren()
- for(const x of visible()){
- const b=add(box,'button',x.label+'  ('+x.ids.filter(id=>matches(id,st)).length+')')
- if(md4){const desc=add(b,'small',x.subject);desc.style.display='block';desc.style.marginTop='4px'}b.className='lecture';b.setAttribute('aria-pressed',String(chosen.has(x.label)));b.classList.toggle('active',chosen.has(x.label))
- b.onclick=()=>{if(chosen.has(x.label))chosen.delete(x.label);else chosen.add(x.label);listLectures()}
+ const st=stats(),box=$('#lectures'),rows=visible(),scroll=box.scrollTop
+ const focused=box.contains(document.activeElement)?document.activeElement.dataset.lecture:null
+ let restore
+ box.replaceChildren()
+ const bySubject=new Map()
+ for(const x of rows){
+   if(!bySubject.has(x.subject))bySubject.set(x.subject,[])
+   bySubject.get(x.subject).push(x)
  }
- const n=selected().length
- $('#count').textContent=chosen.size+(md4?' topics selected · ':' lectures selected · ')+n+' unique questions · '+new Set(groups.filter(eligible).flatMap(x=>x.ids).filter(id=>matches(id,st))).size+' in this pool'
- $('#start').disabled=!n
+ for(const [subject,items] of bySubject){
+   const head=add(box,'div',subject);head.className='lectureGroup'
+   for(const x of items){
+     const count=x.ids.filter(id=>matches(id,st)).length
+     const on=chosen.has(x.label)
+     const b=add(box,'button','')
+     b.className='lecture';b.dataset.lecture=x.label
+     b.setAttribute('aria-pressed',String(on))
+     const check=add(b,'span',on?'✓':'');check.className='tick';check.setAttribute('aria-hidden','true')
+     const label=x.label.split(' · ')
+     const name=add(b,'span',label.length>1?label.slice(1).join(' · '):x.label)
+     name.className='lectureName'
+     if(label.length>1)add(name,'small',label[0])
+     const badge=add(b,'span',String(count));badge.className='qBadge';badge.setAttribute('aria-label',count+' matching questions')
+     if(x.label===focused)restore=b
+     b.onclick=()=>{if(chosen.has(x.label))chosen.delete(x.label);else chosen.add(x.label);listLectures()}
+   }
+ }
+ if(!rows.length)add(box,'p',pickedOnly()?'No selected items match these filters.':'No matches. Try another subject or search term.')
+ $('#all').disabled=!rows.length;$('#none').disabled=!chosen.size
+ box.scrollTop=scroll
+ if(restore)restore.focus({preventScroll:true})
+ else if(focused)$('#onlyChosen').focus({preventScroll:true})
+ plan()
+}
+$('#lectureQuery').oninput=()=>{$('#lectures').scrollTop=0;listLectures()}
+$('#onlyChosen').onclick=()=>{
+ const next=!pickedOnly()
+ if(next){$('#subject').value='';$('#lectureQuery').value=''}
+ $('#onlyChosen').setAttribute('aria-pressed',String(next));listLectures()
 }
 function builder(){
  if(key)refreshList()
  clearItem();$('#exam').hidden=true;$('#builder').hidden=false;$('#resume').hidden=!pool.length
  historyList();listLectures();route(page)
 }
-for(const id of ['size','practiceMode','testName','shuffle'])$('#'+id).oninput=()=>{$('#presetStatus').textContent=''}
-$('#filter').onchange=listLectures;$('#subject').onchange=listLectures
+for(const id of ['size','practiceMode','testName','shuffle'])$('#'+id).oninput=()=>{$('#presetStatus').textContent='';plan()}
+$('#filter').onchange=listLectures;$('#subject').onchange=()=>{$('#lectures').scrollTop=0;listLectures()}
 $('#all').onclick=()=>{for(const g of visible())chosen.add(g.label);listLectures()}
-$('#none').onclick=()=>{chosen.clear();listLectures()}
+$('#none').onclick=()=>{chosen.clear();$('#onlyChosen').setAttribute('aria-pressed','false');listLectures()}
 $('#start').onclick=()=>{
  const ids=selected()
  if(!key||!ids.length||!$('#size').reportValidity())return
@@ -1617,7 +1735,7 @@ function activate(k,r,list){
  $('#sharePanel').hidden=uwMode||!!md4||!scopeOwner
  $('#subject').add(new Option(md4?'All RMS406 sessions':'All CRS subjects',''))
  for(const s of new Set(groups.map(x=>x.subject)))$('#subject').add(new Option(s,s))
- $('#subject').value=md4||uwMode?'':'Anatomy';builder();touch();if(scopeOwner&&!md4&&!uwMode)void syncAssigned(channel)
+ $('#subject').value='';builder();touch();if(scopeOwner&&!md4&&!uwMode)void syncAssigned(channel)
 }
 function scopedFolder(root,prefix){
  const ids=new Set()
