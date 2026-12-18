@@ -206,6 +206,15 @@ body:has(#exam:not([hidden])) .pomopanel{top:auto!important;bottom:75px}
 @keyframes jjSlide{to{background-position:-200% 0}}
 @keyframes jjAppear{from{opacity:0}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){#accessPanel[aria-busy="true"],#accessPanel[aria-busy="true"] #accessBrand:after{animation:none}}
+#abPreview{color:#142d45;padding:10px}#abTitle{margin:22px 0 4px}
+.abGrid{display:grid;grid-template-columns:minmax(205px,28%) 1fr;gap:18px;margin-top:22px}
+#abTopics button{display:block;width:100%;text-align:left;padding:15px;margin-bottom:6px;border:0;background:#eff4f8}
+#abTopics button[aria-current=true]{background:#123550;color:white;box-shadow:inset 4px 0 #38c5b3}
+.abCard{min-width:0;padding:clamp(14px,3vw,30px);border:1px solid #d8e2ec;border-radius:14px;background:white}
+.abCard a{color:#125d91}.abCard h2{margin:8px 0}.abBar{display:flex;align-items:center;gap:8px;justify-content:space-between;flex-wrap:wrap;margin:18px 0 8px}
+#abFigure{padding:2px 16px 16px;background:#f1f6fa;border-radius:12px}#abFigure button{font-size:13px}#abScroll{overflow:auto}#abScroll svg{display:block;width:100%;max-width:550px;margin:12px auto}#abScroll.large svg{width:165%;max-width:none}
+#abSlider{display:block;width:100%;accent-color:#007e78;padding:0}#abResult{font-weight:bold;color:#006b66}#abFigure summary{cursor:pointer;margin-top:10px}
+@media(max-width:690px){.abGrid{grid-template-columns:minmax(0,1fr)}#abTopics{display:flex;overflow:auto;gap:5px}#abTopics button{min-width:160px;font-size:14px}#abPreview{padding:0}}
 </style>
 <header><b class="jjTitle"><span class="jjWordmark" role="img" aria-label="JJ QBank"></span><span>USMLE</span></b><span class="pomoSlot uslot"></span><select class="moduleSwitch" id="md1Switch" aria-label="Switch MD1 module"><option value="">Modules ▾</option><optgroup label="MD1"><option value="crs">CRS</option><option value="fbs">FBS</option><option value="msk">MSK</option><option value="gen">Genetics</option><option value="eth">Ethics</option><option value="pbmr">PBMR</option></optgroup></select><a href="./" aria-label="JJ QBank home">Home</a><button id="forget" hidden>Forget this browser</button><button id="lock" hidden>Lock</button></header>
 <main><small id="saved" role="status"></small><section id="accessPanel" aria-busy="true" aria-label="USMLE">
@@ -221,12 +230,35 @@ body:has(#exam:not([hidden])) .pomopanel{top:auto!important;bottom:75px}
 <small>Either method unlocks this browser locally. Use only one.</small>
 <label><input type="checkbox" id="trust"> Remember access for this account on this private browser. Anyone with this signed-in profile can reopen practice.</label><button class="primary" id="unlock">Open question banks</button> <button type="button" id="cancelKey">Cancel</button></form>
 <section id="builder" hidden>
+<section id="abPreview" hidden aria-label="AMBOSS preview">
+<button type="button" id="abBack">← Question banks</button>
+<h1 tabindex="-1" id="abTitle">AMBOSS · CRS</h1>
+<small>Owner preview · 5 topic references · 0 imported questions</small>
+<div class="abGrid"><nav id="abTopics" aria-label="CRS references"></nav>
+<div class="abCard"><small id="abNumber"></small><h2 id="abTopic"></h2>
+<p id="abDesc"></p>
+<a href="https://coursology-qbank.com/amboss/qbank/sessions" target="_blank" rel="noopener noreferrer">Open Coursology session history ↗</a>
+<p><small>Open the 100-question study session. The original questions, explanations and media remain in Coursology.</small></p>
+<div id="abFigure" hidden>
+<div class="abBar"><b>Left ventricular volume</b><button id="abLabels" aria-pressed="true">Hide labels</button><button id="abZoom" aria-pressed="false">Zoom in</button></div>
+<small>Interactive JJ QBank schematic · illustrative values</small>
+<div id="abScroll"><svg viewBox="0 0 420 180" role="img" aria-label="Two volume columns compare ventricular filling and residual blood after contraction">
+<defs><clipPath id="abChambers"><rect x="60" y="14" width="100" height="134" rx="18"/><rect x="260" y="14" width="100" height="134" rx="18"/></clipPath></defs>
+<g clip-path="url(#abChambers)"><path fill="#dce7f1" d="M0 0h420v148H0z"/><rect x="60" y="14" width="100" height="134" fill="#12689b"/><rect id="abFill" x="260" y="81" width="100" height="67" fill="#007e78"/></g>
+<g text-anchor="middle" font-size="14" font-weight="600"><text x="110" y="170">End diastole</text><text x="310" y="170">End systole</text>
+<g id="abValues" fill="white"><text x="110" y="133">120 mL</text><text x="310" y="133" id="abEnd">60 mL</text></g></g></svg></div>
+<label>End-systolic volume <output id="abVol"></output><input id="abSlider" type="range" min="30" max="110" step="5" value="60"></label>
+<div id="abResult" aria-live="polite"></div>
+<details><summary>Show calculation</summary><p id="abMath"></p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4668273/" target="_blank" rel="noopener noreferrer">Biomechanics of Cardiac Function ↗</a></details>
+</div><div class="abBar"><button id="abPrev">Previous</button><button id="abNext" class="primary">Next</button></div>
+</div></div></section>
 <div id="banks">
 <div class="cap"><strong>USMLE</strong>　<span>Step 1</span></div>
 <h1>Question Banks</h1>
 <div class="tiles">
 <button id="mehl" class="bank"><span><b>Mehlman CRS</b><span id="bankTotals"></span><strong>Open dashboard →</strong></span><span id="dial"></span></button>
 <button hidden class="bank" id="uwTile"><span><b>UWorld</b>Step 1 · Private CRS<strong>Open dashboard →</strong></span></button>
+<button hidden type="button" class="bank" id="abTile"><span><b>AMBOSS</b>CRS · Owner preview<strong>Explore interactive figure →</strong></span></button>
 <button hidden type="button" class="bank" id="renalBank"><span><b>Mehlman Renal</b>MD4 · 174 questions · 12 topics<strong>Choose topics →</strong></span></button>
 <button hidden type="button" class="bank" id="mskBank"><span><b>Mehlman Musculoskeletal</b>MD4 · 69 questions · 5 topics<strong>Choose topics →</strong></span></button>
 </div><details hidden id="uwPanel" class="panel"></details>
@@ -667,7 +699,51 @@ async function md4List(bank,code=md4Code){
  return {label,ids,subject:index.courses[Number(label.split(' ')[0])-1]}
  })
 }
+function initAmbossPreview(){
+ const panel=$('#abPreview'),tile=$('#abTile'),nav=$('#abTopics')
+ const topics=[[2,'Cardiac action potentials','Electrophysiology · interpreting a drug-induced change in a cardiac action potential.'],[4,'Heart sounds','Cardiac mechanics · factors affecting the intensity of the first heart sound.'],[5,'Myocardial contractility','Coronary physiology · recovery of regional ventricular function.'],[16,'Ejection fraction','Hemodynamics · explore the effect of residual volume while holding end-diastolic volume constant.'],[21,'Lung volumes','Respiratory mechanics · interpreting a lung pressure–volume curve.']]
+ let n=3
+ const allowed=()=>scopeOwner&&key&&valid(generation)&&!md4&&!uwMode&&!tile.hidden
+ function render(i){
+   if(!allowed()||!topics[i])return
+   n=i
+   const [id,title,desc]=topics[i]
+   $('#abNumber').textContent='Reference '+(i+1)+' of 5 · Session question '+id
+   $('#abTopic').textContent=title;$('#abDesc').textContent=desc
+   $('#abFigure').hidden=id!==16
+   $('#abPrev').disabled=i===0;$('#abNext').disabled=i===topics.length-1
+   Array.from(nav.children).forEach((b,j)=>b.setAttribute('aria-current',String(j===i)))
+   if(nav.scrollWidth>nav.clientWidth)nav.scrollLeft=nav.children[i].offsetLeft-nav.children[0].offsetLeft
+ }
+ topics.forEach(([id,title],i)=>control(nav,'Q'+id+' · '+title,()=>render(i)))
+ tile.onclick=()=>{
+   if(!allowed())return
+   $('#banks').hidden=true;panel.hidden=false;render(n);$('#abTitle').focus();window.scrollTo(0,0)
+ }
+ $('#abBack').onclick=()=>{panel.hidden=true;if(allowed()){$('#banks').hidden=false;tile.focus()}}
+ $('#abNext').onclick=()=>render(n+1);$('#abPrev').onclick=()=>render(n-1)
+ const range=$('#abSlider')
+ range.oninput=()=>{
+   const v=Number(range.value),h=134*v/120,sv=120-v,ef=+(100*sv/120).toFixed(1)
+   $('#abFill').setAttribute('y',148-h);$('#abFill').setAttribute('height',h)
+   $('#abVol').textContent=$('#abEnd').textContent=v+' mL'
+   $('#abResult').textContent='Stroke volume '+sv+' mL · Ejection fraction '+ef+'%'
+   $('#abMath').textContent='120 − '+v+' = '+sv+' mL. Divide '+sv+' by 120 and multiply by 100 to get '+ef+'%.'
+ }
+ range.oninput()
+ $('#abLabels').onclick=function(){
+   const on=$('#abValues').toggleAttribute('hidden')===false
+   $('#abValues').style.display=on?'':'none'
+   this.setAttribute('aria-pressed',String(on));this.textContent=on?'Hide labels':'Show labels'
+ }
+ $('#abZoom').onclick=function(){
+   const on=$('#abScroll').classList.toggle('large')
+   this.setAttribute('aria-pressed',String(on));this.textContent=on?'Zoom out':'Zoom in'
+ }
+}
+initAmbossPreview()
 function reset(){
+ $('#abPreview').hidden=$('#abTile').hidden=true
  window.JJDashboardReady=null;window.JJOnShow=null
  uwSession=null
  for(const id of ['#renalBank','#mskBank'])$(id).hidden=true
@@ -911,7 +987,7 @@ async function openBank(automatic){
  activate(k,r,list);return
  }
  $('#renalBank').hidden=$('#mskBank').hidden=false
- activate(k,r,list);$('#uwTile').hidden=false;$('#uwTile').onclick=()=>bankNavigate('./usmle-crs.html?bank=uworld')
+ activate(k,r,list);$('#abTile').hidden=$('#uwTile').hidden=false;$('#uwTile').onclick=()=>bankNavigate('./usmle-crs.html?bank=uworld')
  }catch{if(valid(g)){
    if(automatic)accessView('Could not open USMLE with saved access. Check your connection and try again.','Retry',true)
    else accessView('Could not open USMLE. Check your key and connection.',trusted?'Retry':'',true)
