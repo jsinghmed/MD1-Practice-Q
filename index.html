@@ -1637,7 +1637,12 @@ html.exm-on, html.exm-on body{overflow:hidden}
 }
 </style>
 <link rel="stylesheet" href="pages.css?v=26">
-</head>
+<style>
+html.jjStudy,html.jjStudy body{overflow:hidden!important}
+#jjStudyFrame{position:fixed;inset:0;width:100%;height:100%;border:0;background:#eef3f8;z-index:110000}
+html.jjStudy .pomopanel{z-index:110001}
+html.jjStudy #cpick{display:none}
+</style></head>
 <body>
 <div class="c100v" id="c100v" hidden role="dialog" aria-label="100 D&amp;GA Conceptions">
   <div class="c100bar">
@@ -7497,6 +7502,12 @@ function showPicker(yr){
   const f = el.querySelector("button"); if (f) setTimeout(()=>f.focus(), 0);
 }
 // A direct MD1 switch from the private Step 1 dashboard.
+window.JJReturnModule=id=>{
+ if(!['fbs','msk','crs','eth','gen','pbmr'].includes(id)||COURSE_BY_ID[id]?.year!=='MD1')return
+ delete S.needPick
+ $('cpick')?.remove()
+ switchCourse(id)
+}
 const jjMD1Route = location.hash.match(/^#md1-(fbs|crs|msk|gen|eth|pbmr)$/)?.[1];
 function applyMD1Route(){
   if (!jjMD1Route || COURSE_BY_ID[jjMD1Route]?.year!=="MD1") return;
@@ -7589,7 +7600,7 @@ async function quietCheck(){
 }
 function quietSafe(){
   try { if (timedActive()) return false; } catch(e) {}
-  try { if (window.JJ_POMO_BUSY && window.JJ_POMO_BUSY()) return false; } catch(e) {}
+  try { if (document.getElementById('jjStudyFrame')) return false; if (window.JJ_POMO_BUSY && window.JJ_POMO_BUSY()) return false; } catch(e) {}
   if (document.querySelector(".pmodal,.fxov,.wnBack,.updB,.rm-ov,#hlmBox")) return false;
   const a = document.activeElement; if (a && (a.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))) return false;
   return true;
@@ -7756,6 +7767,58 @@ const owners=new Set(['c7d9153f9ae648f1a03e67afba7a14247d17f3247e86ffd802d96ef60
 const enc=new TextEncoder()
 const hash=async s=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',enc.encode(s)))].map(b=>b.toString(16).padStart(2,'0')).join('')
 let enabled=false,version=0
+// The main document owns Pomodoro, including its existing YouTube player.
+let privateFrame=null,previousFocus=null
+function dismissMusic(){
+ const panel=document.querySelector('.pomopanel')
+ if(panel)document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}))
+}
+function leavePrivate(id){
+ if(!privateFrame)return
+ dismissMusic()
+ const f=privateFrame;privateFrame=null
+ f.remove()
+ document.documentElement.classList.remove('jjStudy')
+ document.getElementById('app').inert=false
+ if(history.state?.jjStudy)history.replaceState(null,'',location.pathname+location.search)
+ if(id)window.JJReturnModule(id)
+ else previousFocus?.focus({preventScroll:true})
+ previousFocus=null
+}
+function openPrivate(push=true){
+ if(!enabled||privateFrame)return
+ previousFocus=document.activeElement
+ dismissMusic()
+ const f=document.createElement('iframe')
+ f.id='jjStudyFrame';f.title='JJ QBank • USMLE'
+ f.src='./usmle-crs.html'
+ privateFrame=f
+ document.documentElement.classList.add('jjStudy')
+ document.getElementById('app').inert=true
+ document.body.appendChild(f)
+ if(push)history.pushState({jjStudy:true},'','#usmle')
+ f.focus()
+}
+window.JJStudyHost={
+ owns:w=>!!privateFrame&&w===privateFrame.contentWindow,
+ leave(w,id){if(this.owns(w))leavePrivate(id)},
+ dismiss(w){if(this.owns(w))dismissMusic()},
+ music(w,b){
+ if(!this.owns(w))return
+ window.JJPOMO.open(b)
+ const panel=document.querySelector('.pomopanel')
+ if(panel){
+ const r=b.getBoundingClientRect()
+ panel.style.maxHeight='calc(100dvh - 24px)';panel.style.overflowY='auto'
+ if(r.bottom>innerHeight/2){panel.style.top='auto';panel.style.bottom=(innerHeight-r.top+6)+'px'}
+ }
+ }
+}
+window.addEventListener('popstate',()=>{
+ if(location.hash==='#usmle')openPrivate(false)
+ else leavePrivate()
+})
+
 function renderPrivateEntry(){
  for(const [target,selector,cls] of [['#ctabs','[data-course="crs"]','ctab mrow main'],['#cpick .cpk-mods','[data-pcourse="crs"]','cpk-mod']]){
   const parent=document.querySelector(target)
@@ -7766,7 +7829,7 @@ function renderPrivateEntry(){
   const b=document.createElement('button')
   b.type='button';b.className=cls;b.dataset.privateCrs='1'
   b.innerHTML=target==='#ctabs'?'<span class="mr1"><b>USMLE</b><small>Private CRS practice</small></span><span class="mr2"><small>Step 1</small></span>':'<b>USMLE</b><span>Private CRS practice</span><small>Step 1</small>'
-  b.onclick=e=>{e.stopPropagation();location.assign('./usmle-crs.html')}
+  b.onclick=e=>{e.stopPropagation();openPrivate()}
   parent.append(b)
  }
 }
@@ -7778,7 +7841,7 @@ function attachPrivateEntry(){
  const auth=firebase.auth()
  auth.onAuthStateChanged(async u=>{
   const v=++version
-  enabled=false;observer.disconnect();renderPrivateEntry()
+  leavePrivate();enabled=false;observer.disconnect();renderPrivateEntry()
   try{
    if(!u?.emailVerified||!u.email)return
    const owner=owners.has(await hash(u.email.toLowerCase()))
@@ -7786,6 +7849,7 @@ function attachPrivateEntry(){
    const t=await u.getIdTokenResult()
    if(v!==version||auth.currentUser?.uid!==u.uid||t.signInProvider!=='google.com'||t.claims.email_verified!==true)return
    enabled=true;renderPrivateEntry()
+   if(location.hash==='#usmle')openPrivate(false)
    observer.observe(document.body,{childList:true,subtree:true})
   }catch{}
  })
