@@ -342,13 +342,18 @@ main{max-width:1210px;padding:clamp(12px,2.5vw,32px)}
 #noteList img{max-height:350px;object-fit:contain}
 #exam #notes.hasNote{color:#8af1dc;box-shadow:inset 0 -3px #8af1dc}
 #tray textarea{border:1px solid #b7cadb;border-radius:9px;padding:12px;resize:vertical}
+#cloudTools{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+#cloudTools button{padding:5px 9px;font-size:12px;background:transparent;border-color:#ccdce5}
+#cloudState{font-size:13px;color:#12605e}
+#grantRecords button{font-size:13px;overflow-wrap:anywhere}
 </style>
 <header><b class="jjTitle"><span class="jjWordmark" role="img" aria-label="JJ QBank"></span><span>USMLE</span></b><span class="pomoSlot uslot"></span><select class="moduleSwitch" id="md1Switch" aria-label="Switch MD1 module"><option value="">Modules ▾</option><optgroup label="MD1"><option value="crs">CRS</option><option value="fbs">FBS</option><option value="msk">MSK</option><option value="gen">Genetics</option><option value="eth">Ethics</option><option value="pbmr">PBMR</option></optgroup></select><a href="./" aria-label="JJ QBank home">Home</a><details id="studySettings"><summary aria-label="Study settings" title="Study settings"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4l.7 2.7 2 .9 2.6-1.3 2.2 3.6-2 2v4.2l2 2-2.2 3.6-2.6-1.3-2 .9L14 22h-4l-.7-2.7-2-.9-2.6 1.3-2.2-3.6 2-2V9.9l-2-2 2.2-3.6 2.6 1.3 2-.9Z"/><circle cx="12" cy="12" r="3.5"/></svg></summary><div><b>Study settings</b><small>Session &amp; browser access</small><button type="button" id="lock" hidden>Lock USMLE</button><button type="button" id="forget" hidden>Forget this browser</button></div></details></header>
-<main><small id="saved" role="status"></small><section id="accessPanel" aria-busy="true" aria-label="USMLE">
+<main><div id="cloudTools" hidden><small id="cloudState" role="status">Checking sync…</small><button id="syncNow">Sync now</button><button id="restoreHistory" title="Recover earlier tests as separate copies">Recover backup</button></div><small id="saved" role="status"></small><section id="accessPanel" aria-busy="true" aria-label="USMLE">
 <div id="accessBrand"><span class="jjWordmark" role="img" aria-label="JJ QBank"></span></div>
 <div id="status" role="status">Opening USMLE…</div>
 <button id="retryAccess" type="button" class="primary" hidden>Retry</button>
 <button id="manualAccess" type="button" hidden>Use a key</button>
+<button id="testCloud" type="button" hidden>Test encrypted sync</button><small role="status" id="testCloudResult"></small>
 </section>
 <form id="keyForm" hidden inert autocomplete="off"><h1>CRS · Private practice</h1>
 <div role="alert" id="keyError"></div><label>Paste unlock key<input type="password" id="localPaste" autocomplete="new-password" spellcheck="false" autocapitalize="none" autocorrect="off" placeholder="Paste the contents of JJ-USMLE.key" style="display:block;width:100%;margin-top:6px"></label>
@@ -393,9 +398,11 @@ main{max-width:1210px;padding:clamp(12px,2.5vw,32px)}
 <div class="quick"><button id="recent">Previous tests</button><button id="lookup">Find a question</button><button id="make">Create test</button></div>
 <div id="continueBank"></div>
 <details hidden id="sharePanel" class="panel"><summary>Manage student access</summary>
-<p>MD4 grants include Renal and Musculoskeletal only. Grant CRS only assigns the current CRS set, including related questions and images. Access is separate from the full bank. Use Update CRS set for an existing student. It preserves their local history and adds newly aligned material. Leave this page open until confirmation.</p>
+<p>Choose one Mehlman assignment per approved student. Existing assignments are preserved. Keep this page open until confirmation.</p>
+<button id="grant4">List assignments</button><div id="grantRecords"></div>
+<label>Assignment <select id="grantPlan"><option value="crs">MD1 · CRS</option><option value="renal">MD4 · Renal</option><option value="msk">MD4 · Musculoskeletal</option><option value="md4">MD4 · Renal and musculoskeletal</option></select></label>
 <label>Approved student email <input type="email" id="recipient" required autocomplete="off"></label>
-<div class="row"><button id="grant4">Grant MD4 only</button><button id="checkScope">Check access</button><button class="primary" id="assign">Grant CRS only</button><button id="refreshScope">Update CRS set</button><button id="withdraw">Revoke assigned access</button></div>
+<div class="row"><button id="checkScope">Check access</button><button class="primary" id="assign">Assign bank</button><button id="refreshScope">Update CRS set</button><button id="withdraw">Revoke assigned access</button></div>
 <p id="autoStatus" role="status"></p><p id="shareStatus" role="status"></p></details>
 </div>
 <div id="desk" hidden>
@@ -406,7 +413,7 @@ main{max-width:1210px;padding:clamp(12px,2.5vw,32px)}
 <div class="panel"><h2>Quick practice</h2><div class="quick" id="quick"></div></div>
 <h2>Recent tests</h2><div id="last"></div></section>
 <section id="past" hidden><h1>Previous tests</h1>
-<p>Saved on this browser for this login. Open a test or select a question number to review it.</p>
+<p>Test history for this account. Check sync status before switching devices. Open a test or select a question number to review it.</p>
 <a href="https://coursology-qbank.com/qbanks/mehlmanstep1qbank/dashboard/previous-tests" target="_blank" rel="noopener noreferrer">Earlier Mehlman tests on Coursology ↗</a>
 <div class="row"><label>Find a test <input type="search" id="testQuery" placeholder="Name or test number"></label><label>Status <select id="testState"><option value="">All tests</option><option value="open">In progress</option><option value="done">Completed</option><option value="marked">With marked questions</option></select></label></div><div id="history"></div></section>
 <section id="notebook" hidden><h1>My notes</h1><label>Search notes, lectures, tests or question IDs<input id="noteSearch" type="search" placeholder="Search this bank"></label><small id="noteTotal" role="status"></small><div id="noteList"></div></section><section id="perf" hidden><h1>Performance</h1><p>Latest submitted answer per question. Shared questions count once within each subject.</p><div id="subjects"></div></section>
@@ -428,7 +435,7 @@ main{max-width:1210px;padding:clamp(12px,2.5vw,32px)}
 <div class="pickBar"><button id="all">Select visible</button><button id="none">Clear all</button><button id="onlyChosen" aria-pressed="false">Selected only</button></div>
 <div id="lectures"></div><small id="sync" role="status"></small></section>
 <div class="launch"><div><b id="planned"></b><small id="count" role="status"></small></div><div class="row"><button id="resume" hidden>Resume block</button><button class="primary" id="start">Start test →</button></div></div>
-<small class="testNote">Shared questions count once. Timed tests continue after exit. Use one study tab. Notes save with your test on this browser. Highlights last for this session.</small></section></div></div></section>
+<small class="testNote">Shared questions count once. Timed tests continue after exit. Use one study tab. Notes save with your test. Highlights last for this session.</small></section></div></div></section>
 <section id="exam" hidden>
 <nav id="sidebar"><button id="collapse" aria-label="Hide questions sidebar">←</button><div id="rail"></div></nav>
 <div id="stage">
@@ -482,9 +489,13 @@ main{max-width:1210px;padding:clamp(12px,2.5vw,32px)}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script type="module">
-function bankNavigate(url){
+async function bankNavigate(url){
+ const current=generation
+ await writing
+ if(cloud?.since)await Promise.race([runSync(cloud),new Promise(resolve=>setTimeout(resolve,850))])
+ if(generation!==current)return
  const next=new URL(url,location.href)
- next.searchParams.set('ui','step1-3')
+ next.searchParams.set('ui','step1-4')
  if(window.JJEmbedded)location.replace(next.href);else location.assign(next.href)
 }
 const url='https://jj-qbank-default-rtdb.firebaseio.com'
@@ -521,6 +532,8 @@ function accessView(message='',action='',manual=false,busy=false){
  $('#retryAccess').hidden=!action
  $('#retryAccess').textContent=action
  $('#manualAccess').hidden=!manual
+ $('#testCloud').hidden=!manual||!new URLSearchParams(location.search).has('syncCheck')
+ $('#testCloudResult').textContent=''
 }
 function pending(){
  accessView('Opening USMLE…','',false,true)
@@ -813,7 +826,21 @@ async function uwOpen(secret,g){
 }
 const md4Code=new URLSearchParams(globalThis.location?.search||'').get('md4')
 const md4=md4Code==='renal'?'Renal':md4Code==='msk'?'Musculoskeletal':''
-const mdTarget='2ff552b24e7550826ce74c2bcdf2b514630c7fafcc347da9aacb4030f29a7c3b'
+const products=Object.freeze({
+ crs:{plan:'usmle.crs.mehlman',semester:'MD1',bank:'mehlman',modules:['crs'],label:'MD1 · CRS'},
+ renal:{plan:'usmle.md4.renal',semester:'MD4',bank:'mehlman',modules:['renal'],label:'MD4 · Renal'},
+ msk:{plan:'usmle.md4.msk',semester:'MD4',bank:'mehlman',modules:['msk'],label:'MD4 · Musculoskeletal'},
+ md4:{plan:'usmle.md4.rms406',semester:'MD4',bank:'mehlman',modules:['renal','msk'],label:'MD4 · Renal and musculoskeletal'}
+})
+function packageName(data){
+ if(data.product===product4){
+ const allowed=['renal','msk'].filter(x=>data.topics?.[x]?.length)
+ if(!allowed.length)throw Error()
+ return allowed.length===2?'md4':allowed[0]
+ }
+ if(data.product&&data.product!==products.crs.plan)throw Error()
+ return 'crs'
+}
 const product4='usmle.md4.rms406'
 function setupMD(list){
  page='build'
@@ -884,6 +911,8 @@ function initAmbossPreview(){
 }
 initAmbossPreview()
 function reset(){
+ assignmentID=''
+ stopCloud()
  $('#noteSearch').value='';$('#noteList').replaceChildren();$('#noteTotal').textContent=''
  clearPicker()
  settings.open=false
@@ -893,7 +922,7 @@ function reset(){
  for(const id of ['#renalBank','#mskBank'])$(id).hidden=true
  $('#uwTile').hidden=true;$('#uwTile').onclick=null;$('#uwPanel').hidden=true;$('#uwPanel').replaceChildren()
  grantStop?.();grantStop=null;$('#autoStatus').textContent='';scopeOwner=false
- $('#recipient').value='';$('#shareStatus').textContent='';$('#sharePanel').hidden=true;$('#sharePanel').open=false
+ $('#grantRecords').replaceChildren();$('#grantPlan').value='crs';$('#recipient').value='';$('#shareStatus').textContent='';$('#sharePanel').hidden=true;$('#sharePanel').open=false
  $('#checkScope').disabled=$('#refreshScope').disabled=$('#assign').disabled=$('#withdraw').disabled=false
  page='banks';activeName='';for(const id of ['#testName','#testQuery','#testState'])$(id).value='';$('#term').value='';$('#outcome').value=''
  for(const id of ['#metrics','#bankTotals','#dial','#last','#hits','#continueBank','#continueHome','#quick','#subjects'])$(id).replaceChildren()
@@ -932,6 +961,48 @@ document.addEventListener('click',e=>{if(!settings.contains(e.target)||e.target.
 document.addEventListener('keydown',e=>{if(settings.open&&e.key==='Escape'){settings.open=false;settings.querySelector('summary').focus()}})
 $('#forget').onclick=()=>{if(confirm('Remove saved USMLE access from this browser? You will need your key to pair it again.'))return forget()}
 new MutationObserver(()=>$('#saved').toggleAttribute('data-ok',$('#saved').textContent==='Saved on this browser')).observe($('#saved'),{childList:true,characterData:true,subtree:true})
+$('#testCloud').onclick=async()=>{
+ const g=generation
+ if(!valid(g)||!scopeOwner||$('#testCloud').disabled)return
+ const report=msg=>{if(valid(g))$('#testCloudResult').textContent=msg}
+ $('#testCloud').disabled=true
+ report('Checking encrypted writes and recovery…')
+ const name='usmle-check-'+crypto.randomUUID()
+ const db=app.firestore(),root=db.collection('users').doc(uid).collection('private')
+ const live=root.doc(name),backup=root.doc(name+'-backup')
+ let created=false
+ try{
+   const c={name,cipher:await crypto.subtle.generateKey({name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+   const test={id:'fixture',pos:0,pool:['fixture'],answers:[],spent:[],drafts:[],notes:[['fixture','example']],flags:['fixture']}
+   const first=await sealHistory(c,[test]),second=await sealHistory(c,[{...test,notes:[]}])
+   await db.runTransaction(async tx=>{
+     const [a,b]=await Promise.all([tx.get(live),tx.get(backup)])
+     if(!valid(g)||a.exists||b.exists)throw Error()
+     tx.set(live,first)
+   })
+   created=true
+   await db.runTransaction(async tx=>{
+     const a=await tx.get(live)
+     if(!valid(g)||a.data().iv!==first.iv)throw Error()
+     tx.set(backup,a.data());tx.set(live,second)
+   })
+   const [a,b]=await Promise.all([live.get({source:'server'}),backup.get({source:'server'})])
+   const recovered=await openHistory(c,b.data()),latest=await openHistory(c,a.data())
+   if(latest[0].notes.length||recovered[0].notes[0][1]!=='example'||recovered[0].flags[0]!=='fixture')throw Error()
+   report('Encrypted sync and backup recovery passed.')
+ }catch{report('Sync test failed. Check Firestore permissions and connection.')}
+ finally{
+   if(created){
+     try{
+       const batch=db.batch();batch.delete(live);batch.delete(backup);await batch.commit()
+       const [x,y]=await Promise.all([live.get({source:'server'}),backup.get({source:'server'})])
+       if(x.exists||y.exists)throw Error()
+       report($('#testCloudResult').textContent+' Test records removed.')
+     }catch{report('Test record cleanup unconfirmed.')}
+   }
+   $('#testCloud').disabled=false
+ }
+}
 function offerAccess(){
  if(trusted)accessView('USMLE is locked.','Continue',true)
  else accessView('Set up USMLE on this browser.','',true)
@@ -955,23 +1026,23 @@ async function enter(u,auto=true){
  if(!u?.emailVerified||!u.email)return
  pending()
  try{
- const owner=owners.has(await hash(u.email.toLowerCase()))
- const t=await u.getIdTokenResult()
+ const [digest,t]=await Promise.all([hash(u.email.toLowerCase()),u.getIdTokenResult()])
+ const owner=owners.has(digest)
  if(g!==generation)return
  if(t.signInProvider!=='google.com'||t.claims.email_verified!==true)return reset()
  const doc=app.firestore().collection('users').doc(u.uid)
- const snap=await doc.get({source:'server'})
+ const [snap,paired]=await Promise.all([doc.get({source:'server'}),owner?device(u.uid,'get').then(value=>({value}),()=>null):null])
  if(g!==generation)return
  if(!approved(snap)||auth.currentUser?.uid!==u.uid)return reset()
  uid=u.uid
  watch=doc.onSnapshot(s=>{if(valid(g)&&!s.metadata.fromCache&&!approved(s))reset()},()=>{if(g===generation)reset()})
  scopeOwner=owner
  if(uwMode&&!owner)return accessView('Owner access required.')
- if(md4&&!owner&&await hash(u.email.toLowerCase())!==mdTarget){if(valid(g))accessView('MD4 practice is restricted to owners.');return}
+
  if(!valid(g))return
  if(!owner){if(auto)await openStudent(u,g);else accessView('USMLE is locked.','Continue');return}
- let saved
- try{saved=await device(uid,'get')}catch{
+ const saved=paired?.value
+ if(!paired){
    if(valid(g))accessView('Could not read saved access on this browser.','Retry',true)
    return
  }
@@ -1114,13 +1185,14 @@ async function openBank(automatic){
  const access=raw?await aes(raw):trusted,remember=$('#trust').checked
  const r=(await database()).child('v1')
  if(!valid(g))return
- secret=new Uint8Array(await read(r,'ownerKey',access,false))
+ const [openSecret,indexSnap]=await Promise.all([read(r,'ownerKey',access,false),uwMode?null:r.child('index').get()])
+ secret=new Uint8Array(openSecret)
  if(!valid(g))return
  if(uwMode){
  if(remember&&raw){await device(uid,'put',access);if(!valid(g))return;$('#forget').hidden=false}
  await uwOpen(secret,g);return
  }
- const k=await aes(secret),bank=await read(r,'index',k)
+ const k=await aes(secret),bank=await read({child:()=>({get:async()=>indexSnap})},'index',k)
  if(!valid(g))return
  const list=md4?await md4List(bank):await startFeed(secret,bank,g)
  if(!valid(g))return
@@ -1143,7 +1215,8 @@ async function openBank(automatic){
  finally{raw?.fill(0);secret?.fill(0);if(valid(g))$('#unlock').disabled=false}
 }
 let journal=null,blocks=[],active='',writing=Promise.resolve()
-const slot=()=> (uwMode?'jj-uw-blocks-v1-':md4?'jj-md4-'+md4Code+'-blocks-v1-':'jj-crs-blocks-v1-')+uid
+let assignmentID=""
+const slot=()=> (uwMode?'jj-uw-blocks-v1-':md4?'jj-md4-'+md4Code+'-blocks-v1-':'jj-crs-blocks-v1-')+uid+assignmentID
 function stats(){
  const seen=new Map(),marked=new Set()
  for(const b of blocks){
@@ -1161,17 +1234,201 @@ function matches(id,{seen,marked},mode=$('#filter').value){
  default:return true
  }
 }
+// USMLE journals stay encrypted. Only opaque envelopes reach Firestore.
+let cloud=null,recoveryKey=null,editSeq=0
+const writer=crypto.randomUUID()
+function advance(prior){
+ const vv={...prior?.vv}
+ vv[writer]=(vv[writer]||0)+1
+ return vv
+}
+function dominates(a,b){
+ return Object.entries(b.vv||{}).every(([id,n])=>(a.vv?.[id]||0)>=n)
+}
+function validateJournal(rows){
+ if(!Array.isArray(rows)||new Set(rows.map(b=>b.id)).size!==rows.length)throw Error('history')
+ for(const b of rows){
+ if(!b.id||typeof b.id!=='string'||!Array.isArray(b.pool)||!b.pool.length||!Number.isInteger(b.pos)||b.pos<0||b.pos>=b.pool.length||
+ ![b.answers,b.spent,b.drafts,b.notes||[]].every(a=>Array.isArray(a)&&a.every(p=>Array.isArray(p)&&p.length===2&&b.pool.includes(p[0])))||!Array.isArray(b.flags))throw Error('history')
+ }
+ return rows
+}
+async function combine(local,remote){
+ const out=new Map(remote.map(b=>[b.id,b]))
+ for(const b of local){
+   const r=out.get(b.id)
+   if(!r){out.set(b.id,b);continue}
+   if(JSON.stringify(r)===JSON.stringify(b))continue
+   const ahead=dominates(b,r),behind=dominates(r,b)
+   if(ahead!==behind){if(ahead)out.set(b.id,b);continue}
+   // Concurrent edits retain both complete attempts, including notes and flags.
+   const [newer,older]=b.time>=r.time?[b,r]:[r,b]
+   const vv={...newer.vv}
+   for(const [k,v] of Object.entries(older.vv||{}))vv[k]=Math.max(v,vv[k]||0)
+   out.set(b.id,{...newer,vv:advance({vv})})
+   const id='conflict-'+await hash(JSON.stringify(older))
+   if(!out.has(id))out.set(id,{...older,id,name:'Saved copy · '+(older.name||'Concurrent edit')})
+ }
+ return [...out.values()].sort((a,b)=>b.time-a.time)
+}
+async function sealHistory(c,rows){
+ const iv=crypto.getRandomValues(new Uint8Array(12))
+ const data=await new Response(new Blob([JSON.stringify(rows)]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer()
+ const body=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:enc.encode(c.name)},c.cipher,data)
+ const sealed={v:1,iv:b64bytes(iv),body:b64bytes(new Uint8Array(body)),at:Date.now()}
+ if(sealed.body.length>940000)throw Error('size')
+ return sealed
+}
+async function openHistory(c,data){
+ if(data?.v!==1||typeof data.body!=='string')throw Error('history')
+ const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:unpack(data.iv),additionalData:enc.encode(c.name)},c.cipher,unpack(data.body))
+ return validateJournal(await new Response(new Blob([plain]).stream().pipeThrough(new DecompressionStream('gzip'))).json())
+}
+function liveCloud(c){return c===cloud&&valid(c.g)&&key}
+function sayCloud(c,msg){if(liveCloud(c))$('#cloudState').textContent=msg}
+function stopCloud(){
+ if(cloud){clearTimeout(cloud.timer);cloud.unsub?.()}
+ cloud=null;recoveryKey=null;editSeq++
+ $('#cloudTools').hidden=true;$('#cloudState').textContent=''
+}
+function scheduleSync(delay=4500){
+ const c=cloud
+ if(!c||!liveCloud(c)||!journal)return
+ clearTimeout(c.timer)
+ c.timer=setTimeout(()=>void runSync(c),delay)
+}
+function dirtyCloud(){
+ editSeq++
+ if(!cloud)return
+ sayCloud(cloud,'Changes pending')
+ if(!cloud.since)cloud.since=Date.now()
+ scheduleSync(Math.max(0,Math.min(4500,cloud.since+30000-Date.now())))
+}
+function availableTests(rows){
+ const available=new Set(groups.flatMap(x=>x.ids))
+ return rows.filter(b=>b.pool.every(id=>available.has(id)))
+}
+async function installHistory(c,rows,seq){
+ if(!liveCloud(c)||seq!==editSeq)return false
+ if(!$('#exam').hidden||(!journal&&active))return false
+ const iv=crypto.getRandomValues(new Uint8Array(12))
+ const body=await crypto.subtle.encrypt({name:'AES-GCM',iv},c.cipher,enc.encode(JSON.stringify(rows)))
+ if(!liveCloud(c)||seq!==editSeq||!$('#exam').hidden)return false
+ const old=localStorage.getItem(c.slot)
+ if(old&&old!==c.disk)throw Error('tab')
+ if(old&&!journal)localStorage.setItem(c.slot+'-previous',old)
+ localStorage.setItem(c.slot,JSON.stringify({iv:b64bytes(iv),body:b64bytes(body)}))
+ c.disk=localStorage.getItem(c.slot)
+ const changed=active&&JSON.stringify(rows.find(b=>b.id===active))!==JSON.stringify(blocks.find(b=>b.id===active))
+ blocks=rows;journal=c.cipher
+ if(changed){fresh();active='';pool=[];answers.clear();flags.clear();$('#resume').hidden=true}
+ historyList();listLectures()
+ if(page==='notebook')renderNotebook()
+ if(page==='find')searchPast()
+ $('#saved').textContent='Saved on this browser'
+ return true
+}
+async function runSync(c,restore=false){
+ if(!liveCloud(c))return
+ if(c.busy){c.again=true;return}
+ if(!journal&&!restore){sayCloud(c,'Local history unavailable · Restore to recover');return}
+ c.busy=true;c.since=0
+ $('#restoreHistory').disabled=true
+ try{
+ await writing
+ if(!liveCloud(c))return
+ const seq=editSeq,local=structuredClone(blocks)
+ sayCloud(c,'Syncing…')
+ if(restore){
+   if(!$('#exam').hidden)throw Error('active')
+   let source=await (journal?c.back:c.doc).get({source:'server'})
+   if(!journal&&!source.exists)source=await c.back.get({source:'server'})
+   if(!liveCloud(c))return
+   if(!source.exists)throw Error('empty')
+   const saved=availableTests(await openHistory(c,source.data()))
+   if(!saved.length)throw Error('empty')
+   const copies=journal?saved.filter(b=>!local.some(r=>JSON.stringify(b)===JSON.stringify(r))).map(b=>({...b,id:crypto.randomUUID(),name:'Recovered · '+(b.name||'Test')})):saved
+   if(!copies.length){sayCloud(c,'Backup matches this device');return}
+   if(!confirm('Recover '+copies.length+' tests from '+new Date(source.data().at).toLocaleString()+'? Existing tests will be kept.')){sayCloud(c,'Recovery cancelled');return}
+   if(!await installHistory(c,[...copies,...local],seq))throw Error('active')
+   dirtyCloud();return
+ }
+ const result=await app.firestore().runTransaction(async tx=>{
+   const snap=await tx.get(c.doc)
+   if(!liveCloud(c)||seq!==editSeq)throw Error('changed')
+   const data=snap.exists?snap.data():null
+   const remote=data?await openHistory(c,data):[]
+   const rows=await combine(local,remote)
+   if(!rows.length||JSON.stringify(rows)===JSON.stringify(remote))return {rows,stamp:data?.iv}
+   const payload=await sealHistory(c,rows)
+   if(!liveCloud(c)||seq!==editSeq)throw Error('changed')
+   if(!data||!data.backAt||Date.now()-data.backAt>3600000){
+     tx.set(c.back,data||payload);payload.backAt=payload.at
+   }else payload.backAt=data.backAt
+   tx.set(c.doc,payload)
+   return {rows,stamp:payload.iv}
+ })
+ if(!liveCloud(c))return
+ c.failures=0
+ c.stamp=result.stamp
+ if(seq!==editSeq){c.again=true;return}
+ const rows=availableTests(result.rows)
+ if(JSON.stringify(rows)!==JSON.stringify(local)){
+   if(!await installHistory(c,rows,seq)){c.deferred=true;sayCloud(c,'Updates available after test');return}
+ }
+ c.deferred=false
+ sayCloud(c,rows.length!==result.rows.length?'Synced · Some tests need more bank content':'Synced · '+new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}))
+ }catch(e){
+ if(!liveCloud(c))return
+ if(e.message==='changed')c.again=true
+ else if(e.message==='empty')sayCloud(c,'No matching backup available')
+ else if(e.message==='size')sayCloud(c,'Sync paused · History exceeds cloud limit')
+ else if(e.message==='tab')sayCloud(c,'Sync paused · Reopen in one tab')
+ else if(e.name==='OperationError')sayCloud(c,'Sync paused · Cannot decrypt cloud history')
+ else {sayCloud(c,'Sync unavailable · Retry');if(!restore&&journal&&c.failures++<3)scheduleSync(60000)}
+ }finally{
+ c.busy=false
+ if(liveCloud(c)){
+ $('#restoreHistory').disabled=false
+ if(c.again||c.incoming&&c.incoming!==c.stamp){c.again=false;scheduleSync()}
+ c.incoming=null
+ }
+ }
+}
+function startCloud(){
+ if(!recoveryKey)return
+ const name=(uwMode?'uworld-crs':md4?'mehlman-md4-'+md4Code:'mehlman-crs')+assignmentID
+ const root=app.firestore().collection('users').doc(uid).collection('private')
+ const c=cloud={name,cipher:recoveryKey,g:generation,slot:slot(),doc:root.doc('usmle-v1-'+name),back:root.doc('usmle-backup-v1-'+name),failures:0}
+ $('#cloudTools').hidden=false
+ try{
+ c.disk=localStorage.getItem(c.slot)
+ c.unsub=c.doc.onSnapshot(s=>{
+   if(!liveCloud(c)||s.metadata.fromCache||s.metadata.hasPendingWrites)return
+   const stamp=s.data()?.iv
+   if(stamp&&stamp!==c.stamp){if(c.busy)c.incoming=stamp;else scheduleSync(250)}
+ },()=>sayCloud(c,'Live updates unavailable · Retry'))
+ scheduleSync(250)
+ if(!journal)sayCloud(c,'Local history unavailable · Restore to recover')
+ }catch{sayCloud(c,'Sync unavailable on this device')}
+}
+$('#syncNow').onclick=()=>{if(cloud)void runSync(cloud)}
+$('#restoreHistory').onclick=()=>{if(cloud)void runSync(cloud,true)}
+window.addEventListener('online',()=>scheduleSync(200))
+document.addEventListener('visibilitychange',()=>{if(cloud?.since)scheduleSync(0)})
+
 async function recover(secret,g,list){
  const seed=await crypto.subtle.importKey('raw',secret,'HKDF',false,['deriveKey'])
  const cipher=await crypto.subtle.deriveKey({name:'HKDF',hash:'SHA-256',salt:enc.encode(uid),info:enc.encode(uwMode?'JJ UWorld blocks v1':md4?'JJ MD4 '+md4Code+' blocks v1':'JJ private blocks v1')},seed,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])
  if(!valid(g))return
  try{
+ recoveryKey=cipher
  const raw=localStorage.getItem(slot())
  if(raw){
  const a=JSON.parse(raw),data=await crypto.subtle.decrypt({name:'AES-GCM',iv:unpack(a.iv)},cipher,unpack(a.body))
  if(!valid(g))return
  const allowed=new Set(list.flatMap(x=>x.ids))
- const saved=JSON.parse(new TextDecoder().decode(data))
+ const saved=validateJournal(JSON.parse(new TextDecoder().decode(data)))
  for(const b of saved)b.created??=b.time
  blocks=saved.filter(b=>b.pool.length&&b.pool.every(id=>allowed.has(id)))
  if(blocks.length!==saved.length)throw Error()
@@ -1181,8 +1438,9 @@ async function recover(secret,g,list){
 }
 function checkpoint(){
  if(!key||!journal||!active||!pool.length)return
- const item={id:active,name:activeName,created:blocks.find(b=>b.id===active)?.created??Date.now(),time:Date.now(),pool,pos,seconds,deadline,answers:[...answers],flags:[...flags],spent:[...spent],drafts:[...drafts],notes:[...notes]}
+ const item={id:active,vv:advance(blocks.find(b=>b.id===active)),name:activeName,created:blocks.find(b=>b.id===active)?.created??Date.now(),time:Date.now(),pool,pos,seconds,deadline,answers:[...answers],flags:[...flags],spent:[...spent],drafts:[...drafts],notes:[...notes]}
  blocks=[item,...blocks.filter(b=>b.id!==active)]
+ dirtyCloud()
  $('#saved').textContent='Saving…';const cipher=journal,g=generation,name=slot(),data=JSON.stringify(blocks)
  const encode=a=>{let s='';for(const x of new Uint8Array(a))s+=String.fromCharCode(x);return btoa(s)}
  writing=writing.then(async()=>{
@@ -1190,7 +1448,9 @@ function checkpoint(){
  const iv=crypto.getRandomValues(new Uint8Array(12))
  const body=await crypto.subtle.encrypt({name:'AES-GCM',iv},cipher,enc.encode(data))
  if(!valid(g))return
- localStorage.setItem(name,JSON.stringify({iv:encode(iv),body:encode(body)}))
+ const raw=JSON.stringify({iv:encode(iv),body:encode(body)})
+ if(cloud&&cloud.disk!==localStorage.getItem(name))throw Error('tab')
+ localStorage.setItem(name,raw);if(cloud)cloud.disk=raw
  $('#saved').textContent='Saved on this browser'
  }).catch(()=>{if(valid(g))$('#saved').textContent='Could not save. Keep this tab open.'})
 }
@@ -1292,7 +1552,7 @@ function historyList(){
  const {seen,marked}=stats(),right=[...seen.values()].filter(Boolean).length
  const ids=new Set(groups.flatMap(g=>g.ids)),total=ids.size,used=seen.size,unused=total-used
  const usage=total?Math.round(100*used/total):0
- $('#bankTotals').textContent=total+' CRS questions · '+used+' used\n'+blocks.length+' tests on this browser'
+ $('#bankTotals').textContent=total+' CRS questions · '+used+' used\n'+blocks.length+' tests'
  $('#dial').replaceChildren();meter($('#dial'),usage,'Used')
  const metrics=$('#metrics');metrics.replaceChildren()
  function tile(title,pct,label,lines){
@@ -1431,6 +1691,7 @@ $('#onlyChosen').onclick=()=>{
  $('#onlyChosen').setAttribute('aria-pressed',String(next));listLectures()
 }
 function builder(){
+ if(cloud?.deferred||cloud?.since)scheduleSync(300)
  if(key)refreshList()
  clearItem();$('#exam').hidden=true;$('#builder').hidden=false;$('#resume').hidden=!pool.length
  historyList();listLectures();route(page)
@@ -1544,7 +1805,7 @@ function renderNotebook(){
  clearItem()
  const list=$('#noteList'),term=$('#noteSearch').value,rows=noteRows(term)
  list.replaceChildren()
- $('#noteTotal').textContent=rows.length?rows.length+(rows.length===1?' note':' notes')+' · Saved on this browser':term?'No matching notes.':'Press N during a test to write your first note.'
+ $('#noteTotal').textContent=rows.length?rows.length+(rows.length===1?' note':' notes')+' · Encrypted history':term?'No matching notes.':'Press N during a test to write your first note.'
  for(const {b,id,index,title,lectures,text} of rows){
    const card=add(list,'div','');card.className='panel'
    add(card,'b',title);add(card,'small',lectures)
@@ -1583,7 +1844,7 @@ $('#notes').onclick=()=>{
  status.setAttribute('role','status')
  t.value=notes.get(id)||'';t.placeholder='Add a note for this question'
  const warning='Session only. Test storage is unavailable.'
- status.textContent=journal?'Autosaves with this test on this browser.':warning
+ status.textContent=journal?'Autosaves with this test. Check sync before changing devices.':warning
  t.oninput=()=>{
    if(t.value.trim())notes.set(id,t.value);else notes.delete(id)
    $('#notes').classList.toggle('hasNote',notes.has(id))
@@ -1823,7 +2084,7 @@ function activate(k,r,list){
  $('#sharePanel').hidden=uwMode||!!md4||!scopeOwner
  $('#subject').add(new Option(md4?'All RMS406 sessions':'All CRS subjects',''))
  for(const s of new Set(groups.map(x=>x.subject)))$('#subject').add(new Option(s,s))
- $('#subject').value='';builder();touch();if(scopeOwner&&!md4&&!uwMode)void syncAssigned(channel)
+ $('#subject').value='';builder();touch();startCloud();if(scopeOwner&&!md4&&!uwMode)void syncAssigned(channel)
 }
 function scopedFolder(root,prefix){
  const ids=new Set()
@@ -1848,9 +2109,9 @@ function scopedFolder(root,prefix){
 async function locateScope(root,token,recipient){
  const prefix=await scopePath(token),k=await aes(unpack(token))
  let folder=scopedFolder(root,prefix)
- const exists=(await folder.child('index').get()).val()
- if(exists==null)folder=root.child(prefix)
- const data=await read(folder,'index',k)
+ const snap=await folder.child('index').get()
+ if(snap.val()==null)folder=root.child(prefix)
+ const data=await read(snap.val()==null?folder:{child:()=>({get:async()=>snap})},'index',k)
  if(data.kind!=='crs1'||data.recipient!==recipient)throw Error()
  return {folder,data,k}
 }
@@ -1872,12 +2133,18 @@ async function openStudent(u,g){
  const {folder:r,data,k}=await locateScope(db.child('v1'),value.key,u.uid)
  if(!valid(g))return
  if(data.recipient!==u.uid||data.kind!=='crs1')throw Error()
+ if(value.assignmentID){
+   if(!/^[a-f0-9-]{36}$/.test(value.assignmentID))throw Error()
+   assignmentID='-'+value.assignmentID
+ }
  const is4=data.product===product4
  if(is4){
- if(await hash(value.email)!==mdTarget||!valid(g))return close()
+ const scope=products[packageName(data)]
+ if(md4&&!scope.modules.includes(md4Code)){accessView('This bank is outside your assignment.');return}
+ try{localStorage.setItem('jj-crs-tile-'+u.uid,'1')}catch{}
  if(!md4){
  accessView('Choose your MD4 bank.')
- for(const [code,title] of [['renal','Mehlman Renal'],['msk','Mehlman Musculoskeletal']])control($('#status'),title,()=>bankNavigate('./usmle-crs.html?md4='+code))
+ for(const [code,title] of [['renal','Mehlman Renal'],['msk','Mehlman Musculoskeletal']])if(scope.modules.includes(code))control($('#status'),title,()=>bankNavigate('./usmle-crs.html?md4='+code))
  return
  }
  }else if(md4||data.product&&data.product!==crsProduct.id)return close()
@@ -1997,6 +2264,7 @@ async function syncAssigned(ctx){
  if(!current())return
  if(!grant?.key||!grant.email||id===uid||!/^[-a-zA-Z0-9_]{1,128}$/.test(id))continue
  try{
+ if(grant.semester==='MD4')continue
  const prefix=await scopePath(grant.key)
  if(!current())return
  // A legacy full-bank grant has no per-recipient CRS index.
@@ -2025,11 +2293,10 @@ async function scopedAction(revoke,action='grant',auto=null){
  $('#checkScope').disabled=$('#refreshScope').disabled=$('#assign').disabled=$('#withdraw').disabled=true
  try{
  check()
- const target=await hash(email),is4=target===mdTarget
- if(owners.has(target))throw Error()
- if(is4&&auto)return 'same'
- if(action==='md4'&&!is4){notify('This email is not approved for MD4.');return}
- if(is4&&!revoke&&!['md4','check'].includes(action)){notify('Use Grant MD4 only for this account.');return}
+ const chosenPlan=action==='grant'?$('#grantPlan').value:'crs'
+ const planInfo=products[chosenPlan]
+ if(!planInfo||owners.has(await hash(email)))throw Error()
+ const is4=planInfo.semester==='MD4'
  const users=app.firestore().collection('users')
  notify('Looking up student account')
  const matches=await users.where('email','==',email).get({source:'server'})
@@ -2047,8 +2314,9 @@ async function scopedAction(revoke,action='grant',auto=null){
  notify('Checking previously assigned bank')
  const {folder,data}=await locateScope(db.child('v1'),current.key,id)
  check()
- if(data.product===product4&&!revoke){notify('MD4 only confirmed · '+data.bank.length+' questions');return}
- if(is4&&!revoke){notify('Different existing grant. No changes made.');return}
+ const existingPlan=packageName(data)
+ if(!revoke&&action==='grant'&&existingPlan!==chosenPlan){notify('Already assigned '+products[existingPlan].label+'. No changes made.');return}
+ if(data.product===product4&&!revoke){notify(products[existingPlan].label+' confirmed · '+data.bank.length+' questions');return 'same'}
  if(auto&&data.product===product4)return 'same'
  if(!revoke){
  if(auto&&(data.revision>channel.privateVersion||!data.bank.length))return
@@ -2076,7 +2344,7 @@ async function scopedAction(revoke,action='grant',auto=null){
  notify('Revoking assigned access')
  const result=await grant.transaction(old=>old?.key===current.key&&old.email===email?null:undefined)
  if(!result.committed)throw Error()
- notify('Assigned access revoked.')
+ notify('Assigned access revoked.');void roster()
  try{await folder.remove([...data.bank.map(x=>'q'+x.id),...(data.assets||[])])}catch{notify('Access revoked. Encrypted copy cleanup pending.')}
  return
  }
@@ -2085,23 +2353,24 @@ async function scopedAction(revoke,action='grant',auto=null){
  notify('Verifying student approval')
  const snap=await users.doc(id).get({source:'server'})
  check()
- if(!approved(snap)||((auto||is4)&&snap.data().approved!==true)||snap.data().email?.toLowerCase()!==email)throw Object.assign(Error(),{code:'not-approved'})
+ if(!approved(snap)||snap.data().approved!==true||snap.data().email?.toLowerCase()!==email)throw Object.assign(Error(),{code:'not-approved'})
  }
  await approvedRecipient()
  const list=groups,version=channel.version,bank=channel.bank
- const topics=is4?{renal:await md4List(bank,'renal'),msk:await md4List(bank,'msk')}:null
+ const topics=is4?Object.fromEntries(await Promise.all(planInfo.modules.map(async code=>[code,await md4List(bank,code)]))):null
  check()
- const copy=await copyScope(ref,key,db.child('v1'),id,topics?[...topics.renal,...topics.msk]:list,bank,check,notify,null,topics)
+ const copy=await copyScope(ref,key,db.child('v1'),id,topics?Object.values(topics).flat():list,bank,check,notify,null,topics)
  try{await approvedRecipient();if(channel.version!==version||groups!==list)throw Error()}
  catch(e){await copy.folder.remove().catch(()=>{});throw e}
  check()
  notify('Registering access')
- const result=await grant.transaction(old=>old==null&&valid(g)&&scopeOwner?{email,key:copy.token}:undefined)
+ const newID=crypto.randomUUID()
+ const result=await grant.transaction(old=>old==null&&valid(g)&&scopeOwner?{email,key:copy.token,assignmentID:newID,plan:planInfo.plan,semester:planInfo.semester,bank:planInfo.bank,modules:planInfo.modules,source:'manual',issuedAt:Date.now()}:undefined)
  if(!result.committed){await copy.folder.remove().catch(()=>{});throw Error()}
  notify('Confirming grant with Firebase')
  const saved=(await grant.get()).val()
  if(saved?.email!==email||saved.key!==copy.token)throw Error()
- notify((is4?'MD4 only confirmed for ':'CRS access confirmed for ')+email+'. Use the direct USMLE link.')
+ notify(planInfo.label+' confirmed for '+email+'. Available from MD1 → USMLE.');void roster()
  }catch(e){
  const code=String(e?.code||'').toLowerCase().replaceAll('_','-')
  const reason=code==='not-approved'?'Student approval or account details changed.':code.includes('permission-denied')?'Firebase denied this operation.':code.includes('unavailable')||code.includes('network')?'Connection unavailable.':e?.name==='OperationError'?'Encrypted record could not be verified.':'Unable to verify this step.'
@@ -2111,9 +2380,25 @@ async function scopedAction(revoke,action='grant',auto=null){
 }
 $('#checkScope').onclick=()=>scopedAction(false,'check')
 $('#refreshScope').onclick=()=>scopedAction(false,'refresh')
-$('#grant4').onclick=()=>scopedAction(false,'md4')
+async function roster(){
+ const g=generation,box=$('#grantRecords')
+ if(!valid(g)||!scopeOwner||!key||md4||uwMode)return
+ box.textContent='Checking assignments…'
+ try{
+ const values=(await (await database()).child('grants').get()).val()||{}
+ if(!valid(g)||!scopeOwner)return
+ box.replaceChildren()
+ for(const row of Object.values(values)){
+   if(!row?.email)continue
+   const name=Object.values(products).find(p=>p.plan===row.plan)?.label||'Check assignment'
+   control(box,row.email+' · '+name,()=>{$('#recipient').value=row.email;void scopedAction(false,'check')})
+ }
+ if(!box.childElementCount)box.textContent='No assignments.'
+ }catch{if(valid(g))box.textContent='Could not list assignments.'}
+}
+$('#grant4').onclick=roster
 $('#assign').onclick=()=>scopedAction(false)
-$('#withdraw').onclick=()=>scopedAction(true)
+$('#withdraw').onclick=()=>{const email=$('#recipient').value.trim();if(email&&confirm('Revoke the entire USMLE assignment for '+email+'?'))void scopedAction(true)}
 
 async function changeModule(e){
  const control=e.target,id=control.value
@@ -2127,6 +2412,7 @@ async function changeModule(e){
  if(!valid(g))return
  if($('#saved').textContent!=='Saved on this browser'){alert('Wait for your block to finish saving before switching modules.');return}
  }
+ if(cloud)scheduleSync(0)
  if(window.JJEmbedded)return window.JJEmbedded.leave(window,id)
  try{sessionStorage.setItem('jj-skip-splash','1')}catch{}
  location.assign('./#md1-'+id)
