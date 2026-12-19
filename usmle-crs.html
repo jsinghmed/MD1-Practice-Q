@@ -350,9 +350,13 @@ main{max-width:1210px;padding:clamp(12px,2.5vw,32px)}
 #topicPages{display:flex;align-items:center;justify-content:space-between;padding:10px 0;gap:6px;flex-wrap:wrap}
 #builder #topicPages button{padding:6px 12px}
 #systemBox{grid-column:1/-1}
+#stepHub{max-width:1060px;margin:5vh auto;padding:0 20px}#stepHub h1{margin:.5em 0}#stepHub h3{font-size:14px;text-transform:uppercase;letter-spacing:.09em;margin:26px 0 10px;color:#456179}
+.stepGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:20px;margin:24px 0}
+.stepGrid .panel{margin:0;border-radius:16px;padding:24px;background:white;box-shadow:0 5px 20px #1238530a;border:1px solid #d9e3ea}
+.stepGrid button{display:block;text-align:left;width:100%;margin:7px 0;padding:12px 16px}#coursePick{margin:0 0 16px}#coursePick select{margin:6px 12px;max-width:95%}
 </style>
 <header><b class="jjTitle"><span class="jjWordmark" role="img" aria-label="JJ QBank"></span><span>USMLE</span></b><span class="pomoSlot uslot"></span><select class="moduleSwitch" id="md1Switch" aria-label="Switch MD1 module"><option value="">Modules ▾</option><optgroup label="MD1"><option value="crs">CRS</option><option value="fbs">FBS</option><option value="msk">MSK</option><option value="gen">Genetics</option><option value="eth">Ethics</option><option value="pbmr">PBMR</option></optgroup></select><a href="./" aria-label="JJ QBank home">Home</a><details id="studySettings"><summary aria-label="Study settings" title="Study settings"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4l.7 2.7 2 .9 2.6-1.3 2.2 3.6-2 2v4.2l2 2-2.2 3.6-2.6-1.3-2 .9L14 22h-4l-.7-2.7-2-.9-2.6 1.3-2.2-3.6 2-2V9.9l-2-2 2.2-3.6 2.6 1.3 2-.9Z"/><circle cx="12" cy="12" r="3.5"/></svg></summary><div><b>Study settings</b><small>Session &amp; browser access</small><button type="button" id="lock" hidden>Lock USMLE</button><button type="button" id="forget" hidden>Forget this browser</button></div></details></header>
-<main><div id="cloudTools" hidden><small id="cloudState" role="status">Checking sync…</small><button id="syncNow">Sync now</button><button id="restoreHistory" title="Recover earlier tests as separate copies">Recover backup</button></div><small id="saved" role="status"></small><section id="accessPanel" aria-busy="true" aria-label="USMLE">
+<main><section id="stepHub" hidden></section><div id="cloudTools" hidden><small id="cloudState" role="status">Checking sync…</small><button id="syncNow">Sync now</button><button id="restoreHistory" title="Recover earlier tests as separate copies">Recover backup</button></div><small id="saved" role="status"></small><section id="accessPanel" aria-busy="true" aria-label="USMLE">
 <div id="accessBrand"><span class="jjWordmark" role="img" aria-label="JJ QBank"></span></div>
 <div id="status" role="status">Opening USMLE…</div>
 <button id="retryAccess" type="button" class="primary" hidden>Retry</button>
@@ -424,7 +428,7 @@ main{max-width:1210px;padding:clamp(12px,2.5vw,32px)}
 <section id="notebook" hidden><h1>My notes</h1><label>Search notes, lectures, tests or question IDs<input id="noteSearch" type="search" placeholder="Search this bank"></label><small id="noteTotal" role="status"></small><div id="noteList"></div></section><section id="perf" hidden><h1>Performance</h1><p>Latest submitted answer per question. Shared questions count once within each subject.</p><div id="subjects"></div></section>
 <section id="find" hidden><h1>Search previous questions</h1><label>Question ID, topic, system or lecture<input id="term" type="search" placeholder="Search your tests"></label><select id="outcome" aria-label="Question result"><option value="">All results</option><option>Incorrect</option><option>Correct</option><option>Marked</option><option>Unanswered</option></select><div id="hits"></div></section>
 <section id="build" hidden>
-<h1>Create test</h1>
+<h1>Create test</h1><label id="coursePick" hidden></label>
 <details id="templates" class="panel"><summary>Quick sets</summary><p id="templateHelp">Choose a timed set, then adjust the selection or switch to tutor mode.</p><div class="row" id="studySets"></div><p role="status" id="presetStatus"></p></details>
 <section class="panel setup"><h2>Test settings</h2><div class="fields">
 <label>Test name <input id="testName" maxlength="60" placeholder="Optional"></label>
@@ -796,6 +800,7 @@ const uwPin='0c096f28a224c3744ac957d0463fc3f867485efc4fa8b87ee9b669ff462acb00'
 
 const uwLetter=i=>String.fromCharCode(65+i)
 async function examRecord(id){
+ if(fullMode&&uwSession?.central)return uwSession.archive.get(id)
  if(fullMode&&!scopeOwner)throw Error()
  if(!uwMode)return read(ref,'q'+id,key)
  const {vault,k,rows,check}=uwSession
@@ -1035,7 +1040,7 @@ function resetFullFilters(){
 }
 function updateSystems(){
  const input=$('#systemPick'),old=input.value,subject=$('#subject').value
- const systems=[...new Set(groups.filter(x=>!subject||x.subject===subject).map(x=>x.system))].sort()
+ const systems=[...new Set(groups.filter(x=>inCourse(x)&&(!subject||x.subject===subject)).map(x=>x.system))].sort()
  input.replaceChildren(new Option('All systems',''))
  for(const name of systems)input.add(new Option(name,name))
  if(systems.includes(old))input.value=old
@@ -1109,6 +1114,7 @@ function initAmbossPreview(){
 }
 initAmbossPreview()
 function reset(){
+ $('#stepHub').hidden=true;$('#stepHub').replaceChildren();$('#coursePick').hidden=true;$('#coursePick').replaceChildren()
  $('#fullMehlman').hidden=true;$('#fullTotals').textContent='';$('#systemPick').replaceChildren();$('#pageInfo').textContent='';$('#uwSummary').textContent=''
  assignmentID=''
  stopCloud()
@@ -1219,9 +1225,9 @@ $('#cancelKey').onclick=()=>{
  offerAccess()
 }
 $('#retryAccess').onclick=()=>{explicitLock=false;return enter(auth.currentUser)}
-const centralRef=()=>app.firestore().doc('step1Bank/current')
+const centralRef=()=>app.firestore().doc(fullMode?'mehlmanBank/current':'step1Bank/current')
 const step1Read=async node=>node.get({source:'server'})
-async function step1Archive(ref,meta,check){
+async function step1Archive(ref,meta,check,mehl=false){
  const decoder=new TextDecoder(),bytes=unpack(meta.secret)
  const key=await aes(bytes);bytes.fill(0)
  const shard=ref.collection('releases').doc(meta.version).collection('parts')
@@ -1236,7 +1242,17 @@ async function step1Archive(ref,meta,check){
   check();return plain
  }
  const json=async id=>new Response(new Blob([await load(id)]).stream().pipeThrough(new DecompressionStream('gzip'))).json()
- const {rows,assets}=await json(meta.index)
+ let {rows,assets,modules={}}=await json(meta.index)
+ if(!mehl){
+  try{
+   const mapping=await step1Read(shard.doc('MD1-CRS-v1'))
+   if(mapping.exists){
+    const m=mapping.data()
+    const raw=await crypto.subtle.decrypt({name:'AES-GCM',iv:m.iv.toUint8Array(),additionalData:enc.encode('MD1-CRS-v1')},key,m.body.toUint8Array())
+    modules=JSON.parse(decoder.decode(raw))
+   }
+  }catch{check()}
+ }
  if(Object.keys(rows).length!==meta.count)throw Error()
  const recent=new Map()
  async function get(id){
@@ -1248,6 +1264,10 @@ async function step1Archive(ref,meta,check){
   }
   const q=(await recent.get(address))[id]
   check()
+  if(mehl){
+   if(q.id!==id||!Object.hasOwn(q.options,q.answer))throw Error('Invalid Mehlman record')
+   return q
+  }
   if(q.uid!=='coursology:uworld:step1:'+id||!q.options[q.correct])throw Error()
   return {id,answer:uwLetter(q.correct),options:Object.fromEntries(q.options.map((v,i)=>[uwLetter(i),v])),question:q.stem,explanation:q.explanation,question_images:[],explanation_images:[],topic:q.topic,system:q.system,subject:q.subject}
  }
@@ -1256,7 +1276,7 @@ async function step1Archive(ref,meta,check){
   for(let i=0;i<ids.length;i+=4)parts.push(...await Promise.all(ids.slice(i,i+4).map(load)))
   check();return new Blob(parts,{type})
  }
- return {rows,get,media,check}
+ return {rows,get,media,check,modules}
 }
 async function centralOpen(g,paired){
  const check=()=>{if(!valid(g))throw Error('session')}
@@ -1264,16 +1284,17 @@ async function centralOpen(g,paired){
  check()
  if(!snap.exists)return false
  const meta=snap.data()
- const archive=await step1Archive(ref,meta,check)
+ const archive=await step1Archive(ref,meta,check,fullMode)
  const catalog=fullCatalog(Object.entries(archive.rows).map(([id,[subject,system,topic]])=>({id,subject,system,topic})))
  const list=catalog.list
  const privateRoot=app.firestore().collection('users').doc(uid).collection('private')
- const keyDoc=privateRoot.doc('step1-session-v1')
+ const keyDoc=privateRoot.doc(fullMode?'mehlman-session-v1':'step1-session-v1')
  let legacy=[],secret
  if(scopeOwner&&paired?.value){
   try{
    const r=(await database()).child('v1')
    const raw=new Uint8Array(await read(r,'ownerKey',paired.value,false))
+   if(!fullMode&&!archive.modules['MD1 · CRS']){
    const k=await uwKey(raw)
    const vault=uwLocalVault(uid,check),mapped=new Map()
    for(const row of await uwStore(vault,k,check))for(const label of row.lectures){
@@ -1281,13 +1302,15 @@ async function centralOpen(g,paired){
     const id=row.uid.split(':').pop()
     if(archive.rows[id])mapped.get(label).ids.push(id)
    }
-   list.push(...[...mapped.values()].filter(x=>x.ids.length))
+   if(mapped.size)archive.modules['MD1 · CRS']=Object.fromEntries([...mapped].map(([k,v])=>[k,v.ids]))
+   }
    await recover(raw,g,list)
    raw.fill(0);check()
    legacy=blocks.slice()
-   const old=await step1Read(privateRoot.doc('usmle-v1-uworld-crs'))
+   const oldName=fullMode?'mehlman-full':'uworld-crs'
+   const old=await step1Read(privateRoot.doc('usmle-v1-'+oldName))
    check()
-   if(old.exists)legacy=await combine(legacy,await openHistory({name:'uworld-crs',cipher:recoveryKey},old.data()))
+   if(old.exists)legacy=await combine(legacy,await openHistory({name:oldName,cipher:recoveryKey},old.data()))
   }catch{check()}
  }
  check()
@@ -1314,8 +1337,10 @@ async function centralOpen(g,paired){
  },()=>{if(valid(g))reset()})
  page='home'
  $('#switchBank').onclick=()=>bankNavigate('./usmle-crs.html')
- $('#desk nav b').textContent='UWorld · Step 1'
- $('#home h1').textContent='UWorld · Step 1'
+ const title=fullMode?'Mehlman · Step 1':'UWorld · Step 1'
+ $('#desk nav').setAttribute('aria-label',title+' dashboard')
+ $('#desk nav b').textContent=title
+ $('#home h1').textContent=title
  $('#uwPanel').hidden=true
  $('#systemBox').hidden=false;$('#past a').hidden=true
  $('#chooseTitle').textContent='Select topics or lectures'
@@ -1325,19 +1350,81 @@ async function centralOpen(g,paired){
  $('#extended').parentElement.hidden=true
  $('#uwSummary').hidden=false;$('#uwSummary').textContent=catalog.summary
  $('#sync').textContent='Account access · Step 1'
- activate(true,null,list);if(legacy.length&&journal)scheduleSync(300)
+ const selectView=installModules(list,archive)
+ activate(true,null,list);selectView();if(legacy.length&&journal)scheduleSync(300)
  return true
 }
 
-async function showStep1(g){
- const s=await step1Read(centralRef()).catch(()=>null)
- if(!valid(g)||!s?.exists)return false
- $('#status').textContent='Choose a question bank.'
- $('#manualAccess').textContent='Unlock owner banks'
- const button=control($('#status'),'UWorld · Step 1',()=>bankNavigate('./usmle-crs.html?bank=uworld'))
- button.className='primary'
+const bankDefs=[
+ {path:'mehlmanBank/current',code:'mehlman',title:'Mehlman',modules:['MD1 · CRS','MD4 · Renal','MD4 · Musculoskeletal']},
+ {path:'step1Bank/current',code:'uworld',title:'UWorld',modules:['MD1 · CRS']}
+]
+async function showLibrary(u,g,owner,paired){
+ const access=await Promise.all(bankDefs.map(b=>step1Read(app.firestore().doc(b.path)).then(s=>s.exists&&s.data().enabled?s.data().count:0).catch(()=>0)))
+ if(!valid(g)||!access.some(Boolean))return false
+ accessView()
+ const panel=$('#stepHub');panel.replaceChildren();panel.hidden=false
+ add(panel,'div','USMLE · STEP 1').className='bankKicker'
+ add(panel,'h1','Question banks')
+ add(panel,'p','Start with the full bank or choose a module. Your answers and notes follow each question.')
+ const grid=add(panel,'div','');grid.className='stepGrid'
+ for(const [i,b] of bankDefs.entries()){
+  if(!access[i])continue
+  const card=add(grid,'section','');card.className='panel'
+  add(card,'h2',b.title);add(card,'p',access[i].toLocaleString('en-US')+' questions')
+  const launch=module=>{if(valid(g))bankNavigate('./usmle-crs.html?bank='+b.code+(module?'&module='+encodeURIComponent(module):''))}
+  control(card,'All questions →',()=>launch('')).className='primary'
+  add(card,'h3','By module')
+  for(const label of b.modules)control(card,label,()=>launch(label))
+ }
+ if(owner){
+  const bar=add(panel,'div','');bar.className='quick'
+  const link=add(bar,'a','Manage student access');link.href='./step1-publish.html';link.target='_blank';link.rel='noopener'
+  control(bar,'Owner tools and earlier tests',()=>{
+   if(!valid(g))return
+   panel.hidden=true
+   if(paired?.value){trusted=paired.value;$('#forget').hidden=false;$('#trust').checked=true;$('#trust').disabled=true;openBank(true)}
+   else offerAccess()
+  })
+ }else{
+  const grant=await database().then(db=>db.child('grants/'+u.uid+'/email').get()).catch(()=>null)
+  if(valid(g)&&grant?.val()===u.email.toLowerCase())control(panel,'My earlier Mehlman assignments',()=>{panel.hidden=true;openStudent(u,g)})
+ }
  return true
 }
+function installModules(list,archive){
+ const modules=archive.modules||{}
+ for(const [course,links] of Object.entries(modules)){
+  for(const [name,ids] of Object.entries(links)){
+   const present=[...new Set(ids.filter(id=>archive.rows[id]))]
+   if(!present.length)continue
+   list.push({label:course+' · '+name,subject:course==='MD1 · CRS'?name.split(/ [0-9]| · /)[0]:'MD4',topic:name,system:course,course,ids:present})
+  }
+ }
+ const holder=$('#coursePick');holder.hidden=false;holder.replaceChildren()
+ add(holder,'span','Question source')
+ const picker=add(holder,'select','');picker.id='moduleFilter'
+ picker.add(new Option('All questions',''))
+ for(const course of Object.keys(modules)){
+   const size=new Set(list.filter(x=>x.course===course).flatMap(x=>x.ids)).size
+   if(size)picker.add(new Option(course+' · '+size,course))
+ }
+ const change=()=>{
+   chosen.clear();clearPicker()
+   const s=$('#subject');s.replaceChildren(new Option('All subjects',''))
+   for(const a of new Set(groups.filter(inCourse).map(x=>x.subject)))s.add(new Option(a,a))
+   updateSystems()
+   $('#systemBox').hidden=!!picker.value
+   $('#chooseTitle').textContent=picker.value?'Select lectures or topics':'Select topics'
+   $('#lectureQuery').value=''
+   listLectures()
+ }
+ picker.onchange=change
+ const mod=new URLSearchParams(location.search).get('module')
+ if(mod&&Object.hasOwn(modules,mod)){picker.value=mod;page='build'}
+ return change
+}
+function inCourse(x){return !uwSession?.central||(x.course||'')===($('#moduleFilter')?.value||'')}
 async function enter(u,auto=true){
  if(md4)$('#keyForm h1').textContent='MD4 · '+md4
  reset();const g=generation
@@ -1355,8 +1442,7 @@ async function enter(u,auto=true){
  uid=u.uid
  watch=doc.onSnapshot(s=>{if(valid(g)&&!s.metadata.fromCache&&!approved(s))reset()},()=>{if(g===generation)reset()})
  scopeOwner=owner
- if(fullMode&&!owner)return accessView('Owner access required.')
- if(uwMode){
+ if(fullMode||uwMode){
   if(!auto)return accessView('Step 1 is locked.','Continue')
   try{
     if(await centralOpen(g,paired))return
@@ -1368,21 +1454,9 @@ async function enter(u,auto=true){
  }
 
  if(!valid(g))return
- if(!owner){
-   if(!auto)return accessView('USMLE is locked.','Continue')
-   if(!md4){
-    const s=await step1Read(centralRef()).catch(()=>null)
-    if(!valid(g))return
-    if(s?.exists){
-      accessView('Choose a question bank.')
-      control($('#status'),'UWorld · Step 1',()=>bankNavigate('./usmle-crs.html?bank=uworld')).className='primary'
-      const grant=await database().then(db=>db.child('grants/'+u.uid+'/email').get()).catch(()=>null)
-      if(valid(g)&&grant?.val()===u.email.toLowerCase())control($('#status'),'My assigned Mehlman banks',()=>openStudent(u,g))
-      return
-    }
-   }
-   await openStudent(u,g);return
- }
+ if(auto&&!md4&&!uwMode&&!fullMode&&await showLibrary(u,g,owner,paired))return
+ if(!valid(g))return
+ if(!owner){if(auto)await openStudent(u,g);else accessView('USMLE is locked.','Continue');return}
  const saved=paired?.value
  if(!paired){
    if(valid(g))accessView('Could not read saved access on this browser.','Retry',true)
@@ -1394,7 +1468,7 @@ async function enter(u,auto=true){
  if(auto&&trusted)await openBank(true)
  else{
   offerAccess()
-  if(auto&&!md4&&!uwMode&&!fullMode)await showStep1(g)
+
  }
  }catch{if(g===generation){reset();accessView('Could not check your account. Check your connection and try again.','Retry')}}
 }
@@ -1809,7 +1883,7 @@ const views=['home','build','past','perf','find','notebook']
 let page='banks',activeName=''
 function route(name){
  if(!key)return
- $('#bankContext').textContent=uwSession?.archive?'UWorld · Step 1 · All subjects':fullMode?'Mehlman · Step 1 · All subjects':md4?'Mehlman · MD4 · '+md4:(uwMode?'UWorld':'Mehlman')+' · Step 1 · CRS'
+ $('#bankContext').textContent=uwSession?.archive&&!fullMode?'UWorld · Step 1 · All subjects':fullMode?'Mehlman · Step 1 · All subjects':md4?'Mehlman · MD4 · '+md4:(uwMode?'UWorld':'Mehlman')+' · Step 1 · CRS'
  page=name
  $('#banks').hidden=name!=='banks';$('#desk').hidden=name==='banks'
  for(const v of views){
@@ -1945,7 +2019,7 @@ function historyList(){
  }
  if(page==='find')searchPast()
 }
-function eligible(x){return (fullMode||uwSession?.archive)||$('#extended').checked||!x.label.endsWith(' · Related')}
+function eligible(x){if(!inCourse(x))return false;return (fullMode||uwSession?.archive)||$('#extended').checked||!x.label.endsWith(' · Related')}
 $('#extended').onchange=()=>{for(const x of groups)if(!eligible(x))chosen.delete(x.label);listLectures();historyList()}
 const studySets=fullMode||uwMode?[10,20,40].map(n=>['Mixed · '+n,n,()=>true]):md4?[[md4+' mixed',40,()=>true]]:[
  ['Mixed CRS',40,()=>true],
@@ -2332,9 +2406,9 @@ async function image(p,im,v,g,retry=draw){
  const box=add(p,'div','Loading figure…')
  try{
  if(!im.asset)throw Error()
- const data=await read(ref,'i'+im.asset,key,false)
+ const data=fullMode&&uwSession?.central?await uwSession.archive.media(im.asset):await read(ref,'i'+im.asset,key,false)
  if(v!==epoch||!valid(g))return
- const url=URL.createObjectURL(new Blob([data]));urls.push(url);box.replaceChildren()
+ const url=URL.createObjectURL(data instanceof Blob?data:new Blob([data]));urls.push(url);box.replaceChildren()
  const img=add(box,'img','');img.alt='Embedded figure · click to enlarge';img.src=url
  img.onerror=()=>{box.textContent='Figure unavailable. ';if(v===epoch)control(box,'Retry',()=>retry())}
  img.tabIndex=0
@@ -2382,7 +2456,7 @@ async function draw(){
  for(const im of x.explanation_images)image(reason,im,v,g)
  for(const label of links){
  const entry=add($('#classification'),'div',label)
- add(entry,'small',uwSession?.archive&&uwSession.archive.rows[id]&&label===[x.subject,x.system,x.topic].join(' · ')?'UWorld classification':fullMode?'Mehlman classification':md4?'MD4 '+md4+' topic':'Windsor CRS lecture match')
+ add(entry,'small',uwSession?.central&&/^(MD1|MD4) · /.test(label)?'Windsor module':fullMode?'Mehlman classification':uwSession?.central?'UWorld classification':md4?'MD4 '+md4+' topic':'Windsor CRS lecture match')
  }
  for(const name of ['subject','system','topic']){const field=add($('#classification'),'div',x[name]||'');add(field,'small',name)}
  nav()
