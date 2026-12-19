@@ -393,7 +393,7 @@ main{max-width:1210px;padding:clamp(12px,2.5vw,32px)}
 <button id="fullMehlman" hidden class="bank"><span><b>Mehlman · All subjects</b><span id="fullTotals"></span><strong>Open full bank →</strong></span></button>
 <div class="tiles">
 <button id="mehl" class="bank"><span><b>Mehlman CRS</b><span id="bankTotals"></span><strong>Open dashboard →</strong></span><span id="dial"></span></button>
-<button hidden class="bank" id="uwTile"><span><b>UWorld</b>Cardiovascular &amp; respiratory<strong>Open dashboard →</strong></span></button>
+<button hidden class="bank" id="uwTile"><span><b>UWorld</b>Step 1 · Private bank<strong>Open dashboard →</strong></span></button>
 <button hidden type="button" class="bank" id="renalBank"><span><b>Mehlman Renal</b>MD4 · 174 questions · 12 topics<strong>Choose topics →</strong></span></button>
 <button hidden type="button" class="bank" id="mskBank"><span><b>Mehlman Musculoskeletal</b>MD4 · 69 questions · 5 topics<strong>Choose topics →</strong></span></button>
 </div>
@@ -698,13 +698,109 @@ async function uwReceive(pair,check,apply){
 
 const fullMode=new URLSearchParams(globalThis.location?.search||'').get('bank')==='mehlman'&&!new URLSearchParams(globalThis.location?.search||'').has('md4')
 const uwMode=new URLSearchParams(globalThis.location?.search||'').get('bank')==='uworld'&&!new URLSearchParams(globalThis.location?.search||'').has('md4')
+const uwDigest=async bytes=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].map(n=>n.toString(16).padStart(2,'0')).join('')
+async function uwArchive(file,pair,check,pinned,verify=false){
+ check()
+ if(!pair||!file||file.size<16||file.size>1600000000)throw Error('Unavailable')
+ const head=await file.slice(0,4).arrayBuffer()
+ const length=new DataView(head).getUint32(0)
+ if(!length||length>500000)throw Error('Invalid directory')
+ const bytes=await file.slice(4,4+length).arrayBuffer()
+ if(await uwDigest(bytes)!==pinned)throw Error('Unknown package')
+ const {index,files}=JSON.parse(new TextDecoder().decode(bytes))
+ async function part(id){
+   check()
+   const [offset,size]=files[id]
+   const data=new Uint8Array(await file.slice(4+length+offset,4+length+offset+size).arrayBuffer())
+   if(data.length!==size||await uwDigest(data)!==id)throw Error('Incomplete package')
+   check();return data
+ }
+ async function decrypt(k,data,tag){
+  const plain=await crypto.subtle.decrypt({name:'AES-GCM',additionalData:enc.encode(tag),iv:data.slice(0,12)},k,data.slice(12))
+  check();return plain
+ }
+ const decode=async raw=>new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).json()
+ const h=await part(index)
+ const pub=await crypto.subtle.importKey('raw',h.slice(0,65),uwCurve,false,[])
+ const wrap=await crypto.subtle.deriveKey({name:'ECDH',public:pub},pair.privateKey,{name:'AES-GCM',length:256},false,['decrypt'])
+ const {rows,assets,secret}=await decode(await decrypt(wrap,h.slice(65),'jj-uw-index-v2:'+pair.code))
+ const k=await crypto.subtle.importKey('raw',Uint8Array.from(atob(secret),x=>x.charCodeAt(0)),'AES-GCM',false,['decrypt'])
+ if(verify)for(const id of Object.keys(files))await part(id)
+ check()
+ let cache
+ async function get(id){
+   check()
+   const address=rows[id][3]
+   if(cache?.address!==address){
+     const data=await decode(await decrypt(k,await part(address),'jj-uw-questions-v2'))
+     check();cache={address,data}
+   }
+   const q=cache.data[id]
+   if(q.uid!=='coursology:uworld:step1:'+id||!q.options[q.correct])throw Error('Invalid item')
+   return {id,answer:uwLetter(q.correct),options:Object.fromEntries(q.options.map((v,i)=>[uwLetter(i),v])),question:q.stem,explanation:q.explanation,question_images:[],explanation_images:[],topic:q.topic,system:q.system,subject:q.subject}
+ }
+ async function media(id){
+  const {pieces,mime,digest}=assets[id],parts=[]
+  for(const [address,start,n] of pieces){
+    const plain=await decrypt(k,await part(address),'jj-uw-media-v2')
+    parts.push(new Uint8Array(plain,start,n))
+  }
+  const result=new Blob(parts,{type:mime})
+  if(await uwDigest(await result.arrayBuffer())!==digest)throw Error('Invalid media')
+  check();return result
+ }
+ return {rows,get,media,check}
+}
+function uwGrid(p,rows){
+ const wrap=add(p,'span','');wrap.className='uwTable';wrap.style.overflowX='auto'
+ const table=add(wrap,'table','')
+ for(const row of rows){
+  const tr=add(table,'tr','')
+  for(const [v,w,h] of row){
+   const cell=add(tr,'td',v);cell.colSpan=w;cell.rowSpan=h;cell.style.whiteSpace='pre-wrap'
+  }
+ }
+}
+async function uwAsset(p,id){
+ const box=add(p,'span','Opening exhibit…'),session=uwSession
+ try{
+  const blob=await session.archive.media(id)
+  if(!box.isConnected||uwSession!==session)return
+  session.check()
+  const url=URL.createObjectURL(blob);urls.push(url);box.replaceChildren()
+  if(blob.type.startsWith('image/')){
+   const img=add(box,'img','');img.className='uwFigure';img.src=url;img.alt='Question exhibit · enlarge';img.tabIndex=0
+   img.onclick=e=>{e.stopPropagation();const z=$('dialog img');z.src=url;z.style.width='min(84vw, 960px)';$('dialog').showModal()}
+   img.onkeydown=e=>{if(e.key==='Enter'){e.stopPropagation();e.preventDefault();img.click()}}
+  }else{
+   const el=add(box,blob.type.startsWith('audio/')?'audio':'video','')
+   el.controls=true;el.preload='metadata';el.style.maxWidth='100%';el.src=url
+  }
+ }catch{box.textContent='Exhibit unavailable. Reopen the bank to retry.'}
+}
+function uwExtra(p,part){
+ if(part.grid)return uwGrid(p,part.grid)
+ if(part.asset)return void uwAsset(p,part.asset)
+ const pane=add(p,'details','');pane.className='windsor'
+ add(pane,'summary',part.label)
+ pane.ontoggle=()=>{
+  if(!pane.open)return
+  pane.ontoggle=null
+  if(part.table)uwGrid(pane,part.table)
+  for(const id of part.files)void uwAsset(pane,id)
+ }
+}
+
 let uwSession=null
+const uwPin='0c096f28a224c3744ac957d0463fc3f867485efc4fa8b87ee9b669ff462acb00'
+
 const uwLetter=i=>String.fromCharCode(65+i)
 async function examRecord(id){
  if(fullMode&&!scopeOwner)throw Error()
  if(!uwMode)return read(ref,'q'+id,key)
  const {vault,k,rows,check}=uwSession
  check()
+ if(uwSession.archive?.rows[id])return uwSession.archive.get(id)
  const row=rows.get(id)
  const q=await read(vault,row.part,k)
  if(q.uid!==row.uid||await hash(JSON.stringify(q))!==row.digest)throw Error()
@@ -713,6 +809,7 @@ async function examRecord(id){
 }
 function uwRender(p,blocks,id){
  blocks.forEach((part,n)=>{
+ if(typeof part!=='string'&&!part.image)return uwExtra(p,part)
  if(typeof part==='string'){
  for(const [j,t] of part.split('\n\n').entries()){
  if(!t.trim())continue
@@ -739,9 +836,9 @@ async function uwOpen(secret,g){
  const panel=$('#uwPanel')
  $('#status').textContent='Opening UWorld…'
  panel.replaceChildren()
- const summary=add(panel,'summary','Pairing and optional file import')
+ const summary=add(panel,'summary','Bank setup and encrypted import')
  panel.hidden=false
-  add(panel,'h2','UWorld · Private CRS')
+  add(panel,'h2','UWorld · Private bank')
   add(panel,'p','Pair once for automatic updates on this browser. File import is optional.')
   const status=add(panel,'p','Opening private browser storage…'),file=add(panel,'input',''),body=add(panel,'div','')
   file.type='file';file.accept='.json,.html';file.setAttribute('aria-label','Import verified UWorld CRS JSON')
@@ -788,6 +885,34 @@ async function uwOpen(secret,g){
    info.textContent=await uwReceive({...pair,vault},check,batch=>load(null,batch))
   }
  }catch{check();info.textContent='Updates unavailable. Showing saved questions.'}
+ let archive=null
+ const slot='uw1_pack-'+uwPin
+ const importBox=add(panel,'div','');panel.insertBefore(importBox,status)
+ const packState=add(importBox,'p','')
+ const label=add(importBox,'label','Full Step 1 bank · encrypted package ')
+ const picker=add(label,'input','');picker.type='file';picker.accept='.jjbank';picker.multiple=true;picker.style.display='block'
+ picker.onchange=async()=>{
+  if(!picker.files.length)return
+  picker.disabled=true
+  try{
+   check()
+   const currentPair=await uwPair(vault,k,check)
+   if(!currentPair)throw Error()
+   const input=new Blob([...picker.files].sort((a,b)=>a.name.localeCompare(b.name)))
+   packState.textContent='Checking the encrypted bank on this device…'
+   const tested=await uwArchive(input,currentPair,check,uwPin,true)
+   if(Object.keys(tested.rows).length!==3660)throw Error()
+   check();await vault.child(slot).set(input);check()
+   location.reload()
+  }catch{packState.textContent='Import failed. Use the original paired owner browser, select all package parts and check free storage.'}
+  finally{picker.disabled=false}
+ }
+ try{
+  const stored=(await vault.child(slot).get()).val()
+  if(stored&&pair)archive=await uwArchive(stored,pair,check,uwPin)
+  packState.textContent=archive?'Full bank installed on this browser.':'Select the private package once on the paired owner browser.'
+ }catch{packState.textContent='Saved package unavailable. Reimport on the paired owner browser.'}
+ check()
  const all=await uwStore(vault,k,check)
  check()
  const rows=new Map(),byLecture=new Map()
@@ -799,9 +924,17 @@ async function uwOpen(secret,g){
    byLecture.get(label).ids.push(id)
   }
  }
+ if(archive){
+  for(const row of byLecture.values()){row.topic=row.label;row.system='Windsor CRS';row.subject='Windsor lectures'}
+  for(const [id,[subject,system,topic]] of Object.entries(archive.rows)){
+   const label=[subject,system,topic].join(' · ')
+   if(!byLecture.has(label))byLecture.set(label,{subject,system,topic,label,ids:[]})
+   byLecture.get(label).ids.push(id)
+  }
+ }
  const list=[...byLecture.values()].sort((a,b)=>a.label.localeCompare(b.label,'en',{numeric:true}))
  await recover(secret,g,list);check()
- uwSession={rows,vault,k,check}
+ uwSession={rows,vault,k,check,archive}
  if(journal&&!blocks.some(b=>b.id==='uw-legacy')){
  const saved=[]
  for(const [id,row] of rows){
@@ -820,14 +953,20 @@ async function uwOpen(secret,g){
  $('#desk nav').setAttribute('aria-label','UWorld dashboard')
  $('#switchBank').onclick=()=>bankNavigate('./usmle-crs.html')
  $('#desk nav b').textContent='UWorld · Step 1'
- $('#home h1').textContent='UWorld · CRS'
+ $('#home h1').textContent=archive?'UWorld · Step 1':'UWorld · CRS'
+ if(archive){
+   $('#systemBox').hidden=false
+   $('#chooseTitle').textContent='Select topics or Windsor lectures'
+   $('#lectureQuery').placeholder='Search subjects, systems, topics or lectures'
+   $('#templates summary').textContent='Mixed practice'
+ }
  $('#past a').hidden=true
- $('#templateHelp').textContent='Choose a timed UWorld set or select individual lectures below.'
+ $('#templateHelp').textContent=archive?'Choose mixed practice or narrow your selection by subject, system, topic or Windsor lecture.':'Choose a timed UWorld set or select individual lectures below.'
 
  $('#extended').parentElement.hidden=true
- $('#home').append(panel);panel.open=!rows.size
+ $('#home').append(panel);panel.open=!archive
  $('#uwSummary').hidden=false
- $('#uwSummary').textContent=rows.size+' questions · '+list.length+' lectures · '+info.textContent
+ $('#uwSummary').textContent=archive?'3,660 questions · All systems · Private':rows.size+' questions · '+list.length+' lectures · '+info.textContent
  $('#sync').textContent=$('#uwSummary').textContent
  activate(k,vault,list)
 }
@@ -891,7 +1030,7 @@ function setupFull(bank,catalog){
 let topicPage=0
 function resetFullFilters(){
  topicPage=0
- if(fullMode)$('#systemPick').value=''
+ if(fullMode||uwSession?.archive)$('#systemPick').value=''
 }
 function updateSystems(){
  const input=$('#systemPick'),old=input.value,subject=$('#subject').value
@@ -1523,7 +1662,7 @@ const views=['home','build','past','perf','find','notebook']
 let page='banks',activeName=''
 function route(name){
  if(!key)return
- $('#bankContext').textContent=fullMode?'Mehlman · Step 1 · All subjects':md4?'Mehlman · MD4 · '+md4:(uwMode?'UWorld':'Mehlman')+' · Step 1 · CRS'
+ $('#bankContext').textContent=uwSession?.archive?'UWorld · Step 1 · All subjects':fullMode?'Mehlman · Step 1 · All subjects':md4?'Mehlman · MD4 · '+md4:(uwMode?'UWorld':'Mehlman')+' · Step 1 · CRS'
  page=name
  $('#banks').hidden=name!=='banks';$('#desk').hidden=name==='banks'
  for(const v of views){
@@ -1659,9 +1798,9 @@ function historyList(){
  }
  if(page==='find')searchPast()
 }
-function eligible(x){return fullMode||$('#extended').checked||!x.label.endsWith(' · Related')}
+function eligible(x){return (fullMode||uwSession?.archive)||$('#extended').checked||!x.label.endsWith(' · Related')}
 $('#extended').onchange=()=>{for(const x of groups)if(!eligible(x))chosen.delete(x.label);listLectures();historyList()}
-const studySets=fullMode?[10,20,40].map(n=>['Mixed · '+n,n,()=>true]):md4?[[md4+' mixed',40,()=>true]]:[
+const studySets=fullMode||uwMode?[10,20,40].map(n=>['Mixed · '+n,n,()=>true]):md4?[[md4+' mixed',40,()=>true]]:[
  ['Mixed CRS',40,()=>true],
  ['Thoracic anatomy',20,(s,n)=>s==='Anatomy'],
  ['ECG & rhythm',10,(s,n)=>s==='Physiology'&&[9,10].includes(n)],
@@ -1676,7 +1815,7 @@ function applyStudySet([title,limit,match]){
  clearPicker()
  chosen.clear()
  $('#subject').value=''
- if(fullMode)updateSystems()
+ if((fullMode||uwSession?.archive))updateSystems()
  $('#filter').value='all'
  $('#extended').checked=false
  for(const g of groups){
@@ -1690,7 +1829,7 @@ function applyStudySet([title,limit,match]){
  $('#practiceMode').value='timed'
  listLectures();historyList()
  $('#templates').open=true
- $('#presetStatus').textContent=fullMode||md4?title+' · '+count+' questions':count?title+' · '+count+' questions · '+count*1.5+' min. Core lectures only. Adjust your settings below before starting.':'No assigned core questions in this set.'
+ $('#presetStatus').textContent=(fullMode||uwSession?.archive)||md4?title+' · '+count+' questions':count?title+' · '+count+' questions · '+count*1.5+' min. Core lectures only. Adjust your settings below before starting.':'No assigned core questions in this set.'
 }
 for(const item of studySets)control($('#studySets'),item[0],()=>applyStudySet(item))
 function selected(){const st=stats();return [...new Set(groups.filter(x=>eligible(x)&&chosen.has(x.label)).flatMap(x=>x.ids))].filter(id=>matches(id,st))}
@@ -1703,14 +1842,14 @@ function clearPicker(){
 function pickedOnly(){return $('#onlyChosen').getAttribute('aria-pressed')==='true'}
 function visible(){
  const q=$('#lectureQuery').value.trim().toLowerCase()
- return groups.filter(g=>eligible(g)&&(!fullMode||!$('#systemPick').value||g.system===$('#systemPick').value)&&(!pickedOnly()||chosen.has(g.label))&&(!$('#subject').value||g.subject===$('#subject').value)&&
+ return groups.filter(g=>eligible(g)&&(!(fullMode||uwSession?.archive)||!$('#systemPick').value||g.system===$('#systemPick').value)&&(!pickedOnly()||chosen.has(g.label))&&(!$('#subject').value||g.subject===$('#subject').value)&&
  (g.subject+' '+g.label).toLowerCase().includes(q))
 }
 function plan(){
  const n=selected().length,limit=Number($('#size').value)
  const amount=Number.isInteger(limit)&&limit>0&&limit<=400?Math.min(limit,n):0
  const timed=$('#practiceMode').value==='timed'
- $('#planned').textContent=amount?amount+' question'+(amount===1?'':'s')+(timed?' · '+amount*1.5+' min':' · Tutor'):(n?'Enter 1–400 questions':chosen.size?'No matching questions':fullMode||md4?'Choose a topic':'Choose a lecture')
+ $('#planned').textContent=amount?amount+' question'+(amount===1?'':'s')+(timed?' · '+amount*1.5+' min':' · Tutor'):(n?'Enter 1–400 questions':chosen.size?'No matching questions':(fullMode||uwSession?.archive)||md4?'Choose a topic':'Choose a lecture')
  const shown=new Set(visible().map(x=>x.label))
  const outside=[...chosen].filter(l=>!shown.has(l)).length
  $('#count').textContent=chosen.size+' selected'+(outside?' ('+outside+' hidden by filters)':'')+' · '+n+' unique available'
@@ -1725,10 +1864,10 @@ function listLectures(){
  const bySubject=new Map()
  const limit=80
  topicPage=Math.min(topicPage,Math.max(0,Math.ceil(rows.length/limit)-1))
- $('#topicPages').hidden=!fullMode||rows.length<=limit
+ $('#topicPages').hidden=!(fullMode||uwSession?.archive)||rows.length<=limit
  $('#topicPrev').disabled=topicPage===0;$('#topicNext').disabled=(topicPage+1)*limit>=rows.length
  $('#pageInfo').textContent=(topicPage*limit+1)+'–'+Math.min(rows.length,(topicPage+1)*limit)+' of '+rows.length
- for(const x of fullMode?rows.slice(topicPage*limit,(topicPage+1)*limit):rows){
+ for(const x of (fullMode||uwSession?.archive)?rows.slice(topicPage*limit,(topicPage+1)*limit):rows){
    if(!bySubject.has(x.subject))bySubject.set(x.subject,[])
    bySubject.get(x.subject).push(x)
  }
@@ -1742,9 +1881,9 @@ function listLectures(){
      b.setAttribute('aria-pressed',String(on))
      const check=add(b,'span',on?'✓':'');check.className='tick';check.setAttribute('aria-hidden','true')
      const label=x.label.split(' · ')
-     const name=add(b,'span',fullMode?x.topic:label.length>1?label.slice(1).join(' · '):x.label)
+     const name=add(b,'span',(fullMode||uwSession?.archive)?x.topic:label.length>1?label.slice(1).join(' · '):x.label)
      name.className='lectureName'
-     if(label.length>1)add(name,'small',fullMode?x.system:label[0])
+     if(label.length>1)add(name,'small',(fullMode||uwSession?.archive)?x.system:label[0])
      const badge=add(b,'span',String(count));badge.className='qBadge';badge.setAttribute('aria-label',count+' matching questions')
      if(x.label===focused)restore=b
      b.onclick=()=>{if(chosen.has(x.label))chosen.delete(x.label);else chosen.add(x.label);listLectures()}
@@ -1764,7 +1903,7 @@ $('#systemPick').onchange=()=>movePage(0)
 $('#lectureQuery').oninput=()=>{topicPage=0;$('#lectures').scrollTop=0;listLectures()}
 $('#onlyChosen').onclick=()=>{
  const next=!pickedOnly()
- if(next){$('#subject').value='';$('#lectureQuery').value='';resetFullFilters();if(fullMode)updateSystems()}
+ if(next){$('#subject').value='';$('#lectureQuery').value='';resetFullFilters();if((fullMode||uwSession?.archive))updateSystems()}
  $('#onlyChosen').setAttribute('aria-pressed',String(next));listLectures()
 }
 function builder(){
@@ -1774,7 +1913,7 @@ function builder(){
  historyList();listLectures();route(page)
 }
 for(const id of ['size','practiceMode','testName','shuffle'])$('#'+id).oninput=()=>{$('#presetStatus').textContent='';plan()}
-$('#filter').onchange=listLectures;$('#subject').onchange=()=>{topicPage=0;if(fullMode){$('#systemPick').value='';updateSystems()}$('#lectures').scrollTop=0;listLectures()}
+$('#filter').onchange=listLectures;$('#subject').onchange=()=>{topicPage=0;if((fullMode||uwSession?.archive)){$('#systemPick').value='';updateSystems()}$('#lectures').scrollTop=0;listLectures()}
 $('#all').onclick=()=>{for(const g of visible())chosen.add(g.label);listLectures()}
 $('#none').onclick=()=>{chosen.clear();$('#onlyChosen').setAttribute('aria-pressed','false');listLectures()}
 $('#start').onclick=()=>{
@@ -2096,7 +2235,7 @@ async function draw(){
  for(const im of x.explanation_images)image(reason,im,v,g)
  for(const label of links){
  const entry=add($('#classification'),'div',label)
- add(entry,'small',fullMode?'Mehlman classification':md4?'MD4 '+md4+' topic':'Windsor CRS lecture match')
+ add(entry,'small',uwSession?.archive&&uwSession.archive.rows[id]&&label===[x.subject,x.system,x.topic].join(' · ')?'UWorld classification':fullMode?'Mehlman classification':md4?'MD4 '+md4+' topic':'Windsor CRS lecture match')
  }
  for(const name of ['subject','system','topic']){const field=add($('#classification'),'div',x[name]||'');add(field,'small',name)}
  nav()
@@ -2159,9 +2298,9 @@ function activate(k,r,list){
  }
  key=k;ref=r;groups=list;$('#keyForm').reset();accessView();$('#lock').hidden=false
  $('#sharePanel').hidden=fullMode||uwMode||!!md4||!scopeOwner
- $('#subject').add(new Option(fullMode?'All subjects':md4?'All RMS406 sessions':'All CRS subjects',''))
+ $('#subject').add(new Option((fullMode||uwSession?.archive)?'All subjects':md4?'All RMS406 sessions':'All CRS subjects',''))
  for(const s of new Set(groups.map(x=>x.subject)))$('#subject').add(new Option(s,s))
- $('#subject').value='';if(fullMode){updateSystems();$('#all').textContent='Select all matches'}
+ $('#subject').value='';if((fullMode||uwSession?.archive)){updateSystems();$('#all').textContent='Select all matches'}
  builder();touch();startCloud();if(scopeOwner&&!fullMode&&!md4&&!uwMode)void syncAssigned(channel)
 }
 function scopedFolder(root,prefix){
