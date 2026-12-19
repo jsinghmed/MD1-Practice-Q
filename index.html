@@ -7768,7 +7768,7 @@ const enc=new TextEncoder()
 const hash=async s=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',enc.encode(s)))].map(b=>b.toString(16).padStart(2,'0')).join('')
 let enabled=false,version=0,step1Only=false
 // The main document owns Pomodoro, including its existing YouTube player.
-const studyURL='./usmle-crs.html?ui=step1-4'
+const studyURL='./usmle-crs.html?ui=step1-6'
 let privateFrame=null,previousFocus=null,parked=null
 function prefetchStudy(){
  if(!enabled||parked||privateFrame||document.getElementById('jjStudyHint')||navigator.connection?.saveData)return
@@ -7815,7 +7815,7 @@ function openPrivate(push=true){
    f.inert=false
  }else{
    f.id='jjStudyFrame';f.title='JJ QBank • USMLE'
-   f.src=step1Only&&!enabled?'./usmle-crs.html?bank=uworld&ui=step1-5':studyURL
+   f.src=studyURL
    if(window.JJ_LOGO){
      f.style.backgroundImage='url("'+window.JJ_LOGO+'")'
      f.style.backgroundColor='#0f2236'
@@ -7911,7 +7911,7 @@ function renderPrivateEntry(){
   const b=document.createElement('button')
   b.type='button';b.className=cls;b.dataset.privateCrs=enabled?'1':step1Only?'step1':'soon'
   b.innerHTML=target==='#ctabs'?'<span class="mr1"><b>USMLE</b><small>Assigned question banks</small></span><span class="mr2"><small>Step 1</small></span>':'<b>USMLE</b><span>Assigned question banks</span><small>Step 1</small>'
-  if(step1Only&&!enabled)b.innerHTML=target==='#ctabs'?'<span class="mr1"><b>USMLE</b><small>UWorld · Step 1</small></span><span class="mr2"><small>Open</small></span>':'<b>USMLE</b><span>UWorld · Step 1</span>'
+  if(step1Only&&!enabled)b.innerHTML=target==='#ctabs'?'<span class="mr1"><b>USMLE</b><small>Step 1 question banks</small></span><span class="mr2"><small>Open</small></span>':'<b>USMLE</b><span>Step 1 question banks</span>'
   if(!enabled&&!step1Only)b.innerHTML=target==='#ctabs'?'<span class="mr1"><b>USMLE</b><small>Step 1 question bank</small></span><span class="mr2"><small>Coming soon</small></span>':'<b>USMLE</b><span>Step 1 question bank</span><small>Coming soon</small>'
   if(enabled)b.onpointerenter=b.onfocus=prefetchStudy
   b.onclick=e=>{e.stopPropagation();enabled?openPrivate():previewModule()}
@@ -7926,7 +7926,7 @@ async function listenForAssignment(u,current){
  const db=firebase.app().firestore()
  const eligible=await db.collection('users').doc(u.uid).get({source:'server'}).then(s=>s.exists&&!s.metadata.fromCache&&s.data().approved===true&&!s.data().blocked).catch(()=>false)
  if(!current())return
- const entitled=eligible&&await db.doc('step1Bank/current').get({source:'server'}).then(s=>s.exists&&!s.metadata.fromCache&&s.data().enabled===true&&s.data().count===3660).catch(()=>false)
+ const entitled=eligible&&(await Promise.all([['step1Bank/current',3660],['mehlmanBank/current',7261]].map(([path,count])=>db.doc(path).get({source:'server'}).then(s=>s.exists&&!s.metadata.fromCache&&s.data().enabled===true&&s.data().count===count).catch(()=>false)))).some(Boolean)
  if(!current())return
  if(step1Only!==entitled){
   step1Only=entitled
