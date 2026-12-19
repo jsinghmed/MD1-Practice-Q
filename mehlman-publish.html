@@ -3,7 +3,7 @@
 <main><strong>JJ QBank · Owner tools</strong><h1>Mehlman release</h1><p id="status" role="status">Checking owner account…</p>
 <section hidden><label>Encrypted release file <input type="file" accept=".upload"></label>
 <p>Upload and verify the release before making it available to approved accounts. Existing banks and student progress stay unchanged.</p>
-<progress max="2267" value="0"></progress><button id="stage" disabled>Stage and verify</button> <button id="publish" disabled>Activate for approved accounts</button></section><div id="linkPanel" hidden><label>Verified UWorld lecture index <input id="links" type="file" accept=".json"></label><button disabled id="saveLinks">Publish verified CRS associations</button><p id="linkStatus" role="status"></p></div></main>
+<progress max="2267" value="0"></progress><button id="stage" disabled>Stage and verify</button> <button id="publish" disabled>Activate for approved accounts</button></section><div id="linkPanel" hidden><label>Verified UWorld lecture index <input id="links" type="file" accept=".json"></label><button disabled id="saveLinks">Publish verified CRS associations</button><p id="linkStatus" role="status"></p><hr><h2>MD1 lecture update</h2><label>Reviewed FBS and MSK index <input id="mdfile" type="file" accept=".json"></label><button id="mdpublish" disabled>Publish FBS and MSK filters</button><p id="mdresult" role="status"></p></div></main>
 <script src="firebase-config.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -118,4 +118,64 @@ btn.onclick=async()=>{
  msg.textContent='Published and verified 136 UWorld CRS associations by question ID.'
  }catch(e){msg.textContent='Could not confirm the lecture index.'}
 }
+const mdButton=$('#mdpublish'),mdFile=$('#mdfile'),mdResult=$('#mdresult')
+const mdHash='02a255d7d606dc7a50b2cb95f881d7f678d4d0e96f06b70571dd9a181cf1cf9a'
+mdFile.onchange=async()=>{
+ mdButton.disabled=true
+ const f=mdFile.files[0]
+ if(!f||f.size>500000||await digest(await f.arrayBuffer())!==mdHash){mdResult.textContent='Unrecognized index.';return}
+ mdResult.textContent='Verified FBS and MSK update for both banks.'
+ mdButton.disabled=false
+}
+async function applyMD1(raw){
+ check()
+ if(await digest(raw)!==mdHash)throw Error()
+ const maps=JSON.parse(new TextDecoder().decode(raw))
+ const refs=[root,db.doc('step1Bank/current')]
+ const banks=['mehlman','uworld']
+ const pack=async(m,i,verify)=>{
+  if(!m.enabled||m.count!==[7261,3660][i]||!m.version)throw Error()
+  const bytes=Uint8Array.from(atob(m.secret),x=>x.charCodeAt(0))
+  const key=await crypto.subtle.importKey('raw',bytes,'AES-GCM',false,['encrypt','decrypt']);bytes.fill(0)
+  const text=JSON.stringify(maps[banks[i]])
+  const enc=new TextEncoder(),old=m.md1LecturesV1
+  const iv=old?old.iv.toUint8Array():crypto.getRandomValues(new Uint8Array(12))
+  const params={name:'AES-GCM',iv,additionalData:enc.encode('MD1:v1:'+banks[i]+':'+m.version)}
+  if(old){
+   if(new TextDecoder().decode(await crypto.subtle.decrypt(params,key,old.body.toUint8Array()))!==text)throw Error()
+   return null
+  }
+  if(verify)throw Error()
+  const body=new Uint8Array(await crypto.subtle.encrypt(params,key,enc.encode(text)))
+  const blob=b=>firebase.firestore.Blob.fromUint8Array(b)
+  return {iv:blob(iv),body:blob(body)}
+ }
+ const expected=await Promise.all(refs.map(async(ref,i)=>{
+  const m=(await ref.get({source:'server'})).data()
+  if(!m.enabled||!/^[a-f0-9]{64}$/.test(m.index))throw Error()
+  const blob=(await ref.collection('releases').doc(m.version).collection('parts').doc(m.index).get({source:'server'})).data().payload.toUint8Array()
+  const bytes=Uint8Array.from(atob(m.secret),x=>x.charCodeAt(0))
+  const key=await crypto.subtle.importKey('raw',bytes,'AES-GCM',false,['decrypt']);bytes.fill(0)
+  const raw=await crypto.subtle.decrypt({name:'AES-GCM',iv:blob.slice(0,12),additionalData:new TextEncoder().encode(m.index)},key,blob.slice(12))
+  if(await digest(raw)!==m.index)throw Error()
+  const {rows}=await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).json()
+  for(const group of Object.values(maps[banks[i]]))for(const ids of Object.values(group))for(const id of ids)if(!Object.hasOwn(rows,id))throw Error()
+  return m
+ }))
+ await db.runTransaction(async tx=>{
+  const records=await Promise.all(refs.map(ref=>tx.get(ref)))
+  records.forEach((r,i)=>{const m=r.data(),e=expected[i];if(m.index!==e.index||m.version!==e.version||m.secret!==e.secret)throw Error()})
+  const patches=await Promise.all(records.map((snap,i)=>pack(snap.data(),i,false)))
+  check()
+  patches.forEach((p,i)=>{if(p)tx.update(refs[i],{md1LecturesV1:p})})
+ })
+ await Promise.all(refs.map(async(ref,i)=>pack((await ref.get({source:'server'})).data(),i,true)))
+ check()
+}
+mdButton.onclick=async()=>{
+ mdButton.disabled=true
+ try{await applyMD1(await mdFile.files[0].arrayBuffer());mdResult.textContent='Both lecture indexes verified on the server.'}
+ catch{mdResult.textContent='Update unconfirmed. Check both releases before retrying.'}
+}
+
 </script></html>
