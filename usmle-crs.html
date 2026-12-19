@@ -1285,6 +1285,9 @@ async function centralOpen(g,paired){
  if(!snap.exists)return false
  const meta=snap.data()
  const archive=await step1Archive(ref,meta,check,fullMode)
+ const additions=await md1Read(meta,fullMode?'mehlman':'uworld',archive.rows)
+ check()
+ Object.assign(archive.modules,additions)
  const catalog=fullCatalog(Object.entries(archive.rows).map(([id,[subject,system,topic]])=>({id,subject,system,topic})))
  const list=catalog.list
  const privateRoot=app.firestore().collection('users').doc(uid).collection('private')
@@ -1355,12 +1358,30 @@ async function centralOpen(g,paired){
  return true
 }
 
+async function md1Read(meta,bank,rows){
+ const packet=meta.md1LecturesV1
+ if(!packet)return {}
+ try{
+  const bytes=unpack(meta.secret)
+  const key=await aes(bytes);bytes.fill(0)
+  const raw=await crypto.subtle.decrypt({name:'AES-GCM',iv:packet.iv.toUint8Array(),additionalData:enc.encode('MD1:v1:'+bank+':'+meta.version)},key,packet.body.toUint8Array())
+  const modules=JSON.parse(new TextDecoder().decode(raw))
+  for(const [course,lectures] of Object.entries(modules)){
+   if(!['MD1 · FBS','MD1 · MSK'].includes(course)||!Object.keys(lectures).length)return {}
+   for(const [name,ids] of Object.entries(lectures)){
+    if(!name.includes(' · ')||!Array.isArray(ids)||!ids.length||ids.some(id=>typeof id!=='string'||!/^\d+$/.test(id)||(rows&&!Object.hasOwn(rows,id))))return {}
+   }
+  }
+  return modules
+ }catch{return {}}
+}
+
 const bankDefs=[
  {path:'mehlmanBank/current',code:'mehlman',title:'Mehlman',modules:['MD1 · CRS','MD4 · Renal','MD4 · Musculoskeletal']},
  {path:'step1Bank/current',code:'uworld',title:'UWorld',modules:['MD1 · CRS']}
 ]
 async function showLibrary(u,g,owner,paired){
- const access=await Promise.all(bankDefs.map(b=>step1Read(app.firestore().doc(b.path)).then(s=>s.exists&&s.data().enabled?s.data().count:0).catch(()=>0)))
+ const access=await Promise.all(bankDefs.map(b=>step1Read(app.firestore().doc(b.path)).then(async s=>s.exists&&s.data().enabled?{count:s.data().count,more:Object.keys(await md1Read(s.data(),b.code))}:null).catch(()=>0)))
  if(!valid(g)||!access.some(Boolean))return false
  accessView()
  const panel=$('#stepHub');panel.replaceChildren();panel.hidden=false
@@ -1371,11 +1392,11 @@ async function showLibrary(u,g,owner,paired){
  for(const [i,b] of bankDefs.entries()){
   if(!access[i])continue
   const card=add(grid,'section','');card.className='panel'
-  add(card,'h2',b.title);add(card,'p',access[i].toLocaleString('en-US')+' questions')
+  add(card,'h2',b.title);add(card,'p',access[i].count.toLocaleString('en-US')+' questions')
   const launch=module=>{if(valid(g))bankNavigate('./usmle-crs.html?bank='+b.code+(module?'&module='+encodeURIComponent(module):''))}
   control(card,'All questions →',()=>launch('')).className='primary'
   add(card,'h3','By module')
-  for(const label of b.modules)control(card,label,()=>launch(label))
+  for(const label of [...b.modules,...access[i].more])control(card,label,()=>launch(label))
  }
  if(owner){
   const bar=add(panel,'div','');bar.className='quick'
@@ -1398,7 +1419,7 @@ function installModules(list,archive){
   for(const [name,ids] of Object.entries(links)){
    const present=[...new Set(ids.filter(id=>archive.rows[id]))]
    if(!present.length)continue
-   list.push({label:course+' · '+name,subject:course==='MD1 · CRS'?name.split(/ [0-9]| · /)[0]:'MD4',topic:name,system:course,course,ids:present})
+   list.push({label:course+' · '+name,subject:course.startsWith('MD1 · ')?name.split(/ [0-9]| · /)[0]:'MD4',topic:name,system:course,course,ids:present})
   }
  }
  const holder=$('#coursePick');holder.hidden=false;holder.replaceChildren()
