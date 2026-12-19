@@ -7539,7 +7539,7 @@ window.JJ_STATS = function(st){
 // ---- Updates: version.json says which version is live. When it's newer than this page, a card offers a refresh
 // (skips the logo intro). After a refresh to a new version, "What's new" lists every change since the last one seen.
 const JJ_VERSION = "2026-12-15a";
-const JJ_BUILD = "20261218005803";      // changes on every push, quiet ones included
+const JJ_BUILD = "20261219065453";      // changes on every push, quiet ones included
 const UPD_ICON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>';
 let updLater = "";
 async function updFetch(){ const r = await fetch("version.json?t=" + Date.now(), {cache:"no-store"}); if (!r.ok) throw new Error(r.status); return r.json(); }
@@ -7768,7 +7768,7 @@ const enc=new TextEncoder()
 const hash=async s=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',enc.encode(s)))].map(b=>b.toString(16).padStart(2,'0')).join('')
 let enabled=false,version=0
 // The main document owns Pomodoro, including its existing YouTube player.
-const studyURL='./usmle-crs.html?ui=step1-3'
+const studyURL='./usmle-crs.html?ui=step1-4'
 let privateFrame=null,previousFocus=null,parked=null
 function prefetchStudy(){
  if(!enabled||parked||privateFrame||document.getElementById('jjStudyHint')||navigator.connection?.saveData)return
@@ -7909,7 +7909,7 @@ function renderPrivateEntry(){
   current?.remove()
   const b=document.createElement('button')
   b.type='button';b.className=cls;b.dataset.privateCrs=enabled?'1':'soon'
-  b.innerHTML=target==='#ctabs'?'<span class="mr1"><b>USMLE</b><small>Private CRS practice</small></span><span class="mr2"><small>Step 1</small></span>':'<b>USMLE</b><span>Private CRS practice</span><small>Step 1</small>'
+  b.innerHTML=target==='#ctabs'?'<span class="mr1"><b>USMLE</b><small>Assigned question banks</small></span><span class="mr2"><small>Step 1</small></span>':'<b>USMLE</b><span>Assigned question banks</span><small>Step 1</small>'
   if(!enabled)b.innerHTML=target==='#ctabs'?'<span class="mr1"><b>USMLE</b><small>Step 1 question bank</small></span><span class="mr2"><small>Coming soon</small></span>':'<b>USMLE</b><span>Step 1 question bank</span><small>Coming soon</small>'
   if(enabled)b.onpointerenter=b.onfocus=prefetchStudy
   b.onclick=e=>{e.stopPropagation();enabled?openPrivate():previewModule()}
@@ -7919,18 +7919,67 @@ function renderPrivateEntry(){
 const observer=new MutationObserver(changes=>{
  if(changes.some(m=>m.target.id==='ctabs'||m.target.id==='cpick'||[...m.addedNodes].some(n=>n.id==='cpick')))renderPrivateEntry()
 })
+let stopAssignment=null,assignmentSDK
+async function listenForAssignment(u,current){
+ if(!firebase.database){
+   if(!assignmentSDK)assignmentSDK=new Promise((ok,fail)=>{
+     const script=document.createElement('script')
+     script.src='https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js'
+     script.onload=ok;script.onerror=()=>{assignmentSDK=null;fail(Error())}
+     document.head.append(script)
+   })
+   await assignmentSDK
+ }
+ if(!current())return
+ // Read only this account's assigned email. Keys stay inside the authorized study module.
+ const email=firebase.app().database('https://jj-qbank-default-rtdb.firebaseio.com').ref('usmle/grants/'+u.uid+'/email')
+ const update=s=>{
+   if(!current())return
+   const yes=s?.val()===u.email.toLowerCase()
+   try{if(yes)localStorage.setItem('jj-crs-tile-'+u.uid,'1');else localStorage.removeItem('jj-crs-tile-'+u.uid)}catch{}
+   if(yes===enabled)return
+   enabled=yes
+   if(!enabled){discardDashboard();leavePrivate()}
+   else if(privateFrame?.tagName==='DIV')leavePrivate()
+   renderPrivateEntry()
+   if(enabled&&location.hash==='#usmle')openPrivate(false)
+ }
+ try{update(await email.get())}catch(e){if(e?.code==='PERMISSION_DENIED')update(null);else throw e}
+}
 function attachPrivateEntry(){
  if(!window.firebase?.apps?.length||!firebase.auth){setTimeout(attachPrivateEntry,800);return}
  const auth=firebase.auth()
  auth.onAuthStateChanged(async u=>{
   const v=++version
+  stopAssignment?.();stopAssignment=null
   enabled=false;discardDashboard();leavePrivate();renderPrivateEntry()
   try{
    if(!u?.emailVerified||!u.email)return
    const owner=owners.has(await hash(u.email.toLowerCase()))
-   if(!owner&&localStorage.getItem('jj-crs-tile-'+u.uid)!=='1')return
    const t=await u.getIdTokenResult()
    if(v!==version||auth.currentUser?.uid!==u.uid||t.signInProvider!=='google.com'||t.claims.email_verified!==true)return
+   if(!owner){
+     const current=()=>v===version&&auth.currentUser?.uid===u.uid
+     let checking=null,last=0
+     const check=()=>{
+       if(checking)return checking
+       if(!current()||Date.now()-last<60000)return Promise.resolve()
+       checking=listenForAssignment(u,current).then(()=>{last=Date.now()}).catch(()=>{}).finally(()=>{checking=null})
+       return checking
+     }
+     const onMenu=e=>{if(e.target.closest?.('#sbMod,#tbMod,[data-pyear]'))void check()}
+     const onTile=async e=>{
+       if(!current()||enabled||!e.target.closest?.('[data-private-crs]'))return
+       e.preventDefault();e.stopPropagation()
+       await Promise.race([check(),new Promise(resolve=>setTimeout(resolve,2000))])
+       if(current()&&!privateFrame)(enabled?openPrivate():previewModule())
+     }
+     document.addEventListener('click',onMenu,true)
+     document.addEventListener('click',onTile,true)
+     stopAssignment=()=>{document.removeEventListener('click',onMenu,true);document.removeEventListener('click',onTile,true)}
+     if(location.hash==='#usmle'||document.querySelector('#cpick .cpk-mods'))void check()
+     try{if(localStorage.getItem('jj-crs-tile-'+u.uid)!=='1')return}catch{return}
+   }
    if(privateFrame?.tagName==='DIV')leavePrivate()
    enabled=true;renderPrivateEntry()
    if(location.hash==='#usmle')openPrivate(false)
