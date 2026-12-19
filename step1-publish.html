@@ -16,11 +16,12 @@ const $=s=>document.querySelector(s),log=s=>$('#status').textContent=s,go=$('#st
 let user,release,file,entries,ready=false
 function check(){if(!user||auth.currentUser?.uid!==user.uid)throw Error('session')}
 auth.onAuthStateChanged(async u=>{
- user=null;ready=false;go.disabled=publish.disabled=true;$('section').hidden=true
+ document.querySelector('#memberTools')?.remove();user=null;ready=false;go.disabled=publish.disabled=true;$('section').hidden=true
  if(!u?.emailVerified||!owners.has(await digest(new TextEncoder().encode(u.email.toLowerCase())))||auth.currentUser?.uid!==u.uid)return log('Sign in to JJ QBank with an owner account.')
  user=u
  try{
   const s=await root.get({source:'server'});check()
+  if(s.exists&&s.data().version===version)return manage(s)
   if(s.exists)return log(s.data().version===version?'This release is active.':'Another release is active. No changes made.')
   $('section').hidden=false;log('Owner verified. Select the release file.')
  }catch(e){log('Owner access unavailable · '+(e.code||'session'))}
@@ -92,5 +93,70 @@ publish.onclick=async()=>{
   log('Active · 3,660 Step 1 questions · approved accounts')
   input.value='';file=release=null
  }catch(e){log('Activation unconfirmed · '+(e.code||'check current release'))}
+}
+async function manage(s){
+ check()
+ const panel=document.createElement('section')
+ const add=(tag,value)=>{const el=document.createElement(tag);el.textContent=value;panel.append(el);return el}
+ const active=s.data()
+ document.querySelector('h1').textContent='Step 1 access'
+ log(active.count.toLocaleString('en-US')+' questions · '+(active.audience==='approved'?'Approved accounts':'Members only'))
+ add('p','Manage one verified account. This does not change JJ QBank approval, Mehlman access, billing or saved tests.')
+ const email=add('input','');email.type='email';email.placeholder='Student email';email.setAttribute('aria-label','Student email')
+ const lookup=add('button','Check access')
+ const result=add('p','');result.setAttribute('role','status')
+ const options=add('div','');options.hidden=true
+ const until=add('input','');until.type='date';until.setAttribute('aria-label','Final access date')
+ const expiryLabel=add('label','Final access date (optional, UTC) ');expiryLabel.append(until);options.append(expiryLabel)
+ const note=add('p','Leave the date blank for ongoing access. An expired pass stops access even when the bank is open to all approved accounts.')
+ options.append(note)
+ const chosen={}
+ for(const [action,label] of [['grant','Grant access'],['block','Revoke access'],['default','Use bank default']]){
+   const b=add('button',label);options.append(b);chosen[action]=b
+   b.onclick=()=>change(action,label)
+ }
+ let selected=null,sequence=0
+ function clear(){sequence++;options.hidden=true;selected=null;result.textContent='';until.value=''}
+ email.oninput=clear
+ function show(data){
+  const expiration=data?.expires?.toMillis()
+  const state=!data?'Bank default':!data.active?'Revoked':expiration&&expiration<=Date.now()?'Expired':expiration?'Active until '+data.expires.toDate().toUTCString():'Active'
+  result.textContent=selected.email+' · '+state
+  options.hidden=false
+ }
+ lookup.onclick=async()=>{
+  clear()
+  const target=email.value.trim().toLowerCase(),rev=sequence
+  if(!target||!email.checkValidity()){result.textContent='Enter a valid email.';return}
+  try{
+   check();const found=await db.collection('users').where('email','==',target).limit(2).get({source:'server'})
+   if(rev!==sequence)return
+   if(found.size!==1||owners.has(await digest(new TextEncoder().encode(target))))throw Error()
+   const profile=found.docs[0],record=profile.data()
+   if(record.blocked||record.approved!==true)throw Error()
+   const member=root.collection('members').doc(profile.id)
+   const current=await member.get({source:'server'});check()
+   if(rev!==sequence)return
+   selected={email:target,profile:profile.ref,member};show(current.data())
+  }catch{if(rev===sequence)result.textContent='No unique approved student found or access unavailable.'}
+ }
+ async function change(action,label){
+  const account=selected,rev=sequence
+  if(!account)return
+  const end=until.value?Date.parse(until.value+'T23:59:59.999Z'):null
+  if(action==='grant'&&end!==null&&(!Number.isFinite(end)||end<=Date.now())){result.textContent='Choose a current or future date.';return}
+  if(!confirm(label+' for '+account.email+(action==='grant'&&end?' through '+until.value+' UTC':'')+'?'))return
+  try{
+   check();options.hidden=true
+   await db.runTransaction(async tx=>{
+    const p=await tx.get(account.profile);check()
+    if(sequence!==rev||!p.exists||p.data().email!==account.email||p.data().blocked||!p.data().approved)throw Error()
+    if(action==='default')tx.delete(account.member)
+    else tx.set(account.member,{active:action==='grant',expires:action==='grant'&&end?firebase.firestore.Timestamp.fromMillis(end):null,updatedAt:firebase.firestore.FieldValue.serverTimestamp()})
+   })
+   if(rev===sequence)lookup.click()
+  }catch{if(rev===sequence)result.textContent='Could not verify this change. Check access again.'}
+ }
+ panel.id='memberTools';$('main').append(panel)
 }
 </script></html>
