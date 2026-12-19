@@ -119,7 +119,7 @@ btn.onclick=async()=>{
  }catch(e){msg.textContent='Could not confirm the lecture index.'}
 }
 const mdButton=$('#mdpublish'),mdFile=$('#mdfile'),mdResult=$('#mdresult')
-const mdHash='02a255d7d606dc7a50b2cb95f881d7f678d4d0e96f06b70571dd9a181cf1cf9a'
+const mdHash='bbc307dd908f02157dfead803a09604659a1df0a6482b17d8284ed1e4430cfed'
 mdFile.onchange=async()=>{
  mdButton.disabled=true
  const f=mdFile.files[0]
@@ -139,13 +139,13 @@ async function applyMD1(raw){
   const key=await crypto.subtle.importKey('raw',bytes,'AES-GCM',false,['encrypt','decrypt']);bytes.fill(0)
   const text=JSON.stringify(maps[banks[i]])
   const enc=new TextEncoder(),old=m.md1LecturesV1
-  const iv=old?old.iv.toUint8Array():crypto.getRandomValues(new Uint8Array(12))
-  const params={name:'AES-GCM',iv,additionalData:enc.encode('MD1:v1:'+banks[i]+':'+m.version)}
-  if(old){
-   if(new TextDecoder().decode(await crypto.subtle.decrypt(params,key,old.body.toUint8Array()))!==text)throw Error()
-   return null
-  }
-  if(verify)throw Error()
+  const additionalData=enc.encode('MD1:v1:'+banks[i]+':'+m.version)
+  if(!old)throw Error('Missing pilot')
+  const current=await crypto.subtle.decrypt({name:'AES-GCM',iv:old.iv.toUint8Array(),additionalData},key,old.body.toUint8Array())
+  if(new TextDecoder().decode(current)===text)return null
+  if(verify||await digest(current)!==["074966991ac54a0c0ad3ce46bb6b2637425812055dd50f8bb73e863db9072248", "d3997d2c30c23745d29b11683922ed167b92379954b689c5f429896b31ce3646"][i])throw Error('Different revision')
+  const iv=crypto.getRandomValues(new Uint8Array(12))
+  const params={name:'AES-GCM',iv,additionalData}
   const body=new Uint8Array(await crypto.subtle.encrypt(params,key,enc.encode(text)))
   const blob=b=>firebase.firestore.Blob.fromUint8Array(b)
   return {iv:blob(iv),body:blob(body)}
