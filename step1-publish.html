@@ -1,0 +1,96 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>JJ QBank · Release manager</title>
+<style>body{font:16px/1.6 system-ui;color:#133148;background:#eef4f7}main{max-width:680px;padding:40px;margin:8vh auto;background:white;border-radius:18px}button,input{font:inherit;padding:10px;margin:8px 0}button{background:#096b69;color:white;border:0;border-radius:8px}button:disabled{opacity:.45}progress{width:100%}</style>
+<main><strong>JJ QBank · Owner tools</strong><h1>Step 1 release</h1><p id="status" role="status">Checking owner account…</p>
+<section hidden><label>Encrypted release file <input type="file" accept=".upload"></label>
+<p>Upload and verify the release before making it available to approved accounts. Existing banks and student progress stay unchanged.</p>
+<progress max="3908" value="0"></progress><button id="stage" disabled>Stage and verify</button> <button id="publish" disabled>Activate for approved accounts</button></section></main>
+<script src="firebase-config.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script type="module">
+const owners=new Set(['c7d9153f9ae648f1a03e67afba7a14247d17f3247e86ffd802d96ef6012a724c','871e1dd00a0338f65c3546f7f02f960f094b52ca1bc5d27166067487e1037f55'])
+const digest=async b=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',b))].map(i=>i.toString(16).padStart(2,'0')).join('')
+const version='f679a4c7abcbe13c5c0c115ff995f00e5e215ec44a6744e43c56c231ac8f0d75',app=firebase.initializeApp(window.JJ_FIREBASE),auth=app.auth(),db=app.firestore(),root=db.doc('step1Bank/current'),parts=root.collection('releases').doc(version).collection('parts')
+const $=s=>document.querySelector(s),log=s=>$('#status').textContent=s,go=$('#stage'),publish=$('#publish'),input=$('input'),bar=$('progress')
+let user,release,file,entries,ready=false
+function check(){if(!user||auth.currentUser?.uid!==user.uid)throw Error('session')}
+auth.onAuthStateChanged(async u=>{
+ user=null;ready=false;go.disabled=publish.disabled=true;$('section').hidden=true
+ if(!u?.emailVerified||!owners.has(await digest(new TextEncoder().encode(u.email.toLowerCase())))||auth.currentUser?.uid!==u.uid)return log('Sign in to JJ QBank with an owner account.')
+ user=u
+ try{
+  const s=await root.get({source:'server'});check()
+  if(s.exists)return log(s.data().version===version?'This release is active.':'Another release is active. No changes made.')
+  $('section').hidden=false;log('Owner verified. Select the release file.')
+ }catch(e){log('Owner access unavailable · '+(e.code||'session'))}
+})
+input.onchange=async()=>{
+ ready=false;go.disabled=publish.disabled=true
+ try{
+  check();file=input.files[0]
+  const n=new DataView(await file.slice(0,4).arrayBuffer()).getUint32(0)
+  if(n>1000000)throw Error()
+  const buf=await file.slice(4,n+4).arrayBuffer()
+  if(await digest(buf)!==version)throw Error()
+  release=JSON.parse(new TextDecoder().decode(buf))
+  let start=n+4
+  entries=Object.entries(release.files).map(([id,[size,sha]])=>{const cur={id,start,size,sha};start+=size;return cur})
+  if(start!==file.size||entries.length!==3908||release.count!==3660)throw Error()
+  check();go.disabled=false;log('3,660 questions · 3,908 encrypted pieces · ready to stage in jj-qbank.')
+ }catch{log('Invalid or incomplete release file.')}
+}
+go.onclick=async()=>{
+ input.disabled=go.disabled=publish.disabled=true;ready=false
+ try{
+  check()
+  const groups=[];let batch=[],size=0
+  for(const e of entries){if(batch.length>=75||size+e.size>4800000){groups.push(batch);batch=[];size=0}batch.push(e);size+=e.size}
+  groups.push(batch)
+  const marker='jj-stage-'+version,seen=new Set(JSON.parse(localStorage.getItem(marker)||'[]'))
+  let done=0
+  const work=async(label,concurrency,fn)=>{
+   done=0;bar.value=0;log(label)
+   const queue=groups.slice();let error
+   await Promise.all(Array.from({length:concurrency},async()=>{while(queue.length&&!error){
+    const g=queue.shift();try{check();await fn(g);done+=g.length;bar.value=done;log(label+' · '+done+' / '+entries.length)}catch(e){error=e}
+   }}))
+   if(error)throw error
+  }
+  await work('Staging',2,async g=>{
+   if(seen.has(g[0].id))return
+   const w=db.batch()
+   for(const {start,size,id,sha} of g){
+    const data=new Uint8Array(await file.slice(start,start+size).arrayBuffer())
+    if(await digest(data)!==sha)throw Error('digest')
+    w.set(parts.doc(id),{payload:firebase.firestore.Blob.fromUint8Array(data)})
+   }
+   check();await w.commit();seen.add(g[0].id);localStorage.setItem(marker,JSON.stringify([...seen]))
+  })
+  await work('Verifying',2,async g=>{
+   for(let i=0;i<g.length;i+=8)await Promise.all(g.slice(i,i+8).map(async e=>{
+    const s=await parts.doc(e.id).get({source:'server'})
+    if(!s.exists||await digest(s.data().payload.toUint8Array())!==e.sha){
+     seen.delete(g[0].id);localStorage.setItem(marker,JSON.stringify([...seen]));throw Error('digest')
+    }
+   }))
+  })
+  check();ready=true;publish.disabled=false;log('Verified all 3,908 pieces. Ready to activate 3,660 questions for approved, unblocked accounts.')
+ }catch(e){log('Staging paused · '+(e.code||e.message).slice(0,60));go.disabled=false;input.disabled=false}
+}
+publish.onclick=async()=>{
+ if(!ready)return
+ publish.disabled=true
+ try{
+  check()
+  await db.runTransaction(async tx=>{
+   const prev=await tx.get(root);check();if(prev.exists)throw Error()
+   tx.set(root,{version,secret:release.secret,index:release.index,count:release.count,enabled:true,audience:'approved',publishedAt:firebase.firestore.FieldValue.serverTimestamp()})
+  })
+  const s=await root.get({source:'server'})
+  if(s.data()?.version!==version)throw Error()
+  log('Active · 3,660 Step 1 questions · approved accounts')
+  input.value='';file=release=null
+ }catch(e){log('Activation unconfirmed · '+(e.code||'check current release'))}
+}
+</script></html>
