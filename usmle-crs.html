@@ -2001,7 +2001,7 @@ $('#collapse').onclick=()=>$('#exam').classList.toggle('fold',true)
 $('#exam').classList.toggle('fold',narrow())
 $('#marker').title='Select stem text to highlight. Click a highlight to clear it.'
 $('#marker').onclick=()=>{marker=!marker;$('#marker').setAttribute('aria-pressed',String(marker))}
-$('#keys').onclick=()=>add(pane('Keyboard shortcuts'),'p','← / →   Previous / next\nA–J   Select answer\nEnter   Submit selection\nF   Mark question when F is not a choice\nM   Toggle marker\nN   Notes\nEsc   Close tool\n\nUse the crossed ab to eliminate a choice. With Marker on, select text in the stem. Tap a highlight to remove it.')
+$('#keys').onclick=()=>add(pane('Keyboard shortcuts'),'p','← / →   Previous / next\nA–L   Select answer\nEnter   Submit selection\nF   Mark question when F is not a choice\nM   Toggle marker\nN   Notes\nEsc   Close tool\n\nUse the crossed ab to eliminate a choice. With Marker on, select text in the stem. Tap a highlight to remove it.')
 $('#full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{add(pane('Full screen'),'p','Use the browser’s full screen control on this device.')}}
 function noteRows(term){
  const q=term.trim().toLowerCase(),rows=[]
@@ -2141,7 +2141,7 @@ function stemText(p,text,id){
  }
 }
 window.addEventListener('keydown',e=>{
- if(e.target.closest?.('.pomopanel,.pomopill')||!key||$('#exam').hidden||$('dialog').open||e.altKey||e.metaKey||e.ctrlKey)return
+ if(e.target.closest?.('.pomopanel,.pomopill,audio,video,summary,.uwFigure')||!key||$('#exam').hidden||$('dialog').open||e.altKey||e.metaKey||e.ctrlKey)return
  if(e.key==='Escape'){dismiss();return}
  if(!$('#tray').hidden||e.target.matches('input,select,textarea'))return
  const k=e.key.toUpperCase()
@@ -2154,7 +2154,7 @@ window.addEventListener('keydown',e=>{
    if(!e.repeat)submitAction()
    return
  }
- const b=/^[A-J]$/.test(k)?document.querySelector('[data-answer="'+k+'"]'):null
+ const b=/^[A-L]$/.test(k)?document.querySelector('[data-answer="'+k+'"]'):null
  if(b&&!answers.has(pool[pos])){b.click();b.focus({preventScroll:true})}
  else if(k==='ARROWRIGHT')$('#next').click()
  else if(k==='ARROWLEFT')$('#prev').click()
