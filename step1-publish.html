@@ -1,162 +1,102 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>JJ QBank · Release manager</title>
-<style>body{font:16px/1.6 system-ui;color:#133148;background:#eef4f7}main{max-width:680px;padding:40px;margin:8vh auto;background:white;border-radius:18px}button,input{font:inherit;padding:10px;margin:8px 0}button{background:#096b69;color:white;border:0;border-radius:8px}button:disabled{opacity:.45}progress{width:100%}</style>
-<main><strong>JJ QBank · Owner tools</strong><h1>Step 1 release</h1><p id="status" role="status">Checking owner account…</p>
-<section hidden><label>Encrypted release file <input type="file" accept=".upload"></label>
-<p>Upload and verify the release before making it available to approved accounts. Existing banks and student progress stay unchanged.</p>
-<progress max="3908" value="0"></progress><button id="stage" disabled>Stage and verify</button> <button id="publish" disabled>Activate for approved accounts</button></section></main>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>JJ QBank · Bank access</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#152e45;font:16px/1.5 system-ui,sans-serif}
+header{background:#0f2438;color:white}nav,main{max-width:1060px;margin:auto;padding:20px 5%}nav{display:flex;align-items:center;gap:16px}nav a{color:#a0e4df;margin-left:auto}nav b{font-size:21px}nav span,small{color:#63d3c9}main{padding-top:4vh}h1{font-size:clamp(27px,4vw,39px);margin:5px 0;letter-spacing:-.04em}p{color:#50667a;margin:6px 0 18px}section,form{background:white;border:1px solid #dae3ec;padding:22px;border-radius:16px;box-shadow:0 5px 16px #153b5310}
+.cards{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr));margin:16px 0}h2{font-size:23px;margin:0 0 2px}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:end}.row label{flex:1;min-width:150px}
+input,button,select{font:inherit;border:1px solid #bfcedb;background:white;color:inherit;border-radius:9px;padding:10px 12px;min-height:44px}button{cursor:pointer;font-size:14px;font-weight:600}button:hover{border-color:#137c78}button:disabled{opacity:.48;cursor:default}.primary{background:#086d6b;color:white;border-color:#086d6b}.danger{color:#a73236}label{display:block;font-weight:600;font-size:14px}input,select{margin-top:6px;width:100%;font-weight:400}output{display:block;background:#edf6f6;padding:10px;border-radius:8px;font-size:14px;margin-bottom:18px;overflow-wrap:anywhere}.actions{margin-top:18px}#who{font-weight:600;overflow-wrap:anywhere;color:#075e5b}small{font-weight:650;letter-spacing:.12em;color:#0c736c}[hidden]{display:none!important}@media(max-width:550px){nav span{display:none}main{padding:20px 12px}section,form{padding:16px}.actions button{flex:1}}
+</style>
+<header><nav><b>JJ <span style="display:inline">QBank</span></b><span>USMLE · Owner</span><a href="./#usmle">Question banks</a></nav></header>
+<main><small>STEP 1 · ADMINISTRATION</small><h1>Student access</h1><p id="status" role="status">Checking owner account…</p>
+<div id="tools" hidden>
+<form id="find"><div class="row"><label>Student email<input id="email" required type="email" autocomplete="off" placeholder="name@student.windsor.edu"></label><button class="primary">Check both banks</button></div></form>
+<p id="who" role="status"></p><div id="cards" class="cards"></div>
+<p>Changes affect only the selected bank. The default follows the bank’s access policy. A revoked or expired pass overrides that default. Dates include the full day in UTC.</p>
+<p>Free and Premium are manual access tiers. No charges or automatic renewals are processed. Earlier course assignments, account approval and saved tests stay separate.</p></div></main>
 <script src="firebase-config.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script type="module">
 const owners=new Set(['c7d9153f9ae648f1a03e67afba7a14247d17f3247e86ffd802d96ef6012a724c','871e1dd00a0338f65c3546f7f02f960f094b52ca1bc5d27166067487e1037f55'])
-const digest=async b=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',b))].map(i=>i.toString(16).padStart(2,'0')).join('')
-const version='f679a4c7abcbe13c5c0c115ff995f00e5e215ec44a6744e43c56c231ac8f0d75',app=firebase.initializeApp(window.JJ_FIREBASE),auth=app.auth(),db=app.firestore(),root=db.doc('step1Bank/current'),parts=root.collection('releases').doc(version).collection('parts')
-const $=s=>document.querySelector(s),log=s=>$('#status').textContent=s,go=$('#stage'),publish=$('#publish'),input=$('input'),bar=$('progress')
-let user,release,file,entries,ready=false
-function check(){if(!user||auth.currentUser?.uid!==user.uid)throw Error('session')}
-auth.onAuthStateChanged(async u=>{
- document.querySelector('#memberTools')?.remove();user=null;ready=false;go.disabled=publish.disabled=true;$('section').hidden=true
- if(!u?.emailVerified||!owners.has(await digest(new TextEncoder().encode(u.email.toLowerCase())))||auth.currentUser?.uid!==u.uid)return log('Sign in to JJ QBank with an owner account.')
- user=u
- try{
-  const s=await root.get({source:'server'});check()
-  if(s.exists&&s.data().version===version)return manage(s)
-  if(s.exists)return log(s.data().version===version?'This release is active.':'Another release is active. No changes made.')
-  $('section').hidden=false;log('Owner verified. Select the release file.')
- }catch(e){log('Owner access unavailable · '+(e.code||'session'))}
-})
-input.onchange=async()=>{
- ready=false;go.disabled=publish.disabled=true
- try{
-  check();file=input.files[0]
-  const n=new DataView(await file.slice(0,4).arrayBuffer()).getUint32(0)
-  if(n>1000000)throw Error()
-  const buf=await file.slice(4,n+4).arrayBuffer()
-  if(await digest(buf)!==version)throw Error()
-  release=JSON.parse(new TextDecoder().decode(buf))
-  let start=n+4
-  entries=Object.entries(release.files).map(([id,[size,sha]])=>{const cur={id,start,size,sha};start+=size;return cur})
-  if(start!==file.size||entries.length!==3908||release.count!==3660)throw Error()
-  check();go.disabled=false;log('3,660 questions · 3,908 encrypted pieces · ready to stage in jj-qbank.')
- }catch{log('Invalid or incomplete release file.')}
+const app=firebase.initializeApp(window.JJ_FIREBASE),db=app.firestore(),auth=app.auth(),$=s=>document.querySelector(s)
+const digest=async email=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(email.toLowerCase())))].map(x=>x.toString(16).padStart(2,'0')).join('')
+const server=ref=>ref.get({source:'server'})
+const banks=[['Mehlman','mehlmanBank/current'],['UWorld','step1Bank/current']]
+let current=null,seq=0,selected=null
+function clear(){
+ seq++;selected=null;$('#who').textContent='';$('#cards').replaceChildren()
 }
-go.onclick=async()=>{
- input.disabled=go.disabled=publish.disabled=true;ready=false
+function guard(n){
+ if(!current||current!==auth.currentUser?.uid||n!==seq)throw Error('Session changed')
+}
+const text=(parent,tag,value,cls='')=>{const e=document.createElement(tag);e.textContent=value;e.className=cls;parent.append(e);return e}
+function validStudent(p,email){return p.exists&&p.data().email===email&&p.data().approved===true&&!p.data().blocked}
+async function change(account,member,action,tier,day,n,before){
+ guard(n)
+ const until=day?Date.parse(day+'T23:59:59.999Z'):null
+ if(action==='grant'&&day&&(!Number.isFinite(until)||until<=Date.now()))throw Error('date')
+ await db.runTransaction(async tx=>{
+  const [p,old]=await Promise.all([tx.get(account.profile),tx.get(member)])
+  guard(n)
+  if(!validStudent(p,account.email)||old.exists!==before.exists||JSON.stringify(old.data())!==JSON.stringify(before.data()))throw Error('changed')
+  if(action==='default')tx.delete(member)
+  else tx.set(member,{active:action==='grant',tier:action==='grant'?tier:'revoked',expires:action==='grant'&&until?firebase.firestore.Timestamp.fromMillis(until):null,updatedAt:firebase.firestore.FieldValue.serverTimestamp()})
+ })
+}
+async function card(name,path,n,box){
+ const root=db.doc(path),account=selected
+ box.replaceChildren();text(box,'h2',name)
  try{
-  check()
-  const groups=[];let batch=[],size=0
-  for(const e of entries){if(batch.length>=75||size+e.size>4800000){groups.push(batch);batch=[];size=0}batch.push(e);size+=e.size}
-  groups.push(batch)
-  const marker='jj-stage-'+version,seen=new Set(JSON.parse(localStorage.getItem(marker)||'[]'))
-  let done=0
-  const work=async(label,concurrency,fn)=>{
-   done=0;bar.value=0;log(label)
-   const queue=groups.slice();let error
-   await Promise.all(Array.from({length:concurrency},async()=>{while(queue.length&&!error){
-    const g=queue.shift();try{check();await fn(g);done+=g.length;bar.value=done;log(label+' · '+done+' / '+entries.length)}catch(e){error=e}
-   }}))
-   if(error)throw error
-  }
-  await work('Staging',2,async g=>{
-   if(seen.has(g[0].id))return
-   const w=db.batch()
-   for(const {start,size,id,sha} of g){
-    const data=new Uint8Array(await file.slice(start,start+size).arrayBuffer())
-    if(await digest(data)!==sha)throw Error('digest')
-    w.set(parts.doc(id),{payload:firebase.firestore.Blob.fromUint8Array(data)})
-   }
-   check();await w.commit();seen.add(g[0].id);localStorage.setItem(marker,JSON.stringify([...seen]))
-  })
-  await work('Verifying',2,async g=>{
-   for(let i=0;i<g.length;i+=8)await Promise.all(g.slice(i,i+8).map(async e=>{
-    const s=await parts.doc(e.id).get({source:'server'})
-    if(!s.exists||await digest(s.data().payload.toUint8Array())!==e.sha){
-     seen.delete(g[0].id);localStorage.setItem(marker,JSON.stringify([...seen]));throw Error('digest')
+  guard(n)
+  const policy=await server(root);guard(n)
+  if(!policy.exists){text(box,'p','Release pending');return}
+  const data=policy.data(),open=data.enabled&&data.audience==='approved'
+  text(box,'p',data.count.toLocaleString('en-US')+' questions · '+(open?'Approved accounts':'Restricted'))
+  if(!account){text(box,'output','Look up a student to manage this bank.');return}
+  const member=root.collection('members').doc(account.id),prior=await server(member);guard(n)
+  const m=prior.data(),end=m?.expires?.toMillis()
+  const state=!data.enabled?'Bank disabled':!m?(open?'Free · Bank default':'No pass'):!m.active?'Revoked':end&&end<=Date.now()?'Expired':(m.tier==='premium'?'Premium':m.tier==='free'?'Free':'Granted')+(end?' · through '+new Date(end).toISOString().slice(0,10):' · Ongoing')
+  const status=text(box,'output',state)
+  const fields=text(box,'div','','row'),tier=text(text(fields,'label','Access tier'),'select','')
+  tier.add(new Option('Free','free'));tier.add(new Option('Premium','premium'));tier.value=m?.tier==='premium'?'premium':'free'
+  const date=text(text(fields,'label','End date · optional'),'input','');date.type='date';if(end)date.value=new Date(end).toISOString().slice(0,10)
+  const actions=text(box,'div','','row actions')
+  for(const [a,label,cls] of [['grant','Grant / update','primary'],['block','Revoke','danger'],['default','Use default','']]){
+   const b=text(actions,'button',label,cls)
+   b.onclick=async()=>{
+    if(n!==seq||!confirm(label+' · '+name+' · '+account.email+(a==='grant'?' · '+tier.value+' · '+(date.value||'ongoing'):'')+'?'))return
+    for(const button of actions.children)button.disabled=true
+    try{
+     await change(account,member,a,tier.value,date.value,n,prior)
+     guard(n);await card(name,path,n,box)
+    }catch(e){
+     status.textContent=e.message==='date'?'Choose a current or future date.':'Change unconfirmed. Check access again.'
+     if(e.message==='date')for(const button of actions.children)button.disabled=false
     }
-   }))
-  })
-  check();ready=true;publish.disabled=false;log('Verified all 3,908 pieces. Ready to activate 3,660 questions for approved, unblocked accounts.')
- }catch(e){log('Staging paused · '+(e.code||e.message).slice(0,60));go.disabled=false;input.disabled=false}
+   }
+  }
+ }catch{if(seq===n)text(box,'p','Access unavailable. Check the owner account.')}
 }
-publish.onclick=async()=>{
- if(!ready)return
- publish.disabled=true
+function display(n){$('#cards').replaceChildren();return Promise.all(banks.map(([name,path])=>card(name,path,n,text($('#cards'),'section',''))))}
+$('#email').oninput=clear
+$('#find').onsubmit=async e=>{
+ e.preventDefault();clear()
+ const n=seq,email=$('#email').value.trim().toLowerCase()
  try{
-  check()
-  await db.runTransaction(async tx=>{
-   const prev=await tx.get(root);check();if(prev.exists)throw Error()
-   tx.set(root,{version,secret:release.secret,index:release.index,count:release.count,enabled:true,audience:'approved',publishedAt:firebase.firestore.FieldValue.serverTimestamp()})
-  })
-  const s=await root.get({source:'server'})
-  if(s.data()?.version!==version)throw Error()
-  log('Active · 3,660 Step 1 questions · approved accounts')
-  input.value='';file=release=null
- }catch(e){log('Activation unconfirmed · '+(e.code||'check current release'))}
+  guard(n)
+  if(owners.has(await digest(email)))throw Error()
+  const r=await server(db.collection('users').where('email','==',email).limit(2));guard(n)
+  if(r.size!==1||!validStudent(r.docs[0],email))throw Error()
+  selected={email,id:r.docs[0].id,profile:r.docs[0].ref}
+  $('#who').textContent=email
+  await display(n)
+ }catch{if(seq===n)$('#who').textContent='No unique approved student found or owner access unavailable.'}
 }
-async function manage(s){
- check()
- const panel=document.createElement('section')
- const add=(tag,value)=>{const el=document.createElement(tag);el.textContent=value;panel.append(el);return el}
- const active=s.data()
- document.querySelector('h1').textContent='Step 1 access'
- log(active.count.toLocaleString('en-US')+' questions · '+(active.audience==='approved'?'Approved accounts':'Members only'))
- add('p','Manage one verified account. This does not change JJ QBank approval, Mehlman access, billing or saved tests.')
- const email=add('input','');email.type='email';email.placeholder='Student email';email.setAttribute('aria-label','Student email')
- const lookup=add('button','Check access')
- const result=add('p','');result.setAttribute('role','status')
- const options=add('div','');options.hidden=true
- const until=add('input','');until.type='date';until.setAttribute('aria-label','Final access date')
- const expiryLabel=add('label','Final access date (optional, UTC) ');expiryLabel.append(until);options.append(expiryLabel)
- const note=add('p','Leave the date blank for ongoing access. An expired pass stops access even when the bank is open to all approved accounts.')
- options.append(note)
- const chosen={}
- for(const [action,label] of [['grant','Grant access'],['block','Revoke access'],['default','Use bank default']]){
-   const b=add('button',label);options.append(b);chosen[action]=b
-   b.onclick=()=>change(action,label)
- }
- let selected=null,sequence=0
- function clear(){sequence++;options.hidden=true;selected=null;result.textContent='';until.value=''}
- email.oninput=clear
- function show(data){
-  const expiration=data?.expires?.toMillis()
-  const state=!data?'Bank default':!data.active?'Revoked':expiration&&expiration<=Date.now()?'Expired':expiration?'Active until '+data.expires.toDate().toUTCString():'Active'
-  result.textContent=selected.email+' · '+state
-  options.hidden=false
- }
- lookup.onclick=async()=>{
-  clear()
-  const target=email.value.trim().toLowerCase(),rev=sequence
-  if(!target||!email.checkValidity()){result.textContent='Enter a valid email.';return}
-  try{
-   check();const found=await db.collection('users').where('email','==',target).limit(2).get({source:'server'})
-   if(rev!==sequence)return
-   if(found.size!==1||owners.has(await digest(new TextEncoder().encode(target))))throw Error()
-   const profile=found.docs[0],record=profile.data()
-   if(record.blocked||record.approved!==true)throw Error()
-   const member=root.collection('members').doc(profile.id)
-   const current=await member.get({source:'server'});check()
-   if(rev!==sequence)return
-   selected={email:target,profile:profile.ref,member};show(current.data())
-  }catch{if(rev===sequence)result.textContent='No unique approved student found or access unavailable.'}
- }
- async function change(action,label){
-  const account=selected,rev=sequence
-  if(!account)return
-  const end=until.value?Date.parse(until.value+'T23:59:59.999Z'):null
-  if(action==='grant'&&end!==null&&(!Number.isFinite(end)||end<=Date.now())){result.textContent='Choose a current or future date.';return}
-  if(!confirm(label+' for '+account.email+(action==='grant'&&end?' through '+until.value+' UTC':'')+'?'))return
-  try{
-   check();options.hidden=true
-   await db.runTransaction(async tx=>{
-    const p=await tx.get(account.profile);check()
-    if(sequence!==rev||!p.exists||p.data().email!==account.email||p.data().blocked||!p.data().approved)throw Error()
-    if(action==='default')tx.delete(account.member)
-    else tx.set(account.member,{active:action==='grant',expires:action==='grant'&&end?firebase.firestore.Timestamp.fromMillis(end):null,updatedAt:firebase.firestore.FieldValue.serverTimestamp()})
-   })
-   if(rev===sequence)lookup.click()
-  }catch{if(rev===sequence)result.textContent='Could not verify this change. Check access again.'}
- }
- panel.id='memberTools';$('main').append(panel)
-}
+auth.onAuthStateChanged(async u=>{
+ current=null;clear();$('#tools').hidden=true;$('#email').value=''
+ $('#status').textContent='Sign in to JJ QBank with an owner account.'
+ if(!u?.emailVerified||!owners.has(await digest(u.email))||u.uid!==auth.currentUser?.uid)return
+ current=u.uid;$('#tools').hidden=false;$('#status').textContent='Check one student and manage each question bank independently.'
+ await display(seq)
+})
 </script></html>
