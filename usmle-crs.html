@@ -200,7 +200,7 @@ body:has(#exam:not([hidden])) .pomopanel{top:auto!important;bottom:75px}
 #accessPanel .jjWordmark{width:166px}
 #accessBrand{display:inline-block;background:#0f2236;padding:14px 22px;border-radius:14px;vertical-align:top}
 #accessPanel #status{margin:18px auto;color:#364f67;line-height:1.5}
-#accessPanel button{margin:4px}
+#accessPanel button{margin:4px}#accessPanel #status button{display:block;margin:12px auto;padding:14px 20px;width:100%;max-width:330px;font-weight:600}
 #accessPanel[aria-busy="true"]{animation:jjAppear .15s .18s both}
 #accessPanel[aria-busy="true"] #accessBrand:after{content:"";display:block;height:3px;margin:10px 0 0;background:linear-gradient(90deg,#204458,#50d9c9,#204458);background-size:200% 100%;animation:jjSlide 1.25s linear infinite;border-radius:3px}
 @keyframes jjSlide{to{background-position:-200% 0}}
@@ -536,7 +536,7 @@ function accessView(message='',action='',manual=false,busy=false){
  $('#status').textContent=message
  $('#retryAccess').hidden=!action
  $('#retryAccess').textContent=action
- $('#manualAccess').hidden=!manual
+ $('#manualAccess').textContent='Use a key';$('#manualAccess').hidden=!manual
  $('#testCloud').hidden=!manual||!new URLSearchParams(location.search).has('syncCheck')
  $('#testCloudResult').textContent=''
 }
@@ -801,6 +801,7 @@ async function examRecord(id){
  const {vault,k,rows,check}=uwSession
  check()
  if(uwSession.archive?.rows[id])return uwSession.archive.get(id)
+ if(uwSession.central)throw Error('Unavailable item')
  const row=rows.get(id)
  const q=await read(vault,row.part,k)
  if(q.uid!==row.uid||await hash(JSON.stringify(q))!==row.digest)throw Error()
@@ -1218,6 +1219,125 @@ $('#cancelKey').onclick=()=>{
  offerAccess()
 }
 $('#retryAccess').onclick=()=>{explicitLock=false;return enter(auth.currentUser)}
+const centralRef=()=>app.firestore().doc('step1Bank/current')
+const step1Read=async node=>node.get({source:'server'})
+async function step1Archive(ref,meta,check){
+ const decoder=new TextDecoder(),bytes=unpack(meta.secret)
+ const key=await aes(bytes);bytes.fill(0)
+ const shard=ref.collection('releases').doc(meta.version).collection('parts')
+ async function load(id){
+  check()
+  if(!/^[a-f0-9]{64}$/.test(id))throw Error()
+  const snap=await step1Read(shard.doc(id))
+  check()
+  const sealed=snap.data().payload.toUint8Array()
+  const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:sealed.slice(0,12),additionalData:enc.encode(id)},key,sealed.slice(12))
+  if(await uwDigest(plain)!==id)throw Error('Invalid data')
+  check();return plain
+ }
+ const json=async id=>new Response(new Blob([await load(id)]).stream().pipeThrough(new DecompressionStream('gzip'))).json()
+ const {rows,assets}=await json(meta.index)
+ if(Object.keys(rows).length!==meta.count)throw Error()
+ const recent=new Map()
+ async function get(id){
+  check()
+  const address=rows[id][3]
+  if(!recent.has(address)){
+   if(recent.size>=8)recent.delete(recent.keys().next().value)
+   recent.set(address,json(address).catch(e=>{recent.delete(address);throw e}))
+  }
+  const q=(await recent.get(address))[id]
+  check()
+  if(q.uid!=='coursology:uworld:step1:'+id||!q.options[q.correct])throw Error()
+  return {id,answer:uwLetter(q.correct),options:Object.fromEntries(q.options.map((v,i)=>[uwLetter(i),v])),question:q.stem,explanation:q.explanation,question_images:[],explanation_images:[],topic:q.topic,system:q.system,subject:q.subject}
+ }
+ async function media(id){
+  const [type,ids]=assets[id],parts=[]
+  for(let i=0;i<ids.length;i+=4)parts.push(...await Promise.all(ids.slice(i,i+4).map(load)))
+  check();return new Blob(parts,{type})
+ }
+ return {rows,get,media,check}
+}
+async function centralOpen(g,paired){
+ const check=()=>{if(!valid(g))throw Error('session')}
+ const ref=centralRef(),snap=await step1Read(ref)
+ check()
+ if(!snap.exists)return false
+ const meta=snap.data()
+ const archive=await step1Archive(ref,meta,check)
+ const catalog=fullCatalog(Object.entries(archive.rows).map(([id,[subject,system,topic]])=>({id,subject,system,topic})))
+ const list=catalog.list
+ const privateRoot=app.firestore().collection('users').doc(uid).collection('private')
+ const keyDoc=privateRoot.doc('step1-session-v1')
+ let legacy=[],secret
+ if(scopeOwner&&paired?.value){
+  try{
+   const r=(await database()).child('v1')
+   const raw=new Uint8Array(await read(r,'ownerKey',paired.value,false))
+   const k=await uwKey(raw)
+   const vault=uwLocalVault(uid,check),mapped=new Map()
+   for(const row of await uwStore(vault,k,check))for(const label of row.lectures){
+    if(!mapped.has(label))mapped.set(label,{subject:'Windsor lectures',system:'Windsor CRS',topic:label,label,ids:[]})
+    const id=row.uid.split(':').pop()
+    if(archive.rows[id])mapped.get(label).ids.push(id)
+   }
+   list.push(...[...mapped.values()].filter(x=>x.ids.length))
+   await recover(raw,g,list)
+   raw.fill(0);check()
+   legacy=blocks.slice()
+   const old=await step1Read(privateRoot.doc('usmle-v1-uworld-crs'))
+   check()
+   if(old.exists)legacy=await combine(legacy,await openHistory({name:'uworld-crs',cipher:recoveryKey},old.data()))
+  }catch{check()}
+ }
+ check()
+ {
+  const record=await app.firestore().runTransaction(async tx=>{
+   const old=await tx.get(keyDoc);check()
+   if(old.exists)return old.data()
+   const data={seed:b64bytes(crypto.getRandomValues(new Uint8Array(32)))}
+   tx.set(keyDoc,data);return data
+  })
+  check();secret=unpack(record.seed)
+  assignmentID='-account';blocks=[];journal=null;recoveryKey=null
+ }
+ try{await recover(secret,g,list)}finally{secret.fill(0)}
+ check()
+ if(journal&&legacy.length){
+  const present=new Set(blocks.map(b=>b.id))
+  const old=legacy.filter(b=>!present.has(b.id)&&b.pool.every(id=>archive.rows[id]))
+  blocks=await combine(blocks,old);check()
+ }
+ uwSession={archive,check,rows:new Map(),central:true}
+ grantStop=ref.onSnapshot(next=>{
+  if(valid(g)&&!next.metadata.fromCache&&(!next.exists||next.data().version!==meta.version))reset()
+ },()=>{if(valid(g))reset()})
+ page='home'
+ $('#switchBank').onclick=()=>bankNavigate('./usmle-crs.html')
+ $('#desk nav b').textContent='UWorld · Step 1'
+ $('#home h1').textContent='UWorld · Step 1'
+ $('#uwPanel').hidden=true
+ $('#systemBox').hidden=false;$('#past a').hidden=true
+ $('#chooseTitle').textContent='Select topics or lectures'
+ $('#lectureQuery').placeholder='Search subjects, systems, topics or lectures'
+ $('#templates summary').textContent='Mixed practice'
+ $('#templateHelp').textContent='Choose mixed practice or filter by subject, system and topic.'
+ $('#extended').parentElement.hidden=true
+ $('#uwSummary').hidden=false;$('#uwSummary').textContent=catalog.summary
+ $('#sync').textContent='Account access · Step 1'
+ activate(true,null,list);if(legacy.length&&journal)scheduleSync(300)
+ return true
+}
+
+async function showStep1(g){
+ const s=await step1Read(centralRef()).catch(()=>null)
+ if(!valid(g)||!s?.exists)return false
+ $('#status').textContent='Choose a question bank.'
+ $('#manualAccess').textContent='Unlock owner banks'
+ const button=control($('#status'),'UWorld · Step 1',()=>bankNavigate('./usmle-crs.html?bank=uworld'))
+ button.className='primary'
+ return true
+}
 async function enter(u,auto=true){
  if(md4)$('#keyForm h1').textContent='MD4 · '+md4
  reset();const g=generation
@@ -1235,10 +1355,34 @@ async function enter(u,auto=true){
  uid=u.uid
  watch=doc.onSnapshot(s=>{if(valid(g)&&!s.metadata.fromCache&&!approved(s))reset()},()=>{if(g===generation)reset()})
  scopeOwner=owner
- if((fullMode||uwMode)&&!owner)return accessView('Owner access required.')
+ if(fullMode&&!owner)return accessView('Owner access required.')
+ if(uwMode){
+  if(!auto)return accessView('Step 1 is locked.','Continue')
+  try{
+    if(await centralOpen(g,paired))return
+  }catch(e){
+    if(!valid(g))return
+    if(!owner||e.code!=='permission-denied')return accessView('Step 1 is unavailable for this account or connection.','Retry')
+  }
+  if(!owner)return accessView('Step 1 access is unavailable.','Retry')
+ }
 
  if(!valid(g))return
- if(!owner){if(auto)await openStudent(u,g);else accessView('USMLE is locked.','Continue');return}
+ if(!owner){
+   if(!auto)return accessView('USMLE is locked.','Continue')
+   if(!md4){
+    const s=await step1Read(centralRef()).catch(()=>null)
+    if(!valid(g))return
+    if(s?.exists){
+      accessView('Choose a question bank.')
+      control($('#status'),'UWorld · Step 1',()=>bankNavigate('./usmle-crs.html?bank=uworld')).className='primary'
+      const grant=await database().then(db=>db.child('grants/'+u.uid+'/email').get()).catch(()=>null)
+      if(valid(g)&&grant?.val()===u.email.toLowerCase())control($('#status'),'My assigned Mehlman banks',()=>openStudent(u,g))
+      return
+    }
+   }
+   await openStudent(u,g);return
+ }
  const saved=paired?.value
  if(!paired){
    if(valid(g))accessView('Could not read saved access on this browser.','Retry',true)
@@ -1248,7 +1392,10 @@ async function enter(u,auto=true){
  trusted=saved||null;$('#forget').hidden=!trusted
  $('#trust').checked=!!trusted;$('#trust').disabled=!!trusted
  if(auto&&trusted)await openBank(true)
- else offerAccess()
+ else{
+  offerAccess()
+  if(auto&&!md4&&!uwMode&&!fullMode)await showStep1(g)
+ }
  }catch{if(g===generation){reset();accessView('Could not check your account. Check your connection and try again.','Retry')}}
 }
 function parseList(text,bank){
@@ -2284,7 +2431,7 @@ function activate(k,r,list){
  const session=generation
  window.JJDashboardReady=account=>{
    if(!key||account!==uid||!valid(session)||Date.now()>=idleUntil)return false
-   if(scopeOwner&&$('#forget').hidden)return false
+   if(scopeOwner&&!uwSession?.central&&$('#forget').hidden)return false
    if(!$('#exam').hidden)return !!(active&&journal&&!grading&&$('#saved').textContent==='Saved on this browser')
    return !$('#builder').hidden
  }
