@@ -119,7 +119,7 @@ btn.onclick=async()=>{
  }catch(e){msg.textContent='Could not confirm the lecture index.'}
 }
 const mdButton=$('#mdpublish'),mdFile=$('#mdfile'),mdResult=$('#mdresult')
-const mdHash='345cfc8d402615c76d1b80bad95b9fab05077d4614623b90571b3f5d02be43fb'
+const mdHash='b04014a489cdc34d7b680ca47f3d7ad93d2301ec7666cd23014bbc52ad0a1ed5'
 mdFile.onchange=async()=>{
  mdButton.disabled=true
  const f=mdFile.files[0]
@@ -143,7 +143,7 @@ async function applyMD1(raw){
   if(!old)throw Error('Missing pilot')
   const current=await crypto.subtle.decrypt({name:'AES-GCM',iv:old.iv.toUint8Array(),additionalData},key,old.body.toUint8Array())
   if(new TextDecoder().decode(current)===text)return null
-  if(verify||await digest(current)!==["d2984ab533315e116e9bf820cea2d885cc4cb52599652b7739f04d941de12b89", "f2e055a6a92bb7555aae0adf4b3430c0c9edb0db7519222db68851e1d07cf4aa"][i])throw Error('Different revision')
+  if(verify||await digest(current)!==["f570d64e24887034670d7b882e1f9a53346f5abd70500d0479b2d075b1b79fd8", "b9094241606a2afe00da4e4d6cea2f100897dd30f7852abb0f0d9be9ce69f5ae"][i])throw Error('Different revision')
   const iv=crypto.getRandomValues(new Uint8Array(12))
   const params={name:'AES-GCM',iv,additionalData}
   const body=new Uint8Array(await crypto.subtle.encrypt(params,key,enc.encode(text)))
