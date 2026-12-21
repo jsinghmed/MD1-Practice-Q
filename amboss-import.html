@@ -1,22 +1,86 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><title>JJ QBank | Private import</title>
 <style>body{margin:10vh auto;max-width:640px;background:#f2f6fa;color:#13344a;font:17px/1.6 system-ui;padding:24px}main{background:white;padding:32px;border-radius:14px}button,input{padding:12px;font:inherit}button{background:#17577f;color:white;border:0;border-radius:8px}button:disabled{opacity:.4}</style>
-<main><strong>JJ QBank · Owner tools</strong><h1>AMBOSS import</h1><p id="status">Checking owner sign-in…</p><input type="file" id="bundle" hidden><button id="run" disabled>Publish encrypted bank</button></main>
+<main><strong>JJ QBank · Owner tools</strong><h1>AMBOSS import</h1><p id="status">Checking owner sign-in…</p><input type="file" id="bundle" hidden><input type="file" aria-label="Release key" id="secret" hidden><button id="run" disabled>Publish encrypted bank</button></main>
 <script src="firebase-config.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script type="module">
 const app=firebase.initializeApp(window.JJ_FIREBASE)
 const status=document.getElementById('status'),input=document.getElementById('bundle')
 const owners=new Set(['c7d9153f9ae648f1a03e67afba7a14247d17f3247e86ffd802d96ef6012a724c','871e1dd00a0338f65c3546f7f02f960f094b52ca1bc5d27166067487e1037f55'])
 const enc=new TextEncoder()
 const hash=async s=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',enc.encode(s)))].map(b=>b.toString(16).padStart(2,'0')).join('')
+const db=app.database('https://jj-qbank-default-rtdb.firebaseio.com').ref('amboss/r18')
+const secret=document.getElementById('secret'),run=document.getElementById('run')
+const digest=async bytes=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join('')
+function b64(buf){let s='';for(let i=0;i<buf.length;i+=16384)s+=String.fromCharCode(...buf.subarray(i,i+16384));return btoa(s)}
+function guard(x){if(!x)throw Error('Validation failed')}
+let generation=0
 app.auth().onAuthStateChanged(async u=>{
- input.hidden=true
+ const g=++generation
+ run.disabled=true;input.hidden=secret.hidden=true
  if(!u?.emailVerified||!owners.has(await hash(u.email.toLowerCase()))){status.textContent='Sign into JJ QBank as an owner and return here.';return}
- if(app.auth().currentUser!==u)return
- input.hidden=false
- status.textContent='Choose the staging package for local validation.'
- input.onchange=()=>{status.textContent='Selected '+input.files[0].size+' bytes. No upload started.'}
+ if(app.auth().currentUser!==u||g!==generation)return
+ const check=()=>guard(app.auth().currentUser===u&&g===generation)
+ input.hidden=secret.hidden=false
+ status.textContent='Select encrypted package and matching release key for local verification.'
+ let version=0
+ input.onchange=secret.onchange=async()=>{
+ const v=++version;run.disabled=true
+ const file=input.files[0],k=secret.files[0]
+ if(!file||!k)return
+ try{
+ status.textContent='Checking encrypted release locally…'
+ guard(k.size===32&&file.size===372229294)
+ const n=new DataView(await file.slice(-4).arrayBuffer()).getUint32(0,true)
+ guard(n<2000000)
+ const raw=await file.slice(-4-n,-4).arrayBuffer()
+ guard(await digest(raw)==='8f0862c298e1a0edb53c84d2bd30a452b09bfc2375027eaa8cfa844be85c3b8a')
+ const rows=JSON.parse(new TextDecoder().decode(raw))
+ let pos=0
+ for(const row of rows){row.push(pos);pos+=row[1]}
+ guard(pos===file.size-4-n&&rows.length===5015)
+ const bytes=new Uint8Array(await k.arrayBuffer())
+ const key=await crypto.subtle.importKey('raw',bytes,'AES-GCM',false,['decrypt'])
+ async function payload([path,size,expected,offset]){
+ const buf=new Uint8Array(await file.slice(offset,offset+size).arrayBuffer())
+ guard(await digest(buf)===expected)
+ const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(0,12),additionalData:enc.encode(JSON.stringify(['jj-amboss-v1','r18',path]))},key,buf.slice(12))
+ if(path==='manifest/index')guard(JSON.parse(new TextDecoder().decode(plain)).length===2846)
+ return buf
+ }
+ await payload(rows[0]);check()
+ if(version!==v)return
+ status.textContent='Ready · 2,846 review questions · 5,015 encrypted records · owner access only'
+ run.disabled=false
+ run.onclick=async()=>{
+ input.disabled=secret.disabled=run.disabled=true
+ let count=0
+ try{
+ check()
+ const active=db.child('active'),parts=db.child('parts')
+ guard(!(await active.get()).exists())
+ for(let i=0;i<rows.length;){
+ const group={};let len=0
+ while(i<rows.length&&len<2800000){
+ const row=rows[i++],buf=await payload(row)
+ group[row[0].replace('/','_')]=b64(buf);len+=buf.length
+ }
+ check();await parts.update(group)
+ const names=Object.keys(group).sort()
+ const saved=(await parts.orderByKey().startAt(names[0]).endAt(names.at(-1)).get()).val()
+ for(const name of names)guard(saved?.[name]===group[name])
+ count+=names.length;status.textContent='Verified '+count+' of 5,015 records'
+ }
+ check();guard(count===5015)
+ const result=await active.transaction(old=>old===null?b64(bytes):undefined)
+ guard(result.committed&&(await active.get()).val()===b64(bytes))
+ status.textContent='Published · 5,015 verified records · 2,846 owner review questions'
+ }catch(e){status.textContent='Stopped after '+count+' verified records · '+(e.code||'validation or access error')}
+ finally{bytes.fill(0)}
+ }
+ }catch{status.textContent='The package or key did not pass validation.'}
+ }
 })
 </script></html>
