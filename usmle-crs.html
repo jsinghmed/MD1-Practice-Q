@@ -1113,7 +1113,9 @@ function initAmbossPreview(){
  }
 }
 initAmbossPreview()
+let closeAmboss
 function reset(){
+ closeAmboss?.();closeAmboss=null
  $('#stepHub').hidden=true;$('#stepHub').replaceChildren();$('#coursePick').hidden=true;$('#coursePick').replaceChildren()
  $('#fullMehlman').hidden=true;$('#fullTotals').textContent='';$('#systemPick').replaceChildren();$('#pageInfo').textContent='';$('#uwSummary').textContent=''
  assignmentID=''
@@ -1397,6 +1399,27 @@ async function showLibrary(u,g,owner,paired){
   control(card,'All questions →',()=>launch('')).className='primary'
   add(card,'h3','By module')
   for(const label of [...b.modules,...access[i].more])control(card,label,()=>launch(label))
+ }
+ if(owner){
+  const card=add(grid,'section','');card.className='panel'
+  add(card,'h2','AMBOSS');const msg=add(card,'p','Step 1 · Owner preview')
+  card.hidden=true
+  const account=u.uid
+  const ok=()=>!!(scopeOwner && valid(g) && uid===account)
+  database().then(base=>base.root.child('amboss/r18/active').get()).then(s=>{if(s.exists()&&ok())card.hidden=false}).catch(()=>{})
+  const button=control(card,'Open dashboard →',async()=>{
+   if(!ok()||button.disabled)return
+   button.disabled=true
+   try{
+    const {launch,connect}=await import('./amboss-r18.mjs')
+    if(!ok())return
+    const connection=await connect(await database(),account,ok)
+    if(!ok())return
+    const close=await launch({uid:account,...connection,allowed:ok,onReady:fn=>{closeAmboss=fn}})
+    if(!ok())close()
+   }catch{msg.textContent='Preview unavailable. Check owner access.'}
+   finally{button.disabled=false}
+  });button.className='primary'
  }
  if(owner){
   const bar=add(panel,'div','');bar.className='quick'
