@@ -198,13 +198,13 @@ async function stemIndex({api,index,privateKey,uid,allowed,signal,progress}){
  }finally{db?.close()}
 }
 
-// Only request the optional private index after opening the owner bank.
-// Offline and missing metadata must never interrupt a saved session.
-async function fetchLevels(readLevels){
- if(!readLevels)return null
+// Both optional supplements load concurrently. Neither is on the critical
+// path to start or resume a session, even when a server request hangs.
+async function optionalIndex(read){
+ if(!read)return null
  let timer
  try{
-  return await Promise.race([readLevels(),new Promise(resolve=>{timer=setTimeout(()=>resolve(null),3500)})])
+  return await Promise.race([read(),new Promise(resolve=>{timer=setTimeout(()=>resolve(null),10000)})])
  }catch{return null}
  finally{clearTimeout(timer)}
 }
@@ -217,6 +217,59 @@ async function loadRatings(catalog,key,sealed){
   if(levels.length!==catalog.length||levels.some(n=>n<1||n>5))return new Map()
   return new Map(catalog.map(({id},i)=>[id,levels[i]]))
  }catch{return new Map()}
+}
+
+async function loadCategories(catalog,key,sealed){
+ try{
+  if(!Array.isArray(catalog)||catalog.length!==2846||typeof sealed!=='string'||sealed.length>1000000||sealed.length%4)return null
+  const bytes=decode(sealed)
+  if(bytes.length<=28||encode(bytes)!==sealed)return null
+  const plain=await open(key,release,'manifest/categories-v1',{iv:bytes.subarray(0,12),ciphertext:bytes.subarray(12)})
+  const text=new TextDecoder('utf-8',{fatal:true}).decode(plain)
+  const data=JSON.parse(text)
+  const exact=(o,keys)=>o&&typeof o==='object'&&!Array.isArray(o)&&Object.keys(o).length===keys.length&&keys.every(k=>Object.hasOwn(o,k))
+  if(!exact(data,['systems','disciplines','rows']))return null
+  const {systems,disciplines,rows}=data
+  for(const [names,max] of [[systems,18],[disciplines,55]]){
+   if(!Array.isArray(names)||names.length!==max||new Set(names).size!==max||names.some(s=>typeof s!=='string'||!s.trim()||s.length>256||/[\u0000-\u001f\u007f]/.test(s)))return null
+  }
+  const known=new Set(catalog.map(row=>row.id))
+  if(known.size!==catalog.length||[...known].some(id=>typeof id!=='string'||!/^\d+$/.test(id)))return null
+  if(!rows||typeof rows!=='object'||Array.isArray(rows))return null
+  const entries=Object.entries(rows)
+  if(!entries.length||entries.length>catalog.length)return null
+  // JSON.parse drops repeated keys. Match the publisher's check.
+  if(text.replace(/"(?:[^"\\]|\\.)*"/g,'').split(':').length!==4+3*entries.length)return null
+  for(const [id,row] of entries){
+   if(!known.has(id)||!exact(row,['s','d']))return null
+   for(const [list,max] of [[row.s,18],[row.d,55]]){
+    if(!Array.isArray(list)||list.length>max||new Set(list).size!==list.length||list.some(n=>!Number.isInteger(n)||n<0||n>=max))return null
+   }
+   if(!row.s.length&&!row.d.length)return null
+  }
+  return {systems,disciplines,rows:new Map(entries)}
+ }catch{return null}
+}
+
+// Only IDs in this release and valid category indexes contribute to coverage.
+function categoryGroups(catalog,data){
+ if(!(data?.rows instanceof Map))return []
+ const groups=[]
+ for(const [key,title] of [['s','Systems'],['d','Disciplines']]){
+  const labels=data[title.toLowerCase()]
+  if(!Array.isArray(labels)||!labels.length||labels.some(s=>typeof s!=='string'||!s.trim()))continue
+  const counts=labels.map(()=>0),members=new Map()
+  for(const {id} of catalog){
+   const raw=data.rows.get(id)?.[key]
+   if(!Array.isArray(raw))continue
+   const ids=[...new Set(raw.filter(n=>Number.isInteger(n)&&n>=0&&n<labels.length))]
+   if(!ids.length)continue
+   members.set(id,ids)
+   for(const n of ids)counts[n]++
+  }
+  groups.push({title,labels,members,counts})
+ }
+ return groups
 }
 
 const styles=`*{box-sizing:border-box} [hidden]{display:none!important}
@@ -400,8 +453,38 @@ figcaption{color:var(--muted);margin:4px 0}
 @media(max-width:365px){.sub{gap:8px;font-size:11px}.buildFoot .line{justify-content:center}.group button{padding:8px}.content{padding-inline:0}.progress svg{display:none}.right .saved{max-width:55px}}
 
 .presets{display:flex;flex-wrap:wrap;gap:6px;padding:10px 0}.presets button{font-size:12px;padding:5px 9px;background:white;min-height:28px}.choice:disabled{opacity:1;cursor:wait}.stem{user-select:text}.panel .radio{word-break:break-word}.choice>div{min-width:0}.app:has(.overlay){overflow:hidden}
+main>.line:first-child>.tool,.step{white-space:nowrap;flex:none}
+.categoryLink{border-bottom:1px solid var(--line)}.categoryLink:before{content:none}
+.categoryLink>svg{width:13px;color:#65788c}.categoryLink small{display:block;margin-top:2px}
+.categoryLink span{max-width:44%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.keywordTitle{margin:0;padding:13px 22px 9px;background:#f6f8fa;border-bottom:1px solid var(--line)}
+.keywordBlock .foldToggle span{display:none}
+.overlay:has(.categoryPanel){grid-template-columns:minmax(0,1fr)}
+.panel.categoryPanel{display:flex;flex-direction:column;gap:0;width:min(620px,100%);max-height:calc(100dvh - 28px);padding:0;overflow:hidden;--pad:24px}
+.categoryPanel>.line,.categorySearch,.categorySummary{padding:13px var(--pad);flex:none}
+.categoryPanel .x{color:var(--muted);padding:3px 6px}
+.categorySearch{position:relative;padding-top:0}
+.categorySearch svg{position:absolute;left:calc(var(--pad) + 12px);top:12px;color:#617184}
+.categorySearch input{padding:9px 12px 9px 36px;min-height:40px}
+.categorySummary{padding-top:0}.categorySummary small{display:block;margin-top:3px}
+.categoryPanel h4{background:#f3f6fa;border-block:1px solid var(--line);padding:10px var(--pad);margin:0}
+.categoryList{min-height:0;max-height:344px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.categoryList label{display:flex;align-items:center;gap:12px;min-height:47px;padding:9px var(--pad);cursor:pointer}
+.categoryList label+label{border-top:1px solid #edf0f2}
+.categoryList input{width:17px;height:17px;flex:none;margin:0;accent-color:var(--action);box-shadow:none;cursor:inherit}
+.categoryList small{margin-left:auto;white-space:nowrap;font-variant-numeric:tabular-nums}
+.categoryList label:hover,.categoryList label:has(:checked){background:#edf5ff;color:#185689}
+.categoryList label:has(:disabled){cursor:default;color:#77838e;background:#fafbfc}
+.categoryPanel>.line:last-child{border-top:1px solid var(--line);padding-bottom:calc(13px + env(safe-area-inset-bottom))}
+.questionCategories{border-top:1px solid var(--line);padding:12px 18px;color:#516272;font-size:13px}
+.questionCategories summary{cursor:pointer;font-weight:600}.questionCategories p{margin-top:6px}
+@media(max-width:680px),(max-height:540px){
+ .panel.categoryPanel{--pad:16px}.categoryPanel>.line,.categorySummary,.categorySearch{padding-bottom:9px}
+ .categoryPanel>.line{padding-top:8px}.categorySearch input{font-size:16px}
+}
+@media(max-height:430px){.categoryPanel h4,.categorySummary small{display:none}.categoryPanel .line:last-child{padding-block:5px}}
 `
-export async function launch({uid,key,privateKey,store,allowed,onReady,onExit,testIndex,labs=[],readLevels}){
+export async function launch({uid,key,privateKey,store,allowed,onReady,onExit,testIndex,labs=[],readLevels,readCategories}){
  if(!allowed()||!uid||uid.includes('/')||key.extractable||privateKey.extractable)throw Error('Access')
  const host=document.createElement('dialog'),root=host.appendChild(document.createElement('div')).attachShadow({mode:'closed'})
  host.style='padding:0;border:none;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;background:#f3f4f6;overflow:hidden'
@@ -412,7 +495,9 @@ export async function launch({uid,key,privateKey,store,allowed,onReady,onExit,te
  const path='ambossNotes/'+uid+'/sessions/current'
  const api=archive({key,release,assertAccess:check,read:p=>store.read(p)})
  let alive=true,epoch=0,revision=0,tick,editorTimer,request,back,indicator,notice,pop,active,clockStop
- let state,index,byId,stems,railClosed=innerWidth<860,fontSize=16
+ let state,index,byId,stems,groups=[],railClosed=innerWidth<860,fontSize=16
+ let metadataView,loadingCatalog
+ const levelRequest=optionalIndex(readLevels),categoryRequest=optionalIndex(readCategories)
  let pending=Promise.resolve(),dirty=false,problem='',version=0,urls=[],questions=new Map(),pictures=new Map()
  const el=(p,t,v='',cls='')=>{const a=document.createElement(t);a.textContent=v;a.className=cls;p.append(a);return a}
  const label=(a,name)=>{a.setAttribute('aria-label',name);return a}
@@ -438,10 +523,10 @@ export async function launch({uid,key,privateKey,store,allowed,onReady,onExit,te
   epoch++;clearInterval(tick);request?.abort();request=null;clockStop?.();clockStop=null
   host.onkeydown=e=>e.stopPropagation()
   urls.forEach(u=>URL.revokeObjectURL(u));urls=[];pictures.clear()
-  pop=null;notice=null;view.replaceChildren();view.scrollTop=0
+  pop=null;notice=null;metadataView=null;view.replaceChildren();view.scrollTop=0
  }
  function destroy(){clearTimeout(editorTimer);if(!alive)return;alive=false;clear();stems=null;questions.clear();host.remove();onExit?.()}
- function closePop(){if(pop){pop.remove();pop=null;host.focus({preventScroll:true});return true}return false}
+ function closePop(){if(pop){const target=pop.returnFocus||host;pop.remove();pop=null;target.focus({preventScroll:true});return true}return false}
  host.addEventListener('cancel',e=>{e.preventDefault();if(!closePop())back?.()})
  onReady?.(destroy)
  function flush(){if(editorTimer)save()}
@@ -588,21 +673,41 @@ export async function launch({uid,key,privateKey,store,allowed,onReady,onExit,te
   }
   el(m,'p','Your latest submitted answer per question. Exam Mode results appear when the session ends.','pad')
  }
- async function load(){
-  clearTimeout(editorTimer);editorTimer=null;clear();back=exit
-  const gen=epoch
-  const m=el(view,'main','Opening AMBOSS…','loading')
-  try{
-   const [data,doc,levels]=await Promise.all([store.read('ambossStage/r18/manifest/index'),store.read(path),fetchLevels(readLevels)])
-   const catalog=JSON.parse(dec.decode(await open(key,release,'manifest/index',data)))
+ function supplements(catalog){
+  loadingCatalog=catalog
+  const current=()=>alive&&allowed()&&loadingCatalog===catalog
+  levelRequest.then(async levels=>{
+   if(!current())return
    const ratings=await loadRatings(catalog,key,levels)
-   const saved=doc?JSON.parse(dec.decode(await open(privateKey,'progress-v1',path+'/'+doc.rev,doc))):{tests:[],flags:{},notes:{}}
-   check();if(gen!==epoch)return
+   if(!current()||!ratings.size)return
    index=catalog.map(row=>{
     const n=ratings.get(row.id)
     return Number.isInteger(n)&&n>=1&&n<=5?{...row,hammerLevel:n}:row
    })
+   byId=new Map(index.map(x=>[x.id,x]))
+   metadataView?.('levels')
+  })
+  categoryRequest.then(async categoryDoc=>{
+   if(!current())return
+   const categories=await loadCategories(catalog,key,categoryDoc)
+   if(!current()||!categories)return
+   groups=categoryGroups(catalog,categories)
+   metadataView?.('categories')
+  })
+ }
+ async function load(){
+  clearTimeout(editorTimer);editorTimer=null;clear();back=exit
+  loadingCatalog=null
+  const gen=epoch
+  const m=el(view,'main','Opening AMBOSS…','loading')
+  try{
+   const [data,doc]=await Promise.all([store.read('ambossStage/r18/manifest/index'),store.read(path)])
+   const catalog=JSON.parse(dec.decode(await open(key,release,'manifest/index',data)))
+   const saved=doc?JSON.parse(dec.decode(await open(privateKey,'progress-v1',path+'/'+doc.rev,doc))):{tests:[],flags:{},notes:{}}
+   check();if(gen!==epoch)return
+   groups=[];index=catalog
    byId=new Map(index.map(x=>[x.id,x]));revision=doc?.rev||0;state=saved
+   supplements(catalog)
    problem='';dirty=false;active=null
    if(Number.isInteger(testIndex)&&state.tests[testIndex]){active=state.tests[testIndex];testIndex=null;await show()}else dash()
   }catch{
@@ -668,9 +773,92 @@ export async function launch({uid,key,privateKey,store,allowed,onReady,onExit,te
   },'link')
   search.oninput=()=>{if(!search.value.trim())request?.abort();refresh()}
   fold(left,'Exams','USMLE Step 1',body=>el(body,'small','This bank covers USMLE Step 1.'))
+  const picked=new Map(),groupArea=el(left,'div')
+  let categoryPool=[],searchPending=false
+  const number=n=>n.toLocaleString('en-US')
+  const accepts=(row,g,values)=>!values.size||g.members.get(row.id)?.some(n=>values.has(n))
+  const acceptsOthers=(row,except)=>groups.every(g=>g===except||accepts(row,g,picked.get(g)))
+  function addCategory(group){
+   picked.set(group,new Set())
+   const {title,labels,members,counts}=group
+   const coverage=number(members.size)+' of '+number(index.length)+' mapped'
+   const link=btn(groupArea,'',choose,'foldToggle categoryLink',title)
+   link.setAttribute('aria-haspopup','dialog')
+   const name=el(link,'div',title),tag=el(link,'span')
+   el(name,'small',coverage);icon(link,'right',true)
+   function summarize(){
+    const ids=[...picked.get(group)]
+    tag.textContent=ids.length>1?ids.length+' selected':ids.length?labels[ids[0]]:'All'
+    tag.className=ids.length?'tag':''
+    link.title=ids.map(i=>labels[i]).join(', ')
+    link.setAttribute('aria-description',tag.textContent+' · '+coverage)
+   }
+   summarize()
+   function choose(){
+    const draft=new Set(picked.get(group))
+    const box=overlay(title,'categoryPanel')
+    pop.returnFocus=link;box.setAttribute('aria-modal','true')
+    const find=el(box,'div','','categorySearch');icon(find,'search')
+    const input=label(el(find,'input'),'Search '+title.toLowerCase())
+    input.type='search';input.placeholder=input.getAttribute('aria-label')
+    const summary=el(box,'div','','categorySummary'),status=el(summary,'b')
+    status.setAttribute('role','status')
+    const unmapped=index.length-members.size
+    el(summary,'small',coverage+(unmapped?' · '+number(unmapped)+' unmapped. Leave all boxes unchecked to include both.':''))
+    const head=el(box,'h4','Include questions from','line');el(head,'span','Available')
+    const list=el(box,'div','','categoryList'),rows=[]
+    list.style.height=Math.min(344,labels.length*50)+'px'
+    for(const [i,text] of labels.entries()){
+     const row=el(list,'label'),check=label(el(row,'input'),text)
+     check.type='checkbox';check.checked=draft.has(i);check.disabled=!counts[i]
+     el(row,'span',text)
+     const total=el(row,'small')
+     rows.push({row,check,total})
+     check.onchange=()=>{if(check.checked)draft.add(i);else draft.delete(i);summaryText()}
+    }
+    const none=el(list,'p','No matching categories.','pad')
+    const actions=el(box,'div','','line')
+    const reset=icon(btn(actions,'Reset',()=>{
+     draft.clear();input.value=''
+     for(const {check} of rows)check.checked=false
+     filter();input.focus()
+    },'link'),'reset')
+    const done=btn(actions,'Done',()=>{picked.set(group,draft);summarize();closePop();refresh()},'primary')
+    let candidates=[]
+    function summaryText(){
+     const n=candidates.filter(row=>accepts(row,group,draft)).length
+     status.textContent=(draft.size?draft.size+' selected':'All')+' · '+(searchPending?'Search pending':number(n)+' available')
+     reset.disabled=!input.value&&!draft.size
+    }
+    function recount(){
+     candidates=categoryPool.filter(row=>acceptsOthers(row,group)&&(!selectedLevels.size||selectedLevels.has(row.hammerLevel||0)))
+     const live=labels.map(()=>0)
+     for(const row of candidates)for(const i of members.get(row.id)||[])live[i]++
+     rows.forEach(({check,total},i)=>{
+      total.textContent=!counts[i]?'0 mapped':searchPending?'—':number(live[i])
+      check.setAttribute('aria-description',!counts[i]?'0 mapped':searchPending?'Search pending':number(live[i])+' available')
+     })
+     summaryText()
+    }
+    function filter(){
+     const text=input.value.trim().toLowerCase()
+     rows.forEach(({row},i)=>row.hidden=!labels[i].toLowerCase().includes(text))
+     none.hidden=rows.some(({row})=>!row.hidden)
+     list.scrollTop=0;summaryText()
+    }
+    box.onkeydown=e=>{
+     if(e.key!=='Tab')return
+     const close=box.querySelector('.x')
+     if(e.shiftKey&&root.activeElement===close){e.preventDefault();done.focus()}
+     if(!e.shiftKey&&root.activeElement===done){e.preventDefault();close.focus()}
+    }
+    pop.recount=recount;input.oninput=filter;recount();filter();input.focus()
+   }
+  }
+  const keywordBlock=el(left,'div')
   // These shortcuts show their exact query, without implying source classifications.
   function shortcuts(labelName,set){
-   fold(left,labelName,'Keywords',body=>{
+   fold(keywordBlock,labelName,'Keywords',body=>{
     el(body,'small','Choose a search preset to fill in the editable stem search above.')
     const choices=el(body,'div','','presets')
     for(const [name,words] of Object.entries(set)){
@@ -690,35 +878,53 @@ export async function launch({uid,key,privateKey,store,allowed,onReady,onExit,te
    state.tests.map((t,i)=>[t,i]).reverse().forEach(([t,i])=>select.add(new Option('#'+(i+1)+' · '+title(t),String(i))))
    select.onchange=()=>{prev=select.value===''?null:state.tests[+select.value];set(prev?'Session #'+(+select.value+1):'All');refresh()}
   })
+  left.append(keywordBlock)
   const intro=el(left,'div','','pad')
-  el(intro,'small','Systems and symptoms use stem keywords. Separate alternatives with commas. Image and table filters include explanations.')
+  function showGroups(){
+   if(!groups.length||groupArea.childElementCount)return
+   groups.forEach(addCategory)
+   keywordBlock.className='keywordBlock'
+   keywordBlock.prepend(el(keywordBlock,'h4','Keyword presets','keywordTitle'))
+   keywordBlock.querySelectorAll('.foldToggle').forEach((b,i)=>{
+    const title=i?'Symptom keywords':'System keywords'
+    b.firstChild.textContent=title;label(b,title)
+   })
+  }
+  showGroups()
+  el(intro,'small','Keyword presets search question stems. Separate alternatives with commas. Image and table filters include explanations.')
   const name=field(right,'Session title');name.value=suggestion;name.maxLength=90
   const fields=el(right,'div')
   fold(fields,'Status',pool,(body,set)=>options(body,['All','Not yet answered','Answered','Correct','Incorrect'],pool,v=>{pool=v;set(v);refresh()}))
   const selectedLevels=new Set(),levelRows=new Map()
-  const levels=new Set(index.map(row=>row.hammerLevel||0))
-  if(index.some(row=>row.hammerLevel))fold(fields,'Difficulty','All',(body,set)=>{
-   body.classList.add('levels');body.setAttribute('role','group');label(body,'Difficulty levels')
-   const bar=el(body,'div','','line')
-   el(bar,'small','Select one or more')
-   const reset=btn(bar,'Clear',()=>{selectedLevels.clear();sync()},'link','Clear difficulty')
-   function sync(){
-    for(const [n,{box}] of levelRows)box.checked=selectedLevels.has(n)
-    const count=selectedLevels.size
-    reset.disabled=!count
-    set(!count||count===levels.size?'All':count===1?levelName([...selectedLevels][0]):count+' selected')
-    refresh()
+  const levelArea=el(fields,'div')
+  function showLevels(){
+   if(levelRows.size||!index.some(row=>row.hammerLevel))return
+   const levels=new Set(index.map(row=>row.hammerLevel||0))
+   fold(levelArea,'Difficulty','All',drawLevels)
+   function drawLevels(body,set){
+    body.classList.add('levels');body.setAttribute('role','group');label(body,'Difficulty levels')
+    const bar=el(body,'div','','line')
+    el(bar,'small','Select one or more')
+    const reset=btn(bar,'Clear',()=>{selectedLevels.clear();sync()},'link','Clear difficulty')
+    function sync(){
+     for(const [n,{box}] of levelRows)box.checked=selectedLevels.has(n)
+     const count=selectedLevels.size
+     reset.disabled=!count
+     set(!count||count===levels.size?'All':count===1?levelName([...selectedLevels][0]):count+' selected')
+     refresh()
+    }
+    reset.disabled=true
+    for(const n of [1,2,3,4,5,0]){
+     if(!levels.has(n))continue
+     const row=el(body,'label','','levelRow'),box=label(el(row,'input'),levelName(n))
+     box.type='checkbox';el(row,'span',levelName(n))
+     if(n)hammers(row,n);else el(row,'span')
+     levelRows.set(n,{box,total:el(row,'small')})
+     box.onchange=()=>{if(box.checked)selectedLevels.add(n);else selectedLevels.delete(n);sync()}
+    }
    }
-   reset.disabled=true
-   for(const n of [1,2,3,4,5,0]){
-    if(!levels.has(n))continue
-    const row=el(body,'label','','levelRow'),box=label(el(row,'input'),levelName(n))
-    box.type='checkbox';el(row,'span',levelName(n))
-    if(n)hammers(row,n);else el(row,'span')
-    levelRows.set(n,{box,total:el(row,'small')})
-    box.onchange=()=>{if(box.checked)selectedLevels.add(n);else selectedLevels.delete(n);sync()}
-   }
-  })
+  }
+  showLevels()
   const more=btn(fields,'More',()=>{extra.hidden=!extra.hidden;more.setAttribute('aria-expanded',!extra.hidden)},'tool more')
   icon(more,'more',true);more.setAttribute('aria-expanded','false')
   const extra=el(fields,'div','','options');extra.hidden=true
@@ -784,6 +990,11 @@ export async function launch({uid,key,privateKey,store,allowed,onReady,onExit,te
      if(!needs)return id===q
      return stems&&terms.some(term=>stems.get(id)?.toLowerCase().includes(term))
     })
+    if(groups.length){
+     categoryPool=matched;searchPending=needs&&!stems
+     matched=categoryPool.filter(row=>acceptsOthers(row))
+     pop?.recount?.()
+    }
     if(levelRows.size){
      // Counts reflect the other criteria so further levels can always be added.
      const counts=[0,0,0,0,0,0]
@@ -821,6 +1032,7 @@ export async function launch({uid,key,privateKey,store,allowed,onReady,onExit,te
    active={title:name.value.trim()||suggestion,created:now,list,timed,pos:0,responses:{},draft:{},end:timed?now+90000*list.length:0,done:false}
    state.tests.push(active);save();show()
   }
+  metadataView=kind=>{if(kind==='levels')showLevels();else showGroups();refresh()}
   swap(!!initial);setMode(false)
  }
 
@@ -974,6 +1186,7 @@ export async function launch({uid,key,privateKey,store,allowed,onReady,onExit,te
    if(current)rail.scrollTop=current.offsetTop-rail.clientHeight/2
   }
   list()
+  metadataView=kind=>{if(kind==='levels')list()}
   const body=el(layout,'div','','content'),page=el(body,'div','','sheet')
   const card=el(page,'article','','paper')
   const line=el(card,'div','','idbar')
@@ -1117,6 +1330,17 @@ export async function launch({uid,key,privateKey,store,allowed,onReady,onExit,te
      el(box,'small','Your JJ QBank attempts only.')
     })
    }
+   function attribution(){
+    if(!reveal||!groups.length||card.querySelector('.questionCategories'))return
+    const details=el(card,'details','','questionCategories')
+    el(details,'summary','Question categories')
+    for(const g of groups){
+     const row=el(details,'p'),labels=g.members.get(id)?.map(i=>g.labels[i])
+     el(row,'b',g.title+' · ');row.append(labels?.join(', ')||'Unmapped')
+    }
+   }
+   attribution()
+   metadataView=kind=>{if(kind==='levels')list();else attribution()}
    function commit(revealed=false){
     if(submitted||(!selected&&!revealed)||!ready||reveal||gen!==epoch||pop)return
     if(t.timed&&Date.now()>=t.end)return end(true)

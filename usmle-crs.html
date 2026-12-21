@@ -588,7 +588,7 @@ async function bankNavigate(url){
  if(cloud?.since)await Promise.race([runSync(cloud),new Promise(resolve=>setTimeout(resolve,850))])
  if(generation!==current)return
  const next=new URL(url,location.href)
- next.searchParams.set('ui','step1-10-amboss')
+ next.searchParams.set('ui','step1-11-amboss')
  if(window.JJEmbedded)location.replace(next.href);else location.assign(next.href)
 }
 const url='https://jj-qbank-default-rtdb.firebaseio.com'
@@ -1928,7 +1928,7 @@ function ownerDashboard(g,access,legacySeed){
   if(!ok()||!(await base.root.child('amboss/r18/active').get()).exists())return []
   if(!ok())return []
   if(!amboss){amboss=true;if(year==='Full banks')drawCards()}
-  const mod=await import('./amboss-r18.mjs?v=levels22')
+  const mod=await import('./amboss-r18.mjs?v=categories23')
   const {store,privateKey}=await mod.connect(base,account,ok)
   const path='ambossNotes/'+account+'/sessions/current'
   const doc=await store.read(path)
@@ -1938,38 +1938,51 @@ function ownerDashboard(g,access,legacySeed){
   const state=JSON.parse(new TextDecoder().decode(bytes))
   return state.tests.map((t,i)=>({bank:'AMBOSS',source:'AMBOSS',title:t.title||'Test '+(i+1),time:t.updated||0,done:t.done,total:t.list.length,answered:Object.keys(t.responses).length,run:()=>openAmboss(i)})).reverse()
  }
- // The encrypted supplement is in its publisher's private collection.
- // Check this account first. Only the other verified owner can be a fallback.
- async function readLevels(){
-  const me=app.auth().currentUser
-  const validOwner=()=>ok()&&me?.emailVerified&&me.uid===account&&app.auth().currentUser?.uid===account
-  if(!validOwner()||!me.email||!owners.has(await hash(me.email.toLowerCase()))||!validOwner())return null
-  const read=async folder=>{
-   if(!validOwner())return null
-   const d=await folder.doc('amboss-r18-difficulty-v1').get({source:'server'})
-   const row=d.data()
-   return validOwner()&&row?.v===1&&typeof row.sealed==='string'?row.sealed:null
+ // Check the signed-in owner's private folder first. The two optional indexes
+ // share one lookup of the other verified owner for this launch only.
+ function ambossReaders(){
+  const me=app.auth().currentUser,email=me?.email?.toLowerCase()
+  function validOwner(){
+   const current=app.auth().currentUser
+   return ok()&&me?.emailVerified&&me.uid===account&&current?.uid===account&&current.emailVerified&&email&&current.email?.toLowerCase()===email
   }
-  const mine=await read(root)
-  if(mine||!validOwner())return mine
-  for(const name of (window.JJ_ADMINS||[])){
-   const email=name.toLowerCase()
-   if(email===me.email.toLowerCase()||!owners.has(await hash(email)))continue
-   if(!validOwner())return null
-   const result=await app.firestore().collection('users').where('email','==',email).limit(2).get({source:'server'})
-   if(!validOwner()||result.size!==1)return null
-   return read(result.docs[0].ref.collection('private'))
+  let otherFolder
+  async function publisher(){
+   for(const name of (window.JJ_ADMINS||[])){
+    const other=name.toLowerCase()
+    if(other===email||!owners.has(await hash(other)))continue
+    if(!validOwner())return null
+    const result=await app.firestore().collection('users').where('email','==',other).limit(2).get({source:'server'})
+    if(!validOwner()||result.size!==1)return null
+    return result.docs[0].ref.collection('private')
+   }
+   return null
   }
-  return null
+  async function read(name){
+   if(!validOwner()||!owners.has(await hash(email))||!validOwner())return null
+   const get=async folder=>{
+    if(!folder||!validOwner())return null
+    const d=await folder.doc(name).get({source:'server'})
+    const row=d.data()
+    return validOwner()&&row?.v===1&&typeof row.sealed==='string'&&Object.keys(row).length===2?row.sealed:null
+   }
+   const mine=await get(root)
+   if(mine||!validOwner())return mine
+   return get(await (otherFolder??=publisher()))
+  }
+  return {
+   readLevels:()=>read('amboss-r18-difficulty-v1'),
+   readCategories:()=>read('amboss-r18-categories-v1')
+  }
  }
  async function openAmboss(testIndex){
   if(opening||!ok())return
   opening=true
   try{
-   const {launch,connect}=await import('./amboss-r18.mjs?v=levels22')
+   const {launch,connect}=await import('./amboss-r18.mjs?v=categories23')
    const connection=await connect(await database(),account,ok)
    if(!ok())return
-   await launch({uid:account,...connection,allowed:ok,readLevels,labs:stepLabRanges,testIndex,onReady:fn=>{closeAmboss=fn},onExit:()=>{if(ok())load('AMBOSS',readAmboss)}})
+   await launch({uid:account,...connection,allowed:ok,...ambossReaders(),labs:stepLabRanges,testIndex,onReady:fn=>{closeAmboss=fn},onExit:()=>{if(ok())load('AMBOSS',readAmboss)}})
   }catch{if(ok())status.textContent='Could not open AMBOSS. Check your connection.'}
   finally{opening=false}
  }

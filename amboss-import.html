@@ -7,6 +7,14 @@
 <button type="button" id="prepare" disabled>Prepare difficulty index</button>
 <button type="button" id="saveRatings" hidden disabled>Save private difficulty index</button>
 <p id="prepared" role="status"></p>
+</section>
+<section id="categories" hidden>
+<h2>Systems and disciplines</h2>
+<p>Verify a JSON file against the active AMBOSS catalog. Saving creates an encrypted index for your account. Updates must include all previously saved categories and question assignments.</p>
+<label>Category file <input type="file" id="categoryFile" accept=".json,application/json"></label>
+<button type="button" id="verifyCategories" disabled>Verify category file</button>
+<button type="button" id="saveCategories" hidden disabled>Save verified categories</button>
+<p id="categoryStatus" role="status"></p>
 </section></main>
 <script src="firebase-config.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -124,10 +132,166 @@ async function pack(file,check){
  bytes.set(iv);bytes.set(ciphertext,iv.length)
  return {n:entries.length,sealed:entries.length===2846?b64(bytes):null}
 }
+const categoryPanel=document.getElementById('categories'),categoryFile=document.getElementById('categoryFile')
+const verifyCategories=document.getElementById('verifyCategories'),saveCategories=document.getElementById('saveCategories')
+const categoryStatus=document.getElementById('categoryStatus')
+const categoryPurpose='manifest/categories-v1',decodeText=new TextDecoder('utf-8',{fatal:true})
+function clearCategories(){
+ saveCategories.hidden=saveCategories.disabled=true
+ saveCategories.onclick=null
+ categoryStatus.textContent=''
+}
+function validateCategories(text,known){
+ const data=JSON.parse(text)
+ const exact=(obj,keys)=>obj&&typeof obj==='object'&&!Array.isArray(obj)&&
+  Object.keys(obj).length===keys.length&&keys.every(k=>Object.hasOwn(obj,k))
+ guard(exact(data,['systems','disciplines','rows']))
+ const {systems,disciplines,rows}=data
+ for(const [labels,count] of [[systems,18],[disciplines,55]]){
+  guard(Array.isArray(labels)&&labels.length===count&&new Set(labels).size===count)
+  for(const label of labels)guard(typeof label==='string'&&label.trim().length>0&&label.length<=256&&!/[\u0000-\u001f\u007f]/.test(label))
+ }
+ guard(rows&&typeof rows==='object'&&!Array.isArray(rows))
+ const ids=Object.keys(rows)
+ guard(ids.length>0&&ids.length<=2846)
+ // Count properties outside strings before accepting the parsed object. JSON.parse alone drops duplicate keys.
+ guard(text.replace(/"(?:[^"\\]|\\.)*"/g,'').split(':').length===4+3*ids.length)
+ for(const id of ids){
+  const row=rows[id]
+  guard(known.has(id)&&exact(row,['s','d']))
+  for(const [list,max] of [[row.s,18],[row.d,55]]){
+   guard(Array.isArray(list)&&list.length<=max&&new Set(list).size===list.length)
+   for(const value of list)guard(Number.isInteger(value)&&value>=0&&value<max)
+  }
+  guard(row.s.length+row.d.length>0)
+ }
+ return data
+}
+async function categoryKey(check){
+ check()
+ const raw=decode64((await db.child('active').get()).val())
+ try{
+  check();guard(raw.length===32)
+  return await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['encrypt','decrypt'])
+ }finally{raw.fill(0)}
+}
+async function prepareCategories(file,check){
+ check();guard(file?.size>0&&file.size<=2097152)
+ const text=decodeText.decode(await file.arrayBuffer())
+ check()
+ const {open,seal}=await import('./amboss-codec.mjs')
+ const key=await categoryKey(check)
+ check()
+ const buf=decode64((await db.child('parts/manifest_index').get()).val())
+ check()
+ const manifest=await open(key,'r18','manifest/index',{iv:buf.subarray(0,12),ciphertext:buf.subarray(12)})
+ check()
+ const catalog=JSON.parse(decodeText.decode(manifest))
+ guard(Array.isArray(catalog)&&catalog.length===2846)
+ const known=new Set(catalog.map(row=>row.id))
+ guard(known.size===2846)
+ for(const id of known)guard(typeof id==='string'&&/^\d+$/.test(id))
+ const data=validateCategories(text,known)
+ const {iv,ciphertext}=await seal(key,'r18',categoryPurpose,enc.encode(JSON.stringify(data)))
+ check()
+ const bytes=new Uint8Array(iv.length+ciphertext.length)
+ bytes.set(iv);bytes.set(ciphertext,iv.length)
+ const sealed=b64(bytes)
+ guard(sealed.length<=1000000)
+ return {sealed,count:Object.keys(data.rows).length}
+}
+async function saveCategoryIndex(u,sealed,check){
+ check()
+ guard(u.emailVerified&&u.email&&owners.has(await hash(u.email.toLowerCase())))
+ check()
+ const {open}=await import('./amboss-codec.mjs')
+ const key=await categoryKey(check)
+ const unpack=async value=>{
+  check()
+  const bytes=decode64(value)
+  const plain=await open(key,'r18',categoryPurpose,{iv:bytes.subarray(0,12),ciphertext:bytes.subarray(12)})
+  check()
+  return decodeText.decode(plain)
+ }
+ // Reopen the exact verified ciphertext under the currently active key before any write.
+ const next=JSON.parse(await unpack(sealed))
+ const known=new Set(Object.keys(next.rows))
+ const store=app.firestore(),ref=store.doc('users/'+u.uid+'/private/amboss-r18-categories-v1')
+ const validDoc=d=>d?.v===1&&typeof d.sealed==='string'&&Object.keys(d).length===2
+ const expected=await store.runTransaction(async tx=>{
+  check()
+  const snapshot=await tx.get(ref)
+  check()
+  if(snapshot.exists){
+   const old=snapshot.data()
+   try{
+    guard(validDoc(old))
+    const prior=validateCategories(await unpack(old.sealed),known)
+    for(const k of ['systems','disciplines'])guard(prior[k].every((label,i)=>label===next[k][i]))
+    let added=known.size>Object.keys(prior.rows).length
+    for(const [id,row] of Object.entries(prior.rows)){
+     for(const k of ['s','d']){
+      guard(row[k].every(i=>next.rows[id][k].includes(i)))
+      if(next.rows[id][k].length>row[k].length)added=true
+     }
+    }
+    if(!added)return old.sealed
+   }catch{throw Error('category-conflict')}
+  }
+  check()
+  tx.set(ref,{v:1,sealed})
+  return sealed
+ })
+ check()
+ const saved=await ref.get({source:'server'})
+ check()
+ guard(saved.exists&&validDoc(saved.data())&&saved.data().sealed===expected)
+}
+function enableCategories(u,check){
+ categoryPanel.hidden=false
+ categoryFile.onchange=()=>{clearCategories();verifyCategories.disabled=!categoryFile.files[0]}
+ verifyCategories.onclick=async()=>{
+  clearCategories()
+  const file=categoryFile.files[0]
+  const current=()=>{check();guard(u.emailVerified&&file===categoryFile.files[0])}
+  const available=()=>{try{current();return true}catch{return false}}
+  categoryFile.disabled=verifyCategories.disabled=true
+  categoryStatus.textContent='Checking categories against the active catalog…'
+  try{
+   const {sealed,count}=await prepareCategories(file,current)
+   current()
+   categoryStatus.textContent='Verified categories for '+count.toLocaleString('en-US')+' questions. No changes saved yet.'
+   saveCategories.hidden=saveCategories.disabled=false
+   saveCategories.onclick=async()=>{
+    categoryFile.disabled=verifyCategories.disabled=saveCategories.disabled=true
+    categoryStatus.textContent='Saving your encrypted category index…'
+    try{
+     await saveCategoryIndex(u,sealed,current)
+     current();clearCategories()
+     categoryStatus.textContent='Private categories saved and verified for your account.'
+    }catch(e){
+     if(!available())return
+     if(e.message==='category-conflict'){
+      clearCategories()
+      categoryStatus.textContent='The existing index could not be extended. Check the category names, order and earlier assignments. No changes made.'
+     }else{
+      saveCategories.disabled=false
+      categoryStatus.textContent='Could not confirm the private categories. Check your account and connection, then retry.'
+     }
+    }finally{if(available())categoryFile.disabled=verifyCategories.disabled=false}
+   }
+  }catch{
+   if(available())categoryStatus.textContent='Could not verify the categories. Check the JSON file, owner account and connection.'
+  }finally{if(available())categoryFile.disabled=verifyCategories.disabled=false}
+ }
+}
 let generation=0
 auth.onAuthStateChanged(async u=>{
  if(stopped)return
  const g=++generation
+ clearCategories()
+ categoryPanel.hidden=true;categoryFile.value='';categoryFile.disabled=false;verifyCategories.disabled=true
+ categoryFile.onchange=verifyCategories.onclick=null
  clearPrivate()
  panel.hidden=true;ratings.value='';prepare.disabled=true;ratings.disabled=false
  prepared.textContent='';ratings.onchange=prepare.onclick=null
@@ -139,6 +303,7 @@ auth.onAuthStateChanged(async u=>{
  if(!owner){status.textContent='Sign into JJ QBank as an owner and return here.';return}
  if(auth.currentUser!==u||g!==generation)return
  const check=()=>guard(!stopped&&auth.currentUser===u&&g===generation)
+ enableCategories(u,check)
  panel.hidden=false
  ratings.onchange=()=>{clearPrivate();prepared.textContent='';prepare.disabled=!ratings.files[0]}
  prepare.onclick=async()=>{
