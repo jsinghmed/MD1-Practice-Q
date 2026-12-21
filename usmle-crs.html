@@ -588,7 +588,7 @@ async function bankNavigate(url){
  if(cloud?.since)await Promise.race([runSync(cloud),new Promise(resolve=>setTimeout(resolve,850))])
  if(generation!==current)return
  const next=new URL(url,location.href)
- next.searchParams.set('ui','step1-11-amboss')
+ next.searchParams.set('ui','step1-12-amboss')
  if(window.JJEmbedded)location.replace(next.href);else location.assign(next.href)
 }
 const url='https://jj-qbank-default-rtdb.firebaseio.com'
@@ -1928,7 +1928,7 @@ function ownerDashboard(g,access,legacySeed){
   if(!ok()||!(await base.root.child('amboss/r18/active').get()).exists())return []
   if(!ok())return []
   if(!amboss){amboss=true;if(year==='Full banks')drawCards()}
-  const mod=await import('./amboss-r18.mjs?v=categories23')
+  const mod=await import('./amboss-r18.mjs?v=guided24')
   const {store,privateKey}=await mod.connect(base,account,ok)
   const path='ambossNotes/'+account+'/sessions/current'
   const doc=await store.read(path)
@@ -1979,10 +1979,10 @@ function ownerDashboard(g,access,legacySeed){
   if(opening||!ok())return
   opening=true
   try{
-   const {launch,connect}=await import('./amboss-r18.mjs?v=categories23')
+   const {launch,connect}=await import('./amboss-r18.mjs?v=guided24')
    const connection=await connect(await database(),account,ok)
    if(!ok())return
-   await launch({uid:account,...connection,allowed:ok,...ambossReaders(),labs:stepLabRanges,testIndex,onReady:fn=>{closeAmboss=fn},onExit:()=>{if(ok())load('AMBOSS',readAmboss)}})
+   await launch({uid:account,displayName:auth.currentUser?.displayName||"",...connection,allowed:ok,...ambossReaders(),labs:stepLabRanges,testIndex,onReady:fn=>{closeAmboss=fn},onExit:()=>{if(ok())load('AMBOSS',readAmboss)}})
   }catch{if(ok())status.textContent='Could not open AMBOSS. Check your connection.'}
   finally{opening=false}
  }
