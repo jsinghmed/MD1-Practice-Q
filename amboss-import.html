@@ -2,15 +2,17 @@
 <style>body{margin:10vh auto;max-width:640px;background:#f2f6fa;color:#13344a;font:17px/1.6 system-ui;padding:24px}main{background:white;padding:32px;border-radius:14px}button,input{padding:12px;font:inherit}button{background:#17577f;color:white;border:0;border-radius:8px}button:disabled{opacity:.4}input{box-sizing:border-box;max-width:100%}section{border-top:1px solid #d9e2ea;margin-top:30px;padding-top:10px}section p{font-size:15px}section label{display:block}</style>
 <main><strong>JJ QBank · Owner tools</strong><h1>AMBOSS import</h1><p id="status" role="status">Checking owner sign-in…</p><input type="file" id="bundle" hidden><input type="file" aria-label="Release key" id="secret" hidden><button id="run" disabled>Publish encrypted bank</button><section id="difficulty" hidden>
 <h2>Difficulty index</h2>
-<p>Select a JSON object that maps question IDs to ratings from 1 to 5. Missing questions stay unrated. This tool downloads an encrypted file locally and leaves the live bank unchanged.</p>
+<p>Select a JSON object that maps question IDs to ratings from 1 to 5. Missing questions stay unrated. Prepare downloads an encrypted file. With all 2,846 ratings, you can also save a private copy to your account. This leaves the bank unchanged.</p>
 <label>Ratings file <input type="file" id="ratings" accept=".json,application/json"></label>
 <button type="button" id="prepare" disabled>Prepare difficulty index</button>
+<button type="button" id="saveRatings" hidden disabled>Save private difficulty index</button>
 <p id="prepared" role="status"></p>
 </section></main>
 <script src="firebase-config.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script type="module">
 let stopped=false
 function unavailable(){
@@ -28,16 +30,16 @@ function unavailable(){
  message.after(retry)
 }
 function boot(){
- let auth,service
+ let app,auth,service
  try{
   if(!window.JJ_FIREBASE?.apiKey||!window.firebase?.initializeApp)return unavailable()
-  const app=window.firebase.initializeApp(window.JJ_FIREBASE)
+  app=window.firebase.initializeApp(window.JJ_FIREBASE)
   auth=app.auth();service=app.database('https://jj-qbank-default-rtdb.firebaseio.com')
   if(!auth?.onAuthStateChanged||typeof service?.ref!=='function')return unavailable()
  }catch{return unavailable()}
- start(auth,service)
+ start(auth,service,app)
 }
-function start(auth,service){
+function start(auth,service,app){
 const status=document.getElementById('status'),input=document.getElementById('bundle')
 const owners=new Set(['c7d9153f9ae648f1a03e67afba7a14247d17f3247e86ffd802d96ef6012a724c','871e1dd00a0338f65c3546f7f02f960f094b52ca1bc5d27166067487e1037f55'])
 const enc=new TextEncoder()
@@ -49,6 +51,32 @@ function b64(buf){let s='';for(let i=0;i<buf.length;i+=16384)s+=String.fromCharC
 function guard(x){if(!x)throw Error('Validation failed')}
 const panel=document.getElementById('difficulty'),ratings=document.getElementById('ratings')
 const prepare=document.getElementById('prepare'),prepared=document.getElementById('prepared')
+const saveRatings=document.getElementById('saveRatings')
+function clearPrivate(){
+ saveRatings.hidden=saveRatings.disabled=true
+ saveRatings.onclick=null
+}
+async function savePrivate(u,sealed,check){
+ check()
+ guard(u.emailVerified&&u.email&&owners.has(await hash(u.email.toLowerCase())))
+ check()
+ const store=app.firestore(),ref=store.doc('users/'+u.uid+'/private/amboss-r18-difficulty-v1')
+ const same=data=>data?.v===1&&data.sealed===sealed&&Object.keys(data).length===2
+ await store.runTransaction(async tx=>{
+  check()
+  const snapshot=await tx.get(ref)
+  check()
+  if(snapshot.exists){
+   if(!same(snapshot.data()))throw Error('existing-index')
+   return
+  }
+  tx.set(ref,{v:1,sealed})
+ })
+ check()
+ const saved=await ref.get({source:'server'})
+ check()
+ guard(saved.exists&&same(saved.data()))
+}
 const decode64=value=>Uint8Array.from(atob(value),c=>c.charCodeAt(0))
 async function pack(file,check){
  check()
@@ -92,12 +120,15 @@ async function pack(file,check){
   const link=document.createElement('a')
   link.href=url;link.download='amboss-r18-difficulty-v1.bin';link.click()
  }finally{setTimeout(()=>URL.revokeObjectURL(url),30000)}
- return entries.length
+ const bytes=new Uint8Array(iv.length+ciphertext.length)
+ bytes.set(iv);bytes.set(ciphertext,iv.length)
+ return {n:entries.length,sealed:entries.length===2846?b64(bytes):null}
 }
 let generation=0
 auth.onAuthStateChanged(async u=>{
  if(stopped)return
  const g=++generation
+ clearPrivate()
  panel.hidden=true;ratings.value='';prepare.disabled=true;ratings.disabled=false
  prepared.textContent='';ratings.onchange=prepare.onclick=null
  run.disabled=true;input.hidden=secret.hidden=true
@@ -109,13 +140,36 @@ auth.onAuthStateChanged(async u=>{
  if(auth.currentUser!==u||g!==generation)return
  const check=()=>guard(!stopped&&auth.currentUser===u&&g===generation)
  panel.hidden=false
- ratings.onchange=()=>{prepared.textContent='';prepare.disabled=!ratings.files[0]}
+ ratings.onchange=()=>{clearPrivate();prepared.textContent='';prepare.disabled=!ratings.files[0]}
  prepare.onclick=async()=>{
+  clearPrivate()
   const file=ratings.files[0]
+  const current=()=>{check();guard(u.emailVerified&&ratings.files[0]===file)}
   ratings.disabled=prepare.disabled=true;prepared.textContent='Checking ratings and the active catalog…'
   try{
-   const n=await pack(file,()=>{check();guard(ratings.files[0]===file)})
-   check();prepared.textContent='Prepared '+n.toLocaleString('en-US')+' ratings. The download contains only encrypted data.'
+   const {n,sealed}=await pack(file,current)
+   current();prepared.textContent='Prepared '+n.toLocaleString('en-US')+' ratings. The download contains only encrypted data.'
+   if(n===2846&&sealed){
+    saveRatings.hidden=saveRatings.disabled=false
+    saveRatings.onclick=async()=>{
+     saveRatings.disabled=ratings.disabled=prepare.disabled=true
+     prepared.textContent='Saving the private difficulty index…'
+     try{
+      await savePrivate(u,sealed,current)
+      current();clearPrivate()
+      prepared.textContent='Private difficulty index saved and verified for your account.'
+     }catch(e){
+      if(stopped||g!==generation||ratings.files[0]!==file)return
+      if(e.message==='existing-index'){
+       clearPrivate();prepared.textContent='A different private index already exists. No changes made.'
+      }else{
+       saveRatings.disabled=false;prepared.textContent='Could not confirm the private index. Check your account and connection, then retry.'
+      }
+     }finally{
+      if(!stopped&&g===generation){ratings.disabled=false;prepare.disabled=!ratings.files[0]}
+     }
+    }
+   }
   }catch{
    if(!stopped&&g===generation)prepared.textContent='Could not prepare the index. Check the ratings file, owner sign-in and connection.'
   }finally{

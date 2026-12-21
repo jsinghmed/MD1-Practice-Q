@@ -198,6 +198,27 @@ async function stemIndex({api,index,privateKey,uid,allowed,signal,progress}){
  }finally{db?.close()}
 }
 
+// Only request the optional private index after opening the owner bank.
+// Offline and missing metadata must never interrupt a saved session.
+async function fetchLevels(readLevels){
+ if(!readLevels)return null
+ let timer
+ try{
+  return await Promise.race([readLevels(),new Promise(resolve=>{timer=setTimeout(()=>resolve(null),3500)})])
+ }catch{return null}
+ finally{clearTimeout(timer)}
+}
+async function loadRatings(catalog,key,sealed){
+ try{
+  if(!Array.isArray(catalog)||catalog.length!==2846||typeof sealed!=='string'||sealed.length!==3832)return new Map()
+  const buf=decode(sealed)
+  if(buf.length!==catalog.length+28)return new Map()
+  const levels=await open(key,release,'manifest/difficulty-v1',{iv:buf.slice(0,12),ciphertext:buf.slice(12)})
+  if(levels.length!==catalog.length||levels.some(n=>n<1||n>5))return new Map()
+  return new Map(catalog.map(({id},i)=>[id,levels[i]]))
+ }catch{return new Map()}
+}
+
 const styles=`*{box-sizing:border-box} [hidden]{display:none!important}
 .app{--blue:#1e5086;--action:#296fb1;--line:#e3e5e8;--ink:#202a36;--muted:#566471;--rail:clamp(250px,27vw,366px);--foot:40px;--top:62px;background:#f3f4f6;color:var(--ink);height:100dvh;overflow:auto;overscroll-behavior:contain;font:14px/1.46 Lato,"Segoe UI",Arial,sans-serif;text-align:left;overflow-wrap:anywhere}
 button,input,textarea,select{font:inherit;color:inherit;min-width:0}
@@ -286,7 +307,16 @@ aside{height:100%;width:var(--rail);flex:none;background:white;display:flex;flex
 .dot{width:16px;height:16px;line-height:16px;text-align:center;font-size:20px;color:#93a2ad;flex:none}
 .dot.no,.dot.yes,.correct .verdict,.incorrect .verdict{color:white;background:#d23640;border-radius:50%;font-size:13px}
 .dot.yes,.correct .verdict{background:#097965}.flag,.solid{color:#374b61}
-.difficulty{display:flex;gap:3px;color:#bdc4ca}.difficulty svg{width:14px;fill:currentColor}
+.difficulty{display:flex;flex:none;gap:3px;color:#bdc4ca}.difficulty svg{width:14px;fill:currentColor}
+.rail:has(.flag) .difficulty:last-child{margin-right:24px}
+.levels .line{padding:0 7px 3px;gap:6px}.levels .link{font-size:13px}
+.levelRow{display:grid;grid-template-columns:16px 1fr auto minmax(36px,auto);align-items:center;min-height:42px;gap:10px;padding:5px 8px;border-radius:4px;cursor:pointer}
+.levelRow input{width:16px;height:16px;margin:0;box-shadow:none;accent-color:var(--action);cursor:inherit}
+.levelRow:hover,.levelRow:has(:checked){background:#e5effa;color:#194e82}
+.levelRow:has(:checked) .solid{color:var(--action)}
+.levelRow:has(:disabled){opacity:.55;cursor:default;background:none}
+.levelRow small{text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:859px){.options.levels{padding-inline:9px}.levelRow{gap:7px;min-height:44px}.levelRow .difficulty{gap:2px}}
 .time{height:72px;border-top:1px solid var(--line);gap:8%;padding-left:16px}
 .time>svg{width:22px;height:22px}.time span{display:grid;gap:2px}
 .time small{font-size:11px;text-transform:uppercase}.time button{border-left:1px solid var(--line);font-size:17px;height:100%;margin-left:auto;width:55px}
@@ -371,7 +401,7 @@ figcaption{color:var(--muted);margin:4px 0}
 
 .presets{display:flex;flex-wrap:wrap;gap:6px;padding:10px 0}.presets button{font-size:12px;padding:5px 9px;background:white;min-height:28px}.choice:disabled{opacity:1;cursor:wait}.stem{user-select:text}.panel .radio{word-break:break-word}.choice>div{min-width:0}.app:has(.overlay){overflow:hidden}
 `
-export async function launch({uid,key,privateKey,store,allowed,onReady,onExit,testIndex,labs=[]}){
+export async function launch({uid,key,privateKey,store,allowed,onReady,onExit,testIndex,labs=[],readLevels}){
  if(!allowed()||!uid||uid.includes('/')||key.extractable||privateKey.extractable)throw Error('Access')
  const host=document.createElement('dialog'),root=host.appendChild(document.createElement('div')).attachShadow({mode:'closed'})
  host.style='padding:0;border:none;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;background:#f3f4f6;overflow:hidden'
@@ -397,6 +427,12 @@ export async function launch({uid,key,privateKey,store,allowed,onReady,onExit,te
   svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true')
   p.setAttribute('d',icons[name]);svg.append(p);after?a.append(svg):a.prepend(svg);return a
  }
+ function hammers(parent,n){
+  const group=el(parent,'span','','difficulty')
+  group.setAttribute('aria-hidden','true')
+  for(let j=0;j<5;j++)icon(el(group,'span','',j<n?'solid':''),'hammer')
+ }
+ const levelName=n=>n===0?'Unrated':n===1?'1 hammer':n+' hammers'
  function check(){if(!alive||!allowed()){destroy();throw Error('Expired')}}
  function clear(){
   epoch++;clearInterval(tick);request?.abort();request=null;clockStop?.();clockStop=null
@@ -557,11 +593,16 @@ export async function launch({uid,key,privateKey,store,allowed,onReady,onExit,te
   const gen=epoch
   const m=el(view,'main','Opening AMBOSS…','loading')
   try{
-   const [data,doc]=await Promise.all([store.read('ambossStage/r18/manifest/index'),store.read(path)])
+   const [data,doc,levels]=await Promise.all([store.read('ambossStage/r18/manifest/index'),store.read(path),fetchLevels(readLevels)])
    const catalog=JSON.parse(dec.decode(await open(key,release,'manifest/index',data)))
+   const ratings=await loadRatings(catalog,key,levels)
    const saved=doc?JSON.parse(dec.decode(await open(privateKey,'progress-v1',path+'/'+doc.rev,doc))):{tests:[],flags:{},notes:{}}
    check();if(gen!==epoch)return
-   index=catalog;byId=new Map(index.map(x=>[x.id,x]));revision=doc?.rev||0;state=saved
+   index=catalog.map(row=>{
+    const n=ratings.get(row.id)
+    return Number.isInteger(n)&&n>=1&&n<=5?{...row,hammerLevel:n}:row
+   })
+   byId=new Map(index.map(x=>[x.id,x]));revision=doc?.rev||0;state=saved
    problem='';dirty=false;active=null
    if(Number.isInteger(testIndex)&&state.tests[testIndex]){active=state.tests[testIndex];testIndex=null;await show()}else dash()
   }catch{
@@ -654,6 +695,30 @@ export async function launch({uid,key,privateKey,store,allowed,onReady,onExit,te
   const name=field(right,'Session title');name.value=suggestion;name.maxLength=90
   const fields=el(right,'div')
   fold(fields,'Status',pool,(body,set)=>options(body,['All','Not yet answered','Answered','Correct','Incorrect'],pool,v=>{pool=v;set(v);refresh()}))
+  const selectedLevels=new Set(),levelRows=new Map()
+  const levels=new Set(index.map(row=>row.hammerLevel||0))
+  if(index.some(row=>row.hammerLevel))fold(fields,'Difficulty','All',(body,set)=>{
+   body.classList.add('levels');body.setAttribute('role','group');label(body,'Difficulty levels')
+   const bar=el(body,'div','','line')
+   el(bar,'small','Select one or more')
+   const reset=btn(bar,'Clear',()=>{selectedLevels.clear();sync()},'link','Clear difficulty')
+   function sync(){
+    for(const [n,{box}] of levelRows)box.checked=selectedLevels.has(n)
+    const count=selectedLevels.size
+    reset.disabled=!count
+    set(!count||count===levels.size?'All':count===1?levelName([...selectedLevels][0]):count+' selected')
+    refresh()
+   }
+   reset.disabled=true
+   for(const n of [1,2,3,4,5,0]){
+    if(!levels.has(n))continue
+    const row=el(body,'label','','levelRow'),box=label(el(row,'input'),levelName(n))
+    box.type='checkbox';el(row,'span',levelName(n))
+    if(n)hammers(row,n);else el(row,'span')
+    levelRows.set(n,{box,total:el(row,'small')})
+    box.onchange=()=>{if(box.checked)selectedLevels.add(n);else selectedLevels.delete(n);sync()}
+   }
+  })
   const more=btn(fields,'More',()=>{extra.hidden=!extra.hidden;more.setAttribute('aria-expanded',!extra.hidden)},'tool more')
   icon(more,'more',true);more.setAttribute('aria-expanded','false')
   const extra=el(fields,'div','','options');extra.hidden=true
@@ -718,7 +783,19 @@ export async function launch({uid,key,privateKey,store,allowed,onReady,onExit,te
      if(!q)return true
      if(!needs)return id===q
      return stems&&terms.some(term=>stems.get(id)?.toLowerCase().includes(term))
-    }).map(x=>x.id)
+    })
+    if(levelRows.size){
+     // Counts reflect the other criteria so further levels can always be added.
+     const counts=[0,0,0,0,0,0]
+     for(const row of matched)counts[row.hammerLevel||0]++
+     for(const [n,{box,total}] of levelRows){
+      total.textContent=counts[n].toLocaleString('en-US')
+      box.disabled=!counts[n]&&!box.checked
+      box.setAttribute('aria-description',total.textContent+' available')
+     }
+     if(selectedLevels.size)matched=matched.filter(row=>selectedLevels.has(row.hammerLevel||0))
+    }
+    matched=matched.map(x=>x.id)
     availability.textContent=needs&&!stems?'Search not ready':'of '+matched.length.toLocaleString('en-US')+' available'
     if(!count.value||!count.checkValidity())warn.textContent='Choose 1–100 questions.'
     else if(!matched.length&&!(needs&&!stems))warn.textContent='No questions match these filters.'
@@ -885,9 +962,11 @@ export async function launch({uid,key,privateKey,store,allowed,onReady,onExit,te
     el(b,'span',rated?(r.correct?'✓':'×'):(r?'●':q?'•':''),'dot '+(rated?(r.correct?'yes':'no'):''))
     el(b,'span',String(i+1),'number')
     el(b,'span',q?questionText(q.stem).replace(/\s+/g,' ').slice(0,78):'','short')
-    if(q&&Number(q.difficulty)>=1&&Number(q.difficulty)<=5){
-     const diff=el(b,'span','','difficulty')
-     for(let j=0;j<5;j++)icon(el(diff,'span','',j<Number(q.difficulty)?'solid':''),'hammer')
+    const level=byId.get(x)?.hammerLevel
+    if(Number.isInteger(level)&&level>=1&&level<=5){
+     b.title='Difficulty · '+levelName(level)
+     b.setAttribute('aria-description',b.title)
+     hammers(b,level)
     }
     if(state.flags[x])icon(el(b,'span','','flag'),'flag')
    })
