@@ -17,8 +17,34 @@ input,button,select{font:inherit;border:1px solid #bfcedb;background:white;color
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script type="module">
+let stopped=false
+function unavailable(){
+ if(stopped)return
+ stopped=true
+ const message=document.getElementById('status')
+ message.textContent='Owner tools couldn’t connect. Check your connection and try again.'
+ for(const field of document.querySelectorAll('main input,main button,main select')){
+  field.disabled=true
+  if(field.tagName==='INPUT')field.value=''
+ }
+ for(const box of document.querySelectorAll('main section,#linkPanel,#tools,#bundle,#secret'))box.hidden=true
+ const retry=document.createElement('button')
+ retry.type='button';retry.textContent='Retry';retry.onclick=()=>location.reload()
+ message.after(retry)
+}
+function boot(){
+ let auth,service
+ try{
+  if(!window.JJ_FIREBASE?.apiKey||!window.firebase?.initializeApp)return unavailable()
+  const app=window.firebase.initializeApp(window.JJ_FIREBASE)
+  auth=app.auth();service=app.firestore()
+  if(!auth?.onAuthStateChanged||typeof service?.doc!=='function')return unavailable()
+ }catch{return unavailable()}
+ start(auth,service)
+}
+function start(auth,service){
 const owners=new Set(['c7d9153f9ae648f1a03e67afba7a14247d17f3247e86ffd802d96ef6012a724c','871e1dd00a0338f65c3546f7f02f960f094b52ca1bc5d27166067487e1037f55'])
-const app=firebase.initializeApp(window.JJ_FIREBASE),db=app.firestore(),auth=app.auth(),$=s=>document.querySelector(s)
+const db=service,$=s=>document.querySelector(s)
 const digest=async email=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(email.toLowerCase())))].map(x=>x.toString(16).padStart(2,'0')).join('')
 const server=ref=>ref.get({source:'server'})
 const banks=[['Mehlman','mehlmanBank/current'],['UWorld','step1Bank/current']]
@@ -27,7 +53,7 @@ function clear(){
  seq++;selected=null;$('#who').textContent='';$('#cards').replaceChildren()
 }
 function guard(n){
- if(!current||current!==auth.currentUser?.uid||n!==seq)throw Error('Session changed')
+ if(stopped||!current||current!==auth.currentUser?.uid||n!==seq)throw Error('Session changed')
 }
 const text=(parent,tag,value,cls='')=>{const e=document.createElement(tag);e.textContent=value;e.className=cls;parent.append(e);return e}
 function validStudent(p,email){return p.exists&&p.data().email===email&&p.data().approved===true&&!p.data().blocked}
@@ -93,10 +119,14 @@ $('#find').onsubmit=async e=>{
  }catch{if(seq===n)$('#who').textContent='No unique approved student found or owner access unavailable.'}
 }
 auth.onAuthStateChanged(async u=>{
+ if(stopped)return
  current=null;clear();$('#tools').hidden=true;$('#email').value=''
  $('#status').textContent='Sign in to JJ QBank with an owner account.'
- if(!u?.emailVerified||!owners.has(await digest(u.email))||u.uid!==auth.currentUser?.uid)return
+ const n=seq
+ if(!u?.emailVerified||!u.email||!owners.has(await digest(u.email))||u.uid!==auth.currentUser?.uid||n!==seq||stopped)return
  current=u.uid;$('#tools').hidden=false;$('#status').textContent='Check one student and manage each question bank independently.'
  await display(seq)
-})
+},unavailable)
+}
+boot()
 </script></html>
