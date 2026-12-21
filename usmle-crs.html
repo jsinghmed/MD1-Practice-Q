@@ -351,43 +351,65 @@ main{max-width:1210px;padding:clamp(12px,2.5vw,32px)}
 #builder #topicPages button{padding:6px 12px}
 #systemBox{grid-column:1/-1}
 
-#stepHub.ownerHome nav,.yearNav{display:flex;position:static;gap:6px;padding:5px;background:#e3ebf1;border-radius:13px;margin:0 0 18px;overflow:auto}
-#stepHub.ownerHome nav strong{display:none}
-#stepHub.ownerHome nav button,.yearNav button{background:transparent;color:#264762;white-space:nowrap;width:auto;min-height:40px;padding:8px 18px;border:none;margin:0;border-radius:9px;text-align:center;font-size:14px;box-shadow:none}
-#stepHub.ownerHome nav button:hover,.yearNav button:hover{background:#fff}
-#stepHub.ownerHome nav button[aria-current=true],.yearNav button[aria-current=true]{background:#12304b;color:white;box-shadow:inset 0 -3px #62d6c7}
-#stepHub.ownerHome .panel[data-full]{grid-row:auto}
-#stepHub.ownerHome .ownerEarlier{grid-column:1/-1;min-height:134px}
-#stepHub.ownerHome .panel[data-full]:not([hidden]){grid-column:auto}
-#stepHub.ownerHome .panel{align-content:center;min-height:140px}
-#stepHub.ownerHome .hubRow b{display:none}
-#stepHub.ownerHome .panel:has(.hubRow:not([hidden])) .primary{display:none}
-#stepHub.ownerHome .panel:has(.hubRow:not([hidden])) p{display:none}
-#stepHub.ownerHome .panel:has(.hubRow:not([hidden])) h2{grid-column:1/-1}
-.yearEmpty{padding:24px;background:white;border:1px solid #dbe4ec;border-radius:15px;color:#536981;grid-column:1/-1}
-#banks[data-year]:not([data-year="MD1"]) :is(#mehl,#abTile,#continueBank,#yearShortcuts),#banks[data-year]:not([data-year="MD1"])>h2,#banks[data-year]:not([data-year="MD1"])>div.quick:has(#recent),
-#banks[data-year]:not([data-year="MD4"]) :is(#renalBank,#mskBank),
-#banks[data-year]:not([data-year="all"]) :is(#fullMehlman,#uwTile),
-#banks[data-year]>.tiles:has(#mehl):is(:not([hidden])):empty{display:none}
-#banks[data-year="MD1"]>.tiles,#banks[data-year="all"]>.tiles{grid-template-columns:1fr}
-#yearShortcuts{margin:14px 0}
-#yearShortcuts .quick{align-items:center;margin:10px 0}
-#yearShortcuts b{min-width:90px}
-@media(max-width:520px){#stepHub.ownerHome nav button,.yearNav button{padding:8px 9px;font-size:13px;flex:1}#stepHub.ownerHome nav,.yearNav{gap:2px}}
-
-#ownerLinks{margin:16px 0;align-items:center;gap:16px}
-#ownerLinks[hidden]{display:none}
-#ownerLinks a{font-size:14px;color:#006e69}
-#stepHub.ownerHome{display:block;max-width:1080px;margin:0 auto}
-#stepHub.ownerHome .stepGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-#stepHub.ownerHome .panel{padding:22px 24px;min-height:168px}
-#stepHub.ownerHome .panel h2,#stepHub .ownerEarlier b{font-size:21px;letter-spacing:-.025em}
-#stepHub.ownerHome .panel[data-full]{grid-column:1/-1;grid-row:1;border-left:4px solid #00776e;min-height:0}
-#stepHub.ownerHome .panel:last-child[data-preview]{grid-column:1/-1;background:#eaf5f4;min-height:0}
-#stepHub .ownerEarlier{display:flex;flex-direction:column;align-items:flex-start;text-align:left;justify-content:center;background:linear-gradient(115deg,#12304b,#18566a);padding:22px 24px;min-height:168px;border:0;color:#d6ebf4;border-radius:15px;gap:6px}
-#stepHub .ownerEarlier b{color:white}
-#stepHub .ownerEarlier strong{margin-top:14px;color:#92eee0}
-@media(max-width:850px){#stepHub.ownerHome .stepGrid{grid-template-columns:minmax(0,1fr)}}
+/* One dashboard for both owner sign-in states. Keep legacy controls wired offscreen. */
+#banks:has(>#ownerHome)>:not(#ownerHome):not(#sharePanel){display:none!important}
+#ownerHome{margin:0 auto 28px;max-width:1080px;color:#162e45;font-size:14px;line-height:1.5}
+#ownerHome [hidden],#ownerHome[hidden]{display:none!important}
+#ownerHome h1{margin:6px 0 20px;font-size:clamp(26px,3vw,32px);font-weight:700;line-height:1.22;letter-spacing:-.035em}
+#ownerHome h2{margin:0;font-size:20px;line-height:1.3;letter-spacing:-.025em}
+#ownerHome p{margin:0}
+#ownerHome button,#ownerHome select{font:inherit;border:1px solid #cad8e5;border-radius:9px;background:white;color:#204663;min-height:41px;padding:8px 14px;cursor:pointer}
+#ownerHome button:hover{color:#006e69;border-color:#64aea8;background:#eff8f7}
+#ownerHome button:disabled{cursor:wait;opacity:.65}
+#ownerHome .ohHead,#ownerHome .ohTest,#ownerHome .ohFoot,#ownerHome .ohHeading{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
+#ownerHome .ohNav{display:flex;gap:5px;padding:5px;border-radius:12px;background:#e3ebf1;margin:0 0 18px}
+#ownerHome .ohNav button{border:0;background:transparent;font-size:14px;font-weight:600;flex:1;min-width:0;padding:9px 4px}
+#ownerHome .ohNav button:last-child{flex:1.45}
+#ownerHome .ohNav button[aria-current=true]{background:#122e46;color:#fff;box-shadow:inset 0 -3px #62d6c7}
+#ownerHome .ohNav button:not([aria-current=true]):hover{background:#ffffffb3}
+#ownerHome .ohCards{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(275px,100%),1fr))}
+#ownerHome .ohCard,#ownerHome .ohPaper{border-radius:15px;background:white;border:1px solid #dbe4ec;box-shadow:0 2px 4px #142c4506}
+#ownerHome .ohCard{display:flex;flex-direction:column;padding:21px;min-height:165px;gap:4px}
+#ownerHome .ohCard h2{font-size:22px}
+#ownerHome .ohCard p,#ownerHome .ohInfo{font-size:14px;color:#536981}
+#ownerHome .ohCard .ohActions{margin-top:auto;padding-top:20px;display:flex;gap:8px;flex-wrap:wrap}
+#ownerHome .ohCard button{flex:1;font-weight:600;color:#006c67;background:#f3faf9;border-color:#c5e1df;padding:9px 8px}
+#ownerHome .ohCard button:hover{background:#e3f4f1;border-color:#63aaa4}
+#ownerHome .ohCard:first-child{background:linear-gradient(115deg,#12304b,#18566a);color:white;border-color:transparent}
+#ownerHome .ohCard:first-child p{color:#d6ebf4}
+#ownerHome .ohCard:first-child button{background:#ffffff0f;color:white;border-color:#ffffff59}
+#ownerHome .ohCard:first-child button:hover{background:#ffffff26}
+#ownerHome .ohCard:first-child button:first-child{color:#12304b;background:#9aeee2;border-color:#9aeee2}
+#ownerHome .ohHeading{margin:29px 0 13px}
+#ownerHome .ohHeading select{font-size:14px;max-width:100%}
+#ownerHome .ohTest{flex-wrap:nowrap;padding:16px 20px;border-bottom:1px solid #e6edf1}
+#ownerHome .ohTest:last-child{border-bottom:0}
+#ownerHome .ohTest div{flex:1;min-width:0;overflow-wrap:anywhere}
+#ownerHome .ohTest b{font-size:15px}
+#ownerHome .ohTest small{display:block;font-size:13px;color:#536981;margin-top:3px}
+#ownerHome .ohTest button{min-width:92px}
+#ownerHome button.ohResume{background:#006e69;border-color:#006e69;color:white}
+#ownerHome .ohEmpty{padding:20px;color:#536981}
+#ownerHome .ohMessage{display:flex;gap:8px;align-items:center;flex-wrap:wrap;color:#536981;padding:12px 0 0;font-size:13px}
+#ownerHome .ohMessage:empty{display:none}
+#ownerHome .ohMessage button,#ownerHome .ohFoot button{padding:4px 0;min-height:30px;background:none;border:none;color:#006e69;font-weight:600}
+#ownerHome .ohFoot{margin:18px 0 0;justify-content:flex-end}
+#ownerHome .ohFoot a{font-size:13px;color:#47617a;text-decoration:none}
+#ownerHome .ohFoot a:hover{text-decoration:underline}
+@media(max-width:620px){
+ #ownerHome .ohNav{gap:2px;padding:4px}
+ #ownerHome .ohNav button{font-size:12px;padding:9px 1px}
+ #ownerHome .ohNav button:last-child{flex:1.7}
+ #ownerHome .ohCards{gap:10px}
+ #ownerHome .ohCard{padding:15px;min-height:0}
+ #ownerHome .ohCard h2{font-size:19px}
+ #ownerHome .ohCard .ohActions{padding-top:9px}
+ #ownerHome .ohHeading{margin-top:22px}
+ #ownerHome .ohHeading select{padding:8px;font-size:13px}
+ #ownerHome .ohTest{padding:14px 13px;gap:8px}
+ #ownerHome .ohTest button{min-width:0;padding:8px 11px}
+}
+#ownerHome .ohUsage{font-size:12px;color:#abece3;margin-top:4px}
 #stepHub{display:grid;grid-template-columns:224px minmax(0,1fr);gap:clamp(16px,2.5vw,32px);margin:12px auto 32px;font-size:14px}
 #stepHub[hidden],#stepHub [hidden]{display:none!important}
 #stepHub nav{background:#122e46;color:white;padding:12px;border-radius:15px;align-self:start;position:sticky;top:14px}
@@ -566,7 +588,7 @@ async function bankNavigate(url){
  if(cloud?.since)await Promise.race([runSync(cloud),new Promise(resolve=>setTimeout(resolve,850))])
  if(generation!==current)return
  const next=new URL(url,location.href)
- next.searchParams.set('ui','step1-7-years')
+ next.searchParams.set('ui','step1-8-dashboard')
  if(window.JJEmbedded)location.replace(next.href);else location.assign(next.href)
 }
 const url='https://jj-qbank-default-rtdb.firebaseio.com'
@@ -1177,6 +1199,7 @@ function initAmbossPreview(){
 initAmbossPreview()
 let closeAmboss
 function reset(){
+ ownerRefresh=null;ownerUnlocking=false;requestedAttempt=null;$('#ownerHome')?.remove()
  closeAmboss?.();closeAmboss=null
  $('#stepHub').hidden=true;$('#stepHub').replaceChildren();$('#coursePick').hidden=true;$('#coursePick').replaceChildren()
  delete $('#banks').dataset.year
@@ -1289,6 +1312,7 @@ $('#manualAccess').onclick=()=>{
 $('#cancelKey').onclick=()=>{
  if($('#unlock').disabled)return
  $('#localPaste').value='';$('#key').value=''
+ if(ownerUnlocking&&$('#ownerHome')){ownerUnlocking=false;accessView();$('#ownerHome').hidden=false;return}
  offerAccess()
 }
 $('#retryAccess').onclick=()=>{explicitLock=false;return enter(auth.currentUser)}
@@ -1421,6 +1445,7 @@ async function centralOpen(g,paired){
  $('#uwSummary').hidden=false;$('#uwSummary').textContent=catalog.summary
  $('#sync').textContent='Account access · Step 1'
  const selectView=installModules(list,archive)
+ prepareJournal()
  activate(true,null,list);selectView();if(legacy.length&&journal)scheduleSync(300)
  return true
 }
@@ -1447,32 +1472,31 @@ const bankDefs=[
  {path:'mehlmanBank/current',code:'mehlman',title:'Mehlman',modules:['MD1 · CRS','MD4 · Renal','MD4 · Musculoskeletal']},
  {path:'step1Bank/current',code:'uworld',title:'UWorld',modules:['MD1 · CRS']}
 ]
-async function showLibrary(u,g,owner,paired){
+async function fetchBankAccess(){
  const access=await Promise.all(bankDefs.map(b=>step1Read(app.firestore().doc(b.path)).then(async s=>s.exists&&s.data().enabled?{count:s.data().count,more:Object.keys(await md1Read(s.data(),b.code))}:null).catch(()=>0)))
- if(!valid(g)||!access.some(Boolean))return false
+ return access
+}
+async function showLibrary(u,g,owner,paired){
+ const access=await fetchBankAccess()
+ if(!valid(g)||(!owner&&!access.some(Boolean)))return false
+ if(owner){accessView();ownerDashboard(g,access,null);return true}
  accessView()
  const panel=$('#stepHub');panel.replaceChildren();panel.hidden=false
- const ownerHome=owner&&!new URLSearchParams(location.search).has('library')
- panel.classList.toggle('ownerHome',ownerHome)
  const nav=add(panel,'nav','');nav.hidden=false;nav.setAttribute('aria-label','Browse Step 1 banks')
  add(nav,'strong','USMLE · Step 1')
  const body=add(panel,'div','');body.className='hubBody'
  add(body,'div','USMLE · STEP 1').className='bankKicker'
  const title=add(body,'h1','Question banks')
  const grid=add(body,'div','');grid.className='stepGrid'
- const years=new Set(ownerHome?['MD1','MD2','MD3','MD4']:[])
- if(ownerHome)body.insertBefore(nav,grid)
+ const years=new Set()
  const empty=add(body,'div','');empty.className='yearEmpty';empty.hidden=true
- let selected='',released=false,preview
+
  function filter(year){
-  selected=year
   title.textContent=year?year+' modules':'Question banks'
   for(const item of nav.querySelectorAll('button'))item.setAttribute('aria-current',String(item.dataset.year===year))
   for(const card of grid.children){
-   if(card.classList.contains('ownerEarlier')){card.hidden=year!=='MD1';continue}
-   if(card===preview){card.hidden=!released||!!year;continue}
    const rows=[...card.querySelectorAll('.hubRow')]
-   for(const row of rows)row.hidden=year?row.dataset.year!==year:ownerHome
+   for(const row of rows)row.hidden=!!year&&row.dataset.year!==year
    card.hidden=!!year&&!rows.some(row=>!row.hidden)
   }
   empty.hidden=!year||[...grid.children].some(c=>!c.hidden)
@@ -1481,7 +1505,6 @@ async function showLibrary(u,g,owner,paired){
  for(const [i,b] of bankDefs.entries()){
   if(!access[i])continue
   const card=add(grid,'section','');card.className='panel'
-  if(ownerHome&&b.code==='mehlman')card.dataset.full=''
   add(card,'h2',b.title);add(card,'p',access[i].count.toLocaleString('en-US')+' questions')
   const launch=module=>{if(valid(g))bankNavigate('./usmle-crs.html?bank='+b.code+(module?'&module='+encodeURIComponent(module):''))}
   const open=control(card,'All questions →',()=>launch(''));open.className='primary';open.setAttribute('aria-label',b.title+' · All questions')
@@ -1497,51 +1520,12 @@ async function showLibrary(u,g,owner,paired){
    btn.setAttribute('aria-label',b.title+' · '+label)
   }
  }
- for(const year of (ownerHome?[...[...years].sort(),'']:['',...[...years].sort()])){
-  const tab=control(nav,ownerHome?(year||'Full banks'):(year||'Question banks'),()=>filter(year))
+ for(const year of ['',...[...years].sort()]){
+  const tab=control(nav,year||'Question banks',()=>filter(year))
   tab.dataset.year=year
  }
  filter('')
- if(owner){
-  const card=add(grid,'section','');card.className='panel'
-  add(card,'h2','AMBOSS');const msg=add(card,'p','Step 1 · Owner preview')
-  preview=card;card.dataset.preview="";card.hidden=true
-  const account=u.uid
-  const ok=()=>!!(scopeOwner && valid(g) && uid===account)
-  database().then(base=>base.root.child('amboss/r18/active').get()).then(s=>{if(s.exists()&&ok()){released=true;filter(selected)}}).catch(()=>{})
-  const button=control(card,'Open dashboard →',async()=>{
-   if(!ok()||button.disabled)return
-   button.disabled=true
-   try{
-    const {launch,connect}=await import('./amboss-r18.mjs?v=4becda6')
-    if(!ok())return
-    const connection=await connect(await database(),account,ok)
-    if(!ok())return
-    const close=await launch({uid:account,...connection,allowed:ok,onReady:fn=>{closeAmboss=fn}})
-    if(!ok())close()
-   }catch{msg.textContent='Preview unavailable. Check owner access.'}
-   finally{button.disabled=false}
-  });button.className='primary'
- }
- if(owner){
-  const bar=add(body,'div','');bar.className='quick'
-  const link=add(bar,'a','Manage student access');link.href='./step1-publish.html';link.target='_blank';link.rel='noopener'
-  const earlier=control(bar,'Owner tools and earlier tests',()=>{
-   if(!valid(g))return
-   panel.hidden=true
-   if(paired?.value){trusted=paired.value;$('#forget').hidden=false;$('#trust').checked=true;$('#trust').disabled=true;openBank(true)}
-   else offerAccess()
-  })
-  if(ownerHome){
-   earlier.className='ownerEarlier'
-   earlier.replaceChildren()
-   add(earlier,'b','Mehlman CRS')
-   add(earlier,'span','Earlier tests and owner tools')
-   add(earlier,'strong','Unlock on this browser →')
-   grid.prepend(earlier)
-   filter('MD1')
-  }
- }else{
+ {
   const grant=await database().then(db=>db.child('grants/'+u.uid+'/email').get()).catch(()=>null)
   if(valid(g)&&grant?.val()===u.email.toLowerCase())control(body,'My earlier Mehlman assignments',()=>{panel.hidden=true;openStudent(u,g)})
  }
@@ -1609,7 +1593,7 @@ async function enter(u,auto=true){
  }
 
  if(!valid(g))return
- const preferEarlier=owner&&!!paired?.value&&!new URLSearchParams(location.search).has('library')
+ const preferEarlier=owner&&!!paired?.value
  if(auto&&!md4&&!uwMode&&!fullMode&&!preferEarlier&&await showLibrary(u,g,owner,paired))return
  if(!valid(g))return
  if(!owner){if(auto)await openStudent(u,g);else accessView('USMLE is locked.','Continue');return}
@@ -1737,28 +1721,267 @@ $('#keyForm').onsubmit=e=>{
  e.preventDefault()
  if(!e.currentTarget.hidden&&e.currentTarget.dataset.manual==='1')void openBank(false)
 }
-function ownerYears(g){
- const root=$('#ownerYears'),shortcuts=$('#yearShortcuts')
- root.replaceChildren();shortcuts.replaceChildren();root.hidden=shortcuts.hidden=false
- const nav=add(root,'nav','');nav.className='yearNav';nav.setAttribute('aria-label','Study year')
- const empty=add(root,'div','');empty.className='yearEmpty'
- const choose=year=>{
-  if(!scopeOwner||!valid(g))return
-  $('#banks').dataset.year=year
-  empty.hidden=!['MD2','MD3'].includes(year)
-  empty.textContent=year+' · No lecture-aligned modules available yet.'
-  for(const item of nav.children)item.setAttribute('aria-current',String(item.dataset.year===year))
+// Owner navigation is shared by the paired and unpaired home screens.
+// Journals stay separate. Preview reads never create sessions or write progress.
+let ownerRefresh=null,ownerUnlocking=false,requestedAttempt=null
+const ownerYears=['MD1','MD2','MD3','MD4','Full banks']
+function ownerScope(){
+ try{
+  const choice=sessionStorage.getItem('jj-owner-year-'+uid)
+  if(ownerYears.includes(choice))return choice
+ }catch{}
+ return 'MD1'
+}
+function goToJournal(query,id){
+ try{sessionStorage.setItem('jj-open-test',JSON.stringify({uid,id,query,at:Date.now()}))}catch{}
+ void bankNavigate('./usmle-crs.html?'+query+'&view=past')
+}
+function prepareJournal(){
+ if(!scopeOwner||new URLSearchParams(location.search).get('view')!=='past')return
+ page='past'
+ try{
+  const p=JSON.parse(sessionStorage.getItem('jj-open-test'))
+  sessionStorage.removeItem('jj-open-test')
+  const query=md4?'md4='+md4Code:'bank='+(fullMode?'mehlman':'uworld')
+  if(p?.uid===uid&&p.query===query&&Date.now()-p.at<90000)requestedAttempt=p.id
+ }catch{}
+}
+function resumeRequested(c){
+ if(!requestedAttempt||!liveCloud(c)||!scopeOwner||page!=='past'||!$('#exam').hidden)return
+ const b=blocks.find(x=>x.id===requestedAttempt)
+ requestedAttempt=null
+ if(b&&journal)resume(b)
+ else sayCloud(c,'Could not open that test. Check the list or sync again.')
+}
+async function readOwnerJournal({doc,name,slot,info,seed,account,ok}){
+ const local=localStorage.getItem(slot)
+ const snap=await step1Read(doc.doc('usmle-v1-'+name))
+ if(!ok()||(!local&&!snap.exists))return []
+ const bytes=await seed()
+ if(!ok())return []
+ const base=await crypto.subtle.importKey('raw',bytes,'HKDF',false,['deriveKey'])
+ bytes.fill(0)
+ const cipher=await crypto.subtle.deriveKey({name:'HKDF',hash:'SHA-256',salt:enc.encode(account),info:enc.encode(info)},base,{name:'AES-GCM',length:256},false,['decrypt'])
+ const rows=new Map()
+ const results=await Promise.allSettled([
+  snap.exists?openHistory({name,cipher},snap.data()):[],
+  (async()=>{
+   if(!local)return []
+   const a=JSON.parse(local)
+   const decoded=await crypto.subtle.decrypt({name:'AES-GCM',iv:unpack(a.iv)},cipher,unpack(a.body))
+   return validateJournal(JSON.parse(new TextDecoder().decode(decoded)))
+  })()
+ ])
+ if(!ok())return []
+ for(const result of results)if(result.status==='fulfilled')for(const b of result.value){
+  if(!rows.has(b.id)||rows.get(b.id).time<b.time)rows.set(b.id,b)
  }
- for(const year of ['MD1','MD2','MD3','MD4','all']){
-  const item=control(nav,year==='all'?'Full banks':year,()=>choose(year));item.dataset.year=year
+ if(!rows.size&&results.some(r=>r.status==='rejected'))throw Error('history')
+ return [...rows.values()]
+}
+function ownerDashboard(g,access,legacySeed){
+ const account=uid,live=!!legacySeed
+ const host=document.createElement('section')
+ host.id='ownerHome'
+ const ok=()=>!!(scopeOwner&&valid(g)&&uid===account&&host.isConnected)
+ const holder=live?$('#banks'):$('main')
+ $('#ownerHome')?.remove()
+ holder.prepend(host)
+ const make=(p,t,v='',cls='')=>{const a=add(p,t,v);a.className=cls;return a}
+ const button=(p,label,fn)=>control(p,label,()=>{if(ok())fn()})
+ const launch=(code,course='')=>bankNavigate('./usmle-crs.html?bank='+code+(course?'&module='+encodeURIComponent(course):''))
+ let year=ownerScope(),limit=5,amboss=false,opening=false
+ const sources=new Map(),warnings=new Set()
+ const root=app.firestore().collection('users').doc(account).collection('private')
+ const names={'MD1 · CRS':'Cardiovascular & Respiratory Systems','MD1 · FBS':'Foundations of Basic Sciences','MD1 · MSK':'Musculoskeletal','MD4 · Renal':'Renal and urinary system','MD4 · Musculoskeletal':'Musculoskeletal system'}
+ make(host,'div','USMLE · Step 1','bankKicker')
+ make(host,'h1','Question banks')
+ const nav=make(host,'nav','','ohNav');nav.setAttribute('aria-label','Study year and full banks')
+ const cards=make(host,'div','','ohCards')
+ const heading=make(host,'div','','ohHeading')
+ make(heading,'h2','Previous tests')
+ const picker=make(heading,'select');picker.setAttribute('aria-label','Filter previous tests by bank')
+ for(const title of ['All banks','Mehlman','UWorld','AMBOSS'])picker.add(new Option(title,title))
+ picker.onchange=()=>{limit=5;paintHistory()}
+ const history=make(host,'div','','ohPaper');history.id='ownerHistory'
+ const status=make(host,'div','','ohMessage');status.setAttribute('role','status')
+ const notice=make(host,'div','','ohMessage')
+ const tools=make(host,'div','','ohFoot')
+ const admin=make(tools,'a','Step 1 access settings');admin.href='./step1-publish.html';admin.target='_blank';admin.rel='noopener'
+ if(!live){
+  const note=make(notice,'span','Earlier Mehlman history is locked on this browser.')
+  // Only check whether the signed-in account has a saved journal. Never create or restore it here.
+  void (async()=>{
+   try{
+    const saved=await step1Read(root.doc('usmle-v1-mehlman-crs'))
+    if(!ok())return
+    if(saved.exists){note.textContent='Encrypted CRS history found for this account. Unlock it to see earlier tests.';return}
+    if(localStorage.getItem('jj-crs-blocks-v1-'+account)){note.textContent='Encrypted CRS history found on this browser.';return}
+    const copy=await step1Read(root.doc('usmle-backup-v1-mehlman-crs'))
+    if(ok())note.textContent=copy.exists?'An encrypted CRS backup is available. Unlock before reviewing recovery options.':'For earlier CRS tests, use your original account and browser.'
+   }catch{if(ok())note.textContent='Could not check for earlier CRS history. Your saved tests are unchanged.'}
+  })()
+  button(notice,'Unlock earlier tests',()=>{
+   ownerUnlocking=true;host.hidden=true
+   offerAccess();$('#manualAccess').click()
+   $('#keyForm').scrollIntoView({block:'center'})
+  })
  }
- for(const b of bankDefs){
-  const row=add(shortcuts,'div','');row.className='quick';add(row,'b',b.title)
-  for(const mod of ['CRS','FBS','MSK']){
-   control(row,mod,()=>{if(scopeOwner&&valid(g)&&key)bankNavigate('./usmle-crs.html?bank='+b.code+'&module='+encodeURIComponent('MD1 · '+mod))})
+ function card(title,description){
+  const el=make(cards,'section','','ohCard')
+  make(el,'h2',title);if(description)make(el,'p',description)
+  return make(el,'div','','ohActions')
+ }
+ function usage(){
+  const desc=cards.querySelector('[data-module="MD1 · CRS"] .ohUsage')
+  if(desc&&key){
+   const n=new Set(groups.flatMap(c=>c.ids)).size
+   desc.textContent='Mehlman · '+stats().seen.size+' of '+n+' used'
   }
  }
- choose('MD1')
+ function drawCards(){
+  cards.replaceChildren()
+  for(const item of nav.children)item.setAttribute('aria-current',String(item.textContent===year))
+  if(year==='Full banks'){
+   bankDefs.forEach((b,i)=>{
+    if(!access[i])return
+    const p=card(b.title,access[i].count.toLocaleString('en-US')+' questions')
+    button(p,'Open full bank →',()=>launch(b.code)).setAttribute('aria-label','Open '+b.title+' full bank')
+   })
+   if(amboss)button(card('AMBOSS','Step 1 · Owner preview'),'Open full bank →',()=>openAmboss()).setAttribute('aria-label','Open AMBOSS full bank')
+  }else{
+   const courses=new Map()
+   bankDefs.forEach((b,i)=>{
+    if(!access[i]&&!live)return
+    const available=access[i]?[...b.modules,...access[i].more]:b.modules
+    for(const label of new Set(available)){
+     if(!label.startsWith(year+' · '))continue
+     if(!courses.has(label))courses.set(label,[])
+     courses.get(label).push(b)
+    }
+   })
+   for(const [label,banks] of courses){
+    const short=label.slice(year.length+3)
+    const actions=card(short,names[label]||'')
+    actions.parentElement.dataset.module=label
+    if(live&&label==='MD1 · CRS'){
+     const metric=make(actions.parentElement,'small','','ohUsage')
+     actions.before(metric);usage()
+    }
+    for(const b of banks){
+     const open=()=>{
+      if(live&&b.code==='mehlman'){
+       if(label==='MD1 · CRS')return route('home')
+       if(label==='MD4 · Renal')return bankNavigate('./usmle-crs.html?md4=renal')
+       if(label==='MD4 · Musculoskeletal')return bankNavigate('./usmle-crs.html?md4=msk')
+      }
+      launch(b.code,label)
+     }
+     button(actions,b.title,open).setAttribute('aria-label',short+' · '+b.title)
+    }
+   }
+  }
+  if(!cards.children.length)make(cards,'p',year==='Full banks'?'No full banks available.':'No lecture-aligned modules available for '+year+' yet.','ohPaper ohEmpty')
+ }
+ for(const label of ownerYears)button(nav,label,()=>{
+  year=label
+  try{sessionStorage.setItem('jj-owner-year-'+account,label)}catch{}
+  drawCards()
+ })
+ function previewRows(rows,bank,description,query){
+  const byDate=rows.slice().sort((a,b)=>(a.created??a.time)-(b.created??b.time))
+  return byDate.map((b,i)=>{
+   const done=b.answers.length===b.pool.length
+   const answered=b.deadline&&!done?Math.max(b.drafts.length,b.answers.length):b.answers.length
+   return {bank,title:b.name||'Test '+(i+1),source:description,time:b.time,answered,total:b.pool.length,done,marked:b.flags.length,
+    run:()=>{
+      if(query)return goToJournal(query,b.id)
+      const saved=blocks.find(x=>x.id===b.id)
+      if(saved&&key)resume(saved)
+    }}
+  })
+ }
+ let loading=0
+ function paintHistory(){
+  if(!ok())return
+  history.replaceChildren()
+  const rows=[...sources.values()].flat().filter(r=>!picker.selectedIndex||picker.value===r.bank).sort((a,b)=>b.time-a.time)
+  if(!rows.length)make(history,'p',loading?'Checking saved tests…':warnings.size?'Some history is unavailable.':'No tests to display for this selection.','ohEmpty')
+  for(const r of rows.slice(0,limit)){
+   const row=make(history,'div','','ohTest'),desc=make(row,'div')
+   make(desc,'b',r.source+' · '+r.title)
+   const date=r.time?new Date(r.time).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'})+' · ':''
+   make(desc,'small',date+r.answered+'/'+r.total+' answered'+(r.marked?' · '+r.marked+' marked':''))
+   const action=button(row,r.done?'Review':'Resume',r.run)
+   if(!r.done)action.className='ohResume'
+  }
+  if(rows.length>5)button(make(history,'div','','ohTest'),limit>=rows.length?'Show fewer':'Show all '+rows.length+' tests',()=>{limit=limit>=rows.length?5:rows.length;paintHistory()})
+  status.textContent=warnings.size?'History unavailable for '+[...warnings].join(', ')+'.':''
+ }
+ function load(name,read){
+  loading++
+  read().then(rows=>{if(ok()){sources.set(name,rows);warnings.delete(name)}}).catch(()=>{if(ok())warnings.add(name)}).finally(()=>{loading--;paintHistory()})
+ }
+ async function readAmboss(){
+  const base=await database()
+  if(!ok()||!(await base.root.child('amboss/r18/active').get()).exists())return []
+  if(!ok())return []
+  if(!amboss){amboss=true;if(year==='Full banks')drawCards()}
+  const mod=await import('./amboss-r18.mjs?v=owner20')
+  const {store,privateKey}=await mod.connect(base,account,ok)
+  const path='ambossNotes/'+account+'/sessions/current'
+  const doc=await store.read(path)
+  if(!ok()||!doc)return []
+  const {open}=await import('./amboss-codec.mjs')
+  const bytes=await open(privateKey,'progress-v1',path+'/'+doc.rev,doc)
+  const state=JSON.parse(new TextDecoder().decode(bytes))
+  return state.tests.map((t,i)=>({bank:'AMBOSS',source:'AMBOSS',title:'Test '+(i+1),time:t.updated||0,done:t.done,total:t.list.length,answered:Object.keys(t.responses).length,run:()=>openAmboss(i)})).reverse()
+ }
+ async function openAmboss(testIndex){
+  if(opening||!ok())return
+  opening=true
+  try{
+   const {launch,connect}=await import('./amboss-r18.mjs?v=owner20')
+   const connection=await connect(await database(),account,ok)
+   if(!ok())return
+   await launch({uid:account,...connection,allowed:ok,testIndex,onReady:fn=>{closeAmboss=fn},onExit:()=>{if(ok())load('AMBOSS',readAmboss)}})
+  }catch{if(ok())status.textContent='Could not open AMBOSS. Check your connection.'}
+  finally{opening=false}
+ }
+ drawCards()
+ load('AMBOSS',readAmboss)
+ for(const [i,b] of bankDefs.entries()){
+  if(!access[i])continue
+  const mehl=b.code==='mehlman'
+  load(b.title,async()=>{
+   const rows=await readOwnerJournal({doc:root,account,ok,
+    name:(mehl?'mehlman-full':'uworld-crs')+'-account',
+    slot:(mehl?'jj-mehlman-full-v1-':'jj-uw-blocks-v1-')+account+'-account',
+    info:mehl?'JJ Mehlman full blocks v1':'JJ UWorld blocks v1',
+    seed:async()=>unpack((await step1Read(root.doc(mehl?'mehlman-session-v1':'step1-session-v1'))).data().seed)})
+   return previewRows(rows,b.title,b.title,'bank='+b.code)
+  })
+ }
+ if(live){
+  for(const code of ['renal','msk']){
+   const title='Mehlman · MD4 '+(code==='renal'?'Renal':'Musculoskeletal')
+   const raw=legacySeed.slice()
+   load(title,async()=>{
+    try{
+     const rows=await readOwnerJournal({doc:root,account,ok,name:'mehlman-md4-'+code,slot:'jj-md4-'+code+'-blocks-v1-'+account,
+     info:'JJ MD4 '+code+' blocks v1',seed:async()=>raw})
+     return previewRows(rows,'Mehlman',title,'md4='+code)
+    }finally{raw.fill(0)}
+   })
+  }
+ }
+ ownerRefresh=()=>{
+  if(!ok())return
+  usage()
+  if(live)sources.set('CRS',previewRows(blocks,'Mehlman','Mehlman · CRS',''))
+  paintHistory()
+ }
+ ownerRefresh()
 }
 async function openBank(automatic){
  const g=generation;if(!scopeOwner||!valid(g)||$('#unlock').disabled)return
@@ -1804,18 +2027,14 @@ async function openBank(automatic){
  if(fullMode){setupFull(bank,catalog);activate(k,r,list);return}
  if(md4){
  setupMD(list)
+ prepareJournal()
  activate(k,r,list);return
  }
- ownerYears(g)
- $('#ownerLinks').hidden=false
- $('#ownerLibrary').textContent='Full library · AMBOSS and modules →'
- $('#ownerLibrary').onclick=()=>{if(scopeOwner&&key&&valid(g))void bankNavigate('./usmle-crs.html?library=1')}
- $('#fullMehlman').hidden=false
- const ready=bank.filter(x=>!x.question_image_missing&&!x.explanation_image_missing&&x.practice_ready!==false)
- $('#fullTotals').textContent=ready.length.toLocaleString('en-US')+' questions · '+new Set(ready.map(x=>x.subject)).size+' subjects · '+new Set(ready.map(x=>x.system)).size+' systems'
- $('#fullMehlman').onclick=()=>{if(scopeOwner&&key&&valid(g))void bankNavigate('./usmle-crs.html?bank=mehlman')}
- $('#renalBank').hidden=$('#mskBank').hidden=false
- activate(k,r,list);$('#abTile').hidden=$('#uwTile').hidden=false;$('#uwTile').onclick=()=>bankNavigate('./usmle-crs.html?bank=uworld')
+ const accessRows=await fetchBankAccess()
+ if(!valid(g))return
+ ownerUnlocking=false
+ ownerDashboard(g,accessRows,secret)
+ activate(k,r,list)
  }catch{if(valid(g)){
    if(automatic)accessView('Could not open USMLE with saved access. Check your connection and try again.','Retry',true)
    else accessView('Could not open USMLE. Check your key and connection.',trusted?'Retry':'',true)
@@ -1985,6 +2204,7 @@ async function runSync(c,restore=false){
    if(!await installHistory(c,rows,seq)){c.deferred=true;sayCloud(c,'Updates available after test');return}
  }
  c.deferred=false
+ resumeRequested(c)
  sayCloud(c,rows.length!==result.rows.length?'Synced · Some tests need more bank content':'Synced · '+new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}))
  }catch(e){
  if(!liveCloud(c))return
@@ -2066,6 +2286,7 @@ const views=['home','build','past','perf','find','notebook']
 let page='banks',activeName=''
 function route(name){
  if(!key)return
+ if(name!=='past')requestedAttempt=null
  $('#bankContext').textContent=uwSession?.archive&&!fullMode?'UWorld · Step 1 · All subjects':fullMode?'Mehlman · Step 1 · All subjects':md4?'Mehlman · MD4 · '+md4:(uwMode?'UWorld':'Mehlman')+' · Step 1 · CRS'
  page=name
  $('#banks').hidden=name!=='banks';$('#desk').hidden=name==='banks'
@@ -2158,6 +2379,7 @@ function filterTests(){
 $('#testQuery').oninput=filterTests;$('#testState').onchange=filterTests
 function historyList(){
  if(!key)return
+ ownerRefresh?.()
  const {seen,marked}=stats(),right=[...seen.values()].filter(Boolean).length
  const ids=new Set(groups.flatMap(g=>g.ids)),total=ids.size,used=seen.size,unused=total-used
  const usage=total?Math.round(100*used/total):0
