@@ -1411,7 +1411,7 @@ async function showLibrary(u,g,owner,paired){
    if(!ok()||button.disabled)return
    button.disabled=true
    try{
-    const {launch,connect}=await import('./amboss-r18.mjs')
+    const {launch,connect}=await import('./amboss-r18.mjs?v=4becda6')
     if(!ok())return
     const connection=await connect(await database(),account,ok)
     if(!ok())return
