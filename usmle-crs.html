@@ -350,6 +350,19 @@ main{max-width:1210px;padding:clamp(12px,2.5vw,32px)}
 #topicPages{display:flex;align-items:center;justify-content:space-between;padding:10px 0;gap:6px;flex-wrap:wrap}
 #builder #topicPages button{padding:6px 12px}
 #systemBox{grid-column:1/-1}
+#ownerLinks{margin:16px 0;align-items:center;gap:16px}
+#ownerLinks[hidden]{display:none}
+#ownerLinks a{font-size:14px;color:#006e69}
+#stepHub.ownerHome{display:block;max-width:1080px;margin:0 auto}
+#stepHub.ownerHome .stepGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+#stepHub.ownerHome .panel{padding:22px 24px;min-height:168px}
+#stepHub.ownerHome .panel h2,#stepHub .ownerEarlier b{font-size:21px;letter-spacing:-.025em}
+#stepHub.ownerHome .panel[data-full]{grid-column:1/-1;grid-row:1;border-left:4px solid #00776e;min-height:0}
+#stepHub.ownerHome .panel:last-child[data-preview]{grid-column:1/-1;background:#eaf5f4;min-height:0}
+#stepHub .ownerEarlier{display:flex;flex-direction:column;align-items:flex-start;text-align:left;justify-content:center;background:linear-gradient(115deg,#12304b,#18566a);padding:22px 24px;min-height:168px;border:0;color:#d6ebf4;border-radius:15px;gap:6px}
+#stepHub .ownerEarlier b{color:white}
+#stepHub .ownerEarlier strong{margin-top:14px;color:#92eee0}
+@media(max-width:850px){#stepHub.ownerHome .stepGrid{grid-template-columns:minmax(0,1fr)}}
 #stepHub{display:grid;grid-template-columns:224px minmax(0,1fr);gap:clamp(16px,2.5vw,32px);margin:12px auto 32px;font-size:14px}
 #stepHub[hidden],#stepHub [hidden]{display:none!important}
 #stepHub nav{background:#122e46;color:white;padding:12px;border-radius:15px;align-self:start;position:sticky;top:14px}
@@ -423,7 +436,8 @@ main{max-width:1210px;padding:clamp(12px,2.5vw,32px)}
 <button hidden type="button" class="bank" id="mskBank"><span><b>Mehlman Musculoskeletal</b>MD4 · 69 questions · 5 topics<strong>Choose topics →</strong></span></button>
 </div>
 <button hidden type="button" class="bank" id="abTile"><span><b>AMBOSS</b>CRS · Preview<strong>Explore interactive figure →</strong></span></button>
-<details hidden id="uwPanel" class="panel"></details>
+<div hidden id="ownerLinks" class="quick"><button type="button" id="ownerLibrary">All banks and modules →</button><a href="./step1-publish.html" target="_blank" rel="noopener">Manage student access</a></div>
+<details hidden id="uwPanel"  class="panel"></details>
 <h2>Mehlman CRS</h2>
 <div class="quick"><button id="recent">Previous tests</button><button id="lookup">Find a question</button><button id="make">Create test</button></div>
 <div id="continueBank"></div>
@@ -1138,6 +1152,7 @@ let closeAmboss
 function reset(){
  closeAmboss?.();closeAmboss=null
  $('#stepHub').hidden=true;$('#stepHub').replaceChildren();$('#coursePick').hidden=true;$('#coursePick').replaceChildren()
+ $('#ownerLinks').hidden=true;$('#ownerLibrary').onclick=null
  $('#fullMehlman').hidden=true;$('#fullTotals').textContent='';$('#systemPick').replaceChildren();$('#pageInfo').textContent='';$('#uwSummary').textContent=''
  assignmentID=''
  stopCloud()
@@ -1408,7 +1423,9 @@ async function showLibrary(u,g,owner,paired){
  if(!valid(g)||!access.some(Boolean))return false
  accessView()
  const panel=$('#stepHub');panel.replaceChildren();panel.hidden=false
- const nav=add(panel,'nav','');nav.setAttribute('aria-label','Browse Step 1 banks')
+ const ownerHome=owner&&!new URLSearchParams(location.search).has('library')
+ panel.classList.toggle('ownerHome',ownerHome)
+ const nav=add(panel,'nav','');nav.hidden=ownerHome;nav.setAttribute('aria-label','Browse Step 1 banks')
  add(nav,'strong','USMLE · Step 1')
  const body=add(panel,'div','');body.className='hubBody'
  add(body,'div','USMLE · STEP 1').className='bankKicker'
@@ -1430,6 +1447,7 @@ async function showLibrary(u,g,owner,paired){
  for(const [i,b] of bankDefs.entries()){
   if(!access[i])continue
   const card=add(grid,'section','');card.className='panel'
+  if(ownerHome&&b.code==='mehlman')card.dataset.full=''
   add(card,'h2',b.title);add(card,'p',access[i].count.toLocaleString('en-US')+' questions')
   const launch=module=>{if(valid(g))bankNavigate('./usmle-crs.html?bank='+b.code+(module?'&module='+encodeURIComponent(module):''))}
   const open=control(card,'All questions →',()=>launch(''));open.className='primary';open.setAttribute('aria-label',b.title+' · All questions')
@@ -1453,7 +1471,7 @@ async function showLibrary(u,g,owner,paired){
  if(owner){
   const card=add(grid,'section','');card.className='panel'
   add(card,'h2','AMBOSS');const msg=add(card,'p','Step 1 · Owner preview')
-  preview=card;card.hidden=true
+  preview=card;card.dataset.preview="";card.hidden=true
   const account=u.uid
   const ok=()=>!!(scopeOwner && valid(g) && uid===account)
   database().then(base=>base.root.child('amboss/r18/active').get()).then(s=>{if(s.exists()&&ok()){released=true;filter(selected)}}).catch(()=>{})
@@ -1474,12 +1492,22 @@ async function showLibrary(u,g,owner,paired){
  if(owner){
   const bar=add(body,'div','');bar.className='quick'
   const link=add(bar,'a','Manage student access');link.href='./step1-publish.html';link.target='_blank';link.rel='noopener'
-  control(bar,'Owner tools and earlier tests',()=>{
+  const earlier=control(bar,'Owner tools and earlier tests',()=>{
    if(!valid(g))return
    panel.hidden=true
    if(paired?.value){trusted=paired.value;$('#forget').hidden=false;$('#trust').checked=true;$('#trust').disabled=true;openBank(true)}
    else offerAccess()
   })
+  if(ownerHome){
+   earlier.className='ownerEarlier'
+   earlier.replaceChildren()
+   add(earlier,'b','Mehlman CRS')
+   add(earlier,'span','Earlier tests and owner tools')
+   add(earlier,'strong','Unlock on this browser →')
+   grid.prepend(earlier)
+   const browse=control(bar,'Browse by module',()=>bankNavigate('./usmle-crs.html?library=1'))
+   bar.prepend(browse)
+  }
  }else{
   const grant=await database().then(db=>db.child('grants/'+u.uid+'/email').get()).catch(()=>null)
   if(valid(g)&&grant?.val()===u.email.toLowerCase())control(body,'My earlier Mehlman assignments',()=>{panel.hidden=true;openStudent(u,g)})
@@ -1548,7 +1576,8 @@ async function enter(u,auto=true){
  }
 
  if(!valid(g))return
- if(auto&&!md4&&!uwMode&&!fullMode&&await showLibrary(u,g,owner,paired))return
+ const preferEarlier=owner&&!!paired?.value&&!new URLSearchParams(location.search).has('library')
+ if(auto&&!md4&&!uwMode&&!fullMode&&!preferEarlier&&await showLibrary(u,g,owner,paired))return
  if(!valid(g))return
  if(!owner){if(auto)await openStudent(u,g);else accessView('USMLE is locked.','Continue');return}
  const saved=paired?.value
@@ -1721,6 +1750,8 @@ async function openBank(automatic){
  setupMD(list)
  activate(k,r,list);return
  }
+ $('#ownerLinks').hidden=false
+ $('#ownerLibrary').onclick=()=>{if(scopeOwner&&key&&valid(g))void bankNavigate('./usmle-crs.html?library=1')}
  $('#fullMehlman').hidden=false
  const ready=bank.filter(x=>!x.question_image_missing&&!x.explanation_image_missing&&x.practice_ready!==false)
  $('#fullTotals').textContent=ready.length.toLocaleString('en-US')+' questions · '+new Set(ready.map(x=>x.subject)).size+' subjects · '+new Set(ready.map(x=>x.system)).size+' systems'
