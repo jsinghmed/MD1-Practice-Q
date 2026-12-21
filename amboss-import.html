@@ -1,6 +1,12 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>JJ QBank | Private import</title>
-<style>body{margin:10vh auto;max-width:640px;background:#f2f6fa;color:#13344a;font:17px/1.6 system-ui;padding:24px}main{background:white;padding:32px;border-radius:14px}button,input{padding:12px;font:inherit}button{background:#17577f;color:white;border:0;border-radius:8px}button:disabled{opacity:.4}</style>
-<main><strong>JJ QBank · Owner tools</strong><h1>AMBOSS import</h1><p id="status" role="status">Checking owner sign-in…</p><input type="file" id="bundle" hidden><input type="file" aria-label="Release key" id="secret" hidden><button id="run" disabled>Publish encrypted bank</button></main>
+<style>body{margin:10vh auto;max-width:640px;background:#f2f6fa;color:#13344a;font:17px/1.6 system-ui;padding:24px}main{background:white;padding:32px;border-radius:14px}button,input{padding:12px;font:inherit}button{background:#17577f;color:white;border:0;border-radius:8px}button:disabled{opacity:.4}input{box-sizing:border-box;max-width:100%}section{border-top:1px solid #d9e2ea;margin-top:30px;padding-top:10px}section p{font-size:15px}section label{display:block}</style>
+<main><strong>JJ QBank · Owner tools</strong><h1>AMBOSS import</h1><p id="status" role="status">Checking owner sign-in…</p><input type="file" id="bundle" hidden><input type="file" aria-label="Release key" id="secret" hidden><button id="run" disabled>Publish encrypted bank</button><section id="difficulty" hidden>
+<h2>Difficulty index</h2>
+<p>Select a JSON object that maps question IDs to ratings from 1 to 5. Missing questions stay unrated. This tool downloads an encrypted file locally and leaves the live bank unchanged.</p>
+<label>Ratings file <input type="file" id="ratings" accept=".json,application/json"></label>
+<button type="button" id="prepare" disabled>Prepare difficulty index</button>
+<p id="prepared" role="status"></p>
+</section></main>
 <script src="firebase-config.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -41,10 +47,59 @@ const secret=document.getElementById('secret'),run=document.getElementById('run'
 const digest=async bytes=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join('')
 function b64(buf){let s='';for(let i=0;i<buf.length;i+=16384)s+=String.fromCharCode(...buf.subarray(i,i+16384));return btoa(s)}
 function guard(x){if(!x)throw Error('Validation failed')}
+const panel=document.getElementById('difficulty'),ratings=document.getElementById('ratings')
+const prepare=document.getElementById('prepare'),prepared=document.getElementById('prepared')
+const decode64=value=>Uint8Array.from(atob(value),c=>c.charCodeAt(0))
+async function pack(file,check){
+ check()
+ guard(file?.size>0&&file.size<=500000)
+ const text=await file.text(),values=JSON.parse(text)
+ guard(values&&typeof values==='object'&&!Array.isArray(values))
+ const entries=Object.entries(values)
+ // With numeric ID keys and integer values, each colon denotes exactly one property.
+ guard(entries.length>0&&entries.length<=2846&&text.split(':').length===entries.length+1)
+ for(const [id,n] of entries)guard(/^\d+$/.test(id)&&Number.isInteger(n)&&n>=1&&n<=5)
+ check()
+ const {open,seal}=await import('./amboss-codec.mjs')
+ check()
+ const raw=decode64((await db.child('active').get()).val())
+ let key
+ try{
+  check();guard(raw.length===32)
+  key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['encrypt','decrypt'])
+ }finally{raw.fill(0)}
+ check()
+ const buf=decode64((await db.child('parts/manifest_index').get()).val())
+ check()
+ const plain=await open(key,'r18','manifest/index',{iv:buf.subarray(0,12),ciphertext:buf.subarray(12)})
+ check()
+ const catalog=JSON.parse(new TextDecoder().decode(plain))
+ guard(Array.isArray(catalog)&&catalog.length===2846)
+ const positions=new Map()
+ catalog.forEach(({id},i)=>{
+  guard(typeof id==='string'&&/^\d+$/.test(id)&&!positions.has(id))
+  positions.set(id,i)
+ })
+ const scores=new Uint8Array(catalog.length)
+ for(const [id,n] of entries){
+  guard(positions.has(id))
+  scores[positions.get(id)]=n
+ }
+ const {iv,ciphertext}=await seal(key,'r18','manifest/difficulty-v1',scores)
+ check()
+ const url=URL.createObjectURL(new Blob([iv,ciphertext],{type:'application/octet-stream'}))
+ try{
+  const link=document.createElement('a')
+  link.href=url;link.download='amboss-r18-difficulty-v1.bin';link.click()
+ }finally{setTimeout(()=>URL.revokeObjectURL(url),30000)}
+ return entries.length
+}
 let generation=0
 auth.onAuthStateChanged(async u=>{
  if(stopped)return
  const g=++generation
+ panel.hidden=true;ratings.value='';prepare.disabled=true;ratings.disabled=false
+ prepared.textContent='';ratings.onchange=prepare.onclick=null
  run.disabled=true;input.hidden=secret.hidden=true
  input.value=secret.value='';run.onclick=input.onchange=secret.onchange=null
  input.disabled=secret.disabled=false
@@ -53,6 +108,20 @@ auth.onAuthStateChanged(async u=>{
  if(!owner){status.textContent='Sign into JJ QBank as an owner and return here.';return}
  if(auth.currentUser!==u||g!==generation)return
  const check=()=>guard(!stopped&&auth.currentUser===u&&g===generation)
+ panel.hidden=false
+ ratings.onchange=()=>{prepared.textContent='';prepare.disabled=!ratings.files[0]}
+ prepare.onclick=async()=>{
+  const file=ratings.files[0]
+  ratings.disabled=prepare.disabled=true;prepared.textContent='Checking ratings and the active catalog…'
+  try{
+   const n=await pack(file,()=>{check();guard(ratings.files[0]===file)})
+   check();prepared.textContent='Prepared '+n.toLocaleString('en-US')+' ratings. The download contains only encrypted data.'
+  }catch{
+   if(!stopped&&g===generation)prepared.textContent='Could not prepare the index. Check the ratings file, owner sign-in and connection.'
+  }finally{
+   if(!stopped&&g===generation){ratings.disabled=false;prepare.disabled=!ratings.files[0]}
+  }
+ }
  input.hidden=secret.hidden=false
  status.textContent='Select encrypted package and matching release key for local verification.'
  let version=0
