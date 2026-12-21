@@ -34,7 +34,7 @@ export async function connect(base,uid,check){
  }
  }}
 }
-export async function launch({uid,key,privateKey,store,allowed,onReady}){
+export async function launch({uid,key,privateKey,store,allowed,onReady,onExit,testIndex}){
  if(!allowed()||!uid||uid.includes('/')||key.extractable)throw Error('Access')
  const host=document.createElement('dialog'),root=host.appendChild(document.createElement('div')).attachShadow({mode:'closed'})
  host.style='padding:0;border:none;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;background:#f2f5f8'
@@ -63,7 +63,7 @@ export async function launch({uid,key,privateKey,store,allowed,onReady}){
  onReady?.(destroy)
  function check(){if(!alive||!allowed()){destroy();throw Error('Expired')}}
  function clear(){host.onkeydown=e=>e.stopPropagation();epoch++;clearInterval(tick);urls.forEach(x=>URL.revokeObjectURL(x));urls=[];view.replaceChildren();zoom=null;host.scrollTop=0}
- function destroy(){clearTimeout(noteTimer);if(alive){alive=false;clear();host.remove()}}
+ function destroy(){clearTimeout(noteTimer);if(alive){alive=false;clear();host.remove();onExit?.()}}
  host.addEventListener('cancel',e=>{e.preventDefault();if(zoom){zoom.remove();zoom=null}else exit()})
  host.onkeydown=e=>e.stopPropagation()
  const path='ambossNotes/'+uid+'/sessions/current',api=archive({key,release,assertAccess:check,read:p=>store.read(p)})
@@ -74,6 +74,7 @@ export async function launch({uid,key,privateKey,store,allowed,onReady}){
  async function exit(){flush();await saving;if(!failed)destroy()}
  function flush(){if(noteTimer)save()}
  function save(){
+ if(active&&state.tests.includes(active))active.updated=Date.now()
  clearTimeout(noteTimer);noteTimer=null
  const bytes=enc.encode(JSON.stringify(state))
  indicator.textContent='Saving…'
@@ -200,7 +201,7 @@ export async function launch({uid,key,privateKey,store,allowed,onReady}){
  index=JSON.parse(dec.decode(await open(key,release,'manifest/index',data)))
  const doc=await store.read(path)
  if(doc){revision=doc.rev;state=JSON.parse(dec.decode(await open(privateKey,'progress-v1',path+'/'+revision,doc)))}
- check();dash()
+ check();if(Number.isInteger(testIndex)&&state.tests[testIndex]){active=state.tests[testIndex];await show()}else dash()
  }catch{fail()}
  return destroy
 }
