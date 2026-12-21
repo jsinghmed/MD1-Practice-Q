@@ -2,6 +2,10 @@ import {archive,seal,open} from './amboss-codec.mjs'
 const enc=new TextEncoder(),dec=new TextDecoder(),release='r18'
 const decode=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0))
 function encode(b){let s='';for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode(...b.subarray(i,i+8192));return btoa(s)}
+export function questionText(part){
+ const labels=new Set(part.pics.map(p=>p.caption?.trim()).filter(Boolean))
+ return part.text.split('\n').filter(line=>!labels.has(line.trim())&&line.trim()!=='Contains overlay').join('\n').trim()
+}
 export async function connect(base,uid,check){
  const root=base.root.child('amboss/r18')
  const raw=decode((await root.child('active').get()).val()||'')
@@ -146,7 +150,7 @@ export async function launch({uid,key,privateKey,store,allowed,onReady}){
  function go(i){t.pos=i;save();show()}
  t.list.forEach((x,i)=>btn(side,(i+1)+(state.flags[x]?' ★':'')+(t.responses[x]?' •':'')+(innerWidth>720?'   #'+x:''),()=>go(i),i===t.pos?'on':''))
  function part(parent,p,mark=false){
- const para=el(parent,'p');let text=p.text||''
+ const para=el(parent,'p');let text=questionText(p)
  if(info&&mark)for(const phrase of p.marks||[]){
  const i=text.indexOf(phrase);if(i<0||!phrase)continue
  para.append(text.slice(0,i));el(para,'mark',phrase);text=text.slice(i+phrase.length)
@@ -154,8 +158,8 @@ export async function launch({uid,key,privateKey,store,allowed,onReady}){
  para.append(text)
  for(const rows of p.tables){const table=el(parent,'table');for(const cells of rows){const tr=el(table,'tr');for(const c of cells)el(tr,'td',c)}}
  for(const pic of p.pics){
- const img=el(parent,'img'),url=URL.createObjectURL(pics.get(pic.hash));urls.push(url);img.src=url;img.alt=pic.caption||'Question figure';img.onclick=()=>enlarge(url,img.alt)
- if(pic.caption)el(parent,'small',pic.caption)
+ const img=el(parent,'img'),url=URL.createObjectURL(pics.get(pic.hash));urls.push(url);img.src=url;img.alt=(reveal&&pic.caption)||'Question figure';img.onclick=()=>enlarge(url,img.alt)
+ if(reveal&&pic.caption)el(parent,'small',pic.caption)
  }
  }
  const tools=el(a,'nav');el(tools,'strong','Item '+(t.pos+1)+' of '+t.list.length+'   ·   #'+id)
