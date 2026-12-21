@@ -566,7 +566,7 @@ async function bankNavigate(url){
  if(cloud?.since)await Promise.race([runSync(cloud),new Promise(resolve=>setTimeout(resolve,850))])
  if(generation!==current)return
  const next=new URL(url,location.href)
- next.searchParams.set('ui','step1-4')
+ next.searchParams.set('ui','step1-7-years')
  if(window.JJEmbedded)location.replace(next.href);else location.assign(next.href)
 }
 const url='https://jj-qbank-default-rtdb.firebaseio.com'
