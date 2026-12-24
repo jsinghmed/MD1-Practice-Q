@@ -192,6 +192,30 @@ body:has(#exam:not([hidden])) .pomopanel{top:auto!important;bottom:75px}
 @media(max-width:480px){body>header .jjTitle span:last-child{display:none}body>header a{font-size:12px}#bottom .pomopill .pt{display:none}}
 .uwFigure{display:block;max-width:100%;max-height:42vh;margin:12px auto;cursor:zoom-in;object-fit:contain}
 .uwTable{display:block;overflow:auto;max-width:100%}.uwTable td{padding:5px 10px;border:1px solid #95aaba}
+#exam .options.uwMatrix{width:100%;container-type:inline-size}
+#exam .uwMatrix .choice{align-items:center;gap:8px}
+#exam .uwMatrix .choice>.uwLetter{flex:0 0 1.35em}
+#exam .uwMatrix .choice.crossed{text-decoration:none}
+#exam .uwMatrix .crossed .uwColumns>span>span,#exam .uwMatrix .crossed .uwLetter{text-decoration:line-through}
+#exam .uwMatrix .strike{flex:0 0 36px;padding-inline:4px}
+.uwColumns{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));flex:1;min-width:0;text-align:center}
+.uwColumns>span{padding:3px 6px;white-space:pre-wrap;overflow-wrap:anywhere}
+.uwColumns>span+span{border-inline-start:1px solid #8495aa66}
+.uwColumns b{display:block;font-size:.86em;line-height:1.25;margin-bottom:5px}
+.uwMatrix .answerrow:not(:first-child) .uwColumns b{display:none}
+.uwMatrix .answerrow+.answerrow{border-top:1px solid #8495aa55}
+@container (max-width:540px){
+ .uwMatrix .uwColumns{display:block;text-align:start}
+ .uwMatrix .uwColumns>span{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:8px;padding:4px 0}
+ .uwMatrix .uwColumns>span+span{border:0}
+ .uwMatrix .answerrow:not(:first-child) .uwColumns b,.uwMatrix .uwColumns b{display:block;margin:0}
+ #exam .uwMatrix .choice{gap:5px;padding-inline:3px}
+}
+.uwTable.uwComparison{margin:.6em 0;max-width:100%;display:block;overflow:auto}
+.uwComparison table{border-collapse:collapse;min-width:100%;font-size:.94em}
+.uwComparison td{white-space:pre-line;vertical-align:top;min-width:7em}
+.uwComparison td:first-child{font-weight:600}
+.uwComparison tr:nth-child(odd){background:#8197b01a}
 .uwOption{display:inline-block;max-width:90%;vertical-align:top;text-align:left}.uwOption>span:last-child{margin-bottom:0!important}
 #uwPanel summary{cursor:pointer;font-weight:bold}#uwPanel input{max-width:100%}
 /* The access form is opt-in, including when a remembered session fails. */
@@ -897,19 +921,90 @@ async function examRecord(id){
  uwValidate(q);check()
  return {id,answer:uwLetter(q.correct),options:Object.fromEntries(q.options.map((v,i)=>[uwLetter(i),v])),question:q.stem,explanation:q.explanation,question_images:[],explanation_images:[],topic:q.lectures.join(' / '),system:'CRS',subject:row.lectures[0].split(' ')[0]}
 }
+// Only split a terminal column heading when every option has the same shape.
+function uwPairing(stem,options){
+ const last=stem.at(-1)
+ if(typeof last!=='string')return
+ const match=/\n{2,}([^\n]*\t[^\n]+)$/.exec(last)
+ if(!match)return
+ const labels=match[1].split('\t').map(v=>v.trim())
+ if(labels.length>6||labels.some(v=>!v)||new Set(labels).size!==labels.length)return
+ const rows=new Map()
+ for(const [letter,parts] of Object.entries(options)){
+  if(!Array.isArray(parts)||parts.length!==1||typeof parts[0]!=='string'||parts[0].includes('\n'))return
+  const row=parts[0].split('\t').map(v=>v.trim())
+  if(row.length!==labels.length||row.some(v=>!v))return
+  rows.set(letter,row)
+ }
+ if(rows.size<2)return
+ return {labels,rows,stem:[...stem.slice(0,-1),last.slice(0,match.index)]}
+}
+function uwCells(button,letter,paired){
+ button.replaceChildren()
+ add(button,'span',letter+'.').className='uwLetter'
+ const line=add(button,'span',''),cells=paired.rows.get(letter)
+ line.className='uwColumns';line.style.setProperty('--cols',cells.length)
+ button.setAttribute('aria-label',letter+'. '+paired.labels.map((v,i)=>v+': '+cells[i]).join(', '))
+ paired.labels.forEach((label,i)=>{
+  const cell=add(line,'span','')
+  add(cell,'b',label);add(cell,'span',cells[i])
+ })
+}
+// Preserve cell-internal line breaks. Do not infer missing columns or row spans.
+function uwComparison(s){
+ if(typeof s!=='string'||!s.includes('\n\n\t')||!/\n{4,}/.test(s))return
+ const chunks=s.split(/\n{4,}/)
+ const title=chunks[0].includes('\t')?'':chunks.shift()
+ const rows=[]
+ while(chunks.length&&chunks[0].includes('\t')){
+  const cells=chunks.shift().split('\t').map(v=>v.trim())
+  if(rows.length&&cells.length!==rows[0].length)return
+  const rest=cells.at(-1).split(/\n{2,}/)
+  if(rest.length>1){
+   cells[cells.length-1]=rest.shift()
+   chunks.unshift(rest.join('\n\n'))
+   if(chunks.some(x=>x.includes('\t')))return
+  }
+  if(cells.some(x=>!x||x.includes('\n\n')))return
+  rows.push(cells)
+ }
+ if(rows.length<2||chunks.some(x=>x.includes('\t')))return
+ return {title,rows,after:chunks.join('\n\n')}
+}
+function uwTableRows(t){
+ const lines=t.trim().split('\n')
+ // A separate parenthetical units line may follow each heading.
+ const header=/^([^\n\t]+)\n(\([^\n\t]+\))(?:\t[^\n\t]+\n\([^\n\t]+\))+(?=\n)/.exec(t.trim())
+ if(header){
+  const cells=header[0].split('\t'),data=t.trim().slice(header[0].length+1).split('\n').map(x=>x.split('\t'))
+  if(data.length&&data.every(r=>r.length===cells.length))return [cells,...data]
+ }
+ return lines.map(line=>line.split('\t'))
+}
+function uwDrawRows(p,rows,comparison=true){
+ const wrap=add(p,'span','');wrap.className=comparison?'uwTable uwComparison':'uwTable'
+ const table=add(wrap,'table','')
+ for(const row of rows){const tr=add(table,'tr','');for(const cell of row)add(tr,'td',cell)}
+}
 function uwRender(p,blocks,id){
  blocks.forEach((part,n)=>{
  if(typeof part!=='string'&&!part.image)return uwExtra(p,part)
  if(typeof part==='string'){
+ const group=!id&&uwComparison(part)
+ if(group){
+  if(group.title)uwRender(p,[group.title])
+  uwDrawRows(p,group.rows)
+  if(group.after)uwRender(p,[group.after])
+  return
+ }
  for(const [j,t] of part.split('\n\n').entries()){
  if(!t.trim())continue
  if(!t.includes('\t')){
  const para=add(p,'span','');para.style.display='block';para.style.whiteSpace='pre-wrap';para.style.marginBottom='0.55em'
  if(id)stemText(para,t,id+'-'+n+'-'+j);else para.textContent=t
  }else{
- const wrap=add(p,'span','');wrap.className='uwTable'
- const table=add(wrap,'table','')
- for(const line of t.trim().split('\n')){const tr=add(table,'tr','');for(const cell of line.split('\t'))add(tr,'td',cell)}
+ const rows=uwTableRows(t)
+ uwDrawRows(p,rows,rows[0].some(v=>v.includes('\n')))
  }
  }
  }else{
@@ -2931,7 +3026,8 @@ async function draw(){
  const links=lectureLinks(id),guide=add(a,'details','');guide.className='windsor'
  add(guide,'summary',lectureSummary(links)||(md4?'Topic unavailable':'Lecture unavailable'))
  for(const label of links)add(guide,'div',label)
- if(uwMode)uwRender(a,x.question,id);else{const stem=add(a,'p','');stemText(stem,x.question,id)}
+ const paired=uwMode&&uwPairing(x.question,x.options)
+ if(uwMode)uwRender(a,paired?paired.stem:x.question,id);else{const stem=add(a,'p','');stemText(stem,x.question,id)}
  for(const im of x.question_images)image(a,im,v,g)
  const options=add(a,'div','');options.className='options'
  const choices=new Map(),cuts=crossed.get(id)||new Set();crossed.set(id,cuts)
@@ -2961,7 +3057,8 @@ async function draw(){
  for(const [l,value] of Object.entries(x.options)){
  const row=add(options,'div','');row.className='answerrow'
  const b=control(row,l+'.  '+(uwMode?'':value),()=>{if(locked()||answers.has(id))return;cuts.delete(l);drafts.set(id,l);checkpoint();paint()})
- if(uwMode){const text=add(b,'span','');text.className='uwOption';uwRender(text,value)}b.className='choice';b.setAttribute('data-answer',l);choices.set(l,b)
+ if(paired){options.classList.add('uwMatrix');uwCells(b,l,paired)}
+ else if(uwMode){const text=add(b,'span','');text.className='uwOption';uwRender(text,value)}b.className='choice';b.setAttribute('data-answer',l);choices.set(l,b)
  const strike=control(row,'ab',()=>{if(locked()||answers.has(id))return;if(drafts.get(id)===l)drafts.delete(id);if(cuts.has(l))cuts.delete(l);else cuts.add(l);checkpoint();paint()})
  strike.className='strike';strike.setAttribute('aria-label','Strike out '+l)
  b.oncontextmenu=e=>{e.preventDefault();strike.click()}
