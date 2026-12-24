@@ -526,7 +526,7 @@ main{max-width:1210px;padding:clamp(12px,2.5vw,32px)}
 <label hidden id="systemBox">System<select id="systemPick"></select></label><label>Search <input type="search" id="lectureQuery" placeholder="Lecture name or number"></label></div>
 <label class="inlineOpt"><input type="checkbox" id="extended"> Include related sets beyond core lecture content</label>
 <div class="pickBar"><button id="all">Select visible</button><button id="none">Clear all</button><button id="onlyChosen" aria-pressed="false">Selected only</button></div>
-<div id="lectures"></div><div id="topicPages" hidden><button id="topicPrev">Previous</button><small id="pageInfo"></small><button id="topicNext">Next</button></div><small id="sync" role="status"></small></section>
+<div id="filterSummary" hidden style="font-size:.92em;color:inherit;margin:8px 0 14px" role="status"></div><div id="lectures"></div><div id="topicPages" hidden><button id="topicPrev">Previous</button><small id="pageInfo"></small><button id="topicNext">Next</button></div><small id="sync" role="status"></small></section>
 <div class="launch"><div><b id="planned"></b><small id="count" role="status"></small></div><div class="row"><button id="resume" hidden>Resume block</button><button class="primary" id="start">Start test →</button></div></div>
 <small class="testNote">Shared questions count once. Timed tests continue after exit. Use one study tab. Notes save with your test. Highlights last for this session.</small></section></div></div></section>
 <section id="exam" hidden>
@@ -588,7 +588,7 @@ async function bankNavigate(url){
  if(cloud?.since)await Promise.race([runSync(cloud),new Promise(resolve=>setTimeout(resolve,850))])
  if(generation!==current)return
  const next=new URL(url,location.href)
- next.searchParams.set('ui','step1-12-amboss')
+ next.searchParams.set('ui','step1-13-md1')
  if(window.JJEmbedded)location.replace(next.href);else location.assign(next.href)
 }
 const url='https://jj-qbank-default-rtdb.firebaseio.com'
@@ -1792,6 +1792,8 @@ function ownerDashboard(g,access,legacySeed){
  const button=(p,label,fn)=>control(p,label,()=>{if(ok())fn()})
  const launch=(code,course='')=>bankNavigate('./usmle-crs.html?bank='+code+(course?'&module='+encodeURIComponent(course):''))
  let year=ownerScope(),limit=5,amboss=false,opening=false
+ let curriculum=null,otherFolder,lecturePromise
+ const loadLectures=key=>lecturePromise??=readCurriculum(key).catch(()=>null)
  const sources=new Map(),warnings=new Set()
  const root=app.firestore().collection('users').doc(account).collection('private')
  const names={'MD1 · CRS':'Cardiovascular & Respiratory Systems','MD1 · FBS':'Foundations of Basic Sciences','MD1 · MSK':'Musculoskeletal','MD4 · Renal':'Renal and urinary system','MD4 · Musculoskeletal':'Musculoskeletal system'}
@@ -1861,6 +1863,9 @@ function ownerDashboard(g,access,legacySeed){
      courses.get(label).push(b)
     }
    })
+   for(const entry of curriculum?.courses||[]){
+    if(amboss&&entry.label.startsWith(year+' · ')&&!courses.has(entry.label))courses.set(entry.label,[])
+   }
    for(const [label,banks] of courses){
     const short=label.slice(year.length+3)
     const actions=card(short,names[label]||'')
@@ -1879,6 +1884,9 @@ function ownerDashboard(g,access,legacySeed){
       launch(b.code,label)
      }
      button(actions,b.title,open).setAttribute('aria-label',short+' · '+b.title)
+    }
+    if(amboss&&curriculum?.courses.some(c=>c.label===label)){
+     button(actions,'AMBOSS',()=>openAmboss(undefined,label)).setAttribute('aria-label',short+' · AMBOSS')
     }
    }
   }
@@ -1928,8 +1936,12 @@ function ownerDashboard(g,access,legacySeed){
   if(!ok()||!(await base.root.child('amboss/r18/active').get()).exists())return []
   if(!ok())return []
   if(!amboss){amboss=true;if(year==='Full banks')drawCards()}
-  const mod=await import('./amboss-r18.mjs?v=guided24')
-  const {store,privateKey}=await mod.connect(base,account,ok)
+  const mod=await import('./amboss-r18.mjs?v=lectures25')
+  const {store,privateKey,key:bankKey}=await mod.connect(base,account,ok)
+  // Optional and independent of test history. A missing map cannot unlock a course.
+  if(!curriculum)loadLectures(bankKey).then(value=>{
+   if(ok()&&value){curriculum=value;drawCards()}
+  }).catch(()=>{})
   const path='ambossNotes/'+account+'/sessions/current'
   const doc=await store.read(path)
   if(!ok()||!doc)return []
@@ -1946,7 +1958,6 @@ function ownerDashboard(g,access,legacySeed){
    const current=app.auth().currentUser
    return ok()&&me?.emailVerified&&me.uid===account&&current?.uid===account&&current.emailVerified&&email&&current.email?.toLowerCase()===email
   }
-  let otherFolder
   async function publisher(){
    for(const name of (window.JJ_ADMINS||[])){
     const other=name.toLowerCase()
@@ -1971,18 +1982,41 @@ function ownerDashboard(g,access,legacySeed){
    return get(await (otherFolder??=publisher()))
   }
   return {
+   readCurriculum:()=>read('amboss-r18-md1-v1'),
    readLevels:()=>read('amboss-r18-difficulty-v1'),
    readCategories:()=>read('amboss-r18-categories-v1')
   }
  }
- async function openAmboss(testIndex){
+ async function readCurriculum(bankKey){
+  const value=await ambossReaders().readCurriculum()
+  if(!ok()||!value||value.length>680000)return null
+  const bytes=unpack(value)
+  const {open}=await import('./amboss-codec.mjs')
+  const plain=await open(bankKey,'r18','manifest/md1-v1',{iv:bytes.slice(0,12),ciphertext:bytes.slice(12)})
+  if(!ok())return null
+  const modules=JSON.parse(new TextDecoder().decode(plain))
+  const courses=[]
+  for(const [label,rows] of Object.entries(modules)){
+   if(!/^MD1 · (CRS|FBS|MSK)$/.test(label))return null
+   const lectures=[]
+   for(const [title,ids] of Object.entries(rows).sort(([a],[b])=>a.localeCompare(b,'en',{numeric:true}))){
+    if(!/^[a-zA-Z ]+ [1-9][0-9]* · .+/.test(title)||title.length>200||!Array.isArray(ids)||!ids.length||ids.some(i=>typeof i!=='string'||!/^\d+$/.test(i)))return null
+    lectures.push({code:title.split(' · ')[0],title,ids})
+   }
+   if(lectures.length)courses.push({label,lectures})
+  }
+  return courses.length?{courses}:null
+ }
+ async function openAmboss(testIndex,course=''){
   if(opening||!ok())return
   opening=true
   try{
-   const {launch,connect}=await import('./amboss-r18.mjs?v=guided24')
+   const {launch,connect}=await import('./amboss-r18.mjs?v=lectures25')
    const connection=await connect(await database(),account,ok)
    if(!ok())return
-   await launch({uid:account,displayName:auth.currentUser?.displayName||"",...connection,allowed:ok,...ambossReaders(),labs:stepLabRanges,testIndex,onReady:fn=>{closeAmboss=fn},onExit:()=>{if(ok())load('AMBOSS',readAmboss)}})
+   if(!curriculum)curriculum=await loadLectures(connection.key)
+   if(!ok())return
+   await launch({uid:account,curriculum,course,displayName:auth.currentUser?.displayName||"",...connection,allowed:ok,...ambossReaders(),labs:stepLabRanges,testIndex,onReady:fn=>{closeAmboss=fn},onExit:()=>{if(ok())load('AMBOSS',readAmboss)}})
   }catch{if(ok())status.textContent='Could not open AMBOSS. Check your connection.'}
   finally{opening=false}
  }
@@ -2447,8 +2481,9 @@ function historyList(){
  }
  if(!fullMode&&!md4&&!uwMode)add(quick,'small','Quick practice uses your related-set preference in Create test.')
  const sub=$('#subjects');sub.replaceChildren()
- for(const subject of new Set(groups.map(g=>g.subject))){
- const items=[...new Set(groups.filter(g=>g.subject===subject).flatMap(g=>g.ids))]
+ const catalogRows=uwSession?.central&&!fullMode?groups.filter(g=>!g.course):groups
+ for(const subject of new Set(catalogRows.map(g=>g.subject))){
+ const items=[...new Set(catalogRows.filter(g=>g.subject===subject).flatMap(g=>g.ids))]
  const done=items.filter(id=>seen.has(id)),ok=done.filter(id=>seen.get(id)).length
  const p=add(sub,'div','');p.className='panel';add(p,'b',subject)
  add(p,'p',done.length+' of '+items.length+' answered · '+ok+' correct · '+(done.length?Math.round(100*ok/done.length)+'% accuracy':'No score yet'))
@@ -2522,6 +2557,22 @@ function plan(){
 function listLectures(){
  $('#presetStatus').textContent=''
  const st=stats(),box=$('#lectures'),rows=visible(),scroll=box.scrollTop
+ const summary=$('#filterSummary')
+ summary.replaceChildren();summary.hidden=!(uwSession?.central&&!fullMode)
+ if(!summary.hidden){
+  const subject=$('#subject').value,course=$('#moduleFilter')?.value
+  const count=items=>new Set(items.flatMap(x=>x.ids).filter(id=>matches(id,st))).size
+  const n=count(rows),noun=n===1?' question':' questions'
+  summary.append((course||'Full UWorld')+' · '+n+noun+' in '+rows.length+' '+(course?(rows.length===1?'lecture':'lectures'):(rows.length===1?'topic group':'topic groups')))
+  if(course&&subject){
+   const total=count(groups.filter(x=>!x.course&&x.subject===subject))
+   if(total)control(summary,'View full '+subject+' subject ('+total+')',()=>{
+    if(chosen.size&&!confirm('Switch to the full subject and clear the current selection?'))return
+    const p=$('#moduleFilter');p.value='';p.onchange()
+    $('#subject').value=subject;$('#subject').onchange()
+   }).style.marginLeft='10px'
+  }
+ }
  const focused=box.contains(document.activeElement)?document.activeElement.dataset.lecture:null
  let restore
  box.replaceChildren()

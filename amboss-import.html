@@ -15,6 +15,16 @@
 <button type="button" id="verifyCategories" disabled>Verify category file</button>
 <button type="button" id="saveCategories" hidden disabled>Save verified categories</button>
 <p id="categoryStatus" role="status"></p>
+</section><section id="curriculum" hidden>
+<h2>Windsor lecture links</h2>
+<p>Extend an encrypted lecture index. AMBOSS stays with the owner accounts. UWorld CRS uses existing UWorld permissions. Earlier assignments are preserved.</p>
+<label>Bank <select id="lessonBank"><option value="amboss">AMBOSS</option><option value="uworld">UWorld</option></select></label>
+<label>Module <select id="lessonCourse"><option>MD1 · CRS</option><option>MD1 · FBS</option><option>MD1 · MSK</option></select></label>
+<p><label>Reviewed links<textarea id="lessonData" style="display:block;width:100%;font:14px/1.5 system-ui" rows="7" autocomplete="off" spellcheck="false"></textarea></label>
+<small>One lecture per line. Enter the subject and number, a middle dot, the title, a vertical bar and space-separated IDs. UWorld accepts CRS updates here.</small></p>
+<button type="button" id="inspectLessons">Verify lecture links</button>
+<button type="button" id="saveLessons" hidden disabled>Publish encrypted links</button>
+<p id="lessonStatus" role="status"></p>
 </section></main>
 <script src="firebase-config.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -285,10 +295,188 @@ function enableCategories(u,check){
   }finally{if(available())categoryFile.disabled=verifyCategories.disabled=false}
  }
 }
+
+// The owner enters lecture titles and permanent IDs only. The same bank keys
+// used by the reader seal a separate mapping. Never upload the source text.
+const lectures=document.getElementById('curriculum')
+const lessonData=document.getElementById('lessonData')
+const lessonBank=document.getElementById('lessonBank')
+const lessonCourse=document.getElementById('lessonCourse')
+const inspectLessons=document.getElementById('inspectLessons')
+const saveLessons=document.getElementById('saveLessons')
+const lessonStatus=document.getElementById('lessonStatus')
+const lessonPurpose='manifest/md1-v1'
+function clearLessons(){
+ saveLessons.onclick=null;saveLessons.disabled=saveLessons.hidden=true
+ lessonStatus.textContent=''
+}
+function validTitle(title){
+ return /^[a-zA-Z ]+ [1-9][0-9]* · .+/.test(title)&&title.length<=200&&!/[<>|\u0000-\u001f\u007f]/.test(title)
+}
+function checkLessons(modules,known){
+ guard(modules&&typeof modules==='object'&&!Array.isArray(modules))
+ for(const [name,rows] of Object.entries(modules)){
+  guard(/^MD1 · (CRS|FBS|MSK)$/.test(name)&&rows&&typeof rows==='object'&&!Array.isArray(rows))
+  for(const [title,ids] of Object.entries(rows)){
+   guard(validTitle(title)&&Array.isArray(ids)&&ids.length&&ids.length===new Set(ids).size&&ids.every(i=>known.has(i)))
+  }
+ }
+}
+function addLessons(old,course,lines,known){
+ checkLessons(old,known)
+ const next=structuredClone(old)
+ const lectures=next[course]??={}
+ let added=0
+ const entries=new Set()
+ for(const line of lines.split(/\r?\n/).map(s=>s.trim()).filter(Boolean)){
+  const [title,raw,...extra]=line.split('|').map(s=>s.trim())
+  const prefix=title.split(' · ')[0]
+  guard(validTitle(title)&&raw&&!extra.length&&!entries.has(prefix))
+  entries.add(prefix)
+  const ids=raw.split(/[\s,]+/)
+  guard(ids.every(id=>/^\d+$/.test(id)&&known.has(id))&&ids.length===new Set(ids).size)
+  const name=Object.keys(lectures).find(key=>key.split(' · ')[0]===prefix)||title
+  guard(name===title)
+  const group=new Set(lectures[name]||[])
+  for(const id of ids)if(!group.has(id)){group.add(id);added++}
+  lectures[name]=[...group]
+ }
+ guard(entries.size)
+ checkLessons(next,known)
+ return {next,added,count:new Set(Object.values(lectures).flat()).size,total:Object.keys(lectures).length}
+}
+async function verifyLessons(u,bank,course,lines,check){
+ const amb=bank==='amboss'
+ guard(amb||bank==='uworld'&&course==='MD1 · CRS')
+ const store=app.firestore()
+ const policy=store.doc('step1Bank/current')
+ const {open,seal}=await import('./amboss-codec.mjs')
+ check()
+ let known,key,ref,version,releaseIndex,releaseDigest
+ if(amb){
+  key=await categoryKey(check)
+  const buf=decode64((await db.child('parts/manifest_index').get()).val())
+  check()
+  const catalog=JSON.parse(decodeText.decode(await open(key,'r18','manifest/index',{iv:buf.subarray(0,12),ciphertext:buf.subarray(12)})))
+  guard(Array.isArray(catalog)&&catalog.length===2846)
+  known=new Set(catalog.map(q=>q.id))
+  guard(known.size===2846&&catalog.length===known.size)
+  for(const id of known)guard(typeof id==='string'&&/^\d+$/.test(id))
+  ref=store.doc('users/'+u.uid+'/private/amboss-r18-md1-v1')
+ }else{
+  const meta=(await policy.get({source:'server'})).data()
+  check();guard(meta.enabled&&meta.count===3660)
+  version=meta.version;releaseIndex=meta.index;releaseDigest=await hash(meta.secret)
+  const raw=decode64(meta.secret)
+  try{key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['encrypt','decrypt'])}finally{raw.fill(0)}
+  const parts=policy.collection('releases').doc(version).collection('parts')
+  const sealed=(await parts.doc(releaseIndex).get({source:'server'})).data().payload.toUint8Array()
+  check()
+  const bytes=await crypto.subtle.decrypt({name:'AES-GCM',iv:sealed.slice(0,12),additionalData:enc.encode(releaseIndex)},key,sealed.slice(12))
+  guard(await digest(bytes)===releaseIndex)
+  const {rows}=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).json()
+  known=new Set(Object.keys(rows))
+  guard(known.size===meta.count)
+  ref=parts.doc('MD1-CRS-v1')
+ }
+ check()
+ async function readMap(snap){
+  if(!snap.exists){guard(amb);return {}}
+  const row=snap.data()
+  if(amb){
+   guard(row.v===1&&typeof row.sealed==='string'&&Object.keys(row).length===2)
+   const bytes=decode64(row.sealed)
+   return JSON.parse(decodeText.decode(await open(key,'r18',lessonPurpose,{iv:bytes.slice(0,12),ciphertext:bytes.slice(12)})))
+  }
+  const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:row.iv.toUint8Array(),additionalData:enc.encode('MD1-CRS-v1')},key,row.body.toUint8Array())
+  const prior=JSON.parse(decodeText.decode(plain))
+  guard(Object.keys(prior).length===1&&prior[course]&&Object.keys(prior[course]).length)
+  return prior
+ }
+ const before=await readMap(await ref.get({source:'server'}))
+ check()
+ const {next,added,count,total}=addLessons(before,course,lines,known)
+ const summary=total+' lectures · '+count+' unique questions · '+added+' new links'
+ const body=enc.encode(JSON.stringify(next))
+ guard(body.length<490000)
+ let packet
+ if(amb){
+  const {iv,ciphertext}=await seal(key,'r18',lessonPurpose,body)
+  const bytes=new Uint8Array(12+ciphertext.length);bytes.set(iv);bytes.set(ciphertext,12)
+  packet={v:1,sealed:b64(bytes)}
+ }else{
+  const iv=crypto.getRandomValues(new Uint8Array(12))
+  const cipher=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:enc.encode('MD1-CRS-v1')},key,body)
+  const blob=x=>window.firebase.firestore.Blob.fromUint8Array(x)
+  packet={iv:blob(iv),body:blob(new Uint8Array(cipher))}
+ }
+ check()
+ guard(JSON.stringify(await readMap({exists:true,data:()=>packet}))===JSON.stringify(next))
+ async function publish(){
+  check();guard(added>0)
+  if(amb){
+   const current=await categoryKey(check)
+   const bytes=decode64(packet.sealed)
+   await open(current,'r18',lessonPurpose,{iv:bytes.slice(0,12),ciphertext:bytes.slice(12)})
+  }
+  check()
+  await store.runTransaction(async tx=>{
+   check()
+   if(!amb){
+    const meta=(await tx.get(policy)).data()
+    guard(meta.enabled&&meta.count===known.size&&meta.version===version&&meta.index===releaseIndex&&await hash(meta.secret)===releaseDigest)
+   }
+   const previous=await readMap(await tx.get(ref))
+   check()
+   guard(JSON.stringify(previous)===JSON.stringify(before))
+   if(amb)tx.set(ref,packet)
+   else tx.update(ref,packet)
+  })
+  check()
+  const verified=await readMap(await ref.get({source:'server'}))
+  check();guard(JSON.stringify(verified)===JSON.stringify(next))
+ }
+ return {added,summary,publish}
+}
+function enableLessons(u,check){
+ lectures.hidden=false
+ const lock=value=>{for(const input of [lessonData,lessonBank,lessonCourse,inspectLessons])input.disabled=value}
+ lock(false)
+ lessonBank.onchange=lessonCourse.onchange=lessonData.oninput=clearLessons
+ inspectLessons.onclick=async()=>{
+  clearLessons()
+  const bank=lessonBank.value,course=lessonCourse.value,lines=lessonData.value
+  const guardInput=()=>{check();guard(u.emailVerified&&bank===lessonBank.value&&course===lessonCourse.value&&lines===lessonData.value)}
+  const current=()=>{try{guardInput();return true}catch{return false}}
+  lock(true);lessonStatus.textContent='Checking active bank and earlier links…'
+  try{
+   const {added,summary,publish}=await verifyLessons(u,bank,course,lines,guardInput)
+   guardInput()
+   const title=(bank==='amboss'?'AMBOSS':'UWorld')+' · '+course+' · '+summary
+   lessonStatus.textContent=title+(added?' · Ready to publish':' · Already saved')
+   if(!added)return
+   saveLessons.hidden=saveLessons.disabled=false
+   saveLessons.onclick=async()=>{
+    guardInput();lock(true);saveLessons.disabled=true;lessonStatus.textContent='Saving encrypted links…'
+    try{
+     await publish();guardInput()
+     clearLessons();lessonStatus.textContent='Server readback verified · '+title
+    }catch{
+     if(current()){clearLessons();lessonStatus.textContent='Could not confirm the update. Verify the selection again.'}
+    }finally{if(current())lock(false)}
+   }
+  }catch{
+   if(current())lessonStatus.textContent='Check the selected bank, lecture names, IDs and active release. No changes saved.'
+  }finally{if(current())lock(false)}
+ }
+}
+
 let generation=0
 auth.onAuthStateChanged(async u=>{
  if(stopped)return
  const g=++generation
+ clearLessons();lectures.hidden=true;lessonData.value=''
+ lessonBank.onchange=lessonCourse.onchange=lessonData.oninput=inspectLessons.onclick=null
  clearCategories()
  categoryPanel.hidden=true;categoryFile.value='';categoryFile.disabled=false;verifyCategories.disabled=true
  categoryFile.onchange=verifyCategories.onclick=null
@@ -304,6 +492,7 @@ auth.onAuthStateChanged(async u=>{
  if(auth.currentUser!==u||g!==generation)return
  const check=()=>guard(!stopped&&auth.currentUser===u&&g===generation)
  enableCategories(u,check)
+ enableLessons(u,check)
  panel.hidden=false
  ratings.onchange=()=>{clearPrivate();prepared.textContent='';prepare.disabled=!ratings.files[0]}
  prepare.onclick=async()=>{

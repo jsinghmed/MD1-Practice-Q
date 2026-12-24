@@ -272,6 +272,42 @@ function categoryGroups(catalog,data){
  return groups
 }
 
+// A module is a view onto the active release. Only released IDs can contribute.
+function courseGroups(catalog,curriculum){
+ const courses=new Map()
+ if(!Array.isArray(curriculum?.courses))return courses
+ for(const course of curriculum.courses){
+  const name=course?.label
+  if(typeof name!=='string'||!name.trim()||courses.has(name)||!Array.isArray(course.lectures))continue
+  const group={title:'Lectures',course:name,members:new Map(),labels:[],short:[],counts:[]}
+  const codes=new Set()
+  for(const lecture of course.lectures){
+   const {code,title,ids}=lecture||{}
+   if(typeof code!=='string'||!code.trim()||codes.has(code)||typeof title!=='string'||!title.trim()||!Array.isArray(ids))continue
+   const valid=new Set(ids.filter(id=>catalog.has(id)))
+   if(!valid.size)continue
+   codes.add(code)
+   const n=group.labels.length
+   group.labels.push(title)
+   group.counts.push(valid.size)
+   // Only a subject and lecture number are safe before review.
+   const prefix=title.match(/^((?:anatomy|gross anatomy|physiology|histology|embryology|biochemistry|cell biology|genetics|medical genetics|molecular genetics|ICM|ethics|PBMR|SDOH|TBL|CB|MG|[APHEB])\s*(?:lecture\s*)?\d+[a-z]?(?:\s*[,&/–-]\s*\d+[a-z]?)*)\s*(?:[·.:—–-]|$)/i)
+   const number=code.match(/\d+[a-z]?$/i)?.[0]
+   group.short.push(prefix?.[1]||(number?'Lecture '+number:'Lecture'))
+   for(const id of valid){
+    if(!group.members.has(id))group.members.set(id,[])
+    group.members.get(id).push(n)
+   }
+  }
+  if(group.members.size)courses.set(name,group)
+ }
+ return courses
+}
+function courseCoverage(group){
+ const n=group.labels.length,total=group.members.size
+ return n+(n===1?' lecture':' lectures')+' · '+total.toLocaleString('en-US')+(total===1?' question':' unique questions')
+}
+
 // Automatic suggestions are extracts, never generated clinical content.
 // Only the visible stem and its attending tip can contribute to a suggestion.
 function suggestedMarks(q){
@@ -553,6 +589,27 @@ main>.line:first-child>.tool,.step{white-space:nowrap;flex:none}
 .categoryPanel>.line:last-child{border-top:1px solid var(--line);padding-bottom:calc(13px + env(safe-area-inset-bottom))}
 .questionCategories{border-top:1px solid var(--line);padding:12px 18px;color:#516272;font-size:13px}
 .questionCategories summary{cursor:pointer;font-weight:600}.questionCategories p{margin-top:6px}
+.studyScope{margin-top:18px;display:grid;grid-template-columns:minmax(210px,32%) 1fr;align-items:center}
+.studyScope>label{display:flex;gap:12px;align-items:center;padding:14px 18px;border-right:1px solid var(--line)}
+.studyScope>label b{white-space:nowrap;font-size:13px}
+.studyScope select{color:#174c7e;background:#f6faff;font-weight:600;cursor:pointer;padding-inline:8px}
+.scopeDetail{min-width:0}.scopeDetail>b{display:block;padding:11px 18px;font-size:13px;font-weight:400;color:#4b6176}
+.scopeDetail .categoryLink{border:none;padding:10px 18px;font-size:15px;font-weight:600}
+.scopeDetail .categoryLink small{font-weight:400}
+.scopeDetail .categoryLink .tag{max-width:52%}
+.studyScope+.columns{margin-top:18px}.buildTabs:has(+.studyScope){margin-bottom:0}
+.lectureNote{padding:9px var(--gutter);font-size:13px;color:#11646d;background:#f1f8f8;border-bottom:1px solid #e1ecee}
+.lectureNote button{padding:2px 0;width:100%;text-align:left;justify-content:flex-start;gap:8px}
+.lectureNote button svg:last-child{margin-left:auto}
+.lectureNote button[aria-expanded="true"] svg:last-child{transform:rotate(180deg)}
+.lectureNote p+p,.lectureNote button+p{margin-top:5px}
+@media(max-width:900px){.studyScope{grid-template-columns:260px 1fr}.scopeDetail .categoryLink .tag{max-width:38%}}
+@media(max-width:680px){
+ .studyScope{display:block;margin-top:12px}
+ .studyScope>label{padding:11px 15px;border-right:none;border-bottom:1px solid var(--line)}
+ .scopeDetail .categoryLink,.scopeDetail>b{padding:10px 15px}
+ .studyScope select{font-size:16px}.lectureNote{font-size:12px}
+}
 @media(max-width:680px),(max-height:540px){
  .panel.categoryPanel{--pad:16px}.categoryPanel>.line,.categorySummary,.categorySearch{padding-bottom:9px}
  .categoryPanel>.line{padding-top:8px}.categorySearch input{font-size:16px}
@@ -717,7 +774,7 @@ main>.line:first-child>.tool,.step{white-space:nowrap;flex:none}
 @media(min-width:1440px){.reader .exam .studyHelp{display:flex}}
 
 `
-export async function launch({uid,key,privateKey,store,allowed,onReady,onExit,testIndex,displayName="",labs=[],readLevels,readCategories}){
+export async function launch({uid,key,privateKey,store,allowed,onReady,onExit,testIndex,displayName="",labs=[],readLevels,readCategories,curriculum,course=''}){
  if(!allowed()||!uid||uid.includes('/')||key.extractable||privateKey.extractable)throw Error('Access')
  const host=document.createElement('dialog'),root=host.appendChild(document.createElement('div')).attachShadow({mode:'closed'})
  host.style='padding:0;border:none;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;background:#f3f4f6;overflow:hidden'
@@ -728,7 +785,7 @@ export async function launch({uid,key,privateKey,store,allowed,onReady,onExit,te
  const path='ambossNotes/'+uid+'/sessions/current'
  const api=archive({key,release,assertAccess:check,read:p=>store.read(p)})
  let alive=true,epoch=0,revision=0,tick,editorTimer,request,back,indicator,notice,pop,active,clockStop
- let state,index,byId,stems,groups=[],railClosed=true,fontSize=16
+ let state,index,byId,stems,groups=[],courses,railClosed=true,fontSize=16
  let metadataView,loadingCatalog
  const levelRequest=optionalIndex(readLevels),categoryRequest=optionalIndex(readCategories)
  let pending=Promise.resolve(),dirty=false,problem='',version=0,urls=[],questions=new Map(),pictures=new Map()
@@ -856,27 +913,57 @@ export async function launch({uid,key,privateKey,store,allowed,onReady,onExit,te
   for(const t of state.tests)if(t.done||!t.timed)Object.assign(a,t.responses)
   return a
  }
+ // Module and lecture filters affect new sessions only. Previous tests and
+ // the Notebook always reopen their original question IDs.
+ const scopeCount=()=>course?courses.get(course)?.members.size||0:index.length
+ function scopePicker(parent,change){
+  const bar=el(parent,'div','','paper studyScope')
+  const field=el(bar,'label')
+  el(field,'b','Question bank')
+  const select=label(el(field,'select'),'Question bank')
+  select.add(new Option('Full bank',''))
+  for(const name of courses.keys())select.add(new Option(name,name))
+  if(course&&!courses.has(course)){
+   const missing=new Option('Module unavailable',course)
+   missing.disabled=true;select.add(missing)
+  }
+  select.value=course
+  select.onchange=()=>{
+   if(select.selectedIndex<0||select.options[select.selectedIndex].disabled)return
+   course=select.value
+   change()
+  }
+  return el(bar,'div','','scopeDetail')
+ }
  function dash(all=false){
   const m=top(all?'Session History':'Qbank');active=null
   if(!all){
    el(m,'h1','Qbank')
+   if(courses.size||course){
+    const detail=scopePicker(m,()=>dash())
+    const g=courses.get(course)
+    if(g)el(detail,'b',courseCoverage(g))
+    else if(course)el(detail,'b','No lecture matches are available for this module.')
+    else el(detail,'b','Choose a module to practice by lecture.')
+   }
    const tile=btn(m,'',()=>builder(),'paper tile','Create a Qbank Session')
+   tile.disabled=!scopeCount()
    const art=el(tile,'span','','art');art.setAttribute('aria-hidden','true')
    art.innerHTML='<svg viewBox="0 0 180 140" fill="none"><ellipse fill="#eef0fc" cx="90" cy="74" rx="78" ry="49"/><path fill="#54bda7" d="M153 18l-7 6 9 3zM28 113l-8 8 11 1z"/><path stroke="#344657" stroke-width="7" d="M50 16v24a28 28 0 0 0 56 0V16M78 68v34a24 24 0 0 0 48 0V78"/><path stroke="#5bc7ad" stroke-width="3.6" d="M50 31v9a28 28 0 0 0 56 0v-9M78 68v34a24 24 0 0 0 48 0V78"/><path stroke="#344657" stroke-width="8" d="M50 16l5-3m51 3-5-3"/><circle fill="#fff" stroke="#344657" stroke-width="4" cx="126" cy="66" r="15"/><circle fill="#75d4be" stroke="#344657" stroke-width="3" cx="126" cy="66" r="8"/><path stroke="#ebb77b" stroke-width="2" d="M81 10v15m-7-7h14M25 44v10m-5-5h10"/></svg>'
    const txt=el(tile,'span','','intro')
    el(txt,'strong','Create a Qbank Session')
-   el(txt,'span','Build a study or exam session from '+index.length.toLocaleString('en-US')+' Step 1 questions. Filter by previous answers, images and marks, or enter specific question IDs.')
+   el(txt,'span',course?'Build a study or exam session for '+course+'. Choose lectures, filter by previous answers or enter question IDs.':'Build a study or exam session from '+index.length.toLocaleString('en-US')+' Step 1 questions. Filter by previous answers, images and marks, or enter specific question IDs.')
    icon(el(tile,'span','','arrow'),'arrow')
   }
   const head=el(m,'div','','line historyTitle')
   el(head,all?'h1':'h2','Session History')
   if(!all&&state.tests.length>5)icon(btn(head,'See all',()=>dash(true),'link'),'right',true)
   const box=el(m,'section','','paper')
-  el(box,'h3',all?'All question sessions':'Latest question sessions')
+  el(box,'h3',all?'All question sessions':course?'Latest sessions across all modules':'Latest question sessions')
   if(!state.tests.length)el(box,'p','Your saved sessions will appear here.','pad')
   state.tests.map((t,i)=>({t,i})).sort((a,b)=>(b.t.updated||0)-(a.t.updated||0)||b.i-a.i).slice(0,all?undefined:5).forEach(({t,i})=>{
    const row=el(box,'div','','historyRow'),line=el(row,'div','','line')
-   const l=el(line,'span');el(l,'b',mode(t)+' · ');l.append(title(t))
+   const l=el(line,'span');el(l,'b',(t.course?t.course+' · ':'')+mode(t)+' · ');l.append(title(t))
    const more=btn(line,'•••',()=>{
     const panel=overlay('Session #'+(i+1))
     el(panel,'p',title(t));el(panel,'h4','Question IDs')
@@ -949,6 +1036,7 @@ export async function launch({uid,key,privateKey,store,allowed,onReady,onExit,te
    check();if(gen!==epoch)return
    groups=[];index=catalog
    byId=new Map(index.map(x=>[x.id,x]));revision=doc?.rev||0;state=saved
+   courses=courseGroups(byId,curriculum)
    supplements(catalog)
    problem='';dirty=false;active=null
    if(Number.isInteger(testIndex)&&state.tests[testIndex]){active=state.tests[testIndex];testIndex=null;await show()}else dash()
@@ -967,6 +1055,10 @@ export async function launch({uid,key,privateKey,store,allowed,onReady,onExit,te
   icon(btn(head,'Reset',()=>builder(),'tool'),'reset')
   const tab=el(main,'div','','group buildTabs')
   const standard=btn(tab,'Standard',()=>swap(false)),custom=btn(tab,'Custom',()=>swap(true))
+  const scope=courses.size||course?scopePicker(main,()=>{
+   if(!countEdited)count.value=Math.min(20,scopeCount()||index.length)
+   lectureFilter();refresh()
+  }):null
   const grid=el(main,'div','','columns')
   const left=el(grid,'section','','paper'),right=el(grid,'section','','paper')
   el(left,'h3','Set session topics');el(right,'h3','Session criteria')
@@ -1016,15 +1108,27 @@ export async function launch({uid,key,privateKey,store,allowed,onReady,onExit,te
   search.oninput=()=>{if(!search.value.trim())request?.abort();refresh()}
   fold(left,'Exams','USMLE Step 1',body=>el(body,'small','This bank covers USMLE Step 1.'))
   const picked=new Map(),groupArea=el(left,'div')
-  let categoryPool=[],searchPending=false
+  let categoryPool=[],searchPending=false,lectures
   const number=n=>n.toLocaleString('en-US')
   const accepts=(row,g,values)=>!values.size||g.members.get(row.id)?.some(n=>values.has(n))
-  const acceptsOthers=(row,except)=>groups.every(g=>g===except||accepts(row,g,picked.get(g)))
-  function addCategory(group){
+  const inModule=row=>!course||lectures?.members.has(row.id)
+  const acceptsOthers=(row,except)=>
+   (!lectures||lectures===except||accepts(row,lectures,picked.get(lectures)))&&
+   (customMode||groups.every(g=>g===except||accepts(row,g,picked.get(g))))
+  function lectureFilter(){
+   if(!scope)return
+   picked.delete(lectures)
+   lectures=courses.get(course)
+   scope.replaceChildren()
+   if(lectures)addCategory(lectures,scope)
+   else el(scope,'b',course?'No lecture matches are available for this module.':'Choose a module to filter by lecture.')
+  }
+  lectureFilter()
+  function addCategory(group,target=groupArea){
    picked.set(group,new Set())
    const {title,labels,members,counts}=group
-   const coverage=number(members.size)+' of '+number(index.length)+' mapped'
-   const link=btn(groupArea,'',choose,'foldToggle categoryLink',title)
+   const coverage=group===lectures?courseCoverage(group):number(members.size)+' of '+number(index.length)+' mapped'
+   const link=btn(target,'',choose,'foldToggle categoryLink',title)
    link.setAttribute('aria-haspopup','dialog')
    const name=el(link,'div',title),tag=el(link,'span')
    el(name,'small',coverage);icon(link,'right',true)
@@ -1046,10 +1150,10 @@ export async function launch({uid,key,privateKey,store,allowed,onReady,onExit,te
     const summary=el(box,'div','','categorySummary'),status=el(summary,'b')
     status.setAttribute('role','status')
     const unmapped=index.length-members.size
-    el(summary,'small',coverage+(unmapped?' · '+number(unmapped)+' unmapped. Leave all boxes unchecked to include both.':''))
+    el(summary,'small',group===lectures?course+' · Select any combination. Shared questions count once.':coverage+(unmapped?' · '+number(unmapped)+' unmapped. Leave all boxes unchecked to include both.':''))
     const head=el(box,'h4','Include questions from','line');el(head,'span','Available')
     const list=el(box,'div','','categoryList'),rows=[]
-    list.style.height=Math.min(344,labels.length*50)+'px'
+    if(group!==lectures)list.style.height=Math.min(344,labels.length*50)+'px'
     for(const [i,text] of labels.entries()){
      const row=el(list,'label'),check=label(el(row,'input'),text)
      check.type='checkbox';check.checked=draft.has(i);check.disabled=!counts[i]
@@ -1058,7 +1162,7 @@ export async function launch({uid,key,privateKey,store,allowed,onReady,onExit,te
      rows.push({row,check,total})
      check.onchange=()=>{if(check.checked)draft.add(i);else draft.delete(i);summaryText()}
     }
-    const none=el(list,'p','No matching categories.','pad')
+    const none=el(list,'p',group===lectures?'No matching lectures.':'No matching categories.','pad')
     const actions=el(box,'div','','line')
     const reset=icon(btn(actions,'Reset',()=>{
      draft.clear();input.value=''
@@ -1073,7 +1177,7 @@ export async function launch({uid,key,privateKey,store,allowed,onReady,onExit,te
      reset.disabled=!input.value&&!draft.size
     }
     function recount(){
-     candidates=categoryPool.filter(row=>acceptsOthers(row,group)&&(!selectedLevels.size||selectedLevels.has(row.hammerLevel||0)))
+     candidates=categoryPool.filter(row=>acceptsOthers(row,group)&&(customMode||!selectedLevels.size||selectedLevels.has(row.hammerLevel||0)))
      const live=labels.map(()=>0)
      for(const row of candidates)for(const i of members.get(row.id)||[])live[i]++
      rows.forEach(({check,total},i)=>{
@@ -1124,7 +1228,7 @@ export async function launch({uid,key,privateKey,store,allowed,onReady,onExit,te
   const intro=el(left,'div','','pad')
   function showGroups(){
    if(!groups.length||groupArea.childElementCount)return
-   groups.forEach(addCategory)
+   groups.forEach(g=>addCategory(g))
    keywordBlock.className='keywordBlock'
    keywordBlock.prepend(el(keywordBlock,'h4','Keyword presets','keywordTitle'))
    keywordBlock.querySelectorAll('.foldToggle').forEach((b,i)=>{
@@ -1177,8 +1281,9 @@ export async function launch({uid,key,privateKey,store,allowed,onReady,onExit,te
   }
   const marked=toggle('Marked questions only'),images=toggle('Questions with images only'),notes=toggle('Questions with notes only')
   const count=field(fields,'Question count','number')
-  Object.assign(count,{min:1,max:100,value:Math.min(20,index.length),step:1})
-  count.oninput=refresh
+  let countEdited=false
+  Object.assign(count,{min:1,max:100,value:Math.min(20,scopeCount()||index.length),step:1})
+  count.oninput=()=>{countEdited=true;refresh()}
   const availability=el(count.parentNode,'span','','availability')
   el(count.parentNode,'small','Max 100 questions per session')
   const customFields=el(right,'div')
@@ -1218,11 +1323,17 @@ export async function launch({uid,key,privateKey,store,allowed,onReady,onExit,te
    warn.textContent=''
    if(customMode){
     const input=[...new Set(ids.value.split(/[\s,;]+/).filter(Boolean))]
-    matched=input.filter(x=>byId.has(x))
-    idCount.textContent=matched.length+' / 100'+(input.length>matched.length?' · '+(input.length-matched.length)+' unavailable':'')
+    const valid=input.filter(id=>byId.has(id))
+    const eligible=valid.map(id=>byId.get(id)).filter(inModule)
+    searchPending=false
+    categoryPool=input.length?eligible:index.filter(inModule)
+    matched=eligible.filter(row=>acceptsOthers(row)).map(row=>row.id)
+    pop?.recount?.()
+    idCount.textContent=matched.length+' / 100'+(input.length>valid.length?' · '+(input.length-valid.length)+' unavailable':'')+(valid.length>matched.length?' · '+(valid.length-matched.length)+' outside the selected module or lectures':'')
     if(matched.length>100)warn.textContent='Use up to 100 IDs.'
    }else{
     matched=index.filter(row=>{
+     if(!inModule(row))return false
      const {id,figure,table}=row,r=recent[id]
      if((marked()&&!state.flags[id])||(images()&&!figure)||(notes()&&!state.notes[id]))return false
      if(prev&&!prev.list.includes(id))return false
@@ -1232,7 +1343,7 @@ export async function launch({uid,key,privateKey,store,allowed,onReady,onExit,te
      if(!needs)return id===q
      return stems&&terms.some(term=>stems.get(id)?.toLowerCase().includes(term))
     })
-    if(groups.length){
+    if(lectures||groups.length){
      categoryPool=matched;searchPending=needs&&!stems
      matched=categoryPool.filter(row=>acceptsOthers(row))
      pop?.recount?.()
@@ -1251,7 +1362,7 @@ export async function launch({uid,key,privateKey,store,allowed,onReady,onExit,te
     matched=matched.map(x=>x.id)
     availability.textContent=needs&&!stems?'Search not ready':'of '+matched.length.toLocaleString('en-US')+' available'
     if(!count.value||!count.checkValidity())warn.textContent='Choose 1–100 questions.'
-    else if(!matched.length&&!(needs&&!stems))warn.textContent='No questions match these filters.'
+    else if(!matched.length&&!(needs&&!stems))warn.textContent=lectures&&pool==='Not yet answered'?'No matches. Set Status to All to include answered questions.':'No questions match these filters.'
     else if(matched.length&&matched.length<+count.value)warn.textContent='Starting with all '+matched.length+' matches.'
    }
    start.disabled=working||!!problem||!matched.length||(customMode?matched.length>100:!count.value||!count.checkValidity())
@@ -1272,6 +1383,7 @@ export async function launch({uid,key,privateKey,store,allowed,onReady,onExit,te
    }
    const now=Date.now()
    active={title:name.value.trim()||suggestion,created:now,list,timed,pos:0,responses:{},draft:{},end:timed?now+90000*list.length:0,done:false}
+   if(course)active.course=course
    state.tests.push(active);save();show()
   }
   metadataView=kind=>{if(kind==='levels')showLevels();else showGroups();refresh()}
@@ -1466,6 +1578,30 @@ export async function launch({uid,key,privateKey,store,allowed,onReady,onExit,te
    let selected=exam?r?.letter||t.draft[id]:tried.at(-1)||(!r?t.draft[id]:null)
    let ready=false
    const media=[],struck=new Set(t.cross?.[id]||[])
+   const tags=[]
+   for(const group of courses.values()){
+    const refs=group.members.get(id)
+    if(refs)tags.push({short:group.course+' · '+refs.map(i=>group.short[i]).join(', '),full:refs.map(i=>group.course+' · '+group.labels[i])})
+   }
+   const lectureBar=tags.length?el(card,'div','','lectureNote'):null
+   function titles(){
+    for(const tag of tags)for(const title of tag.full)el(lectureBar,'p',title)
+   }
+   if(lectureBar){
+    const heading=tags.map(t=>t.short).join(' / ')
+    if(reveal)titles()
+    else if(exam)el(lectureBar,'b',heading)
+    else{
+     const b=icon(btn(lectureBar,heading,()=>{
+      const expand=b.getAttribute('aria-expanded')!=='true'
+      b.setAttribute('aria-expanded',String(expand))
+      if(expand)titles()
+      else lectureBar.querySelectorAll('p').forEach(p=>p.remove())
+     }),'book')
+     b.title='Show or hide lecture topics'
+     b.setAttribute('aria-expanded','false');icon(b,'more',true)
+    }
+   }
    const textBox=el(card,'div','','stem')
    const official=(q.stem.marks||[]).filter(s=>s?.trim().length>1&&q.stem.text.includes(s))
    const marks=exam?[]:official.length?official:suggestedMarks(q)
@@ -1821,6 +1957,7 @@ export async function launch({uid,key,privateKey,store,allowed,onReady,onExit,te
     if(reveal){tipContent.replaceChildren();help.querySelector('.clinician')?.remove()}
     setHelp(true)
     if(reveal){
+     if(lectureBar){lectureBar.replaceChildren();titles()}
      // A caption can contain a diagnosis. Add it only once the key is open.
      for(const [pos,fig] of [...textBox.querySelectorAll('figure')].entries()){
       const cap=stemPictures[pos]?.caption
