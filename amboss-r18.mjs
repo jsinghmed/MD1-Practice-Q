@@ -878,7 +878,7 @@ export async function launch({uid,key,privateKey,store,allowed,onReady,onExit,te
    const value=input.value.trim()
    if(tab){if(byId.has(value))return builder(value)}
    else{
-    const pos=active.list.findIndex(id=>id===value||stems?.get(id)?.toLowerCase().includes(value.toLowerCase())||questions.get(id)?.stem.text.toLowerCase().includes(value.toLowerCase()))
+    const pos=active.list.findIndex(id=>id===value||stems?.get(id)?.toLowerCase().includes(value.toLowerCase())||(questions.has(id)&&questionText(questions.get(id).stem).toLowerCase().includes(value.toLowerCase())))
     if(pos!==-1)return jump(pos)
    }
    input.setCustomValidity(tab?'Enter a valid Step 1 question ID.':'Enter an ID or text from a loaded question.');input.reportValidity()
