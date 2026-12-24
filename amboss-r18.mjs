@@ -291,7 +291,7 @@ function courseGroups(catalog,curriculum){
    group.labels.push(title)
    group.counts.push(valid.size)
    // Never derive the short label from the clinical topic.
-   const dated=title.match(/^(Anatomy|Physiology|Biochemistry|Histology|Embryology|Cell Biology|Genetics|Medical Genetics|Molecular Genetics|ICM|PBMR|SDOH|Ethics) · ((?:(?:01|03|05|07|08|10|12)-(?:0[1-9]|[12]\d|3[01])|(?:04|06|09|11)-(?:0[1-9]|[12]\d|30)|02-(?:0[1-9]|[12]\d))) · \S.*$/)
+   const dated=title.match(/^(Anatomy|Physiology|Biochemistry|Histology|Embryology|Cell Biology|Genetics|Medical Genetics|Molecular Genetics|TBL|ICM|PBMR|SDOH|Ethics) · ((?:(?:01|03|05|07|08|10|12)-(?:0[1-9]|[12]\d|3[01])|(?:04|06|09|11)-(?:0[1-9]|[12]\d|30)|02-(?:0[1-9]|[12]\d))) · \S.*$/)
    const prefix=title.match(/^((?:anatomy|gross anatomy|physiology|histology|embryology|biochemistry|cell biology|genetics|medical genetics|molecular genetics|ICM|ethics|PBMR|SDOH|TBL|CB|MG|[APHEB])\s*(?:lecture\s*)?\d+[a-z]?(?:\s*[,&/–-]\s*\d+[a-z]?)*)\s*(?:[·.:—–-]|$)/i)
    const number=code.match(/\d+[a-z]?$/i)?.[0]
    group.short.push(dated?dated[1]+' · '+dated[2]:prefix?.[1]||(number?'Lecture '+number:'Lecture'))

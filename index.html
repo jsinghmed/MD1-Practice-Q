@@ -7770,7 +7770,7 @@ const enc=new TextEncoder()
 const hash=async s=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',enc.encode(s)))].map(b=>b.toString(16).padStart(2,'0')).join('')
 let enabled=false,version=0,step1Only=false
 // The main document owns Pomodoro, including its existing YouTube player.
-const studyURL='./usmle-crs.html?ui=step1-15-md1'
+const studyURL='./usmle-crs.html?ui=step1-16-md1'
 let privateFrame=null,previousFocus=null,parked=null
 function prefetchStudy(){
  if(!enabled||parked||privateFrame||document.getElementById('jjStudyHint')||navigator.connection?.saveData)return

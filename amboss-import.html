@@ -312,7 +312,7 @@ function clearLessons(){
 }
 function validTitle(title,course){
  const numbered=/^[a-zA-Z ]+ [1-9][0-9]* · \S/.test(title)
- const dated=course!=='MD1 · CRS'&&/^(Anatomy|Physiology|Biochemistry|Histology|Embryology|Cell Biology|Genetics|Medical Genetics|Molecular Genetics|ICM|PBMR|SDOH|Ethics) · ((?:(?:01|03|05|07|08|10|12)-(?:0[1-9]|[12]\d|3[01])|(?:04|06|09|11)-(?:0[1-9]|[12]\d|30)|02-(?:0[1-9]|[12]\d))) · \S.*$/.test(title)
+ const dated=course!=='MD1 · CRS'&&/^(Anatomy|Physiology|Biochemistry|Histology|Embryology|Cell Biology|Genetics|Medical Genetics|Molecular Genetics|TBL|ICM|PBMR|SDOH|Ethics) · ((?:(?:01|03|05|07|08|10|12)-(?:0[1-9]|[12]\d|3[01])|(?:04|06|09|11)-(?:0[1-9]|[12]\d|30)|02-(?:0[1-9]|[12]\d))) · \S.*$/.test(title)
  return (numbered||dated)&&title.length<=200&&!/[<>|\u0000-\u001f\u007f]/.test(title)
 }
 function lessonCode(title){

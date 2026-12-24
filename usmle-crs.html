@@ -588,7 +588,7 @@ async function bankNavigate(url){
  if(cloud?.since)await Promise.race([runSync(cloud),new Promise(resolve=>setTimeout(resolve,850))])
  if(generation!==current)return
  const next=new URL(url,location.href)
- next.searchParams.set('ui','step1-15-md1')
+ next.searchParams.set('ui','step1-16-md1')
  if(window.JJEmbedded)location.replace(next.href);else location.assign(next.href)
 }
 const url='https://jj-qbank-default-rtdb.firebaseio.com'
@@ -1936,7 +1936,7 @@ function ownerDashboard(g,access,legacySeed){
   if(!ok()||!(await base.root.child('amboss/r18/active').get()).exists())return []
   if(!ok())return []
   if(!amboss){amboss=true;if(year==='Full banks')drawCards()}
-  const mod=await import('./amboss-r18.mjs?v=lectures26')
+  const mod=await import('./amboss-r18.mjs?v=lectures26b')
   const {store,privateKey,key:bankKey}=await mod.connect(base,account,ok)
   // Optional and independent of test history. A missing map cannot unlock a course.
   if(!curriculum)loadLectures(bankKey).then(value=>{
@@ -2000,7 +2000,7 @@ function ownerDashboard(g,access,legacySeed){
    if(!/^MD1 · (CRS|FBS|MSK)$/.test(label))return null
    const lectures=[]
    for(const [title,ids] of Object.entries(rows).sort(([a],[b])=>a.localeCompare(b,'en',{numeric:true}))){
-    const dated=label!=='MD1 · CRS'&&/^(Anatomy|Physiology|Biochemistry|Histology|Embryology|Cell Biology|Genetics|Medical Genetics|Molecular Genetics|ICM|PBMR|SDOH|Ethics) · ((?:(?:01|03|05|07|08|10|12)-(?:0[1-9]|[12]\d|3[01])|(?:04|06|09|11)-(?:0[1-9]|[12]\d|30)|02-(?:0[1-9]|[12]\d))) · \S.*$/.test(title)
+    const dated=label!=='MD1 · CRS'&&/^(Anatomy|Physiology|Biochemistry|Histology|Embryology|Cell Biology|Genetics|Medical Genetics|Molecular Genetics|TBL|ICM|PBMR|SDOH|Ethics) · ((?:(?:01|03|05|07|08|10|12)-(?:0[1-9]|[12]\d|3[01])|(?:04|06|09|11)-(?:0[1-9]|[12]\d|30)|02-(?:0[1-9]|[12]\d))) · \S.*$/.test(title)
     if((!dated&&!/^[a-zA-Z ]+ [1-9][0-9]* · \S/.test(title))||title.length>200||/[<>|\u0000-\u001f\u007f]/.test(title)||!Array.isArray(ids)||!ids.length||ids.some(i=>typeof i!=='string'||!/^\d+$/.test(i)))continue
     lectures.push({code:dated?title:title.split(' · ')[0],title,ids})
    }
@@ -2012,7 +2012,7 @@ function ownerDashboard(g,access,legacySeed){
   if(opening||!ok())return
   opening=true
   try{
-   const {launch,connect}=await import('./amboss-r18.mjs?v=lectures26')
+   const {launch,connect}=await import('./amboss-r18.mjs?v=lectures26b')
    const connection=await connect(await database(),account,ok)
    if(!ok())return
    if(!curriculum)curriculum=await loadLectures(connection.key)
