@@ -588,7 +588,7 @@ async function bankNavigate(url){
  if(cloud?.since)await Promise.race([runSync(cloud),new Promise(resolve=>setTimeout(resolve,850))])
  if(generation!==current)return
  const next=new URL(url,location.href)
- next.searchParams.set('ui','step1-13-md1')
+ next.searchParams.set('ui','step1-14-crs')
  if(window.JJEmbedded)location.replace(next.href);else location.assign(next.href)
 }
 const url='https://jj-qbank-default-rtdb.firebaseio.com'
@@ -2561,6 +2561,7 @@ function listLectures(){
  summary.replaceChildren();summary.hidden=!(uwSession?.central&&!fullMode)
  if(!summary.hidden){
   const subject=$('#subject').value,course=$('#moduleFilter')?.value
+  if(course==='MD1 · CRS')rows.sort((a,b)=>a.topic.localeCompare(b.topic,'en',{numeric:true}))
   const count=items=>new Set(items.flatMap(x=>x.ids).filter(id=>matches(id,st))).size
   const n=count(rows),noun=n===1?' question':' questions'
   summary.append((course||'Full UWorld')+' · '+n+noun+' in '+rows.length+' '+(course?(rows.length===1?'lecture':'lectures'):(rows.length===1?'topic group':'topic groups')))
