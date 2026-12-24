@@ -290,10 +290,11 @@ function courseGroups(catalog,curriculum){
    const n=group.labels.length
    group.labels.push(title)
    group.counts.push(valid.size)
-   // Only a subject and lecture number are safe before review.
+   // Never derive the short label from the clinical topic.
+   const dated=title.match(/^(Anatomy|Physiology|Biochemistry|Histology|Embryology|Cell Biology|Genetics|Medical Genetics|Molecular Genetics|ICM|PBMR|SDOH|Ethics) · ((?:(?:01|03|05|07|08|10|12)-(?:0[1-9]|[12]\d|3[01])|(?:04|06|09|11)-(?:0[1-9]|[12]\d|30)|02-(?:0[1-9]|[12]\d))) · \S.*$/)
    const prefix=title.match(/^((?:anatomy|gross anatomy|physiology|histology|embryology|biochemistry|cell biology|genetics|medical genetics|molecular genetics|ICM|ethics|PBMR|SDOH|TBL|CB|MG|[APHEB])\s*(?:lecture\s*)?\d+[a-z]?(?:\s*[,&/–-]\s*\d+[a-z]?)*)\s*(?:[·.:—–-]|$)/i)
    const number=code.match(/\d+[a-z]?$/i)?.[0]
-   group.short.push(prefix?.[1]||(number?'Lecture '+number:'Lecture'))
+   group.short.push(dated?dated[1]+' · '+dated[2]:prefix?.[1]||(number?'Lecture '+number:'Lecture'))
    for(const id of valid){
     if(!group.members.has(id))group.members.set(id,[])
     group.members.get(id).push(n)
@@ -1581,7 +1582,7 @@ export async function launch({uid,key,privateKey,store,allowed,onReady,onExit,te
    const tags=[]
    for(const group of courses.values()){
     const refs=group.members.get(id)
-    if(refs)tags.push({short:group.course+' · '+refs.map(i=>group.short[i]).join(', '),full:refs.map(i=>group.course+' · '+group.labels[i])})
+    if(refs)tags.push({short:group.course+' · '+[...new Set(refs.map(i=>group.short[i]))].join(', '),full:refs.map(i=>group.course+' · '+group.labels[i])})
    }
    const lectureBar=tags.length?el(card,'div','','lectureNote'):null
    function titles(){

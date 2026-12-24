@@ -17,11 +17,11 @@
 <p id="categoryStatus" role="status"></p>
 </section><section id="curriculum" hidden>
 <h2>Windsor lecture links</h2>
-<p>Extend an encrypted lecture index. AMBOSS stays with the owner accounts. UWorld CRS uses existing UWorld permissions. Earlier assignments are preserved.</p>
-<label>Bank <select id="lessonBank"><option value="amboss">AMBOSS</option><option value="uworld">UWorld</option></select></label>
+<p>Extend an encrypted lecture index. AMBOSS stays with the owner accounts. UWorld and Mehlman retain their existing permissions. Earlier assignments are preserved.</p>
+<label>Bank <select id="lessonBank"><option value="amboss">AMBOSS</option><option value="uworld">UWorld</option><option value="mehlman">Mehlman</option></select></label>
 <label>Module <select id="lessonCourse"><option>MD1 · CRS</option><option>MD1 · FBS</option><option>MD1 · MSK</option></select></label>
 <p><label>Reviewed links<textarea id="lessonData" style="display:block;width:100%;font:14px/1.5 system-ui" rows="7" autocomplete="off" spellcheck="false"></textarea></label>
-<small>One lecture per line. Enter the subject and number, a middle dot, the title, a vertical bar and space-separated IDs. UWorld accepts CRS updates here.</small></p>
+<small>One lecture per line. Use “Subject · MM-DD · Title | IDs” for FBS and MSK or “Subject 1 · Title | IDs” for CRS. Separate IDs with spaces. Mehlman supports FBS and MSK here.</small></p>
 <button type="button" id="inspectLessons">Verify lecture links</button>
 <button type="button" id="saveLessons" hidden disabled>Publish encrypted links</button>
 <p id="lessonStatus" role="status"></p>
@@ -310,15 +310,21 @@ function clearLessons(){
  saveLessons.onclick=null;saveLessons.disabled=saveLessons.hidden=true
  lessonStatus.textContent=''
 }
-function validTitle(title){
- return /^[a-zA-Z ]+ [1-9][0-9]* · .+/.test(title)&&title.length<=200&&!/[<>|\u0000-\u001f\u007f]/.test(title)
+function validTitle(title,course){
+ const numbered=/^[a-zA-Z ]+ [1-9][0-9]* · \S/.test(title)
+ const dated=course!=='MD1 · CRS'&&/^(Anatomy|Physiology|Biochemistry|Histology|Embryology|Cell Biology|Genetics|Medical Genetics|Molecular Genetics|ICM|PBMR|SDOH|Ethics) · ((?:(?:01|03|05|07|08|10|12)-(?:0[1-9]|[12]\d|3[01])|(?:04|06|09|11)-(?:0[1-9]|[12]\d|30)|02-(?:0[1-9]|[12]\d))) · \S.*$/.test(title)
+ return (numbered||dated)&&title.length<=200&&!/[<>|\u0000-\u001f\u007f]/.test(title)
+}
+function lessonCode(title){
+ const prefix=title.split(' · ')[0]
+ return /[0-9]$/.test(prefix)?prefix:title
 }
 function checkLessons(modules,known){
  guard(modules&&typeof modules==='object'&&!Array.isArray(modules))
  for(const [name,rows] of Object.entries(modules)){
   guard(/^MD1 · (CRS|FBS|MSK)$/.test(name)&&rows&&typeof rows==='object'&&!Array.isArray(rows))
   for(const [title,ids] of Object.entries(rows)){
-   guard(validTitle(title)&&Array.isArray(ids)&&ids.length&&ids.length===new Set(ids).size&&ids.every(i=>known.has(i)))
+   guard(validTitle(title,name)&&Array.isArray(ids)&&ids.length&&ids.length===new Set(ids).size&&ids.every(i=>known.has(i)))
   }
  }
 }
@@ -330,12 +336,12 @@ function addLessons(old,course,lines,known){
  const entries=new Set()
  for(const line of lines.split(/\r?\n/).map(s=>s.trim()).filter(Boolean)){
   const [title,raw,...extra]=line.split('|').map(s=>s.trim())
-  const prefix=title.split(' · ')[0]
-  guard(validTitle(title)&&raw&&!extra.length&&!entries.has(prefix))
+  const prefix=lessonCode(title)
+  guard(validTitle(title,course)&&raw&&!extra.length&&!entries.has(prefix))
   entries.add(prefix)
   const ids=raw.split(/[\s,]+/)
   guard(ids.every(id=>/^\d+$/.test(id)&&known.has(id))&&ids.length===new Set(ids).size)
-  const name=Object.keys(lectures).find(key=>key.split(' · ')[0]===prefix)||title
+  const name=Object.keys(lectures).find(key=>lessonCode(key)===prefix)||title
   guard(name===title)
   const group=new Set(lectures[name]||[])
   for(const id of ids)if(!group.has(id)){group.add(id);added++}
@@ -347,9 +353,13 @@ function addLessons(old,course,lines,known){
 }
 async function verifyLessons(u,bank,course,lines,check){
  const amb=bank==='amboss'
- guard(amb||bank==='uworld'&&course==='MD1 · CRS')
+ const dated=course==='MD1 · FBS'||course==='MD1 · MSK'
+ const embedded=dated&&!amb
+ const mehl=bank==='mehlman'
+ guard((dated||course==='MD1 · CRS')&&(amb||bank==='uworld'||mehl&&dated))
  const store=app.firestore()
- const policy=store.doc('step1Bank/current')
+ const policy=store.doc(mehl?'mehlmanBank/current':'step1Bank/current')
+ const aad=()=>enc.encode(embedded?'MD1:v1:'+bank+':'+version:'MD1-CRS-v1')
  const {open,seal}=await import('./amboss-codec.mjs')
  check()
  let known,key,ref,version,releaseIndex,releaseDigest
@@ -365,7 +375,7 @@ async function verifyLessons(u,bank,course,lines,check){
   ref=store.doc('users/'+u.uid+'/private/amboss-r18-md1-v1')
  }else{
   const meta=(await policy.get({source:'server'})).data()
-  check();guard(meta.enabled&&meta.count===3660)
+  check();guard(meta.enabled&&meta.count===(mehl?7261:3660)&&meta.version&&/^[a-f0-9]{64}$/.test(meta.index))
   version=meta.version;releaseIndex=meta.index;releaseDigest=await hash(meta.secret)
   const raw=decode64(meta.secret)
   try{key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['encrypt','decrypt'])}finally{raw.fill(0)}
@@ -377,23 +387,33 @@ async function verifyLessons(u,bank,course,lines,check){
   const {rows}=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).json()
   known=new Set(Object.keys(rows))
   guard(known.size===meta.count)
-  ref=parts.doc('MD1-CRS-v1')
+  ref=embedded?policy:parts.doc('MD1-CRS-v1')
  }
  check()
  async function readMap(snap){
   if(!snap.exists){guard(amb);return {}}
-  const row=snap.data()
+  let row=snap.data()
+  if(embedded){
+   guard(row.enabled&&row.count===known.size&&row.version===version&&row.index===releaseIndex&&await hash(row.secret)===releaseDigest)
+   row=row.md1LecturesV1
+   guard(row&&Object.keys(row).length===2)
+  }
   if(amb){
    guard(row.v===1&&typeof row.sealed==='string'&&Object.keys(row).length===2)
    const bytes=decode64(row.sealed)
    return JSON.parse(decodeText.decode(await open(key,'r18',lessonPurpose,{iv:bytes.slice(0,12),ciphertext:bytes.slice(12)})))
   }
-  const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:row.iv.toUint8Array(),additionalData:enc.encode('MD1-CRS-v1')},key,row.body.toUint8Array())
+  const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:row.iv.toUint8Array(),additionalData:aad()},key,row.body.toUint8Array())
   const prior=JSON.parse(decodeText.decode(plain))
-  guard(Object.keys(prior).length===1&&prior[course]&&Object.keys(prior[course]).length)
+  if(embedded){
+   guard(Object.keys(prior).length===2&&['MD1 · FBS','MD1 · MSK'].every(name=>prior[name]&&Object.keys(prior[name]).length))
+  }else guard(Object.keys(prior).length===1&&prior[course]&&Object.keys(prior[course]).length)
   return prior
  }
- const before=await readMap(await ref.get({source:'server'}))
+ const priorSnapshot=await ref.get({source:'server'})
+ const before=await readMap(priorSnapshot)
+ // Dated additions extend the existing publisher's copy. Avoid creating a competing owner index.
+ if(amb&&dated)guard(before['MD1 · CRS']&&Object.keys(before['MD1 · CRS']).length)
  check()
  const {next,added,count,total}=addLessons(before,course,lines,known)
  const summary=total+' lectures · '+count+' unique questions · '+added+' new links'
@@ -406,12 +426,12 @@ async function verifyLessons(u,bank,course,lines,check){
   packet={v:1,sealed:b64(bytes)}
  }else{
   const iv=crypto.getRandomValues(new Uint8Array(12))
-  const cipher=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:enc.encode('MD1-CRS-v1')},key,body)
+  const cipher=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:aad()},key,body)
   const blob=x=>window.firebase.firestore.Blob.fromUint8Array(x)
   packet={iv:blob(iv),body:blob(new Uint8Array(cipher))}
  }
  check()
- guard(JSON.stringify(await readMap({exists:true,data:()=>packet}))===JSON.stringify(next))
+ guard(JSON.stringify(await readMap({exists:true,data:()=>embedded?{...priorSnapshot.data(),md1LecturesV1:packet}:packet}))===JSON.stringify(next))
  async function publish(){
   check();guard(added>0)
   if(amb){
@@ -422,7 +442,7 @@ async function verifyLessons(u,bank,course,lines,check){
   check()
   await store.runTransaction(async tx=>{
    check()
-   if(!amb){
+   if(!amb&&!embedded){
     const meta=(await tx.get(policy)).data()
     guard(meta.enabled&&meta.count===known.size&&meta.version===version&&meta.index===releaseIndex&&await hash(meta.secret)===releaseDigest)
    }
@@ -430,7 +450,7 @@ async function verifyLessons(u,bank,course,lines,check){
    check()
    guard(JSON.stringify(previous)===JSON.stringify(before))
    if(amb)tx.set(ref,packet)
-   else tx.update(ref,packet)
+   else tx.update(ref,embedded?{md1LecturesV1:packet}:packet)
   })
   check()
   const verified=await readMap(await ref.get({source:'server'}))
@@ -442,7 +462,15 @@ function enableLessons(u,check){
  lectures.hidden=false
  const lock=value=>{for(const input of [lessonData,lessonBank,lessonCourse,inspectLessons])input.disabled=value}
  lock(false)
- lessonBank.onchange=lessonCourse.onchange=lessonData.oninput=clearLessons
+ lessonCourse.onchange=lessonData.oninput=clearLessons
+ const showModules=()=>{
+  const crs=lessonCourse.options[0]
+  crs.disabled=lessonBank.value==='mehlman'
+  if(crs.disabled&&lessonCourse.selectedIndex===0)lessonCourse.selectedIndex=1
+  clearLessons()
+ }
+ lessonBank.onchange=showModules
+ showModules()
  inspectLessons.onclick=async()=>{
   clearLessons()
   const bank=lessonBank.value,course=lessonCourse.value,lines=lessonData.value
@@ -452,7 +480,7 @@ function enableLessons(u,check){
   try{
    const {added,summary,publish}=await verifyLessons(u,bank,course,lines,guardInput)
    guardInput()
-   const title=(bank==='amboss'?'AMBOSS':'UWorld')+' · '+course+' · '+summary
+   const title=(bank==='amboss'?'AMBOSS':bank==='mehlman'?'Mehlman':'UWorld')+' · '+course+' · '+summary
    lessonStatus.textContent=title+(added?' · Ready to publish':' · Already saved')
    if(!added)return
    saveLessons.hidden=saveLessons.disabled=false
