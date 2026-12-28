@@ -925,6 +925,14 @@ const uwLetter=i=>String.fromCharCode(65+i)
 async function examRecord(id){
  if(fullMode&&uwSession?.central)return uwSession.archive.get(id)
  if(fullMode&&!scopeOwner)throw Error()
+ if(channel?.pathology){
+  const ctx=channel,meta=ctx.bank.find(x=>x.id===id)
+  if(!meta)throw Error()
+  const q=await read(ref,'q'+id,key)
+  if(channel!==ctx||!valid(ctx.g))throw Error()
+  checkPathItem(q,meta,ctx.assets)
+  return q
+ }
  if(!uwMode)return read(ref,'q'+id,key)
  const {vault,k,rows,check}=uwSession
  check()
@@ -1223,12 +1231,14 @@ async function uwOpen(secret,g){
 const md4Code=new URLSearchParams(globalThis.location?.search||'').get('md4')
 const md4=md4Code==='renal'?'Renal':md4Code==='msk'?'Musculoskeletal':''
 const products=Object.freeze({
+ pathology:{plan:'usmle.mehlman.pathology',semester:'Step1',bank:'mehlman',modules:['pathology'],label:'Step 1 · Mehlman Pathology'},
  crs:{plan:'usmle.crs.mehlman',semester:'MD1',bank:'mehlman',modules:['crs'],label:'MD1 · CRS'},
  renal:{plan:'usmle.md4.renal',semester:'MD4',bank:'mehlman',modules:['renal'],label:'MD4 · Renal'},
  msk:{plan:'usmle.md4.msk',semester:'MD4',bank:'mehlman',modules:['msk'],label:'MD4 · Musculoskeletal'},
  md4:{plan:'usmle.md4.rms406',semester:'MD4',bank:'mehlman',modules:['renal','msk'],label:'MD4 · Renal and musculoskeletal'}
 })
 function packageName(data){
+ if(data.product===products.pathology.plan){pathologyCatalog(data);return 'pathology'}
  if(data.product===product4){
  const allowed=['renal','msk'].filter(x=>data.topics?.[x]?.length)
  if(!allowed.length)throw Error()
@@ -1280,7 +1290,7 @@ function setupFull(bank,catalog){
 let topicPage=0
 function resetFullFilters(){
  topicPage=0
- if(fullMode||uwSession?.archive)$('#systemPick').value=''
+ if(fullMode||uwSession?.archive||channel?.pathology)$('#systemPick').value=''
 }
 function updateSystems(){
  const input=$('#systemPick'),old=input.value,subject=$('#subject').value
@@ -1360,6 +1370,7 @@ initAmbossPreview()
 const stepLabRanges=[['Arterial pH','7.35–7.45'],['PaCO₂','33–45 mm Hg'],['PaO₂ (room air)','75–105 mm Hg'],['Sodium','136–146 mEq/L'],['Potassium','3.5–5.0 mEq/L'],['Chloride','95–105 mEq/L'],['Bicarbonate','22–28 mEq/L'],['Calcium','8.4–10.2 mg/dL'],['Magnesium','1.5–2.0 mEq/L'],['Albumin','3.5–5.5 g/dL'],['Glucose (fasting)','70–110 mg/dL'],['Urea nitrogen','7–18 mg/dL'],['Creatinine','0.6–1.2 mg/dL'],['Hemoglobin (M / F)','13.5–17.5 / 12–16 g/dL'],['Hematocrit (M / F)','41–53 / 36–46%'],['WBC','4,500–11,000/mm³'],['Platelets','150,000–400,000/mm³'],['MCV','80–100 fL'],['PT','11–15 s'],['aPTT','25–40 s']]
 let closeAmboss
 function reset(){
+ if(channel?.pathology)resetPathology()
  ownerRefresh=null;ownerUnlocking=false;requestedAttempt=null;$('#ownerHome')?.remove()
  closeAmboss?.();closeAmboss=null
  $('#stepHub').hidden=true;$('#stepHub').replaceChildren();$('#coursePick').hidden=true;$('#coursePick').replaceChildren()
@@ -1638,7 +1649,7 @@ async function fetchBankAccess(){
  const access=await Promise.all(bankDefs.map(b=>step1Read(app.firestore().doc(b.path)).then(async s=>s.exists&&s.data().enabled?{count:s.data().count,more:Object.keys(await md1Read(s.data(),b.code))}:null).catch(()=>0)))
  return access
 }
-async function showLibrary(u,g,owner,paired){
+async function showLibrary(u,g,owner,paired,hasApproval){
  const access=await fetchBankAccess()
  if(!valid(g)||(!owner&&!access.some(Boolean)))return false
  if(owner){accessView();ownerDashboard(g,access,null);return true}
@@ -1689,7 +1700,7 @@ async function showLibrary(u,g,owner,paired){
  filter('')
  {
   const grant=await database().then(db=>db.child('grants/'+u.uid+'/email').get()).catch(()=>null)
-  if(valid(g)&&grant?.val()===u.email.toLowerCase())control(body,'My earlier Mehlman assignments',()=>{panel.hidden=true;openStudent(u,g)})
+  if(valid(g)&&grant?.val()===u.email.toLowerCase())control(body,'My earlier Mehlman assignments',()=>{panel.hidden=true;openStudent(u,g,hasApproval)})
  }
  return true
 }
@@ -1741,7 +1752,12 @@ async function enter(u,auto=true){
  if(g!==generation)return
  if(!approved(snap)||auth.currentUser?.uid!==u.uid)return reset()
  uid=u.uid
- watch=doc.onSnapshot(s=>{if(valid(g)&&!s.metadata.fromCache&&!approved(s))reset()},()=>{if(g===generation)reset()})
+ let explicitApproval=snap.data().approved===true
+ watch=doc.onSnapshot(s=>{
+  if(!valid(g)||s.metadata.fromCache)return
+  explicitApproval=s.exists&&s.data().approved===true
+  if(!approved(s)||channel?.pathology&&!explicitApproval)reset()
+ },()=>{if(g===generation)reset()})
  scopeOwner=owner
  if(fullMode||uwMode){
   if(!auto)return accessView('Step 1 is locked.','Continue')
@@ -1756,9 +1772,9 @@ async function enter(u,auto=true){
 
  if(!valid(g))return
  const preferEarlier=owner&&!!paired?.value
- if(auto&&!md4&&!uwMode&&!fullMode&&!preferEarlier&&await showLibrary(u,g,owner,paired))return
+ if(auto&&!md4&&!uwMode&&!fullMode&&!preferEarlier&&await showLibrary(u,g,owner,paired,()=>explicitApproval))return
  if(!valid(g))return
- if(!owner){if(auto)await openStudent(u,g);else accessView('USMLE is locked.','Continue');return}
+ if(!owner){if(auto)await openStudent(u,g,()=>explicitApproval);else accessView('USMLE is locked.','Continue');return}
  const saved=paired?.value
  if(!paired){
    if(valid(g))accessView('Could not read saved access on this browser.','Retry',true)
@@ -1938,6 +1954,139 @@ async function readOwnerJournal({doc,name,slot,info,seed,account,ok}){
  if(!rows.size&&results.some(r=>r.status==='rejected'))throw Error('history')
  return [...rows.values()]
 }
+// Only the selected subject and its own images leave the authenticated owner session.
+async function publishPathology(ctx,check,notify){
+ const {ref:root,meta,db,id}=ctx
+ notify('Checking the encrypted Mehlman catalog…')
+ const archive=await step1Archive(root,meta,check,true)
+ const bank=Object.entries(archive.rows).map(([id,[subject,system,topic]])=>({id,subject,system,topic}))
+ const subject=bank.filter(x=>x.subject==='Pathology')
+ const {list}=pathologyCatalog({product:products.pathology.plan,kind:'crs1',bank:subject,assets:[]})
+ const rows=new Map(subject.map(x=>[x.id,x]))
+ const assets=new Set()
+ const source={
+  revision:meta.version,
+  address:id=>archive.rows[id][3],
+  async bytes(name,question){
+   check()
+   const id=name.slice(1)
+   if(!question){
+    if(!assets.has(id))throw Error()
+    const bytes=await (await archive.media(id)).arrayBuffer()
+    if(await uwDigest(bytes)!==id)throw Error()
+    return bytes
+   }
+   if(!rows.has(id))throw Error()
+   const q=await archive.get(id)
+   checkPathItem(q,rows.get(id))
+   for(const im of [...q.question_images,...q.explanation_images])assets.add(im.asset)
+   return new Response(new Blob([JSON.stringify(q)]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer()
+  }
+ }
+ return copyScope(null,null,db.child('v1'),id,list,bank,check,notify,null,null,source)
+}
+function pathologyPanel(host,ok){
+ const panel=add(host,'details','');panel.className='panel';panel.style.marginTop='16px'
+ add(panel,'summary','Mehlman · Pathology access')
+ add(panel,'p','Assign 973 Pathology questions and their images to one approved account. Existing assignments and full-bank permissions stay unchanged.')
+ const row=add(panel,'div','');row.className='row'
+ const label=add(row,'label','Student email')
+ const input=add(label,'input','');input.type='email';input.id='pathEmail';input.autocomplete='off';input.required=true
+ const status=add(panel,'p','');status.id='pathStatus';status.setAttribute('role','status')
+ const button=(id,title,action)=>{const b=control(row,title,()=>run(action));b.id=id;return b}
+ const lookup=button('pathCheck','Check Pathology access','check')
+ const assign=button('pathAssign','Assign Pathology only','assign');assign.className='ohResume'
+ const revoke=button('pathRevoke','Revoke Pathology','revoke')
+ let busy=false,verified=null
+ const clear=()=>{verified=null;assign.disabled=revoke.disabled=true;status.textContent=''}
+ input.oninput=clear;clear()
+ const address=()=>input.value.trim().toLowerCase()
+ const stop=message=>{throw Object.assign(Error(),{notice:message})}
+ async function inspect(email,check){
+  if(owners.has(await hash(email)))stop('Owner accounts already have access.')
+  const fs=app.firestore(),matches=await fs.collection('users').where('email','==',email).limit(2).get({source:'server'})
+  check()
+  const student=matches.docs[0]
+  if(matches.docs.length!==1||!approved(student)||student.data().approved!==true||student.data().email!==email||
+     student.id===uid||!/^[-a-zA-Z0-9_]{1,128}$/.test(student.id))stop('No unique approved student found.')
+  const id=student.id,db=await database(),grant=db.child('grants/'+id)
+  const [mehl,,current]=await Promise.all([...['mehlmanBank/current','step1Bank/current'].map(async path=>{
+   const ref=fs.doc(path)
+   const [root,member]=await Promise.all([step1Read(ref),step1Read(ref.collection('members').doc(id))])
+   check()
+   if(!root.exists||root.data().audience!=='restricted')stop('Both full banks must be restricted before assigning Pathology.')
+   if(member.exists&&member.data().active!==false)stop('An existing full-bank membership needs review. No access changed.')
+   return {ref,meta:root.data()}
+  }),grant.get().then(s=>s.val())])
+  check()
+  if(mehl.meta.enabled!==true||mehl.meta.count!==7261||!mehl.meta.index||!mehl.meta.version)stop('Mehlman release changed. Check the Pathology catalog before assigning.')
+  const ctx={...mehl,id,db,grant,current}
+  if(current!=null){
+   if(current.email!==email||!current.key||!pathologyGrant(current))stop('Another assignment already exists. No access changed.')
+   const scope=await locateScope(db.child('v1'),current.key,id)
+   pathologyCatalog(scope.data)
+   if(scope.data.assets.length!==294)throw Error()
+   ctx.scope=scope
+  }
+  check()
+  return ctx
+ }
+ async function run(action){
+  if(!ok()||busy||!input.reportValidity())return
+  const email=address(),prior=verified
+  if(action!=='check'&&(!prior||prior.email!==email||!!prior.assignment!==(action==='revoke')))return
+  if(action==='revoke'&&!confirm('Revoke only the Pathology assignment for '+email+'?'))return
+  busy=lookup.disabled=input.disabled=true;clear()
+  const current=()=>ok()&&email===address()
+  const check=()=>{if(!current())throw Error();touch()}
+  const notify=msg=>{if(current())status.textContent=msg}
+  let attempted=false
+  try{
+   notify('Checking approval and bank permissions…')
+   const ctx=await inspect(email,check)
+   const {id,grant,meta}=ctx
+   if(action==='check'){
+    verified={email,id,assignment:ctx.current?.assignmentID}
+    assign.disabled=!!ctx.current;revoke.disabled=!ctx.current
+    notify(email+' · Approved · '+(ctx.current?'Mehlman Pathology active · 973 questions · 294 images.':'No assignment. Ready for Mehlman Pathology only.')+' No full Mehlman or UWorld pass.')
+    return
+   }
+   if(prior.id!==id||prior.assignment!==ctx.current?.assignmentID)stop('Assignment changed. Check access again.')
+   if(action==='revoke'){
+    attempted=true
+    const result=await grant.transaction(old=>current()&&old?.email===email&&old.key===ctx.current.key&&old.assignmentID===prior.assignment&&pathologyGrant(old)?null:undefined)
+    if(!result.committed||(await grant.get()).val()!=null)throw Error()
+    const {folder,data}=ctx.scope
+    notify('Pathology access revoked. Test history is unchanged.')
+    try{await folder.remove([...data.bank.map(r=>'q'+r.id),...data.assets])}catch{notify('Access revoked. Encrypted copy cleanup pending.')}
+    return
+   }
+   const copy=await publishPathology(ctx,check,notify)
+   try{
+    notify('Rechecking the account and both full banks…')
+    const again=await inspect(email,check)
+    if(again.id!==id||again.current!=null||again.meta.index!==meta.index||again.meta.version!==meta.version)throw Error()
+    check()
+    const p=products.pathology,assignmentID=crypto.randomUUID()
+    const record={email,key:copy.token,assignmentID,plan:p.plan,semester:p.semester,bank:p.bank,modules:p.modules,source:'manual',issuedAt:Date.now()}
+    notify('Activating Pathology only…')
+    attempted=true
+    const result=await grant.transaction(old=>current()&&old==null?record:undefined)
+    if(!result.committed){attempted=false;throw Error()}
+    const final=await inspect(email,check)
+    if(final.id!==id||final.current?.key!==copy.token||final.current.assignmentID!==assignmentID)throw Error()
+    notify(email+' · Mehlman Pathology active · 973 questions · 294 images. No full Mehlman or UWorld pass.')
+   }catch(e){
+    // Never remove the encrypted copy after a write with an ambiguous result.
+    if(!attempted)await copy.folder.remove().catch(()=>{})
+    throw e
+   }
+  }catch(e){
+   const reason=String(e?.code||'').toLowerCase().replaceAll('_','-').includes('permission-denied')?'Firebase denied this operation. ':''
+   notify(attempted?reason+'Update unconfirmed. Check Pathology access again.':e.notice||status.textContent+' '+reason+'Verification failed. No assignment made.')
+  }finally{busy=lookup.disabled=input.disabled=false}
+ }
+}
 function ownerDashboard(g,access,legacySeed){
  const account=uid,live=!!legacySeed
  const host=document.createElement('section')
@@ -1969,6 +2118,7 @@ function ownerDashboard(g,access,legacySeed){
  const notice=make(host,'div','','ohMessage')
  const tools=make(host,'div','','ohFoot')
  const admin=make(tools,'a','Step 1 access settings');admin.href='./step1-publish.html';admin.target='_blank';admin.rel='noopener'
+ pathologyPanel(host,ok)
  if(!live){
   const note=make(notice,'span','Earlier Mehlman history is locked on this browser.')
   // Only check whether the signed-in account has a saved journal. Never create or restore it here.
@@ -2601,7 +2751,7 @@ let page='banks',activeName=''
 function route(name){
  if(!key)return
  if(name!=='past')requestedAttempt=null
- $('#bankContext').textContent=uwSession?.archive&&!fullMode?'UWorld · Step 1 · All subjects':fullMode?'Mehlman · Step 1 · All subjects':md4?'Mehlman · MD4 · '+md4:(uwMode?'UWorld':'Mehlman')+' · Step 1 · CRS'
+ $('#bankContext').textContent=channel?.pathology?'Mehlman · Step 1 · Pathology':uwSession?.archive&&!fullMode?'UWorld · Step 1 · All subjects':fullMode?'Mehlman · Step 1 · All subjects':md4?'Mehlman · MD4 · '+md4:(uwMode?'UWorld':'Mehlman')+' · Step 1 · CRS'
  page=name
  $('#banks').hidden=name!=='banks';$('#desk').hidden=name==='banks'
  for(const v of views){
@@ -2631,7 +2781,7 @@ function lectureLinks(id){
  return groups.filter(g=>g.ids.includes(id)).map(g=>g.label)
 }
 function lectureSummary(labels){
- if(fullMode)return labels.map(x=>x.split(' · ').slice(0,2).join(' · ')).join(' / ')
+ if(fullMode||channel?.pathology)return labels.map(x=>x.split(' · ').slice(0,2).join(' · ')).join(' / ')
  return labels.map(label=>label.split(' · ').slice(0,2).join(' · ')+(label.endsWith(' · Related')?' (Related)':'')).join(' / ')
 }
 function testTitle(b){
@@ -2705,7 +2855,7 @@ function historyList(){
  const row=add(p,'div','');row.className='metric';meter(row,pct,label);add(row,'p',lines.join('\n'))
  }
  tile('Your score',used?Math.round(100*right/used):null,'Correct',[right+' correct',used-right+' incorrect',marked.size+' marked'])
- tile('QBank usage',usage,'Used',[used+' used',unused+' unused',total+(fullMode||uwMode?' total':' total including related')])
+ tile('QBank usage',usage,'Used',[used+' used',unused+' unused',total+(fullMode||uwMode||channel?.pathology?' total':' total including related')])
  for(const id of ['#continueBank','#continueHome']){
  const p=$(id);p.replaceChildren()
  const b=blocks.find(x=>x.answers.length<x.pool.length)
@@ -2716,12 +2866,12 @@ function historyList(){
  for(const [mode,label] of [['unused','Unused',unused],['incorrect','Incorrect',used-right],['marked','Marked',marked.size],['answered','Answered',used]]){
  const n=[...available].filter(i=>matches(i,{seen,marked},mode)).length
  const btn=control(quick,label+' · '+n,()=>{
- clearPicker();$('#filter').value=mode;$('#subject').value='';if(fullMode)updateSystems();chosen.clear()
+ clearPicker();$('#filter').value=mode;$('#subject').value='';if(fullMode||channel?.pathology)updateSystems();chosen.clear()
  for(const g of groups)if(eligible(g)&&g.ids.some(i=>matches(i,{seen,marked})))chosen.add(g.label)
  listLectures();route('build')
  });btn.disabled=!n
  }
- if(!fullMode&&!md4&&!uwMode)add(quick,'small','Quick practice uses your related-set preference in Create test.')
+ if(!fullMode&&!md4&&!uwMode&&!channel?.pathology)add(quick,'small','Quick practice uses your related-set preference in Create test.')
  const sub=$('#subjects');sub.replaceChildren()
  const catalogRows=uwSession?.central&&!fullMode?groups.filter(g=>!g.course):groups
  for(const subject of new Set(catalogRows.map(g=>g.subject))){
@@ -2739,7 +2889,7 @@ function historyList(){
  }
  if(page==='find')searchPast()
 }
-function eligible(x){if(!inCourse(x))return false;return (fullMode||uwSession?.archive)||$('#extended').checked||!x.label.endsWith(' · Related')}
+function eligible(x){if(!inCourse(x))return false;return (fullMode||uwSession?.archive||channel?.pathology)||$('#extended').checked||!x.label.endsWith(' · Related')}
 $('#extended').onchange=()=>{for(const x of groups)if(!eligible(x))chosen.delete(x.label);listLectures();historyList()}
 const studySets=fullMode||uwMode?[10,20,40].map(n=>['Mixed · '+n,n,()=>true]):md4?[[md4+' mixed',40,()=>true]]:[
  ['Mixed CRS',40,()=>true],
@@ -2756,7 +2906,7 @@ function applyStudySet([title,limit,match]){
  clearPicker()
  chosen.clear()
  $('#subject').value=''
- if((fullMode||uwSession?.archive))updateSystems()
+ if((fullMode||uwSession?.archive||channel?.pathology))updateSystems()
  $('#filter').value='all'
  $('#extended').checked=false
  for(const g of groups){
@@ -2770,7 +2920,7 @@ function applyStudySet([title,limit,match]){
  $('#practiceMode').value='timed'
  listLectures();historyList()
  $('#templates').open=true
- $('#presetStatus').textContent=(fullMode||uwSession?.archive)||md4?title+' · '+count+' questions':count?title+' · '+count+' questions · '+count*1.5+' min. Core lectures only. Adjust your settings below before starting.':'No assigned core questions in this set.'
+ $('#presetStatus').textContent=(fullMode||uwSession?.archive||channel?.pathology)||md4?title+' · '+count+' questions':count?title+' · '+count+' questions · '+count*1.5+' min. Core lectures only. Adjust your settings below before starting.':'No assigned core questions in this set.'
 }
 for(const item of studySets)control($('#studySets'),item[0],()=>applyStudySet(item))
 function selected(){const st=stats();return [...new Set(groups.filter(x=>eligible(x)&&chosen.has(x.label)).flatMap(x=>x.ids))].filter(id=>matches(id,st))}
@@ -2783,14 +2933,14 @@ function clearPicker(){
 function pickedOnly(){return $('#onlyChosen').getAttribute('aria-pressed')==='true'}
 function visible(){
  const q=$('#lectureQuery').value.trim().toLowerCase()
- return groups.filter(g=>eligible(g)&&(!(fullMode||uwSession?.archive)||!$('#systemPick').value||g.system===$('#systemPick').value)&&(!pickedOnly()||chosen.has(g.label))&&(!$('#subject').value||g.subject===$('#subject').value)&&
+ return groups.filter(g=>eligible(g)&&(!(fullMode||uwSession?.archive||channel?.pathology)||!$('#systemPick').value||g.system===$('#systemPick').value)&&(!pickedOnly()||chosen.has(g.label))&&(!$('#subject').value||g.subject===$('#subject').value)&&
  (g.subject+' '+g.label).toLowerCase().includes(q))
 }
 function plan(){
  const n=selected().length,limit=Number($('#size').value)
  const amount=Number.isInteger(limit)&&limit>0&&limit<=400?Math.min(limit,n):0
  const timed=$('#practiceMode').value==='timed'
- $('#planned').textContent=amount?amount+' question'+(amount===1?'':'s')+(timed?' · '+amount*1.5+' min':' · Tutor'):(n?'Enter 1–400 questions':chosen.size?'No matching questions':(fullMode||uwSession?.archive)||md4?'Choose a topic':'Choose a lecture')
+ $('#planned').textContent=amount?amount+' question'+(amount===1?'':'s')+(timed?' · '+amount*1.5+' min':' · Tutor'):(n?'Enter 1–400 questions':chosen.size?'No matching questions':(fullMode||uwSession?.archive||channel?.pathology)||md4?'Choose a topic':'Choose a lecture')
  const shown=new Set(visible().map(x=>x.label))
  const outside=[...chosen].filter(l=>!shown.has(l)).length
  $('#count').textContent=chosen.size+' selected'+(outside?' ('+outside+' hidden by filters)':'')+' · '+n+' unique available'
@@ -2822,10 +2972,10 @@ function listLectures(){
  const bySubject=new Map()
  const limit=80
  topicPage=Math.min(topicPage,Math.max(0,Math.ceil(rows.length/limit)-1))
- $('#topicPages').hidden=!(fullMode||uwSession?.archive)||rows.length<=limit
+ $('#topicPages').hidden=!(fullMode||uwSession?.archive||channel?.pathology)||rows.length<=limit
  $('#topicPrev').disabled=topicPage===0;$('#topicNext').disabled=(topicPage+1)*limit>=rows.length
  $('#pageInfo').textContent=(topicPage*limit+1)+'–'+Math.min(rows.length,(topicPage+1)*limit)+' of '+rows.length
- for(const x of (fullMode||uwSession?.archive)?rows.slice(topicPage*limit,(topicPage+1)*limit):rows){
+ for(const x of (fullMode||uwSession?.archive||channel?.pathology)?rows.slice(topicPage*limit,(topicPage+1)*limit):rows){
    if(!bySubject.has(x.subject))bySubject.set(x.subject,[])
    bySubject.get(x.subject).push(x)
  }
@@ -2839,9 +2989,9 @@ function listLectures(){
      b.setAttribute('aria-pressed',String(on))
      const check=add(b,'span',on?'✓':'');check.className='tick';check.setAttribute('aria-hidden','true')
      const label=x.label.split(' · ')
-     const name=add(b,'span',(fullMode||uwSession?.archive)?x.topic:label.length>1?label.slice(1).join(' · '):x.label)
+     const name=add(b,'span',(fullMode||uwSession?.archive||channel?.pathology)?x.topic:label.length>1?label.slice(1).join(' · '):x.label)
      name.className='lectureName'
-     if(label.length>1)add(name,'small',(fullMode||uwSession?.archive)?x.system:label[0])
+     if(label.length>1)add(name,'small',(fullMode||uwSession?.archive||channel?.pathology)?x.system:label[0])
      const badge=add(b,'span',String(count));badge.className='qBadge';badge.setAttribute('aria-label',count+' matching questions')
      if(x.label===focused)restore=b
      b.onclick=()=>{if(chosen.has(x.label))chosen.delete(x.label);else chosen.add(x.label);listLectures()}
@@ -2861,7 +3011,7 @@ $('#systemPick').onchange=()=>movePage(0)
 $('#lectureQuery').oninput=()=>{topicPage=0;$('#lectures').scrollTop=0;listLectures()}
 $('#onlyChosen').onclick=()=>{
  const next=!pickedOnly()
- if(next){$('#subject').value='';$('#lectureQuery').value='';resetFullFilters();if((fullMode||uwSession?.archive))updateSystems()}
+ if(next){$('#subject').value='';$('#lectureQuery').value='';resetFullFilters();if((fullMode||uwSession?.archive||channel?.pathology))updateSystems()}
  $('#onlyChosen').setAttribute('aria-pressed',String(next));listLectures()
 }
 function builder(){
@@ -2871,7 +3021,7 @@ function builder(){
  historyList();listLectures();route(page)
 }
 for(const id of ['size','practiceMode','testName','shuffle'])$('#'+id).oninput=()=>{$('#presetStatus').textContent='';plan()}
-$('#filter').onchange=listLectures;$('#subject').onchange=()=>{topicPage=0;if((fullMode||uwSession?.archive)){$('#systemPick').value='';updateSystems()}$('#lectures').scrollTop=0;listLectures()}
+$('#filter').onchange=listLectures;$('#subject').onchange=()=>{topicPage=0;if((fullMode||uwSession?.archive||channel?.pathology)){$('#systemPick').value='';updateSystems()}$('#lectures').scrollTop=0;listLectures()}
 $('#all').onclick=()=>{for(const g of visible())chosen.add(g.label);listLectures()}
 $('#none').onclick=()=>{chosen.clear();$('#onlyChosen').setAttribute('aria-pressed','false');listLectures()}
 $('#start').onclick=()=>{
@@ -3058,7 +3208,7 @@ $('#review').onclick=()=>{
  pool.forEach((id,i)=>control(p,(i+1)+' '+(flags.has(id)?'⚑ ':'')+(answers.has(id)?answers.get(id).correct?'✓':'×':'○'),()=>{pos=i;if(narrow())$('#exam').classList.toggle('fold',true);draw()}))
 }
 $('#labs').onclick=()=>{
- const p=pane('Lab Values · '+(md4||(fullMode?'Step 1':'CRS'))),search=add(p,'input','');search.placeholder='Find a test';search.type='search'
+ const p=pane('Lab Values · '+(md4||(fullMode||channel?.pathology?'Step 1':'CRS'))),search=add(p,'input','');search.placeholder='Find a test';search.type='search'
  const table=add(p,'table','')
  const values=stepLabRanges
  search.oninput=()=>{table.replaceChildren();for(const row of values)if(row[0].toLowerCase().includes(search.value.toLowerCase())){const tr=add(table,'tr','');for(const v of row)add(tr,'td',v)}}
@@ -3143,8 +3293,9 @@ function nav(){
 async function image(p,im,v,g,retry=draw){
  const box=add(p,'div','Loading figure…')
  try{
- if(!im.asset)throw Error()
+ if(!im.asset||channel?.pathology&&!channel.assets.has('i'+im.asset))throw Error()
  const data=fullMode&&uwSession?.central?await uwSession.archive.media(im.asset):await read(ref,'i'+im.asset,key,false)
+ if(channel?.pathology&&await uwDigest(data)!==im.asset)throw Error()
  if(v!==epoch||!valid(g))return
  const url=URL.createObjectURL(data instanceof Blob?data:new Blob([data]));urls.push(url);box.replaceChildren()
  const img=add(box,'img','');img.alt='Embedded figure · click to enlarge';img.src=url
@@ -3195,7 +3346,7 @@ async function draw(){
  for(const im of x.explanation_images)image(reason,im,v,g)
  for(const label of links){
  const entry=add($('#classification'),'div',label)
- add(entry,'small',uwSession?.central&&/^(MD1|MD4) · /.test(label)?'Windsor module':fullMode?'Mehlman classification':uwSession?.central?'UWorld classification':md4?'MD4 '+md4+' topic':'Windsor CRS lecture match')
+ add(entry,'small',uwSession?.central&&/^(MD1|MD4) · /.test(label)?'Windsor module':fullMode||channel?.pathology?'Mehlman classification':uwSession?.central?'UWorld classification':md4?'MD4 '+md4+' topic':'Windsor CRS lecture match')
  }
  for(const name of ['subject','system','topic']){const field=add($('#classification'),'div',x[name]||'');add(field,'small',name)}
  nav()
@@ -3259,9 +3410,9 @@ function activate(k,r,list){
  }
  key=k;ref=r;groups=list;$('#keyForm').reset();accessView();$('#lock').hidden=false
  $('#sharePanel').hidden=fullMode||uwMode||!!md4||!scopeOwner
- $('#subject').add(new Option((fullMode||uwSession?.archive)?'All subjects':md4?'All RMS406 sessions':'All CRS subjects',''))
+ $('#subject').add(new Option(channel?.pathology?'Pathology':(fullMode||uwSession?.archive)?'All subjects':md4?'All RMS406 sessions':'All CRS subjects',''))
  for(const s of new Set(groups.map(x=>x.subject)))$('#subject').add(new Option(s,s))
- $('#subject').value='';if((fullMode||uwSession?.archive)){updateSystems();$('#all').textContent='Select all matches'}
+ $('#subject').value='';if((fullMode||uwSession?.archive||channel?.pathology)){updateSystems();$('#all').textContent='Select all matches'}
  builder();touch();startCloud();if(scopeOwner&&!fullMode&&!md4&&!uwMode)void syncAssigned(channel)
 }
 function scopedFolder(root,prefix){
@@ -3293,18 +3444,81 @@ async function locateScope(root,token,recipient){
  if(data.kind!=='crs1'||data.recipient!==recipient)throw Error()
  return {folder,data,k}
 }
-async function openStudent(u,g){
+// Pathology is delivered through an independent recipient key, never a full-bank session.
+function pathologyGrant(value){
+ const p=products.pathology
+ return value?.plan===p.plan&&value.bank===p.bank&&value.semester===p.semester&&
+  Array.isArray(value.modules)&&value.modules.length===1&&value.modules[0]==='pathology'&&
+  /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/.test(value.assignmentID)
+}
+function pathologyCatalog(data){
+ if(data.product!==products.pathology.plan||data.kind!=='crs1'||data.topics||
+    !Array.isArray(data.bank)||data.bank.length!==973||data.bank.some(x=>x.subject!=='Pathology')||
+    !Array.isArray(data.assets)||data.assets.some(i=>!/^i[a-f0-9]{64}$/.test(i)))throw Error()
+ const catalog=fullCatalog(data.bank)
+ if(catalog.held||catalog.list.length!==259)throw Error()
+ return catalog
+}
+function checkPathItem(q,meta,assets){
+ if(!meta||q.id!==meta.id||q.subject!=='Pathology'||q.subject!==meta.subject||
+    q.system!==meta.system||q.topic!==meta.topic||!q.question||!q.explanation||
+    !Object.hasOwn(q.options,q.answer)||q.explanation_image_missing||q.question_image_missing||
+    q.practice_ready===false||!Array.isArray(q.question_images)||!Array.isArray(q.explanation_images))throw Error()
+ for(const im of [...q.question_images,...q.explanation_images]){
+  if(!/^[a-f0-9]{64}$/.test(im.asset)||assets&&!assets.has('i'+im.asset))throw Error()
+ }
+}
+function setupPathology(){
+ page='home'
+ $('#switchBank').hidden=true
+ $('#desk nav b').textContent='Mehlman · Pathology'
+ $('#home h1').textContent='Mehlman · Pathology'
+ $('#uwSummary').hidden=false
+ $('#uwSummary').textContent='973 questions · 21 systems · 163 topics'
+ $('#past a').hidden=true
+ $('#chooseTitle').textContent='Select topics'
+ $('#subjectBox').hidden=true
+ $('#lectureQuery').placeholder='Search systems or topics'
+ $('#extended').parentElement.hidden=true
+ $('#systemBox').hidden=false
+ $('#templates summary').textContent='Mixed practice'
+ $('#templateHelp').textContent='Start a timed Pathology set or customize your test below.'
+ $('#sync').textContent='Pathology only · Select all matches includes every page.'
+ $('#testName').placeholder='Pathology review'
+ $('#studySets').replaceChildren()
+ for(const n of [10,20,40])control($('#studySets'),'Mixed · '+n,()=>applyStudySet(['Mixed · '+n,n,()=>true]))
+}
+function resetPathology(){
+ $('#switchBank').hidden=false
+ $('#desk nav b').textContent='Mehlman · Step 1 QBank'
+ $('#home h1').textContent='Dashboard'
+ $('#uwSummary').hidden=true
+ $('#past a').hidden=false
+ $('#chooseTitle').textContent='Select lectures'
+ $('#subjectBox').hidden=false
+ $('#lectureQuery').placeholder='Lecture name or number'
+ $('#extended').parentElement.hidden=false
+ $('#systemBox').hidden=true
+ $('#templates summary').textContent='Quick sets'
+ $('#templateHelp').textContent='Choose a timed set, then adjust the selection or switch to tutor mode.'
+ $('#testName').placeholder='Optional'
+ $('#all').textContent='Select visible'
+ $('#studySets').replaceChildren()
+ for(const item of studySets)control($('#studySets'),item[0],()=>applyStudySet(item))
+}
+async function openStudent(u,g,hasApproval){
  const db=await database()
  if(!valid(g))return
  const grant=db.child('grants/'+u.uid)
- let opening=false,identity=null,stopIndex=null
+ let opening=false,identity=null,stopIndex=null,pathGrant=null
  const close=()=>{if(valid(g)){try{localStorage.removeItem('jj-crs-tile-'+u.uid)}catch{}reset()}}
  const receive=async snap=>{
  if(!valid(g))return
  const value=snap.val()
  if(!value?.key||value.email!==u.email.toLowerCase())return close()
- if(opening){if(value.key!==identity)close();return}
+ if(opening){if(value.key!==identity||pathGrant&&(!pathologyGrant(value)||value.assignmentID!==pathGrant))close();return}
  opening=true;identity=value.key
+ if(value.plan===products.pathology.plan)pathGrant=value.assignmentID
  let secret
  try{
  secret=unpack(value.key)
@@ -3315,8 +3529,11 @@ async function openStudent(u,g){
    if(!/^[a-f0-9-]{36}$/.test(value.assignmentID))throw Error()
    assignmentID='-'+value.assignmentID
  }
- const is4=data.product===product4
- if(is4){
+ const is4=data.product===product4,pathology=data.product===products.pathology.plan
+ if(pathology!==!!(value.plan===products.pathology.plan))return close()
+ if(pathology){
+  if(md4||!hasApproval()||!pathologyGrant(value))return close()
+ }else if(is4){
  const scope=products[packageName(data)]
  if(md4&&!scope.modules.includes(md4Code)){accessView('This bank is outside your assignment.');return}
  try{localStorage.setItem('jj-crs-tile-'+u.uid,'1')}catch{}
@@ -3326,13 +3543,16 @@ async function openStudent(u,g){
  return
  }
  }else if(md4||data.product&&data.product!==crsProduct.id)return close()
- const list=is4?data.topics[md4Code]:parseList(JSON.stringify(data.mapping),data.bank)
+ const list=pathology?pathologyCatalog(data).list:is4?data.topics[md4Code]:parseList(JSON.stringify(data.mapping),data.bank)
  if(is4&&(!list?.length||list.some(t=>t.ids.some(id=>!data.bank.some(x=>x.id===id)))))return close()
  await recover(secret,g,list)
  if(!valid(g))return
- channel={bank:data.bank,g,student:true}
+ if(pathology&&!hasApproval())return close()
+ channel={bank:data.bank,g,student:true,pathology}
+ if(pathology)channel.assets=new Set(data.assets)
  $('#sync').textContent='Assigned CRS lectures · '+data.bank.length+' questions'
- if(is4)setupMD(list)
+ if(pathology)setupPathology()
+ else if(is4)setupMD(list)
  activate(k,r,list)
  const node=r.child('index'),ctx=channel
  let last=JSON.stringify(data),seq=0
@@ -3343,7 +3563,7 @@ async function openStudent(u,g){
  try{
  const changed=await read({child:()=>({get:async()=>snapshot})},'index',k)
  if(!valid(g)||channel!==ctx||seq!==serial||JSON.stringify(changed)===last)return
- if(is4)return close()
+ if(is4||pathology)return close()
  if(changed.recipient!==u.uid||changed.kind!=='crs1'||changed.product&&changed.product!==crsProduct.id)throw Error()
  const next=parseList(JSON.stringify(changed.mapping),changed.bank)
  const allowed=new Set(next.flatMap(x=>x.ids))
@@ -3361,7 +3581,7 @@ async function openStudent(u,g){
  grantStop=()=>{stopIndex?.();grant.off?.('value',receive)}
  grant.on('value',receive,close)
 }
-async function copyScope(source,sourceKey,dest,target,list,bank,check,notify,prior=null,topics=null){
+async function copyScope(source,sourceKey,dest,target,list,bank,check,notify,prior=null,topics=null,subjectSource=null){
  const raw=prior?unpack(prior.token):crypto.getRandomValues(new Uint8Array(32))
  const token=b64bytes(raw)
  const k=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['encrypt'])
@@ -3375,13 +3595,14 @@ async function copyScope(source,sourceKey,dest,target,list,bank,check,notify,pri
  const images=new Set(knownAssets)
  const pending={}
  async function batch(names,question){
- for(let n=0;n<names.length;n+=8){
+ const size=subjectSource&&question?32:8
+ for(let n=0;n<names.length;n+=size){
  check()
- const batchName=(question?'questions ':'images ')+(n+1)+'–'+Math.min(n+8,names.length)+' of '+names.length
+ const batchName=(question?'questions ':'images ')+(n+1)+'–'+Math.min(n+size,names.length)+' of '+names.length
  notify('Reading '+batchName)
  const data={}
- await Promise.all(names.slice(n,n+8).map(async id=>{
- const bytes=await read(source,id,sourceKey,false)
+ await Promise.all(names.slice(n,n+size).map(async id=>{
+ const bytes=subjectSource?await subjectSource.bytes(id,question):await read(source,id,sourceKey,false)
  if(question){
  const item=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).json()
  if('q'+item.id!==id)throw Error()
@@ -3398,10 +3619,13 @@ async function copyScope(source,sourceKey,dest,target,list,bank,check,notify,pri
  }
  }
  try{
- await batch((prior?prior.plan.added:[...ids]).map(id=>'q'+id),true)
+ const selected=prior?prior.plan.added:[...ids]
+ if(subjectSource)selected.sort((a,b)=>subjectSource.address(a).localeCompare(subjectSource.address(b)))
+ await batch(selected.map(id=>'q'+id),true)
+ if(subjectSource&&images.size!==294)throw Error()
  await batch([...images].filter(id=>!knownAssets.has(id)),false)
  notify('Saving encrypted index')
- const payload=JSON.stringify({kind:crsProduct.format,product:topics?product4:crsProduct.id,topics:topics||undefined,revision:channel.privateVersion||channel.version,recipient:target,mapping,bank:subset,assets:[...images]})
+ const payload=JSON.stringify({kind:crsProduct.format,product:subjectSource?products.pathology.plan:topics?product4:crsProduct.id,topics:topics||undefined,revision:subjectSource?subjectSource.revision:channel.privateVersion||channel.version,recipient:target,mapping:subjectSource?undefined:mapping,bank:subset,assets:[...images]})
  const compressed=await new Response(new Blob([payload]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer()
  const box=await sealPart(k,'index',compressed)
  check()
@@ -3413,6 +3637,10 @@ async function copyScope(source,sourceKey,dest,target,list,bank,check,notify,pri
  notify('Verifying encrypted index')
  const verify=await read(folder,'index',await aes(unpack(token)))
  if(verify.recipient!==target||verify.bank.length!==ids.size)throw Error()
+ if(subjectSource){
+  pathologyCatalog(verify)
+  if(verify.bank.some(x=>!ids.has(x.id))||verify.assets.length!==images.size||verify.assets.some(i=>!images.has(i)))throw Error()
+ }
  return {token,folder}
  }catch(e){if(!prior)try{await folder.remove()}catch{}throw e}
 }
@@ -3442,7 +3670,7 @@ async function syncAssigned(ctx){
  if(!current())return
  if(!grant?.key||!grant.email||id===uid||!/^[-a-zA-Z0-9_]{1,128}$/.test(id))continue
  try{
- if(grant.semester==='MD4')continue
+ if(grant.semester==='MD4'||grant.plan===products.pathology.plan)continue
  const prefix=await scopePath(grant.key)
  if(!current())return
  // A legacy full-bank grant has no per-recipient CRS index.
@@ -3494,7 +3722,7 @@ async function scopedAction(revoke,action='grant',auto=null){
  check()
  const existingPlan=packageName(data)
  if(!revoke&&action==='grant'&&existingPlan!==chosenPlan){notify('Already assigned '+products[existingPlan].label+'. No changes made.');return}
- if(data.product===product4&&!revoke){notify(products[existingPlan].label+' confirmed · '+data.bank.length+' questions');return 'same'}
+ if((data.product===product4||existingPlan==='pathology')&&!revoke){notify(products[existingPlan].label+' confirmed · '+data.bank.length+' questions');return 'same'}
  if(auto&&data.product===product4)return 'same'
  if(!revoke){
  if(auto&&(data.revision>channel.privateVersion||!data.bank.length))return
