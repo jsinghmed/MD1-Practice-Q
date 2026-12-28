@@ -1367,7 +1367,7 @@ function reset(){
  for(const id of ['#ownerYears','#yearShortcuts']){$(id).replaceChildren();$(id).hidden=true}
  $('#ownerLinks').hidden=true;$('#ownerLibrary').onclick=null
  $('#fullMehlman').hidden=true;$('#fullTotals').textContent='';$('#systemPick').replaceChildren();$('#pageInfo').textContent='';$('#uwSummary').textContent=''
- assignmentID=''
+ assignmentID='';journalPath=null
  stopCloud()
  $('#noteSearch').value='';$('#noteList').replaceChildren();$('#noteTotal').textContent=''
  clearPicker()
@@ -1917,8 +1917,9 @@ function resumeRequested(c){
 }
 async function readOwnerJournal({doc,name,slot,info,seed,account,ok}){
  const local=localStorage.getItem(slot)
+ const continuation=name.endsWith('-account')?localStorage.getItem(continuationPath(slot)):null
  const snap=await step1Read(doc.doc('usmle-v1-'+name))
- if(!ok()||(!local&&!snap.exists))return []
+ if(!ok()||(!local&&!continuation&&!snap.exists))return []
  const bytes=await seed()
  if(!ok())return []
  const base=await crypto.subtle.importKey('raw',bytes,'HKDF',false,['deriveKey'])
@@ -1927,12 +1928,8 @@ async function readOwnerJournal({doc,name,slot,info,seed,account,ok}){
  const rows=new Map()
  const results=await Promise.allSettled([
   snap.exists?openHistory({name,cipher},snap.data()):[],
-  (async()=>{
-   if(!local)return []
-   const a=JSON.parse(local)
-   const decoded=await crypto.subtle.decrypt({name:'AES-GCM',iv:unpack(a.iv)},cipher,unpack(a.body))
-   return validateJournal(JSON.parse(new TextDecoder().decode(decoded)))
-  })()
+  localTests(continuation,cipher,true),
+  localTests(local,cipher,name.endsWith('-account'))
  ])
  if(!ok())return []
  for(const result of results)if(result.status==='fulfilled')for(const b of result.value){
@@ -2277,6 +2274,9 @@ async function openBank(automatic){
 }
 let journal=null,blocks=[],active='',writing=Promise.resolve()
 let assignmentID=""
+let journalPath=null
+const continuationPath=primary=>primary+'-continuation-v1'
+const activePath=()=>journalPath?.path||slot()
 const slot=()=> (fullMode?'jj-mehlman-full-v1-':uwMode?'jj-uw-blocks-v1-':md4?'jj-md4-'+md4Code+'-blocks-v1-':'jj-crs-blocks-v1-')+uid+assignmentID
 function stats(){
  const seen=new Map(),marked=new Set()
@@ -2305,6 +2305,40 @@ function advance(prior){
 }
 function dominates(a,b){
  return Object.entries(b.vv||{}).every(([id,n])=>(a.vv?.[id]||0)>=n)
+}
+// Older account blocks can use integer question IDs. Convert only unambiguous
+// references in an authenticated record. Never translate test IDs or answer values.
+function accountTests(rows){
+ if(!Array.isArray(rows))throw Error('history')
+ const id=x=>{
+  if(typeof x==='string'&&x)return x
+  if(Number.isSafeInteger(x)&&x>=0)return String(x)
+  throw Error('history')
+ }
+ return validateJournal(rows.map(b=>{
+  if(!Array.isArray(b?.pool)||!Array.isArray(b.flags))throw Error('history')
+  const pool=b.pool.map(id),ids=new Set(pool)
+  if(ids.size!==pool.length)throw Error('history')
+  const row={...b,pool,flags:b.flags.map(id)}
+  for(const name of ['answers','spent','drafts','notes']){
+   if(name==='notes'&&b[name]==null)continue
+   if(!Array.isArray(b[name]))throw Error('history')
+   row[name]=b[name].map(p=>{
+    if(!Array.isArray(p)||p.length!==2)throw Error('history')
+    return [id(p[0]),p[1]]
+   })
+   if(new Set(row[name].map(p=>p[0])).size!==row[name].length)throw Error('history')
+  }
+  if(row.flags.some(k=>!ids.has(k))||row.answers.some(([,v])=>!v||typeof v!=='object'))throw Error('history')
+  return row
+ }))
+}
+async function localTests(raw,cipher,account){
+ if(raw===null)return []
+ const a=JSON.parse(raw)
+ const data=await crypto.subtle.decrypt({name:'AES-GCM',iv:unpack(a.iv)},cipher,unpack(a.body))
+ const rows=JSON.parse(new TextDecoder().decode(data))
+ return account?accountTests(rows):validateJournal(rows)
 }
 function validateJournal(rows){
  if(!Array.isArray(rows)||new Set(rows.map(b=>b.id)).size!==rows.length)throw Error('history')
@@ -2343,7 +2377,8 @@ async function sealHistory(c,rows){
 async function openHistory(c,data){
  if(data?.v!==1||typeof data.body!=='string')throw Error('history')
  const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:unpack(data.iv),additionalData:enc.encode(c.name)},c.cipher,unpack(data.body))
- return validateJournal(await new Response(new Blob([plain]).stream().pipeThrough(new DecompressionStream('gzip'))).json())
+ const rows=await new Response(new Blob([plain]).stream().pipeThrough(new DecompressionStream('gzip'))).json()
+ return c.name.endsWith('-account')?accountTests(rows):validateJournal(rows)
 }
 function liveCloud(c){return c===cloud&&valid(c.g)&&key}
 function sayCloud(c,msg){if(liveCloud(c))$('#cloudState').textContent=msg}
@@ -2361,6 +2396,7 @@ function scheduleSync(delay=4500){
 function dirtyCloud(){
  editSeq++
  if(!cloud)return
+ cloud.previewOnly=false
  sayCloud(cloud,'Changes pending')
  if(!cloud.since)cloud.since=Date.now()
  scheduleSync(Math.max(0,Math.min(4500,cloud.since+30000-Date.now())))
@@ -2376,23 +2412,28 @@ async function installHistory(c,rows,seq){
  const body=await crypto.subtle.encrypt({name:'AES-GCM',iv},c.cipher,enc.encode(JSON.stringify(rows)))
  if(!liveCloud(c)||seq!==editSeq||!$('#exam').hidden)return false
  const old=localStorage.getItem(c.slot)
- if(old&&old!==c.disk)throw Error('tab')
+ if(old!==c.disk)throw Error('tab')
+ if(!c.previewOnly){
  if(old&&!journal)localStorage.setItem(c.slot+'-previous',old)
  localStorage.setItem(c.slot,JSON.stringify({iv:b64bytes(iv),body:b64bytes(body)}))
  c.disk=localStorage.getItem(c.slot)
+ }
  const changed=active&&JSON.stringify(rows.find(b=>b.id===active))!==JSON.stringify(blocks.find(b=>b.id===active))
  blocks=rows;journal=c.cipher
  if(changed){fresh();active='';pool=[];answers.clear();flags.clear();$('#resume').hidden=true}
  historyList();listLectures()
  if(page==='notebook')renderNotebook()
  if(page==='find')searchPast()
- $('#saved').textContent='Saved on this browser'
+ if(!c.previewOnly)$('#saved').textContent='Saved on this browser'
  return true
 }
 async function runSync(c,restore=false){
  if(!liveCloud(c))return
  if(c.busy){c.again=true;return}
  if(!journal&&!restore){sayCloud(c,'Local history unavailable · Restore to recover');return}
+ if(!journal&&assignmentID==='-account'&&!journalPath){
+  sayCloud(c,'Local copies protected · Reopen in one tab');return
+ }
  c.busy=true;c.since=0
  $('#restoreHistory').disabled=true
  try{
@@ -2411,6 +2452,7 @@ async function runSync(c,restore=false){
    const copies=journal?saved.filter(b=>!local.some(r=>JSON.stringify(b)===JSON.stringify(r))).map(b=>({...b,id:crypto.randomUUID(),name:'Recovered · '+(b.name||'Test')})):saved
    if(!copies.length){sayCloud(c,'Backup matches this device');return}
    if(!confirm('Recover '+copies.length+' tests from '+new Date(source.data().at).toLocaleString()+'? Existing tests will be kept.')){sayCloud(c,'Recovery cancelled');return}
+   c.previewOnly=false
    if(!await installHistory(c,[...copies,...local],seq))throw Error('active')
    dirtyCloud();return
  }
@@ -2420,7 +2462,7 @@ async function runSync(c,restore=false){
    const data=snap.exists?snap.data():null
    const remote=data?await openHistory(c,data):[]
    const rows=await combine(local,remote)
-   if(!rows.length||JSON.stringify(rows)===JSON.stringify(remote))return {rows,stamp:data?.iv}
+   if(c.previewOnly||!rows.length||JSON.stringify(rows)===JSON.stringify(remote))return {rows,stamp:data?.iv}
    const payload=await sealHistory(c,rows)
    if(!liveCloud(c)||seq!==editSeq)throw Error('changed')
    if(!data||!data.backAt||Date.now()-data.backAt>3600000){
@@ -2439,7 +2481,7 @@ async function runSync(c,restore=false){
  }
  c.deferred=false
  resumeRequested(c)
- sayCloud(c,rows.length!==result.rows.length?'Synced · Some tests need more bank content':'Synced · '+new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}))
+ sayCloud(c,c.previewOnly?'Ready · Earlier local history protected':rows.length!==result.rows.length?'Synced · Some tests need more bank content':'Synced · '+new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}))
  }catch(e){
  if(!liveCloud(c))return
  if(e.message==='changed')c.again=true
@@ -2461,10 +2503,15 @@ function startCloud(){
  if(!recoveryKey)return
  const name=(fullMode?'mehlman-full':uwMode?'uworld-crs':md4?'mehlman-md4-'+md4Code:'mehlman-crs')+assignmentID
  const root=app.firestore().collection('users').doc(uid).collection('private')
- const c=cloud={name,cipher:recoveryKey,g:generation,slot:slot(),doc:root.doc('usmle-v1-'+name),back:root.doc('usmle-backup-v1-'+name),failures:0}
+ const c=cloud={name,cipher:recoveryKey,g:generation,slot:activePath(),doc:root.doc('usmle-v1-'+name),back:root.doc('usmle-backup-v1-'+name),failures:0}
  $('#cloudTools').hidden=false
  try{
- c.disk=localStorage.getItem(c.slot)
+ c.disk=journalPath?journalPath.raw:localStorage.getItem(c.slot)
+ c.previewOnly=c.slot!==slot()&&c.disk===null
+ if(c.disk!==localStorage.getItem(c.slot)){
+  journal=null;$('#saved').textContent='History changed in another tab. Reload before starting a test.'
+  sayCloud(c,'Saving paused · Reopen in one tab');return
+ }
  c.unsub=c.doc.onSnapshot(s=>{
    if(!liveCloud(c)||s.metadata.fromCache||s.metadata.hasPendingWrites)return
    const stamp=s.data()?.iv
@@ -2485,25 +2532,58 @@ async function recover(secret,g,list){
  if(!valid(g))return
  try{
  recoveryKey=cipher
- const raw=localStorage.getItem(slot())
- if(raw){
- const a=JSON.parse(raw),data=await crypto.subtle.decrypt({name:'AES-GCM',iv:unpack(a.iv)},cipher,unpack(a.body))
- if(!valid(g))return
+ const primary=slot(),raw=localStorage.getItem(primary)
+ const account=assignmentID==='-account'&&(fullMode||uwMode)
  const allowed=new Set(list.flatMap(x=>x.ids))
- const saved=validateJournal(JSON.parse(new TextDecoder().decode(data)))
- for(const b of saved)b.created??=b.time
- blocks=saved.filter(b=>b.pool.length&&b.pool.every(id=>allowed.has(id)))
- if(blocks.length!==saved.length)throw Error()
+ const playable=b=>b.pool.every(id=>allowed.has(id))
+ let saved=[],notice=''
+ try{
+  const all=await localTests(raw,cipher,account)
+  if(!valid(g))return
+  saved=all.filter(playable)
+  if(saved.length!==all.length){
+   if(!account)throw Error('history')
+   notice='Some earlier tests use questions outside this bank.'
+  }
+ }catch(e){
+  if(!valid(g))return
+  if(!account)throw e
+  notice=e.name==='OperationError'?'This browser could not unlock an earlier copy of your history.':'This browser could not read an earlier test record.'
  }
+ let path=primary,disk=raw
+ if(account){
+  // Keep the original byte-for-byte when even one attempt cannot open.
+  // This slot is local only. Cloud sync still uses the same account and bank.
+  const alternate=continuationPath(primary),extra=localStorage.getItem(alternate)
+  if(notice||extra!==null){
+   const newer=await localTests(extra,cipher,true)
+   if(!valid(g))return
+   if(!newer.every(playable))throw Error('history')
+   saved=await combine(newer,saved)
+   if(!valid(g))return
+   path=alternate;disk=extra
+  }
+ }
+ if(!valid(g))return
+ if(localStorage.getItem(primary)!==raw||localStorage.getItem(path)!==disk)throw Error('tab')
+ for(const b of saved)b.created??=b.time
+ blocks=saved
+ journalPath={path,raw:disk}
  journal=cipher
- }catch{if(valid(g))$('#saved').textContent='History unavailable. Saving paused to protect existing blocks.'}
+ $('#saved').textContent=notice?notice+' The original is preserved. New tests save separately on this browser.':''
+ }catch(e){
+  if(valid(g)){
+   journal=null;journalPath=null
+   $('#saved').textContent=e.message==='tab'?'History changed in another tab. Reload before studying.':'History unavailable. Saving paused to protect existing blocks.'
+  }
+ }
 }
 function checkpoint(){
  if(!key||!journal||!active||!pool.length)return
  const item={id:active,vv:advance(blocks.find(b=>b.id===active)),name:activeName,created:blocks.find(b=>b.id===active)?.created??Date.now(),time:Date.now(),pool,pos,seconds,deadline,answers:[...answers],flags:[...flags],spent:[...spent],drafts:[...drafts],notes:[...notes]}
  blocks=[item,...blocks.filter(b=>b.id!==active)]
  dirtyCloud()
- $('#saved').textContent='Saving…';const cipher=journal,g=generation,name=slot(),data=JSON.stringify(blocks)
+ $('#saved').textContent='Saving…';const cipher=journal,g=generation,name=activePath(),data=JSON.stringify(blocks)
  const encode=a=>{let s='';for(const x of new Uint8Array(a))s+=String.fromCharCode(x);return btoa(s)}
  writing=writing.then(async()=>{
  if(g!==generation)return
@@ -2797,6 +2877,7 @@ $('#none').onclick=()=>{chosen.clear();$('#onlyChosen').setAttribute('aria-press
 $('#start').onclick=()=>{
  const ids=selected()
  if(!key||!ids.length||!$('#size').reportValidity())return
+ if(!journal&&assignmentID==='-account'){alert('Saving is paused to protect your history. Reopen the bank in one tab before starting a test.');return}
  if(pool.length&&!journal&&!confirm('Leave this unsaved block?'))return
  active=crypto.randomUUID();activeName=$('#testName').value.trim().slice(0,60);$('#testName').value=''
  if($('#shuffle').checked)for(let i=ids.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]]}
