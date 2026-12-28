@@ -192,6 +192,8 @@ body:has(#exam:not([hidden])) .pomopanel{top:auto!important;bottom:75px}
 @media(max-width:480px){body>header .jjTitle span:last-child{display:none}body>header a{font-size:12px}#bottom .pomopill .pt{display:none}}
 .uwFigure{display:block;max-width:100%;max-height:42vh;margin:12px auto;cursor:zoom-in;object-fit:contain}
 .uwTable{display:block;overflow:auto;max-width:100%}.uwTable td{padding:5px 10px;border:1px solid #95aaba}
+.uwTable td[rowspan]:not([rowspan="1"]),.uwTable td[colspan]:not([colspan="1"]){font-weight:600;background:#8197b01a}
+.uwTable table:has(td[rowspan]:not([rowspan="1"])) td{vertical-align:top;min-width:8em}
 #exam .options.uwMatrix{width:100%;container-type:inline-size}
 #exam .uwMatrix .choice{align-items:center;gap:8px}
 #exam .uwMatrix .choice>.uwLetter{flex:0 0 1.35em}
@@ -847,7 +849,7 @@ async function uwArchive(file,pair,check,pinned,verify=false){
      const data=await decode(await decrypt(k,await part(address),'jj-uw-questions-v2'))
      check();cache={address,data}
    }
-   const q=cache.data[id]
+   const q=uwExhibitLayout(cache.data[id])
    if(q.uid!=='coursology:uworld:step1:'+id||!q.options[q.correct])throw Error('Invalid item')
    return {id,answer:uwLetter(q.correct),options:Object.fromEntries(q.options.map((v,i)=>[uwLetter(i),v])),question:q.stem,explanation:q.explanation,question_images:[],explanation_images:[],topic:q.topic,system:q.system,subject:q.subject}
  }
@@ -862,6 +864,19 @@ async function uwArchive(file,pair,check,pinned,verify=false){
   check();return result
  }
  return {rows,get,media,check}
+}
+// Legacy captures put unpositioned extra media at the end of the explanation.
+// Relocate only a single, explicitly referenced exhibit. Never move named teaching
+// material, a second exhibit, or an explanation's inline illustration.
+function uwExhibitLayout(q){
+ const s=q?.stem,e=q?.explanation
+ if(!Array.isArray(s)||s.length!==1||typeof s[0]!=='string'||!Array.isArray(e)||e.length<2)return q
+ const extra=e.at(-1)
+ if(extra?.label!=='Supplemental exhibit'||extra.table||!Array.isArray(extra.files)||extra.files.length!==1)return q
+ const asset=extra.files[0]
+ if(typeof asset!=='string'||!/^[a-f0-9]{64}$/.test(asset)||!(/\bin the exhibit\b/i.test(s[0])))return q
+ if(e.slice(0,-1).some(p=>typeof p!=='string'&&(!p?.asset||p.asset===asset)))return q
+ return {...q,stem:[...s,{asset}],explanation:e.slice(0,-1)}
 }
 function uwGrid(p,rows){
  const wrap=add(p,'span','');wrap.className='uwTable';wrap.style.overflowX='auto'
@@ -923,7 +938,8 @@ async function examRecord(id){
 }
 // Only split a terminal column heading when every option has the same shape.
 function uwPairing(stem,options){
- const last=stem.at(-1)
+ const at=stem.at(-1)?.asset?stem.length-2:stem.length-1
+ const last=stem[at]
  if(typeof last!=='string')return
  const match=/\n{2,}([^\n]*\t[^\n]+)$/.exec(last)
  if(!match)return
@@ -937,7 +953,7 @@ function uwPairing(stem,options){
   rows.set(letter,row)
  }
  if(rows.size<2)return
- return {labels,rows,stem:[...stem.slice(0,-1),last.slice(0,match.index)]}
+ return {labels,rows,stem:[...stem.slice(0,at),last.slice(0,match.index),...stem.slice(at+1)]}
 }
 function uwCells(button,letter,paired){
  button.replaceChildren()
@@ -965,7 +981,7 @@ function uwComparison(s){
    chunks.unshift(rest.join('\n\n'))
    if(chunks.some(x=>x.includes('\t')))return
   }
-  if(cells.some(x=>!x||x.includes('\n\n')))return
+  if(cells.some(x=>!x||(/\n\n/.test(x)&&!/^[^\n]+\n\n\([^\n]+\)$/.test(x))))return
   rows.push(cells)
  }
  if(rows.length<2||chunks.some(x=>x.includes('\t')))return
@@ -986,14 +1002,58 @@ function uwDrawRows(p,rows,comparison=true){
  const table=add(wrap,'table','')
  for(const row of rows){const tr=add(table,'tr','');for(const cell of row)add(tr,'td',cell)}
 }
+// These legacy comparison formats have hierarchical row labels. Require
+// their complete line and field patterns. Other ragged data stays untouched.
+function uwGroupedRows(s){
+ if(!s.includes('\t'))return
+ // Two short two-row groups where the second column is shared.
+ const stop=s.indexOf('\n\n')
+ if(stop>0&&s.indexOf('\t')<stop){
+  const rows=s.slice(0,stop).split('\n').map(r=>r.split('\t'))
+  if(rows.map(r=>r.length).join()==='1,2,1,2,1'&&rows.flat().every(v=>v.trim())&&
+     rows.slice(1).every(r=>/\([^)]+\)$/.test(r[0]))&&!s.slice(stop).includes('\t')){
+   const [[title],[a,b],[c],[d,e],[f]]=rows
+   return {title,grid:[[[a,1,1],[b,1,2]],[[c,1,1]],[[d,1,1],[e,1,2]],[[f,1,1]]],after:s.slice(stop)}
+  }
+ }
+ if(!s.includes('\n\n\t')||!s.includes('\n\n\n\n'))return
+ const parts=s.split(/\n{4,}/),after=parts.pop()
+ if(!after.startsWith('*')||after.includes('\t'))return
+ const rows=parts.map(part=>part.split('\t').map(x=>x.trim()))
+ if(rows.some(r=>r.some(v=>!v)))return
+ if(rows.map(r=>r.length).join()==='1,2,1,2,2,2,1,2,2,2,2'&&
+    [2,6].every(n=>rows[n][0].includes(':'))&&rows.flat().every(v=>!v.includes('\n'))){
+  const [[title],...body]=rows
+  return {title,after,grid:body.map(r=>r.map(v=>[v,r.length===1?2:1,1]))}
+ }
+ const shape=rows.map(r=>r.map(x=>x.split('\n').length).join(',')).join('/')
+ const cell=v=>[v,1,1]
+ if(shape==='1/1,1,5/1,3/1,6/1,7/1,6'){
+  const [[title],[group,a,b],c,d,[e,f],[g,h]]=rows
+  return {title,after,grid:[
+   [[group,1,3],cell(a),cell(b)],c.map(cell),d.map(cell),
+   [[e,2,1],cell(f)],[[g,2,1],cell(h)]
+  ]}
+ }
+ if(shape==='1,1,1/3,2,4,1/3,1,4,1/3,1,4,1'){
+  const grid=[rows.shift().map(cell)]
+  for(const [group,a,b,c] of rows){
+   const split=b.split('\n\n\n')
+   if(split.length!==2||!split.every(x=>x.trim())||!group.includes('\n\n'))return
+   grid.push([[group,1,2],cell(a),cell(split[0])],[cell(split[1]),cell(c)])
+  }
+  return {grid,after}
+ }
+}
 function uwRender(p,blocks,id){
  blocks.forEach((part,n)=>{
  if(typeof part!=='string'&&!part.image)return uwExtra(p,part)
  if(typeof part==='string'){
- const group=!id&&uwComparison(part)
+ const group=!id&&(uwComparison(part)||uwGroupedRows(part))
  if(group){
   if(group.title)uwRender(p,[group.title])
-  uwDrawRows(p,group.rows)
+  if(group.grid)uwGrid(p,group.grid)
+  else uwDrawRows(p,group.rows)
   if(group.after)uwRender(p,[group.after])
   return
  }
