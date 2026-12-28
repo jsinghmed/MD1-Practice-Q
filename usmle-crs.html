@@ -976,12 +976,14 @@ function uwComparison(s){
   const cells=chunks.shift().split('\t').map(v=>v.trim())
   if(rows.length&&cells.length!==rows[0].length)return
   const rest=cells.at(-1).split(/\n{2,}/)
-  if(rest.length>1){
+  // A wrapped qualifier or a list after a colon belongs to this cell.
+  const continuation=(rest.length===2&&(/^\([^\n]+\)$/.test(rest[1])||(/:$/.test(rest[0])&&rest[1].includes('\n')))&&chunks[0]?.includes('\t'))
+  if(rest.length>1&&!continuation){
    cells[cells.length-1]=rest.shift()
    chunks.unshift(rest.join('\n\n'))
    if(chunks.some(x=>x.includes('\t')))return
   }
-  if(cells.some(x=>!x||(/\n\n/.test(x)&&!/^[^\n]+\n\n\([^\n]+\)$/.test(x))))return
+  if(cells.some(x=>!x||(/\n\n/.test(x)&&!/^(?:[^\n]+\n\n\([^\n]+\)|[^\n]+:\n\n[^\n]+(?:\n[^\n]+)+)$/.test(x))))return
   rows.push(cells)
  }
  if(rows.length<2||chunks.some(x=>x.includes('\t')))return
@@ -1064,7 +1066,10 @@ function uwRender(p,blocks,id){
  if(id)stemText(para,t,id+'-'+n+'-'+j);else para.textContent=t
  }else{
  const rows=uwTableRows(t)
- uwDrawRows(p,rows,rows[0].some(v=>v.includes('\n')))
+ if(rows.length>2&&rows[0].length===1&&rows[0][0].trim()&&rows.slice(1).every(r=>r.length===rows[1].length&&r.length>1)){
+  const [[heading],...data]=rows
+  uwGrid(p,[[[heading,data[0].length,1]],...data.map(r=>r.map(v=>[v,1,1]))])
+ }else uwDrawRows(p,rows,rows[0].some(v=>v.includes('\n')))
  }
  }
  }else{
