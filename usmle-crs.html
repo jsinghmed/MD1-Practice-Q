@@ -1514,8 +1514,9 @@ async function step1Archive(ref,meta,check,mehl=false){
    if(recent.size>=8)recent.delete(recent.keys().next().value)
    recent.set(address,json(address).catch(e=>{recent.delete(address);throw e}))
   }
-  const q=(await recent.get(address))[id]
+  const stored=(await recent.get(address))[id]
   check()
+  const q=mehl?stored:uwExhibitLayout(stored)
   if(mehl){
    if(q.id!==id||!Object.hasOwn(q.options,q.answer))throw Error('Invalid Mehlman record')
    return q
