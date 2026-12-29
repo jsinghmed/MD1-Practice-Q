@@ -8087,14 +8087,18 @@ const observer=new MutationObserver(changes=>{
 let stopAssignment=null,assignmentSDK
 async function listenForAssignment(u,current){
  const db=firebase.app().firestore()
- const eligible=await db.collection('users').doc(u.uid).get({source:'server'}).then(s=>s.exists&&!s.metadata.fromCache&&s.data().approved===true&&!s.data().blocked).catch(()=>false)
+ const profile=await db.collection('users').doc(u.uid).get({source:'server'}).then(s=>s.exists&&!s.metadata.fromCache?s.data():null).catch(()=>null)
+ const eligible=profile?.approved===true&&!profile.blocked
+ // Mirror the original sign-in cutoff for older profiles. Only a matching
+ // pre-existing course assignment can supply a shortcut on this path.
+ const earlier=profile&&!profile.blocked&&profile.approved===undefined&&profile.lastSeen?.toMillis?.()>=Date.UTC(2026,10,18,21,0)
  if(!current())return
- if(!eligible){
+ if(!eligible&&!earlier){
   enabled=step1Only=false
   discardDashboard();leavePrivate();renderPrivateEntry()
   return
  }
- const entitled=(await Promise.all([['step1Bank/current',3660],['mehlmanBank/current',7261]].map(([path,count])=>db.doc(path).get({source:'server'}).then(s=>s.exists&&!s.metadata.fromCache&&s.data().enabled===true&&s.data().count===count).catch(()=>false)))).some(Boolean)
+ const entitled=eligible&&(await Promise.all([['step1Bank/current',3660],['mehlmanBank/current',7261]].map(([path,count])=>db.doc(path).get({source:'server'}).then(s=>s.exists&&!s.metadata.fromCache&&s.data().enabled===true&&s.data().count===count).catch(()=>false)))).some(Boolean)
  if(!current())return
  if(step1Only!==entitled){
   step1Only=entitled
@@ -8113,7 +8117,7 @@ async function listenForAssignment(u,current){
    await assignmentSDK
  }
  if(!current())return
- // Read only this account's assigned email. Keys stay inside the authorized study module.
+ // Read only assignment email and, for earlier accounts, plan. Keys stay in the reader.
  const email=firebase.app().database('https://jj-qbank-default-rtdb.firebaseio.com').ref('usmle/grants/'+u.uid+'/email')
  const update=s=>{
    if(!current())return
@@ -8126,7 +8130,15 @@ async function listenForAssignment(u,current){
    renderPrivateEntry()
    if(enabled&&location.hash==='#usmle')openPrivate(false)
  }
- try{update(await email.get())}catch(e){if(e?.code==='PERMISSION_DENIED')update(null);else throw e}
+ try{
+   const match=await email.get()
+   if(!current())return
+   if(earlier&&match?.val()===u.email.toLowerCase()){
+     const plan=await firebase.app().database('https://jj-qbank-default-rtdb.firebaseio.com').ref('usmle/grants/'+u.uid+'/plan').get()
+     if(![null,'usmle.crs.mehlman','usmle.md4.renal','usmle.md4.msk','usmle.md4.rms406'].includes(plan.val()))return update(null)
+   }
+   update(match)
+ }catch(e){if(earlier||e?.code==='PERMISSION_DENIED')update(null);else throw e}
 }
 function attachPrivateEntry(){
  if(!window.firebase?.apps?.length||!firebase.auth){setTimeout(attachPrivateEntry,800);return}

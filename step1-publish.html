@@ -330,10 +330,10 @@ function drawRow(person,now){
  const student=cell()
  text(student,'strong',person.name||'Student')
  text(student,'small',person.email||'No verified email')
- if(!person.eligible)text(student,'span',person.blocked?'Blocked':'Approval required','badge off')
+ if(!person.eligible)text(student,'span',person.legacy?'Earlier course access':person.blocked?'Blocked':person.pending?'Approval required':'Check approval','badge off')
  const scope=cell()
  const tags=text(scope,'div','','badges')
- for(const entry of person.grants)accessBadge(tags,person.eligible?entry:{...entry,allowed:false},now)
+ for(const entry of person.grants)accessBadge(tags,person.eligible||person.legacy&&entry.earlier?entry:{...entry,allowed:false},now)
  if(!tags.childElementCount)text(tags,'span',person.uncertain?'Unconfirmed':'No pass','muted')
  if(person.reports.length>1){
   const details=text(scope,'details','')
@@ -370,7 +370,7 @@ function paint(){
   if(query&&!(p.name+' '+p.email).toLowerCase().includes(query))continue
   const grants=p.grants.filter(g=>!scope||g.scope===scope)
   const reports=p.reports.filter(r=>!scope||r.scope===scope)
-  const totals=reduce(reports),unresolved=grants.some(g=>g.scope==='earlier'),active=p.eligible&&grants.some(g=>activeFor(g,now))
+  const totals=reduce(reports),unresolved=grants.some(g=>g.scope==='earlier'),active=grants.some(g=>(p.eligible||p.legacy&&g.earlier)&&activeFor(g,now))
   if(!grants.length&&!reports.length&&(scope||mode!=='all'&&!query))continue
   if(mode==='active'&&!active||mode==='pending'&&(!active||totals.seen||unavailableParts.has('reports'))||
      mode==='seen'&&totals.seen<now-week||mode==='inactive'&&(active||unresolved||!grants.length&&!reports.length)||
@@ -474,12 +474,13 @@ async function loadBoard(){
    const u=doc.data()
    const email=typeof u.email==='string'?u.email.trim().toLowerCase():''
    if(!email||doc.id===current||owners.has(await digest(email)))return
-   const p={email,name:typeof u.name==='string'?u.name:'',eligible:u.approved===true&&!u.blocked,blocked:!!u.blocked,grants:[],reports:[]}
+   const p={email,name:typeof u.name==='string'?u.name:'',eligible:u.approved===true&&!u.blocked,blocked:!!u.blocked,pending:u.approved===false,legacy:false,grants:[],reports:[]}
    const grant=assignments?.get(doc.id)
    if(grant){
     const matched=grant.email===email&&(!grant.bank||grant.bank==='mehlman')
     const keys=matched?plans.get(grant.plan):null
-    for(const scope of keys||['earlier'])p.grants.push({scope,allowed:!!keys,state:keys?'':'Check scope'})
+    p.legacy=!!keys&&!u.blocked&&u.approved===undefined&&millis(u.lastSeen)>=Date.UTC(2026,10,18,21,0)&&!keys.includes('pathology')
+    for(const scope of keys||['earlier'])p.grants.push({scope,earlier:true,allowed:!!keys,state:keys?'':'Check scope'})
    }
    for(const pair of pairs){
     const m=pair.members.get(doc.id)
