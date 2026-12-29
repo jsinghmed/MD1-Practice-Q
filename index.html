@@ -1642,6 +1642,14 @@ html.jjStudy,html.jjStudy body{overflow:hidden!important}
 #jjStudyFrame{position:fixed;inset:0;width:100%;height:100%;border:0;background:#eef3f8;z-index:110000}
 html.jjStudy .pomopanel{z-index:110001}
 html.jjStudy #cpick{display:none}
+#modPop{max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px);overflow-y:auto}
+.jjAssigned{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;min-height:48px;background:var(--card);border:1px solid var(--line2);border-radius:8px;color:var(--text);font:inherit;text-align:left;cursor:pointer;margin:0 0 12px}
+.jjAssigned:hover,.jjAssigned:focus-visible{border-color:var(--acc);background:var(--hover)}
+.jjAssigned b{font-size:15px;line-height:1.2}
+.jjAssigned span{font-size:12.5px;line-height:1.3;color:var(--muted)}
+.jjAssigned svg{margin-left:auto;color:var(--acc);flex:none}
+.cpk .jjAssigned{margin:20px auto;padding:15px 16px;border-radius:12px}
+.cpk .jjAssigned b{font-size:18px}.cpk .jjAssigned span{font-size:14px}
 #pageView .jjShortcuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0 0 14px;border:1px solid var(--line2);background:var(--card);border-radius:8px}
 #pageView .jjShortcuts button{display:flex;align-items:center;justify-content:center;gap:9px;font:inherit;font-size:14px;font-weight:600;line-height:1.3;min-height:46px;padding:8px 6px;min-width:0;color:var(--text);background:transparent;border:0;border-radius:7px;position:relative}
 #pageView .jjShortcuts button+button:before{content:"";position:absolute;left:0;top:23%;height:54%;border-left:1px solid var(--line)}
@@ -7018,8 +7026,17 @@ document.addEventListener("click", e=>{
   if (t.closest("#qbToggle")) { if (["quiz","builder","report","search"].includes(view)) { S.qbOpen = true; } else S.qbOpen = !qbOpen(); save(); renderChaps(); return; }
   if (t.closest("#buildBtn")) { view = "builder"; $("side").classList.remove("open"); renderAll(); return; }
   if (t.closest("#notesBtn")) { view = "notes"; $("side").classList.remove("open"); renderAll(); return; }
-  if (t.closest("#sbMod")) { const mp = $("modPop"); if (mp.hidden) { const r = t.closest("#sbMod").getBoundingClientRect(); mp.style.left = (r.right + 10) + "px"; mp.style.top = r.top + "px"; } mp.hidden = !mp.hidden; return; }
-  if (t.closest("#tbMod")) { const mp = $("modPop"); if (mp.hidden) { const r = t.closest("#tbMod").getBoundingClientRect(); mp.style.left = r.left + "px"; mp.style.top = (r.bottom + 8) + "px"; } mp.hidden = !mp.hidden; return; }
+  if (t.closest("#sbMod,#tbMod")) {
+    const anchor=t.closest("#sbMod,#tbMod"), mp=$("modPop");
+    mp.hidden=!mp.hidden;
+    if (!mp.hidden) {
+      const r=anchor.getBoundingClientRect(), side=anchor.id==="sbMod";
+      mp.scrollTop=0;
+      mp.style.left=Math.max(12,Math.min(side?r.right+10:r.left,innerWidth-mp.offsetWidth-12))+"px";
+      mp.style.top=Math.max(12,Math.min(side?r.top:r.bottom+8,innerHeight-Math.max(560,mp.offsetHeight)-12))+"px";
+    }
+    return;
+  }
   if (!t.closest("#modPop") && $("modPop") && !$("modPop").hidden) $("modPop").hidden = true;
   if (t.closest("#tbAvatar")) { acctMenu(t.closest("#tbAvatar")); return; }
   { const z = t.closest("[data-acctz]"); if (z) { const i = ZOOMS.findIndex(x=>Math.abs(x[0]-zoomV)<.001), j = Math.max(0, Math.min(ZOOMS.length-1, (i<0?ZOOMS.findIndex(x=>x[0]===1):i) + +z.dataset.acctz)); zoomV = ZOOMS[j][0]; try { localStorage.setItem("msk-zoom", zoomV); } catch(e){} $("main").style.zoom = zoomV; $("acctPop").hidden = true; acctMenu(); return; } }
@@ -7905,7 +7922,7 @@ const enc=new TextEncoder()
 const hash=async s=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',enc.encode(s)))].map(b=>b.toString(16).padStart(2,'0')).join('')
 let enabled=false,version=0,step1Only=false
 // The main document owns Pomodoro, including its existing YouTube player.
-const studyURL='./usmle-crs.html?ui=step1-16-md1'
+const studyURL='./usmle-crs.html?ui=step1-17-access'
 let privateFrame=null,previousFocus=null,parked=null
 function prefetchStudy(){
  if(!enabled||parked||privateFrame||document.getElementById('jjStudyHint')||navigator.connection?.saveData)return
@@ -8038,21 +8055,30 @@ function previewModule(push=true){
  f.focus()
 }
 function renderPrivateEntry(){
- for(const [target,selector,cls] of [['#ctabs','[data-course="crs"]','ctab mrow main'],['#cpick .cpk-mods','[data-pcourse="crs"]','cpk-mod']]){
-  const parent=document.querySelector(target)
-  if(!parent)continue
-  const current=parent.querySelector('[data-private-crs]')
-  if(!parent.querySelector(selector)){current?.remove();continue}
-  if(current?.dataset.privateCrs===(enabled?"1":step1Only?"step1":"soon"))continue
-  current?.remove()
+ // One cross-year entry per surface. The existing MD1 preview is only for unassigned accounts.
+ const access=enabled?'1':step1Only?'step1':null
+ for(const anchor of document.querySelectorAll('#modPop > #ytabs,#cpick .cpk > .cpk-s')){
+  const prior=anchor.parentElement.querySelector(':scope > .jjAssigned')
+  if(prior&&prior.dataset.privateCrs===access)continue
+  prior?.remove()
+  if(!access)continue
   const b=document.createElement('button')
-  b.type='button';b.className=cls;b.dataset.privateCrs=enabled?'1':step1Only?'step1':'soon'
-  b.innerHTML=target==='#ctabs'?'<span class="mr1"><b>USMLE</b><small>Assigned question banks</small></span><span class="mr2"><small>Step 1</small></span>':'<b>USMLE</b><span>Assigned question banks</span><small>Step 1</small>'
-  if(step1Only&&!enabled)b.innerHTML=target==='#ctabs'?'<span class="mr1"><b>USMLE</b><small>Step 1 question banks</small></span><span class="mr2"><small>Open</small></span>':'<b>USMLE</b><span>Step 1 question banks</span>'
-  if(!enabled&&!step1Only)b.innerHTML=target==='#ctabs'?'<span class="mr1"><b>USMLE</b><small>Step 1 question bank</small></span><span class="mr2"><small>Coming soon</small></span>':'<b>USMLE</b><span>Step 1 question bank</span><small>Coming soon</small>'
+  b.type='button';b.className='jjAssigned';b.dataset.privateCrs=access
+  b.innerHTML='<b>USMLE</b><span>'+(enabled?'Assigned question banks':'Step 1 question banks')+'</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>'
   if(enabled)b.onpointerenter=b.onfocus=prefetchStudy
-  b.onclick=e=>{e.stopPropagation();enabled?openPrivate():previewModule()}
-  parent.querySelector(selector).after(b)
+  b.onclick=e=>{e.stopPropagation();openPrivate()}
+  anchor.before(b)
+ }
+ for(const parent of document.querySelectorAll('#ctabs,#cpick .cpk-mods')){
+  const current=parent.querySelector('[data-private-crs]')
+  const anchor=parent.querySelector('[data-course="crs"],[data-pcourse="crs"]')
+  if(access||!anchor){current?.remove();continue}
+  if(current)continue
+  const menu=parent.id==='ctabs',b=document.createElement('button')
+  b.type='button';b.className=menu?'ctab mrow main':'cpk-mod';b.dataset.privateCrs='soon'
+  b.innerHTML=menu?'<span class="mr1"><b>USMLE</b><small>Step 1 question bank</small></span><span class="mr2"><small>Coming soon</small></span>':'<b>USMLE</b><span>Step 1 question bank</span><small>Coming soon</small>'
+  b.onclick=e=>{e.stopPropagation();previewModule()}
+  anchor.after(b)
  }
 }
 const observer=new MutationObserver(changes=>{
@@ -8063,10 +8089,16 @@ async function listenForAssignment(u,current){
  const db=firebase.app().firestore()
  const eligible=await db.collection('users').doc(u.uid).get({source:'server'}).then(s=>s.exists&&!s.metadata.fromCache&&s.data().approved===true&&!s.data().blocked).catch(()=>false)
  if(!current())return
- const entitled=eligible&&(await Promise.all([['step1Bank/current',3660],['mehlmanBank/current',7261]].map(([path,count])=>db.doc(path).get({source:'server'}).then(s=>s.exists&&!s.metadata.fromCache&&s.data().enabled===true&&s.data().count===count).catch(()=>false)))).some(Boolean)
+ if(!eligible){
+  enabled=step1Only=false
+  discardDashboard();leavePrivate();renderPrivateEntry()
+  return
+ }
+ const entitled=(await Promise.all([['step1Bank/current',3660],['mehlmanBank/current',7261]].map(([path,count])=>db.doc(path).get({source:'server'}).then(s=>s.exists&&!s.metadata.fromCache&&s.data().enabled===true&&s.data().count===count).catch(()=>false)))).some(Boolean)
  if(!current())return
  if(step1Only!==entitled){
   step1Only=entitled
+  if(!enabled&&!step1Only){discardDashboard();leavePrivate()}
   renderPrivateEntry()
   if(!enabled&&step1Only&&location.hash==='#usmle')openPrivate(false)
  }
@@ -8089,7 +8121,7 @@ async function listenForAssignment(u,current){
    try{if(yes)localStorage.setItem('jj-crs-tile-'+u.uid,'1');else localStorage.removeItem('jj-crs-tile-'+u.uid)}catch{}
    if(yes===enabled)return
    enabled=yes
-   if(!enabled){discardDashboard();leavePrivate()}
+   if(!enabled&&!step1Only){discardDashboard();leavePrivate()}
    else if(privateFrame?.tagName==='DIV')leavePrivate()
    renderPrivateEntry()
    if(enabled&&location.hash==='#usmle')openPrivate(false)
@@ -8119,16 +8151,19 @@ function attachPrivateEntry(){
      }
      const onMenu=e=>{if(e.target.closest?.('#sbMod,#tbMod,[data-pyear]'))void check()}
      const onTile=async e=>{
-       if(!current()||enabled||!e.target.closest?.('[data-private-crs]'))return
+       if(!current()||enabled||step1Only||!e.target.closest?.('[data-private-crs]'))return
        e.preventDefault();e.stopPropagation()
        await Promise.race([check(),new Promise(resolve=>setTimeout(resolve,2000))])
-       if(current()&&!privateFrame)(enabled?openPrivate():previewModule())
+       if(current()&&!privateFrame)(enabled||step1Only?openPrivate():previewModule())
      }
      document.addEventListener('click',onMenu,true)
      document.addEventListener('click',onTile,true)
      stopAssignment=()=>{document.removeEventListener('click',onMenu,true);document.removeEventListener('click',onTile,true)}
-     if(location.hash==='#usmle'||document.querySelector('#cpick .cpk-mods'))void check()
-     try{if(localStorage.getItem('jj-crs-tile-'+u.uid)!=='1')return}catch{return}
+     let cached=false
+     try{cached=localStorage.getItem('jj-crs-tile-'+u.uid)==='1'}catch{}
+     // The cached flag is only a hint to check. Never present it as proof of access.
+     if(cached||location.hash==='#usmle'||document.querySelector('#cpick,#modPop:not([hidden])'))void check()
+     return
    }
    if(privateFrame?.tagName==='DIV')leavePrivate()
    enabled=true;renderPrivateEntry()
