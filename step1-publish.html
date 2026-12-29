@@ -333,7 +333,7 @@ function drawRow(person,now){
  if(!person.eligible)text(student,'span',person.blocked?'Blocked':'Approval required','badge off')
  const scope=cell()
  const tags=text(scope,'div','','badges')
- for(const entry of person.grants)accessBadge(tags,entry,now)
+ for(const entry of person.grants)accessBadge(tags,person.eligible?entry:{...entry,allowed:false},now)
  if(!tags.childElementCount)text(tags,'span',person.uncertain?'Unconfirmed':'No pass','muted')
  if(person.reports.length>1){
   const details=text(scope,'details','')
@@ -370,16 +370,16 @@ function paint(){
   if(query&&!(p.name+' '+p.email).toLowerCase().includes(query))continue
   const grants=p.grants.filter(g=>!scope||g.scope===scope)
   const reports=p.reports.filter(r=>!scope||r.scope===scope)
-  const totals=reduce(reports),active=p.eligible&&grants.some(g=>activeFor(g,now))
+  const totals=reduce(reports),unresolved=grants.some(g=>g.scope==='earlier'),active=p.eligible&&grants.some(g=>activeFor(g,now))
   if(!grants.length&&!reports.length&&(scope||mode!=='all'&&!query))continue
   if(mode==='active'&&!active||mode==='pending'&&(!active||totals.seen||unavailableParts.has('reports'))||
-     mode==='seen'&&totals.seen<now-week||mode==='inactive'&&(active||!grants.length&&!reports.length)||
+     mode==='seen'&&totals.seen<now-week||mode==='inactive'&&(active||unresolved||!grants.length&&!reports.length)||
      mode==='expires'&&(!active||!grants.some(g=>activeFor(g,now)&&g.end&&g.end<=now+week)))continue
   visible.push({...p,grants,reports,totals,active,uncertain:unavailableParts.size>0})
  }
  visible.sort((a,b)=>b.totals.seen-a.totals.seen||Number(b.active)-Number(a.active)||a.name.localeCompare(b.name))
  const all=reduce(visible.map(p=>p.totals))
- const accessMissing=['profiles','assignments','Mehlman passes','UWorld passes','Mehlman policy','UWorld policy'].some(s=>unavailableParts.has(s))
+ const accessMissing=visible.some(p=>p.eligible&&!p.active&&p.grants.some(g=>g.scope==='earlier'))||['profiles','assignments','Mehlman passes','UWorld passes','Mehlman policy','UWorld policy'].some(s=>unavailableParts.has(s))
  const missing=!reportsEnabled||unavailableParts.has('reports')||unavailableParts.has('profiles')
  const summary=$('#totals');summary.replaceChildren()
  for(const [title,value] of [
@@ -401,14 +401,51 @@ function paint(){
  $('#pager').hidden=n<=pageSize
  $('#previous').disabled=!pageIndex;$('#next').disabled=end===n
 }
-async function readAssignments(){
- const snapshot=await firebase.app().database('https://jj-qbank-default-rtdb.firebaseio.com').ref('usmle/grants').get()
- const items=new Map()
- // Strip all access material immediately. No release keys or grant tokens go into the roster.
+// Early assignments predate the plan field. Check only the authenticated
+// recipient index, using the reader's existing format. Never load any question
+// or image, put the token in the roster, or rewrite an entitlement.
+async function earlierPlan(root,id,token,n){
+ try{
+  if(!boardValid(n)||typeof token!=='string'||atob(token).length!==32)return
+  const enc=new TextEncoder(),unpack=str=>Uint8Array.from(atob(str),c=>c.charCodeAt(0))
+  // Scope tokens are case-sensitive, unlike the owner email hashes.
+  const digest=await crypto.subtle.digest('SHA-256',enc.encode('jj-crs-1/'+token))
+  const slug='crs1_'+Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('')
+  const get=async suffix=>{
+   if(!boardValid(n))throw Error()
+   return (await root.ref('usmle/v1/'+slug+suffix).get()).val()
+  }
+  const packet=(await get('_index'))??await get('/index')
+  if(!boardValid(n)||typeof packet!=='string')return
+  const bytes=unpack(packet),key=await crypto.subtle.importKey('raw',unpack(token),'AES-GCM',false,['decrypt'])
+  const raw=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12),additionalData:enc.encode('index')},key,bytes.slice(12))
+  const data=await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).json()
+  if(!boardValid(n)||data.kind!=='crs1'||data.recipient!==id||!Array.isArray(data.bank)||!data.bank.length)return
+  if(data.product==='usmle.md4.rms406'){
+   const has=code=>Array.isArray(data.topics?.[code])&&data.topics[code].length
+   if(has('renal')&&has('msk'))return 'usmle.md4.rms406'
+   if(has('renal'))return 'usmle.md4.renal'
+   if(has('msk'))return 'usmle.md4.msk'
+  }else if((!data.product||data.product==='usmle.crs.mehlman')&&data.mapping&&
+   !Array.isArray(data.mapping)&&typeof data.mapping==='object'&&Object.keys(data.mapping).length&&
+   Object.values(data.mapping).every(ids=>Array.isArray(ids)&&ids.length))return 'usmle.crs.mehlman'
+ }catch{
+  // An unreadable or outdated assignment never establishes an access scope.
+ }
+}
+async function readAssignments(n){
+ const root=firebase.app().database('https://jj-qbank-default-rtdb.firebaseio.com')
+ const snapshot=await root.ref('usmle/grants').get()
+ const items=new Map(),checks=[]
+ if(!boardValid(n))return items
  snapshot.forEach(child=>{
   const {email,plan,bank,key}=child.val()||{}
-  if(key&&typeof email==='string')items.set(child.key,{email,plan:typeof plan==='string'?plan:'',bank})
+  if(!key||typeof email!=='string')return
+  const entry={email,plan:typeof plan==='string'?plan:'',bank}
+  items.set(child.key,entry)
+  if(!plan&&(!bank||bank==='mehlman'))checks.push(earlierPlan(root,child.key,key,n).then(p=>{if(p)entry.plan=p}))
  })
+ await Promise.all(checks)
  return items
 }
 async function loadBoard(){
@@ -422,7 +459,7 @@ async function loadBoard(){
   const [profiles,reports,assignments,...pairs]=await Promise.all([
    safe('profiles',()=>server(db.collection('users'))),
    reportsEnabled?safe('reports',()=>server(db.collection('step1Activity'))):null,
-   safe('assignments',readAssignments),
+   safe('assignments',()=>readAssignments(n)),
    ...banks.map(async([title,path])=>{
     const ref=db.doc(path)
     const [policy,members]=await Promise.all([safe(title+' policy',()=>server(ref)),safe(title+' passes',()=>server(ref.collection('members')))])
