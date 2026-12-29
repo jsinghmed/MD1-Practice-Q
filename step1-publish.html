@@ -77,7 +77,18 @@ td details p{padding:6px 0}
 #cards .row{margin-top:12px}
 #cards label{flex:1 1 150px}
 #cards output{display:block;font-size:14px;font-weight:660;color:var(--teal)}
-#who{overflow-wrap:anywhere}
+#who,#limited{overflow-wrap:anywhere}
+#limited:empty{display:none}
+#limited{margin:16px 0;background:#f0f8f7;border:1px solid #bcdedb;padding:18px;border-radius:14px}
+#limited .row{align-items:end;gap:9px}
+#limited label{min-width:0;flex:1 1 212px}
+#limited select{max-width:100%}
+#limited output{display:block;font-weight:600;color:var(--teal);margin-top:12px}
+#limited output:empty{display:none}
+.passHeading{margin:20px 0 12px}
+#cards .durations{gap:6px}
+#cards .durations button{font-size:13px;padding:6px 10px;min-height:34px}
+@media(max-width:580px){#limited{padding:14px}#limited .row button{flex:1 1 140px}}
 #guide{margin-top:12px}
 #guide p{max-width:100ch;margin-top:7px}
 #refreshed{font-size:12px}
@@ -116,7 +127,7 @@ td details p{padding:6px 0}
 <body><header><nav><a class="mark" href="./" aria-label="JJ QBank"></a><span>USMLE &nbsp; / &nbsp; Owner</span><a href="./#usmle">Question banks →</a></nav></header>
 <main>
 <div class="head"><div><div class="kicker">STEP 1 ADMINISTRATION</div><h1>USMLE activity &amp; access</h1></div>
-<div class="actionLinks" id="links" hidden><a class="button" href="./usmle-crs.html#pathology-access">Pathology access</a><a class="button primary" href="#permissions">Manage full banks</a></div></div>
+<div class="actionLinks" id="links" hidden><a class="button primary" href="#permissions">Manage access</a></div></div>
 <p id="status" role="status">Checking owner account…</p>
 <div id="tools" hidden>
 <section id="activity" aria-label="Student activity">
@@ -140,11 +151,11 @@ td details p{padding:6px 0}
 <p>Filters also apply to the summary above. Reports come from students’ devices and never determine permissions. Private notes, individual answers and question text are excluded. AMBOSS remains owner-only.</p>
 </details></section>
 <section class="paper pad" id="permissions">
-<div class="head"><h2>Full-bank access</h2><a href="#activity">Back to students ↑</a></div>
-<p>These controls grant or revoke an entire bank. For a single Mehlman subject, use <a href="./usmle-crs.html#pathology-access">Pathology access</a>. Earlier course assignments are separate.</p>
-<form id="find"><div class="row"><label>Student email<input id="email" required type="email" autocomplete="off" placeholder="name@student.windsor.edu"></label><button class="primary">Check both banks</button></div></form>
-<p id="who" role="status"></p><div id="cards"></div>
-<p>Free and Premium are manual access tiers. No payments or renewals are processed. End dates include the full day in UTC. Use default removes an individual override and follows the current bank policy.</p>
+<div class="head"><h2>Manage access</h2><a href="#activity">Back to students ↑</a></div>
+<p>Check one approved student to manage a Mehlman assignment or a separate full-bank pass.</p>
+<form id="find"><div class="row"><label>Student email<input id="email" required type="email" autocomplete="off" placeholder="name@student.windsor.edu"></label><button class="primary">Check access</button></div></form>
+<p id="who" role="status"></p><div id="limited"></div><h2 class="passHeading">Full-bank passes</h2><div id="cards"></div>
+<details><summary>Earlier tools</summary><a href="./usmle-crs.html#pathology-access">Pathology access</a></details><p>Free and Premium are manual access tiers. No payments or renewals are processed. End dates include the full day in UTC. Presets count today as day one. Extend adds 30 days to the saved end date. Revoking one pass leaves other assignments and test history intact.</p>
 </section></div></main>
 <script src="firebase-config.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -185,7 +196,7 @@ const server=ref=>ref.get({source:'server'})
 const banks=[['Mehlman','mehlmanBank/current'],['UWorld','step1Bank/current']]
 let current=null,seq=0,selected=null
 function clear(){
- seq++;selected=null;$('#who').textContent='';$('#cards').replaceChildren()
+ seq++;selected=null;$('#who').textContent='';$('#cards').replaceChildren();$('#limited').replaceChildren()
 }
 function guard(n){
  if(stopped||!current||current!==auth.currentUser?.uid||n!==seq)throw Error('Session changed')
@@ -200,8 +211,8 @@ async function change(account,member,action,tier,day,n,before){
   const [p,old]=await Promise.all([tx.get(account.profile),tx.get(member)])
   guard(n)
   if(!validStudent(p,account.email)||old.exists!==before.exists||JSON.stringify(old.data())!==JSON.stringify(before.data()))throw Error('changed')
-  if(action==='default')tx.delete(member)
-  else tx.set(member,{active:action==='grant',tier:action==='grant'?tier:'revoked',expires:action==='grant'&&until?firebase.firestore.Timestamp.fromMillis(until):null,updatedAt:firebase.firestore.FieldValue.serverTimestamp()})
+  if(action!=='grant'&&action!=='block')throw Error('action')
+  tx.set(member,{active:action==='grant',tier:action==='grant'?tier:'revoked',expires:action==='grant'&&until?firebase.firestore.Timestamp.fromMillis(until):null,updatedAt:firebase.firestore.FieldValue.serverTimestamp()})
  })
 }
 async function card(name,path,n,box){
@@ -221,8 +232,16 @@ async function card(name,path,n,box){
   const fields=text(box,'div','','row'),tier=text(text(fields,'label','Access tier'),'select','')
   tier.add(new Option('Free','free'));tier.add(new Option('Premium','premium'));tier.value=m?.tier==='premium'?'premium':'free'
   const date=text(text(fields,'label','End date · optional'),'input','');date.type='date';if(end)date.value=new Date(end).toISOString().slice(0,10)
+  const durations=text(box,'div','','row durations')
+  durations.setAttribute('role','group');durations.setAttribute('aria-label','Pass duration in UTC')
+  const iso=t=>new Date(t).toISOString().slice(0,10)
+  date.min=iso(Date.now())
+  for(const [days,title] of [[7,'7 days'],[30,'30 days'],[90,'90 days'],[365,'365 days'],[0,'Ongoing']]){
+   text(durations,'button',title).onclick=()=>{date.value=days?iso(Date.now()+(days-1)*86400000):''}
+  }
+  if(m?.active&&end>Date.now())text(durations,'button','Extend 30 days').onclick=()=>{date.value=iso(end+30*86400000)}
   const actions=text(box,'div','','row actions')
-  for(const [a,label,cls] of [['grant','Grant / update','primary'],['block','Revoke','danger'],['default','Use default','']]){
+  for(const [a,label,cls] of [['grant','Grant / update','primary'],['block','Revoke','danger']]){
    const b=text(actions,'button',label,cls)
    b.onclick=async()=>{
     if(n!==seq||!confirm(label+' · Full '+name+' · '+account.email+(a==='grant'?' · '+tier.value+' · '+(date.value||'ongoing'):'')+'?'))return
@@ -251,10 +270,395 @@ $('#find').onsubmit=async e=>{
   selected={email,id:r.docs[0].id,profile:r.docs[0].ref}
   const entry=roster.find(p=>p.email===email)
   const scoped=entry?.grants.filter(g=>g.allowed&&!['mehlman','uworld'].includes(g.scope)).map(g=>labelFor(g.scope))
-  $('#who').textContent=email+(scoped?.length?' · Existing Mehlman assignment · '+scoped.join(' and ')+'. The controls below affect full banks only.':'')
+  $('#who').textContent=email+(scoped?.length?' · Existing Mehlman assignment · '+scoped.join(' and ')+'.':'')
+  const codes=entry?.grants.filter(g=>g.allowed&&!['mehlman','uworld'].includes(g.scope)).map(g=>g.scope)
+  limitedControls(n,codes?.length===2&&codes.includes('msk')&&codes.includes('renal')?'md4':codes?.length===1&&['pathology','crs','renal','msk'].includes(codes[0])?codes[0]:null)
   await display(n)
  }catch{if(seq===n)$('#who').textContent='No unique approved student found or owner access unavailable.'}
 }
+// Keep recipient copies independent of the full-bank secret and of one another.
+function limitedControls(n,assigned){
+const enc=new TextEncoder()
+const hash=async s=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',enc.encode(s)))].map(b=>b.toString(16).padStart(2,'0')).join('')
+const unpack=str=>Uint8Array.from(atob(str),c=>c.charCodeAt(0))
+const aes=raw=>crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt'])
+async function read(ref,id,key,json=true){
+ const value=(await ref.child(id).get()).val()
+ if(typeof value!=='string')throw Error('Unavailable')
+ const b=unpack(value)
+ const raw=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12),additionalData:enc.encode(id)},key,b.slice(12))
+ return json?new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).json():raw
+}
+const uwDigest=async bytes=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].map(n=>n.toString(16).padStart(2,'0')).join('')
+const products=Object.freeze({
+ pathology:{plan:'usmle.mehlman.pathology',semester:'Step1',bank:'mehlman',modules:['pathology'],label:'Step 1 · Mehlman Pathology'},
+ crs:{plan:'usmle.crs.mehlman',semester:'MD1',bank:'mehlman',modules:['crs'],label:'MD1 · CRS'},
+ renal:{plan:'usmle.md4.renal',semester:'MD4',bank:'mehlman',modules:['renal'],label:'MD4 · Renal'},
+ msk:{plan:'usmle.md4.msk',semester:'MD4',bank:'mehlman',modules:['msk'],label:'MD4 · Musculoskeletal'},
+ md4:{plan:'usmle.md4.rms406',semester:'MD4',bank:'mehlman',modules:['renal','msk'],label:'MD4 · Renal and musculoskeletal'}
+})
+function packageName(data){
+ if(data.product===products.pathology.plan){pathologyCatalog(data);return 'pathology'}
+ if(data.product===product4){
+ const allowed=['renal','msk'].filter(x=>data.topics?.[x]?.length)
+ if(!allowed.length)throw Error()
+ return allowed.length===2?'md4':allowed[0]
+ }
+ if(data.product&&data.product!==products.crs.plan)throw Error()
+ return 'crs'
+}
+const product4='usmle.md4.rms406'
+function fullCatalog(bank){
+ const ids=new Set(),rows=new Map(),subjects=new Set(),systems=new Set(),topics=new Set()
+ let held=0
+ for(const x of bank){
+   if(typeof x.id!=='string'||!/^\d+$/.test(x.id)||ids.has(x.id))throw Error('Invalid permanent ID')
+   ids.add(x.id)
+   if(x.question_image_missing||x.explanation_image_missing||x.practice_ready===false){held++;continue}
+   const {subject,system,topic}=x
+   if(![subject,system,topic].every(v=>typeof v==='string'&&v.trim()))throw Error('Incomplete metadata')
+   subjects.add(subject);systems.add(system);topics.add(topic)
+   const label=[subject,system,topic].join(' · ')
+   if(!rows.has(label))rows.set(label,{label,subject,system,topic,ids:[]})
+   const row=rows.get(label)
+   if(row.subject!==subject||row.system!==system||row.topic!==topic)throw Error('Category collision')
+   row.ids.push(x.id)
+ }
+ if(!rows.size)throw Error('Empty bank')
+ const list=[...rows.values()].sort((a,b)=>a.label.localeCompare(b.label,'en',{numeric:true}))
+ const summary=(ids.size-held).toLocaleString('en-US')+' questions · '+subjects.size+' subjects · '+systems.size+' systems · '+topics.size+' topics'
+ return {list,summary,held}
+}
+function parseList(text,bank){
+ const obj=JSON.parse(text),known=new Set(bank.filter(x=>!x.question_image_missing&&!x.explanation_image_missing).map(x=>x.id))
+ if(!obj||Array.isArray(obj)||typeof obj!=='object')throw Error()
+ const entries=Object.entries(obj)
+ if(!entries.length||entries.length>120)throw Error()
+ return entries.map(([label,ids])=>{
+ if(!/^(Anatomy|Histology|Embryology|Biochemistry|Physiology) · Lecture [0-9]+ · .+/.test(label)||label.length>180||!Array.isArray(ids)||!ids.length||ids.some(i=>typeof i!=='string'||!/^\d+$/.test(i)||!known.has(i)))throw Error()
+ return {label,subject:label.split(' · ')[0],ids:[...new Set(ids)]}
+ })
+}
+const step1Read=async node=>node.get({source:'server'})
+async function step1Archive(ref,meta,check,mehl=false){
+ const decoder=new TextDecoder(),bytes=unpack(meta.secret)
+ const key=await aes(bytes);bytes.fill(0)
+ const shard=ref.collection('releases').doc(meta.version).collection('parts')
+ async function load(id){
+  check()
+  if(!/^[a-f0-9]{64}$/.test(id))throw Error()
+  const snap=await step1Read(shard.doc(id))
+  check()
+  const sealed=snap.data().payload.toUint8Array()
+  const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:sealed.slice(0,12),additionalData:enc.encode(id)},key,sealed.slice(12))
+  if(await uwDigest(plain)!==id)throw Error('Invalid data')
+  check();return plain
+ }
+ const json=async id=>new Response(new Blob([await load(id)]).stream().pipeThrough(new DecompressionStream('gzip'))).json()
+ let {rows,assets,modules={}}=await json(meta.index)
+ if(Object.keys(rows).length!==meta.count)throw Error()
+ const recent=new Map()
+ async function get(id){
+  check()
+  const address=rows[id][3]
+  if(!recent.has(address)){
+   if(recent.size>=8)recent.delete(recent.keys().next().value)
+   recent.set(address,json(address).catch(e=>{recent.delete(address);throw e}))
+  }
+  const stored=(await recent.get(address))[id]
+  check()
+  if(stored.id!==id||!Object.hasOwn(stored.options,stored.answer))throw Error()
+  return stored
+ }
+ async function media(id){
+  const [type,ids]=assets[id],parts=[]
+  for(let i=0;i<ids.length;i+=4)parts.push(...await Promise.all(ids.slice(i,i+4).map(load)))
+  check();return new Blob(parts,{type})
+ }
+ return {rows,get,media,check,modules}
+}
+const scopePath=async value=>'crs1_'+await hash('jj-crs-1/'+value)
+const b64bytes=bytes=>{
+ let result=''
+ for(let i=0;i<bytes.length;i+=8192)result+=String.fromCharCode(...bytes.subarray(i,i+8192))
+ return btoa(result)
+}
+async function sealPart(k,id,raw){
+ const iv=crypto.getRandomValues(new Uint8Array(12))
+ const payload=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:enc.encode(id)},k,raw)
+ const out=new Uint8Array(payload.byteLength+12);out.set(iv);out.set(new Uint8Array(payload),12)
+ return b64bytes(out)
+}
+function scopedFolder(root,prefix){
+ const ids=new Set()
+ function path(id){
+ if(!/^(index|q[0-9]+|i[-a-zA-Z0-9_]+)$/.test(id))throw Error()
+ return prefix+'_'+id
+ }
+ return {
+ child(id){return root.child(path(id))},
+ async update(data){
+ const changes={}
+ for(const [id,v] of Object.entries(data)){changes[path(id)]=v;ids.add(id)}
+ await root.update(changes)
+ },
+ async remove(extra=[]){
+ const changes={}
+ for(const id of [...ids,...extra,'index'])changes[path(id)]=null
+ await root.update(changes)
+ }
+ }
+}
+async function locateScope(root,token,recipient){
+ const prefix=await scopePath(token),k=await aes(unpack(token))
+ let folder=scopedFolder(root,prefix)
+ const snap=await folder.child('index').get()
+ if(snap.val()==null)folder=root.child(prefix)
+ const data=await read(snap.val()==null?folder:{child:()=>({get:async()=>snap})},'index',k)
+ if(data.kind!=='crs1'||data.recipient!==recipient)throw Error()
+ return {folder,data,k}
+}
+// Pathology is delivered through an independent recipient key, never a full-bank session.
+function pathologyGrant(value){
+ const p=products.pathology
+ return value?.plan===p.plan&&value.bank===p.bank&&value.semester===p.semester&&
+  Array.isArray(value.modules)&&value.modules.length===1&&value.modules[0]==='pathology'&&
+  /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/.test(value.assignmentID)
+}
+function pathologyCatalog(data){
+ if(data.product!==products.pathology.plan||data.kind!=='crs1'||data.topics||
+    !Array.isArray(data.bank)||data.bank.length!==973||data.bank.some(x=>x.subject!=='Pathology')||
+    !Array.isArray(data.assets)||data.assets.some(i=>!/^i[a-f0-9]{64}$/.test(i)))throw Error()
+ const catalog=fullCatalog(data.bank)
+ if(catalog.held||catalog.list.length!==259)throw Error()
+ return catalog
+}
+function checkPathItem(q,meta,assets){
+ if(!meta||q.id!==meta.id||q.subject!==meta.subject||
+    q.system!==meta.system||q.topic!==meta.topic||!q.question||!q.explanation||
+    !Object.hasOwn(q.options,q.answer)||q.explanation_image_missing||q.question_image_missing||
+    q.practice_ready===false||!Array.isArray(q.question_images)||!Array.isArray(q.explanation_images))throw Error()
+ for(const im of [...q.question_images,...q.explanation_images]){
+  if(!/^[a-f0-9]{64}$/.test(im.asset)||assets&&!assets.has('i'+im.asset))throw Error()
+ }
+}
+async function copyScope(dest,target,list,bank,check,notify,topics,subjectSource){
+ const raw=crypto.getRandomValues(new Uint8Array(32))
+ const token=b64bytes(raw)
+ const k=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['encrypt'])
+ raw.fill(0)
+ const path=await scopePath(token),folder=scopedFolder(dest,path)
+ const mapping=Object.fromEntries(list.map(x=>[x.label,x.ids]))
+ const ids=new Set(list.flatMap(x=>x.ids))
+ const subset=bank.filter(x=>ids.has(x.id)).map(({id,subject,system,topic})=>({id,subject,system,topic}))
+ if(!ids.size||subset.length!==ids.size||ids.size>=bank.length)throw Error()
+ const images=new Set()
+ async function batch(names,question){
+ const size=question?32:8
+ for(let n=0;n<names.length;n+=size){
+ check()
+ const batchName=(question?'questions ':'images ')+(n+1)+'–'+Math.min(n+size,names.length)+' of '+names.length
+ notify('Reading '+batchName)
+ const data={}
+ await Promise.all(names.slice(n,n+size).map(async id=>{
+ const bytes=await subjectSource.bytes(id,question)
+ if(question){
+ const item=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).json()
+ if('q'+item.id!==id)throw Error()
+ for(const im of [...item.question_images,...item.explanation_images]){
+ if(!im.asset||!/^[-a-zA-Z0-9_]+$/.test(im.asset))throw Error()
+ images.add('i'+im.asset)
+ }
+ }
+ data[id]=await sealPart(k,id,bytes)
+ }))
+ check()
+ notify('Saving encrypted '+batchName)
+ await folder.update(data)
+ }
+ }
+ try{
+ const selected=[...ids]
+ selected.sort((a,b)=>subjectSource.address(a).localeCompare(subjectSource.address(b)))
+ await batch(selected.map(id=>'q'+id),true)
+ if(subjectSource.code==="pathology"&&images.size!==294)throw Error()
+ await batch([...images],false)
+ notify('Saving encrypted index')
+ const payload=JSON.stringify({kind:crsProduct.format,product:subjectSource.code==="pathology"?products.pathology.plan:topics?product4:crsProduct.id,topics:topics||undefined,revision:subjectSource.revision,recipient:target,mapping:subjectSource.code==="crs"?mapping:undefined,bank:subset,assets:[...images]})
+ const compressed=await new Response(new Blob([payload]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer()
+ const box=await sealPart(k,'index',compressed)
+ check()
+ await folder.child('index').set(box)
+ notify('Verifying encrypted index')
+ const verify=await read(folder,'index',await aes(unpack(token)))
+ if(verify.recipient!==target||verify.bank.length!==ids.size)throw Error()
+ {
+  if(packageName(verify)!==subjectSource.code||JSON.stringify(verify)!==payload)throw Error()
+  if(verify.bank.some(x=>!ids.has(x.id))||verify.assets.length!==images.size||verify.assets.some(i=>!images.has(i)))throw Error()
+ }
+ return {token,folder}
+ }catch(e){try{await folder.remove()}catch{}throw e}
+}
+// A product identifies the study collection independently of how access was granted.
+const crsProduct=Object.freeze({id:'usmle.crs.mehlman',format:'crs1'})
+async function publishPackage(ctx,info,code,check,notify){
+ const {meta,rt}=ctx
+ const {archive,bank,list,topics,ids}=info
+ const subject=bank.filter(x=>ids.has(x.id))
+ const rows=new Map(subject.map(x=>[x.id,x]))
+ const assets=new Set()
+ const source={
+  code,revision:meta.version,
+  address:id=>archive.rows[id][3],
+  async bytes(name,question){
+   check()
+   const id=name.slice(1)
+   if(!question){
+    if(!assets.has(id))throw Error()
+    const bytes=await (await archive.media(id)).arrayBuffer()
+    if(await uwDigest(bytes)!==id)throw Error()
+    return bytes
+   }
+   if(!rows.has(id))throw Error()
+   const q=await archive.get(id)
+   checkPathItem(q,rows.get(id))
+   for(const im of [...q.question_images,...q.explanation_images])assets.add(im.asset)
+   return new Response(new Blob([JSON.stringify(q)]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer()
+  }
+ }
+ return copyScope(rt.child('v1'),account.id,list,bank,check,notify,topics,source)
+}
+ const account=selected,host=$('#limited')
+ host.replaceChildren()
+ if(!account)return
+ const email=account.email
+ text(host,'h2','Mehlman assignment')
+ text(host,'p','One subject or course package per student. This stays active until revoked. You can check the contents before granting access.')
+ const bar=text(host,'div','','row')
+ const pick=text(text(bar,'label','Subject or course'),'select','')
+ pick.id='packagePick'
+ for(const [id,p] of Object.entries(products))pick.add(new Option(p.label,id))
+ if(assigned)pick.value=assigned
+ const checkBtn=text(bar,'button','Check assignment'),give=text(bar,'button','Grant assignment','primary'),remove=text(bar,'button','Revoke assignment','danger')
+ checkBtn.id='packageCheck';give.id='packageGrant';remove.id='packageRevoke'
+ const status=text(host,'output','');status.setAttribute('role','status')
+ let preview=null,busy=false
+ const reset=()=>{preview=null;give.disabled=remove.disabled=true;status.textContent=''}
+ pick.onchange=reset;reset()
+ const stop=message=>{throw Object.assign(Error(),{notice:message})}
+ const store=()=>firebase.app().database('https://jj-qbank-default-rtdb.firebaseio.com').ref('usmle')
+ const loc=()=>{guard(n);if(account!==selected||!host.isConnected||$('#email').value.trim().toLowerCase()!==email)throw Error()}
+ async function inspect(code){
+  loc()
+  const id=account.id
+  if(!Object.hasOwn(products,code)||!/^[-a-zA-Z0-9_]{1,128}$/.test(id)||id===current||owners.has(await hash(email)))throw Error()
+  const rt=store(),grant=rt.child('grants/'+id)
+  const [profile,old]=await Promise.all([server(account.profile),grant.get().then(s=>s.val())])
+  loc()
+  if(!validStudent(profile,email))stop('Approval has changed. Check this account again.')
+  if(old!=null){
+   if(old.email!==email||!old.key||old.bank&&old.bank!=='mehlman')stop('Unknown assignment. Nothing changed.')
+   const scope=await locateScope(rt.child('v1'),old.key,id)
+   loc()
+   const existing=packageName(scope.data),p=products[existing]
+   if(old.plan&&old.plan!==p.plan||existing==='pathology'&&!pathologyGrant(old))stop('The grant and its index disagree. Nothing changed.')
+   if(existing!==code)stop('Already assigned '+p.label+'. Select that assignment to review it.')
+   return {old,scope,grant,total:scope.data.bank.length}
+  }
+  const [source,other]=await Promise.all(banks.map(async ([,name])=>{
+   const ref=db.doc(name),[root,member]=await Promise.all([server(ref),server(ref.collection('members').doc(id))])
+   loc()
+   if(!root.exists||root.data().audience!=='restricted')stop('Both full banks must be restricted before granting an assignment.')
+   if(member.exists&&member.data().active!==false&&!(millis(member.data().expires)&&millis(member.data().expires)<=Date.now()))stop('Check the existing full-bank pass before adding an assignment.')
+   return {ref,meta:root.data()}
+  }))
+  const {ref,meta}=source
+  if(!other||meta.enabled!==true||!meta.index||!meta.version||meta.count!==7261)stop('Check the Mehlman release before assigning.')
+  return {ref,meta,rt,grant}
+ }
+ async function inventory(ctx,code){
+  const archive=await step1Archive(ctx.ref,ctx.meta,loc,true)
+  loc()
+  const bank=Object.entries(archive.rows).map(([id,[subject,system,topic]])=>({id,subject,system,topic}))
+  const p=products[code]
+  let list,topics=null
+  if(code==='pathology'){
+   list=pathologyCatalog({product:p.plan,kind:'crs1',bank:bank.filter(x=>x.subject==='Pathology'),assets:[]}).list
+  }else if(code==='crs'){
+   list=parseList(JSON.stringify(archive.modules[p.label]),bank)
+  }else{
+   topics={}
+   for(const part of p.modules){
+    topics[part]=Object.entries(archive.modules[products[part].label]).map(([label,ids])=>{
+     if(!label.trim()||!Array.isArray(ids)||!ids.length)throw Error()
+     return {label,subject:label.includes(' · ')?label.split(' · ')[0]:'MD4',ids:[...new Set(ids)]}
+    })
+    if(!topics[part].length)throw Error()
+   }
+   list=Object.values(topics).flat()
+  }
+  const ids=new Set(list.flatMap(x=>x.ids))
+  if(!ids.size||ids.size>=bank.length||[...ids].some(id=>typeof id!=='string'||!Object.hasOwn(archive.rows,id)))throw Error()
+  return {archive,bank,list,topics,ids,total:ids.size}
+ }
+ async function run(action){
+  if(busy||n!==seq)return
+  const prior=preview,code=pick.value,p=products[code]
+  if(!p||action!=='check'&&(!prior||prior.code!==code||!!prior.old!==(action==='revoke')))return
+  if(action!=='check'&&!confirm((action==='grant'?'Grant ':'Revoke ')+p.label+' for '+email+'? This affects only the '+prior.total+'-question assignment. Full-bank access and history stay unchanged.'))return
+  reset();busy=pick.disabled=checkBtn.disabled=true
+  const notify=v=>{if(n===seq)status.textContent=v}
+  let attempted=false
+  try{
+   notify('Checking assignment and account…')
+   const ctx=await inspect(code)
+   const info=ctx.old?ctx:await inventory(ctx,code)
+   loc()
+   if(action==='check'){
+    preview={code,total:info.total,old:ctx.old,index:ctx.meta?.index,version:ctx.meta?.version}
+    give.disabled=!!ctx.old;remove.disabled=!ctx.old
+    notify(p.label+' · '+info.total+' questions · '+(ctx.old?'Active':'Ready to assign')+'. Nothing changed.')
+    return
+   }
+   if(prior.total!==info.total||prior.index!==ctx.meta?.index||prior.version!==ctx.meta?.version||prior.old?.key!==ctx.old?.key||prior.old?.assignmentID!==ctx.old?.assignmentID)stop('Assignment changed. Check again.')
+   const stillHere=()=>{try{loc();return true}catch{return false}}
+   if(action==='revoke'){
+    attempted=true
+    const result=await ctx.grant.transaction(old=>stillHere()&&old?.email===email&&old.key===ctx.old.key&&old.assignmentID===ctx.old.assignmentID&&old.plan===ctx.old.plan?null:undefined)
+    if(!result.committed||(await ctx.grant.get()).val()!=null)throw Error()
+    notify('Assignment revoked. Test history is unchanged.')
+    const {folder,data}=ctx.scope
+    try{await folder.remove([...data.bank.map(r=>'q'+r.id),...(data.assets||[])])}catch{notify('Assignment revoked. Encrypted copy cleanup pending.')}
+   }else{
+    const copy=await publishPackage(ctx,info,code,loc,notify)
+    try{
+     const fresh=await inspect(code)
+     if(fresh.old||fresh.meta.index!==ctx.meta.index||fresh.meta.version!==ctx.meta.version)throw Error()
+     loc()
+     const assignmentID=crypto.randomUUID()
+     const record={email,key:copy.token,assignmentID,plan:p.plan,semester:p.semester,bank:p.bank,modules:p.modules,source:'manual',issuedAt:Date.now()}
+     notify('Confirming the assignment…')
+     attempted=true
+     const result=await ctx.grant.transaction(old=>stillHere()&&old==null?record:undefined)
+     if(!result.committed){attempted=false;throw Error()}
+     const final=await inspect(code)
+     if(final.old?.key!==copy.token||final.old.assignmentID!==assignmentID||final.total!==info.total)throw Error()
+     notify('Assigned '+p.label+' · '+info.total+' questions. Full-bank access is unchanged.')
+    }catch(e){
+     // An ambiguous acknowledgement must never destroy a live recipient copy.
+     if(!attempted)await copy.folder.remove().catch(()=>{})
+     throw e
+    }
+   }
+   loc();$('#who').textContent=email+(action==='grant'?' · Assigned '+p.label:'')
+   await loadBoard()
+  }catch(e){
+   notify(attempted?'Update unconfirmed. Check the assignment again.':e.notice||'Could not verify this assignment. No grant changed.')
+  }finally{busy=pick.disabled=checkBtn.disabled=false}
+ }
+ checkBtn.onclick=()=>run('check');give.onclick=()=>run('grant');remove.onclick=()=>run('revoke')
+}
+
 // Owner-only reports are independent of the encrypted journal and of permissions.
 const scopes=new Map([['pathology','Pathology'],['crs','CRS'],['renal','Renal'],['msk','MSK'],['mehlman','Full Mehlman'],['uworld','UWorld']])
 const plans=new Map([

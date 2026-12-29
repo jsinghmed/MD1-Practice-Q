@@ -773,7 +773,51 @@ main>.line:first-child>.tool,.step{white-space:nowrap;flex:none}
 .reader .panel li+li{margin-top:6px}
 @media(min-width:1200px){.reader .folded .studyHelp{display:flex}}
 @media(min-width:1440px){.reader .exam .studyHelp{display:flex}}
+.jjGuide{color:#18354a;overflow-wrap:anywhere;font-size:15px;min-width:0}
+.jjGuide p{margin:6px 0;font-size:14px;line-height:1.55}
+.jjGuide .jgContext,.jjGuide .jgCaption,.jjGuide small,.jjGuide .jgSummary{color:#536b7f;font-size:13px}
+.jjGuide .jgHead{display:flex;align-items:center;justify-content:space-between;gap:6px 12px;flex-wrap:wrap}
+.jjGuide .jgHead select{max-width:100%;width:auto}
+.jjGuide .jgStats{display:grid;grid-template-columns:repeat(3,1fr);background:#103149;color:white;gap:12px;border-radius:14px;padding:18px 20px;margin:16px 0 9px}
+.jjGuide .jgStats b{display:block;font-size:26px;line-height:1.25;font-variant-numeric:tabular-nums}
+.jjGuide .jgStats span{color:#d4e7ee;font-size:13px}
+.jjGuide .jgStats div:last-child b{color:#89e6d3}
+.jjGuide .jgTools{display:grid;grid-template-columns:minmax(0,1fr) minmax(175px,35%);gap:10px;margin:20px 0 10px}
+.jjGuide input,.jjGuide select{margin:0;min-width:0;width:100%;box-sizing:border-box}
+.jjGuide .jgSummary{display:flex;align-items:center;justify-content:space-between;gap:8px 14px;flex-wrap:wrap;margin:12px 0}
+.jjGuide .jgGroup{padding:0 18px;border:1px solid #d8e3ea;background:white;border-radius:12px;margin:10px 0}
+.jjGuide div.jgGroup{padding-block:18px}
+.jjGuide .jgGroup>summary{display:flex;align-items:center;gap:12px;padding:16px 0;list-style:none;color:#18354a;font-size:16px;cursor:pointer}
+.jjGuide summary::-webkit-details-marker{display:none}
+.jjGuide .jgGroup>summary:after{content:"+";font-size:18px;flex:none;color:#006e69}
+.jjGuide .jgGroup[open]>summary:after{content:"−"}
+.jjGuide .jgGroup[open]>summary{border-bottom:1px solid #d8e3ea}
+.jjGuide .jgGroup>summary small{display:block;font-weight:500;margin:0 0 3px}
+.jjGuide .jgChip{margin-left:auto;flex:none;color:#12615d;background:#e9f6f3;border-radius:18px;font-size:12px;font-weight:600;padding:5px 10px}
+.jjGuide .jgItem{padding:12px 0 16px;border-top:1px solid #dce6ec}
+.jjGuide .jgItem .jgSummary{margin:0 0 4px;color:#163953;font-size:14px}
+.jjGuide .jgLink{font-size:13px;color:#12615d;margin-top:5px}
+.jjGuide .jgItem summary{padding:8px 0 2px;cursor:pointer;color:#086364;font-size:14px;font-weight:600}
+.jjGuide .jgItem p{white-space:pre-wrap}
+.jjGuide .jgRight,.jjGuide .jgWrong{padding:10px 12px;border-left:3px solid #268779;background:#f0f9f6;border-radius:4px;margin-top:10px;font-size:14px}
+.jjGuide .jgWrong{background:#fff6f0;border-color:#b76638}
+.jjGuide .jgPrompt{margin:10px 0 14px}
+.jjGuide button{border:1px solid #bfd2df;border-radius:8px;color:#15516e;padding:8px 13px;margin:0;background:#fff;min-height:38px}
+.jjGuide button.jgRun{background:#006e69;color:#fff;font-weight:600;border-color:#006e69}
+.jjGuide button.jgRun:hover:enabled{background:#055a55;color:white}
+.jjGuide summary:focus-visible,.jjGuide button:focus-visible{outline:3px solid #4695ac;outline-offset:2px}
+@media(max-width:640px){
+ .jjGuide .jgTools{grid-template-columns:1fr}
+ .jjGuide .jgStats{padding:14px;gap:8px}
+ .jjGuide .jgStats span{font-size:12px;line-height:1.3;display:block;margin-top:5px}
+ .jjGuide .jgStats b{font-size:21px}
+ .jjGuide .jgGroup{padding-inline:12px}
+ .jjGuide .jgGroup>summary{font-size:14px;gap:7px;flex-wrap:wrap}
+ .jjGuide .jgGroup>summary>span:first-child{min-width:0;flex:1 1 110px}
+ .jjGuide .jgChip{font-size:11px;padding:4px 8px}
+}
 
+@media(max-width:690px){.sub{justify-content:flex-start;overflow-x:auto;padding-inline:12px}.sub button{flex:none}}
 `
 export async function launch({uid,key,privateKey,store,allowed,onReady,onExit,testIndex,displayName="",labs=[],readLevels,readCategories,curriculum,course=''}){
  if(!allowed()||!uid||uid.includes('/')||key.extractable||privateKey.extractable)throw Error('Access')
@@ -899,7 +943,7 @@ export async function launch({uid,key,privateKey,store,allowed,onReady,onExit,te
   }
   const nav=el(view,'nav','','sub')
   el(nav,'b','USMLE Step 1')
-  for(const [text,fn] of [['Qbank',()=>dash()],['Session History',()=>dash(true)],['Analysis',stats],['Notebook',notebook]]){
+  for(const [text,fn] of [['Qbank',()=>dash()],['Session History',()=>dash(true)],['Analysis',stats],['Study guide',ambossGuide],['Notebook',notebook]]){
    const b=btn(nav,text,fn,text===tab?'current':'')
    if(text===tab)b.setAttribute('aria-current','page')
   }
@@ -977,6 +1021,213 @@ export async function launch({uid,key,privateKey,store,allowed,onReady,onExit,te
    el(r,'b',(t.done?grade(t)+' correct · ':'')+answered(t)+'/'+t.list.length)
    btn(r,t.done?'Review':'Resume',()=>{active=t;show()},t.done?'outline':'primary')
   })
+ }
+// Build this view from the open journal only. No guide cache, cloud record or analytics.
+function mistakeGuide(root,{attempts,hidden,describe,read,review,practice,practiceLabel,scope,limits,valid,scopePicker}){
+ const make=(parent,tag,text='',cls='')=>{
+  const el=document.createElement(tag);el.textContent=text;if(cls)el.className=cls;parent.append(el);return el
+ }
+ const action=(parent,title,fn,cls='')=>{
+  const b=make(parent,'button',title,cls);b.type='button'
+  b.onclick=()=>{if(valid()&&b.isConnected&&!b.disabled)fn()};return b
+ }
+ const count=(n,unit)=>n+' '+unit+(n===1?'':'s')
+ const seen=new Map()
+ for(const a of attempts){
+  if(hidden.has(a.id)||!a.letter||typeof a.correct!=='boolean')continue
+  const row=seen.get(a.id)||{id:a.id,tries:0,misses:0}
+  row.tries++
+  if(!a.correct)row.misses++
+  if(!row.latest||a.at>row.latest.at)row.latest=a
+  seen.set(a.id,row)
+ }
+ const unique=rows=>[...new Set(rows.filter(Boolean))]
+ const all=[]
+ for(const r of seen.values()){
+  const meta=describe(r.id)
+  if(!meta)continue
+  const {concept,area='',links=[]}=meta
+  all.push({...r,concept,area,links:unique(links),group:JSON.stringify([area,concept])})
+ }
+ const misses=all.filter(r=>!r.latest.correct)
+ const corrected=all.filter(r=>r.latest.correct&&r.misses).length
+ const repeated=misses.filter(r=>r.misses>1).length
+ const ranked=(a,b)=>b.misses-a.misses||b.latest.at-a.latest.at||a.id.localeCompare(b.id,'en',{numeric:true})
+ root.replaceChildren()
+ const board=make(root,'div','','jjGuide')
+ make(board,'h1','Study guide')
+ const head=make(board,'div','','jgHead')
+ make(head,'p',scope,'jgContext')
+ scopePicker?.(head)
+ const band=make(board,'div','','jgStats')
+ const stats=[[misses.length,'To review'],[repeated,'Missed more than once'],[corrected,'Correct on retry']]
+ for(const [n,text] of stats){
+  const stat=make(band,'div');make(stat,'b',String(n));make(stat,'span',text)
+ }
+ make(board,'p',limits,'jgCaption')
+ if(!misses.length){
+  const empty=make(board,'div','','jgGroup')
+  make(empty,'strong',all.length?'Nothing left to review here.':'No eligible answers yet.')
+  make(empty,'p',all.length?'Your latest scored choices in this view are correct.':'Submit a choice in practice or finish a timed test to build this guide.')
+  return
+ }
+ const tools=make(board,'div','','jgTools')
+ const filter=make(tools,'input');filter.type='search';filter.placeholder='Topic, lecture or question ID'
+ filter.setAttribute('aria-label','Filter study guide');filter.autocomplete='off'
+ const focus=make(tools,'select');focus.setAttribute('aria-label','Filter by mistakes')
+ focus.add(new Option('All mistakes',''));focus.add(new Option('Repeated mistakes','again'))
+ const summary=make(board,'div','','jgSummary')
+ const tally=make(summary,'span');tally.setAttribute('role','status')
+ const list=make(board,'div')
+ function drill(parent,items){
+  const ids=items.slice().sort(ranked).slice(0,20).map(r=>r.id)
+  if(ids.length)action(parent,practiceLabel+' · '+ids.length,()=>practice(ids),'jgRun')
+ }
+ function compare(parent,r){
+  const detail=make(parent,'details','','jgCompare')
+  make(detail,'summary','Compare answers')
+  const pane=make(detail,'div')
+  const present=()=>valid()&&detail.isConnected&&detail.open
+  async function load(){
+   if(!present())return
+   pane.textContent='Opening original choices…'
+   try{
+    const result=await read(r.id,r.latest.letter)
+    if(!present())return
+    if(!result?.answer||result.answer===r.latest.letter)throw Error()
+    pane.replaceChildren()
+    for(const [letter,label,cls] of [[r.latest.letter,'Your choice','jgWrong'],[result.answer,'Correct choice','jgRight']]){
+     const choice=make(pane,'div','',cls)
+     make(choice,'b',label+' · '+letter)
+     if(result.options[letter])make(choice,'p',result.options[letter])
+    }
+    if(result.reason){
+     const why=make(pane,'details','','jgWhy')
+     make(why,'summary',result.reasonLabel||'Original explanation')
+     make(why,'p',result.reason)
+    }
+    if(!result.reason||!result.options[result.answer]||!result.options[r.latest.letter])make(pane,'p','Open the question for the complete choices, media and explanation.')
+   }catch{
+    if(!present())return
+    pane.textContent='Could not load the original choices. '
+    action(pane,'Retry',load)
+   }
+  }
+  detail.ontoggle=()=>{if(detail.open)void load();else pane.replaceChildren()}
+ }
+ function renderGroup(g){
+  const card=make(list,'details','','jgGroup')
+  const title=make(card,'summary')
+  const text=make(title,'span')
+  if(g.area)make(text,'small',g.area)
+  make(text,'strong',g.concept)
+  make(title,'span',count(g.rows.length,'question'),'jgChip')
+  const inner=make(card,'div')
+  card.ontoggle=()=>{
+   inner.replaceChildren()
+   if(!card.open||!valid())return
+   const line=make(inner,'div','','jgSummary')
+   make(line,'b',g.weak+' of '+g.total+' to review in this topic')
+   drill(line,g.rows)
+   const recurring=g.rows.some(r=>r.misses>1)
+   make(inner,'p',recurring?'Start with the repeated misses. Name the finding that rules out your original choice before you check the explanation.':'Try to recall the deciding clue. Compare your reasoning with the original explanation, then retry without notes.','jgPrompt')
+   for(const r of g.rows.sort(ranked)){
+    const a=r.latest,item=make(inner,'div','','jgItem')
+    const head=make(item,'div','','jgSummary')
+    make(head,'b','#'+r.id+' · Missed '+r.misses+' of '+r.tries)
+    action(head,'Open question',()=>review(a),'jgOpen')
+    make(item,'small',a.test)
+    for(const link of r.links)make(item,'div',link,'jgLink')
+    if(a.note){
+     const note=make(item,'details','','jgNote')
+     make(note,'summary','My note');make(note,'p',a.note)
+    }
+    compare(item,r)
+   }
+  }
+  return card
+ }
+ function paint(){
+  if(!valid())return
+  const term=filter.value.toLowerCase().trim().replace(/^#/,'')
+  const visible=misses.filter(r=>(!focus.value||r.misses>1)&&[r.concept,r.area,r.id,...r.links].some(s=>s.toLowerCase().includes(term)))
+  const map=new Map()
+  for(const r of visible){
+   if(!map.has(r.group))map.set(r.group,{concept:r.concept,area:r.area,rows:[],total:0,weak:0,repeats:0})
+   const g=map.get(r.group)
+   g.rows.push(r);if(r.misses>1)g.repeats++
+  }
+  for(const r of all){
+   const g=map.get(r.group)
+   if(g){g.total++;if(!r.latest.correct)g.weak++}
+  }
+  const sorted=[...map.values()].sort((a,b)=>b.repeats-a.repeats||b.rows.length-a.rows.length||a.concept.localeCompare(b.concept))
+  list.replaceChildren();summary.replaceChildren(tally)
+  tally.textContent=sorted.length?count(visible.length,'question')+' across '+count(sorted.length,'topic'):'No matching mistakes.'
+  if(sorted.length>1)drill(summary,visible)
+  if(!sorted.length)action(summary,'Clear filters',()=>{filter.value='';focus.value='';paint()})
+  let shown=0
+  function more(){
+   const first=shown===0
+   const chunk=sorted.slice(shown,shown+12)
+   const cards=chunk.map(renderGroup)
+   if(first&&cards.length)cards[0].open=true
+   else cards[0]?.querySelector('summary').focus()
+   shown+=chunk.length
+   if(shown<sorted.length){const b=action(list,'More topics',()=>{b.remove();more()},'jgMore')}
+  }
+  more()
+ }
+ filter.oninput=focus.onchange=paint;paint()
+}
+ function ambossGuide(){
+  const main=top('Study guide');active=null;back=()=>dash()
+  const detail=el(main,'div')
+  const panel=el(main,'div')
+  const gen=epoch
+  const live=()=>alive&&allowed()&&gen===epoch&&main.isConnected
+  if(courses.size||course)scopePicker(detail,ambossGuide)
+  const attempts=[],hidden=new Set()
+  for(const [i,t] of state.tests.entries()){
+   if(t.timed&&!t.done){for(const id of t.list)hidden.add(id);continue}
+   for(const [id,r] of Object.entries(t.responses)){
+    if(!t.done&&r?.frame&&!r.frame.revealed){hidden.add(id);continue}
+    const pos=t.list.indexOf(id)
+    if(pos<0||!r?.letter)continue
+    attempts.push({id,letter:r.letter,correct:r.correct,at:i,session:t,index:pos,test:title(t)+' · Item '+(pos+1),note:state.notes[id]})
+   }
+  }
+  function describe(id){
+   if(!byId.has(id)||course&&!courses.get(course)?.members.has(id))return
+   const labels=g=>(g.members.get(id)||[]).map(i=>g.labels[i])
+   const lectures=[...courses.values()].filter(g=>!course||g.course===course).flatMap(g=>labels(g).map(title=>({title,source:g.course})))
+   const categories=groups.flatMap(labels)
+   const first=lectures[0]
+   return {concept:first?.title||categories[0]||'Other questions',area:first?.source||'AMBOSS',
+    links:[...lectures.slice(1).map(v=>v.source+' · '+v.title),...categories.slice(first?0:1)]}
+  }
+  function simple(part){
+   return part&&!part.pics?.length&&!part.tables?.length?part.text:''
+  }
+  function render(){
+   if(!live())return
+   mistakeGuide(panel,{
+    attempts,hidden,describe,valid:live,
+    scope:course||'AMBOSS · Step 1',
+    limits:'First scored choice in your latest session for each question. Unfinished exams and unrevealed questions stay hidden. Build a retry session with up to 20 questions.',
+    review:a=>{active=a.session;jump(a.index)},
+    practice:ids=>builder(ids.join(', ')),practiceLabel:'Build retry session',
+    read:async(id,letter)=>{
+     const q=await item(id)
+     if(!live()||q.id!==id)throw Error()
+     const right=q.answers.find(a=>a.letter===q.answer),wrong=q.answers.find(a=>a.letter===letter)
+     if(!right||!wrong)throw Error()
+     return {answer:q.answer,options:{[q.answer]:simple(right.option),[letter]:simple(wrong.option)},reason:simple(right.why),reasonLabel:'Correct choice explanation'}
+    }
+   })
+  }
+  metadataView=kind=>{if(kind==='categories'&&live()){panel.replaceChildren();render()}}
+  render()
  }
  function notebook(){
   const m=top('Notebook');active=null;el(m,'h1','Notebook')
