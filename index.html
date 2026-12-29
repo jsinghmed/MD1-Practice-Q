@@ -65,7 +65,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .sidecol-btn{position:absolute;top:18px;right:10px;width:30px;height:30px;border-radius:8px;border:1px solid var(--line2);background:var(--card);color:var(--muted);display:grid;place-items:center;cursor:pointer;z-index:2}
 .sidecol-btn:hover{color:var(--text);border-color:var(--acc,#4fb8b0)}
 .sideopen-btn{position:fixed;top:12px;left:12px;z-index:60;display:none;align-items:center;gap:6px;padding:7px 11px;border-radius:9px;border:1px solid var(--line2);background:var(--panel);color:var(--text);font:600 13px Inter,system-ui,sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)}
-@media (min-width:761px){
+@media (min-width:901px){
   .app.sidecol{grid-template-columns:70px 1fr}.app.sidecol.norail,.app.sidecol.focus{grid-template-columns:1fr}
   .app.sidecol .side{display:none}
   .app.sidecol ~ .sideopen-btn,.sideopen-btn.show{display:inline-flex}
@@ -1695,6 +1695,143 @@ html.jjStudy #cpick{display:none}
   #pageView .jjShortcuts b{display:none}
   #pageView .jjNotes .nitem .open{min-height:42px}
 }
+</style>
+<style id="jj-midnight-menu">
+/* Midnight main menu and module picker */
+:root #side {
+ --teal:#5de1d4; --text:#f3f9ff; --muted:#a2bcd3;
+ --bright:#79f1e0; --row:#d1e0f1;
+ --card:#132b43; --line2:#264361;
+ background:linear-gradient(165deg,#122640 0%,#0b1b30 47%,#091426 72%)!important;
+ box-shadow:inset -1px 0 0 #19354e;
+ font-family:Inter,system-ui,sans-serif;
+}
+:root #side .brand {
+ padding:20px 5px 9px!important;
+ background:radial-gradient(ellipse 85% 122% at 50% 13%,#1945638c,transparent 85%)!important;
+}
+:root #side .brand .jjlogo{gap:7px!important}
+:root #side .brand .lg-mark{width:75px!important;height:60px!important;filter:drop-shadow(0 1px 10px #3ddacc25)}
+:root #side .brand .lg-word{width:143px!important;height:28.5px!important}
+:root #side .brand .sidecol-btn{
+ top:11px;right:10px;background:#122940;opacity:1;border:1px solid #34506b;color:#b4c8dd;border-radius:8px;
+}
+:root #side .brand .sidecol-btn:hover{background:#143b51;color:#b9fff9}
+:root #side .brand .lg-mark::after,:root #side .brand .lg-mark::before {
+ content:"";position:absolute;top:58%;width:55px;height:22px;
+ clip-path:polygon(0 50%,28% 50%,35% 32%,42% 64%,53% 0,62% 89%,68% 50%,100% 50%,100% 56%,70% 56%,61% 100%,53% 20%,43% 79%,35% 44%,30% 56%,0 56%);
+ background:linear-gradient(90deg,#58ddd500,#58ddd5a6 65%,#58ddd535);
+}
+:root #side .brand .lg-mark::before{right:calc(100% + 8px)}
+:root #side .brand .lg-mark::after{left:calc(100% + 8px);transform:scaleX(-1)}
+:root #side .jjacct {
+ background:transparent!important;border:0!important;padding:1px 16px 15px!important;
+ box-shadow:0 1px 0 #ffffff0c;
+}
+:root #side .jjacct .who{max-width:100%}
+:root #side .jjacct .who b{
+ display:flex;align-items:center;gap:9px;justify-content:center;white-space:normal;overflow-wrap:anywhere;
+ color:#bfd3e6!important;font:500 13px/1.45 Inter,system-ui,sans-serif!important;letter-spacing:.005em;
+}
+:root #side .jjacct .who b:before,:root #side .jjacct .who b:after {
+ content:"";display:block;width:21px;height:1px;background:#42617b;margin:0;border:0;transform:none;flex-shrink:2;
+}
+:root #side .chaps{padding:14px 0 15px;scrollbar-width:thin;scrollbar-color:#335673 transparent}
+:root #side .sbmod {
+ width:calc(100% - 24px);margin:0 12px 14px;padding:11px 10px 11px 13px;
+ gap:9px;color:var(--text);background:linear-gradient(116deg,#1d3651,#122941);
+ border-radius:12px;border:1px solid #385570;box-shadow:0 3px 8px #08142552,inset 0 1px #ffffff08;
+}
+:root #side .sbm1 b{font-size:16px;font-weight:650;letter-spacing:.02em;overflow-wrap:anywhere}
+:root #side .sbm1 small{color:#b4c8dc;margin-top:3px;font-size:11.5px}
+:root #side .sbm2:not(:empty){
+ display:grid;place-items:center;width:38px;height:38px;flex:none;border-radius:50%;
+ background:radial-gradient(closest-side,#122940 84%,transparent 88%),conic-gradient(#59e0ce var(--completion,0%),#3c5972 0);
+ font-size:11px;font-weight:650;letter-spacing:-.025em;color:#c4fff6;font-variant-numeric:tabular-nums;
+}
+:root #side .sbmod>svg{color:var(--muted);flex:none}
+:root #side .sbmod:hover,:root #side .sbmod[aria-expanded=true]{border-color:#52c4c4;background:#1a3a51}
+:root #side .pnav{padding:0 10px!important;display:flex;flex-flow:column nowrap;gap:3px;align-items:stretch}
+:root #side .nvwrap,:root #side .nvwrap.open{border:0!important;background:transparent!important}
+:root #side .nv,:root #side .nvwrap>.nvgrp {
+ position:relative;gap:12px;color:var(--row);padding:11px 13px;min-height:44px;
+ font:500 14.5px/1.4 Inter,system-ui,sans-serif!important;
+ border-radius:10px;box-shadow:none;margin:0;letter-spacing:-.008em;
+}
+:root #side .nv .ni{width:20px;height:20px;color:#91afcd}
+:root #side .nv .ni svg{width:19px;height:19px;stroke-width:1.8}
+:root #side .nv .nn{font:550 11.5px/1.65 Inter,system-ui,sans-serif;color:#bdd3e9;background:#253e59;padding:0 6px;min-width:20px;border-radius:6px;text-align:center}
+:root #side .nvgrp .qbchev{color:#91afcd;width:15px;height:15px;opacity:1}
+:root #side .nv:hover,:root #side .nvwrap.open .nv:hover{color:#fff;background:#1c3551!important}
+:root #side .nv:hover .ni{color:#e7f7ff}
+:root #side .nv.on,:root #side .nvwrap.open>.nvgrp {
+ color:var(--bright);background:linear-gradient(95deg,#19465a,#143347)!important;
+ box-shadow:inset 0 0 0 1px #36788188;font-weight:600!important;
+}
+:root #side .nv.on:before,:root #side .nvwrap.open>.nvgrp:before{
+ content:"";position:absolute;left:0;top:23%;bottom:23%;width:3px;border-radius:4px;
+ background:#59e6cf;box-shadow:0 0 10px #49dac477;
+}
+:root #side .nv.on .ni,:root #side .nv.on .qbchev{color:#72efdb}
+:root #side .nvkids{margin:6px 0 6px 22px!important;padding:0 0 0 8px!important;border-left:1px solid #30506d!important}
+:root #side .nv.nvkid{gap:8px;min-height:35px;padding:8px 8px;font-size:13px!important;font-weight:450!important;color:#c2d5e9;border-radius:7px}
+:root #side .nvkid .ni,:root #side .nvkid .ni svg{width:16px;height:16px}
+:root #side .nv.nvkid.on{background:#123748!important;box-shadow:none;color:#8af6e6}
+:root #side .nv.nvkid.on:before{left:-10px;width:3px}
+:root #side .nv[data-act=planner]{margin-top:15px}
+:root #side .nv[data-act=planner]:after{content:"";position:absolute;top:-9px;left:12px;right:12px;height:1px;background:#2a4059}
+:root #side button:focus-visible,:root #modPop button:focus-visible{outline:2px solid #80f8eb!important;outline-offset:-2px}
+:root #modPop {
+ max-height:calc(100dvh - var(--menu-top,12px) - 12px);overscroll-behavior:contain;
+ --text:#ebf5ff;--card:#162f48;--hover:#1f405b;--acc:#79f1e0;--muted:#adc4da;--line:#2a455e;--line2:#395671;
+ font-family:Inter,system-ui,sans-serif;border-radius:15px!important;
+ background:#10243b;border:1px solid #31516b;box-shadow:0 16px 42px #091a3440;color:var(--text);padding:14px!important;
+}
+:root #modPop .ytabs{flex-wrap:wrap}
+:root #modPop .mphead{color:#b8cfdf;font-size:11px;letter-spacing:.12em}
+:root #modPop .ytab{border:1px solid transparent!important;background:#1c3651!important;color:#cdddee!important;border-radius:7px!important;min-height:34px}
+:root #modPop .ytab.on,:root #modPop .ctab.mrow.on{border-color:#3f8b93!important;color:#8dfbee!important;background:#153f4f!important}
+:root #modPop .ctab.mrow{border-radius:9px!important;line-height:1.4;box-shadow:none}
+:root #modPop .mr1 small{color:#b6ccdf}
+:root #modPop .mrbar i{background:#67dccc}
+:root #modPop .ctab.mrow:hover,:root #modPop .ytab:hover{background:#1f405b!important}
+@media(max-width:900px){
+ :root #side .chaps{max-height:none}
+ :root #side .nv.nvkid{min-height:44px}
+ :root #side .brand .lg-mark{width:60px!important;height:48px!important}
+ :root #side .brand .lg-word{width:125px!important;height:25px!important}
+ :root #side .brand .sidecol-btn{display:grid!important;width:38px;height:38px}
+ :root #side .brand .sidecol-btn svg{transform:rotate(90deg)}
+ :root #side .pnav{padding:0 14px!important}
+ :root #side .sbmod{margin-left:16px;margin-right:16px;width:calc(100% - 32px)}
+ :root #modPop .ytab{min-height:42px}
+}
+@media (min-width:901px) and (max-height:770px){
+ :root #side .brand{padding:14px 6px 10px!important}
+ :root #side .brand .jjlogo{flex-direction:row!important}
+ :root #side .brand .lg-mark{height:36px!important;width:45px!important}
+ :root #side .brand .lg-mark:before,:root #side .brand .lg-mark:after{display:none}
+ :root #side .brand .lg-word{width:109px!important;height:22px!important}
+ :root #side .brand .sidecol-btn{width:26px;height:26px;right:6px}
+ :root #side .jjacct{padding-bottom:9px!important}
+ :root #side .nv{min-height:41px;padding-block:8px}
+}
+@media (forced-colors:active){
+ :root #side .nv.on,:root #side .sbmod,:root #modPop .ctab.mrow.on {outline:2px solid Highlight;outline-offset:-3px}
+}
+:root #modPop .mr1 small{white-space:normal;overflow-wrap:anywhere;font-weight:400}
+:root #modPop .mr2 small{font-weight:500}
+@media(min-width:901px) and (max-height:865px){
+ :root #side .pnav{gap:2px}
+ :root #side .nv,:root #side .nvwrap>.nvgrp{padding-block:8px;min-height:39px}
+ :root #side .nv.nvkid{padding-block:6px;min-height:32px}
+ :root #side .chaps{padding-block:10px}
+ :root #side .sbmod{margin-bottom:10px}
+}
+:root #modPop .jjAssigned{border-color:#3a5871}
+:root #modPop .jjAssigned:focus-visible,:root #modPop .jjAssigned:hover{border-color:var(--acc)}
+:root #side .nv .nn{flex-shrink:0}
+:root #side .nv .nl{overflow-wrap:anywhere}
 </style></head>
 <body>
 <div class="c100v" id="c100v" hidden role="dialog" aria-label="100 D&amp;GA Conceptions">
@@ -3508,7 +3645,8 @@ function renderChaps(){
   const sec = t => `<div class="nvsec"${hid}>${t}</div>`, kidRow = (attr, label, on, n, ic) => navRow(attr+hid, NVS(KI[ic]), label, n, on);
   const mocks = (window.JJ_MOCKS||[]).filter(m=>m.course===S.course);
   const cu = course(), cq = allQ.filter(q=>q.type!=="reveal"), cdone = cq.filter(q=>answered(q,S)).length;
-  let h = `<button class="sbmod" id="sbMod" title="Switch module"><span class="sbm1"><b>${esc(cu.adminOnly ? cu.full : cu.name)}</b><small>${cu.adminOnly ? "Admin only" : "Module · "+esc(cu.year)}</small></span><span class="sbm2">${cq.length ? Math.round(cdone*100/cq.length)+"%" : ""}</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 9l4-4 4 4M8 15l4 4 4-4"/></svg></button>`
+  const completion = cq.length ? Math.round(cdone*100/cq.length)+"%" : "";
+  let h = `<button class="sbmod" id="sbMod" title="Switch module" aria-controls="modPop" aria-expanded="${!$("modPop").hidden}" style="--completion:${completion || '0%'}"><span class="sbm1"><b>${esc(cu.adminOnly ? cu.full : cu.name)}</b><small>${cu.adminOnly ? "Admin only" : "Module · "+esc(cu.year)}</small></span><span class="sbm2">${completion}</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 9l4-4 4 4M8 15l4 4 4-4"/></svg></button>`
     + `<div class="nvg pnav">`
     + navRow('id="homeBtn"'+hid, NVI.home, "Dashboard", "", vw==="home")
     + grp("qb", NVI.qbank, "QBank", inQB, qbO, kid('data-act="qbank"', "Questions", vw==="qbank"||vw==="quiz"||vw==="builder", "", "q")
@@ -3545,6 +3683,11 @@ function finishSide(){
   $("brandSub").textContent = (course().full !== course().name ? course().full + " · " : "") + (course().count ? course().count + " questions" : course().items.length ? course().items.length + " questions" : "no questions yet");
   document.title = "JJ QBank · " + course().name;
 }
+// Keep the main menu state accessible when other routes close the picker.
+new MutationObserver(() => {
+  const trigger=$("sbMod");
+  if (trigger) trigger.setAttribute("aria-expanded", String(!$("modPop").hidden));
+}).observe($("modPop"), {attributes:true, attributeFilter:["hidden"]});
 // Module tabs sit in the top bar's "Switch module" pop-over.
 (function(){ const mp = document.getElementById("modPop"), y = document.getElementById("ytabs"), c = document.getElementById("ctabs"); if (mp && y && c) { mp.appendChild(y); mp.appendChild(c); } })();
 function acctInfo(){ const a = $("jjAcct"); if (!a) return null; const w = a.querySelector(".who"); return {name:(w && w.querySelector("b") ? w.querySelector("b").textContent : "Signed in"), email:(w && w.querySelector("span") ? w.querySelector("span").textContent : ""), av:(a.querySelector(".av") ? a.querySelector(".av").innerHTML : "")}; }
@@ -7032,8 +7175,13 @@ document.addEventListener("click", e=>{
     if (!mp.hidden) {
       const r=anchor.getBoundingClientRect(), side=anchor.id==="sbMod";
       mp.scrollTop=0;
-      mp.style.left=Math.max(12,Math.min(side?r.right+10:r.left,innerWidth-mp.offsetWidth-12))+"px";
-      mp.style.top=Math.max(12,Math.min(side?r.top:r.bottom+8,innerHeight-Math.max(560,mp.offsetHeight)-12))+"px";
+      mp.style.removeProperty("--menu-top");
+      const mobile=side && matchMedia("(max-width:900px)").matches;
+      const left=mobile ? (innerWidth-mp.offsetWidth)/2 : side ? r.right+10 : r.left;
+      const top=side && !mobile ? r.top : r.bottom+8;
+      mp.style.left=Math.max(12,Math.min(left,innerWidth-mp.offsetWidth-12))+"px";
+      mp.style.top=Math.max(12,Math.min(top,innerHeight-Math.max(560,mp.offsetHeight)-12))+"px";
+      mp.style.setProperty("--menu-top",mp.style.top);
     }
     return;
   }
@@ -7404,6 +7552,12 @@ document.addEventListener("keydown", e=>{
   if (e.key==="Escape" && $("hlMenu") && $("hlMenu").classList.contains("open")) { $("hlMenu").classList.remove("open"); return; }
   if (e.target.matches("textarea,input,select") || e.target.isContentEditable) return;
   if (e.key==="Escape") {
+    if (!$("modPop").hidden) {
+      $("modPop").hidden=true;
+      const trigger=$("sbMod");
+      if (trigger && trigger.getClientRects().length) trigger.focus();
+      return;
+    }
     if ($("lightbox").classList.contains("on")) { $("lightbox").classList.remove("on"); return; }
     if (openMenu) { openMenu = null; renderTools(); return; }
     if (focusOn) { setFocus(false); return; }
@@ -7692,7 +7846,7 @@ window.JJ_STATS = function(st){
 // ---- Updates: version.json says which version is live. When it's newer than this page, a card offers a refresh
 // (skips the logo intro). After a refresh to a new version, "What's new" lists every change since the last one seen.
 const JJ_VERSION = "2026-12-15a";
-const JJ_BUILD = "20261228191334";      // changes on every push, quiet ones included
+const JJ_BUILD = "20261228201143";      // changes on every push, quiet ones included
 const UPD_ICON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>';
 let updLater = "";
 async function updFetch(){ const r = await fetch("version.json?t=" + Date.now(), {cache:"no-store"}); if (!r.ok) throw new Error(r.status); return r.json(); }
@@ -7910,7 +8064,16 @@ setTimeout(function(){
 (function(){var app=document.getElementById("app"),ob=document.getElementById("sideOpenBtn");
  function set(c){app.classList.toggle("sidecol",c);ob.classList.toggle("show",c);try{localStorage.setItem("jj-sidecol",c?"1":"0");}catch(e){}setTimeout(function(){window.dispatchEvent(new Event("resize"));},60);}
  try{if(localStorage.getItem("jj-sidecol")==="1")set(true);}catch(e){}
- document.getElementById("sideColBtn").addEventListener("click",function(e){e.stopPropagation();set(true);});
+ document.getElementById("sideColBtn").addEventListener("click",function(e){
+   e.stopPropagation();
+   document.getElementById("modPop").hidden=true;
+   if (matchMedia("(max-width:900px)").matches) {
+     document.getElementById("side").classList.remove("open");
+     document.getElementById("menuBtn").focus();
+     return;
+   }
+   set(true);
+ });
  ob.addEventListener("click",function(){set(false);});
  document.addEventListener("keydown",function(e){if(e.key!=="\\"||e.metaKey||e.ctrlKey||e.altKey)return;var a=document.activeElement;if(a&&(a.tagName==="INPUT"||a.tagName==="TEXTAREA"||a.isContentEditable))return;e.preventDefault();set(!app.classList.contains("sidecol"));});
 })();
